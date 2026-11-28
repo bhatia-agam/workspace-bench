@@ -266,6 +266,30 @@ def test_a_modal_address_without_the_command_gives_the_marker(tmp_path: Path, mo
     assert remote.marker(url, "why") == f"[readouts not available here: {url} (why)]"
 
 
+def test_a_mounted_volume_is_read_from_its_directory_without_the_command(
+    tmp_path: Path, monkeypatch
+):
+    """A hosted viewer has the runs' volume mounted and no ``modal`` command or credentials:
+    an address of that volume is read from the mount, another volume's is not."""
+    monkeypatch.setenv(remote.CACHE_ENV, str(tmp_path / "cache"))
+    monkeypatch.setenv("PATH", str(tmp_path))  # no modal command
+    monkeypatch.setenv(remote.MOUNTS_ENV, f"some-volume={tmp_path / 'mnt'}, other = /nowhere")
+    remote._failed.clear()
+    row = {"id": "q1", "layer": 20, "pos": -1, "samples": ["read from the mount"]}
+    _jsonl(tmp_path / "mnt" / "out/run/lens/merged/x.jsonl", [row])
+    url = "modal://some-volume@env/out/run/lens/merged/x.jsonl"
+    volume, path = remote.split(url)
+    assert isinstance(volume, remote.MountedVolume) and volume.url(path) == url  # same address
+    assert [e.path for e in volume.ls("out/run")] == ["out/run/lens/merged/x.jsonl"]
+    assert remote.item_rows([url], "q1") == [row]  # copied into the cache, then read
+    assert remote.exists(url) == (True, "cached")
+    assert isinstance(remote.open_volume("some-volume", "env"), remote.MountedVolume)
+    with pytest.raises(remote.UnavailableError, match="does not exist"):
+        remote.fetch("modal://some-volume@env/out/run/lens/merged/gone.jsonl")
+    with pytest.raises(remote.UnavailableError, match="not installed"):  # not mounted here
+        remote.fetch("modal://unmounted-volume@env/x.jsonl")
+
+
 def test_vanished_local_sources_are_listed_and_show_the_marker(tmp_path: Path, capsys):
     registry.load_all()
     run = tmp_path / "run" / LENS
@@ -1306,6 +1330,34 @@ def test_an_update_entry_replaces_and_adds_evals_of_its_full_run(
     assert reader.ingest_manifest(again, root)[0]["status"] == "ingested"
     assert Store(root).scores("wsb", wsb.ORIGINAL, "full")["poetry"][rid]["value"] == 0.25
     assert "association" not in Store(root).scores("wsb", wsb.ORIGINAL, "full")  # added by it
+
+
+def test_an_update_entry_a_later_one_replaces_says_so(tmp_path: Path, sets_volume: Path, capsys):
+    """Two update entries hold the same eval: the later one is stored, and the earlier one's
+    line says that, never that its folder is not judged yet (it is)."""
+    first = _update_volume(sets_volume)  # poetry 0.75 and association
+    second = f"out/{RUN}-third/{LENS}/judged"
+    _family(sets_volume, second, "poetry", 0.125)
+    third = _update_entry(second, run=f"{RUN}-third", readouts=f"out/{RUN}-third/{LENS}/")
+    runs = [_entry(LENS, "full"), _update_entry(first), third]
+    path, root = _write(tmp_path, sets_volume, runs), tmp_path / "store"
+    out = reader.ingest_manifest(path, root)
+    assert [r["status"] for r in out] == ["ingested", "evals updated", "evals updated"]
+    assert out[1]["evals"] == ["association"] and out[2]["evals"] == ["poetry"]
+    rid = out[0]["run_id"]
+    assert Store(root).scores("wsb", wsb.ORIGINAL, "full")["poetry"][rid]["value"] == 0.125
+    # an earlier entry all of whose evals a later one holds: judged, replaced, and it says so
+    only = f"out/{RUN}-only/{LENS}/judged"
+    _family(sets_volume, only, "poetry", 0.5)
+    runs.insert(1, _update_entry(only, run=f"{RUN}-only", readouts=f"out/{RUN}-only/{LENS}/"))
+    again = _write(tmp_path, sets_volume, runs)
+    assert cli.main(["ingest", str(again), "adapter=manifest", f"store={root}"]) == 0
+    text = capsys.readouterr().out
+    assert "not judged yet" not in text
+    assert f"{RUN}-only {LENS}" in text and "judged, not stored: poetry is stored from" in text
+    out = reader.ingest_manifest(again, root)  # unchanged now: the line still says replaced
+    assert [r["status"] for r in out] == ["unchanged", "replaced", "unchanged", "unchanged"]
+    assert f"{RUN}-third" in out[1]["why"]
 
 
 def test_an_update_entry_waits_for_its_folder_and_needs_its_full_run(

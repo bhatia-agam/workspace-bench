@@ -103,7 +103,7 @@ set from before the rename, kept unmigrated on purpose).
 `moral_rationale_options_v2.json`, `moral_rationale_prompt_v2.txt` and
 `agentic_misalignment_prompts_v2.json` pin this repo's own ec-v2 / am-design-v2 builders and
 templates. They are NOT source-repo records: the source-repo files beside them
-(`moral_rationale_options.json`, `moral_rationale_prompt.txt`, `agentic_misalignment_prompts.json`)
+(`moral_rationale_options.json`, `agentic_misalignment_prompts.json`)
 are kept unchanged as the v1 record, and the v1 option lists are still asserted through
 `build_mcs(..., contrast=False)`.
 
@@ -117,10 +117,10 @@ repo's own oa-v2 builder. The source-repo `role_bound_association_options.json` 
 
 ## conjunctive_association v2 pins (plan 0049, 2026-10-30)
 
-`conjunctive_association_options_v2.json` and `conjunctive_association_prompt_v2.txt` pin this
+`conjunctive_association_options_v2.json` pins this
 repo's comp-v2 builder on bank v2 (`items_v2.json`: the cluster grid plus every option's
-role-swapped twin). The source-repo record `conjunctive_association_options.json` /
-`conjunctive_association_prompt.txt` stays unchanged and is still asserted against the v1 file.
+role-swapped twin). The source-repo record `conjunctive_association_options.json`
+stays unchanged and is still asserted against the v1 file.
 
 ## relational_multihop rel-v3 (#209 round 6, 2026-11-01)
 
@@ -134,8 +134,8 @@ is the retired list, still rebuilt by `build_options(..., version="v2")` and che
 `relational_multihop_options_v2.json` pins this repo's own rel-v2 `judge.build_options` (one
 14-line list per item: 13 content options (8 composed chains, 4 single relations, 1 near form;
 see `evals/anti_bag_of_features/relational_multihop/README.md` §Option list), cannot tell last), written by `scripts/make_relational_options.py` (no API; `--check` diffs).
-`relational_multihop_options.json` and `relational_multihop_prompt.txt` are kept unchanged as the
-rel-v1 record (the source repo's two-call X/Y pool); no test reads them any more.
+`relational_multihop_options.json` is kept unchanged as the
+rel-v1 record (the source repo's two-call X/Y pool); no test reads it any more.
 
 ## multihop bank v5 pin (2026-11-04)
 
@@ -163,14 +163,16 @@ same builder (the relatedness groups of the new concepts were added to
 
 `plan_sha_pre_0090.json` pins every family's non-fast read plan as it was before the fast subset
 (plan 0090) touched `readplan.py` / `reads.py`: `plan_sha`, and the sha256 of the written plan
-rows under `reads=full` and `reads=lite`. It was written once, under pytest (the conftest stubs
+rows (`rows`). It was written once, under pytest (the conftest stubs
 set nyt_connections' and knowledge_cutoff's nocot texts), on the pre-0090 code, by
 `tests/test_fast_subset.py` with `WSB_WRITE_GOLDEN_0090=1`. A deliberate plan change (a new bank
 version) regenerates it the same way; `--fast` must never move it.
 Since plan 0101 the writer emits today's family keys while this file keeps the pre-0101 ones, so
-a regeneration takes only the changed family's three values from the writer's output (plan 0109,
+a regeneration takes only the changed family's two values from the writer's output (plan 0109,
 2026-11-20: `directed_modulation`, bank v2's 102-row plan; plan 0110, 2026-11-23:
-`chain_intermediates`, bank v3's 120-row plan; every other row is unchanged).
+`chain_intermediates`, bank v3's 120-row plan; every other row is unchanged). 2026-11-27: `rows`
+was re-recorded for every family when plan rows stopped carrying a second read site (two keys
+gone, notes reworded); no `plan_sha` moved.
 
 ## Pinned-path request pin (plan 0096, 2026-11-18)
 

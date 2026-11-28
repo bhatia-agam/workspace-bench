@@ -53,7 +53,9 @@ The prompt-only and lucky-guess floors of the registered banks (full and core se
 read from the checkout the viewer runs on (`evals/baselines/prompt_only_summary.json`,
 `lucky_guessing.json`) when the viewer starts, not from a run's report: they are the
 floors of the questions the checkout holds now. An eval whose frozen entry is stale by the
-benchmark's own rule, or not measurable, shows none.
+benchmark's own rule, or not measurable, shows none. The lucky-guess column is the blind
+guesser for every eval (it sees the option lists and nothing else); the benchmark's guessers
+that see more are not shown, by value or by name.
 
 ## Runs manifest
 
@@ -115,7 +117,8 @@ An entry with `updates` is no run of its own either. Its evals join the run it n
 `full` entry, or the one entry of a run that stands alone, such as a fast run),
 eval by eval: result files, judge calls and readouts of such an eval are read from the
 entry's `judged` and `readouts` folders in place of the run's own (a later entry wins over
-an earlier one), every other eval stays as the run has it. The run then has one row per
+an earlier one; the earlier entry's line then says its eval is stored from the later one,
+not that it is not judged yet), every other eval stays as the run has it. The run then has one row per
 eval whatever folder it was judged in; each updated eval records the entry's run name and
 `bench_commit` (the runs page shows them on the bench commit). The run's `report` was made
 before the update: its floors for the updated evals are dropped and the stored macro is the
@@ -167,7 +170,9 @@ What ingest does with a run:
   fetches the eval's file into the cache the first time it is opened, then reads it locally.
   Such a run has scores, verdicts, judge calls and digests, the expected-answer and quote
   highlights computed when a question is opened, but no per-layer proxy charts and no readout
-  search. Where the volume cannot be reached (no `modal` command, no credentials, no network)
+  search. A viewer that has the volume mounted as a directory (a hosted one) reads it there:
+  `WSB_VIEWER_VOLUME_MOUNTS=<volume>=<directory>[,<volume>=<directory>]`, no `modal` command
+  and no credentials needed. Where the volume cannot be reached (no `modal` command, no credentials, no network)
   the page shows `[readouts not available here: <address> (<why>)]` in place of the readouts.
   `readouts=index` fetches each eval's readout file once at ingest for the cell index, the
   flags and the proxy charts (text of flagged cells only); `readouts=copy` keeps all text, so
