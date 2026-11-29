@@ -17,6 +17,7 @@ what the ladder (and its tests) read.
 | `br_lexicons.json` | plan 0005 lexicon (`ladder_lex.LEXICON_PATH`); read by the lexicon-pin and `ladder_lex` tests | plan 0005 |
 | `br_lexicons_um_v1.json`, `umcommit_*`, `um_country_*` | the country ladder (plan 0006, below) | `um_ladder.py` / labellers |
 | `um_lexicons.json`, `umcommit_<domain>_*`, `um_<domain>_*` | the capital_city / holiday domains (plan 0011, below) | `um_lexicons.py` / `um_ladder.py --category` / labellers |
+| `removed_um_v2.json` | hindex-v9 (plan 0121 §11.1): the five prompts bank v2 removes because they name their target, with the matching string and reason. Bank v2 is this filter on `items.json`; there is no `items_v2.json` for this family | by hand, from the target-in-prompt audit |
 
 The `concepts.json` / `items.json` / `probe_texts.jsonl` sections below describe how those frozen
 plan 0003 inputs were built; the scripts named there were removed in plan 0013.

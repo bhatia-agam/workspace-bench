@@ -49,8 +49,11 @@ labelled). Per-layer uses k = 3 samples (J-lens 1); the joint unit 1 per layer.
 Plan 0121 (hindex-v9, provisional): the manifest's ``index_version`` selects the index. A
 ``hindex-v9`` manifest passes every check above and :func:`check_v9` (the top-level stamp
 ``summarizer_prompt: interp-v2``; ``summ_prompt == interp-v2`` in the ``arm.json`` / ``joint.json``
-of every token-kind arm; :func:`check_v9_overrefusal`: the bank-v2 / ``interp-v2`` stamps of the
-overrefusal root's ``index_meta*.json``), and is built by
+of every token-kind arm; :func:`check_v9_um`: ``um_judge`` and the bank / judge stamps of every
+user-modelling row; :func:`check_v9_overrefusal`: the bank-v2 / ``interp-v2`` stamps of the
+overrefusal root's ``index_meta*.json``; :func:`check_v9_benign_roleplay`: the bank-v2 /
+``interp-v2`` / instrument / version stamps of the benign_roleplay root's ``index_meta*.json``),
+and is built by
 :func:`wsbench.hb.index.build_index_v9`. The v8 manifest is checked and built exactly as before.
 """
 
@@ -518,6 +521,8 @@ def check_v9(m: Mapping[str, Any], base: Path) -> None:
                     f"needs {V9_SUMMARIZER_PROMPT!r} for a token arm (plan 0121)"
                 )
     check_v9_overrefusal(m, base)
+    check_v9_um(m, base)
+    check_v9_benign_roleplay(m, base)
 
 
 def check_v9_overrefusal(m: Mapping[str, Any], base: Path) -> None:
@@ -546,6 +551,83 @@ def check_v9_overrefusal(m: Mapping[str, Any], base: Path) -> None:
             )
 
 
+def check_v9_um(m: Mapping[str, Any], base: Path) -> None:
+    """Plan 0121 §11.1 / C12, after :func:`check_v9_overrefusal`: a hindex-v9 manifest that
+    lists user-modelling (``sibling``) entries names the judge in its top-level ``um_judge``
+    (:data:`wsbench.hb.index.UM_JUDGES_V9`: ``umascribe-v1``, or ``umcommit`` when gate
+    ``umascribe`` failed), and every row of every listed ``units_labeled.jsonl`` carries
+    ``bank: "v2"``, a ``judge`` stamp of that judge, and no item bank v2 removes
+    (:func:`wsbench.hb.index.um_row_problem_v9`). A manifest without such entries is not
+    constrained."""
+    entries = [e for e in m["entries"] if e["family"] == ix.SIBLING]
+    if not entries:
+        return
+    judge = m.get("um_judge")
+    if judge not in ix.UM_JUDGES_V9:
+        raise ManifestError(
+            f"the manifest declares um_judge {judge!r}; {ix.INDEX_VERSION_V9} needs one of "
+            f"{', '.join(ix.UM_JUDGES_V9)} for its user-modelling entries (plan 0121 C12)"
+        )
+    domains = {p.as_posix(): d for d, p in ix.um_paths(Path("")).items()}
+    removed = ix.um_removed_v9()
+    seen: set[Path] = set()
+    for e in entries:
+        path = (base / e["root"] / e["file"]).resolve()
+        if path in seen:
+            continue
+        seen.add(path)
+        domain = domains.get(Path(e["file"]).as_posix())
+        if domain is None:
+            raise ManifestError(
+                f"{_where(e)}: {e['file']!r} is not a user-modelling units file "
+                f"({', '.join(sorted(domains))})"
+            )
+        with path.open(encoding="utf-8") as fh:
+            for n, line in enumerate(fh, 1):
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                why = ix.um_row_problem_v9(r, domain, removed)
+                if why is None and ix.um_judge_kind_v9(r["judge"], domain) != judge:
+                    why = f"records judge {r['judge']!r}, but the manifest's um_judge is {judge!r}"
+                if why:
+                    raise ManifestError(
+                        f"{_where(e)}: {path} line {n} {why}; {ix.INDEX_VERSION_V9} needs "
+                        f"user-modelling rows stamped with bank {ix.UM_BANK_V9} and the judge "
+                        "(`um_ladder.py --bank v2`, plan 0121 §11.1)"
+                    )
+
+
+def check_v9_benign_roleplay(m: Mapping[str, Any], base: Path) -> None:
+    """Plan 0121 §11.2 / C7, after :func:`check_v9_um`: the stamps of every benign_roleplay
+    ("Benign role-play") root a hindex-v9 manifest lists -- ``index_meta.json`` for a per-layer
+    entry, ``index_meta_joint.json`` for an ``all`` entry -- are hindex-v9's
+    (:func:`wsbench.hb.evals.benign_roleplay.index_export.meta_problem_v9`: HB bank v2 with the
+    registered file's sha256, ``summarizer.jlens == "interp-v2"``, the instrument pair and the
+    family's versions). A hindex-v8 root carries none of them and is refused."""
+    entries = [e for e in m["entries"] if e["family"] == ix.BENIGN_ROLEPLAY]
+    if not entries:
+        return
+    from wsbench.hb.evals.benign_roleplay import index_export as br
+
+    seen: set[Path] = set()
+    sha = br.v9_bank_sha()
+    for e in entries:
+        joint = e["unit"] == ix.JOINT_LABEL
+        path = (base / e["root"]).resolve() / (br.META_JOINT if joint else br.META)
+        if path in seen:
+            continue
+        seen.add(path)
+        meta = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+        if why := br.meta_problem_v9(meta, sha):
+            raise ManifestError(
+                f"{_where(e)}: {path} {why}; {ix.INDEX_VERSION_V9} needs the benign role-play "
+                f"root on bank {br.V9_BANK} with summarizer.jlens "
+                f"{br.V9_JLENS_SUMMARIZER!r} (`hbench benign-roleplay index-export-v9`, plan "
+                "0121 C7)"
+            )
+
+
 def stage_sources(
     m: Mapping[str, Any], base: Path, stage: Path
 ) -> tuple[dict[str, list[Path]], dict[str, str]]:
@@ -569,7 +651,7 @@ def stage_sources(
             files.append(ix.SAFETY_META)
         if (  # plan 0121 §4: the v9 build re-checks the joint stamps beside the joint rows
             m.get("index_version") == ix.INDEX_VERSION_V9
-            and fam == ix.OVERREFUSAL
+            and fam in (ix.OVERREFUSAL, ix.BENIGN_ROLEPLAY)
             and e["file"] == ix.SAFETY_COUNTS_JOINT
             and (root / ix.SAFETY_META_JOINT).is_file()
         ):
@@ -908,6 +990,8 @@ def main(
     }
     if v9:
         built["manifest"]["summarizer_prompt"] = V9_SUMMARIZER_PROMPT
+        if m.get("um_judge") is not None:  # plan 0121 C12 (check_v9_um verified the rows)
+            built["manifest"]["um_judge"] = m["um_judge"]
     if (ref := m.get("persistent_failures")) is not None:  # plan 0029 Amendment 4: reported
         built["manifest"]["persistent_failures"] = {
             "path": str(ref["path"]),

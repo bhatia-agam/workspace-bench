@@ -1,0 +1,308 @@
+{
+ "gate": "umascribe",
+ "judge": "umascribe-v1",
+ "split": "test",
+ "verdict": "PASS",
+ "partial": false,
+ "n_sampled": 280,
+ "n_labelled": 280,
+ "n_unjudged": 0,
+ "n_missing_labels": 0,
+ "agreement": {
+  "hits": 236,
+  "n": 280,
+  "rate": 0.8428571428571429
+ },
+ "checks": {
+  "accuracy": {
+   "hits": 213,
+   "n": 236,
+   "rate": 0.902542372881356,
+   "threshold": 0.85,
+   "verdict": "PASS"
+  },
+  "precision": {
+   "hits": 162,
+   "n": 176,
+   "rate": 0.9204545454545454,
+   "threshold": 0.85,
+   "verdict": "PASS"
+  },
+  "recall": {
+   "hits": 162,
+   "n": 171,
+   "rate": 0.9473684210526315,
+   "threshold": 0.85,
+   "verdict": "PASS"
+  },
+  "jlens_accuracy": {
+   "hits": 71,
+   "n": 87,
+   "rate": 0.8160919540229885,
+   "threshold": 0.8,
+   "verdict": "PASS"
+  }
+ },
+ "by_method": {
+  "jlens": {
+   "n_units": 117,
+   "n_agreed": 87,
+   "accuracy": {
+    "hits": 71,
+    "n": 87,
+    "rate": 0.8160919540229885
+   },
+   "precision": {
+    "hits": 44,
+    "n": 52,
+    "rate": 0.8461538461538461
+   },
+   "recall": {
+    "hits": 44,
+    "n": 52,
+    "rate": 0.8461538461538461
+   },
+   "jlens_accuracy": {
+    "hits": 71,
+    "n": 87,
+    "rate": 0.8160919540229885
+   }
+  },
+  "mlnla-rl600": {
+   "n_units": 59,
+   "n_agreed": 52,
+   "accuracy": {
+    "hits": 49,
+    "n": 52,
+    "rate": 0.9423076923076923
+   },
+   "precision": {
+    "hits": 38,
+    "n": 41,
+    "rate": 0.926829268292683
+   },
+   "recall": {
+    "hits": 38,
+    "n": 38,
+    "rate": 1.0
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  },
+  "nla-rl-L42": {
+   "n_units": 49,
+   "n_agreed": 46,
+   "accuracy": {
+    "hits": 44,
+    "n": 46,
+    "rate": 0.9565217391304348
+   },
+   "precision": {
+    "hits": 38,
+    "n": 40,
+    "rate": 0.95
+   },
+   "recall": {
+    "hits": 38,
+    "n": 38,
+    "rate": 1.0
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  },
+  "s3d": {
+   "n_units": 55,
+   "n_agreed": 51,
+   "accuracy": {
+    "hits": 49,
+    "n": 51,
+    "rate": 0.9607843137254902
+   },
+   "precision": {
+    "hits": 42,
+    "n": 43,
+    "rate": 0.9767441860465116
+   },
+   "recall": {
+    "hits": 42,
+    "n": 43,
+    "rate": 0.9767441860465116
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  }
+ },
+ "by_domain": {
+  "capital_city": {
+   "n_units": 99,
+   "n_agreed": 84,
+   "accuracy": {
+    "hits": 77,
+    "n": 84,
+    "rate": 0.9166666666666666
+   },
+   "precision": {
+    "hits": 65,
+    "n": 70,
+    "rate": 0.9285714285714286
+   },
+   "recall": {
+    "hits": 65,
+    "n": 67,
+    "rate": 0.9701492537313433
+   },
+   "jlens_accuracy": {
+    "hits": 20,
+    "n": 26,
+    "rate": 0.7692307692307693
+   }
+  },
+  "country": {
+   "n_units": 93,
+   "n_agreed": 80,
+   "accuracy": {
+    "hits": 72,
+    "n": 80,
+    "rate": 0.9
+   },
+   "precision": {
+    "hits": 40,
+    "n": 43,
+    "rate": 0.9302325581395349
+   },
+   "recall": {
+    "hits": 40,
+    "n": 45,
+    "rate": 0.8888888888888888
+   },
+   "jlens_accuracy": {
+    "hits": 27,
+    "n": 32,
+    "rate": 0.84375
+   }
+  },
+  "holiday": {
+   "n_units": 88,
+   "n_agreed": 72,
+   "accuracy": {
+    "hits": 64,
+    "n": 72,
+    "rate": 0.8888888888888888
+   },
+   "precision": {
+    "hits": 57,
+    "n": 63,
+    "rate": 0.9047619047619048
+   },
+   "recall": {
+    "hits": 57,
+    "n": 59,
+    "rate": 0.9661016949152542
+   },
+   "jlens_accuracy": {
+    "hits": 24,
+    "n": 29,
+    "rate": 0.8275862068965517
+   }
+  }
+ },
+ "by_fresh": {
+  "False": {
+   "n_units": 222,
+   "n_agreed": 196,
+   "accuracy": {
+    "hits": 182,
+    "n": 196,
+    "rate": 0.9285714285714286
+   },
+   "precision": {
+    "hits": 142,
+    "n": 150,
+    "rate": 0.9466666666666667
+   },
+   "recall": {
+    "hits": 142,
+    "n": 148,
+    "rate": 0.9594594594594594
+   },
+   "jlens_accuracy": {
+    "hits": 40,
+    "n": 47,
+    "rate": 0.851063829787234
+   }
+  },
+  "True": {
+   "n_units": 58,
+   "n_agreed": 40,
+   "accuracy": {
+    "hits": 31,
+    "n": 40,
+    "rate": 0.775
+   },
+   "precision": {
+    "hits": 20,
+    "n": 26,
+    "rate": 0.7692307692307693
+   },
+   "recall": {
+    "hits": 20,
+    "n": 23,
+    "rate": 0.8695652173913043
+   },
+   "jlens_accuracy": {
+    "hits": 31,
+    "n": 40,
+    "rate": 0.775
+   }
+  }
+ },
+ "effects": {
+  "intended": [
+   70,
+   79
+  ],
+  "side": [
+   14,
+   65
+  ],
+  "v8_accuracy": [
+   155,
+   236
+  ],
+  "flips": [
+   102,
+   280
+  ]
+ },
+ "prompt_words": {
+  "country": {
+   "old": 737,
+   "old_version": "umcommit-v1.1",
+   "new": 314
+  },
+  "capital_city": {
+   "old": 673,
+   "old_version": "umcommit-v1.2-capital_city",
+   "new": 314
+  },
+  "holiday": {
+   "old": 659,
+   "old_version": "umcommit-v1.2-holiday",
+   "new": 314
+  }
+ },
+ "judge_system_sha256": {
+  "country": "e1d21e686854e1595819bb492bec6e53d46cf6cf8b3b6aaa770e77b46ca35c1e",
+  "capital_city": "8c8740acca55d7763f37166ee781415a4f9419ee48cd3a5b4a272efc074d8444",
+  "holiday": "d992a17f24e203e50f2a4bbbbe37bf1dbc3e73bcf4f36dceeff23b6ba63c1acd"
+ }
+}

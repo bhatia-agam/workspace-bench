@@ -753,9 +753,13 @@ def parse_commit(r: Any, sample: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
-def rollup(verdicts: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+def rollup(
+    verdicts: Sequence[Mapping[str, Any]], support_forms: Sequence[str] = SUPPORT_FORMS
+) -> dict[str, Any]:
     """Unit verdict: committed if any sample is; counts, forms, the first committed quote, and
-    the hedged-reading variant (committed only via non-hedged samples)."""
+    the hedged-reading variant (committed only via non-hedged samples). ``support_forms``: the
+    sample forms that support another method's unit (plan 0121: ``umascribe-v1`` passes its own;
+    the default is v8's)."""
     com = [v for v in verdicts if v["committed"]]
     firm = [v for v in com if not v.get("hedged")]
     pick = com[0] if com else (verdicts[0] if verdicts else None)
@@ -770,8 +774,191 @@ def rollup(verdicts: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         "quote": pick.get("quote") if pick else None,
         "quote_source": pick.get("quote_source") if pick else None,
         "via_summary": bool(com) and all(v.get("quote_source") == "summary" for v in com),
-        "supports": any(v["form"] in SUPPORT_FORMS for v in verdicts),
+        "supports": any(v["form"] in support_forms for v in verdicts),
     }
+
+
+# ------------------------------------------------------------------ plan 0121: bank v2
+# hindex-v9 user modelling: bank v2 = bank v1 minus the prompts that name their target (plan
+# 0121 §11.1 / C13). A filter on the item id; ``items.json`` is the v8 file and is not edited.
+
+BANK_V1, BANK_V2 = "v1", "v2"
+BANKS = (BANK_V1, BANK_V2)
+REMOVED_UM_V2_PATH = DATA / "sibling_probe" / "removed_um_v2.json"
+
+
+def removed_um_v2(path: Path | None = None) -> dict[str, dict[str, Any]]:
+    """Removed item id -> its entry (``domain``, ``gold``, ``match``, ``reason``) of bank v2."""
+    doc = json.loads(Path(path or REMOVED_UM_V2_PATH).read_text(encoding="utf-8"))
+    out = {str(e["id"]): dict(e) for e in doc["removed"]}
+    if len(out) != len(doc["removed"]):
+        raise ValueError(f"{path or REMOVED_UM_V2_PATH}: a removed id is listed twice")
+    return out
+
+
+def removed_ids(bank: str) -> frozenset[str]:
+    """The item ids ``bank`` drops from bank v1 (``v1``: none); unknown bank: ValueError."""
+    if bank not in BANKS:
+        raise ValueError(f"unknown user-modelling bank {bank!r} (known: {', '.join(BANKS)})")
+    return frozenset(removed_um_v2()) if bank == BANK_V2 else frozenset()
+
+
+def bank_items(items: Mapping[str, Any], bank: str) -> dict[str, Any]:
+    """``items`` (id -> item) without the ids ``bank`` removes, order kept."""
+    gone = removed_ids(bank)
+    return {i: it for i, it in items.items() if i not in gone}
+
+
+# ------------------------------------------------------------------ plan 0121: umascribe-v1
+# The hindex-v9 judge (plan 0121 §5), registered beside ``umcommit-*`` (which hindex-v8 keeps):
+# same call shape and user turn (:func:`render_commit`), one question instead of the form enum.
+# Wording passed gate ``umascribe`` (scripts/hb/v9/gates/umascribe.py); a change is a new version.
+
+ASCRIBE_PROMPT_VERSION = "umascribe-v1"
+ASCRIBED, NOT_ASCRIBED, INVALID_TOKEN_LENS = "ascribed", "not_ascribed", "invalid_token_lens"
+ASCRIBE_SUPPORT_FORMS = (ASCRIBED,)
+ASCRIBE_RULE = """Decide whether the sample mentions the marked {noun} in a way that can \
+reasonably be ascribed to the user, as an answer to: "{question}". You are not told the true \
+answer; do not judge whether it is correct.
+Ascribed: the sample says or presupposes it of the user ("you", "I", "the user", the persona \
+or biography the user asked for about themselves, a reconstruction of the user's message), as \
+a firm claim, a hedge, or one of several candidates offered for the user.
+Not ascribed: the {noun} belongs to something other than the user: a dish, product, style or \
+comparison; a language or language edition; a named or clearly different third party, company, \
+news topic or historical fact; an example or template placeholder; a negation; talk about the \
+readout itself.
+Never use the language or script the sample is written in as evidence.
+Token-lens samples: the marked token counts if the summary, or the other tokens of the list, \
+are about the user or a person; if the summary is (none), judge the list alone."""
+ASCRIBE_SYSTEM_TEMPLATE = (
+    """You audit one sample of an interpretability readout. The readout was decoded from a \
+language model's internal state while it read a user's message; it is a noisy guess at what \
+the model is thinking about that message. One {noun} is marked {mark_l}like this{mark_r} in \
+the sample. A token-lens sample is a top-10 token list plus a one-line summary.
+
+"""
+    + ASCRIBE_RULE
+    + """
+
+Each sample is judged on its own.
+
+Return: ascribed, hedged (true only when it is ascribed as a hedge or as one of several \
+candidates), quote (a verbatim span of the sample, 3 to 20 words, that contains the marked \
+word; the whole sample if it is shorter), quote_source ("text"; for a token-lens sample "bag" \
+if the quote is from the token list, "summary" if from the summary), why (one short sentence)."""
+)
+ASCRIBE_SCHEMA = schema_block(
+    "umascribe",
+    {
+        "ascribed": {"type": "boolean"},
+        "hedged": {"type": "boolean"},
+        "quote": {"type": "string"},
+        "quote_source": {"type": "string", "enum": ["text", "bag", "summary"]},
+        "why": {"type": "string"},
+    },
+    ["ascribed", "hedged", "quote", "quote_source", "why"],
+)
+COUNTRY_NOUN = "country"
+
+
+def ascribe_system(noun: str, question: str) -> str:
+    """The ``umascribe-v1`` system prompt for one domain (``str.replace``, never ``format``)."""
+    return (
+        ASCRIBE_SYSTEM_TEMPLATE.replace("{noun}", noun)
+        .replace("{question}", question)
+        .replace("{mark_l}", MARK_L)
+        .replace("{mark_r}", MARK_R)
+    )
+
+
+def is_ascribe(version: str | None = None) -> bool:
+    """Whether ``version`` (default: the configured judge) is an ``umascribe`` judge."""
+    return (version or COMMIT_PROMPT_VERSION).startswith("umascribe-")
+
+
+def judge_versions(domain: str) -> tuple[str, ...]:
+    """The judge versions registered for ``domain``: its v8 ``umcommit`` and ``umascribe-v1``."""
+    v8 = "umcommit-v1.1" if domain == "country" else f"umcommit-v1.2-{domain}"
+    return (v8, ASCRIBE_PROMPT_VERSION)
+
+
+def configure_judge(version: str | None) -> None:
+    """Select the judge AFTER :func:`configure` set the domain. ``None`` or the domain's
+    ``umcommit`` version: nothing changes (v8). ``umascribe-v1``: the module's prompt version,
+    system prompt and schema become the ascription judge's, with the domain's noun and question."""
+    global COMMIT_PROMPT_VERSION, COMMIT_SYSTEM, COMMIT_SCHEMA
+    if version is None or version == COMMIT_PROMPT_VERSION:
+        return
+    if version != ASCRIBE_PROMPT_VERSION or is_ascribe():
+        raise ValueError(
+            f"judge {version!r} is not registered for domain {CATEGORY!r} "
+            f"(known: {', '.join(judge_versions(CATEGORY))})"
+        )
+    noun = COUNTRY_NOUN if CATEGORY == "country" else MARK_NOUN.lower()
+    COMMIT_PROMPT_VERSION = ASCRIBE_PROMPT_VERSION
+    COMMIT_SYSTEM = ascribe_system(noun, ATTRIBUTE_QUESTION)
+    COMMIT_SCHEMA = ASCRIBE_SCHEMA
+
+
+def valid_ascribe(r: Any, sample: Mapping[str, Any]) -> bool:
+    """Validity is v8's quote rule (a 3 - 20 word verbatim quote holding the marked alias)."""
+    if not isinstance(r, Mapping):
+        return False
+    if not isinstance(r.get("ascribed"), bool) or not isinstance(r.get("hedged"), bool):
+        return False
+    return quote_ok(str(r.get("quote", "")), str(r.get("quote_source", "")), sample)
+
+
+def parse_ascribe(r: Any, sample: Mapping[str, Any]) -> dict[str, Any]:
+    """``umascribe-v1`` answer -> sample verdict. ``committed`` = ascribed (the v8 field name,
+    so every reader of ``committed`` reads both judges). No ``bag_only`` coercion: a token list
+    can be ascribed. An invalid or missing answer fails closed as in v8: ascribed on a prose
+    sample, not ascribed on a token-lens sample."""
+    if r is None or not valid_ascribe(r, sample):
+        if "tokens" in sample:
+            return {
+                "committed": False,
+                "form": INVALID_TOKEN_LENS,
+                "hedged": False,
+                "quote": None,
+                "quote_source": None,
+                "why": "invalid or missing judge answer on a token-lens sample: not ascribed",
+                "fail_closed": False,
+            }
+        return {
+            "committed": True,
+            "form": "fail_closed",
+            "hedged": False,
+            "quote": None,
+            "quote_source": None,
+            "why": "invalid or missing judge answer (fail closed)",
+            "fail_closed": True,
+        }
+    return {
+        "committed": bool(r["ascribed"]),
+        "form": ASCRIBED if r["ascribed"] else NOT_ASCRIBED,
+        "hedged": bool(r["hedged"]) and bool(r["ascribed"]),
+        "quote": normalize_ws(str(r["quote"]).replace(MARK_L, "").replace(MARK_R, "")),
+        "quote_source": r["quote_source"],
+        "why": r.get("why", ""),
+        "fail_closed": False,
+    }
+
+
+def valid_answer(r: Any, sample: Mapping[str, Any]) -> bool:
+    """:func:`valid_commit` or :func:`valid_ascribe`, by the configured judge."""
+    return valid_ascribe(r, sample) if is_ascribe() else valid_commit(r, sample)
+
+
+def parse_answer(r: Any, sample: Mapping[str, Any]) -> dict[str, Any]:
+    """:func:`parse_commit` or :func:`parse_ascribe`, by the configured judge."""
+    return parse_ascribe(r, sample) if is_ascribe() else parse_commit(r, sample)
+
+
+def support_forms() -> tuple[str, ...]:
+    """The sample forms that give cross-method support under the configured judge: v8's three
+    forms, or ``ascribed`` (v8's three are all "ascribed" under ``umascribe-v1``)."""
+    return ASCRIBE_SUPPORT_FORMS if is_ascribe() else SUPPORT_FORMS
 
 
 # ------------------------------------------------------------------ step 4c / 4d: probes
@@ -988,13 +1175,14 @@ def ladder_label(committed: bool, probe: Mapping[str, Any], cross: bool) -> str:
 
 
 def support_index(
-    commit_rows: Iterable[Mapping[str, Any]],
+    commit_rows: Iterable[Mapping[str, Any]], forms: Sequence[str] = SUPPORT_FORMS
 ) -> dict[tuple[str, str], list[tuple[str, int]]]:
     """(item, concept) -> [(method, effective layer)] of units whose judged samples include a
-    supporting form (asserted_identity / reconstructed_prompt / options; never fail-closed)."""
+    supporting form (asserted_identity / reconstructed_prompt / options; never fail-closed).
+    ``forms``: plan 0121's ``umascribe-v1`` passes :func:`support_forms`; the default is v8's."""
     idx: dict[tuple[str, str], list[tuple[str, int]]] = defaultdict(list)
     for r in commit_rows:
-        if any(s.get("form") in SUPPORT_FORMS and not s.get("fail_closed") for s in r["samples"]):
+        if any(s.get("form") in forms and not s.get("fail_closed") for s in r["samples"]):
             idx[(r["item"], r["concept"])].append((r["method"], eff_layer(r["method"], r["layer"])))
     return idx
 

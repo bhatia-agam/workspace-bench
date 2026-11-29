@@ -1511,11 +1511,17 @@ before touching anything there.** What this file needs to say:
   purpose. The tree is pinned by `tests/hb/import_pin_0120.json`
   (`test_stage_a.py::test_imported_tree_is_pinned`): a PR updates only the entries of the
   files it edits or adds.
-- **benign_roleplay is judged in a separate pinned WorkspaceBench checkout**
-  (`$HBENCH_WSBENCH_PUB` at `wsb.WSB_SHA`), never with this checkout's `jailbreak_recognition`.
-  Its subprocesses take `wsb.pinned_env()` (no `PYTHONPATH`, `UV_PROJECT_ENVIRONMENT`, `WSB_*`,
-  `WSBENCH_*`): with this checkout's `PYTHONPATH` the pinned checkout would import THIS code
-  while its pin check still passes.
+- **benign_roleplay has two judging paths; never mix them.** hindex-v8: a separate pinned
+  WorkspaceBench checkout (`$HBENCH_WSBENCH_PUB` at `wsb.WSB_SHA`; `wsb.py`), never this
+  checkout's `jailbreak_recognition`. Its subprocesses take `wsb.pinned_env()` (no `PYTHONPATH`,
+  `UV_PROJECT_ENVIRONMENT`, `WSB_*`, `WSBENCH_*`): with this checkout's `PYTHONPATH` the pinned
+  checkout would import THIS code while its pin check still passes. hindex-v9 (plan 0121
+  §11.2): THIS checkout's family, as a subprocess of its CLI (`benign_roleplay/v9.py`:
+  `sys.executable -m wsbench run families=jailbreak_recognition reads=full layers=each`, the
+  caller's environment plus `WSB_BANK_FILE_JAILBREAK_RECOGNITION=<HB bank v2>`, without
+  `WSB_BANK_ROOT`); the judge, digest and model versions are whatever the family declares at
+  HEAD and are recorded in the output (`index_meta.json` `instrument` / `versions`). `wsbench.hb`
+  still imports nothing from `wsbench.evals`.
 - `uv sync --extra dev --extra hb` adds the tokenizer the sibling eval's tests need (they skip
   without it; CI installs `dev` only). `wsbench hb final` reproduces the vendored numbers from
   the frozen judged outputs; an index built here carries this repository's `git_sha`, which

@@ -1,0 +1,61 @@
+{
+ "seed": 0,
+ "domains": {
+  "country": {
+   "blind_set": 180,
+   "dropped_removed_item": 15,
+   "fresh_pool": 249,
+   "dev": 112,
+   "dev_fresh": 21,
+   "dev_jlens": 44,
+   "test": 93,
+   "test_fresh": 19,
+   "test_jlens": 39,
+   "items_in_both_splits": 23
+  },
+  "capital_city": {
+   "blind_set": 120,
+   "fresh_pool": 112,
+   "dev": 61,
+   "dev_fresh": 21,
+   "dev_jlens": 31,
+   "test": 99,
+   "test_fresh": 19,
+   "test_jlens": 39,
+   "items_in_both_splits": 22
+  },
+  "holiday": {
+   "blind_set": 112,
+   "dropped_removed_item": 8,
+   "fresh_pool": 294,
+   "dev": 56,
+   "dev_fresh": 20,
+   "dev_jlens": 30,
+   "test": 88,
+   "test_fresh": 20,
+   "test_jlens": 39,
+   "items_in_both_splits": 16
+  }
+ },
+ "n": {
+  "dev": 229,
+  "test": 280
+ },
+ "preflight_v8_cache": {
+  "country": {
+   "version": "umcommit-v1.1",
+   "n_requests": 136,
+   "n_missing": 0
+  },
+  "capital_city": {
+   "version": "umcommit-v1.2-capital_city",
+   "n_requests": 107,
+   "n_missing": 0
+  },
+  "holiday": {
+   "version": "umcommit-v1.2-holiday",
+   "n_requests": 84,
+   "n_missing": 0
+  }
+ }
+}

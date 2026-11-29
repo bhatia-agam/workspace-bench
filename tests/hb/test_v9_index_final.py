@@ -207,6 +207,7 @@ def _stamp(roots: Path, *, subs=("main", "story", "am"), joint=True, kind="token
 def _v9(m: dict) -> None:
     m["index_version"] = "hindex-v9"
     m["summarizer_prompt"] = "interp-v2"
+    m["um_judge"] = "umascribe-v1"  # plan 0121 C12 (the fixture rows: index_helpers.stamp_um_v9)
 
 
 def test_v9_manifest_builds_hindex_v9(tmp_path):

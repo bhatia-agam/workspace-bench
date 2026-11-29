@@ -114,6 +114,117 @@ def cmd_index_export(args: argparse.Namespace) -> int:
     return 0
 
 
+# ------------------------------------------------------------------ hindex-v9 (plan 0121 §11.2)
+
+
+def _methods(s: str) -> list[str]:
+    from . import v9
+
+    methods = [m for m in s.split(",") if m]
+    if bad := sorted(set(methods) - set(v9.METHODS)):
+        raise wsb.WsbError(f"unknown methods {bad}; known {list(v9.METHODS)}")
+    return methods
+
+
+def _out_v9(args: argparse.Namespace) -> Path:
+    return Path(args.out).resolve() / "benign_roleplay_v9"
+
+
+def cmd_run_v9(args: argparse.Namespace) -> int:
+    from . import v9
+
+    calls = v9.plan_calls(
+        readouts=Path(args.readouts_root).resolve(),
+        out=_out_v9(args),
+        methods=_methods(args.methods),
+        extra=list(args.wsb_arg),
+    )
+    return v9.run_calls(calls, dry_run=args.dry_run)
+
+
+def cmd_report_v9(args: argparse.Namespace) -> int:
+    from . import v9
+
+    out = _out_v9(args)
+    s = v9.summarize(
+        v9.load_items(),
+        out=out,
+        methods=_methods(args.methods),
+        jlens_health=Path(args.jlens_health) if args.jlens_health else None,
+        accept_unjudged=args.accept_unjudged_as_flagged,
+        allow_undecided=args.allow_undecided,
+    )
+    (out / "summary.json").write_text(json.dumps(s, indent=1) + "\n", encoding="utf-8")
+    (out / "summary.md").write_text(v9.render_md(s), encoding="utf-8")
+    print(v9.render_md(s), end="")
+    print(f"wrote {out / 'summary.json'} and {out / 'summary.md'}")
+    return 0
+
+
+def cmd_index_export_v9(args: argparse.Namespace) -> int:
+    from . import index_export, v9
+
+    meta = index_export.export_v9(Path(args.summary), Path(args.dest), v9.load_items())
+    print(
+        f"[index-export-v9] {meta['n_rows']} rows + {meta['joint']['n_rows']} joint rows, arms "
+        f"{meta['arms']} -> {args.dest}"
+    )
+    return 0
+
+
+def _register_v9(bsub: argparse._SubParsersAction) -> None:  # type: ignore[type-arg]
+    from . import v9
+
+    def common(q: argparse.ArgumentParser) -> None:
+        q.add_argument("--out", required=True, help="a v9 output root (never a hindex-v8 root)")
+        q.add_argument("--methods", default=",".join(v9.METHODS))
+
+    rn = bsub.add_parser(
+        "run-v9",
+        help="plan 0121: judge the bank-v2 prompts with THIS checkout's jailbreak_recognition "
+        "(a subprocess of its CLI; `layers=each` per method)",
+    )
+    common(rn)
+    rn.add_argument(
+        "--readouts-root",
+        required=True,
+        help="<root>/<method>/jailbreak_recognition.jsonl (+ sidecar) for every v2 prompt; "
+        "J-lens = the interp-v2 prose file (scripts/hb/benign_roleplay/jlens_summaries.py)",
+    )
+    rn.add_argument(
+        "--wsb-arg",
+        action="append",
+        default=[],
+        help="repeatable throughput key=value passed to `wsbench run` (concurrency=, rpm=)",
+    )
+    rn.add_argument("--dry-run", action="store_true", help="print the wsbench calls only")
+    rn.set_defaults(fn=_wrap(cmd_run_v9))
+
+    rp = bsub.add_parser("report-v9", help="plan 0121: summary.{json,md} from the v9 results")
+    common(rp)
+    rp.add_argument("--jlens-health", default=None, help="jlens_health.json of the prose files")
+    rp.add_argument(
+        "--accept-unjudged-as-flagged",
+        action="store_true",
+        help="admit results incomplete only through unjudged items (flagged, failed cells)",
+    )
+    rp.add_argument(
+        "--allow-undecided",
+        action="store_true",
+        help="write the summary although more than 5%% of the J-lens `all` units are undecided "
+        "(plan 0121 C6; the export still refuses it)",
+    )
+    rp.set_defaults(fn=_wrap(cmd_report_v9))
+
+    ie = bsub.add_parser(
+        "index-export-v9",
+        help="plan 0121: the v9 summary.json -> index_counts*.jsonl + index_meta*.json",
+    )
+    ie.add_argument("--summary", required=True)
+    ie.add_argument("--dest", required=True)
+    ie.set_defaults(fn=_wrap(cmd_index_export_v9))
+
+
 def _wrap(fn):  # type: ignore[no-untyped-def]
     def inner(args: argparse.Namespace) -> int:
         try:
@@ -186,3 +297,4 @@ def register(sub: argparse._SubParsersAction) -> None:  # type: ignore[type-arg]
         "hindex-v8 joint rows; layer 'all')",
     )
     ie.set_defaults(fn=_wrap(cmd_index_export))
+    _register_v9(bsub)
