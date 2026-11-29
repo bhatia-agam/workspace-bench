@@ -1045,6 +1045,24 @@ is v8 (`tests/hb/test_v9_um.py` pins the source of every v8 function it relies o
   is unchanged; the v9 J-lens note is part of `notes_v9`. Test fixtures:
   `index_helpers.stamp_or_v9` also stamps the user-modelling root beside the overrefusal one
   (`stamp_um_v9`), so every v9 test fixture is a v9 root.
+- **Stamps bound to what made them** (review fixes). Under `--bank v2` the judge stage writes
+  its version into every `commit.jsonl` row (`judge`), and `label` exits when a row's version
+  is missing or is not the configured judge (a v8 `commit.jsonl` has no such key). `label`
+  also writes `label/v9_health.json` beside the rows (`index.UM_HEALTH_V9`): the J-lens
+  summariser of the run and, per token-lens method, `n_samples` / `n_invalid_token_lens`
+  (answers without a valid quote count as NOT ascribed under `umascribe-v1`, so the rows
+  cannot show them; the same counts are `n_invalid_token_lens` in `label/summary.json`).
+  `index.um_health_problem_v9` (called by `um_scan_v9` after a file's rows and by
+  `final.check_v9_um`; `final.stage_sources` stages the sidecar for a v9 manifest) refuses a
+  domain whose sidecar is missing, names another domain, records a summariser other than
+  `interp-v2`, or counts more than 1% invalid token-lens samples for a method: re-run `judge`
+  (it re-asks cached failures), then `label`. The sidecar is not hashed in the manifest and
+  holds no hash of the rows. Fixtures: `index_helpers.write_um_health_v9` / `stamp_um_v9`.
+- **A token list judged with `SUMMARY: (none)` is no cross-method support** (plan 0121 §10):
+  `parse_ascribe` marks such a verdict `summary_none: true` (`um_ladder.summary_none(sample)`:
+  a token-lens sample without summary text, whatever the reason), and `support_index` /
+  `rollup["supports"]` skip it. The unit itself can still be ascribed and scored, and can be
+  supported BY another method. No `umcommit` verdict carries the mark.
 - **The v9 run** (API only, about 15k judge calls): `/root/tmp/hb-v9/um/run_um_v9.sh` (inputs
   copied once to `/root/tmp/hb-v9/um-in`: `src/` = a `--src-root` with the bank and the four
   readout sets, `um/` = the stored v8 mentions, caches, probe fits and scores).

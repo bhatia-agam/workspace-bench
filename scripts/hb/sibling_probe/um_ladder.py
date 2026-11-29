@@ -21,6 +21,10 @@ target (``removed_um_v2.json``) from mentions / todo / judge / label, summarises
 with ``interp-v2`` (cache ``jlens_summ_interp-v2.jsonl``; a junk summary is shown as ``(none)``)
 and stamps every ``units_labeled.jsonl`` row with ``bank`` and ``judge``; ``--judge
 umascribe-v1`` selects the v9 judge. Bank v2 never refits concepts, probes or distractors.
+Under ``--bank v2`` the judge stage also records its version in every ``commit.jsonl`` row and
+``label`` refuses a ``commit.jsonl`` of another (or no) judge version; ``label`` writes
+``label/v9_health.json`` (the J-lens summariser and, per token-lens method, the samples without a
+valid judge answer), which the hindex-v9 reader requires.
 """
 
 import argparse
@@ -476,6 +480,8 @@ def cmd_judge(a: argparse.Namespace) -> None:
                 "samples": vs,
             }
         )
+    if BANK != U.BANK_V1:  # plan 0121: the judge that made these verdicts (`label` checks it)
+        out = [{**r, "judge": U.COMMIT_PROMPT_VERSION} for r in out]
     name = "commit.jsonl" if a.ids is None else f"commit_{a.ids.stem}.jsonl"
     write_jsonl(OUT / name, out)
     c = Counter((r["method"], r["committed"]) for r in out)
@@ -1090,6 +1096,13 @@ def cmd_label(a: argparse.Namespace) -> None:
                 f"{OUT / 'commit.jsonl'} holds units of items outside bank {BANK} "
                 f"({', '.join(stray[:5])}): run `mentions` and `judge` with --bank {BANK}"
             )
+        # the `judge` stamp of the labelled rows must be the judge that made the verdicts
+        if other := sorted({str(r.get("judge")) for r in commits} - {U.COMMIT_PROMPT_VERSION}):
+            sys.exit(
+                f"{OUT / 'commit.jsonl'} was not judged by {U.COMMIT_PROMPT_VERSION} (its rows "
+                f"record judge {', '.join(other)}): run `judge` with --bank {BANK} --judge "
+                f"{U.COMMIT_PROMPT_VERSION} first, or label with the judge that made it"
+            )
     sidx = U.support_index(commits, U.support_forms())
     mentioned = {(u["item"], u["eff_layer"], u["pos"], u["concept"]) for u in units.values()}
     men_item = defaultdict(set)
@@ -1307,11 +1320,51 @@ def cmd_label(a: argparse.Namespace) -> None:
             "summarizer": SUMMARIZER,
         }
         summary["scored_in_distractor_set"] = distractor_overlap(rows, dist)
+        health = v9_health(units, commits)
+        summary["n_invalid_token_lens"] = health["token_lens"]
+        (LABEL_DIR / V9_HEALTH).write_text(json.dumps(health, indent=1) + "\n")
+        print("token-lens samples without a valid judge answer (counted as not ascribed):")
+        print(json.dumps(health["token_lens"], indent=1))
         print("scored units whose concept is in the item's distractor set (C11):")
         print(json.dumps(summary["scored_in_distractor_set"], indent=1))
     (LABEL_DIR / "summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False))
     write_jsonl(LABEL_DIR / "matched_null.jsonl", matched)
     print(json.dumps(summary["headline"], indent=1))
+
+
+V9_HEALTH = "v9_health.json"  # = wsbench.hb.index.UM_HEALTH_V9, beside units_labeled.jsonl
+
+
+def v9_health(units: dict[str, dict[str, Any]], commits: list[dict[str, Any]]) -> dict[str, Any]:
+    """Plan 0121 (hindex-v9): what the index reader checks beside a domain's labelled rows.
+    ``summarizer`` = the J-lens summariser of this run; ``token_lens`` = per method with
+    token-lens samples, how many were judged and how many had no valid judge answer
+    (``invalid_token_lens``: counted as not ascribed under ``umascribe-v1``, so they are silent
+    in the rates). Written by ``label --bank v2`` only."""
+    n: Counter[str] = Counter()
+    bad: Counter[str] = Counter()
+    for r in commits:
+        tok = {smp["si"] for smp in units[r["uid"]]["samples"] if "tokens" in smp}
+        for v in r["samples"]:
+            if v["si"] in tok:
+                n[r["method"]] += 1
+                bad[r["method"]] += v.get("form") == U.INVALID_TOKEN_LENS
+    return {
+        "schema": "um-v9-health-1",
+        "domain": U.CATEGORY,
+        "bank": BANK,
+        "judge": U.COMMIT_PROMPT_VERSION,
+        "summarizer": SUMMARIZER,
+        "token_lens": {
+            m: {
+                "n_samples": n[m],
+                "n_invalid_token_lens": bad[m],
+                "share": _rate(bad[m], n[m]),
+            }
+            for m in U.METHODS
+            if n[m]
+        },
+    }
 
 
 def distractor_overlap(

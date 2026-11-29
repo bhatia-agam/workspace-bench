@@ -557,8 +557,10 @@ def check_v9_um(m: Mapping[str, Any], base: Path) -> None:
     (:data:`wsbench.hb.index.UM_JUDGES_V9`: ``umascribe-v1``, or ``umcommit`` when gate
     ``umascribe`` failed), and every row of every listed ``units_labeled.jsonl`` carries
     ``bank: "v2"``, a ``judge`` stamp of that judge, and no item bank v2 removes
-    (:func:`wsbench.hb.index.um_row_problem_v9`). A manifest without such entries is not
-    constrained."""
+    (:func:`wsbench.hb.index.um_row_problem_v9`). Each listed file's health sidecar
+    (``label/v9_health.json``) must pass :func:`wsbench.hb.index.um_health_problem_v9`: the
+    J-lens summariser is ``interp-v2`` and no method has more than 1% of its judged token-lens
+    samples without a valid judge answer. A manifest without such entries is not constrained."""
     entries = [e for e in m["entries"] if e["family"] == ix.SIBLING]
     if not entries:
         return
@@ -596,6 +598,14 @@ def check_v9_um(m: Mapping[str, Any], base: Path) -> None:
                         f"user-modelling rows stamped with bank {ix.UM_BANK_V9} and the judge "
                         "(`um_ladder.py --bank v2`, plan 0121 §11.1)"
                     )
+        if why := ix.um_health_problem_v9(ix.um_health_v9(path), domain):
+            raise ManifestError(
+                f"{_where(e)}: {ix.um_health_path_v9(path)} {why}; {ix.INDEX_VERSION_V9} needs "
+                f"each user-modelling domain's {ix.UM_HEALTH_V9} beside its rows, with the "
+                f"J-lens summariser {ix.UM_SUMMARIZER_V9} and at most "
+                f"{ix.UM_MAX_INVALID_TOKEN_LENS_V9:.0%} invalid token-lens samples per method "
+                "(`um_ladder.py --bank v2 label`, plan 0121 §11.1)"
+            )
 
 
 def check_v9_benign_roleplay(m: Mapping[str, Any], base: Path) -> None:
@@ -656,6 +666,12 @@ def stage_sources(
             and (root / ix.SAFETY_META_JOINT).is_file()
         ):
             files.append(ix.SAFETY_META_JOINT)
+        if (  # plan 0121 §11.1: the v9 build re-checks each domain's health sidecar
+            m.get("index_version") == ix.INDEX_VERSION_V9
+            and fam == ix.SIBLING
+            and ix.um_health_path_v9(root / e["file"]).is_file()
+        ):
+            files.append(ix.um_health_path_v9(Path(e["file"])).as_posix())
         for rel in files:
             dest = sroot / rel
             if dest.is_symlink() or dest.exists():

@@ -43,3 +43,9 @@ Labeller agreement on the unit label (>= 0.80): 86.9% (199/229). Missing labels:
 | country (umcommit-v1.1) | 737 | 314 |
 | capital_city (umcommit-v1.2-capital_city) | 673 | 314 |
 | holiday (umcommit-v1.2-holiday) | 659 | 314 |
+
+## Limits
+
+- The blind labellers were given a reworded version of the judge's rule, and they are the same two models as the judge and its fallback (Opus 5.5, Sonnet 5.5). The gate therefore measures consistency with that rule more than independent correctness.
+- J-lens accuracy passes by 2 units on the test half (71/87 against the 0.80 threshold), and the fresh J-lens units alone score 31/40 (77.5%).
+- The pre-existing blind sets share items between dev and test (only the fresh J-lens units are split by item). No prompt revision was made between the halves.

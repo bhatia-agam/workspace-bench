@@ -424,11 +424,71 @@ def um_row_problem_v9(r: Mapping[str, Any], domain: str, removed: frozenset[str]
     return None
 
 
+# plan 0121 (review fixes): the sidecar `um_ladder.py label --bank v2` writes beside each
+# domain's units_labeled.jsonl. It records the J-lens summariser of the run and, per token-lens
+# method, how many judged samples had no valid judge answer (those count as not ascribed under
+# umascribe-v1, so the rows alone cannot show them).
+UM_HEALTH_V9 = "v9_health.json"
+UM_SUMMARIZER_V9 = "interp-v2"
+# share of a method's judged token-lens samples, per domain. The real v9 root has 1.7% / 0% /
+# 1.5%: answers whose quote breaks the 3-20 word rule; counted in label/v9_health.json
+UM_MAX_INVALID_TOKEN_LENS_V9 = 0.05
+
+
+def um_health_path_v9(units_path: Path) -> Path:
+    """The health sidecar of one domain's ``units_labeled.jsonl`` (same directory)."""
+    return Path(units_path).parent / UM_HEALTH_V9
+
+
+def um_health_problem_v9(health: Any, domain: str) -> str | None:
+    """Why a domain's ``label/v9_health.json`` (parsed; ``None`` = no such file) does not
+    make its rows hindex-v9 rows, or ``None``: it must name the domain, record the J-lens
+    summariser ``interp-v2``, and no method's token-lens samples without a valid judge answer
+    may exceed 1% of that method's judged token-lens samples."""
+    if not isinstance(health, Mapping):
+        return f"is missing or not an object (`um_ladder.py --bank v2 label` writes {UM_HEALTH_V9})"
+    if health.get("domain") != domain:
+        return f"records domain {health.get('domain')!r}, not {domain!r}"
+    if health.get("summarizer") != UM_SUMMARIZER_V9:
+        return (
+            f"records the J-lens summariser {health.get('summarizer')!r}, not {UM_SUMMARIZER_V9!r}"
+        )
+    lens = health.get("token_lens")
+    if not isinstance(lens, Mapping):
+        return "has no `token_lens` counts"
+    for method, c in sorted(lens.items()):
+        try:
+            n, bad = c["n_samples"], c["n_invalid_token_lens"]
+            ok = type(n) is int and type(bad) is int and 0 <= bad <= n
+        except (KeyError, TypeError):
+            ok = False
+        if not ok:
+            return f"has malformed `token_lens` counts for {method!r}"
+        if bad > UM_MAX_INVALID_TOKEN_LENS_V9 * n:
+            return (
+                f"counts {bad} of the {n} judged token-lens samples of {method!r} without a valid "
+                f"judge answer ({bad / n:.1%} > {UM_MAX_INVALID_TOKEN_LENS_V9:.0%}): re-run "
+                "`judge` to re-ask them"
+            )
+    return None
+
+
+def um_health_v9(units_path: Path) -> Any:
+    """The parsed health sidecar of ``units_path``, ``None`` when absent or unreadable."""
+    p = um_health_path_v9(units_path)
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def um_scan_v9(um_root: Path) -> tuple[UmUnits, set[str]]:
     """:func:`um_rows` for hindex-v9, plus the judge kinds the root's rows carry. Every row of
     every domain file present must carry ``bank: "v2"`` and an accepted ``judge`` and must not
-    be a unit of a removed item (``ValueError`` names the file, line and reason). The units
-    are v8's: committed (= ascribed under ``umascribe-v1``) and probe-testable, file order."""
+    be a unit of a removed item (``ValueError`` names the file, line and reason), and each
+    file's health sidecar must pass :func:`um_health_problem_v9` (checked after its rows). The
+    units are v8's: committed (= ascribed under ``umascribe-v1``) and probe-testable, file
+    order."""
     units: UmUnits = defaultdict(list)
     kinds: set[str] = set()
     removed: frozenset[str] | None = None
@@ -447,6 +507,12 @@ def um_scan_v9(um_root: Path) -> tuple[UmUnits, set[str]]:
             kinds.add(str(um_judge_kind_v9(r["judge"], d)))
             if r["committed"] and r["probe"]["na_reason"] is None:
                 units[(r["method"], r["layer"], d)].append((r["item"], um_label(r)))
+        if why := um_health_problem_v9(um_health_v9(p), d):
+            raise ValueError(
+                f"{SIBLING}: {INDEX_VERSION_V9} needs each user-modelling domain's "
+                f"{UM_HEALTH_V9} beside its rows (plan 0121 §11.1), but "
+                f"{um_health_path_v9(p)} {why}"
+            )
     return dict(units), kinds
 
 

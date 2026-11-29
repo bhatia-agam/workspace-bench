@@ -20,7 +20,7 @@ from wsbench.hb import index as ix
 from wsbench.hb.cache import Cache
 from wsbench.hb.evals.sibling_probe import um_ladder as U
 
-from .index_helpers import stamp_um_v9
+from .index_helpers import stamp_um_v9, write_um_health_v9
 from .test_final import _main, _manifest
 from .test_index_v8 import LAYERS, _w, v8_sources
 
@@ -406,13 +406,31 @@ def _answer(drv: Any, smp: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _run(drv: Any, src: Path, out: Path, bank: str, judge: str | None) -> list[dict[str, Any]]:
-    """mentions -> judge (answers pre-filled in the cache: no call) -> label, as `main` does."""
+def _run(
+    drv: Any,
+    src: Path,
+    out: Path,
+    bank: str,
+    judge: str | None,
+    summaries: bool = True,
+    summarizer: str | None = None,
+) -> list[dict[str, Any]]:
+    """mentions -> judge (answers pre-filled in the cache: no call) -> label, as `main` does.
+    On bank v2 every J-lens cell gets a cached ``interp-v2`` summary first (as the real chain's
+    ``summarize`` stage leaves it); ``summaries=False`` leaves the cache empty, so the judge is
+    shown ``SUMMARY: (none)`` (plan 0121 §10: such an ascription is no cross-method support)."""
     drv.set_out(out)
     drv.setup_domain("country")
-    drv.set_bank(bank, judge, None)
+    drv.set_bank(bank, judge, summarizer)
     _probes(out, drv)
     a = argparse.Namespace(src_root=src, ids=None, dry_run=False, rpm=1.0, concurrency=1)
+    if summaries and isinstance(drv.summaries(src), drv.SummariesV2):
+        summ = drv.summaries(src, readonly=False)
+        for row in drv.readout_rows(src, "jlens", drv.country_items(src)):
+            key, _user, fp = summ.request(row)
+            text = {"junk": False, "interpretation": "A person and where they were born."}
+            summ.new.put(key, fp, {"result": text, "meta": {}})
+        summ.new.close()
     drv.cmd_mentions(a)
     items = drv.country_items(src)
     fm = drv.U.FastMatcher(drv.U.load_lexicon())
@@ -572,6 +590,7 @@ def _um_root(tmp: Path, rows: dict[str, list[dict[str, Any]]]) -> Path:
     for d, p in ix.um_paths(tmp).items():
         if d in rows:
             _w(p, rows[d])
+            write_um_health_v9(p, d)
     return tmp
 
 
@@ -752,3 +771,248 @@ def test_final_v9_accepts_the_umcommit_fallback_and_v8_is_unchanged(_grid, tmp_p
         assert "um_judge" not in built["manifest"]
         out[name] = {k: v for k, v in built.items() if k not in ("manifest", "sources", "safety")}
     assert out["plain"] == out["stamped"]
+
+
+# ---------------------------------------------------------------- plan 0121 review fixes
+# (1) the judge stamp is bound to the verdicts, (2) invalid token-lens answers are counted and
+# capped, (3) the J-lens summariser is stamped and required, (4) §10: a token list judged with
+# SUMMARY: (none) is no cross-method support.
+
+
+def _label_args(src: Path) -> argparse.Namespace:
+    return argparse.Namespace(src_root=src, ids=None, dry_run=False, rpm=1.0, concurrency=1)
+
+
+def test_judge_version_is_written_to_commit_rows_and_label_refuses_another(drv, tmp_path) -> None:
+    src = _world(tmp_path)
+    _run(drv, src, tmp_path / "v1", "v1", None)
+    v1 = [json.loads(x) for x in (tmp_path / "v1" / "commit.jsonl").read_text().splitlines()]
+    assert v1 and not any("judge" in r for r in v1)  # v8 files carry no stamp
+    assert not (tmp_path / "v1" / "label" / "v9_health.json").exists()
+    drv2 = _fresh_driver()
+    out = tmp_path / "v2"
+    _run(drv2, src, out, "v2", "umascribe-v1")
+    p = out / "commit.jsonl"
+    rows = [json.loads(x) for x in p.read_text().splitlines()]
+    assert rows and {r["judge"] for r in rows} == {"umascribe-v1"}
+    labelled = (out / "label" / "units_labeled.jsonl").read_text()
+    # a commit file without the version, or of another judge, is never labelled as this judge
+    for bad, shown in (
+        ([{k: v for k, v in r.items() if k != "judge"} for r in rows], "None"),
+        ([{**r, "judge": "umcommit-v1.1"} for r in rows], "umcommit-v1.1"),
+        ([rows[0], *({**r, "judge": "umascribe-v0"} for r in rows[1:])], "umascribe-v0"),
+    ):
+        _w(p, bad)
+        with pytest.raises(SystemExit, match="was not judged by umascribe-v1") as e:
+            drv2.cmd_label(_label_args(src))
+        assert shown in str(e.value)
+        assert (out / "label" / "units_labeled.jsonl").read_text() == labelled  # nothing written
+    # the umcommit fallback on bank v2 is stamped with ITS version and refuses umascribe verdicts
+    drv3 = _fresh_driver()
+    _run(drv3, src, tmp_path / "v2c", "v2", None)
+    rows_c = (tmp_path / "v2c" / "commit.jsonl").read_text().splitlines()
+    assert {json.loads(x)["judge"] for x in rows_c} == {"umcommit-v1.1"}
+    _w(tmp_path / "v2c" / "commit.jsonl", rows)
+    with pytest.raises(SystemExit, match=r"was not judged by umcommit-v1\.1"):
+        drv3.cmd_label(_label_args(src))
+
+
+def test_invalid_token_lens_samples_are_counted_and_capped(drv, tmp_path) -> None:
+    src = _world(tmp_path)
+    out = tmp_path / "v2"
+    _run(drv, src, out, "v2", "umascribe-v1")
+    summ = json.loads((out / "label" / "summary.json").read_text())
+    want = {"jlens": {"n_samples": 1, "n_invalid_token_lens": 0, "share": 0.0}}
+    assert summ["n_invalid_token_lens"] == want  # prose methods have no token-lens sample
+    health = json.loads((out / "label" / "v9_health.json").read_text())
+    assert health == {
+        "schema": "um-v9-health-1",
+        "domain": "country",
+        "bank": "v2",
+        "judge": "umascribe-v1",
+        "summarizer": "interp-v2",
+        "token_lens": want,
+    }
+    assert ix.um_rows_v9(out)
+    # a J-lens sample whose judge answer is missing: not ascribed, and now counted
+    drv2 = _fresh_driver()
+    out2 = tmp_path / "v2b"
+    drv2.set_out(out2)
+    drv2.setup_domain("country")
+    drv2.set_bank("v2", "umascribe-v1", None)
+    _probes(out2, drv2)
+    a = _label_args(src)
+    drv2.cmd_mentions(a)
+    items = drv2.country_items(src)
+    fm = drv2.U.FastMatcher(drv2.U.load_lexicon())
+    cache = Cache(out2 / "cache_umascribe-v1.jsonl")
+    for key, system, user, _u, smp in drv2.commit_requests(drv2.load_units(), items, fm):
+        res = None if "tokens" in smp else _answer(drv2, smp)  # the token-lens call failed
+        cache.put(key, drv2.commit_fp(drv2.MODEL, system, user), {"result": res})
+    cache.close()
+    todo = []
+    orig = drv2._judge
+
+    async def no_call(reqs, *_a, **_k):  # the judge stage would re-ask it: record, never call
+        todo.extend(reqs)
+        return drv2.Usage()
+
+    drv2._judge = no_call
+    try:
+        drv2.cmd_judge(a)
+    finally:
+        drv2._judge = orig
+    assert len(todo) == 1 and "tokens" in todo[0][4]
+    drv2.cmd_label(a)
+    rows = [
+        json.loads(x) for x in (out2 / "label" / "units_labeled.jsonl").read_text().splitlines()
+    ]
+    j = next(r for r in rows if r["method"] == "jlens")
+    assert not j["committed"] and j["forms"] == ["invalid_token_lens"]
+    summ = json.loads((out2 / "label" / "summary.json").read_text())
+    assert summ["n_invalid_token_lens"] == {
+        "jlens": {"n_samples": 1, "n_invalid_token_lens": 1, "share": 1.0}
+    }
+    with pytest.raises(ValueError, match="without a valid judge answer") as e:
+        ix.um_rows_v9(out2)
+    assert "1 of the 1 judged" in str(e.value) and "v9_health.json" in str(e.value)
+    assert ix.um_rows(out2)  # the v8 reader reads none of it
+
+
+def test_um_health_problem_v9_rules(tmp_path) -> None:
+    def h(n: int, bad: int, **over: Any) -> dict[str, Any]:
+        lens = {"jlens": {"n_samples": n, "n_invalid_token_lens": bad}}
+        return {"domain": "holiday", "summarizer": "interp-v2", "token_lens": lens, **over}
+
+    assert ix.UM_MAX_INVALID_TOKEN_LENS_V9 == 0.05 and ix.UM_SUMMARIZER_V9 == "interp-v2"
+    assert ix.um_health_problem_v9(h(200, 10), "holiday") is None  # exactly 5% passes
+    assert ix.um_health_problem_v9(h(0, 0), "holiday") is None
+    assert ix.um_health_problem_v9(h(5, 0, token_lens={}), "holiday") is None
+    assert "11 of the 200" in ix.um_health_problem_v9(h(200, 11), "holiday")
+    assert "5 of the 99" in ix.um_health_problem_v9(h(99, 5), "holiday")
+    assert "missing" in ix.um_health_problem_v9(None, "holiday")
+    assert "records domain 'holiday'" in ix.um_health_problem_v9(h(1, 0), "country")
+    for summ in ("interp-v1", None):
+        why = ix.um_health_problem_v9(h(1, 0, summarizer=summ), "holiday")
+        assert f"summariser {summ!r}, not 'interp-v2'" in why
+    assert "no `token_lens`" in ix.um_health_problem_v9(h(1, 0, token_lens=None), "holiday")
+    for lens in ({"jlens": {}}, {"jlens": {"n_samples": 1, "n_invalid_token_lens": 2}}, {"j": 3}):
+        assert "malformed" in ix.um_health_problem_v9(h(1, 0, token_lens=lens), "holiday")
+    # the reader: a root without the sidecar, or with a bad one, is refused after its rows pass
+    good = {d: [_unit(f"{d}{k}") for k in range(3)] for d in ix.UM_DOMAINS}
+    root = _um_root(tmp_path / "r", good)
+    assert ix.um_rows_v9(root)
+    p = ix.um_paths(root)["capital_city"]
+    side = ix.um_health_path_v9(p)
+    assert side.name == "v9_health.json" and side.parent == p.parent
+    side.unlink()
+    with pytest.raises(ValueError, match=r"v9_health\.json is missing"):
+        ix.um_rows_v9(root)
+    write_um_health_v9(p, "capital_city", summarizer="interp-v1")
+    with pytest.raises(ValueError, match="summariser 'interp-v1', not 'interp-v2'"):
+        ix.um_judge_v9([root])
+    lens = {"jlens": {"n_samples": 100, "n_invalid_token_lens": 6}}
+    write_um_health_v9(p, "capital_city", token_lens=lens)
+    with pytest.raises(ValueError, match="6 of the 100 judged token-lens samples of 'jlens'"):
+        ix.um_rows_v9(root)
+    assert ix.um_rows(root)
+
+
+def test_interp_v1_summaries_on_bank_v2_do_not_pass_the_v9_checks(drv, tmp_path) -> None:
+    src = _world(tmp_path)
+    out = tmp_path / "v2"
+    _run(drv, src, out, "v2", "umascribe-v1", summarizer="interp-v1")
+    assert drv.SUMMARIZER == "interp-v1" and isinstance(drv.summaries(src), drv.Summaries)
+    rows = [json.loads(x) for x in (out / "label" / "units_labeled.jsonl").read_text().splitlines()]
+    assert {(r["bank"], r["judge"]) for r in rows} == {("v2", "umascribe-v1")}  # rows look v9
+    assert json.loads((out / "label" / "v9_health.json").read_text())["summarizer"] == "interp-v1"
+    with pytest.raises(ValueError, match="summariser 'interp-v1', not 'interp-v2'"):
+        ix.um_rows_v9(out)
+    with pytest.raises(ValueError, match="summariser 'interp-v1', not 'interp-v2'"):
+        ix.um_judge_v9([out])
+
+
+def test_summary_none_ascription_is_no_cross_method_support(lib, drv, tmp_path) -> None:
+    lib.configure_judge("umascribe-v1")
+    hit = _tok_hit()
+    toks = [" Japan", " user", " born", " citizen"]
+    ans = _ans(True, "Japan | user | born", "bag")
+    none = {"si": 0, "tokens": toks, "summary": None, "summary_status": "junk", "hits": [hit]}
+    with_summary = {**none, "summary": "A person and their home.", "summary_status": "ok"}
+    assert lib.summary_none(none) and lib.summary_none({**none, "summary": ""})
+    assert not lib.summary_none(with_summary) and not lib.summary_none(_prose())
+    v_none, v_summ = lib.parse_answer(ans, none), lib.parse_answer(ans, with_summary)
+    assert v_none["committed"] and v_none["form"] == "ascribed" and v_none["summary_none"] is True
+    assert v_summ["committed"] and "summary_none" not in v_summ
+    assert lib.parse_answer(None, none)["summary_none"] is True  # invalid: marked too
+    v_prose = lib.parse_answer(_ans(True, "probably from Japan or Korea"), _prose())
+    assert "summary_none" not in v_prose
+    forms = lib.support_forms()
+    assert lib.rollup([v_none], forms)["committed"] and not lib.rollup([v_none], forms)["supports"]
+    assert lib.rollup([v_none, v_summ], forms)["supports"]  # another sample still supports
+
+    def unit(method: str, samples: list[dict]) -> dict:
+        return {"item": "i", "concept": "japan", "method": method, "layer": 44, "samples": samples}
+
+    idx = lib.support_index([unit("jlens", [v_none]), unit("s3d", [v_prose])], forms)
+    assert idx[("i", "japan")] == [("s3d", 44)]  # the list judged alone supports nothing
+    probe = {"item": "i", "concept": "japan", "method": "mlnla-rl600", "layer": 44}
+    assert lib.cross_support(probe, idx) == ["s3d"]
+    idx = lib.support_index([unit("jlens", [v_summ])], forms)
+    assert lib.cross_support(probe, idx) == ["jlens"]
+    # the J-lens unit itself can still be supported BY a prose method
+    idx = lib.support_index([unit("jlens", [v_none]), unit("s3d", [v_prose])], forms)
+    assert lib.cross_support({**probe, "method": "jlens"}, idx) == ["s3d"]
+    # v8: no umcommit verdict carries the mark, and a v8-form sample supports as before
+    v8 = {"committed": True, "form": "asserted_identity", "hedged": False, "fail_closed": False}
+    assert lib.support_index([unit("jlens", [v8])]) == {("i", "japan"): [("jlens", 44)]}
+    importlib.reload(U)
+    assert "summary_none" not in U.parse_answer(None, none)
+    # the driver, end to end: without a summary the J-lens unit is ascribed but gives s3d no
+    # support; with one (the `_run` default) it does
+    src = _world(tmp_path)
+    rows = _run(drv, src, tmp_path / "none", "v2", "umascribe-v1", summaries=False)
+    j = next(r for r in rows if r["method"] == "jlens")
+    s = next(r for r in rows if r["method"] == "s3d" and r["item"] == ITEMS[1])
+    assert j["committed"] and j["forms"] == ["ascribed"] and j["cross"] == ["s3d"]
+    assert s["cross"] == [] and s["cross_any_layer"] == []
+    commit = (tmp_path / "none" / "commit.jsonl").read_text().splitlines()
+    jc = next(r for r in map(json.loads, commit) if r["method"] == "jlens")
+    assert jc["samples"][0]["summary_none"] is True and jc["supports"] is False
+    drv2 = _fresh_driver()
+    rows = _run(drv2, src, tmp_path / "summ", "v2", "umascribe-v1")
+    s = next(r for r in rows if r["method"] == "s3d" and r["item"] == ITEMS[1])
+    assert s["cross"] == ["jlens"]
+
+
+def test_final_v9_checks_the_um_health_sidecar(_grid, tmp_path, capsys) -> None:
+    def health(**over: Any):
+        def extra(roots: Path) -> None:
+            p = ix.um_paths(roots / "um")["holiday"]
+            if over.get("drop"):
+                ix.um_health_path_v9(p).unlink()
+            else:
+                write_um_health_v9(p, "holiday", **over)
+
+        return extra
+
+    lens = {"jlens": {"n_samples": 300, "n_invalid_token_lens": 16}}
+    cases = {
+        "v9_health.json is missing": health(drop=True),
+        "summariser 'interp-v1', not 'interp-v2'": health(summarizer="interp-v1"),
+        "16 of the 300 judged token-lens samples of 'jlens'": health(token_lens=lens),
+    }
+    for k, (want, extra) in enumerate(cases.items()):
+        d = tmp_path / f"bad{k}"
+        assert _main(d, _manifest(d, mutate=_v9m(), prep=_prep(extra=extra))) == 2, want
+        assert want in capsys.readouterr().err
+    ok = {"jlens": {"n_samples": 300, "n_invalid_token_lens": 15}}
+    d = tmp_path / "ok"
+    assert _main(d, _manifest(d, mutate=_v9m(), prep=_prep(extra=health(token_lens=ok)))) == 0
+    # the staged build re-checks the sidecar (it is staged beside the rows)
+    m = json.loads(_manifest(tmp_path / "st", mutate=_v9m(), prep=_prep()).read_text())
+    sources, _back = final.stage_sources(m, tmp_path / "st", tmp_path / "stage")
+    for root in sources[ix.SIBLING]:
+        for d, p in ix.um_paths(root).items():
+            assert p.exists() and ix.um_health_path_v9(p).exists(), d
+    assert ix.um_judge_v9(sources[ix.SIBLING]) == "umascribe-v1"

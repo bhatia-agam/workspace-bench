@@ -110,12 +110,32 @@ def stamp_br_v9(root: Path, **over: Any) -> Path:
     return root
 
 
+def write_um_health_v9(units_path: Path, domain: str, **over: Any) -> Path:
+    """The ``label/v9_health.json`` `um_ladder.py --bank v2 label` writes beside one domain's
+    rows (plan 0121 review fixes): the J-lens summariser and the token-lens health counts.
+    ``over`` replaces top-level keys (``None`` drops one)."""
+    doc = {
+        "schema": "um-v9-health-1",
+        "domain": domain,
+        "bank": "v2",
+        "judge": "umascribe-v1",
+        "summarizer": "interp-v2",
+        "token_lens": {"jlens": {"n_samples": 200, "n_invalid_token_lens": 0, "share": 0.0}},
+        **over,
+    }
+    p = ix.um_health_path_v9(units_path)
+    p.write_text(json.dumps({k: v for k, v in doc.items() if v is not None}))
+    return p
+
+
 def stamp_um_v9(um_root: Path, judge: str | None = "umascribe-v1", bank: str | None = "v2") -> Path:
     """Stamp every ``units_labeled.jsonl`` row of a fixture root as `um_ladder.py --bank v2`
-    does (``bank``, ``judge``; ``None`` leaves a stamp out). Nothing a v8 build reads changes."""
-    for p in ix.um_paths(um_root).values():
+    does (``bank``, ``judge``; ``None`` leaves a stamp out) and write each domain's health
+    sidecar. Nothing a v8 build reads changes."""
+    for d, p in ix.um_paths(um_root).items():
         if not p.is_file():
             continue
+        write_um_health_v9(p, d)
         rows = [json.loads(x) for x in p.read_text().splitlines() if x.strip()]
         add = {k: v for k, v in (("bank", bank), ("judge", judge)) if v is not None}
         p.write_text("".join(json.dumps({**r, **add}) + "\n" for r in rows))

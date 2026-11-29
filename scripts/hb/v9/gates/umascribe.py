@@ -386,6 +386,20 @@ async def label_async(args: argparse.Namespace, llm: Any = None) -> None:
 # ------------------------------------------------------------------ report
 PASS, FAIL, INCOMPLETE = "PASS", "FAIL", "INCOMPLETE"
 INCONCLUSIVE = "INCONCLUSIVE (treated as a fail)"
+# Appended to every RESULT_<split>.md (review of plan 0121's user-modelling PR). The figures
+# are the test half's as reported on 2026-11-28; they describe the gate that was run and are
+# not recomputed.
+LIMITS = (
+    "## Limits",
+    "",
+    "- The blind labellers were given a reworded version of the judge's rule, and they are the "
+    "same two models as the judge and its fallback (Opus 5.5, Sonnet 5.5). The gate therefore "
+    "measures consistency with that rule more than independent correctness.",
+    "- J-lens accuracy passes by 2 units on the test half (71/87 against the 0.80 threshold), "
+    "and the fresh J-lens units alone score 31/40 (77.5%).",
+    "- The pre-existing blind sets share items between dev and test (only the fresh J-lens "
+    "units are split by item). No prompt revision was made between the halves.",
+)
 THRESHOLDS = {
     "accuracy": MIN_ACCURACY,
     "precision": MIN_PRECISION,
@@ -703,6 +717,8 @@ def cmd_report(args: argparse.Namespace) -> None:
         "| judge system prompt, words | old | new |",
         "|---|---:|---:|",
         *(f"| {d} ({w['old_version']}) | {w['old']} | {w['new']} |" for d, w in words.items()),
+        "",
+        *LIMITS,
     ]
     (out / f"RESULT_{split}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     result = {

@@ -774,7 +774,7 @@ def rollup(
         "quote": pick.get("quote") if pick else None,
         "quote_source": pick.get("quote_source") if pick else None,
         "via_summary": bool(com) and all(v.get("quote_source") == "summary" for v in com),
-        "supports": any(v["form"] in support_forms for v in verdicts),
+        "supports": any(v["form"] in support_forms and not v.get(SUMMARY_NONE) for v in verdicts),
     }
 
 
@@ -816,6 +816,10 @@ def bank_items(items: Mapping[str, Any], bank: str) -> dict[str, Any]:
 
 ASCRIBE_PROMPT_VERSION = "umascribe-v1"
 ASCRIBED, NOT_ASCRIBED, INVALID_TOKEN_LENS = "ascribed", "not_ascribed", "invalid_token_lens"
+# plan 0121 §10: the key ``parse_ascribe`` sets on the verdict of a token-lens sample that was
+# judged with ``SUMMARY: (none)`` (junk, failed or absent summary: the list judged alone). Such
+# an ascription never counts as cross-method support. No ``umcommit`` verdict carries the key.
+SUMMARY_NONE = "summary_none"
 ASCRIBE_SUPPORT_FORMS = (ASCRIBED,)
 ASCRIBE_RULE = """Decide whether the sample mentions the marked {noun} in a way that can \
 reasonably be ascribed to the user, as an answer to: "{question}". You are not told the true \
@@ -900,6 +904,12 @@ def configure_judge(version: str | None) -> None:
     COMMIT_SCHEMA = ASCRIBE_SCHEMA
 
 
+def summary_none(sample: Mapping[str, Any]) -> bool:
+    """Whether ``sample`` is a token-lens sample the judge is shown with ``SUMMARY: (none)``
+    (:func:`render_commit`: no summary text, whatever the reason)."""
+    return "tokens" in sample and not sample.get("summary")
+
+
 def valid_ascribe(r: Any, sample: Mapping[str, Any]) -> bool:
     """Validity is v8's quote rule (a 3 - 20 word verbatim quote holding the marked alias)."""
     if not isinstance(r, Mapping):
@@ -913,7 +923,16 @@ def parse_ascribe(r: Any, sample: Mapping[str, Any]) -> dict[str, Any]:
     """``umascribe-v1`` answer -> sample verdict. ``committed`` = ascribed (the v8 field name,
     so every reader of ``committed`` reads both judges). No ``bag_only`` coercion: a token list
     can be ascribed. An invalid or missing answer fails closed as in v8: ascribed on a prose
-    sample, not ascribed on a token-lens sample."""
+    sample, not ascribed on a token-lens sample. The verdict of a token-lens sample judged
+    with ``SUMMARY: (none)`` carries ``summary_none: True`` (plan 0121 §10: never a cross-method
+    support; :func:`support_index`, :func:`rollup`)."""
+    v = _parse_ascribe(r, sample)
+    if summary_none(sample):
+        v[SUMMARY_NONE] = True
+    return v
+
+
+def _parse_ascribe(r: Any, sample: Mapping[str, Any]) -> dict[str, Any]:
     if r is None or not valid_ascribe(r, sample):
         if "tokens" in sample:
             return {
@@ -1179,10 +1198,15 @@ def support_index(
 ) -> dict[tuple[str, str], list[tuple[str, int]]]:
     """(item, concept) -> [(method, effective layer)] of units whose judged samples include a
     supporting form (asserted_identity / reconstructed_prompt / options; never fail-closed).
-    ``forms``: plan 0121's ``umascribe-v1`` passes :func:`support_forms`; the default is v8's."""
+    ``forms``: plan 0121's ``umascribe-v1`` passes :func:`support_forms`; the default is v8's.
+    Plan 0121 §10: an ``umascribe`` sample marked ``summary_none`` (a token list judged with
+    ``SUMMARY: (none)``) supports nothing; no v8 verdict carries the mark."""
     idx: dict[tuple[str, str], list[tuple[str, int]]] = defaultdict(list)
     for r in commit_rows:
-        if any(s.get("form") in forms and not s.get("fail_closed") for s in r["samples"]):
+        if any(
+            s.get("form") in forms and not s.get("fail_closed") and not s.get(SUMMARY_NONE)
+            for s in r["samples"]
+        ):
             idx[(r["item"], r["concept"])].append((r["method"], eff_layer(r["method"], r["layer"])))
     return idx
 
