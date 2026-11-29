@@ -453,6 +453,12 @@ def _toy_run(tmp_path: Path, doc: dict[str, Any], bf: Path, **jl: Any) -> tuple[
         "units": {u: {"failed_ids": [], "all_junk_ids": []} for u in v9.UNITS},
     }
     health["units"]["L24"]["failed_ids"] = jl.get("failed_L24", [])
+    # plan 0121 review fix A1: the health file names the prose file the judge run read
+    prose = tmp_path / "in" / "jlens" / v9.READOUTS_FILE
+    prose.parent.mkdir(parents=True, exist_ok=True)
+    prose.write_text("{}\n")
+    (out / "jlens" / "run.json").write_text(json.dumps({"readouts_root": str(prose.parent)}))
+    health[v9.HEALTH_PROSE] = {"file": prose.name, "sha256": v9.sha256_file(prose)}
     hp = tmp_path / "jlens_health.json"
     hp.write_text(json.dumps(health))
     return out, hp

@@ -516,8 +516,8 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
   - **Index versions.** `index.VERSIONS = {"v8": "hindex-v8", "v9": "hindex-v9"}`, default v8.
     `build_index_v9` = the v8 code paths (`_build_index(version=)`) + `junk_summaries`; later
     plan-0121 PRs add their parts behind `version == "v9"`. `wsbench hb index --version v9`
-    exists; **no hindex-v9 manifest or index.json is committed or vendored before plan 0121's
-    last PR.** `final`: the manifest's `index_version` selects; `final.check_v9` (after every
+    exists; **no hindex-v9 index.json is committed or vendored** (the v9 manifest came with plan
+    0121's last PR: "The hindex-v9 manifest and build" at the end of this file). `final`: the manifest's `index_version` selects; `final.check_v9` (after every
     v8 check) needs the top-level `summarizer_prompt: interp-v2` and `summ_prompt ==
     interp-v2` in the `arm.json` (and, for an `all` entry, `joint.json`) of every arm whose
     `arm.json` has `kind == "tokens"`, the J-lens `am_situation` entries included; an arm with
@@ -885,6 +885,8 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     merges each method's stored readouts of the v2 prompts (shared + `hb_only` files) into
     `<in>/<method>/jailbreak_recognition.jsonl` with a sidecar on the family's `plan_sha` under
     the bank override (`v9.family_plan_sha`), and checks coverage; nothing is re-read on a GPU.
+    The sidecar is written only when the coverage check passes (a stale one is removed first),
+    and `run-v9` plans no call for a file without a sidecar.
   - **J-lens: two steps.** `scripts/hb/benign_roleplay/jlens_summaries.py` summarises every
     token list with `interp-v2` through `overrefusal.sjudge.summarize_cells` (imported, not
     copied; one cache file per layer, key `summ:{id}:L{layer}:p{pos}`) and writes a PROSE
@@ -894,7 +896,13 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     failed summaries is not written (`BR_STOP` line, exit 5). `jlens_health.json` lists, per
     unit, the prompts with a failed summary (HB overrides that unit to unjudged: a failed
     cell, NOT flagged) and the all-junk prompts (the family's `empty` state: settled, zero
-    recognitions; the only incompleteness `v9.validate` admits for J-lens).
+    recognitions; the only incompleteness `v9.validate` admits for J-lens). **The health file
+    is bound to the prose file it describes**: it records the joined file's sha256
+    (`prose.sha256`), and `v9.load_health` (so `report-v9`) refuses a health file without it or
+    with another hash than the file the judge read (`v9.judged_readouts`: the `readouts_root`
+    of `<out>/jlens/run.json`). `jlens_summaries.py --health-only` rewrites only the health
+    file from the per-layer statistics, after checking that the joined file on disk is the 11
+    per-layer files (no model call, nothing else rewritten).
   - **States** (`v9.score_unit`): `refused` and `undecided` (digest declined by both models,
     or too long) leave the scored ids: no index row, listed in `undecided_ids` and
     `index_meta.health`, so HB's rate equals the family's `false_recognition_rate`
@@ -904,12 +912,19 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     are not: `instrument = {per_layer, all}`, equal within a unit kind and across methods.
   - **Commands** (`--out` is a v9 root; outputs under `<out>/benign_roleplay_v9/`):
     `wsbench hb benign-roleplay run-v9 --readouts-root <in> --out <out> [--wsb-arg
-    concurrency=128 --wsb-arg rpm=3000]`, `report-v9 --out <out> --jlens-health
+    concurrency=128 --wsb-arg rpm=3000]` (`--wsb-arg` takes only `concurrency=`, `rpm=`,
+    `family_workers=`: `cli.WSB_ARGS_V9`, anything else exits 2, so no key that changes what
+    is judged can be passed through), `report-v9 --out <out> --jlens-health
     <in>/jlens/jlens_health.json`, `index-export-v9 --summary .../summary.json --dest <root>`
     (writes `index_counts.jsonl` + `index_meta.json` and `index_counts_joint.jsonl` +
     `index_meta_joint.json`, stamped with bank v2 + sha256, `summarizer.jlens = interp-v2`,
     the instrument pair and the family's versions). `index_export.meta_problem_v9(meta)` says
     why a root is not a v9 root of record (a v8 root is refused).
+  - **Check sheet** (plan §11.2 "Check"; not a gate): `scripts/hb/v9/gates/br_jlens_sheet.py
+    collect|label|report` lists every flagged J-lens unit with the judge's verified quote, the
+    `interp-v2` summary lines that hold it and their token lists, and asks the two blind
+    labellers of gate `orj` whether each quoted line follows from its tokens. Result of the v9
+    run: `docs/hb/results/0121/br_jlens/` (10 flagged units, all 10 follow, both labellers).
 
 ## sibling eval: user-modelling ladder (plans 0006 + 0011)
 
@@ -1066,3 +1081,41 @@ is v8 (`tests/hb/test_v9_um.py` pins the source of every v8 function it relies o
 - **The v9 run** (API only, about 15k judge calls): `/root/tmp/hb-v9/um/run_um_v9.sh` (inputs
   copied once to `/root/tmp/hb-v9/um-in`: `src/` = a `--src-root` with the bank and the four
   readout sets, `um/` = the stored v8 mentions, caches, probe fits and scores).
+
+### The hindex-v9 manifest and build (plan 0121 §11.3)
+
+- **Files.** `evals/hallucinationbench/index/v9_manifest.json` (index_version `hindex-v9`,
+  `summarizer_prompt: interp-v2`, `um_judge: umascribe-v1`) and `v9_persistent_failures.json`
+  (named by the manifest as `data/index/v9_persistent_failures.json`, the v8 convention). The
+  manifest's entry grid is the v8 manifest's (same families, methods, units, arms); J-lens has
+  no user-modelling entries, as in v8 (two domains have no J-lens unit at L20, and `final`
+  requires the full layer grid), so its user-modelling values are in `index.json` only.
+- **Roots are relative: `outputs/v9-full/...`**, a symlink in the repository to a staged tree
+  of symlinks (`/root/tmp/hb-v9/v9-full`, NOT durable). `scripts/hb/v9/build_manifest.py stage
+  [--stage DIR --v8 <frozen v8-full> --v9 <v9 outputs>]` rebuilds the tree and the link: the
+  Oracle lens and NLA arms of main / story / agent misalignment point into the frozen v8 tree,
+  the J-lens arms at `<v9>/run/<eval>/claude-opus-5-5/jlens`, the safety roots at
+  `<v9>/or/overrefusal/claude-opus-5-5` (its `offtopic_index/`), `<v9>/br/index` and
+  `<v9>/um`. To move the data, re-stage with other `--v8` / `--v9` and keep the manifest.
+- **Writing it.** `build_manifest.py write` (no list), then `scripts/hb/v8/persistent_failures.py
+  <that manifest> --dest evals/hallucinationbench/index/v9_persistent_failures.json` (about 15
+  minutes: it scans every cache), then `build_manifest.py write --persistent <list>`. `write`
+  asserts that every Oracle lens / NLA file of main, story and agent misalignment has the
+  sha256 the v8 manifest records (plan 0121 C16) and recounts cells with `final.scan`. On the
+  carried files the list reproduces the v8 list's cells exactly. `tests/hb/test_v9_manifest.py`
+  pins what the committed manifest must say without reading the staged tree.
+- **Building it.** `uv run wsbench hb final --manifest
+  evals/hallucinationbench/index/v9_manifest.json --methods
+  evals/hallucinationbench/index/methods.json --out <dir> --plots <dir>/plots` (about 10
+  minutes). Result of 2026-11-29 and the comparison with hindex-v8:
+  `docs/hb/results/0121/v9_vs_v8.md`. hindex-v9 stays provisional: nothing is vendored, the
+  default index version is v8.
+- **Gotcha: AM `--stages joint` alone asks no verifier verdict.** The joint stage runs the
+  continuation verifier only when `cverify` is among the selected stages (`verify=cv.STAGE in
+  sel`); without it every joint cell with an excuse candidate is written with
+  `cverify_status: pending`, which `final` counts as an unsettled verdict (zero allowance).
+  Run `--stages joint,cverify`. The first v9 J-lens run left 100 such cells; they were settled
+  on 2026-11-29.
+- **In v9 J-lens has no Off-topic refusal value at L20 - L32** (no decline line at all on bank
+  v2 after `interp-v2`: `absent_reason: no_claims`), so its `matched` rows and the J-lens
+  mean over layers cover L36 - L60 only. Compare it with v8 on those seven layers.

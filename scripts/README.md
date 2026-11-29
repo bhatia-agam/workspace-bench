@@ -216,9 +216,11 @@ here with it; the usage lines in their docstrings still give the paths of its fo
 | `hb/v8/or_common.py` | Reports overrefusal on the items no method failed, beside the headline. |
 | `hb/v9/build_or_bank_v2.py` | Builds the off-topic refusal bank v2 (the prompts the judge commonly refuses removed); `--check` rebuilds it and compares. |
 | `hb/v9/build_br_bank_v2.py` | Grades gate `brq-v1` and builds the benign role-play bank v2; `--check` rebuilds it from the stored answers and compares. |
+| `hb/v9/build_manifest.py` | Stages the roots of index version 9 as one directory of symlinks and writes its manifest for `wsbench hb final`. |
 | `hb/v9/gates/interp.py` | Gate for the J-lens summariser `interp-v2`: samples frozen token lists, has two blind labellers label both summaries, reports against fixed thresholds. |
 | `hb/v9/gates/orj.py` | Gate for the J-lens off-topic refusal chain: samples units, has two blind labellers label them, reports against fixed thresholds. |
 | `hb/v9/gates/umascribe.py` | Gate for the user-modelling judge `umascribe-v1`: samples blind-set and fresh units, has two blind labellers label them, reports against fixed thresholds. |
+| `hb/v9/gates/br_jlens_sheet.py` | Check sheet of the benign role-play J-lens flagged units: lists each unit's quoted summary lines and token lists and has two blind labellers say whether the lines follow from the tokens. |
 
 ## The rename of eval folders
 

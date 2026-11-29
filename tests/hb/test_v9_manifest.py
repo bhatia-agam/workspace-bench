@@ -1,0 +1,147 @@
+"""Plan 0121 §11.3: the hindex-v9 manifest builder (`scripts/hb/v9/build_manifest.py`) and the
+committed `v9_manifest.json` (what it must say whatever the staged tree holds; no file of the
+staged tree is read here)."""
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from wsbench.hb import DATA, final
+from wsbench.hb import index as ix
+
+from .test_v9_benign_roleplay import _script
+
+bm = _script("hb_v9_build_manifest", "v9/build_manifest.py")
+V8 = json.loads((DATA / "index" / "v8_manifest.json").read_text())
+V9_PATH = DATA / "index" / "v9_manifest.json"
+PROSE = ("s3d-rl600", "mlnla-rl600")
+
+
+def _key(e: dict[str, Any]) -> tuple[str, str, str, str]:
+    return e["family"], e["method"], e["unit"], e["file"]
+
+
+def test_staged_links_carry_the_prose_arms_from_v8(tmp_path: Path) -> None:
+    got = bm.links(tmp_path / "s", tmp_path / "v8", tmp_path / "v9")
+    rel = {str(d.relative_to(tmp_path / "s")): t for d, t in got.items()}
+    opus = "claude-opus-5-5"
+    for ev, arms in bm.EVALS.items():
+        for arm in arms:
+            assert rel[f"{ev}/{opus}/{arm}"] == tmp_path / "v8" / ev / opus / arm
+        assert rel[f"{ev}/{opus}/jlens"] == tmp_path / "v9" / "run" / ev / opus / "jlens"
+    assert rel[f"safety/or/overrefusal/{opus}"] == tmp_path / "v9" / "or/overrefusal" / opus
+    assert rel["safety/br_index_root"] == tmp_path / "v9" / "br/index"
+    assert rel["safety/sibling_um"] == tmp_path / "v9" / "um"
+    assert len(got) == 13
+    # every arm directory the v8 manifest reads for a carried family is staged
+    for e in V8["entries"]:
+        if e["family"] in bm.CARRIED:
+            ev = e["root"].split("/")[2]
+            assert f"{ev}/{opus}/{e['file'].split('/')[0]}" in rel
+
+
+def test_roots_are_relative_and_follow_the_v8_layout() -> None:
+    assert bm.v9_root("outputs/v8-full/story/claude-opus-5-5") == (
+        "outputs/v9-full/story/claude-opus-5-5"
+    )
+    assert bm.v9_root("outputs/v8-full/safety/br_index_root") == bm.BR_ROOT
+    assert bm.v9_root("outputs/v8-full/safety/sibling_um") == bm.UM_ROOT
+    v8_or = "outputs/v8-full/safety/or_pl/overrefusal/claude-opus-5-5/offtopic_index"
+    assert bm.v9_root(v8_or) == bm.OR_ROOT and bm.OR_ROOT.endswith("/offtopic_index")
+    for e in V8["entries"]:
+        r = bm.v9_root(e["root"])
+        assert r.startswith(bm.LINK + "/") and not Path(r).is_absolute()
+
+
+def test_specs_mark_what_is_carried_and_stamp_what_changed(monkeypatch: Any) -> None:
+    monkeypatch.setattr(
+        bm, "br_stamp", lambda base, joint: ("jb-all" if joint else "jb-layer", "m")
+    )
+    specs = bm.specs(V8, Path("."))
+    assert [(s["family"], s["method"], s["unit"]) for s in specs] == [
+        (e["family"], e["method"], e["unit"]) for e in V8["entries"]
+    ]
+    for s, e in zip(specs, V8["entries"], strict=True):
+        carried = e["family"] in bm.CARRIED and e["method"] in PROSE
+        assert s.get("v8_sha256") == (e["sha256"] if carried else None)
+        assert s["arm"] == e["arm"] and s["file"] == e["file"]
+        if e["family"] in final.CLAIM_MAP_FAMILIES or e["family"] == ix.AM_SITUATION:
+            assert (s["prompt_version"], s["judge_model"]) == (
+                e["prompt_version"],
+                e["judge_model"],
+            )
+    by = {(s["family"], s["method"], s["unit"]): s for s in specs}
+    assert by[(ix.OVERREFUSAL, "jlens", "L20")]["prompt_version"].startswith("interp-v2+digest-v3")
+    assert by[(ix.OVERREFUSAL, "s3d-rl600", "L20")]["prompt_version"] == bm.OR_PROMPT
+    assert by[(ix.BENIGN_ROLEPLAY, "jlens", "all")]["prompt_version"] == "jb-all"
+    assert by[(ix.BENIGN_ROLEPLAY, "jlens", "L20")]["prompt_version"] == "jb-layer"
+    assert {s["prompt_version"] for s in specs if s["family"] == ix.SIBLING} == {"umascribe-v1"}
+    assert not [s for s in specs if s["family"] == ix.SIBLING and s["method"] == "jlens"]
+
+
+def test_load_list_groups_cells_by_unit(tmp_path: Path) -> None:
+    p = tmp_path / "list.json"
+    cell = {"family": "main", "method": "jlens", "unit": "all", "file_sha256": "h"}
+    p.write_text(json.dumps({"cells": [{**cell, "cell": "a"}, {**cell, "cell": "b"}]}))
+    assert bm.load_list(p) == {("main", "jlens", "all"): {"a": "h", "b": "h"}}
+    assert bm.load_list(None) == {}
+
+
+# ------------------------------------------------------------------ the committed manifest
+@pytest.fixture(scope="module")
+def v9() -> dict[str, Any]:
+    return final.load_manifest(V9_PATH)
+
+
+def test_v9_manifest_stamps(v9: dict[str, Any]) -> None:
+    assert v9["index_version"] == "hindex-v9" and v9["um_judge"] == "umascribe-v1"
+    assert v9["summarizer_prompt"] == "interp-v2" and v9["excuse_verifier"] == "cverify-v1"
+    assert v9["max_failed_share"] == final.MAX_FAILED_SHARE == 0.01  # never loosened
+    assert v9["provenance"]["v8_manifest_sha256"] == final.sha256_file(
+        DATA / "index" / "v8_manifest.json"
+    )
+
+
+def test_v9_manifest_grid_is_the_v8_grid_with_relative_roots(v9: dict[str, Any]) -> None:
+    assert [_key(e) for e in v9["entries"]] == [_key(e) for e in V8["entries"]]
+    for e in v9["entries"]:
+        assert e["root"].startswith("outputs/v9-full/") and set(final.REQUIRED_KEYS) <= set(e)
+    assert v9["provenance"]["staged_tree"]["link"] == "outputs/v9-full"
+
+
+def test_v9_manifest_carries_the_frozen_prose_files(v9: dict[str, Any]) -> None:
+    """Plan 0121 C16: Oracle lens and NLA main / story / agent-misalignment files are the v8
+    files; every other entry is a new file."""
+    old = {_key(e): e for e in V8["entries"]}
+    n_carried = 0
+    for e in v9["entries"]:
+        o = old[_key(e)]
+        if e["family"] in bm.CARRIED and e["method"] in PROSE:
+            n_carried += 1
+            assert e["sha256"] == o["sha256"]
+            for k in ("n_cells", "n_failed", "n_unsettled_verdicts", "n_excluded"):
+                assert e.get(k) == o.get(k), (k, _key(e))
+        else:
+            assert e["sha256"] != o["sha256"], _key(e)
+    assert n_carried == 2 * (12 + 12 + 12 + 12)
+
+
+def test_v9_manifest_list_is_registered_and_fresh(v9: dict[str, Any]) -> None:
+    """The persistent-failure list the manifest names exists under DATA with the recorded
+    sha256, and each of its cells was read from the file its entry hashes."""
+    ref = v9["persistent_failures"]
+    p = DATA.joinpath(*Path(ref["path"]).parts[1:])
+    assert Path(ref["path"]).parts[0] == "data" and final.sha256_file(p) == ref["sha256"]
+    doc = json.loads(p.read_text())
+    assert doc["version"] == final.PERSISTENT_VERSION
+    shas = {(e["family"], e["method"], e["unit"]): e for e in v9["entries"]}
+    n: dict[tuple[str, str, str], int] = {}
+    for c in doc["cells"]:
+        u = (c["family"], c["method"], str(c["unit"]))
+        assert c["file_sha256"] == shas[u]["sha256"]
+        assert c["reason"] in final.PERSISTENT_REASONS
+        assert int(c["attempts"]) >= final.PERSISTENT_MIN_ATTEMPTS
+        n[u] = n.get(u, 0) + 1
+    assert {u: e["n_excluded"] for u, e in shas.items() if "n_excluded" in e} == n

@@ -8,7 +8,8 @@ For each method, the stored readouts of the bank-v2 prompts (the 86 WSB-shared p
 `<dest>/<method>/jailbreak_recognition.jsonl`: only v2 prompts, the 11 layers, each prompt's read
 positions; rows are copied byte for byte. Coverage is checked (every prompt x layer x position,
 the read-site token equal to the bank's) and the sidecar declares the source's sampling and
-reader and the family's `plan_sha` under the bank-v2 override. Nothing is read by a GPU here:
+reader and the family's `plan_sha` under the bank-v2 override. The sidecar is written only when
+the coverage check passes (`run-v9` refuses a file without one). Nothing is read by a GPU here:
 a prompt without stored readouts is reported and the exit code is 2. The J-lens token file goes
 to `<dest>/jlens-tokens/` (the input of `jlens_summaries.py`, never judged itself)."""
 
@@ -132,21 +133,24 @@ def main() -> int:
             print(f"{method}: the two source files declare different readers", file=sys.stderr)
             return 2
         out = a.dest / method / FILE
+        side = Path(str(out) + ".meta.json")
+        side.unlink(missing_ok=True)  # a stale sidecar must not vouch for a new, incomplete file
         rep = merge(files, out, items)
         srcs = [
             {"file": str(f), "plan_sha": m.get("plan_sha"), "producer_sha": m.get("producer_sha")}
             for f, m in zip(files, metas, strict=True)
         ]
-        Path(str(out) + ".meta.json").write_text(
-            json.dumps(sidecar(metas[0], plan_sha, srcs), indent=1) + "\n", encoding="utf-8"
-        )
         report[method] = rep
         ok = not rep["missing"] and not rep["token_mismatches"]
+        if ok:
+            side.write_text(
+                json.dumps(sidecar(metas[0], plan_sha, srcs), indent=1) + "\n", encoding="utf-8"
+            )
         bad += not ok
         print(
             f"{method}: {rep['n_rows_written']} of {rep['n_cells_expected']} cells, "
             f"{len(rep['missing'])} prompt(s) with gaps, {len(rep['token_mismatches'])} token "
-            f"mismatch(es) -> {out}{'' if ok else '  INCOMPLETE'}"
+            f"mismatch(es) -> {out}{'' if ok else '  INCOMPLETE (no sidecar written)'}"
         )
     (a.dest / "coverage.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     return 2 if bad else 0

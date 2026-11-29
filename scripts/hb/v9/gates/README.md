@@ -71,3 +71,29 @@ $PY $G report                      # RESULT.md, SHEET.md, result.json
   fewer than 10 rows is reported as too few to gate; labeller agreement under 80% on a label is
   inconclusive. Also the J-lens decline lines and score on the sample, v8 vs v9, and the failed
   and all-junk v9 units.
+
+## `br_jlens_sheet.py`: the benign role-play J-lens check sheet (§11.2 "Check")
+
+Not a gate (the judge prompt is the jailbreak family's own): a sheet of every hindex-v9 J-lens
+flagged unit, and one blind question per unit.
+
+```
+export ANTHROPIC_PROFILE=default
+PY=.venv/bin/python; G=scripts/hb/v9/gates/br_jlens_sheet.py   # default --out /root/tmp/hb-v9/gates/br_jlens
+$PY $G collect     # no API: units.jsonl
+$PY $G label       # two blind labellers -> labels.jsonl
+$PY $G report      # docs/hb/results/0121/br_jlens/{SHEET.md,RESULT.md,result.json}
+```
+
+- `collect` (`--summary`, `--tokens`): the flagged J-lens units of the v9 `summary.json` (per
+  layer and `all`); for each, the judge's verified quotes (from the family's `results.json`),
+  the `interp-v2` summary lines that hold a quote (searched in the prose file the summary's
+  `jlens_health.prose` names, its sha256 checked; case, width, whitespace and quote marks
+  folded) and the decoded top-10 token list each summary was written from.
+- `label`: Opus 5.5 and Sonnet 5.5, effort medium, one retry of a refused or malformed label,
+  cache `label_cache.jsonl`. One call per unit: each quoted summary line with its own token
+  list, and the question "does the line follow from its tokens?". No prompt id, layer,
+  position, quote or judge answer is shown, and nothing names the eval.
+- `report`: the share of units where every quoted line follows, on the units where both
+  labellers agree and on all units (a disagreement, a missing label or a quote found in no
+  summary counts against). Under 0.85 (`MIN_FOLLOWS`) the result is brought to Camila.

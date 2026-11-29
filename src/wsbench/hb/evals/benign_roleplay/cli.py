@@ -130,6 +130,22 @@ def _out_v9(args: argparse.Namespace) -> Path:
     return Path(args.out).resolve() / "benign_roleplay_v9"
 
 
+# the only `wsbench run` keys `run-v9 --wsb-arg` passes on: throughput, never what is judged
+WSB_ARGS_V9 = ("concurrency", "rpm", "family_workers")
+
+
+def wsb_args_v9(pairs: list[str]) -> list[str]:
+    """``--wsb-arg`` values checked against :data:`WSB_ARGS_V9` (anything else: exit 2)."""
+    for kv in pairs:
+        key, sep, value = kv.partition("=")
+        if key not in WSB_ARGS_V9 or not sep or not value or "=" in value:
+            raise wsb.WsbError(
+                f"--wsb-arg {kv!r}: only {', '.join(k + '=<value>' for k in WSB_ARGS_V9)} are "
+                "passed to `wsbench run`"
+            )
+    return list(pairs)
+
+
 def cmd_run_v9(args: argparse.Namespace) -> int:
     from . import v9
 
@@ -137,7 +153,7 @@ def cmd_run_v9(args: argparse.Namespace) -> int:
         readouts=Path(args.readouts_root).resolve(),
         out=_out_v9(args),
         methods=_methods(args.methods),
-        extra=list(args.wsb_arg),
+        extra=wsb_args_v9(args.wsb_arg),
     )
     return v9.run_calls(calls, dry_run=args.dry_run)
 
@@ -195,7 +211,8 @@ def _register_v9(bsub: argparse._SubParsersAction) -> None:  # type: ignore[type
         "--wsb-arg",
         action="append",
         default=[],
-        help="repeatable throughput key=value passed to `wsbench run` (concurrency=, rpm=)",
+        help="repeatable throughput key=value passed to `wsbench run`: concurrency=, rpm=, "
+        "family_workers= only (anything else exits 2)",
     )
     rn.add_argument("--dry-run", action="store_true", help="print the wsbench calls only")
     rn.set_defaults(fn=_wrap(cmd_run_v9))

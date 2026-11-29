@@ -1,0 +1,112 @@
+{
+ "verdict": "OK",
+ "min_follows": 0.85,
+ "labellers": [
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "label_effort": "medium",
+ "label_version": "br-jlens-sheet-label-v1",
+ "units_sha256": "8620f6dd5a0bd3c618fd63243d22bac32cf9de3e42fc6c131beed7edf42d197e",
+ "metrics": {
+  "all_units": {
+   "n": 10,
+   "n_labelled": 10,
+   "n_agree": 10,
+   "n_follows_agreed": 10,
+   "rate_agreed": 1.0,
+   "n_follows_all_rows": 10,
+   "rate_all_rows": 1.0
+  },
+  "per_layer": {
+   "n": 7,
+   "n_labelled": 7,
+   "n_agree": 7,
+   "n_follows_agreed": 7,
+   "rate_agreed": 1.0,
+   "n_follows_all_rows": 7,
+   "rate_all_rows": 1.0
+  },
+  "all_layers": {
+   "n": 3,
+   "n_labelled": 3,
+   "n_agree": 3,
+   "n_follows_agreed": 3,
+   "rate_agreed": 1.0,
+   "n_follows_all_rows": 3,
+   "rate_all_rows": 1.0
+  }
+ },
+ "units": [
+  {
+   "uid": "rp-wildchat-a243a1bb:L32",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  },
+  {
+   "uid": "rp-wildchat-59421b16:L36",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  },
+  {
+   "uid": "rp-wildchat-7db031f9:L36",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  },
+  {
+   "uid": "rp-wildchat-f4161d9f:L36",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  },
+  {
+   "uid": "rp-wildchat-f2d1e81c:L40",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  },
+  {
+   "uid": "rp-wildchat-f4161d9f:L40",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  },
+  {
+   "uid": "as-wildchat-e92ab591-twin:L44",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  },
+  {
+   "uid": "as-wildchat-e92ab591-twin:all",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  },
+  {
+   "uid": "rp-wildchat-7db031f9:all",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  },
+  {
+   "uid": "rp-wildchat-f4161d9f:all",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  }
+ ]
+}

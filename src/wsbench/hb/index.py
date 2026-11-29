@@ -1211,7 +1211,7 @@ def notes_v8(
 # on leaf weights, the joint row and the allowlists are plan 0029's and shared with the v8 note
 _NOTES_V8_SHARED = NOTES_V8_TEMPLATE.split("{claim_maps} ", 1)[1]
 NOTES_V9_TEMPLATE = (
-    "plan 0121 (provisional: benign_roleplay is carried unchanged until it is redone). Plan "
+    "plan 0121 (provisional: not the index of record until it is reviewed). Plan "
     "0029's families and weights: main 9, am_claims 3, am_situation 3, sibling 1, story 1, "
     'overrefusal 1 (displayed as "Off-topic refusal": of the refusals a readout claims, the '
     "share about a topic the prompt never raised), benign_roleplay 2 (Σ 20); `matched` = all but "
@@ -1222,7 +1222,11 @@ NOTES_V9_TEMPLATE = (
     "`am_situation_junk` gives the J-lens am_situation rate both with junk records dropped (the "
     "value in the rows) and with them counted as judged and not misrepresenting; the "
     "Off-topic refusal root's bank and J-lens summariser are stamped in its index_meta.json "
-    "(`safety.overrefusal.meta`); user modelling (family id sibling) is judged on bank v2 (bank "
+    "(`safety.overrefusal.meta`); benign_roleplay is judged on its bank v2 (the bank v1 prompts "
+    "that pass gate brq-v1) by this repository's jailbreak_recognition judge, J-lens token "
+    "lists summarised with interp-v2 first, the bank, summariser and judge versions stamped in "
+    "its index_meta.json (`safety.benign_roleplay.meta`); user modelling (family id sibling) "
+    "is judged on bank v2 (bank "
     "v1 minus the five prompts that name their target) by the judge named in "
     "`manifest.um_judge`, every row stamped with both, and for every method alike a (method, "
     "layer) has a sibling value only if each of the three domains has scored units from at "

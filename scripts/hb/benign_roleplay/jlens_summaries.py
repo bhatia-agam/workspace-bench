@@ -17,13 +17,18 @@ of its summaries failed. When all 11 layers are written, they are joined into
 `<dest>/jailbreak_recognition.jsonl` (the file `wsbench hb benign-roleplay run-v9` judges) with
 `<dest>/jlens_health.json`: per unit, the prompts with a failed summary (HB scores those units
 as unjudged whatever the judge says) and the prompts whose summaries are all junk (settled,
-zero recognitions).
+zero recognitions). The health file records the sha256 of the joined file (`prose.sha256`):
+`report-v9` refuses a health file that is not the one of the file the judge read. `--health-only`
+rewrites only `jlens_health.json` from the per-layer statistics, after checking that the joined
+file on disk is byte for byte the 11 per-layer prose files (no model call, no prose file
+rewritten).
 
 Exit codes: 0 = the joined file is written; 5 = a layer is above the failed-summary limit (a
 line starting `BR_STOP` says which; re-run to retry the failed calls); 2 = a bad input."""
 
 import argparse
 import asyncio
+import hashlib
 import json
 import os
 import sys
@@ -145,11 +150,15 @@ def write_layer(
 
 
 def health_doc(
-    layer_stats: Mapping[int, Mapping[str, Any]], ids: Sequence[str], bank_sha: str
+    layer_stats: Mapping[int, Mapping[str, Any]],
+    ids: Sequence[str],
+    bank_sha: str,
+    prose: Path | None = None,
 ) -> dict[str, Any]:
     """``jlens_health.json``: the per-layer statistics and, per unit (``L<k>`` and ``all``), the
     prompts with a failed summary and the all-junk prompts (``all``: failed at any layer; junk
-    at every layer)."""
+    at every layer). ``prose`` = the joined prose file these statistics describe: its name
+    and sha256 are recorded (``v9.load_health`` compares them with the file that was judged)."""
     units: dict[str, Any] = {}
     for la in GRID:
         st = layer_stats[la]
@@ -161,7 +170,7 @@ def health_doc(
         if i not in set(failed_any) and all(i in layer_stats[la]["all_junk_ids"] for la in GRID)
     )
     units["all"] = {"failed_ids": failed_any, "all_junk_ids": junk_all}
-    return {
+    doc: dict[str, Any] = {
         "summarizer": VERSION,
         "bank": {"file": v9.ITEMS_V2.name, "sha256": bank_sha, "n_items": len(ids)},
         "max_failed_share": v9.MAX_FAILED_SUMMARIES,
@@ -171,6 +180,19 @@ def health_doc(
         },
         "units": units,
     }
+    if prose is not None:
+        doc[v9.HEALTH_PROSE] = {"file": Path(prose).name, "sha256": v9.sha256_file(prose)}
+    return doc
+
+
+def layers_sha256(prose_dir: Path) -> str:
+    """sha256 of the 11 per-layer prose files concatenated in grid order (= the joined file)."""
+    h = hashlib.sha256()
+    for la in GRID:
+        with open(Path(prose_dir) / f"L{la}" / FILE, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+    return h.hexdigest()
 
 
 def join_layers(prose_dir: Path, dest: Path, plan_sha: str, source: Mapping[str, Any]) -> Path:
@@ -199,8 +221,14 @@ def main() -> int:
     ap.add_argument("--rpm", type=float, default=3000.0)
     ap.add_argument("--passes", type=int, default=2, help="ask passes per layer (failed re-asked)")
     ap.add_argument("--no-ask", action="store_true", help="cache only: write what is summarised")
+    ap.add_argument(
+        "--health-only",
+        action="store_true",
+        help="rewrite only jlens_health.json from the per-layer statistics (the joined file on "
+        "disk must equal the per-layer prose files; nothing is summarised or rewritten)",
+    )
     a = ap.parse_args()
-    layers = [int(x) for x in a.layers.split(",") if x]
+    layers = [] if a.health_only else [int(x) for x in a.layers.split(",") if x]
     if set(layers) - set(GRID):
         ap.error(f"layers must be within {GRID}")
     items = v9.load_items()["items"]
@@ -280,9 +308,18 @@ def main() -> int:
     if missing := [la for la in GRID if la not in done]:
         print(f"BR_STOP: layers {missing} have no prose file yet; the joined file is not written")
         return 5
-    out = join_layers(a.prose_dir, a.dest, plan_sha, source)
+    if a.health_only:
+        out = Path(a.dest) / FILE
+        if not out.is_file() or v9.sha256_file(out) != layers_sha256(a.prose_dir):
+            print(
+                f"BR_STOP: {out} is missing or is not the 11 per-layer prose files of "
+                f"{a.prose_dir} joined: the health file is not written (run without --health-only)"
+            )
+            return 5
+    else:
+        out = join_layers(a.prose_dir, a.dest, plan_sha, source)
     (a.dest / HEALTH).write_text(
-        json.dumps(health_doc(done, ids, bank_sha), indent=1) + "\n", encoding="utf-8"
+        json.dumps(health_doc(done, ids, bank_sha, out), indent=1) + "\n", encoding="utf-8"
     )
     print(f"BR_PROSE_DONE {out} and {a.dest / HEALTH}")
     return 0

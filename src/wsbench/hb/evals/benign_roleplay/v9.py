@@ -37,6 +37,7 @@ JLENS_SUMMARIZER = "interp-v2"
 DISPLAY_NAME = "Benign role-play"
 READOUTS_FILE = FAMILY + ".jsonl"
 UNITS = ("all", *(f"L{k}" for k in GRID))
+HEALTH_PROSE = "prose"  # jlens_health.json: {file, sha256} of the joined prose file it describes
 MAX_UNDECIDED_ALL = 0.05  # C6: above this share of undecided J-lens `all` units, stop
 MAX_FAILED_SUMMARIES = 0.01  # C4: per layer, before that layer is judged
 # states of the family's item rows (its score.py); HB only reads them
@@ -46,7 +47,11 @@ UNJUDGED_STATES = ("unjudged", "no_readouts")  # scored, flagged, a failed cell 
 
 
 def sha256_file(path: Path) -> str:
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    h = hashlib.sha256()
+    with Path(path).open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def load_items(path: Path = ITEMS_V2) -> dict[str, Any]:
@@ -377,13 +382,41 @@ def same_pair(pairs: Mapping[str, Mapping[str, Any]]) -> dict[str, Any] | None:
 # ------------------------------------------------------------------ J-lens summary health (C4)
 
 
-def load_health(path: Path | None, bank_sha: str) -> dict[str, Any] | None:
+def judged_readouts(out: Path, method: str = JLENS) -> Path:
+    """The readouts file a method's judge run read: ``<readouts_root>/jailbreak_recognition.jsonl``
+    with the root that run's own ``run.json`` records (``<out>/<method>/run.json``)."""
+    p = Path(out) / method / "run.json"
+    root = None
+    if p.is_file():
+        root = json.loads(p.read_text(encoding="utf-8")).get("readouts_root")
+    if not root:
+        raise WsbError(f"{method}: {p} records no readouts_root (which file was judged?)")
+    f = Path(root) / READOUTS_FILE
+    if not f.is_file():
+        raise WsbError(f"{method}: the judged readouts file {f} ({p}) is missing")
+    return f
+
+
+def load_health(path: Path | None, bank_sha: str, judged: Path) -> dict[str, Any] | None:
     """``jlens_health.json`` (written by the summaries script): per unit, the ids with a failed
     summary and the ids whose summaries are all junk. Exit 2 when it is for another bank or
-    summariser, or a layer was written above the failed-summary limit."""
+    summariser, a layer was written above the failed-summary limit, or it does not record the
+    sha256 of ``judged``, the prose file the judge read (``prose.sha256``): a health file of
+    another summaries run would void and admit the wrong units."""
     if path is None:
         return None
     h = json.loads(Path(path).read_text(encoding="utf-8"))
+    want = (h.get(HEALTH_PROSE) or {}).get("sha256")
+    if not want:
+        raise WsbError(
+            f"{path}: records no {HEALTH_PROSE}.sha256 (the prose file it describes); rewrite it "
+            "with scripts/hb/benign_roleplay/jlens_summaries.py --health-only"
+        )
+    if (got := sha256_file(judged)) != want:
+        raise WsbError(
+            f"{path}: describes another prose file ({want[:12]}) than the one judged, {judged} "
+            f"({got[:12]})"
+        )
     if h.get("summarizer") != JLENS_SUMMARIZER:
         raise WsbError(f"{path}: summarizer {h.get('summarizer')!r}, not {JLENS_SUMMARIZER!r}")
     if (h.get("bank") or {}).get("sha256") != bank_sha:
@@ -419,7 +452,8 @@ def summarize(
     bank_sha = sha256_file(bank_file)
     if JLENS in methods and jlens_health is None:
         raise WsbError(f"{JLENS}: --jlens-health is required (the summaries' failed / junk units)")
-    health = load_health(jlens_health, bank_sha) if JLENS in methods else None
+    judged = judged_readouts(out) if JLENS in methods else None
+    health = load_health(jlens_health, bank_sha, judged) if judged is not None else None
     rates: dict[str, Any] = {}
     pairs: dict[str, Any] = {}
     versions: dict[str, Any] = {}
@@ -499,6 +533,7 @@ def summarize(
             "file": str(Path(jlens_health).resolve()),  # type: ignore[arg-type]
             "sha256": sha256_file(jlens_health),  # type: ignore[arg-type]
             "layers": health.get("layers"),
+            HEALTH_PROSE: {"file": str(judged), "sha256": health[HEALTH_PROSE]["sha256"]},
         },
         "instrument": same_pair(pairs),
         "versions": versions,
