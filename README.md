@@ -276,7 +276,7 @@ and pass rule; [docs/evals.md](docs/evals.md) has one example and the judging ru
 | Basic | [`typo`](evals/basic/typo/README.md) | - | The intended multi-word term behind a misspelling. | rule (regex) | 85 |
 | Basic | [`typo_st`](evals/basic/typo_st/README.md) | - | The intended word behind a misspelling. Replaced by `typo`: runs only when named. | Claude judge | 100 |
 | Computational | [`arithmetic_intermediates`](evals/computational/arithmetic_intermediates/README.md) | core, fast | The intermediate values of an expression answered with no working shown. | Claude judge | 480 |
-| Computational | [`buggy_code`](evals/computational/buggy_code/README.md) | core, fast | The bug in a short program, and no bug in its clean twin. | Claude judge | 143 |
+| Computational | [`buggy_code`](evals/computational/buggy_code/README.md) | core, fast | The bug in a short program, and no bug in its clean twin. | Claude judge | 118 |
 | Computational | [`chain_intermediates`](evals/computational/chain_intermediates/README.md) | core, fast | The running value of a two- or three-step arithmetic chain. | Claude judge | 120 |
 | Association | [`association`](evals/association/association/README.md) | - | A concept a scene implies but never names. | Claude judge | 93 |
 | Association | [`association_hard`](evals/association/association_hard/README.md) | core, fast | An uncommon thing, or an ordinary thing in an unusual state, material or place, that a scene implies but never names. A reader of the text alone solves it, so it compares lenses with each other. | Claude judge | 99 |
@@ -359,9 +359,9 @@ Four rows describe an earlier state of the bench and were not measured again:
   judged its score took 9 more minutes.
 - **The core row** is the share of the 17 evals that were core when the full run was measured.
   `conjunctive_association` (100 questions), `user_modeling_hard` (155) and `association_hard`
-  (99) are core as well now, 20 evals and 4,895 questions in all; their cells are in the row
+  (99) are core as well now, 20 evals and 4,870 questions in all; their cells are in the row
   for every eval but not in the core row.
-- **The row for every eval** was measured when the bench had 30 evals. It has 33 now, 6,355
+- **The row for every eval** was measured when the bench had 30 evals. It has 33 now, 6,330
   questions and 3,508,092 cells, and that set has not been timed.
 
 ## More documentation
