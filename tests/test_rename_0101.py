@@ -1132,9 +1132,12 @@ FROZEN_FAST_FILES = {
     # plan 0110's re-cut, the default until plan 0114 re-cut it as fast-v6 when
     # user_modeling_hard and association_hard joined core
     "fast-v5": "aa6dc10597ff5028f9719b1fa78067e5392e187c5e2eae8401c47ffe0a4a9825",
+    # plan 0114's re-cut, the default until plan 0125 re-cut it as fast-v7 for buggy_code's
+    # bank v3
+    "fast-v6": "ee2858db7cd60d3f46e78106c568fc9a5b63b363f9afbd1a22a7b6a30cbc1063",
 }
 # another selection than the five outcome-selected versions
-CORE_HALF_RECORDS = {"fast-v4", "fast-v5"}
+CORE_HALF_RECORDS = {"fast-v4", "fast-v5", "fast-v6"}
 
 
 def test_t10_the_fast_files_are_read_in_todays_keys():
@@ -1151,7 +1154,7 @@ def test_t10_the_fast_files_are_read_in_todays_keys():
 
         assert set(got) == {today(f) for f in raw["families"]}
         # plan 0104: the core-half cuts hold none of the renamed families
-        if version not in ("fast-v4", "fast-v5", "fast-v6"):
+        if version not in ("fast-v4", "fast-v5", "fast-v6", "fast-v7"):
             assert {"basic_readout", "basic_readout_st", "multihop"} <= set(got)
         assert not {"basic_readout_mt", "multihop_mt"} & set(got)
         for old, entry in raw["families"].items():
