@@ -185,3 +185,8 @@ hash) and the result's `config`. It was written by `tests/test_pin_requests_0096
 Anthropic-shaped fake client, and pins that plan's invariant: a pinned run with default options
 sends byte-identical requests and stamps a byte-identical `config`. Never regenerate it on a
 later tree; a change that makes the test fail has moved the pinned instrument.
+
+Plan 0133 moved model_multihop's summary instrument on purpose (`quote-v1+five-v1`), and its
+`model_multihop/summary` entry was written again for that change alone: `config.prompt_version`
+and the `system_sha256` of the three summary judge requests (the new prompt bullet). The
+`model_multihop/native` entry and every other family's entry are byte-identical.

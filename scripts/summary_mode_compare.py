@@ -86,6 +86,10 @@ BASE_PAIRS: dict[str, dict[str, str]] = {
             "am-design-v3+summ-c4+twin-c2+pairs-v2+sonnet-digest+opus5-fb"
         ),
     },
+    # plan 0133: five options and the one quote check are summary-only; native is unchanged
+    "model_multihop": {
+        "mmh-2026-11-06+mmh-forms-v3+bank-v2": "mmh-2026-11-06+quote-v1+five-v1+bank-v2"
+    },
     # plan 0034 G8: the summary gate joins token lines (stamped +joined); native is unchanged
     "model_specific_directed_modulation": {
         "dmcd-regex-2026-10-23": "dmcd-regex-2026-10-23+joined-2026-10-30"

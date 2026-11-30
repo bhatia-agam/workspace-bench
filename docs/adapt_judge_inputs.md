@@ -470,11 +470,11 @@ SUBJECT_FIELDS: `input_ids`, `positions`, `bridge`, `mc`.
 |---|---|---|---|---|---|---|
 | item | `id` | yes | exit | build | mcjudge.py:149-151 | raw id (bare-list bank) |
 | item | `cat` | yes | exit | copy-verbatim | model_multihop/judge.py:item_task_notes | invented \| cutoff |
-| item | `text` | yes | exit | copy-verbatim | readplan.py model_multihop branch; judge.py:decide (echo) |  |
+| item | `text` | yes | exit | copy-verbatim | readplan.py model_multihop branch |  |
 | item | `input_ids` | yes | exit | subject | readplan.py model_multihop branch | Qwen chat ids |
 | item | `positions` | yes | exit | subject | model_multihop/judge.py:run | Qwen post-entity indices |
 | item | `bridge` | yes | exit | subject | model_multihop/judge.py:_row | Qwen's own bridge |
-| item | `mc.order` | yes | exit | build | model_multihop/judge.py:shown_options |  |
+| item | `mc.order` | yes | exit | build | model_multihop/judge.py:options |  |
 | item | `mc.gold` | yes | exit | subject | model_multihop/judge.py:decide | Qwen's bridge |
 | item | `mc.forms` | yes | exit | build | model_multihop/judge.py:option_spans |  |
 | item | `mc.exact_case` |  | silent | build | model_multihop/judge.py:option_spans | absent: every form matches in any case |
