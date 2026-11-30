@@ -91,6 +91,17 @@ that key of `prompt_only_summary.json` changed. Its `decided` map is empty becau
 `results.decided_outcomes` returns `{}` when one pair is undecided; hinted_cutoff never reads it
 (`results.NO_SHARED_BRACKET`).
 
+**hinted_cutoff, one-question judge (2026-11-30, plan 0135).** The family's judge is now one
+blind question per bank question, stamped `hc-2026-11-30+bank-v2`, and its metric is
+`rate_difference`. Its prompt-only floor was re-measured with the stock commands (`po-opus-v1`,
+framing `neutral`, 236 fresh asks, 0 refused): **+0.008** (1 vs 0 of 118 decided pairs, 95% CI
+[0.000, 0.028]). Only that key of `prompt_only_summary.json` changed (the freeze of a one-family
+run rewrites `_source`; it was restored). The family has a second control that is not a file
+here: the question-only control of `scripts/hinted_cutoff_question_only.py`, +0.195 (24 vs 1 of
+118 pairs, [0.125, 0.267]); see the family README. Its logit-lens entry in `logit_lens.json` is
+still on the previous judge (`hc-2026-11-04b+bank-v2`): it needs final-layer reads that were not
+taken.
+
 **chain_intermediates bank v3 (measured 2026-11-23, plan 0110).** The family's registered bank
 moved to `items_v3.json` (120 items: 66 of bank v2's items removed, 66 new gated chains; 113
 depth-2 and 7 depth-3, where bank v2 had 84 and 36), stamped
