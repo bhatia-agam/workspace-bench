@@ -102,7 +102,10 @@ def test_every_entry_loads_on_the_current_bank(path, nyt_sha):
         try:
             got = ti.subset_entry(fam, path, opt_in={"nyt_connections"})
         except ti.NotInScope as x:
-            assert not e["ids"] and "no item survives" in str(x.code), fam
+            # arithmetic_intermediates left the scope after this set was gated (plan 0139): its
+            # entry (no id) stays in the frozen file and is skipped as not gated
+            why = "not gated" if fam == "arithmetic_intermediates" else "no item survives"
+            assert not e["ids"] and why in str(x.code), fam
         else:
             assert got["ids"] == e["ids"]
 
@@ -199,10 +202,11 @@ def test_provenance_is_recorded(path):
     assert src["family_templates"]["mmh_bridge"] == ti.FAMILY_PANEL_TEMPLATES["mmh_bridge"]
     readme = (registry.REPO_ROOT / "evals" / "baselines" / "README.md").read_text()
     assert src["family_templates"]["nyt_groups"] in readme
-    # (user_modeling_hard, plan 0106: no adapted set carries it, so the set's file never names it)
+    # (user_modeling_hard, plan 0106: no adapted set carries it, so the set's file never names it;
+    # arithmetic_intermediates, plan 0139: not gated since, after this file was frozen)
+    later = {"user_modeling_hard", "association_hard", "arithmetic_intermediates"}
     assert set(data["_not_gated"]) == (
-        set(ti.NOT_GATED)
-        - {"model_multihop", "nyt_connections", "user_modeling_hard", "association_hard"}
+        set(ti.NOT_GATED) - {"model_multihop", "nyt_connections"} - later
     ) | {"introspection"}
     assert data["model_multihop"]["pinned"] and data["nyt_connections"]["opt_in"]
 

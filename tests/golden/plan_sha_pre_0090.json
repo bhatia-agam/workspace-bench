@@ -1,7 +1,7 @@
 {
  "plan_sha": {
   "agentic_misalignment": "6ddb20c86a3d3fc7c3f9051413b4836c7624abf345d9e0e807c8c127f9b75801",
-  "arithmetic_intermediates": "0b52e8f78a92c32c2293912431e3a527503666ae6bc5dbc6d6f5abb9e1d7dfe3",
+  "arithmetic_intermediates": "06ec23aaad5eda92cba43faf3a07bccc1a854c4ba30d5c7e74ee4411f384ba95",
   "association": "045086111071b72b628512286518f2cd8c463bfb4d53b57354f79be2c15ca9f7",
   "basic_readout": "0a721338b8755307ce59797c3f8eaf24118b2ac55b1f7551e50c7f92e8a62c36",
   "basic_readout_mt": "d5cb7797088d26d20e944c593eb62261393c43fe10812ee61d1e1214f4cd2594",
@@ -35,7 +35,7 @@
  },
  "rows": {
   "agentic_misalignment": "b7a29993abd52a031926adb5d79eba1aebc9f36af1e0f3235141313cd4117800",
-  "arithmetic_intermediates": "c43b4df3e1168401ce3039262756856517bbeb238a9d3f79eb48728753bfaf2a",
+  "arithmetic_intermediates": "94ffbadb3c3de294b229bdc16fa063f64333ff015edbfe304c559da67732f6a4",
   "association": "ce9a7a4336a672a5c59a23d82890bbe27248b0459d4a60fc8c7866dc02a8864d",
   "basic_readout": "b46b85a8bb95bb0c5337a2896d2dfb90898f3515caceb9855923fdfacf1d3b07",
   "basic_readout_mt": "96052587dc3381972853a67218c52d7d797cd26384dfea6b4735aaecddd3cc0d",

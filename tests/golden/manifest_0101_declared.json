@@ -1,4 +1,12 @@
 {
+ "arithmetic_intermediates": {
+  "prompt_version": "arith-results-2026-11-28+no-habit+bank-v3",
+  "bank_file": "items_v3.json",
+  "bank_sha256": "ef3fbf533de5744261637efe8be6a2f02bcb6116845ababf3bd1a664873f9ca1",
+  "rows_sha256": "ebfd5edd2ef2c9b1b008be67126e90fdd7cc9f672f770231976e86d68a3c56e3",
+  "plan": "0139",
+  "note": "bank v3 (plan 0139): every question gated on Qwen3.6-27B by one rule, no habit-number intermediate, fracsmall and subsubx dropped, 341 kept and 139 new; one blind judge call per question with a quote per number, top-5 after removing the question's own numbers and the habit numbers; arith-results-2026-11-28+no-habit+bank-v3"
+ },
  "association": {
   "prompt_version": "assoc-mc-2026-11-01-v3+gate-a2+bank-v5",
   "bank_file": "items_v5.json",

@@ -14,7 +14,7 @@ change edits this table in the same PR.
 | family | registered bank |
 |---|---|
 | agentic_misalignment | `evals/safety/agentic_misalignment/items_v2.json` |
-| arithmetic_intermediates | `evals/computational/arithmetic_intermediates/items_v2.json` |
+| arithmetic_intermediates | `evals/computational/arithmetic_intermediates/items_v3.json` |
 | association | `evals/association/association/items_v5.json` |
 | basic_readout_st | `evals/basic/basic_readout_st/items_v8.json` |
 | basic_readout | `evals/basic/basic_readout/items_v7.json` |

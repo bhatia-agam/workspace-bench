@@ -151,6 +151,9 @@ NOT_GATED: dict[str, str] = {
     "nearly every item, so few would survive",
     "user_modeling_hard": "new family (plan 0106): no panel run yet; the prompt-only reader is "
     "expected to solve most items, so few would survive",
+    "arithmetic_intermediates": "the prompt is the expression, so a reader of the text computes "
+    "the intermediate: on bank v2 every panel reader named it and no item survived (0/480); not "
+    "gated again on bank v3 (plan 0139)",
     "typo_st": "excluded from the ATI subset by design (Camila 2026-10-29)",
     "typo": 'excluded from the ATI subset by design (Camila 2026-10-30: "This should not be '
     'in ati"; plan 0033 M4)',
