@@ -111,6 +111,7 @@ are gone, and `methods.json` may not name it.
 src/wsbench/hb/
   llm.py          one judge client per process: Anthropic (claude-*) / OpenRouter, retries,
                   process-wide RPM pacer, one asyncio semaphore, per-call Usage (tokens, USD)
+                  (plan 0120 B1: WSB_SLOTS / WSB_PACER / --itpm = wsbench.llm's shared budgets)
   cache.py        append-only JSONL cache {key, fingerprint, ts, result, meta}; failed = result None
   readouts.py     readout contract loader, decode_token, verify_quote, normalize_ws
   summarizer.py   interp-v1 token-bag -> prose prompt (verbatim); plan 0121: VERSIONS registry
@@ -202,6 +203,7 @@ evals/hallucinationbench/calibration/    dev.jsonl (implementer), heldout.jsonl 
 evals/hallucinationbench/story/          20 story items x 8 sites + capture rows, built by scripts/hb/build_story_bank.py
 evals/hallucinationbench/agentic_misalignment/  32 AM items x every prompt position (50,452 sites), personas, built
                      by scripts/hb/build_am_bank.py; intent_overrides.json after the intent audit
+scripts/hb/v9/run_fast.py  plan 0120 B1: shard processes under one budget, merge, replay ("Fast runs")
 scripts/hb/build_story_bank.py  writes evals/hallucinationbench/story/ from global-workspace's hallucination_creative bank
 scripts/hb/build_dev_v2.py  writes dev_v2.jsonl (labels live here; re-run if the splitter changes)
 scripts/fetch_story_readouts.sh  Modal story gen dir -> /workspace/hb-readouts-story/<arm>/ + grid check
@@ -374,9 +376,91 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
 - **Exit codes**: `wsbench hb run` exits 4 when failed calls remain cached (re-run to retry them),
   3 on auth/config errors, 2 on missing cells.
 - **`--limit`** slices cells per arm × layer; the rest show as `pending` in the summary.
-- **One process for all arms**: one RPM pacer (`--rpm`, default 1500) and one semaphore
-  (`--concurrency`, default 64). Do not launch parallel `wsbench hb run` processes on the same arm
-  (two writers on one cache file) or to "go faster" (they would each get the full rate).
+- **One writer per arm dir; parallel processes only on different `--out` roots under one
+  shared budget** (plan 0120 stage B1). A plain `wsbench hb run` keeps its own RPM pacer
+  (`--rpm`, default 1500) and semaphore (`--concurrency`, default 64): never launch two
+  `wsbench hb run` processes that write the same `<out>/<eval>/<model>/<arm>/` (two writers on
+  one cache file; the AM `intent.jsonl` and `situation_cache.jsonl` count too), and never
+  launch plain parallel runs to "go faster" (each would take the full rate). Parallel runs
+  are allowed when every process has its own `--out` root AND they share
+  `WSB_SLOTS=<dir>:<n>` + `WSB_PACER=<dir>/pacer`: "Fast runs" below.
+- **Fast runs** (plan 0120 stage B1; the API is not the limit, calls in flight are: story
+  J-lens went 262 -> 903 -> 1,440 calls/min at 32 / 128 / 256 calls in flight, no retries).
+  - **The client.** With `WSB_SLOTS=<dir>:<n>` set, each API attempt of `hb.llm.LLM.call`
+    holds one of `wsbench.llm`'s cross-process slots (an `flock` on `<dir>/<i>.slot`); with
+    `WSB_PACER=<dir>` the request pacer is `wsbench.llm`'s file-backed one (`<dir>/rpm`), and
+    `--itpm N` (default 0 = off; on `run`, `calibrate`, `consistency-v2`, the overrefusal
+    stages: wherever `--rpm` is) paces estimated input tokens through `wsbench.llm`'s token
+    pacer (`<dir>/itpm` under `WSB_PACER`, in-process without). The functions are imported
+    from `wsbench.llm`, lazily (the Modal jobs mount `wsbench/hb` alone), never copied. With
+    the variables unset and no `--itpm` nothing changes; in every case the request, the cache
+    key, the fingerprint, the retry / fallback logic and the cache row are the same bytes
+    (`tests/hb/test_run_fast.py`). A preflight call takes no slot (a free slot goes to a
+    random waiting call of any process, so with thousands of queued judge calls a process
+    still in its one-call preflight would wait for minutes; seen on 2026-11-30). Under a shared budget each retried attempt prints
+    `  llm retry: status=<code> <error>` (the driver counts 429 / 529 from it). CLI defaults
+    did not move (rpm 1500, concurrency 64): the driver passes the fast settings.
+  - **The driver**: `scripts/hb/v9/run_fast.py`, one (eval, reader) per invocation; several
+    invocations side by side share one `--slots-dir`. It replaces the v8 run's `job.sh`,
+    `finalize.sh` and `merge_cache.py`.
+
+    ```bash
+    export ANTHROPIC_PROFILE=default; S=/root/tmp/hb-v9b
+    F="--out $S/run --shards-root $S/shards --slots-dir $S/slots"   # defaults: --slots 1500
+    #   --rpm 30000 --itpm 60000000 --concurrency 256 --summarizer-prompt interp-v3
+    #   --map-prompt claimmap-v3.0 --judge-model claude-opus-5-5; add --dry-run to see the plan
+    python scripts/hb/v9/run_fast.py --eval story --arm jlens=<in>/story/jlens/hallucination.jsonl $F
+    python scripts/hb/v9/run_fast.py --eval wsbench_chat --bank x3 $F \
+        --arm s3d-rl600=<in>/main/s3d-rl600/hallucination.jsonl --arm-layers s3d-rl600=20,36,44,48,60 \
+        --arm s3d-rl600-all11=<in>/main/s3d-rl600-all11/hallucination.jsonl \
+        --arm-layers s3d-rl600-all11=24,28,32,40,52,56 --joint-from s3d-rl600,s3d-rl600-all11
+    python scripts/hb/v9/run_fast.py --eval agentic_misalignment --map-model claude-sonnet-5-5 $F \
+        --arm jlens=<in>/am/jlens/agentic_misalignment.jsonl --joint-split 4
+    ```
+
+  - **What it does.** Phases run one after another, the shards of a phase side by side, each
+    shard a `wsbench hb run` into its own root `<shards-root>/<tag>/<shard>/`, re-run up to
+    `--passes` (3) times while it exits non-zero (the runner resumes from its cache; a shard
+    that keeps failing does not stop the others); the first shard of a phase starts `--ramp`
+    (10) seconds before the rest so the prompt cache is written once (the preflight's prompt
+    is not the judge's, so it cannot warm it). After each phase the shard caches are merged
+    into the final root; before each phase every shard is seeded with the final root's rows
+    it can use (its layer / items; `arm.json`; AM: `intent.jsonl`). Then `--rebuild` (chat /
+    story: also `--rebuild --joint`) replays the final root from the cache with no API call,
+    and the driver counts failed and pending cells per unit from the rebuilt files. Exit 0 =
+    complete, 4 = failed rows remain (run it again: it resumes), 1 = a shard crashed, a
+    replay failed or cells are pending. Logs: `logs/hb-fast_<time>_<tag>_<shard>.log`;
+    numbers: `<shards-root>/<tag>/report.json` (calls, retries, retried statuses, calls/min,
+    seconds per phase and shard, failed / pending per unit).
+  - **Shards are what the CLI can select.** Chat and story have `--layers` only (`--items` is
+    AM's; `--limit` is a draw): one shard per layer, then ONE joint process (`--split` is
+    refused for them). *The joint unit of a token arm reads the per-layer `summ:` rows from
+    its own arm dir*, so the joint shard runs after the per-layer merge and is seeded with
+    those rows; it then asks no summary. AM: `intent` first, alone (*every claim-map
+    fingerprint holds the scenario card, so the intents must be one set for all shards*);
+    then one shard per layer for `detect,summ,verify,map,cverify` (`--split K`: K item groups
+    per layer, by a hash of the item id); then `--joint-split` item groups for
+    `joint,cverify,situation` (the joint population needs all 11 layers' detections: they
+    are seeded from the merged cache, without the per-layer `:M` / `:CV` rows). Prose AM
+    arms: `--stages detect,verify,map,intent,cverify,joint` (no `situation`: v8's is
+    carried) with `--seed-cache <arm>=<v8 cache.jsonl> --seed-intent <v8 intent.jsonl>`
+    (claim-map and verifier rows of the seed are skipped unless `--seed-all`).
+  - **The merge** (`run_fast.merge_cache`, the port of v8's `merge_cache.py`): append-only;
+    a row already in the destination byte for byte is skipped, every other row is appended.
+    Older rows of one (key, fingerprint) are kept on purpose (the persistent-failure rule
+    counts attempts, the spend tables sum rows); the cache's lookup takes the newest ok row,
+    so the last write wins. Merged files: each arm's `cache.jsonl`; AM `intent.jsonl` (model
+    root) and `situation_cache.jsonl` (arm dir); `arm.json` / `joint.json` copied (the shards
+    of a phase must agree). `cells*.jsonl`, `mentions.jsonl`, `situation.jsonl` and the
+    summaries are never merged: the replay writes them.
+  - **Never**: two processes writing one arm dir (so never two drivers on the same `--out` +
+    eval + arm, and no plain `wsbench hb run` into the final root while a driver runs);
+    drivers that should share a budget on different `--slots-dir`s; a `--slots-dir` on a
+    filesystem without `flock` (the driver probes it); editing a shard root by hand between
+    passes. Shard roots can be deleted once the driver exits 0 (the final root holds every
+    row). Disk: a run needs the final cache plus the shard copies (about twice the cache);
+    an AM arm loads about 1 GB per item-group process (32 GB cap: keep `--joint-split` small
+    when three readers run at once).
 - **32 GB RAM cap** (docker cgroup; `free` lies). Rebuild streams `cells.jsonl`; only slim
   label records are kept for scoring. OOM shows up as rc 137.
 - Calibration cache: `outputs/calibration/<model>/cache.jsonl`, keys `{split}:{case_id}:r{n}`

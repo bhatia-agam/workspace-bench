@@ -1522,6 +1522,12 @@ before touching anything there.** What this file needs to say:
   `WSB_BANK_ROOT`); the judge, digest and model versions are whatever the family declares at
   HEAD and are recorded in the output (`index_meta.json` `instrument` / `versions`). `wsbench.hb`
   still imports nothing from `wsbench.evals`.
+- **Throughput (plan 0120 stage B1).** `wsbench.hb.llm` takes this file's `WSB_SLOTS` slot per
+  API attempt and the `WSB_PACER` request / input-token pacers when those variables are set
+  (`--itpm` on the HB CLI; functions imported lazily from `wsbench.llm`, defaults unchanged,
+  nothing in a fingerprint). `scripts/hb/v9/run_fast.py` runs one (eval, reader) as shard
+  processes on separate `--out` roots under one `--slots-dir`, merges the caches and replays
+  the final root; never two processes on one arm dir (`src/wsbench/hb/CLAUDE.md` "Fast runs").
 - `uv sync --extra dev --extra hb` adds the tokenizer the sibling eval's tests need (they skip
   without it; CI installs `dev` only). `wsbench hb final` reproduces the vendored numbers from
   the frozen judged outputs; an index built here carries this repository's `git_sha`, which

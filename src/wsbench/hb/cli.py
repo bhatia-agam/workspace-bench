@@ -500,6 +500,18 @@ def _common(p: argparse.ArgumentParser) -> None:
     )
     p.add_argument("--rpm", type=float, default=1500.0)
     p.add_argument("--concurrency", type=int, default=64)
+    _itpm(p)
+
+
+def _itpm(p: argparse.ArgumentParser) -> None:
+    p.add_argument(
+        "--itpm",
+        type=float,
+        default=0.0,
+        help="plan 0120 B1: input tokens per minute, paced by WorkspaceBench's token pacer "
+        "(shared by every process under one WSB_PACER directory); default 0 = off. Throughput "
+        "only: in no request, cache key or fingerprint",
+    )
 
 
 def _eval(p: argparse.ArgumentParser) -> None:
@@ -856,6 +868,10 @@ def cmd_final(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if getattr(args, "itpm", 0):  # plan 0120 B1; with the default nothing is imported or set
+            from wsbench.hb import llm
+
+            llm.set_itpm(args.itpm)
         return args.fn(args)
     except JudgeConfigError as e:
         print(f"JUDGE CONFIG ERROR: {e}", file=sys.stderr)

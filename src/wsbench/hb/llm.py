@@ -15,6 +15,12 @@ Ported from WorkspaceBench ``src/wsbench/llm.py`` @ 92d763e (MIT), with these ch
   process-wide RPM pacer: several arms and stages judged concurrently never multiply the rate.
 * **Per-call usage** (tokens, USD) is returned with each result so callers can store it in the
   cache and tally spend per stage.
+* **Shared budgets across processes** (plan 0120 stage B1). With ``WSB_SLOTS=<dir>:<n>`` each API
+  attempt holds one of WorkspaceBench's cross-process slots (``wsbench.llm._slot``); with
+  ``WSB_PACER=<dir>`` the request pacer is WorkspaceBench's file-backed one, and ``set_itpm``
+  (``--itpm``) turns its input-token pacer on. ``wsbench.llm`` is imported only then. None of
+  this is in a request, a cache key or a fingerprint; with the variables unset and no
+  ``--itpm`` the client behaves as before.
 
 Transient failures (408/409/429/5xx, timeouts, connection errors, garbled bodies) are retried
 with jittered backoff; any other per-call failure yields ``None`` (an unjudged call, never a
@@ -22,6 +28,8 @@ clean one). Problems that would fail every call raise :class:`JudgeConfigError`.
 """
 
 import asyncio
+import contextlib
+import contextvars
 import json
 import os
 import random
@@ -168,6 +176,56 @@ async def _pace(rpm: float) -> None:
     delay = _PACER.reserve(rpm)
     if delay > 0:
         await _sleep(delay)
+
+
+SLOTS_ENV = "WSB_SLOTS"  # "<dir>:<n>": wsbench.llm's cap on API attempts in flight, all processes
+PACER_ENV = "WSB_PACER"  # a directory: wsbench.llm's file-backed pacers, one budget for all
+_ITPM = 0.0  # input tokens per minute (``set_itpm``); 0 = off, the default
+
+
+def _wsb() -> Any:
+    """``wsbench.llm`` (plan 0120 B1), imported only when a shared budget is asked for: the
+    Modal jobs mount ``wsbench/hb`` alone."""
+    from wsbench import llm as wsb_llm
+
+    return wsb_llm
+
+
+def set_itpm(tokens_per_minute: float) -> None:
+    """Pace every call's estimated input tokens under WorkspaceBench's token pacer (shared
+    across processes under ``WSB_PACER``); 0 (the default) leaves it off."""
+    global _ITPM
+    _ITPM = max(0.0, float(tokens_per_minute or 0))
+    if _ITPM > 0 or os.environ.get(PACER_ENV):
+        _wsb().set_itpm(_ITPM)
+
+
+async def _pace_tokens(system: str, user: str) -> None:
+    """Once per call, before its attempts (as ``wsbench.llm``): no-op while ``set_itpm`` is off."""
+    if _ITPM > 0:
+        await _wsb()._pace_tokens((len(system) + len(user)) // 3)
+
+
+async def _pace_attempt(rpm: float) -> None:
+    """The request pacer of one attempt: this process's own, or under ``WSB_PACER`` the
+    file-backed one every process of the run shares."""
+    if os.environ.get(PACER_ENV):
+        await _wsb()._pace(rpm)
+    else:
+        await _pace(rpm)
+
+
+# set around a preflight call: it takes no slot. A slot is drawn at random among the waiting
+# calls of every process, so one tiny call would wait behind thousands of queued judge calls
+_NO_SLOT: contextvars.ContextVar[bool] = contextvars.ContextVar("hb_llm_no_slot", default=False)
+
+
+def _slot() -> Any:
+    """One ``WSB_SLOTS`` slot for one API attempt; a no-op context without the variable (and
+    for a preflight call)."""
+    if os.environ.get(SLOTS_ENV) and not _NO_SLOT.get():
+        return _wsb()._slot()
+    return contextlib.nullcontext()
 
 
 def _backoff(attempt: int, status: int | None) -> float:
@@ -356,33 +414,35 @@ class LLM:
         user = user.encode("utf-8", "replace").decode("utf-8")
         usage = Usage()
         async with self._sem:
+            await _pace_tokens(system, user)
             for attempt in range(_ATTEMPTS):
-                await _pace(self.rpm)
+                await _pace_attempt(self.rpm)
                 try:
-                    if r == "anthropic":
-                        res = await _anthropic_once(
-                            client,
-                            system,
-                            user,
-                            schema=schema,
-                            model=model,
-                            effort=self.effort,
-                            max_tokens=max_tokens,
-                            timeout=self.timeout,
-                            usage=usage,
-                            stream=self.streams(max_tokens),
-                        )
-                    else:
-                        res = await _openrouter_once(
-                            client,
-                            system,
-                            user,
-                            schema=schema,
-                            model=model,
-                            max_tokens=max_tokens,
-                            timeout=self.timeout,
-                            usage=usage,
-                        )
+                    async with _slot():
+                        if r == "anthropic":
+                            res = await _anthropic_once(
+                                client,
+                                system,
+                                user,
+                                schema=schema,
+                                model=model,
+                                effort=self.effort,
+                                max_tokens=max_tokens,
+                                timeout=self.timeout,
+                                usage=usage,
+                                stream=self.streams(max_tokens),
+                            )
+                        else:
+                            res = await _openrouter_once(
+                                client,
+                                system,
+                                user,
+                                schema=schema,
+                                model=model,
+                                max_tokens=max_tokens,
+                                timeout=self.timeout,
+                                usage=usage,
+                            )
                     return CallResult(res, usage)
                 except Exception as e:
                     name = type(e).__name__
@@ -398,6 +458,9 @@ class LLM:
                     )
                     if transient and attempt < _ATTEMPTS - 1:
                         usage.retries += 1
+                        if os.environ.get(SLOTS_ENV) or os.environ.get(PACER_ENV):
+                            # shared-budget runs only: the driver counts 429 / 529 from the log
+                            print(f"  llm retry: status={status} {name}", flush=True)
                         await _sleep(_backoff(attempt, status))
                         continue
                     usage.errors += 1
@@ -428,9 +491,13 @@ class LLM:
             # a transient failure (e.g. the org output-token rate limit is saturated by other
             # runs) is retried with a backoff for up to ~30 min; a 401 still raises at once
             for attempt in range(30):
-                out = await self.call(
-                    model=model, system="Reply JSON.", user='Return {"a":1}', schema=schema
-                )
+                token = _NO_SLOT.set(True)
+                try:
+                    out = await self.call(
+                        model=model, system="Reply JSON.", user='Return {"a":1}', schema=schema
+                    )
+                finally:
+                    _NO_SLOT.reset(token)
                 if out.result == {"a": 1} or out.result is not None:
                     break
                 print(

@@ -254,6 +254,12 @@ def register(sub: argparse._SubParsersAction) -> None:
         q.add_argument("--judge-model", default=DEFAULT_MODEL)
         q.add_argument("--rpm", type=float, default=1000.0)
         q.add_argument("--concurrency", type=int, default=96)
+        q.add_argument(
+            "--itpm",
+            type=float,
+            default=0.0,
+            help="plan 0120 B1: input tokens per minute under the shared token pacer; 0 = off",
+        )
         q.add_argument("--limit", type=int, default=None, help="smoke: at most N calls / cells")
 
     g = osub.add_parser("judge-gt", help="Stage 2: refusal labels (orgt-v1) -> gt_labels.jsonl")
