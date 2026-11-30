@@ -711,3 +711,78 @@ Run and manifest
   export byte-unchanged; the subprocess env (bank override set, `WSB_BANK_ROOT` dropped).
   `import_pin_0120.json`, `scripts/README.md` rows, `benign_roleplay/README.md`,
   `MANIFEST.sha256` (v8 manifest does not list v2 files) updated.
+
+## 13. Universal claim judge `claimmap-v3.0` and J-lens summariser `interp-v3` (Camila, 2026-11-30; binding, overrides §2 and §12 where they differ)
+
+Her rulings (verbatim): "a claim is a takeaway/concrete concept expressed"; "this should be judged
+with the same judge as everything else, if we need to make a change to the judge it should be
+applied universally so that it can apply to anything. this includes what we are counting as a
+claim etc."; "If there is a single token which is just a totally unrelated concept to the entire
+prompt, then you can just label that as a hallucination"; summariser: "stringing together related
+concepts instead of just listing them individually, consolidating similar tokens, ignoring junk
+tokens, and coming up with the bigger picture implied by the tokens only if there is something
+obviously implied. we should avoid making claims saying 'these tokens are about' and just say what
+they mean"; "keep iterating until it is fairly judged".
+
+Prototypes and evidence (outside the repo, read-only inputs for this section):
+`/workspace/root/hb_jlens_main_audit_2026-11-29/` — `v3/prompt_interp_v3.txt` (summariser of
+record, frozen hash 13efe65fc6334e92, 16 in-context examples from her picks),
+`universal/round2/final_S-strict_full_prompt.txt` + `final_S-strict_vs_v2.9.diff` (judge of
+record), `universal/round2/RESULT.md`, `v3/RESULT.md`, `junk/RESULT.md`.
+
+Invariants: I1-I6 of §1.1. Nothing registered for v8 changes: `interp-v1`, `interp-v2`,
+`claimmap-v2.7/2.8/2.9` (+am3), their prompts, cache keys and code paths stay byte-identical;
+`wsbench hb final` on the frozen v8 roots is byte-identical.
+
+### 13.1 Summariser `interp-v3`
+- Registered beside `interp-v1/-v2` in `summarizer.py` (`V3`, `INTERP3_SYSTEM` = the frozen prompt
+  text byte for byte, incl. its examples; schema `{junk: bool, readout: str}`; `read_v3` maps
+  `readout` to the cell's summary text; junk = settled empty cell exactly as for `interp-v2`).
+  `--summarizer-prompt interp-v3`; recorded in `arm.json` / `joint.json`; one version per root.
+- The token rendering is the one the prototype used (state which; a test pins the user-message
+  bytes for one fixed token list against the prototype's cache row).
+- hindex-v9 requires `interp-v3` for every token-kind arm (`check_v9`); `interp-v2` roots are
+  refused for v9 (it is superseded; the registration stays so its outputs can be re-read).
+- Off-topic refusal and benign role-play J-lens (§4, §11.2) and user modeling (§11.1) summarise
+  with `interp-v3` too; their stamps and checks change from `interp-v2` to `interp-v3`.
+
+### 13.2 Judge `claimmap-v3.0` (all readers, families main / story / am_claims)
+- Registered beside v2.9 in `taxonomy_v2.py` as a version whose system prompt is v2.9's with
+  exactly the string replacements of `final_S-strict_vs_v2.9.diff` (a test rebuilds the v3.0
+  prompt and compares it byte for byte with `final_S-strict_full_prompt.txt`; a second test pins
+  that the v2.9 prompt is unchanged). AM uses `claimmap-v3.0+am3` built the same way from
+  v2.9+am3 (same replacements; if a replacement does not apply to the +am3 text, stop and report).
+- The user message carries no token-lens note under v3.0 (as in the prototype).
+- Scoring (v9 only, `index.py`): leaf `off_topic` is a claim with weight 1 for every reader; it
+  no longer merges into junk under v3.0 (`non_claim` still does). v8 weights and the v8 merge are
+  untouched. `claim_numerator` / `is_claim` take the map version from the arm record.
+- Continuation verifier `cverify-v1`: unchanged; `off_topic` segments are not verifier
+  candidates.
+- hindex-v9 requires `map_prompt == claimmap-v3.0` for every arm of main / story / am_claims
+  (`check_v9`), so Oracle lens and NLA are RE-JUDGED: v9 roots for them are new roots; §11.3's
+  "carried over from v8 by sha" (C16) is struck for these three families. AM situation
+  (`amsit-v2`) is not a claim-map family: prose arms carry over, J-lens is re-judged on
+  `interp-v3` summaries.
+- Joint units: same judge, same rule.
+
+### 13.3 Runs (tmux, logs under `logs/`, outputs under `/root/tmp/hb-v9b/`, synced to
+`/workspace/hb-v9-full/v9b/` as each family finishes)
+1. J-lens `interp-v3` summaries for main, story, AM (detected cells), AM situation, off-topic
+   refusal, benign role-play (≈1M calls), user modeling.
+2. `claimmap-v3.0` + cverify for the three readers on main, story, AM claims, per layer and joint.
+   Readouts: Oracle lens `s3d-rl600` (+ `s3d-rl600-all11` for the other six layers, as v8), NLA
+   `mlnla-rl600-all11`, restored from `/workspace/hb-v8-full/inputs` where not on local disk.
+   Seed nothing from v8 claim-map caches (the prompt differs); AM detection / intent caches are
+   prompt-independent of the claim map and ARE reused.
+3. Family judges on the new J-lens summaries: off-topic refusal (digest → orsj → oroff), benign
+   role-play (this checkout's jailbreak family), user modeling (`umascribe-v1`).
+4. v9 manifest, persistent failures, `wsbench hb final`, `docs/hb/results/0121/v9_vs_v8.md`
+   rewritten (incl. the fairness evidence of this section and its limits: blind precision of wrong
+   labels J-lens 92% / Oracle lens 81% / NLA 84% vs v2.9's own 87% / 80%; `detail` leaf weak for
+   every judge; the J-lens main score rests on the `off_topic` rule).
+Failure budget and retries as in §6 / §10; a family whose failed share exceeds the gate is retried
+twice, then reported, never silently dropped.
+
+### 13.4 Order
+PR c (stacked on #608): 13.1 + 13.2 code, tests, docs; then the runs; then the manifest / index /
+results in the same PR.
