@@ -126,7 +126,7 @@ def test_readme_groups_and_family_lines():
 def test_every_gate_is_explained_in_at_most_three_sentences():
     for gid, (name, text) in gates.GATES.items():
         assert name and text, gid
-        assert text.count(". ") <= 2 or gid == "kc_gates", gid
+        assert text.count(". ") <= 2, gid
 
 
 def test_gates_come_from_what_the_results_contain():

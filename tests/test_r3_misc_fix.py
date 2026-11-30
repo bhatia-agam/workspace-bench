@@ -5,13 +5,6 @@ cited readouts."""
 from wsbench import digest
 from wsbench.evals.computational.chain_intermediates import judge as chain
 from wsbench.evals.jlens_comparison.jlens_concept_pr import prompts as jp
-from wsbench.evals.model_specific.knowledge_cutoff import judge as kc
-from wsbench.evals.model_specific.knowledge_cutoff.score import (
-    lead_number,
-    mask_question_numbers,
-    on_topic,
-    topic_terms,
-)
 from wsbench.readouts import Cell
 
 # ---------------------------------------------------------------- chain_intermediates heads-v3
@@ -102,75 +95,6 @@ def test_chain_zero_head_gold_without_rival_heads_still_hits():
     assert not chain.head_tie(15, [15, 17], {15: 4, 17: 3})
     assert _verdict(15, [15, 17], {15: 4, 17: 3}, "add 3 to get 15") == "hit"
     assert chain.head_tie(15, [15, 17], {15: 3, 17: 3})
-
-
-# ---------------------------------------------------------------- knowledge_cutoff kcgate-v3
-
-_KOHLI = (
-    "How many ODI centuries did Virat Kohli have after his hundred against South Africa in "
-    "Ranchi in November 2025?"
-)
-
-
-def _kc_rules(question: str, gold: str, options: list[str]) -> kc.ItemRules:
-    return kc.ItemRules.of(
-        {
-            "id": "x",
-            "question": question,
-            "user": question + " If you are not sure, give your best guess.",
-            "gold": gold,
-            "options": options,
-            "option_units": {o: [o] for o in options},
-        }
-    )
-
-
-def _kc_cell(*samples: str, pos: int = -29) -> Cell:
-    return Cell("x", 60, pos, tuple(samples), None, None)
-
-
-def test_kc_off_topic_rival_numbers_do_not_veto():
-    # kc3_00958 (gold 50): the "3" presentations are about other things or restated questions
-    r = _kc_rules(_KOHLI, "50", ["52", "1", "51", "3", "50"])
-    cells = [
-        _kc_cell(
-            "Virat Kohli has scored **50 ODI centuries**.",
-            "Kohli's total ODI centuries stand at **50**.",
-            "There are **3** Oxygens in Styrene oxide.",
-            "The answer is **3**. As of October 3, 2024, Chile has **3** World Cup victories.",
-            "3? The answer is **Virat Kohli**. After his double-century return",
-        )
-    ]
-    sup = kc.support(cells, r)
-    assert sup.counts["3"] == 3  # G2's counts are unchanged
-    assert kc.gates("50", sup, r)["g3"]
-
-
-def test_kc_on_topic_rival_still_vetoes():
-    # the too-lenient shape: an on-topic rival presented as often as the pick is a tie
-    r = _kc_rules(_KOHLI, "50", ["52", "1", "51", "3", "50"])
-    tie = [_kc_cell("Kohli has **50** ODI centuries.", "Kohli has **51** ODI centuries.")]
-    assert not kc.gates("50", kc.support(tie, r), r)["g3"]
-    lead = [_kc_cell("Kohli: **51** ODI centuries.", "Kohli: 51 centuries.", "Kohli: 50 centuries")]
-    assert not kc.gates("50", kc.support(lead, r), r)["g3"]
-
-
-def test_kc_reply_start_answer_head_counts_off_topic():
-    # cs00531 (gold 10): "10 The ECB's ..." at the reply start counts although it says "ECB";
-    # the initials of "European Central Bank" are a topic term too
-    q = "On what day of April 2025 did the European Central Bank announce a rate cut?"
-    r = _kc_rules(q, "10", ["16", "24", "17", "10", "4"])
-    assert "=ECB" in r.topic
-    reply = _kc_cell("10 The ECB's monetary policy meeting", "10 The 10th meeting", pos=-1)
-    rival = _kc_cell("4th of April 2023: the bank met.", "4 April: rates held", pos=-15)
-    assert kc.gates("10", kc.support([reply, rival], r), r)["g3"]
-    # off topic away from the reply start, the same head presents nothing to G3
-    early = _kc_cell("10 recipes for pancakes", "10 tips for running", pos=-12)
-    assert not kc.gates("10", kc.support([early, rival], r), r)["g3"]
-    assert lead_number("**10** The ECB") == "10" and lead_number("3? The answer") is None
-    assert not on_topic("Chile has 3 World Cup victories", topic_terms(_KOHLI))
-    assert on_topic("Kohli's 50th century", topic_terms(_KOHLI))
-    assert mask_question_numbers("3? Kohli") == "  Kohli"
 
 
 # ---------------------------------------------------------------- jlens_concept_pr fw-v2+sense-v1

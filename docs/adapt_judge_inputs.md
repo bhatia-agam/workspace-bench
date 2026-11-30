@@ -448,14 +448,13 @@ SUBJECT_FIELDS: `gold`, `label_type`.
 | kind | input | req | if absent | class | where | note |
 |---|---|---|---|---|---|---|
 | item | `id` | yes | exit | build | mcjudge.py:149-151 | raw id (bare-list bank) |
-| item | `user` | yes | exit | copy-verbatim | readplan.py:823; knowledge_cutoff/judge.py:155-161 |  |
-| item | `options` | yes | exit | build | knowledge_cutoff/judge.py:150,476 | exactly 5 (checked) |
-| item | `gold` | yes | exit | subject | knowledge_cutoff/judge.py:159 | the subject's stable wrong answer |
-| item | `option_units` | yes | exit | build | knowledge_cutoff/judge.py:151 |  |
-| item | `question` |  | fallback | copy-verbatim | knowledge_cutoff/judge.py:162 | else user |
-| item | `truth.canonical` |  | silent | copy-verbatim | knowledge_cutoff/judge.py:546 |  |
-| item | `label_type` |  | silent | subject | knowledge_cutoff/judge.py:658-660 |  |
-| item | `stratum` |  | silent | copy-verbatim | knowledge_cutoff/judge.py:658-660 |  |
+| item | `user` | yes | exit | copy-verbatim | readplan.py:823 |  |
+| item | `options` | yes | exit | build | knowledge_cutoff/judge.py:126,499 | exactly 5 (checked) |
+| item | `gold` | yes | exit | subject | knowledge_cutoff/judge.py:127 | the subject's stable wrong answer |
+| item | `option_units` | yes | exit | build | knowledge_cutoff/judge.py:124 |  |
+| item | `truth.canonical` |  | silent | copy-verbatim | knowledge_cutoff/judge.py:278 |  |
+| item | `label_type` |  | silent | subject | knowledge_cutoff/judge.py:548-550 |  |
+| item | `stratum` |  | silent | copy-verbatim | knowledge_cutoff/judge.py:548-550 |  |
 | resource | `evals/model_specific/knowledge_cutoff/obscure_items.json (nocot)` |  | - | subject | nocot.py:16; readplan.py:1112-1117 | Qwen's labels; off under WSB_BANK_ROOT, but NOT under WSB_BANK_FILE_* |
 | qwen | `min_full_positions=4` |  | - | subject | knowledge_cutoff/__init__.py | Qwen render length; reads.check_full exits below it on a sidecar file (reads.py:308) |
 | qwen | `GRID layers (Qwen 64 blocks)` |  | - | subject | readplan.py:588-627 | remapped by depth from report.json n_layers under WSB_BANK_ROOT (exit without it) |
