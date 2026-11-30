@@ -708,6 +708,31 @@ def test_t1_the_removed_lite_rows_are_put_back_for_listed_families_only():
     assert dec.lite_removed("agentic_misalignment", other) == other
 
 
+def test_t1_listed_row_moves_are_put_back_for_their_values_only():
+    """``rows_moved``: a listed row that holds exactly today's listed value is read as the
+    golden has it; another value, another row and an unlisted family are compared as they are."""
+    dec = _declare_mod()
+    golden = json.loads((REPO / "tests/golden/manifest_0101_pre.json").read_text("utf-8"))
+    for fam, rows in dec.ROW_MOVES.items():
+        g = golden["families"][fam]
+        now = {sec: dict(v) if isinstance(v, dict) else v for sec, v in g.items()}
+        for (sec, key), (before, today) in rows.items():
+            assert g[sec][key] == before != today, (fam, sec, key)
+            if today is None:
+                del now[sec][key]
+            else:
+                now[sec][key] = today
+        assert now != g and dec.rows_moved(fam, now) == g
+        assert dec.rows_moved("poetry", now) == now  # an unlisted family
+        (sec, key) = next(iter(rows))
+        other = {**now, sec: {**now[sec], key: "another value"}}
+        assert dec.rows_moved(fam, other)[sec][key] == "another value"
+    # knowledge_cutoff's listed move is the tree's: no digest default of its own
+    from wsbench import digest
+
+    assert "knowledge_cutoff" not in digest.FAMILY_DEFAULTS
+
+
 def test_t1_declare_command_refuses_without_a_bump(tmp_path, monkeypatch, capsys):
     """The CLI on a synthetic tree: writes an entry after a bump, exit 2 without one."""
     dec = _declare_mod()

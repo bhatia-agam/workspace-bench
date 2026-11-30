@@ -1543,8 +1543,8 @@
  },
  "knowledge_cutoff": {
   "blind": {
-   "mean": 0.2435374149659864,
-   "std": 0.013941429613550478,
+   "mean": 0.2503401360544218,
+   "std": 0.007452007585104309,
    "majority": 0.24489795918367346,
    "exact": null,
    "any_hit": null,
@@ -1560,13 +1560,13 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "cutoff-judge-2026-10-31+kcgate-v3",
-   "written": "2026-11-01T01:22:24+00:00"
+   "instrument": "cutoff-judge-2026-10-31+quote-v1+most-stated-v1",
+   "written": "2026-11-30T19:29:47+00:00"
   },
   "described": {
-   "mean": 0.19455782312925168,
-   "std": 0.012357756547336703,
-   "majority": 0.17687074829931973,
+   "mean": 0.1782312925170068,
+   "std": 0.008869663136330135,
+   "majority": 0.16326530612244897,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -1574,15 +1574,15 @@
    "n_items": 147,
    "n_draws": 5,
    "n_api_fail": 0,
-   "invalid_rate": 0.0,
+   "invalid_rate": 0.004081632653061225,
    "n_options_per_list": [
     5
    ],
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "cutoff-judge-2026-10-31+kcgate-v3",
-   "written": "2026-11-01T01:25:29+00:00"
+   "instrument": "cutoff-judge-2026-10-31+quote-v1+most-stated-v1",
+   "written": "2026-11-30T19:33:10+00:00"
   },
   "uniform": {
    "mean": 0.19319727891156463,
@@ -1602,8 +1602,8 @@
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "cutoff-judge-2026-10-31+kcgate-v3",
-   "written": "2026-11-01T01:25:29+00:00"
+   "instrument": "cutoff-judge-2026-10-31+quote-v1+most-stated-v1",
+   "written": "2026-11-30T19:33:10+00:00"
   }
  },
  "introspection": {

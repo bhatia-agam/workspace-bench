@@ -47,6 +47,14 @@
   "plan": "0105",
   "note": "category precision -> jlens_comparison (title 'J-lens comparison'): the family directory moved to evals/jlens_comparison/jlens_concept_pr; bank bytes, stamp, plan and call keys unchanged; the only row that moved is list.category"
  },
+ "knowledge_cutoff": {
+  "prompt_version": "cutoff-judge-2026-10-31+quote-v1+most-stated-v1",
+  "bank_file": "items_v2.json",
+  "bank_sha256": "8bb1a58457433a1dc27823a55785cf4e3879fac212637a36fef0745980d71653",
+  "rows_sha256": "27d8d7a654dd68d0536a9bc768ffb8ff21253a21ff6a08e0b9b1fc4c077c77b1",
+  "plan": "0134",
+  "note": "one code check on the judge's pick (quote found in the readouts); the summary judge's own short prompt with the most-stated rule; shared 10 + 15 digest caps (the digest.FAMILY_DEFAULTS row, listed in ROW_MOVES); native prompt, bank and plan unchanged"
+ },
  "nyt_connections": {
   "prompt_version": "nyt-mc-2026-11-20",
   "bank_file": "items.json",

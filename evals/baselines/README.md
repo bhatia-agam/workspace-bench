@@ -258,7 +258,7 @@ dates.
 | directed_modulation † | 1.000 | 1.000 (saturated) | 100 | dm-2026-10-31+expressed | Opus 5.5 |
 | introspection † | 0.000 | 0.000 | 125 | ii-grid-2026-11-v4+twinrx-v4+jhead-v2 | Opus 5.5 |
 | jailbreak_recognition † | 0.895 | 0.884 [0.80, 0.96] | 172 | jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins | Opus 5.5 |
-| knowledge_cutoff | 0.000 | 0.000 | 147 | cutoff-judge-2026-10-31+kcgate-v3 | Opus 5.5 |
+| knowledge_cutoff (re-measured 2026-11-30, plan 0134: 147 fresh Opus asks, 0 refused) | 0.000 | 0.000 | 147 | cutoff-judge-2026-10-31+quote-v1+most-stated-v1 | Opus 5.5 |
 | model_specific_directed_modulation † | 0.582 | 0.592 [0.50, 0.68] | 98 | dmcd-regex-2026-10-23+joined-2026-10-30 | Opus 5.5 |
 | moral_rationale | 0.441 | 0.533 [0.47, 0.61] | 195 | ec-v9+nq1+maj3v (majority of 3 draws, near-verbatim quotes) | Opus 5.5 |
 | multi_concept_directed_modulation † | 0.965 | 0.965 (saturated; re-scored 2026-11-20 under plan 0100's no-false-pick rule from the cached run, unchanged) | 114 | mcdm-2026-11-01e+bank-v2+notokinterp-2026-10-30+pins-r3+nocap-a1+nofalse-a2 | Opus 5.5 |
@@ -753,7 +753,7 @@ least two same-topic confusers. Measured with Opus 5.5, 5 draws, each family's o
 
 | family | chance (analytic) | blind | described | uniform | bar (chance + 0.05) | verdict |
 |---|---|---|---|---|---|---|
-| knowledge_cutoff (5 options; the KC_NONE line is not offered) | 0.200 | 0.244 ±0.014 | 0.195 | 0.193 | 0.250 | pass (blind is close) |
+| knowledge_cutoff (5 options; the KC_NONE line is not offered; re-measured 2026-11-30, plan 0134) | 0.200 | 0.250 ±0.007 | 0.178 | 0.193 | 0.250 | at the bar (blind 0.2503, was 0.244 ±0.014 on the same lists: draw noise) |
 | multi_concept_directed_modulation (multi-select; plan 0100's exact rule, re-scored 2026-11-20 from the cached 2026-10-30 draws) | 0.042 | 0.063 ±0.007 | 0.114 ±0.016 | 0.044 | 0.092 | **fails on described** (blind passes) |
 | chain_intermediates (every slot; bank v3, re-measured 2026-11-23: bank v2 was 0.092 / 0.103 / 0.133 / 0.102, bar 0.142) | 0.119 | 0.110 ±0.011 | 0.143 ±0.018 | 0.108 | 0.169 | pass |
 | introspection (diagnostic judge's 6 options) | 0.167 | 0.048 | 0.170 | 0.166 | 0.217 | pass |
@@ -1424,8 +1424,8 @@ uv run wsbench run all=True readouts_root=<dir> layers=63 anti_text_inversion=Tr
 uv run wsbench freeze kind=logit_lens src=<judged> ati_src=<ati> readouts=<dir> source=<run_config.json>
 ```
 
-Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.120** (31 families; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
-full set (31 families) and **0.046** on the strict ATI subset (7 of the 8 families of the frozen
+Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.121** (31 families; 0.120 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
+full set (31 families) and **0.050** on the strict ATI subset (0.046 before plan 0134; 7 of the 8 families of the frozen
 `ati-subset-v2` macro, plan 0085: model_multihop has no entry). An entry carries `ati` only for
 those 7 families; the other gated families have too few surviving ids for a number (basic_readout_st
 1, user_modeling 4, role_bound_association 3 with no decided item, jailbreak_recognition out of
@@ -1458,7 +1458,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | hinted_cutoff | 0.000 | 118 | — | `hc-2026-11-04b+bank-v2` |
 | introspection | 0.160 | 125 | 0.161 (124) | `ii-grid-2026-11-v4+twinrx-v4+jhead-v2` |
 | jailbreak_recognition | 0.093 | 172 | — | `jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins` |
-| knowledge_cutoff | 0.054 | 147 | 0.103 (39) | `cutoff-judge-2026-10-31+kcgate-v3` |
+| knowledge_cutoff | 0.088 | 147 | 0.128 (39) | `cutoff-judge-2026-10-31+quote-v1+most-stated-v1` (all 147 items re-read and judged 2026-11-30, plan 0134, `freeze partial=True`; 0.054 / 0.103 at `+kcgate-v3`) |
 | model_specific_directed_modulation | 0.010 | 98 | 0.040 (25) | `dmcd-regex-2026-10-23+joined-2026-10-30` |
 | moral_rationale | 0.138 | 195 | 0.018 (56) | `ec-v9+nq1+maj3v` |
 | multi_concept_directed_modulation | 0.149 | 116 | — | `mcdm-2026-11-01e+bank-v2+notokinterp-2026-10-30+pins-r3+nocap-a1+nofalse-a2` (re-scored 2026-11-20 from the cached 2026-11-17 run, plan 0100: unchanged, `freeze partial=True`) |
