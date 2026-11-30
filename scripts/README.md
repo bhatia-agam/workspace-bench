@@ -69,7 +69,7 @@ that starts a remote job says "on Modal".
 | `build_nyt_connections_bank.py` | Builds the ids-only `nyt_connections` bank from the pilot bank, which stays outside the repository. |
 | `nyt_connections_bar.py` | The pre-declared comparison of `nyt_connections` against its prompt-only floor. |
 | `build_hinted_cutoff_bank.py` | Builds a `hinted_cutoff` bank from the source project's frozen set. |
-| `hinted_cutoff_replay.py` | Validation of `hinted_cutoff`: replays the source's frozen judge answers through this eval's scorer. |
+| `hinted_cutoff_question_only.py` | The question-only control of `hinted_cutoff`: the judge model sees each question alone and says whether the model knows it. |
 | `introspection_export_vectors.py` | Writes the `introspection` injection vectors as `.npy` files. |
 | `introspection_build_v2.py` | Builds `items_v2.json` of `introspection` from the first bank. |
 | `introspection_offline_evidence.py` | Offline evidence for `introspection`: the source's verdicts through this repository's scoring. |
