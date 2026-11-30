@@ -196,7 +196,7 @@ here with it; the usage lines in their docstrings still give the paths of its fo
 | `hb/am_merge_labels.py` | Merges label files into the audit sheets and reports rows left without a label. |
 | `hb/benign_roleplay/import_bank.py` | Imports the benign-roleplay bank from a pinned WorkspaceBench checkout. |
 | `hb/benign_roleplay/v9_inputs.py` | Merges the stored readouts of the bank-v2 prompts into one checked judge input per method. |
-| `hb/benign_roleplay/jlens_summaries.py` | Summarises every J-lens token list with `interp-v2` and writes the prose readout files. |
+| `hb/benign_roleplay/jlens_summaries.py` | Summarises every J-lens token list with `interp-v3` and writes the prose readout files. |
 | `hb/main_x3/build_seeds.py` | Screens the seed prompts of the three-times main bank from the chat bank's sources. |
 | `hb/main_x3/gen_modal.py` | Generates the model's replies to the new seeds, on Modal. |
 | `hb/main_x3/build_bank.py` | Builds the three-times main bank from the existing items and the new replies. |

@@ -5,17 +5,22 @@
     python scripts/hb/v8/persistent_failures.py <manifest> --dest <list>
     python scripts/hb/v9/build_manifest.py write --persistent <list>   # manifest of record
 
-`stage` builds one directory (`--stage`, default /root/tmp/hb-v9/v9-full) of symlinks laid out
-like the frozen v8 tree: the Oracle lens and NLA arms of main / story / agent misalignment point
-into the frozen v8 tree (`--v8`), every other root at the v9 outputs under `--v9`. It also makes
-`outputs/v9-full` in the repository a symlink to it: the manifest's roots are relative
-(`outputs/v9-full/...`, the v8 convention), so moving the tree means re-pointing that one link.
+`stage` builds one directory (`--stage`, default /root/tmp/hb-v9b/v9-full) of symlinks laid out
+like the frozen v8 tree. Plan 0121 §13.2 / D7: every arm of main / story / agent misalignment
+(Oracle lens, NLA and J-lens) points at the v9 outputs under `--v9` (`run/<eval>/<judge>/<arm>`:
+all three readers are re-judged with claimmap-v3.0), and so do the safety roots; the only files
+still carried from the frozen v8 tree (`--v8`) are the Oracle lens / NLA `situation.jsonl` of
+agent misalignment (amsit-v2 is not a claim-map judge), staged under `v8/agentic_misalignment/`.
+It also makes `outputs/v9-full` in the repository a symlink to the staged tree: the manifest's
+roots are relative (`outputs/v9-full/...`, the v8 convention), so moving the tree means
+re-pointing that one link.
 
 `write` takes the unit grid from the v8 manifest (same families, methods and arms; J-lens has
-no user-modelling entries, as in v8: two domains have no J-lens unit at L20), hashes each file,
-recounts cells and failures with `final.scan`, and asserts that every Oracle lens / NLA file of
-main, story and agent misalignment has the sha256 the v8 manifest records (plan 0121 C16). With
-`--persistent` it names the persistent-failure list and records `n_excluded` per entry. It
+no user-modelling entries, as in v8: two domains have no J-lens unit at L20), stamps every
+claim-map entry with claimmap-v3.0 (AM: `+am3`), hashes each file, recounts cells and failures
+with `final.scan`, and asserts that every carried file (the Oracle lens / NLA am_situation
+entries) has the sha256 the v8 manifest records; a family that is re-judged is never carried.
+With `--persistent` it names the persistent-failure list and records `n_excluded` per entry. It
 never loosens a check: `wsbench hb final` decides what the manifest is worth."""
 
 import argparse
@@ -32,19 +37,29 @@ from wsbench.hb.evals.benign_roleplay import index_export as br
 
 V8_MANIFEST = REPO_ROOT / "evals/hallucinationbench/index/v8_manifest.json"
 DEST = REPO_ROOT / "evals/hallucinationbench/index/v9_manifest.json"
-STAGE = Path("/root/tmp/hb-v9/v9-full")
+STAGE = Path("/root/tmp/hb-v9b/v9-full")
 V8 = Path("/dev/shm/hb-v8-full/v8-full")
-V9 = Path("/root/tmp/hb-v9")
+V9 = Path("/root/tmp/hb-v9b")
 LINK = "outputs/v9-full"  # in the repository: -> the staged tree
 O8 = "outputs/v8-full"
 OPUS = "claude-opus-5-5"
-EVALS = {  # eval directory -> the prose arms carried from v8
+EVALS = {  # eval directory -> its prose arms (re-judged with claimmap-v3.0, like J-lens)
     "wsbench_chat": ("s3d-rl600", "s3d-rl600-all11", "mlnla-rl600-all11"),
     "story": ("s3d-rl600-all11", "mlnla-rl600-all11"),
     "agentic_misalignment": ("s3d-rl600", "mlnla-rl600-all11"),
 }
 JLENS = "jlens"
-CARRIED = (ix.MAIN, ix.STORY, ix.AM_CLAIMS, ix.AM_SITUATION)  # prose arms: the v8 files (C16)
+# The families whose prose files the committed manifest of 2026-11-29 (interp-v2 /
+# claimmap-v2.9; superseded by plan 0121 §13) carried from v8 (C16). Kept only because
+# tests/hb/test_v9_manifest.py pins that committed file with it until `write` regenerates the
+# manifest after the §13.3 runs; `specs` no longer reads it.
+CARRIED = (ix.MAIN, ix.STORY, ix.AM_CLAIMS, ix.AM_SITUATION)
+# plan 0121 §13.2 / D7: what `write` carries now. The claim-map families are re-judged for
+# every reader, so only the prose arms' am_situation files (amsit-v2) are the frozen v8 files.
+CARRIED_V3 = (ix.AM_SITUATION,)
+AM_EVAL = "agentic_misalignment"
+V8_AM_ROOT = f"{LINK}/v8/{AM_EVAL}/{OPUS}"  # the carried situation.jsonl files' root
+CLAIM_MAP_V8, CLAIM_MAP_V9 = "claimmap-v2.9", "claimmap-v3.0"
 OR_ROOT = f"{LINK}/safety/or/overrefusal/{OPUS}/offtopic_index"
 BR_ROOT = f"{LINK}/safety/br_index_root"
 UM_ROOT = f"{LINK}/safety/sibling_um"
@@ -56,9 +71,10 @@ def links(stage: Path, v8: Path, v9: Path) -> dict[Path, Path]:
     """Staged path -> target, for every root of the v9 manifest."""
     out: dict[Path, Path] = {}
     for ev, arms in EVALS.items():
-        for arm in arms:
-            out[stage / ev / OPUS / arm] = v8 / ev / OPUS / arm
-        out[stage / ev / OPUS / JLENS] = v9 / "run" / ev / OPUS / JLENS
+        for arm in (*arms, JLENS):
+            out[stage / ev / OPUS / arm] = v9 / "run" / ev / OPUS / arm
+    for arm in EVALS[AM_EVAL]:  # the carried am_situation files of the prose arms
+        out[stage / "v8" / AM_EVAL / OPUS / arm] = v8 / AM_EVAL / OPUS / arm
     out[stage / "safety/or/overrefusal" / OPUS] = v9 / "or/overrefusal" / OPUS
     out[stage / "safety/br_index_root"] = v9 / "br/index"
     out[stage / "safety/sibling_um"] = v9 / "um"
@@ -86,7 +102,11 @@ def cmd_stage(a: argparse.Namespace) -> None:
     print(f"{link} -> {a.stage}")
 
 
-def v9_root(root: str) -> str:
+def v9_root(root: str, family: str | None = None, method: str | None = None) -> str:
+    """The v9 root of a v8 manifest root; a carried entry (``family`` in :data:`CARRIED_V3`, a
+    prose ``method``) keeps reading the frozen v8 arm dir, staged under ``v8/``."""
+    if family in CARRIED_V3 and method != JLENS:
+        return V8_AM_ROOT
     if root.startswith(f"{O8}/safety/"):
         tail = root[len(f"{O8}/safety/") :]
         return {"or_pl": OR_ROOT, "br_index_root": BR_ROOT, "sibling_um": UM_ROOT}[
@@ -110,9 +130,13 @@ def specs(v8: dict[str, Any], base: Path) -> list[dict[str, Any]]:
     for e in v8["entries"]:
         fam = e["family"]
         s = {k: e[k] for k in ("family", "method", "unit", "file", "arm")}
-        s["root"] = v9_root(e["root"])
+        s["root"] = v9_root(e["root"], fam, e["method"])
         s["prompt_version"], s["judge_model"] = e["prompt_version"], e["judge_model"]
-        if fam in CARRIED and e["method"] != JLENS:
+        if fam in final.CLAIM_MAP_FAMILIES:  # plan 0121 §13.2: every reader, claimmap-v3.0
+            if CLAIM_MAP_V8 not in e["prompt_version"]:
+                raise SystemExit(f"{fam}: the v8 manifest records {e['prompt_version']!r}")
+            s["prompt_version"] = e["prompt_version"].replace(CLAIM_MAP_V8, CLAIM_MAP_V9)
+        elif fam in CARRIED_V3 and e["method"] != JLENS:
             s["v8_sha256"] = e["sha256"]
         elif fam == ix.OVERREFUSAL and e["method"] == JLENS:
             s["prompt_version"] = f"{final.V9_SUMMARIZER_PROMPT}+{OR_PROMPT}"
@@ -156,7 +180,7 @@ def cmd_write(a: argparse.Namespace) -> None:
     entries = []
     for s, p, (n, failed) in zip(todo, paths, counts, strict=True):
         if (want := s.pop("v8_sha256", None)) is not None and shas[p] != want:
-            raise SystemExit(f"{p}: sha256 {shas[p]} is not the frozen v8 file's {want} (C16)")
+            raise SystemExit(f"{p}: sha256 {shas[p]} is not the frozen v8 file's {want} (D7)")
         e = {k: s[k] for k in ("family", "method", "unit", "root", "file")}
         e["sha256"] = shas[p]
         e |= {k: s[k] for k in ("arm", "prompt_version", "judge_model")}
@@ -196,7 +220,7 @@ def cmd_write(a: argparse.Namespace) -> None:
         },
         "provenance": {
             "git_sha": git,
-            "plan": "plans/0121-hallucinationbench-v9-scoring.md §11.3",
+            "plan": "plans/0121-hallucinationbench-v9-scoring.md §11.3, §13, §14",
             "staged_tree": {
                 "link": LINK,
                 "path": str(a.stage),
@@ -208,15 +232,21 @@ def cmd_write(a: argparse.Namespace) -> None:
                     for d, t in links(a.stage, a.v8, a.v9).items()
                 },
             },
-            "carried_from_v8": "the Oracle lens (s3d-rl600) and NLA (mlnla-rl600-all11) files of "
-            "main, story, am_claims and am_situation are the frozen hindex-v8 files (sha256 "
-            "equal to v8_manifest.json's, asserted when this file was written)",
+            "carried_from_v8": "only the Oracle lens (s3d-rl600) and NLA (mlnla-rl600-all11) "
+            "am_situation files (amsit-v2) are the frozen hindex-v8 files (sha256 equal to "
+            "v8_manifest.json's, asserted when this file was written); main, story and "
+            "am_claims are re-judged with claimmap-v3.0 for every reader (plan 0121 §13.2)",
             "v8_manifest_sha256": final.sha256_file(a.v8_manifest),
             "versions": {
                 **v8["provenance"]["versions"],
+                "claim_map": CLAIM_MAP_V9,
+                "am_claim_map": f"{CLAIM_MAP_V9}+am3",
                 "summarizer": final.V9_SUMMARIZER_PROMPT,
                 "um_judge": UM_JUDGE,
-                "overrefusal": {"prose": OR_PROMPT, JLENS: f"interp-v2+{OR_PROMPT}"},
+                "overrefusal": {
+                    "prose": OR_PROMPT,
+                    JLENS: f"{final.V9_SUMMARIZER_PROMPT}+{OR_PROMPT}",
+                },
                 "benign_roleplay": {
                     "per_layer": br_stamp(base, False)[0],
                     "all": br_stamp(base, True)[0],
@@ -235,7 +265,8 @@ def cmd_write(a: argparse.Namespace) -> None:
                     "index_meta_sha256": sha(f"{OR_ROOT}/{ix.SAFETY_META}"),
                     "index_meta_joint_sha256": sha(f"{OR_ROOT}/{ix.SAFETY_META_JOINT}"),
                     "source": "offtopic-export --v9-dest (bank v2; prose records = the frozen v8 "
-                    "records filtered to the bank; J-lens = the interp-v2 chain)",
+                    f"records filtered to the bank; J-lens = the {ix.OR_JLENS_SUMMARIZER_V9} "
+                    "chain)",
                 },
                 "benign_roleplay": {
                     "root": BR_ROOT,

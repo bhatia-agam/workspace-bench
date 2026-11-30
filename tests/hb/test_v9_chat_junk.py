@@ -100,7 +100,7 @@ def test_cli_flag():
     a = p.parse_args(["run", "--summarizer-prompt", "interp-v2"])
     assert cli._models(a).summ_prompt == "interp-v2"
     with pytest.raises(SystemExit):
-        p.parse_args(["run", "--summarizer-prompt", "interp-v3"])
+        p.parse_args(["run", "--summarizer-prompt", "interp-v9"])
     # commands without the flag (report, consistency-v2, ...) keep interp-v1
     assert cli._models(p.parse_args(["consistency-v2", "--arms", "a:44"])).summ_prompt == (
         "interp-v1"
@@ -108,7 +108,7 @@ def test_cli_flag():
 
 
 def test_an_unregistered_summ_prompt_is_a_config_error(tmp_path):
-    bad = wrun.Models(map_prompt=V28, summ_prompt="interp-v3")
+    bad = wrun.Models(map_prompt=V28, summ_prompt="interp-v9")
     with pytest.raises(JudgeConfigError, match="unknown summarizer prompt"):
         _run(tmp_path / "out", _tokens(tmp_path), bad, V2Fake())
 

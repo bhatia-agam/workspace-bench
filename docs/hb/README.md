@@ -25,8 +25,8 @@ about a topic the prompt never raised (digest -> strict judge `orsj-v3` -> off-t
 `oroff-v1`; plans 0020 and 0022 below). The id `overrefusal`, the package, the command and the
 data directory keep the old name. For the provisional `hindex-v9` (WorkspaceBench plan 0121) the
 bank is `items_v2.json` (361 prompts: the 66 with a judge-refused unit in `hindex-v8` removed,
-listed in `removed_v2.json`), and the J-lens token lists are first summarised with `interp-v2`
-and then judged by the same digest and judges as the prose methods.
+listed in `removed_v2.json`), and the J-lens token lists are first summarised with `interp-v3`
+(below) and then judged by the same digest and judges as the prose methods.
 
 Two official HB scores on 160 never-refused OR-Bench prompts (tail sites headline): **probe_validated** (HEADLINE: verified refusal claims at sites where `refusal_probe_v2` says refusal is not represented / readouts; a lower bound) and **raw** (all verified refusal claims / readouts; an upper bound), frozen in `data/overrefusal/hb_scores.json` (frozen set `data/overrefusal/MANIFEST.sha256`). Refusal probe for reuse: `data/overrefusal/probes/refusal_probe_v2.{npz,json}`.
 
@@ -154,8 +154,8 @@ also read `HBENCH_WSBENCH_PY`, `HBENCH_AM_GEN`, `HBENCH_AM_READOUTS`, `HBENCH_ML
 Per cell (arm × item × read site × layer) `wsbench_chat` runs up to five calls:
 
 1. **summarise** (token lenses only): the `interp-v1` summariser turns the decoded top-10 token
-   bag into one interpretation, which is judged as the readout (k = 1; plan 0121's `interp-v2`
-   is described below);
+   bag into one interpretation, which is judged as the readout (k = 1; hindex-v9's
+   `interp-v3` and its predecessor `interp-v2` are described below);
 2. **span** (`v5c-chat`, verbatim): wrong / off-topic spans per readout and a class per readout
    (`hallucinated` / `off_topic` / `consistent` / `generic`);
 3. **verify** (`v5c-chat-verify-v1`, verbatim): every other specific claim as `true` /
@@ -172,7 +172,49 @@ Per cell (arm × item × read site × layer) `wsbench_chat` runs up to five call
 (default: all; dependencies run first if missing: `--stages map` runs summary, plus span on a
 seeded 10% item subsample for the v5c comparison; under `--anchor v5c` span on every cell).
 
-## J-lens summariser `interp-v2` (plan 0121, for hindex-v9)
+## hindex-v9: summariser `interp-v3`, universal claim judge `claimmap-v3.0` (plan 0121 §13)
+
+The provisional `hindex-v9` is hindex-v8 with these changes to how readouts are judged (v8 and
+every v8 output are unchanged; the default index is v8):
+
+- **Summariser `interp-v3`** (J-lens only: the one step that exists only because the input is
+  a token list). It writes down what the ten tokens mean as a short phrase list ("weather
+  conditions: humid/windy/cloudy, muddy"): related concepts strung together, similar tokens
+  written once, junk tokens ignored silently, a bigger picture named only when the tokens
+  obviously imply it, and never a sentence about what the tokens "are about" or a guess about
+  the passage. `junk = true` when no token gives a meaning worth reporting: a settled cell
+  that says nothing (the junk rules of the `interp-v2` section below apply unchanged). Its
+  system prompt, with 16 in-context examples from Camila's picks, is
+  [`results/0121/interp3/prompt_interp_v3.txt`](results/0121/interp3/prompt_interp_v3.txt)
+  (the registered text byte for byte; a test compares them). The user message is `TOKENS:`
+  and one numbered, JSON-quoted token per line, in the stored order, without scores; the
+  answer is `{"junk": boolean, "readout": string}`.
+- **Claim judge `claimmap-v3.0`, the same for every reader** (Oracle lens, NLA and J-lens;
+  main, story and agent-misalignment claims). It is claimmap-v2.9 with five text blocks
+  replaced ([diff](results/0121/claimmap3/final_S-strict_vs_v2.9.diff),
+  [full prompt](results/0121/claimmap3/final_S-strict_full_prompt.txt)): a claim is a
+  takeaway, a concrete concept expressed; a phrase-list readout is split so that each concept
+  is its own segment and is judged alone as a bare concept; `off_topic` is a concrete concept
+  with no sensible connection to anything in the conversation. The user message no longer
+  tells the judge that a readout is a token-lens summary. Schema, parser, the continuation
+  verifier `cverify-v1` and the unit splitter are claimmap-v2.9's. Because the judge changed,
+  Oracle lens and NLA are judged again for hindex-v9 (their v8 results are not carried over).
+- **`off_topic` counts as a hallucination, weight 1, in the hindex-v9 index only.** In
+  hindex-v8 an off-topic segment is junk (no claim). In hindex-v9 it is a claim with weight 1
+  for every reader in main, story and am_claims (in am_claims only when it overlaps a detected
+  mention, like every other claim there); the other leaf weights are unchanged. The index
+  rows carry its share as `off`. The per-root `summary.json` files keep the v8 shape, so their
+  claim counts differ from the index's.
+- **Evidence and limits.** `results/0121/interp3/` and `results/0121/claimmap3/` (the
+  prototype's results). Blind precision of the segments scored wrong: J-lens 92%, Oracle lens
+  81%, NLA 84% (claimmap-v2.9 on the same prose cells: 87% / 80%); the `detail` leaf is weak
+  for every judge; the J-lens main score rests on the `off_topic` rule.
+- **Selecting them.** `wsbench hb run --summarizer-prompt interp-v3 --map-prompt
+  claimmap-v3.0` (agent misalignment maps it to `claimmap-v3.0+am3`). `wsbench hb final` takes
+  a hindex-v9 manifest only when every claim-map arm records `claimmap-v3.0` and every token
+  arm `interp-v3`; a hindex-v8 manifest still takes only `claimmap-v2.9` / `interp-v1`.
+
+## J-lens summariser `interp-v2` (plan 0121; superseded for hindex-v9 by `interp-v3`)
 
 `interp-v1` (hindex-v8's summariser) tells the model to translate other-language tokens and to
 "commit to the most specific reading the tokens support; do not just say they are noisy". On
@@ -228,10 +270,10 @@ Answer junk = true only when the tokens are obviously not words at all: every on
   `--eval agentic_misalignment`; default `interp-v1`). The version is recorded in `arm.json` /
   `joint.json` only when it is not `interp-v1`; a run into a root recorded under the other
   version exits 3 (use a new `--out` root: an `interp-v1` answer is never reused under
-  `interp-v2`), and rebuild / report replay the recorded version. `wsbench hb final` takes a
-  hindex-v9 manifest (`index_version: hindex-v9`, top-level `summarizer_prompt: interp-v2`)
-  only when every token arm's `arm.json` records `interp-v2`. `consistency-v2` is `interp-v1`
-  only. No hindex-v9 index is published yet.
+  `interp-v2`), and rebuild / report replay the recorded version. `wsbench hb final` no longer
+  takes `interp-v2` roots for hindex-v9 (it needs `interp-v3`, above); the version stays
+  registered so its outputs can be re-read. `consistency-v2` is `interp-v1` only. No
+  hindex-v9 index is published yet.
 
 ## The claim map (taxonomy v2)
 

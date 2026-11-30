@@ -18,7 +18,8 @@ Plan 0121 (hindex-v9; every default is the v8 behaviour): ``--out DIR`` writes t
 under DIR instead of ``outputs/sibling/um`` (the probe fits / scores and ``probe_inputs.json``
 are read from there too: link them in); ``--bank v2`` drops the five prompts that name their
 target (``removed_um_v2.json``) from mentions / todo / judge / label, summarises J-lens cells
-with ``interp-v2`` (cache ``jlens_summ_interp-v2.jsonl``; a junk summary is shown as ``(none)``)
+with ``interp-v3`` (plan 0121 §13.1; cache ``jlens_summ_interp-v3.jsonl``; a junk summary is
+shown as ``(none)``)
 and stamps every ``units_labeled.jsonl`` row with ``bank`` and ``judge``; ``--judge
 umascribe-v1`` selects the v9 judge. Bank v2 never refits concepts, probes or distractors.
 Under ``--bank v2`` the judge stage also records its version in every ``commit.jsonl`` row and
@@ -59,8 +60,8 @@ READOUTS = {
 # plan 0121 (hindex-v9): the bank and the J-lens summariser of this run; the defaults are v8's
 BANK = U.BANK_V1
 SUMMARIZER = summarizer.SUMMARIZER_PROMPT_VERSION
-SUMMARIZER_V2 = "interp-v2"
-SUMM_FALLBACK_MODEL = FALLBACK_MODEL  # a refused interp-v2 summary is re-asked once on Sonnet
+SUMMARIZER_V9 = summarizer.V3  # bank v2 (hindex-v9) default: interp-v3 (plan 0121 §13.1 / D7)
+SUMM_FALLBACK_MODEL = FALLBACK_MODEL  # a refused v9 summary is re-asked once on Sonnet
 NO_REFIT = ("concepts", "probe-texts", "capture-rows", "probe-inputs", "distractors", "calib")
 
 
@@ -128,11 +129,12 @@ class Summaries:
 
 class SummariesV2:
     """Plan 0121 (bank v2 runs): J-lens summaries from a registered summariser version with a
-    junk flag (``interp-v2``), in this run's own cache ``jlens_summ_<version>.jsonl``. The bag
-    and the key are v8's; the fingerprint holds the version and its system prompt, so no v8
-    answer is ever reused. ``get`` -> (text, status): ``ok`` with the summary, ``junk`` with no
-    text (the judge is shown ``(none)`` and judges the token list alone), ``failed`` or
-    ``missing``."""
+    junk flag (``interp-v3``; ``interp-v2`` stays readable), in this run's own cache
+    ``jlens_summ_<version>.jsonl``. The key is v8's and the bag is the version's own
+    (``Spec.user_for``: interp-v2 = v8's scored bag, interp-v3 = the numbered token list); the
+    fingerprint holds the version and its system prompt, so no v8 answer is ever reused.
+    ``get`` -> (text, status): ``ok`` with the summary, ``junk`` with no text (the judge is
+    shown ``(none)`` and judges the token list alone), ``failed`` or ``missing``."""
 
     def __init__(self, version: str, *, readonly: bool = True) -> None:
         self.spec = summarizer.spec(version)
@@ -140,7 +142,7 @@ class SummariesV2:
 
     def request(self, row: dict[str, Any]) -> tuple[str, str, str]:
         decoded = [decode_token(t) for t in row.get("tokens") or ()]
-        user = self.spec.render_user(summarizer.render_bag(decoded, row.get("scores")))
+        user = self.spec.user_for(decoded, row.get("scores"))  # plan 0121 D6
         key = "summ:" + U.cell_key(row["id"], int(row["layer"]), int(row["pos"]))
         return key, user, fingerprint(self.spec.version, MODEL, EFFORT, self.spec.system, user)
 
@@ -1700,7 +1702,7 @@ def set_bank(bank: str, judge: str | None, summ: str | None) -> None:
     global BANK, SUMMARIZER
     U.removed_ids(bank)  # an unknown bank raises
     BANK = bank
-    SUMMARIZER = summ or (SUMMARIZER_V2 if bank == U.BANK_V2 else SUMMARIZER)
+    SUMMARIZER = summ or (SUMMARIZER_V9 if bank == U.BANK_V2 else SUMMARIZER)
     summarizer.spec(SUMMARIZER)  # an unknown version raises
     U.configure_judge(judge)
 
@@ -1752,7 +1754,7 @@ def main() -> None:
         "--summarizer",
         default=None,
         choices=sorted(summarizer.VERSIONS),
-        help="J-lens summariser (default: interp-v1 on bank v1, interp-v2 on bank v2)",
+        help="J-lens summariser (default: interp-v1 on bank v1, interp-v3 on bank v2)",
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("summarize")

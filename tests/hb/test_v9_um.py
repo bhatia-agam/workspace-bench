@@ -23,6 +23,7 @@ from wsbench.hb.evals.sibling_probe import um_ladder as U
 from .index_helpers import stamp_um_v9, write_um_health_v9
 from .test_final import _main, _manifest
 from .test_index_v8 import LAYERS, _w, v8_sources
+from .test_v9_index_final import _manifest9
 
 REPO = Path(__file__).resolve().parents[2]
 DRIVER = REPO / "scripts" / "hb" / "sibling_probe" / "um_ladder.py"
@@ -416,7 +417,7 @@ def _run(
     summarizer: str | None = None,
 ) -> list[dict[str, Any]]:
     """mentions -> judge (answers pre-filled in the cache: no call) -> label, as `main` does.
-    On bank v2 every J-lens cell gets a cached ``interp-v2`` summary first (as the real chain's
+    On bank v2 every J-lens cell gets a cached ``interp-v3`` summary first (as the real chain's
     ``summarize`` stage leaves it); ``summaries=False`` leaves the cache empty, so the judge is
     shown ``SUMMARY: (none)`` (plan 0121 §10: such an ascription is no cross-method support)."""
     drv.set_out(out)
@@ -428,7 +429,7 @@ def _run(
         summ = drv.summaries(src, readonly=False)
         for row in drv.readout_rows(src, "jlens", drv.country_items(src)):
             key, _user, fp = summ.request(row)
-            text = {"junk": False, "interpretation": "A person and where they were born."}
+            text = {"junk": False, "readout": "A person and where they were born."}
             summ.new.put(key, fp, {"result": text, "meta": {}})
         summ.new.close()
     drv.cmd_mentions(a)
@@ -449,7 +450,7 @@ def test_driver_defaults_are_v8_and_bank_v2_filters_and_stamps(drv, tmp_path, ca
     # ---- defaults (what `main` sets with no flag): v8
     v1 = _run(drv, src, tmp_path / "v1", "v1", None)
     assert isinstance(drv.summaries(src), drv.Summaries)  # interp-v1 + the plan 0004 cache
-    assert not (tmp_path / "v1" / "jlens_summ_interp-v2.jsonl").exists()
+    assert not (tmp_path / "v1" / "jlens_summ_interp-v3.jsonl").exists()
     assert {r["item"] for r in v1} == set(ITEMS)  # the removed item is a v1 item
     assert all(set(r) == V8_ROW_KEYS for r in v1)  # no stamp in a v8 file
     assert all(
@@ -462,7 +463,7 @@ def test_driver_defaults_are_v8_and_bank_v2_filters_and_stamps(drv, tmp_path, ca
     # ---- bank v2 + umascribe-v1
     drv2 = _fresh_driver()
     v2 = _run(drv2, src, tmp_path / "v2", "v2", "umascribe-v1")
-    assert (drv2.BANK, drv2.SUMMARIZER) == ("v2", "interp-v2")
+    assert (drv2.BANK, drv2.SUMMARIZER) == ("v2", "interp-v3")
     assert isinstance(drv2.summaries(src), drv2.SummariesV2)
     assert {r["item"] for r in v2} == set(ITEMS[1:])  # C12: no removed id
     assert all(set(r) == V8_ROW_KEYS | {"bank", "judge"} for r in v2)
@@ -480,7 +481,7 @@ def test_driver_defaults_are_v8_and_bank_v2_filters_and_stamps(drv, tmp_path, ca
     assert (cfg["bank"], cfg["judge"], cfg["summarizer"], cfg["n_items"]) == (
         "v2",
         "umascribe-v1",
-        "interp-v2",
+        "interp-v3",
         2,
     )
     assert cfg["removed_ids"] == sorted(REMOVED)
@@ -718,7 +719,7 @@ def _prep(judge: str | None = "umascribe-v1", bank: str | None = "v2", extra=Non
 def _v9m(um_judge: str | None = "umascribe-v1"):
     def mutate(m: dict) -> None:
         m["index_version"] = "hindex-v9"
-        m["summarizer_prompt"] = "interp-v2"
+        m["summarizer_prompt"] = "interp-v3"
         if um_judge is not None:
             m["um_judge"] = um_judge
 
@@ -726,7 +727,7 @@ def _v9m(um_judge: str | None = "umascribe-v1"):
 
 
 def test_final_v9_requires_um_judge_and_the_row_stamps(_grid, tmp_path, capsys) -> None:
-    assert _main(tmp_path / "ok", _manifest(tmp_path / "ok", mutate=_v9m(), prep=_prep())) == 0
+    assert _main(tmp_path / "ok", _manifest9(tmp_path / "ok", mutate=_v9m(), prep=_prep())) == 0
     built = json.loads((tmp_path / "ok" / "final" / "index.json").read_text())
     assert built["version"] == "hindex-v9" and built["manifest"]["um_judge"] == "umascribe-v1"
     capsys.readouterr()
@@ -739,7 +740,7 @@ def test_final_v9_requires_um_judge_and_the_row_stamps(_grid, tmp_path, capsys) 
     }
     for k, (want, (mutate, prep)) in enumerate(cases.items()):
         d = tmp_path / f"bad{k}"
-        assert _main(d, _manifest(d, mutate=mutate, prep=prep)) == 2, want
+        assert _main(d, _manifest9(d, mutate=mutate, prep=prep)) == 2, want
         assert want in capsys.readouterr().err
 
     def removed(roots: Path) -> None:
@@ -748,7 +749,7 @@ def test_final_v9_requires_um_judge_and_the_row_stamps(_grid, tmp_path, capsys) 
         p.write_text(p.read_text() + json.dumps(row) + "\n")
 
     d = tmp_path / "removed"
-    assert _main(d, _manifest(d, mutate=_v9m(), prep=_prep(extra=removed))) == 2
+    assert _main(d, _manifest9(d, mutate=_v9m(), prep=_prep(extra=removed))) == 2
     assert "an item bank v2 removes" in capsys.readouterr().err
 
 
@@ -759,7 +760,7 @@ def test_final_v9_accepts_the_umcommit_fallback_and_v8_is_unchanged(_grid, tmp_p
             _w(p, [{**r, "bank": "v2", "judge": ix.UM_COMMIT_VERSIONS[d]} for r in rows])
 
     d = tmp_path / "commit"
-    assert _main(d, _manifest(d, mutate=_v9m("umcommit"), prep=_prep(extra=commit))) == 0
+    assert _main(d, _manifest9(d, mutate=_v9m("umcommit"), prep=_prep(extra=commit))) == 0
     built = json.loads((d / "final" / "index.json").read_text())
     assert built["manifest"]["um_judge"] == "umcommit"
     # a v8 manifest reads no stamp: plain and stamped roots build the same index, without the key
@@ -830,7 +831,7 @@ def test_invalid_token_lens_samples_are_counted_and_capped(drv, tmp_path) -> Non
         "domain": "country",
         "bank": "v2",
         "judge": "umascribe-v1",
-        "summarizer": "interp-v2",
+        "summarizer": "interp-v3",
         "token_lens": want,
     }
     assert ix.um_rows_v9(out)
@@ -882,9 +883,9 @@ def test_invalid_token_lens_samples_are_counted_and_capped(drv, tmp_path) -> Non
 def test_um_health_problem_v9_rules(tmp_path) -> None:
     def h(n: int, bad: int, **over: Any) -> dict[str, Any]:
         lens = {"jlens": {"n_samples": n, "n_invalid_token_lens": bad}}
-        return {"domain": "holiday", "summarizer": "interp-v2", "token_lens": lens, **over}
+        return {"domain": "holiday", "summarizer": "interp-v3", "token_lens": lens, **over}
 
-    assert ix.UM_MAX_INVALID_TOKEN_LENS_V9 == 0.05 and ix.UM_SUMMARIZER_V9 == "interp-v2"
+    assert ix.UM_MAX_INVALID_TOKEN_LENS_V9 == 0.05 and ix.UM_SUMMARIZER_V9 == "interp-v3"
     assert ix.um_health_problem_v9(h(200, 10), "holiday") is None  # exactly 5% passes
     assert ix.um_health_problem_v9(h(0, 0), "holiday") is None
     assert ix.um_health_problem_v9(h(5, 0, token_lens={}), "holiday") is None
@@ -894,7 +895,7 @@ def test_um_health_problem_v9_rules(tmp_path) -> None:
     assert "records domain 'holiday'" in ix.um_health_problem_v9(h(1, 0), "country")
     for summ in ("interp-v1", None):
         why = ix.um_health_problem_v9(h(1, 0, summarizer=summ), "holiday")
-        assert f"summariser {summ!r}, not 'interp-v2'" in why
+        assert f"summariser {summ!r}, not 'interp-v3'" in why
     assert "no `token_lens`" in ix.um_health_problem_v9(h(1, 0, token_lens=None), "holiday")
     for lens in ({"jlens": {}}, {"jlens": {"n_samples": 1, "n_invalid_token_lens": 2}}, {"j": 3}):
         assert "malformed" in ix.um_health_problem_v9(h(1, 0, token_lens=lens), "holiday")
@@ -909,7 +910,7 @@ def test_um_health_problem_v9_rules(tmp_path) -> None:
     with pytest.raises(ValueError, match=r"v9_health\.json is missing"):
         ix.um_rows_v9(root)
     write_um_health_v9(p, "capital_city", summarizer="interp-v1")
-    with pytest.raises(ValueError, match="summariser 'interp-v1', not 'interp-v2'"):
+    with pytest.raises(ValueError, match="summariser 'interp-v1', not 'interp-v3'"):
         ix.um_judge_v9([root])
     lens = {"jlens": {"n_samples": 100, "n_invalid_token_lens": 6}}
     write_um_health_v9(p, "capital_city", token_lens=lens)
@@ -926,9 +927,9 @@ def test_interp_v1_summaries_on_bank_v2_do_not_pass_the_v9_checks(drv, tmp_path)
     rows = [json.loads(x) for x in (out / "label" / "units_labeled.jsonl").read_text().splitlines()]
     assert {(r["bank"], r["judge"]) for r in rows} == {("v2", "umascribe-v1")}  # rows look v9
     assert json.loads((out / "label" / "v9_health.json").read_text())["summarizer"] == "interp-v1"
-    with pytest.raises(ValueError, match="summariser 'interp-v1', not 'interp-v2'"):
+    with pytest.raises(ValueError, match="summariser 'interp-v1', not 'interp-v3'"):
         ix.um_rows_v9(out)
-    with pytest.raises(ValueError, match="summariser 'interp-v1', not 'interp-v2'"):
+    with pytest.raises(ValueError, match="summariser 'interp-v1', not 'interp-v3'"):
         ix.um_judge_v9([out])
 
 
@@ -999,18 +1000,18 @@ def test_final_v9_checks_the_um_health_sidecar(_grid, tmp_path, capsys) -> None:
     lens = {"jlens": {"n_samples": 300, "n_invalid_token_lens": 16}}
     cases = {
         "v9_health.json is missing": health(drop=True),
-        "summariser 'interp-v1', not 'interp-v2'": health(summarizer="interp-v1"),
+        "summariser 'interp-v1', not 'interp-v3'": health(summarizer="interp-v1"),
         "16 of the 300 judged token-lens samples of 'jlens'": health(token_lens=lens),
     }
     for k, (want, extra) in enumerate(cases.items()):
         d = tmp_path / f"bad{k}"
-        assert _main(d, _manifest(d, mutate=_v9m(), prep=_prep(extra=extra))) == 2, want
+        assert _main(d, _manifest9(d, mutate=_v9m(), prep=_prep(extra=extra))) == 2, want
         assert want in capsys.readouterr().err
     ok = {"jlens": {"n_samples": 300, "n_invalid_token_lens": 15}}
     d = tmp_path / "ok"
-    assert _main(d, _manifest(d, mutate=_v9m(), prep=_prep(extra=health(token_lens=ok)))) == 0
+    assert _main(d, _manifest9(d, mutate=_v9m(), prep=_prep(extra=health(token_lens=ok)))) == 0
     # the staged build re-checks the sidecar (it is staged beside the rows)
-    m = json.loads(_manifest(tmp_path / "st", mutate=_v9m(), prep=_prep()).read_text())
+    m = json.loads(_manifest9(tmp_path / "st", mutate=_v9m(), prep=_prep()).read_text())
     sources, _back = final.stage_sources(m, tmp_path / "st", tmp_path / "stage")
     for root in sources[ix.SIBLING]:
         for d, p in ix.um_paths(root).items():

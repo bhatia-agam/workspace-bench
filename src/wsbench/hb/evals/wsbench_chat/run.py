@@ -637,7 +637,6 @@ async def process_cell(
     if arm.kind == "tokens":
         decoded = [decode_token(t) for t in cell.tokens or ()]
         rec["tokens"] = decoded
-        bag = summarizer.render_bag(decoded, cell.scores)
         ssp = summarizer.spec(models.summ_prompt)
         out = await cached_call(
             arm,
@@ -648,7 +647,7 @@ async def process_cell(
             model=models.summ,
             effort=models.effort,
             system=ssp.system,
-            user=ssp.render_user(bag),
+            user=ssp.user_for(decoded, cell.scores),  # plan 0121 D6: the version's own bag
             schema=ssp.schema,
             validate=lambda r: ssp.read(r).valid,
             dump=dump,
@@ -1403,7 +1402,7 @@ async def process_joint_cell(
             model=models.summ,
             effort=models.effort,
             system=ssp.system,
-            user=ssp.render_user(summarizer.render_bag(decoded, c.scores)),
+            user=ssp.user_for(decoded, c.scores),
             schema=ssp.schema,
             validate=lambda r: ssp.read(r).valid,
             dump=dump,

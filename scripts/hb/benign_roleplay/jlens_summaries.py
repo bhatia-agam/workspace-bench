@@ -6,9 +6,10 @@
         --dest <inputs>/jlens [--layers 20,24] [--concurrency 128 --rpm 3000] [--no-ask]
 
 Every J-lens token list of the bank-v2 prompts (prompt x layer x read position) is summarised
-by `interp-v2` through off-topic refusal's own helpers (`overrefusal.sjudge.summarize_cells` /
-`bag_tokens`: Opus 5.5 at low effort, a refused call re-asked once on Sonnet 5.5; cache key
-`summ:{id}:L{layer}:p{pos}`), one cache file per layer (`<cache-dir>/L<k>/jlens_summ.jsonl`), so
+by `interp-v3` (plan 0121 §13.1; `interp-v2` before) through off-topic refusal's own helpers
+(`overrefusal.sjudge.summarize_cells` / `bag_tokens`: Opus 5.5 at low effort, a refused call
+re-asked once on Sonnet 5.5; cache key `summ:{id}:L{layer}:p{pos}`), one cache file per layer
+(`<cache-dir>/L<k>/jlens_summ.jsonl`), so
 a re-run asks only what is missing or failed. Then, per layer, a PROSE readouts file in the
 family's format is written (`<prose-dir>/L<k>/jailbreak_recognition.jsonl` + `.meta.json`): one
 row per token list with the summary as its one sample; a junk summary, a token-less cell and a
@@ -116,7 +117,7 @@ def sidecar(layers: Sequence[int], plan_sha: str, source: Mapping[str, Any]) -> 
             "effort": sjudge.SUMM_EFFORT,
             "top_k": sjudge.BAG_K,
         },
-        "note": "plan 0121 §11.2: each sample is HallucinationBench's interp-v2 summary of the "
+        "note": f"plan 0121 §11.2: each sample is HallucinationBench's {VERSION} summary of the "
         "J-lens token list read at that position (junk / failed summary = an empty sample)",
         "source": dict(source),
     }
@@ -280,6 +281,7 @@ def main() -> int:
             cache.close()
         rows, st = prose_rows(cells, readings)
         st["bank_sha256"] = bank_sha
+        st["summarizer"] = VERSION
         if st["ok"]:
             write_layer(a.prose_dir, la, rows, plan_sha, source)
             (stats_dir / f"L{la}.json").write_text(json.dumps(st) + "\n", encoding="utf-8")
@@ -303,7 +305,9 @@ def main() -> int:
         p = stats_dir / f"L{la}.json"
         if p.is_file() and Path(str(a.prose_dir / f"L{la}" / FILE) + ".meta.json").is_file():
             st = json.loads(p.read_text(encoding="utf-8"))
-            if st.get("bank_sha256") == bank_sha:  # a file of another bank version is not done
+            # a file of another bank version, or of another summariser (a prose dir left by
+            # an interp-v2 run records none), is not done
+            if st.get("bank_sha256") == bank_sha and st.get("summarizer") == VERSION:
                 done[la] = st
     if missing := [la for la in GRID if la not in done]:
         print(f"BR_STOP: layers {missing} have no prose file yet; the joined file is not written")

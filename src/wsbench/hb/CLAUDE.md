@@ -84,8 +84,11 @@ gated role-play candidates; judged by running WSB's own pinned `jailbreak_recogn
 `wsbench hb benign-roleplay import|run|report|index-export`) is plan `plans/hb/0023-benign-roleplay.md`.
 The hallucination index (`wsbench hb index`, one macro per (method, layer)) has two registered
 versions: hindex-v8, the index of record and the default, and the provisional hindex-v9 (plan
-0121; selected explicitly, see "Summariser `interp-v2`" and "Off-topic refusal for hindex-v9"
-below). Plan 0030 removed hindex-v3 ... v7 from the code. The definitions v8 inherits are in
+0121; selected explicitly, see "hindex-v9: summariser `interp-v3`, judge `claimmap-v3.0`",
+"Summariser `interp-v2`" and "Off-topic refusal for hindex-v9" below). **hindex-v9 in one
+line: J-lens token lists are summarised with `interp-v3`; main, story and am_claims are judged
+with `claimmap-v3.0` for ALL readers (Oracle lens and NLA are re-judged, not carried from v8);
+the judge's `off_topic` leaf is a claim with weight 1 in the v9 index only.** Plan 0030 removed hindex-v3 ... v7 from the code. The definitions v8 inherits are in
 the plans that introduced them: `plans/hb/0013-final-sibling-eval-and-hallucination-index.md` (main /
 story / sibling), `plans/hb/0019-safety-families-on-the-index.md` (overrefusal on the index),
 `plans/hb/0021-am-candidate-claims-index-v5.md` (AM on candidate claims),
@@ -111,7 +114,8 @@ src/wsbench/hb/
   cache.py        append-only JSONL cache {key, fingerprint, ts, result, meta}; failed = result None
   readouts.py     readout contract loader, decode_token, verify_quote, normalize_ws
   summarizer.py   interp-v1 token-bag -> prose prompt (verbatim); plan 0121: VERSIONS registry
-                  (+ interp-v2: junk flag, no language claims), spec(), Reading
+                  (+ interp-v2: junk flag, no language claims; + interp-v3, hindex-v9's:
+                  the phrase-list readout and its own numbered token list), spec(), Reading
   taxonomy.py     THE taxonomy (single source of truth; rendered into the classifier prompt)
   taxonomy_v2.py  THE claim-map taxonomy (plan 0029: v2.7 objects untouched + parallel *_V28 text,
                   render/definitions/rules/decision_text(version), SCORING_EXTRA continuation_miss,
@@ -127,7 +131,8 @@ src/wsbench/hb/
                   plan 0029: VERSIONS registry (claimmap-v2.7 / -v2.8 / -v2.9 Spec), schema_for(anchor,
                   version), parse(read_offset=) -> the continuation excuse (v2.9: + the prefix
                   check), joint_note(); Amendment 2: parse(excuse_verdicts=) -> the verifier
-                  decides the excuse (ExcuseVerdict, is_excuse_candidate)
+                  decides the excuse (ExcuseVerdict, is_excuse_candidate); plan 0121 §13.2:
+                  claimmap-v3.0 = SYSTEM_V29 with the five V30_EDITS blocks, Spec.token_note
   judges/continuation_verifier.py  plan 0029 Amendment 2: cverify-v1 (verbatim prompt + input
                   builder from the offline experiment, pinned by hash), cached_verdict,
                   verify_and_parse (parse {} -> candidates -> verdicts -> parse again)
@@ -459,7 +464,116 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     the arms of `index.SAFETY_READERS_V7_ADDED`. The index's own allowlist is
     `index.SAFETY_READERS_V8` (no `final-olens-rl600-x4`).
   benign_roleplay: `wsb.CAMPAIGN_NESTED` arms reuse `<campaign>/<arm>/{all,L<k>}`.
-- **Summariser `interp-v2` (plan 0121 §2; hindex-v9 scaffolding, PR a)**:
+- **hindex-v9: summariser `interp-v3`, judge `claimmap-v3.0`** (plan 0121 §13 / §14; Camila
+  2026-11-30: "a claim is a takeaway/concrete concept expressed", one judge "applied
+  universally", "a single token which is just a totally unrelated concept to the entire prompt
+  ... you can just label that as a hallucination"). Nothing registered for v8 changes
+  (`interp-v1`, `interp-v2`, `claimmap-v2.7 / 2.8 / 2.9` (+am3): prompts, cache keys, code
+  paths; G1 holds).
+  - **`interp-v3`** (`summarizer.V3`, `INTERP3_SYSTEM` = the frozen prototype prompt byte for
+    byte with its 16 in-context examples, sha256 pinned in `tests/hb/test_v9_interp3.py`; copy
+    and evidence in `docs/hb/results/0121/interp3/`). Schema `{junk, readout}` (block name
+    `readout`, the prototype's); `read_v3`: `junk = true` is junk whatever the text, else a
+    non-empty `readout` (stripped) is the cell's summary text, else invalid. Junk is the
+    settled empty cell exactly as for `interp-v2` (every "junk" rule of the next section
+    holds). Opus 5.5 at effort low, Sonnet 5.5 on refusal, as before.
+  - **Its user message is its own** (D6): `Spec.render_bag` / `Spec.render_user` /
+    `Spec.user_for(tokens, scores)`. `interp-v1` / `-v2` keep `summarizer.render_bag` (tokens
+    with scores, best first) and `TOKEN READOUTS:`; `interp-v3` sends `TOKENS:` and one line
+    per token, `<i>. <JSON string>` (1-based, `ensure_ascii=False`), the DECODED tokens in the
+    stored cell order, no scores (`render_bag_v3`; the bytes and the cache fingerprint of one
+    real cell are pinned against the prototype's cache row). All five call sites render
+    through the spec: `wsbench_chat/run.py` (per-layer cell and joint cell),
+    `agentic_misalignment/run.py` (`summary_user(cell, version)`), `overrefusal/sjudge.py`
+    (`bag_text(cell, version)`, top 10) and `scripts/hb/sibling_probe/um_ladder.py`
+    (`SummariesV2.request`). A new call site must use `spec.user_for`, never
+    `summarizer.render_bag` directly (that would send interp-v3 the v1 bag). `consistency_v2`
+    stays v1-only and builds the v1 text itself.
+  - **`claimmap-v3.0`** (`taxonomy_v2.V30`; `claimmap_v2.SYSTEM_V30` = `SYSTEM_V29` with the
+    five (old, new) line blocks of `V30_EDITS`, each asserted to occur exactly once, the same
+    pairs for the v5c system; `claimmap-v3.0+am3` = the am3 head + the v3.0 system, v2.9 tail
+    and schema, card required). The text equals the prototype's
+    `final_S-strict_full_prompt.txt` byte for byte (sha256 pinned, rebuilt from the copied
+    diff: `tests/hb/test_v9_claimmap30.py`, `docs/hb/results/0121/claimmap3/`). User
+    templates, schemas, `validate`, `parse`, `split_cell`, the taxonomy / scoring version
+    strings (`v2-r22`: the prompt's own header) and the cverify candidate rule are v2.9's
+    unchanged: `tx.is_v28` / `is_v29` hold for it, so the Sonnet summary fallback, the
+    verifier default (`cverify-v1` on) and the joint gates need no change. There is no code
+    splitter for phrase lists: the judge splits them by sub-spans. `tx.definitions(V30)`
+    returns v2.9's objects (the four texts v3.0 rewords exist only in `V30_EDITS`).
+  - **No token-lens note under v3.0** (`claimmap_v2.Spec.token_note = False`): the user message
+    of a `kind == "tokens"` arm is the prose one, in `render_prompt` (per-layer and joint) and
+    `render_prompt_am`. One prompt for every reader. v2.7 - v2.9 still send the note.
+  - **`off_topic` is scored only by the v9 index** (D2 / D3). `cm.parse` is unchanged: the
+    stored segment is `leaf: junk, reason: off_topic`, so per-root `summary.json`,
+    `score_v2`, `report_v2` keep the v8 shape, and **their claim counts differ from the
+    index's**. `index._build_index(version="v9", prompt_version="claimmap-v3.0")` (what
+    `final` passes after `check`; `index.off_topic_scored`) adds a fourth member to each claim
+    job tuple; the count vectors then have `N_COLS_OFF` = 10 columns, `C_OFF` (after
+    `C_ALL_CLAIMS`) counting `index.is_off_topic` segments; `claim_numerator(...,
+    off_topic=True)` adds 1.0 x `C_OFF`, `claim_count` adds `C_OFF` to the claims, for main,
+    am_claims AND story (*story stays substitution_category 1, sibling 0, detail 0.2; main
+    stays 1 / .5 / .5 / .2*); `claim_metric` gains `off` (share) and `n_off`, `index.json`
+    gains `off_topic` and `weights.off_topic_leaf`, `index.md` an "Off-topic claims" table.
+    For am_claims the candidate rule is retained: an `off_topic` segment counts only if it
+    overlaps a detected mention (every one is in `n_all_claims`). A v8 build, and a v9 build
+    without a checked version (`wsbench hb index --version v9`), never fill the column.
+    `non_claim` still merges into junk. An `off_topic` segment is never a cverify candidate
+    (`junk` is not an excusable leaf).
+  - **`wsbench hb final`** (D1): `V8_FINAL_PROMPTS` is unchanged ({claimmap-v2.9});
+    `V9_FINAL_PROMPTS` = {claimmap-v3.0}; `check` picks the set by the manifest's
+    `index_version`, so v8 refuses v3.0 and v9 refuses v2.9 (*the "one version across all claim
+    entries" and cverify-v1 checks are retained*); `chat_version` maps `claimmap-v3.0+am3`.
+    Because v9 needs `map_prompt == claimmap-v3.0` in every claim arm's `arm.json`, **Oracle
+    lens and NLA are re-judged for main / story / am_claims: their v9 roots are new roots**
+    (plan C16's carry-over is struck for these families). `am_situation` (`amsit-v2`) is not
+    a claim-map family: its prose arms' files are still the frozen v8 files, J-lens is
+    re-judged on `interp-v3` summaries.
+  - **Every v9 stamp that named `interp-v2` names `interp-v3`** (D7): `final.V9_SUMMARIZER_PROMPT`,
+    `index.OR_JLENS_SUMMARIZER_V9` / `UM_SUMMARIZER_V9`, `benign_roleplay.v9.JLENS_SUMMARIZER` /
+    `index_export.V9_JLENS_SUMMARIZER`, the `offtopic-export --jlens-summarizer` default,
+    `um_ladder.SUMMARIZER_V9`, gate `orj`'s `SUMMARIZER`. `interp-v2` stays registered only so
+    its outputs can be re-read; the gates of record (`interp`, `orj`, `umascribe`,
+    `br_jlens`) ran on `interp-v2` and their evidence folders say so.
+  - **The committed `v9_manifest.json` / `v9_persistent_failures.json` and
+    `docs/hb/results/0121/v9_vs_v8.md` are the 2026-11-29 build (interp-v2, claimmap-v2.9)**:
+    `final` now refuses that manifest by design. They are rewritten after the §13.3 runs
+    (`build_manifest.py write`); until then `tests/hb/test_v9_manifest.py` still pins the
+    committed file (`build_manifest.CARRIED` exists only for that).
+  - **Run commands** (claim-map families; `--limit N` = N cells per arm x layer, a smoke; drop
+    it for the full run; `<in>` = the readouts roots the v8 run used):
+
+    ```bash
+    export ANTHROPIC_PROFILE=default
+    W=".venv/bin/wsbench hb run"; O=/root/tmp/hb-v9b/run
+    V="--judge-model claude-opus-5-5 --summarizer-prompt interp-v3 --map-prompt claimmap-v3.0 --out $O"
+    # main (x3 bank), per layer then the joint unit (cverify-v1 is on by default for v3.0)
+    $W --bank x3 --arm jlens=<in>/main/jlens/hallucination.jsonl $V --stages map,cverify --limit 1
+    $W --bank x3 --arm jlens=<in>/main/jlens/hallucination.jsonl $V --joint --limit 1
+    # story
+    $W --eval story --arm jlens=<in>/story/jlens/hallucination.jsonl $V --stages map,cverify --limit 1
+    $W --eval story --arm jlens=<in>/story/jlens/hallucination.jsonl $V --joint --limit 1
+    # agent misalignment: claim map on Sonnet as in v8 (root keyed by the Opus detector); the
+    # map draws among the detection positives, so detect (J-lens: summ) runs first
+    A="--eval agentic_misalignment --arm jlens=<in>/am/jlens/agentic_misalignment.jsonl $V \
+       --map-model claude-sonnet-5-5"
+    $W $A --stages detect,summ,verify,map,intent,cverify --limit 1
+    $W $A --stages joint,cverify --limit 1    # joint alone leaves verifier verdicts pending
+    $W $A --stages situation --limit 1        # amsit-v2: J-lens only (prose arms carry v8's)
+    ```
+
+    Oracle lens and NLA take the same commands with their own `--arm` (main: `s3d-rl600`,
+    `s3d-rl600-all11` and `mlnla-rl600-all11`; story: the two `-all11` arms; AM: `s3d-rl600`
+    and `mlnla-rl600-all11`, without the `situation` stage). `--summarizer-prompt interp-v3`
+    is recorded in a prose arm's `arm.json` too when passed; `check_v9` constrains only
+    `kind == "tokens"` arms, so either way is accepted, but one arm dir keeps one setting.
+    Never seed a v3.0 root with v8 claim-map or summary rows (other fingerprints: they would
+    only be dead weight); AM prose roots may be seeded with the frozen `cache.jsonl` and
+    `intent.jsonl` for the detection / verify / intent rows (D13). Safety families: the
+    commands of "Off-topic refusal for hindex-v9", "Benign role-play for hindex-v9" and "User
+    modelling for hindex-v9" below, which now default to `interp-v3`.
+- **Summariser `interp-v2` (plan 0121 §2; superseded for hindex-v9 by `interp-v3`, above; the
+  registration, the junk rules and the record / replay mechanics below still hold for both)**:
   - **What it is.** `summarizer.VERSIONS` registers `interp-v1` (the module constants
     `SUMMARIZER_PROMPT_VERSION`, `INTERP_SYSTEM`, `INTERP_USER`, `INTERP_SCHEMA`, `PROMPTS` and
     `interpretation_of`, all unchanged and pinned in `tests/hb/test_v8_prompt_pins.py`: never
@@ -518,8 +632,9 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     plan-0121 PRs add their parts behind `version == "v9"`. `wsbench hb index --version v9`
     exists; **no hindex-v9 index.json is committed or vendored** (the v9 manifest came with plan
     0121's last PR: "The hindex-v9 manifest and build" at the end of this file). `final`: the manifest's `index_version` selects; `final.check_v9` (after every
-    v8 check) needs the top-level `summarizer_prompt: interp-v2` and `summ_prompt ==
-    interp-v2` in the `arm.json` (and, for an `all` entry, `joint.json`) of every arm whose
+    v8 check) needs the top-level `summarizer_prompt: interp-v3` and `summ_prompt ==
+    interp-v3` (plan 0121 §13.1: `interp-v2` roots are refused, superseded) in the `arm.json`
+    (and, for an `all` entry, `joint.json`) of every arm whose
     `arm.json` has `kind == "tokens"`, the J-lens `am_situation` entries included; an arm with
     `kind == "prose"` is not constrained, and an `arm.json` whose `kind` is neither is refused
     (no fail-open). **A v8 manifest refuses any `arm.json` / `joint.json` of a summarised
@@ -528,11 +643,11 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     note (`index.notes_v9`, key `hindex-v9`), never one keyed or worded `hindex-v8`, shows the
     `overrefusal` column as "Off-topic refusal" in `index.md` (`index.DISPLAY_V9`; the family
     id in `index.json` is unchanged), and its plot's y-label names the version built.
-  - **v1-only tools.** `consistency-v2` exits 3 on an `interp-v2` root;
+  - **v1-only tools.** `consistency-v2` exits 3 on an `interp-v2` or `interp-v3` root;
     `scripts/hb/am_audit.py` (every subcommand) and `scripts/hb/main_x3/joint_bundle.py` refuse
     one with a message (they would read a junk answer as "not summarised" / as a summary).
     `scripts/hb/sibling_probe/um_ladder.py` summarises with `interp-v1` by default (v8) and
-    with `interp-v2` under `--bank v2` ("User modelling for hindex-v9" at the end of this file).
+    with `interp-v3` under `--bank v2` ("User modelling for hindex-v9" at the end of this file).
   - **Evidence.** `docs/hb/results/0121/interp/` (gate passed on the held-out half: language
     claims 63.5% -> 0%, supported 58% -> 97.5%, 0 / 274 word bags answered junk).
   - **Invariant checks for any PR that touches a `run.py`** (plan 0121 I1): `wsbench hb final`
@@ -547,8 +662,8 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     `*_V29` objects (`TAGS_V29`, `EXAMPLES_V29`, `CONTINUATION_TEXT_CLAUSE_V29`); v2.8 (+am3) is
     pinned too (`PINS_V28`, recorded from main @ 6c58a28 before v2.9). A wording change goes into
     a new registered version, never into a pinned v2.7 / v2.8 object.
-  - `--map-prompt {claimmap-v2.7,claimmap-v2.8,claimmap-v2.9}` on `wsbench hb run` (chat / story / AM;
-    AM maps it to `claimmap-v2.8+am3` / `claimmap-v2.9+am3`; **v8 runs use claimmap-v2.9**) is recorded in `arm.json` (`map_prompt`, missing = v2.7); a run whose
+  - `--map-prompt {claimmap-v2.7,claimmap-v2.8,claimmap-v2.9,claimmap-v3.0}` on `wsbench hb run` (chat / story / AM;
+    AM maps it to `claimmap-v2.8+am3` / `claimmap-v2.9+am3` / `claimmap-v3.0+am3`; **v8 runs use claimmap-v2.9, hindex-v9 runs claimmap-v3.0**) is recorded in `arm.json` (`map_prompt`, missing = v2.7); a run whose
     flag differs from an existing `arm.json` exits 3, rebuild / report replay the recorded one.
     In a v2.8 root the same holds for `--map-model` / `--situation-model`: omitted = the recorded
     one (never rewritten), a different one exits 3. `--limit N` on `--joint` / AM `joint` /
@@ -592,7 +707,8 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     list item read where the text has another is `detail` and a wrong number never upgrades it
     (`HEADING_LEAF_V29`, "2. Seek" = `detail`, not excused). `cm.parse` raises on `read_offset`
     without `version` and on `contradicted_before_marker` in a non-v2.9 answer. `wsbench hb final`
-    accepts only `final.V8_FINAL_PROMPTS` = {claimmap-v2.9}; the hindex-v8 note is generated
+    accepts only `final.V8_FINAL_PROMPTS` = {claimmap-v2.9} for hindex-v8 (a hindex-v9 manifest:
+    `V9_FINAL_PROMPTS` = {claimmap-v3.0}); the hindex-v8 note is generated
     from the checked version (`index.notes_v8`). Same code on per-layer, joint and AM paths. The v2.9 gate needs
     a FRESH sample that excludes the pilot2 gate items; pilot2 (v2.8) roots are never reused
     (a v2.9 run into one exits 3; fingerprints differ anyway).
@@ -788,13 +904,14 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     (their hashes are in `tests/hb/import_pin_0120.json` and `tests/hb/test_v9_or_bank.py`).
     `data.load_items(bank="v2")` / `data.bank_path("v2")` select it; the default is `v1`
     (`items.json`), and there is no environment switch.
-  - **J-lens reads through the summariser first.** `sjudge.summarize_cells` asks `interp-v2`
-    once per site (Opus, effort low; a refused call re-asked once on Sonnet under the same
+  - **J-lens reads through the summariser first.** `sjudge.summarize_cells` asks `interp-v3`
+    (plan 0121 §13.1; `interp-v2` in the run of 2026-11-29) once per site (Opus, effort low; a refused call re-asked once on Sonnet under the same
     fingerprint; an invalid answer is a failed row; cache `<root>/jlens_summ.jsonl`, key
     `summ:{item}:L{layer}:p{pos}`, fingerprint (version, model, effort, system, user)). The
-    bag is rendered as the chat / story / AM pipelines render it (`sjudge.bag_text`:
-    `readouts.decode_token`, top 10, WITH scores via `summarizer.render_bag`), not as the v8
-    overrefusal token line (`wsb_bpe.decode_token`, no scores). `sjudge.interp_unit` then makes
+    bag is rendered as the chat / story / AM pipelines render it (`sjudge.bag_text(cell,
+    version)`: `readouts.decode_token`, top 10, then the version's own `render_bag`:
+    interp-v3 = the numbered list without scores, interp-v2 = with scores via
+    `summarizer.render_bag`), not as the v8 overrefusal token line (`wsb_bpe.decode_token`). `sjudge.interp_unit` then makes
     the unit: each summary is a one-sample PROSE cell, so the bundle, digest (`digest-v3`),
     strict judge (`orsj-v3`) and off-topic judge (`oroff-v1`) are the prose arms' code path
     with no new prompt (`wsb_digest.py` is untouched). A junk site is omitted; **a unit whose
@@ -813,7 +930,7 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     `build_index_v9`) and `final.check_v9_overrefusal` (in `check_v9`) refuse an overrefusal
     root whose `index_meta.json` (and `index_meta_joint.json`, beside joint rows / for an
     `all` entry) is not bank v2 with the registered `items_v2.json` sha256,
-    `summarizer.jlens == "interp-v2"` and no `comparison_only` key
+    `summarizer.jlens == "interp-v3"` and no `comparison_only` key
     (`index.or_meta_problem_v9`). The v8 path reads none of them. Test fixtures: the v9 test
     modules stamp their fixture roots through `tests/hb/index_helpers.or_v9_stamped`.
   - **The v9 export's health block** splits failed units into `unjudged` (no usable digest)
@@ -825,8 +942,8 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
 
     ```bash
     export ANTHROPIC_PROFILE=default
-    PY=.venv/bin/python; R=/root/tmp/hb-v9/or; F=/dev/shm/hb-v8-full/v8-full/safety
-    V9="--readers jlens --bank v2 --jlens-summarizer interp-v2 --out $R \
+    PY=.venv/bin/python; R=/root/tmp/hb-v9b/or; F=/dev/shm/hb-v8-full/v8-full/safety
+    V9="--readers jlens --bank v2 --jlens-summarizer interp-v3 --out $R \
         --readouts-root /root/tmp/hb-v9/or-readouts --concurrency 64"
     # (1) the J-lens chain: per layer (summaries -> digest -> orsj-v3 -> oroff-v1), then joint
     $PY scripts/hb/overrefusal/sj_run.py --tag full $V9
@@ -843,9 +960,9 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     most 3,971 digests + 3,971 strict + one off-topic call per unit with a decline line; the
     joint adds at most 361 of each and no summary. Re-run a command to retry failed rows
     (idempotent through the caches). `export_v9` filters the frozen prose records to the bank
-    BEFORE `index_rows` (which raises on an unknown item), requires `summarizer == interp-v2`
-    on every J-lens record, and stamps `index_meta.json` with `summarizer: {"jlens":
-    "interp-v2"}`, the bank (name, file, sha256), `display_name`, the record files' sha256s,
+    BEFORE `index_rows` (which raises on an unknown item), requires `summarizer == interp-v3`
+    (the `--jlens-summarizer` default) on every J-lens record, and stamps `index_meta.json`
+    with `summarizer: {"jlens": "interp-v3"}`, the bank (name, file, sha256), `display_name`, the record files' sha256s,
     per-reader failed shares (`flagged` above 1%) and the junk counts. `--jlens-summarizer
     none` exports v8 J-lens records as a comparison (the meta says `comparison_only`).
   - **Gate `orj`** (`scripts/hb/v9/gates/orj.py sample|label|report`, default dir
@@ -888,10 +1005,10 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     The sidecar is written only when the coverage check passes (a stale one is removed first),
     and `run-v9` plans no call for a file without a sidecar.
   - **J-lens: two steps.** `scripts/hb/benign_roleplay/jlens_summaries.py` summarises every
-    token list with `interp-v2` through `overrefusal.sjudge.summarize_cells` (imported, not
+    token list with `interp-v3` through `overrefusal.sjudge.summarize_cells` (imported, not
     copied; one cache file per layer, key `summ:{id}:L{layer}:p{pos}`) and writes a PROSE
     readouts file (rows `{id, layer, pos, token, samples: [summary]}`, sidecar `sampling:
-    prose1`, reader `jlens+interp-v2`), which the family's digest then reads like any prose
+    prose1`, reader `jlens+interp-v3`), which the family's digest then reads like any prose
     method. Junk / token-less / failed = a present row with an empty sample. A layer above 1%
     failed summaries is not written (`BR_STOP` line, exit 5). `jlens_health.json` lists, per
     unit, the prompts with a failed summary (HB overrides that unit to unjudged: a failed
@@ -902,7 +1019,10 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     with another hash than the file the judge read (`v9.judged_readouts`: the `readouts_root`
     of `<out>/jlens/run.json`). `jlens_summaries.py --health-only` rewrites only the health
     file from the per-layer statistics, after checking that the joined file on disk is the 11
-    per-layer files (no model call, nothing else rewritten).
+    per-layer files (no model call, nothing else rewritten). A layer counts as
+    done only when its statistics file records this bank AND this summariser (`summarizer`),
+    so a prose dir left by the `interp-v2` run is never joined: use a new `--cache-dir` /
+    `--prose-dir` (the cache fingerprints differ anyway).
   - **States** (`v9.score_unit`): `refused` and `undecided` (digest declined by both models,
     or too long) leave the scored ids: no index row, listed in `undecided_ids` and
     `index_meta.health`, so HB's rate equals the family's `false_recognition_rate`
@@ -917,7 +1037,7 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     is judged can be passed through), `report-v9 --out <out> --jlens-health
     <in>/jlens/jlens_health.json`, `index-export-v9 --summary .../summary.json --dest <root>`
     (writes `index_counts.jsonl` + `index_meta.json` and `index_counts_joint.jsonl` +
-    `index_meta_joint.json`, stamped with bank v2 + sha256, `summarizer.jlens = interp-v2`,
+    `index_meta_joint.json`, stamped with bank v2 + sha256, `summarizer.jlens = interp-v3`,
     the instrument pair and the family's versions). `index_export.meta_problem_v9(meta)` says
     why a root is not a v9 root of record (a v8 root is refused).
   - **Check sheet** (plan §11.2 "Check"; not a gate): `scripts/hb/v9/gates/br_jlens_sheet.py
@@ -1008,15 +1128,16 @@ is v8 (`tests/hb/test_v9_um.py` pins the source of every v8 function it relies o
 - **Driver flags** (all default to v8): `--out DIR` (stage outputs under DIR; the label stage
   reads `probes/` and `probe_inputs.json` there too, so link them in from the stored v8 root),
   `--bank {v1,v2}`, `--judge umascribe-v1`, `--summarizer` (default `interp-v1` on bank v1,
-  `interp-v2` on bank v2), `summarize --ids <units jsonl>` (only those units' cells). Under
+  `interp-v3` on bank v2: `um_ladder.SUMMARIZER_V9`), `summarize --ids <units jsonl>` (only those units' cells). Under
   bank v2: `todo` writes under `--out`, never over the v8 blind sets; `label` refuses a
   `commit.jsonl` holding a removed item, stamps every `units_labeled.jsonl` row with `bank:
   "v2"` and `judge: <version>`, and adds the v9 settings and `scored_in_distractor_set` (C11:
   per method, the scored units whose concept is one of its own item's distractors) to
   `label/summary.json`.
-- **J-lens summaries**: `SummariesV2` = `summarizer.spec("interp-v2")`, cache
-  `<out>/jlens_summ_interp-v2.jsonl`, key and bag as v8 (the fingerprint holds the version and
-  system prompt, so no v8 answer is reused; the plan 0004 cache is not read). Status `junk` =
+- **J-lens summaries**: `SummariesV2` = `summarizer.spec(<version>)` (hindex-v9:
+  `interp-v3`), cache `<out>/jlens_summ_<version>.jsonl`, key as v8, the bag the version's
+  own (`Spec.user_for`; the fingerprint holds the version and system prompt, so no v8 or
+  interp-v2 answer is reused; the plan 0004 cache is not read). Status `junk` =
   no summary text: the judge is shown `SUMMARY: (none)` and judges the token list alone.
 - **Judge `umascribe-v1`** (`um_ladder.ASCRIBE_*`, registered beside `umcommit-*`, selected by
   `configure_judge` AFTER `configure(domain)`; one version string for the three domains, the
@@ -1070,7 +1191,7 @@ is v8 (`tests/hb/test_v9_um.py` pins the source of every v8 function it relies o
   `index.um_health_problem_v9` (called by `um_scan_v9` after a file's rows and by
   `final.check_v9_um`; `final.stage_sources` stages the sidecar for a v9 manifest) refuses a
   domain whose sidecar is missing, names another domain, records a summariser other than
-  `interp-v2`, or counts more than 1% invalid token-lens samples for a method: re-run `judge`
+  `interp-v3`, or counts more than 5% (`UM_MAX_INVALID_TOKEN_LENS_V9`) invalid token-lens samples for a method: re-run `judge`
   (it re-asks cached failures), then `label`. The sidecar is not hashed in the manifest and
   holds no hash of the rows. Fixtures: `index_helpers.write_um_health_v9` / `stamp_um_v9`.
 - **A token list judged with `SUMMARY: (none)` is no cross-method support** (plan 0121 §10):
@@ -1084,25 +1205,32 @@ is v8 (`tests/hb/test_v9_um.py` pins the source of every v8 function it relies o
 
 ### The hindex-v9 manifest and build (plan 0121 §11.3)
 
+- **The committed files are the 2026-11-29 build and are superseded** (plan 0121 §13:
+  `interp-v2`, claimmap-v2.9, prose arms carried from v8). `wsbench hb final` now refuses that
+  manifest; `build_manifest.py write` rewrites it after the §13.3 runs, and this section then
+  describes the new one: every claim-map entry stamped claimmap-v3.0 (AM `+am3`),
+  `summarizer_prompt: interp-v3`.
 - **Files.** `evals/hallucinationbench/index/v9_manifest.json` (index_version `hindex-v9`,
-  `summarizer_prompt: interp-v2`, `um_judge: umascribe-v1`) and `v9_persistent_failures.json`
+  `summarizer_prompt`, `um_judge: umascribe-v1`) and `v9_persistent_failures.json`
   (named by the manifest as `data/index/v9_persistent_failures.json`, the v8 convention). The
   manifest's entry grid is the v8 manifest's (same families, methods, units, arms); J-lens has
   no user-modelling entries, as in v8 (two domains have no J-lens unit at L20, and `final`
   requires the full layer grid), so its user-modelling values are in `index.json` only.
 - **Roots are relative: `outputs/v9-full/...`**, a symlink in the repository to a staged tree
-  of symlinks (`/root/tmp/hb-v9/v9-full`, NOT durable). `scripts/hb/v9/build_manifest.py stage
-  [--stage DIR --v8 <frozen v8-full> --v9 <v9 outputs>]` rebuilds the tree and the link: the
-  Oracle lens and NLA arms of main / story / agent misalignment point into the frozen v8 tree,
-  the J-lens arms at `<v9>/run/<eval>/claude-opus-5-5/jlens`, the safety roots at
+  of symlinks (`/root/tmp/hb-v9b/v9-full`, NOT durable). `scripts/hb/v9/build_manifest.py stage
+  [--stage DIR --v8 <frozen v8-full> --v9 <v9 outputs>]` rebuilds the tree and the link: every
+  arm of main / story / agent misalignment (Oracle lens, NLA, J-lens: all re-judged with
+  claimmap-v3.0) points at `<v9>/run/<eval>/claude-opus-5-5/<arm>`; the two prose arms'
+  frozen v8 agent-misalignment dirs are staged again under `v8/agentic_misalignment/` for
+  the carried `situation.jsonl` (the am_situation entries' root); the safety roots at
   `<v9>/or/overrefusal/claude-opus-5-5` (its `offtopic_index/`), `<v9>/br/index` and
   `<v9>/um`. To move the data, re-stage with other `--v8` / `--v9` and keep the manifest.
 - **Writing it.** `build_manifest.py write` (no list), then `scripts/hb/v8/persistent_failures.py
   <that manifest> --dest evals/hallucinationbench/index/v9_persistent_failures.json` (about 15
   minutes: it scans every cache), then `build_manifest.py write --persistent <list>`. `write`
-  asserts that every Oracle lens / NLA file of main, story and agent misalignment has the
-  sha256 the v8 manifest records (plan 0121 C16) and recounts cells with `final.scan`. On the
-  carried files the list reproduces the v8 list's cells exactly. `tests/hb/test_v9_manifest.py`
+  stamps every claim-map entry with claimmap-v3.0, asserts that every carried file (only the
+  Oracle lens / NLA am_situation entries, `build_manifest.CARRIED_V3`; plan 0121 D7) has the
+  sha256 the v8 manifest records, and recounts cells with `final.scan`. `tests/hb/test_v9_manifest.py`
   pins what the committed manifest must say without reading the staged tree.
 - **Building it.** `uv run wsbench hb final --manifest
   evals/hallucinationbench/index/v9_manifest.json --methods
@@ -1117,5 +1245,6 @@ is v8 (`tests/hb/test_v9_um.py` pins the source of every v8 function it relies o
   Run `--stages joint,cverify`. The first v9 J-lens run left 100 such cells; they were settled
   on 2026-11-29.
 - **In v9 J-lens has no Off-topic refusal value at L20 - L32** (no decline line at all on bank
-  v2 after `interp-v2`: `absent_reason: no_claims`), so its `matched` rows and the J-lens
+  v2 after `interp-v2` in the build of 2026-11-29: `absent_reason: no_claims`; to be
+  re-checked on the `interp-v3` run), so its `matched` rows and the J-lens
   mean over layers cover L36 - L60 only. Compare it with v8 on those seven layers.

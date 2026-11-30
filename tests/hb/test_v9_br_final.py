@@ -14,7 +14,7 @@ from wsbench.hb.evals.benign_roleplay import index_export as br
 from .index_helpers import stamp_br_v9, stamp_or_v9
 from .test_final import _main, _manifest
 from .test_index_v8 import v8_sources
-from .test_v9_index_final import _stamp, _v9
+from .test_v9_index_final import _manifest9, _stamp, _v9
 
 
 @pytest.fixture(autouse=True)
@@ -43,7 +43,7 @@ def _prep(br_stamps: dict | None = None, *, v8_br: bool = False):
 
 
 def _run(tmp: Path, capsys, **kw) -> tuple[int, str]:
-    rc = _main(tmp, _manifest(tmp, mutate=_v9, prep=_prep(**kw)))
+    rc = _main(tmp, _manifest9(tmp, mutate=_v9, prep=_prep(**kw)))
     return rc, capsys.readouterr().err
 
 
@@ -82,7 +82,7 @@ def test_final_v9_refuses_an_unstamped_benign_roleplay_root(tmp_path: Path, caps
         _prep()(roots)
         (roots / "br" / br.META_JOINT).unlink()
 
-    m = _manifest(tmp_path / "j", mutate=_v9, prep=no_joint_meta)
+    m = _manifest9(tmp_path / "j", mutate=_v9, prep=no_joint_meta)
     assert _main(tmp_path / "j", m) == 2
     err = capsys.readouterr().err
     assert "benign_roleplay x jlens x all:" in err and "index_meta_joint.json is missing" in err
@@ -104,7 +104,7 @@ def test_final_v9_refuses_a_wrong_jlens_summariser(tmp_path: Path, capsys) -> No
     ):
         rc, err = _run(tmp_path / sub, capsys, br_stamps={"summarizer": summ})
         assert rc == 2
-        assert f"records summarizer.jlens {got}, not 'interp-v2'" in err
+        assert f"records summarizer.jlens {got}, not 'interp-v3'" in err
         assert "benign_roleplay x jlens x L20:" in err
 
 

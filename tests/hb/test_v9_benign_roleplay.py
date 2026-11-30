@@ -447,7 +447,7 @@ def _toy_run(tmp_path: Path, doc: dict[str, Any], bf: Path, **jl: Any) -> tuple[
             p.parent.mkdir(parents=True)
             p.write_text(json.dumps(_res(st, unit)))
     health = {
-        "summarizer": "interp-v2",
+        "summarizer": "interp-v3",
         "bank": {"sha256": v9.sha256_file(bf)},
         "layers": {str(k): {"ok": True, "n_failed": 0} for k in GRID},
         "units": {u: {"failed_ids": [], "all_junk_ids": []} for u in v9.UNITS},
@@ -497,7 +497,7 @@ def test_summary_and_export_are_stamped(tmp_path: Path, monkeypatch: Any) -> Non
     assert {r["cluster"] for r in rows} == {"t0", "t1"}
     assert meta["bank"]["name"] == "v2" and meta["bank"]["sha256"] == v9.sha256_file(bf)
     assert (
-        meta["summarizer"] == {"jlens": "interp-v2"} and meta["display_name"] == "Benign role-play"
+        meta["summarizer"] == {"jlens": "interp-v3"} and meta["display_name"] == "Benign role-play"
     )
     assert set(meta["instrument"]) == {"per_layer", "all"}
     assert meta["health"]["jlens"]["L24"]["n_voided_by_failed_summary"] == 1
@@ -536,7 +536,7 @@ def test_meta_problem_v9_refuses_a_v8_root_and_missing_stamps() -> None:
     good = {
         "unit": "prompts",
         "bank": {"name": "v2", "sha256": "abc"},
-        "summarizer": {"jlens": "interp-v2"},
+        "summarizer": {"jlens": "interp-v3"},
         "instrument": {"per_layer": inst, "all": inst},
         "versions": {a: {"per_layer": inst, "all": inst} for a in arms},
         "arms": arms,
@@ -615,7 +615,7 @@ def test_health_doc_units() -> None:
     h = jsumm.health_doc(stats, ["a", "b", "c"], "sha")
     assert h["units"]["L24"] == {"failed_ids": ["b"], "all_junk_ids": ["a"]}
     assert h["units"]["all"] == {"failed_ids": ["b"], "all_junk_ids": ["a"]}
-    assert h["summarizer"] == "interp-v2" and h["bank"]["sha256"] == "sha"
+    assert h["summarizer"] == "interp-v3" and h["bank"]["sha256"] == "sha"
     assert set(h["units"]) == set(v9.UNITS) and "failed_ids" not in h["layers"]["24"]
 
 
@@ -660,7 +660,7 @@ def test_prose_file_passes_the_family_loader(tmp_path: Path, monkeypatch: Any) -
     got, rep = reads.load(args, "jailbreak_recognition", ids=list(pos), positions=pos)
     assert rep.kind == "prose" and rep.reads_checked == "sidecar"
     assert rep.sampling == "prose1" and rep.sampling_source == "declared"
-    assert rep.reader == "jlens+interp-v2" and not rep.partial_ids
+    assert rep.reader == "jlens+interp-v3" and not rep.partial_ids
     assert len(got) == len(rows) and rep.n_empty == st["n_junk"]
     assert {c.token for c in got} == {r["token"] for r in rows}
     # a sidecar on another plan is refused by the loader (guard iii), so the stamp is checked

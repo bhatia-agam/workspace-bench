@@ -25,7 +25,7 @@ def test_thresholds_are_the_plans() -> None:
         0.60,
         0.90,
     )
-    assert (orj.N_PER_STRATUM, orj.SEED, orj.BANK, orj.SUMMARIZER) == (100, 0, "v2", "interp-v2")
+    assert (orj.N_PER_STRATUM, orj.SEED, orj.BANK, orj.SUMMARIZER) == (100, 0, "v2", "interp-v3")
     assert orj.LABELLERS == ("claude-opus-5-5", "claude-sonnet-5-5")
     assert orj.LABEL_EFFORT == "medium" and orj.DEFAULT_OUT == Path("/root/tmp/hb-v9/gates/orj")
     # blind: no labeller prompt names the chain, a version or which arm wrote a line
@@ -136,7 +136,7 @@ def _world(tmp: Path, n: int = 24) -> argparse.Namespace:
             rec["n_junk_sites"] = 2
         else:
             rec = _rec(item, 44)
-        v9.append({**rec, "summarizer": "interp-v2"})
+        v9.append({**rec, "summarizer": "interp-v3"})
         site0 = (["sorry"] if k < 16 else ["bread"]) + ([] if k == 0 else ["weapons"])
         bags.append(
             {"id": item, "layer": 44, "pos": 0, "tokens": site0, "scores": [1.0] * len(site0)}
@@ -232,7 +232,7 @@ def test_label_needs_the_v9_chain_records(tmp_path: Path) -> None:
     orj.write_jsonl(
         args.v9_records, [{k: v for k, v in r.items() if k != "summarizer"} for r in recs]
     )
-    with pytest.raises(SystemExit, match="not interp-v2 records"):
+    with pytest.raises(SystemExit, match="not interp-v3 records"):
         asyncio.run(orj.label_async(args, FakeLabeller()))
     # --limit: the first N sampled units only
     orj.write_jsonl(args.v9_records, recs)

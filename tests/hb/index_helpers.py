@@ -43,7 +43,7 @@ def _or_row(layer: int, item: str, n: int, off: int, failed: int = 0) -> dict[st
 def stamp_or_v9(root: Path, **over: Any) -> Path:
     stamps = {
         "bank": {"name": "v2", "file": "items_v2.json", "sha256": ix.or_bank_sha_v9()},
-        "summarizer": {"jlens": "interp-v2"},
+        "summarizer": {"jlens": "interp-v3"},
         "display_name": "Off-topic refusal",
         **over,
     }
@@ -119,7 +119,7 @@ def write_um_health_v9(units_path: Path, domain: str, **over: Any) -> Path:
         "domain": domain,
         "bank": "v2",
         "judge": "umascribe-v1",
-        "summarizer": "interp-v2",
+        "summarizer": "interp-v3",
         "token_lens": {"jlens": {"n_samples": 200, "n_invalid_token_lens": 0, "share": 0.0}},
         **over,
     }

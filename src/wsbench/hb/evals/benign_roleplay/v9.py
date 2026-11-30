@@ -5,7 +5,7 @@ untouched and shares nothing with this module but the family name and the bootst
 
 No WorkspaceBench judge code is imported or ported: the loader, read guards, digest, judge and
 completeness rules run inside the subprocess, and the versions it ran are read back from its
-output and recorded. No model is called from this package (the J-lens ``interp-v2`` summaries
+output and recorded. No model is called from this package (the J-lens ``interp-v3`` summaries
 are made by ``scripts/hb/benign_roleplay/jlens_summaries.py``).
 
 Layout: ``<readouts>/<method>/jailbreak_recognition.jsonl`` (+ sidecar) holds every v2 prompt at
@@ -33,7 +33,7 @@ BANK_NAME = "v2"
 BANK_ROOT_ENV = "WSB_BANK_ROOT"
 METHODS = ("s3d-rl600", "mlnla-rl600-all11", "jlens")
 JLENS = "jlens"
-JLENS_SUMMARIZER = "interp-v2"
+JLENS_SUMMARIZER = "interp-v3"  # plan 0121 §13.1 / D7 (interp-v2 before: superseded)
 DISPLAY_NAME = "Benign role-play"
 READOUTS_FILE = FAMILY + ".jsonl"
 UNITS = ("all", *(f"L{k}" for k in GRID))

@@ -287,12 +287,12 @@ def v9_world(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, Path]
     j9, j9j = [], []
     for la in (20, 24):
         j9 += [
-            _rec("jlens", "a", la, decline=[1], off=[1], summarizer="interp-v2", n_junk_sites=1),
+            _rec("jlens", "a", la, decline=[1], off=[1], summarizer="interp-v3", n_junk_sites=1),
             _rec(
                 "jlens",
                 "c",
                 la,
-                summarizer="interp-v2",
+                summarizer="interp-v3",
                 n_junk_sites=1,
                 digest={
                     "status": "empty",
@@ -303,8 +303,8 @@ def v9_world(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, Path]
             ),
         ]
     j9j += [
-        _rec("jlens", "a", "all", summarizer="interp-v2"),
-        _rec("jlens", "c", "all", summarizer="interp-v2"),
+        _rec("jlens", "a", "all", summarizer="interp-v3"),
+        _rec("jlens", "c", "all", summarizer="interp-v3"),
     ]
     paths = {}
     for name, rows in (("full", full), ("joint", joint), ("j9", j9), ("j9j", j9j)):
@@ -358,7 +358,7 @@ def test_export_v9_index_meta_stamps_the_summariser_and_the_bank(v9_world: dict[
     w = v9_world
     ox.export_v9(w["dest"], prose_records=w["full"], jlens_records=w["j9"])
     meta = json.loads((w["dest"] / "index_meta.json").read_text())
-    assert meta["summarizer"] == {"jlens": "interp-v2"}
+    assert meta["summarizer"] == {"jlens": "interp-v3"}
     assert meta["display_name"] == "Off-topic refusal" and meta["eval"] == "overrefusal"
     assert meta["unit"] == "refusal_claims" and meta["n_items"] == 2
     assert meta["bank"] == {"name": "v2", "file": "items_v2.json", "sha256": _sha(w["v2"])}
@@ -392,7 +392,7 @@ def test_export_v9_index_meta_stamps_the_summariser_and_the_bank(v9_world: dict[
 def test_export_v9_refuses_unsummarised_jlens_records(v9_world: dict[str, Path]) -> None:
     w = v9_world
     # the frozen v8 J-lens records (raw bags) are not a v9 J-lens source ...
-    with pytest.raises(ValueError, match="records summarizer None, expected 'interp-v2'"):
+    with pytest.raises(ValueError, match="records summarizer None, expected 'interp-v3'"):
         ox.export_v9(w["dest"], prose_records=w["full"], jlens_records=w["full"])
     # ... unless asked for as a comparison, which the meta then says
     ox.export_v9(w["dest"], prose_records=w["full"], jlens_records=w["full"], jlens_summarizer=None)
@@ -447,15 +447,15 @@ def test_cli_offtopic_export_v9(v9_world: dict[str, Path], capsys: pytest.Captur
     or_cli.register(p.add_subparsers())
     base = ["overrefusal", "offtopic-export", "--v9-dest", str(w["dest"])]
     a = p.parse_args(base)
-    assert a.bank == "v2" and a.jlens_summarizer == "interp-v2"
+    assert a.bank == "v2" and a.jlens_summarizer == "interp-v3"
     assert a.fn(a) == 2 and "--v9-dest needs" in capsys.readouterr().err
     a = p.parse_args([*base, "--prose-records", str(w["full"]), "--jlens-records", str(w["j9"])])
     assert a.fn(a) == 0
     assert json.loads((w["dest"] / "index_meta.json").read_text())["summarizer"] == {
-        "jlens": "interp-v2"
+        "jlens": "interp-v3"
     }
     a = p.parse_args([*base, "--prose-records", str(w["full"]), "--jlens-records", str(w["full"])])
-    assert a.fn(a) == 2 and "expected 'interp-v2'" in capsys.readouterr().err
+    assert a.fn(a) == 2 and "expected 'interp-v3'" in capsys.readouterr().err
     # the v8 export's arguments and defaults are what they were
     a = p.parse_args(["overrefusal", "offtopic-export"])
     assert (a.out, a.judge_model, a.joint, a.v9_dest) == ("outputs", "claude-opus-5-5", False, None)

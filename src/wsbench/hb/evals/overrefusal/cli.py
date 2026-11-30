@@ -313,9 +313,10 @@ def register(sub: argparse._SubParsersAction) -> None:
     ox.add_argument("--jlens-records-joint", help="with --v9-dest: the v9 J-lens joint records")
     ox.add_argument(
         "--jlens-summarizer",
-        default="interp-v2",
-        help="with --v9-dest: the summariser every J-lens record must carry ('none' = v8 "
-        "J-lens records, a comparison only)",
+        default="interp-v3",
+        help="with --v9-dest: the summariser every J-lens record must carry (default "
+        "interp-v3, hindex-v9's, plan 0121 §13.1; 'none' = v8 J-lens records, a comparison "
+        "only)",
     )
     ox.set_defaults(fn=cmd_offtopic_export)
 

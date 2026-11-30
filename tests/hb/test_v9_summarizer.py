@@ -28,14 +28,14 @@ def test_interp_v2_system_is_the_gated_text():
 
 
 def test_registry():
-    assert list(summarizer.VERSIONS) == ["interp-v1", "interp-v2"]
+    assert list(summarizer.VERSIONS) == ["interp-v1", "interp-v2", "interp-v3"]
     v1, v2 = summarizer.spec("interp-v1"), summarizer.spec("interp-v2")
     assert (v1.version, v2.version) == ("interp-v1", "interp-v2")
     assert v2.system == summarizer.INTERP2_SYSTEM != v1.system
     assert v2.user == v1.user == summarizer.INTERP_USER  # the user text is unchanged
     assert v2.render_user("a | b") == summarizer.render_user("a | b")
     with pytest.raises(ValueError, match="unknown summarizer prompt"):
-        summarizer.spec("interp-v3")
+        summarizer.spec("interp-v9")
     # a new version string and system: an interp-v1 answer is never reused under interp-v2
     fps = {
         fingerprint(s.version, "claude-opus-5-5", "low", s.system, s.render_user("a | b"))

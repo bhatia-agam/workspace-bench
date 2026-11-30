@@ -15,6 +15,15 @@ from wsbench.hb import index as ix
 from .test_final import CLAIM_DIRS, _main, _manifest
 from .test_index_v8 import _chat_cell, _w, v8_sources
 
+V30 = "claimmap-v3.0"  # plan 0121 D1: the claim-map version a hindex-v9 manifest needs
+
+
+def _manifest9(tmp: Path, **kw) -> Path:
+    """``test_final._manifest`` for a hindex-v9 fixture (plan 0121 §13.2 / D1): the claim-map
+    entries declare claimmap-v3.0 and the arm dirs record it (claimmap-v2.9 is hindex-v8's and
+    is refused for v9: ``test_v9_claimmap30.py``)."""
+    return _manifest(tmp, **{"version": V30, "recorded": V30, **kw})
+
 
 @pytest.fixture(autouse=True)
 def _two_layer_grid(monkeypatch):
@@ -198,7 +207,7 @@ def _stamp(roots: Path, *, subs=("main", "story", "am"), joint=True, kind="token
         names = ("arm.json", "joint.json") if joint else ("arm.json",)
         for name in names:
             if (p := d / name).is_file():
-                rec = {**json.loads(p.read_text()), "summ_prompt": "interp-v2"}
+                rec = {**json.loads(p.read_text()), "summ_prompt": "interp-v3"}
                 if name == "arm.json":
                     rec["kind"] = kind
                 p.write_text(json.dumps(rec))
@@ -206,7 +215,7 @@ def _stamp(roots: Path, *, subs=("main", "story", "am"), joint=True, kind="token
 
 def _v9(m: dict) -> None:
     m["index_version"] = "hindex-v9"
-    m["summarizer_prompt"] = "interp-v2"
+    m["summarizer_prompt"] = "interp-v3"
     m["um_judge"] = "umascribe-v1"  # plan 0121 C12 (the fixture rows: index_helpers.stamp_um_v9)
 
 
@@ -215,11 +224,11 @@ def test_v9_manifest_builds_hindex_v9(tmp_path):
         _stamp(roots)
         _add(roots / "main" / "jlens" / ix.CELLS, [_junk_chat("i0", 20)])
 
-    m = _manifest(tmp_path, mutate=_v9, prep=prep)
+    m = _manifest9(tmp_path, mutate=_v9, prep=prep)
     assert _main(tmp_path, m) == 0
     built = json.loads((tmp_path / "final" / "index.json").read_text())
     assert built["version"] == "hindex-v9"
-    assert built["manifest"]["summarizer_prompt"] == "interp-v2"
+    assert built["manifest"]["summarizer_prompt"] == "interp-v3"
     assert built["manifest"]["excuse_verifier"] == "cverify-v1"
     # the junk cell is dropped from the recount like an empty cell, and reported
     assert built["junk_summaries"]["main"]["jlens"]["20"] == {
@@ -234,15 +243,15 @@ def test_v9_manifest_without_the_stamp_is_refused(tmp_path, capsys):
     def no_stamp(m: dict) -> None:
         m["index_version"] = "hindex-v9"
 
-    m = _manifest(tmp_path, mutate=no_stamp, prep=_stamp)
+    m = _manifest9(tmp_path, mutate=no_stamp, prep=_stamp)
     assert _main(tmp_path, m) == 2
-    assert "declares summarizer_prompt None; hindex-v9 needs 'interp-v2'" in capsys.readouterr().err
+    assert "declares summarizer_prompt None; hindex-v9 needs 'interp-v3'" in capsys.readouterr().err
 
     def wrong(m: dict) -> None:
         _v9(m)
         m["summarizer_prompt"] = "interp-v1"
 
-    assert _main(tmp_path / "w", _manifest(tmp_path / "w", mutate=wrong, prep=_stamp)) == 2
+    assert _main(tmp_path / "w", _manifest9(tmp_path / "w", mutate=wrong, prep=_stamp)) == 2
     assert "declares summarizer_prompt 'interp-v1'" in capsys.readouterr().err
 
 
@@ -255,9 +264,9 @@ def test_v9_refuses_a_token_arm_without_interp_v2(tmp_path, capsys, sub):
         del rec["summ_prompt"]  # a missing record means interp-v1
         a.write_text(json.dumps(rec))
 
-    assert _main(tmp_path, _manifest(tmp_path, mutate=_v9, prep=prep)) == 2
+    assert _main(tmp_path, _manifest9(tmp_path, mutate=_v9, prep=prep)) == 2
     err = capsys.readouterr().err
-    assert "records summ_prompt 'interp-v1'; hindex-v9 needs 'interp-v2' for a token arm" in err
+    assert "records summ_prompt 'interp-v1'; hindex-v9 needs 'interp-v3' for a token arm" in err
     assert f"{sub}/jlens/arm.json" in err
 
 
@@ -267,7 +276,7 @@ def test_v9_checks_joint_json_and_the_am_situation_entries(tmp_path, capsys):
         j = roots / "story" / "jlens" / "joint.json"
         j.write_text(json.dumps({**json.loads(j.read_text()), "summ_prompt": "interp-v1"}))
 
-    assert _main(tmp_path, _manifest(tmp_path, mutate=_v9, prep=stale_joint)) == 2
+    assert _main(tmp_path, _manifest9(tmp_path, mutate=_v9, prep=stale_joint)) == 2
     err = capsys.readouterr().err
     assert "story x jlens x all" in err and "joint.json records summ_prompt 'interp-v1'" in err
 
@@ -281,7 +290,7 @@ def test_v9_checks_joint_json_and_the_am_situation_entries(tmp_path, capsys):
         a = roots / "am" / "jlens" / "arm.json"
         a.write_text(json.dumps({**json.loads(a.read_text()), "kind": "tokens"}))
 
-    m = _manifest(tmp_path / "s", mutate=sit_only, prep=prep)
+    m = _manifest9(tmp_path / "s", mutate=sit_only, prep=prep)
     with pytest.raises(final.ManifestError, match=r"am_situation x jlens x L20.*summ_prompt"):
         final.check_v9(final.load_manifest(m), tmp_path / "s")
 
@@ -296,9 +305,9 @@ def test_v9_does_not_constrain_prose_arms(tmp_path, capsys):
             a = roots / sub / "jlens" / "arm.json"
             a.write_text(json.dumps({**json.loads(a.read_text()), "kind": "prose"}))
 
-    assert _main(tmp_path, _manifest(tmp_path, mutate=_v9, prep=prep)) == 0
+    assert _main(tmp_path, _manifest9(tmp_path, mutate=_v9, prep=prep)) == 0
     # ... but an arm.json without `kind` could be an unsummarised token arm: refused
-    assert _main(tmp_path / "n", _manifest(tmp_path / "n", mutate=_v9)) == 2
+    assert _main(tmp_path / "n", _manifest9(tmp_path / "n", mutate=_v9)) == 2
     assert "records kind None (neither 'tokens' nor 'prose')" in capsys.readouterr().err
     with pytest.raises(final.ManifestError, match="neither 'tokens' nor 'prose'"):
         final.check_v9(final.load_manifest(tmp_path / "n" / "v8_manifest.json"), tmp_path / "n")

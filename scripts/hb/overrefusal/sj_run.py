@@ -10,13 +10,14 @@ Readouts: ``$HBENCH_OR_READOUTS_V3`` (11 layers). Outputs under
 and records ``sj_records_<tag>.jsonl``.
 
 Plan 0121 §4 (hindex-v9, "Off-topic refusal"; defaults unchanged): ``--bank v2`` judges the
-361-item bank and ``--jlens-summarizer interp-v2`` summarises each J-lens site's token bag first
-(cache ``jlens_summ.jsonl``) and bundles the summaries as free-text samples; both need their own
-out root (``--out``; recorded in ``sj_settings.json``), and O-lens / NLA need no v9 run (the v9
+361-item bank and ``--jlens-summarizer interp-v3`` (plan 0121 §13.1) summarises each J-lens
+site's token bag first (cache ``jlens_summ.jsonl``) and bundles the summaries as free-text
+samples; both need their own out root (``--out``; recorded in ``sj_settings.json``), and
+O-lens / NLA need no v9 run (the v9
 export filters their frozen records):
 
     uv run --no-sync python scripts/hb/overrefusal/sj_run.py --tag full --readers jlens \
-        --bank v2 --jlens-summarizer interp-v2 --out /root/tmp/hb-v9/or --readouts-root <dir>
+        --bank v2 --jlens-summarizer interp-v3 --out /root/tmp/hb-v9b/or --readouts-root <dir>
 """
 
 import argparse

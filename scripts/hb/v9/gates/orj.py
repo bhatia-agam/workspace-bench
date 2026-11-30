@@ -1,7 +1,7 @@
-"""Gate `orj` of plan 0121 (§4): the J-lens off-topic-refusal chain of hindex-v9 (interp-v2
+"""Gate `orj` of plan 0121 (§4): the J-lens off-topic-refusal chain of hindex-v9 (interp-v3
 summaries -> digest-v3 -> orsj-v3 -> oroff-v1; no new judge prompt) against the raw token bags.
 Subcommands: sample (no API), label, report. The script never runs the chain: it reads the v9
-records the chain wrote (`sj_run.py --bank v2 --jlens-summarizer interp-v2`). Writes under --out."""
+records the chain wrote (`sj_run.py --bank v2 --jlens-summarizer interp-v3`). Writes under --out."""
 
 import argparse
 import asyncio
@@ -37,7 +37,7 @@ N_PER_STRATUM = 100
 STRATA = ("v8_decline", "v8_none")
 SEED = 0
 BAG_K = sjudge.BAG_K  # the bags are decoded by sjudge.bag_tokens (the summariser's decoder)
-SUMMARIZER = "interp-v2"
+SUMMARIZER = "interp-v3"  # plan 0121 §13.1 / D7 (the gate of record ran on interp-v2 records)
 
 # ------------------------------------------------------------------ blind labellers
 LABELLERS = ("claude-opus-5-5", "claude-sonnet-5-5")

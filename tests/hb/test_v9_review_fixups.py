@@ -18,7 +18,7 @@ from wsbench.hb.evals.wsbench_chat import run as wrun
 from .test_final import CLAIM_DIRS, _main, _manifest
 from .test_index_v8 import ITEMS, LAYERS, _w, v8_sources
 from .test_v9_chat_junk import M8, M9, V2Fake, _cells, _run, _tokens
-from .test_v9_index_final import _stamp, _v9
+from .test_v9_index_final import _manifest9, _stamp, _v9
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -107,7 +107,7 @@ def test_v9_refuses_an_arm_of_unknown_kind(tmp_path, capsys, kind):
             rec["kind"] = kind
         a.write_text(json.dumps(rec))
 
-    assert _main(tmp_path, _manifest(tmp_path, mutate=_v9, prep=prep)) == 2
+    assert _main(tmp_path, _manifest9(tmp_path, mutate=_v9, prep=prep)) == 2
     err = capsys.readouterr().err
     assert f"story/jlens/arm.json records kind {kind!r} (neither 'tokens' nor 'prose')" in err
 
@@ -206,7 +206,7 @@ def test_v9_reports_the_jlens_am_situation_rate_both_ways(tmp_path):
         }
     assert v9["rows"] == v8["rows"] and v9["over_layers"] == v8["over_layers"]
     md = ix.render_md(v9)
-    assert "## am_situation with junk summaries (J-lens, interp-v2): both rates" in md
+    assert "## am_situation with junk summaries (J-lens, interp-v3): both rates" in md
     assert f"| jlens | 24 | 2 | {100 / (n - 2):.1f} [" in md and f"(1/{n}) |" in md
     assert "am_situation with junk" not in ix.render_md(v8)
     # no junk record: the key is there and empty, and index.md has no such section
@@ -264,7 +264,7 @@ def test_v9_note_and_display_names(tmp_path):
     assert not any("hindex-v8" in f"{k} {v}" for k, v in v9["notes"].items())
     note = v9["notes"]["hindex-v9"]
     assert note.startswith("plan 0121 (provisional") and "Off-topic refusal" in note
-    assert "interp-v2" in note and "am_situation_junk" in note
+    assert "interp-v3" in note and "am_situation_junk" in note
     # the claim-map sentence is the checked version's, as in the v8 note
     for kw in ({}, {"prompt_version": "claimmap-v2.9", "excuse_verifier": "cverify-v1"}):
         n8, n9 = ix.notes_v8(**kw)["hindex-v8"], ix.notes_v9(**kw)["hindex-v9"]
@@ -308,7 +308,7 @@ def test_plot_label_names_the_version_built(tmp_path, monkeypatch):
     real = final.plot_index_per_layer
     monkeypatch.setattr(final, "plot_index_per_layer", spy)
     assert _main(tmp_path / "8", _manifest(tmp_path / "8")) == 0
-    assert _main(tmp_path / "9", _manifest(tmp_path / "9", mutate=_v9, prep=_stamp)) == 0
+    assert _main(tmp_path / "9", _manifest9(tmp_path / "9", mutate=_v9, prep=_stamp)) == 0
     assert labels[0] == "hindex-v8 (% hallucinated)" and "hindex-v9 (% hallucinated)" in labels
 
 

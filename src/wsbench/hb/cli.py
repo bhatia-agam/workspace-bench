@@ -539,8 +539,9 @@ def _map_prompt(p: argparse.ArgumentParser) -> None:
         default="claimmap-v2.7",
         help="claim-map prompt version (plan 0029; default claimmap-v2.7; recorded in arm.json, "
         "a run that differs from an arm dir's record is refused; agentic_misalignment maps "
-        "claimmap-v2.8 / -v2.9 to their +am3 versions; v8 roots use claimmap-v2.9, plan 0029 "
-        "amendment)",
+        "claimmap-v2.8 / -v2.9 / -v3.0 to their +am3 versions; v8 roots use claimmap-v2.9, "
+        "plan 0029 amendment; hindex-v9 roots use claimmap-v3.0 for every reader, plan 0121 "
+        "§13.2)",
     )
 
 
@@ -552,8 +553,9 @@ def _summarizer_prompt(p: argparse.ArgumentParser) -> None:
         choices=tuple(summarizer.VERSIONS),
         default=summarizer.V1,
         help="plan 0121: the J-lens token summariser prompt (default interp-v1, hindex-v8's; "
-        "interp-v2 = v9: tokens that are not words are ignored, no conclusion from a token's "
-        "language, and an all-non-word bag is answered junk, a cell that says nothing). "
+        "interp-v3 = hindex-v9's, §13.1: a phrase list of what the tokens mean, junk tokens "
+        "ignored, a list with no meaning answered junk = a cell that says nothing; interp-v2 = "
+        "its superseded predecessor, kept so its roots can be re-read). "
         "Recorded in arm.json / joint.json when not interp-v1; a run that differs from an arm "
         "dir's record exits 3; rebuild / report replay the record",
     )

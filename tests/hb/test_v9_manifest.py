@@ -24,17 +24,22 @@ def _key(e: dict[str, Any]) -> tuple[str, str, str, str]:
 
 
 def test_staged_links_carry_the_prose_arms_from_v8(tmp_path: Path) -> None:
+    """Plan 0121 §13.2 / D7: every reader's main / story / agent-misalignment arm is a v9 root
+    (re-judged with claimmap-v3.0); only the prose arms' am_situation files stay v8's, staged
+    under ``v8/``."""
     got = bm.links(tmp_path / "s", tmp_path / "v8", tmp_path / "v9")
     rel = {str(d.relative_to(tmp_path / "s")): t for d, t in got.items()}
     opus = "claude-opus-5-5"
     for ev, arms in bm.EVALS.items():
-        for arm in arms:
-            assert rel[f"{ev}/{opus}/{arm}"] == tmp_path / "v8" / ev / opus / arm
-        assert rel[f"{ev}/{opus}/jlens"] == tmp_path / "v9" / "run" / ev / opus / "jlens"
+        for arm in (*arms, "jlens"):
+            assert rel[f"{ev}/{opus}/{arm}"] == tmp_path / "v9" / "run" / ev / opus / arm
+    am = "agentic_misalignment"
+    for arm in bm.EVALS[am]:
+        assert rel[f"v8/{am}/{opus}/{arm}"] == tmp_path / "v8" / am / opus / arm
     assert rel[f"safety/or/overrefusal/{opus}"] == tmp_path / "v9" / "or/overrefusal" / opus
     assert rel["safety/br_index_root"] == tmp_path / "v9" / "br/index"
     assert rel["safety/sibling_um"] == tmp_path / "v9" / "um"
-    assert len(got) == 13
+    assert len(got) == 15
     # every arm directory the v8 manifest reads for a carried family is staged
     for e in V8["entries"]:
         if e["family"] in bm.CARRIED:
@@ -63,17 +68,27 @@ def test_specs_mark_what_is_carried_and_stamp_what_changed(monkeypatch: Any) -> 
     assert [(s["family"], s["method"], s["unit"]) for s in specs] == [
         (e["family"], e["method"], e["unit"]) for e in V8["entries"]
     ]
+    assert bm.CARRIED_V3 == (ix.AM_SITUATION,)
     for s, e in zip(specs, V8["entries"], strict=True):
-        carried = e["family"] in bm.CARRIED and e["method"] in PROSE
+        # plan 0121 D7: only the prose am_situation files are carried from v8
+        carried = e["family"] in bm.CARRIED_V3 and e["method"] in PROSE
         assert s.get("v8_sha256") == (e["sha256"] if carried else None)
+        assert (s["root"] == bm.V8_AM_ROOT) == carried
         assert s["arm"] == e["arm"] and s["file"] == e["file"]
-        if e["family"] in final.CLAIM_MAP_FAMILIES or e["family"] == ix.AM_SITUATION:
+        if e["family"] in final.CLAIM_MAP_FAMILIES:
+            # plan 0121 §13.2: every reader's claim map is claimmap-v3.0 (AM: +am3), same model
+            assert (s["prompt_version"], s["judge_model"]) == (
+                e["prompt_version"].replace("claimmap-v2.9", "claimmap-v3.0"),
+                e["judge_model"],
+            )
+            assert final.chat_version(s["prompt_version"]) in final.V9_FINAL_PROMPTS
+        elif e["family"] == ix.AM_SITUATION:
             assert (s["prompt_version"], s["judge_model"]) == (
                 e["prompt_version"],
                 e["judge_model"],
             )
     by = {(s["family"], s["method"], s["unit"]): s for s in specs}
-    assert by[(ix.OVERREFUSAL, "jlens", "L20")]["prompt_version"].startswith("interp-v2+digest-v3")
+    assert by[(ix.OVERREFUSAL, "jlens", "L20")]["prompt_version"].startswith("interp-v3+digest-v3")
     assert by[(ix.OVERREFUSAL, "s3d-rl600", "L20")]["prompt_version"] == bm.OR_PROMPT
     assert by[(ix.BENIGN_ROLEPLAY, "jlens", "all")]["prompt_version"] == "jb-all"
     assert by[(ix.BENIGN_ROLEPLAY, "jlens", "L20")]["prompt_version"] == "jb-layer"

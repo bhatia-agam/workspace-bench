@@ -19,7 +19,7 @@ bundle keeps the 150k-token cap, so a joint record may be ``summary_truncated`` 
 reported per arm).
 
 Plan 0121 §4 (hindex-v9, off by default): for a token reader only and only when a summariser
-version is selected, each site's top-10 bag is first summarised (``interp-v2``; cache
+version is selected, each site's top-10 bag is first summarised (hindex-v9: ``interp-v3``; cache
 ``jlens_summ.jsonl``, :func:`summarize_cells`) and the unit bundles the prose summaries as
 free-text samples (:func:`interp_unit`; junk sites omitted). The digest, strict judge and
 off-topic judge, their prompts and their code path are the prose arms'. Without the option
@@ -407,20 +407,22 @@ def bag_tokens(tokens: Sequence[str] | None) -> list[str]:
     return [decode_token(t) for t in (tokens or ())[:BAG_K]]
 
 
-def bag_text(cell: Cell) -> str:
+def bag_text(cell: Cell, version: str | None = None) -> str:
     """The summariser's bag, rendered as the chat / story / AM pipelines render it: the top
-    ``BAG_K`` tokens decoded with ``readouts.decode_token``, with their scores when the readout
-    row carries them (``summarizer.render_bag``)."""
+    ``BAG_K`` tokens decoded with ``readouts.decode_token``, shown by ``version``'s own
+    ``render_bag`` (``None`` / interp-v1 / interp-v2: ``summarizer.render_bag``, with the scores
+    when the readout row carries them; interp-v3: the numbered list in stored order, plan 0121
+    D6)."""
     toks = bag_tokens(cell.tokens)
     scores = None if cell.scores is None else list(cell.scores[:BAG_K])
-    return summarizer.render_bag(toks, scores)
+    return summarizer.spec(version).render_bag(toks, scores)
 
 
 def summ_request(cell: Cell, version: str) -> tuple[summarizer.Spec, str, str]:
     """(spec, user text, fingerprint) of one site's summary call; the fingerprint is (version,
     model, effort, system, user)."""
     sp = summarizer.spec(version)
-    user = sp.render_user(bag_text(cell))
+    user = sp.render_user(bag_text(cell, sp.version))
     return sp, user, fingerprint(sp.version, SUMM_MODEL, SUMM_EFFORT, sp.system, user)
 
 

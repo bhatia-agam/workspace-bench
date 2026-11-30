@@ -178,7 +178,7 @@ def export(
 
 META_JOINT = "index_meta_joint.json"
 V9_BANK = "v2"
-V9_JLENS_SUMMARIZER = "interp-v2"
+V9_JLENS_SUMMARIZER = "interp-v3"  # plan 0121 §13.1 / D7 (interp-v2 before: superseded)
 V9_READERS = ("s3d-rl600", "mlnla-rl600-all11", "jlens")
 
 
@@ -192,7 +192,7 @@ def v9_bank_sha() -> str:
 def meta_problem_v9(meta: Mapping[str, Any] | None, bank_sha: str | None = None) -> str | None:
     """Why a benign_roleplay ``index_meta.json`` / ``index_meta_joint.json`` is not a hindex-v9
     root of record (plan 0121 C7), or ``None``: it must be stamped with HB bank v2 and the
-    registered file's sha256, ``summarizer.jlens == "interp-v2"``, the family's versions and an
+    registered file's sha256, ``summarizer.jlens == "interp-v3"``, the family's versions and an
     instrument pair (per layer / all). A hindex-v8 root carries none of these and is refused."""
     if meta is None:
         return "is missing"

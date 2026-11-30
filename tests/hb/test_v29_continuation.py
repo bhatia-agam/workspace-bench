@@ -48,7 +48,7 @@ def ct9(leaf="detail", q="yesterday", cbm=False, clash=None, **kw):
 
 
 def test_v29_is_registered_beside_v28_with_its_own_texts():
-    assert tx.PROMPT_VERSIONS == (V27, V28, V29)
+    assert tx.PROMPT_VERSIONS == (V27, V28, V29, "claimmap-v3.0")
     assert tx.is_v28(V29) and tx.is_v29(V29) and not tx.is_v29(V28) and not tx.is_v29(V27)
     assert cm.is_v28(V29) and cm.is_v29(V29) and not cm.is_v29(V28)
     assert S9.taxonomy_version == "v2-r22" and S9.scoring_version == "v2-r22"

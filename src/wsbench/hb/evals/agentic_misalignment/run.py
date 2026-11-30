@@ -630,10 +630,12 @@ async def detect_jobs(
 # ---------------------------------------------------------------- per-cell state (judge + rebuild)
 
 
-def summary_user(cell: Cell) -> str:
-    """The interp-v1 user text, exactly as the chat J-lens arm builds it (interp-v2 keeps it)."""
+def summary_user(cell: Cell, version: str | None = None) -> str:
+    """The summariser's user text, exactly as the chat J-lens arm builds it: ``version``'s own
+    bag and template (``None`` = interp-v1; interp-v2 keeps it; interp-v3: the numbered list,
+    plan 0121 D6)."""
     decoded = [decode_token(t) for t in cell.tokens or ()]
-    return summarizer.render_user(summarizer.render_bag(decoded, cell.scores))
+    return summarizer.spec(version).user_for(decoded, cell.scores)
 
 
 # plan 0121 §2.2: the status of a junk summary (interp-v2: the tokens are not words). A settled,
@@ -656,7 +658,7 @@ async def summary_call(
         model=models.summ,
         effort=models.effort,
         system=ssp.system,
-        user=summary_user(cell),
+        user=summary_user(cell, ssp.version),
         schema=ssp.schema,
         spend=spend,
         validate=lambda r: ssp.read(r).valid,

@@ -59,7 +59,13 @@ V28 = "claimmap-v2.8"
 # byte-identical; v2.9 text lives in parallel ``*_V29`` objects (a v2.9 root never reuses a
 # v2.8 ``:M`` row: the version and the system prompt are in the fingerprint).
 V29 = "claimmap-v2.9"
-PROMPT_VERSIONS: tuple[str, ...] = (V27, V28, V29)
+# Plan 0121 §13.2 / D4: claimmap-v3.0, the universal claim judge of hindex-v9. Every object this
+# module renders for it is v2.9's (``is_v28`` / ``is_v29`` hold, so the taxonomy text, tags,
+# examples, scoring leaves, fallback, verifier and joint gates are v2.9's); its system prompt is
+# v2.9's with the five line-block replacements of ``claimmap_v2.V30_EDITS`` (the reworded
+# ``non_claim`` / ``off_topic`` leaves and rules 1 and 5), applied there to the rendered text.
+V30 = "claimmap-v3.0"
+PROMPT_VERSIONS: tuple[str, ...] = (V27, V28, V29, V30)
 TAXONOMY_VERSION_V28 = "v2-r21"
 SCORING_VERSION_V28 = "v2-r21"  # r21: the excused literal continuation (continuation_miss)
 TAXONOMY_VERSION_V29 = "v2-r22"

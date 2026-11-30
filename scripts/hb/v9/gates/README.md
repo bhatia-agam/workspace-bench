@@ -43,9 +43,10 @@ through the caches.
 
 ## `orj.py`: the hindex-v9 J-lens off-topic-refusal chain (§4)
 
-No new judge prompt is under test: the gate checks the chain interp-v2 summaries -> `digest-v3`
+No new judge prompt is under test: the gate checks the chain J-lens summaries (`interp-v3`
+since plan 0121 §13.1; the gate of record ran on `interp-v2` records) -> `digest-v3`
 -> `orsj-v3` -> `oroff-v1` against the raw token bags. The script never runs the chain; it reads
-the records `scripts/hb/overrefusal/sj_run.py --bank v2 --jlens-summarizer interp-v2` wrote
+the records `scripts/hb/overrefusal/sj_run.py --bank v2 --jlens-summarizer interp-v3` wrote
 (`src/wsbench/hb/CLAUDE.md`, "Off-topic refusal for hindex-v9").
 
 ```

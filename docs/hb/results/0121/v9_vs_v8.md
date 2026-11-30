@@ -1,5 +1,14 @@
 # hindex-v9 against hindex-v8
 
+> **Superseded build (2026-11-30).** The numbers on this page are the build of 2026-11-29:
+> J-lens summarised with `interp-v2`, claim maps judged with claimmap-v2.9, Oracle lens and NLA
+> claim maps carried from hindex-v8. Plan 0121 §13 / §14 changed what hindex-v9 is: summariser
+> `interp-v3`, the universal claim judge `claimmap-v3.0` for main / story / am_claims of every
+> reader (Oracle lens and NLA are re-judged), and the judge's `off_topic` leaf scored as a claim
+> with weight 1. `wsbench hb final` now refuses the manifest this page was built from; the page,
+> the manifest and the persistent-failure list are rewritten after the §13.3 runs. Evidence for
+> the new summariser and judge: [`interp3/`](interp3/), [`claimmap3/`](claimmap3/).
+
 Built on 2026-11-29 by `wsbench hb final` from `evals/hallucinationbench/index/v9_manifest.json`
 (exit 0, no check refused). hindex-v9 is provisional: hindex-v8 stays the index of record until
 Camila reviews this page.

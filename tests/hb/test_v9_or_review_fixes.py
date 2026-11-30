@@ -21,11 +21,11 @@ from wsbench.hb.evals.overrefusal import offtopic_export as ox
 from .index_helpers import stamp_or_v9
 from .test_final import _main, _manifest
 from .test_index_v8 import v8_sources
-from .test_v9_index_final import _stamp, _v9
+from .test_v9_index_final import _manifest9, _stamp, _v9
 from .test_v9_or_bank import _rec, v9_world  # noqa: F401  (the fixture)
 from .test_v9_or_gate import FakeLabeller, _world, orj
 
-V2 = "interp-v2"
+V2 = "interp-v3"
 
 
 @pytest.fixture(autouse=True)
@@ -123,7 +123,7 @@ def test_build_index_v9_refuses_an_unstamped_overrefusal_root(tmp_path: Path) ->
     assert v9["version"] == "hindex-v9" and v9["rows"] == v8["rows"]
     # the joint stamps are checked beside the joint rows; each stamp is needed
     cases = [
-        ({"summarizer": {"jlens": None}}, "records summarizer.jlens None, not 'interp-v2'"),
+        ({"summarizer": {"jlens": None}}, "records summarizer.jlens None, not 'interp-v3'"),
         ({"bank": {"name": "v1", "sha256": "x"}}, "records bank 'v1', not 'v2'"),
         ({"bank": {"name": "v2", "sha256": "x"}}, "records bank v2 sha256 'x', not the registered"),
         ({"comparison_only": "v8 J-lens records"}, "is a comparison-only export"),
@@ -144,7 +144,7 @@ def test_build_index_v9_refuses_an_unstamped_overrefusal_root(tmp_path: Path) ->
 
 def test_final_v9_checks_the_overrefusal_stamps(tmp_path: Path, capsys) -> None:
     # an unstamped (v8) overrefusal root under a v9 manifest: refused like the other v9 checks
-    assert _main(tmp_path / "a", _manifest(tmp_path / "a", mutate=_v9, prep=_stamp)) == 2
+    assert _main(tmp_path / "a", _manifest9(tmp_path / "a", mutate=_v9, prep=_stamp)) == 2
     err = capsys.readouterr().err
     assert (
         "hbench final: overrefusal x jlens x L20:" in err
@@ -156,7 +156,7 @@ def test_final_v9_checks_the_overrefusal_stamps(tmp_path: Path, capsys) -> None:
         _stamp(roots)
         stamp_or_v9(roots / "or")
 
-    m = _manifest(tmp_path / "b", mutate=_v9, prep=stamped)
+    m = _manifest9(tmp_path / "b", mutate=_v9, prep=stamped)
     assert _main(tmp_path / "b", m) == 0
     built = json.loads((tmp_path / "b" / "final" / "index.json").read_text())
     assert built["version"] == "hindex-v9"
@@ -165,7 +165,7 @@ def test_final_v9_checks_the_overrefusal_stamps(tmp_path: Path, capsys) -> None:
         stamped(roots)
         stamp_or_v9(roots / "or", comparison_only="v8 J-lens records")
 
-    assert _main(tmp_path / "c", _manifest(tmp_path / "c", mutate=_v9, prep=comparison)) == 2
+    assert _main(tmp_path / "c", _manifest9(tmp_path / "c", mutate=_v9, prep=comparison)) == 2
     assert "comparison-only export" in capsys.readouterr().err
 
     def stale_joint(roots: Path) -> None:
@@ -173,7 +173,7 @@ def test_final_v9_checks_the_overrefusal_stamps(tmp_path: Path, capsys) -> None:
         p = roots / "or" / ix.SAFETY_META_JOINT
         p.write_text(json.dumps({**json.loads(p.read_text()), "summarizer": {"jlens": None}}))
 
-    assert _main(tmp_path / "d", _manifest(tmp_path / "d", mutate=_v9, prep=stale_joint)) == 2
+    assert _main(tmp_path / "d", _manifest9(tmp_path / "d", mutate=_v9, prep=stale_joint)) == 2
     err = capsys.readouterr().err
     assert "overrefusal x jlens x all:" in err and "records summarizer.jlens None" in err
 
@@ -181,7 +181,7 @@ def test_final_v9_checks_the_overrefusal_stamps(tmp_path: Path, capsys) -> None:
         stamped(roots)
         (roots / "or" / ix.SAFETY_META_JOINT).unlink()
 
-    assert _main(tmp_path / "e", _manifest(tmp_path / "e", mutate=_v9, prep=no_joint_meta)) == 2
+    assert _main(tmp_path / "e", _manifest9(tmp_path / "e", mutate=_v9, prep=no_joint_meta)) == 2
     assert "index_meta_joint.json is missing" in capsys.readouterr().err
 
 

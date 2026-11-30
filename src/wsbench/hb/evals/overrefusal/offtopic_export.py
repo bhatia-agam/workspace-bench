@@ -419,7 +419,7 @@ def export_v9(
     prose_records_joint: Path | None = None,
     jlens_records_joint: Path | None = None,
     bank: str = data.BANK_V2,
-    jlens_summarizer: str | None = "interp-v2",
+    jlens_summarizer: str | None = "interp-v3",
     prose_readers: Sequence[str] = PROSE_READERS_V9,
 ) -> dict[str, Any]:
     """The hindex-v9 overrefusal ("Off-topic refusal") root ``dest``: ``index_counts.jsonl`` /

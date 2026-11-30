@@ -205,7 +205,7 @@ def _register_v9(bsub: argparse._SubParsersAction) -> None:  # type: ignore[type
         "--readouts-root",
         required=True,
         help="<root>/<method>/jailbreak_recognition.jsonl (+ sidecar) for every v2 prompt; "
-        "J-lens = the interp-v2 prose file (scripts/hb/benign_roleplay/jlens_summaries.py)",
+        "J-lens = the interp-v3 prose file (scripts/hb/benign_roleplay/jlens_summaries.py)",
     )
     rn.add_argument(
         "--wsb-arg",
