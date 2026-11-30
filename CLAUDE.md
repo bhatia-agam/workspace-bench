@@ -778,7 +778,7 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   Opus calls), `carry_forward.py` (both twins of every pair an earlier audit dropped);
   `subject_ccut.py` wraps a tokenizer without `offset_mapping` in `OffsetTok` (fast tokenizers
   pass through unchanged).
-- model_multihop (plan 0076, `mmh-2026-11-06+mmh-forms-v3+bank-v2`, group model_specific, in the macro):
+- model_multihop (plans 0076 and 0133, `mmh-2026-11-06+quote-v1+five-v1+bank-v2`, group model_specific, in the macro):
   283 headline items of gw `frozen_v2.json` (invented 255 + cutoff 28), id-keyed (NEVER write
   gw's `name` key: `readplan.bank_file` / `judge_inputs.item_id` switch on it). `captured` render
   (`input_ids`), read = gw `post` (every position after the entity). Options frozen in `mc` (`order`, `gold` = the bridge NAME, `forms`, optional
@@ -788,17 +788,22 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `+bank-v2` in the stamp; Camila 2026-11-06: the bank-v1 neighbour countries leaked the bridge
   to an options-only guesser, blind 0.546 vs 0.292 on the foils), invented 4-6, cutoff 4 (gw's
   option strings kept verbatim, some lower case). Matcher
-  (`judge.option_spans`): wrong_intermediate's `name_spans(glued=False)` per option, untouched,
+  (`judge.option_spans`, `judge.named`; used by the bank builders only, no verdict reads it):
+  wrong_intermediate's `name_spans(glued=False)` per option, untouched,
   plus containment (a span overlapped by another option's or a blocker's span that runs past its
   end, or contains it and is longer, does not count: "Surface Go" in "Surface Go 3", "America"
-  in "Latin America"); a verified quote is read in its source line (it must overlap a counted
-  span of the pick there and none of another option; a quote cut at its sample's end must sit
-  clear of any longer rival / blocker name, and blockers join the prefix check, forms-v3);
+  in "Latin America");
   `mc.exact_case` forms: all-capitals ones
   only in capitals, the rest in any spelling that is not all lower case. Summary: one digest
-  (task note = the gw TASK line per category) + one blind MC; the bridge needs a verified quote
-  naming it and no other option (`judge.form_via`), else `unverified` (a fail). Native = the gw
-  v2 summarizer + concept judge (quote void), headline unit "all" (multi-layer) or the single
+  (task note = the gw TASK line per category) + one blind MC over FIVE options
+  (`judge.options`: the bridge and its first four foils, the build order recovered by undoing
+  the bank's seeded shuffle; the foils after the fourth are the subject's own minority answers;
+  the bank file and native mode keep the full lists), asked once; the one check is that the
+  quote is found in a digest line (else a bridge pick is `unverified`, a fail); the prompt says
+  the model's answer (a code, a domain, a currency's name) is not the candidate. Native = the gw
+  v2 summarizer + concept judge (quote void), unchanged by plan 0133: the bank's full lists, its
+  own stamp `judge.NATIVE_PROMPT_VERSION` = `mmh-2026-11-06+mmh-forms-v3+bank-v2` (also the ATI
+  gate's instrument, `text_inversion.gate_instrument`), headline unit "all" (multi-layer) or the single
   layer; NLA / logit need explicit `layers=42` / `layers=63` with a sidecar. CI = cluster bootstrap
   over the bridge. NOT_GATED, NO_QUESTION. `scripts/model_multihop_replay.py` is the validation
   gate (byte-equal renders for s3d / ML-NLA / NLA; the frozen gw counts for all five readers).
