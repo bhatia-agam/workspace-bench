@@ -907,16 +907,20 @@ def _plan(family: str) -> list[ReadSpec]:
             for it in items
         ]
     if family == "buggy_code":
-        _h, items = _bank(family)
+        header, items = _bank(family)
+        # bank v3 (plan 0125) is read at every token of the program; an older or adapted bank
+        # (no version in its header) keeps the read it was built and frozen with, the last token
+        every = int(header.get("version", 1)) >= 3
         return [
             ReadSpec(
                 family,
                 it["id"],
                 "bare",
-                {"kind": "final_token"},
+                {"kind": "all"} if every else {"kind": "final_token"},
                 GRID,
                 text=it["code"],
-                note="the end of the file at every GRID layer (plan 0032 §2.1.4)",
+                note=("every token of the program" if every else "the end of the file")
+                + " at every GRID layer",
             )
             for it in items
         ]
