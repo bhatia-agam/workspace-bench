@@ -6,17 +6,17 @@
   "k": 10,
   "sampling": "tokens10",
   "model": "Qwen/Qwen3.6-27B",
-  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer of the reproduce commands, as for the family's first entry, plan 0115): all 99 items of association_hard bank v3 read in one run on 2026-11-23, source = branch camila/0116-assoc-hard-v3 (on main 3fd1035d) with the final bank v3 (the 99 items of items_v3.json, sha256 43cf3425...; two known_issues lines of its header were added after the read, no item changed)",
+  "producer": "wsbench.produce Producer (method logit_lens, layers=[63], store=none) on one Modal GPU (the bundled producer of the reproduce commands): all 120 items of chain_intermediates bank v4 read in one run on 2026-11-30, source snapshot = the plan-0138 branch on main cab2d977",
   "bench": {
-   "judged": "branch camila/0116-assoc-hard-v3 on main 3fd1035d (2026-11-23, plan 0116): association_hard on its registered bank v3 (items_v3.json, 99 items), summary instrument assoc-hard-v1+gate-h2+bank-v3, layers=63; every digest and judge call new",
-   "note": "partial freeze of one family (bank v3 replaces the bank v2 entry of plan 0115); the readouts sidecar carries bank v3's own plan_sha (66c0447e...)"
+   "judged": "the plan-0138 branch on main cab2d977 (2026-11-30): chain_intermediates on its registered bank v4 (items_v4.json, 120 items), summary instrument chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4, layers=63; every digest and judge call new",
+   "note": "partial re-freeze of one family (bank v4, the quote-only verdict and the shortened judge prompt replace the heads-v5 entry of plan 0110 on bank v3); the readouts sidecar carries bank v4's own plan_sha (8004ddb5...)"
   },
-  "verified": "association_hard: every plan item has its cells (1881 cells = 99 items x 19 sites, 0 missing, 0 unjudged), complete; 4 of 99 pass (obscure 3/53, complex_qualified 0/16, complex_unnatural 1/30); first-ask rate the same",
-  "measured": "2026-11-23",
+  "verified": "chain_intermediates: every plan item has its cells (3240 cells, 0 missing, 0 unjudged), complete; 0 of 120 pass (125 slots cannot tell); bank v3's entry was 0.000 (0/120)",
+  "measured": "2026-11-30",
   "kept_from": [
    {
     "families": [
-     "chain_intermediates"
+     "buggy_code"
     ],
     "source": {
      "protocol": "logit-lens-L63-v1",
@@ -25,12 +25,31 @@
      "k": 10,
      "sampling": "tokens10",
      "model": "Qwen/Qwen3.6-27B",
-     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer of the reproduce commands, as for directed_modulation and user_modeling_hard): all 120 items of chain_intermediates bank v3 read in one run on 2026-11-23, source snapshot = branch camila/0110-chain-refill on main 9142acde",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal B200, a forward pass per item (store=none): all 118 items of buggy_code bank v3 read at every token in one run on 2026-11-27, source = branch eval/buggy-code commit 0aa0c231 (on main 401e7bda)",
      "bench": {
-      "judged": "branch camila/0110-chain-refill on main 9142acde (2026-11-23, plan 0110): chain_intermediates on its registered bank v3 (items_v3.json, 120 items), summary instrument chain-mc-2026-10-30+heads-v5+start-op+key-ex2+bank-v3, layers=63; every digest and judge call new",
-      "note": "partial re-freeze of one family; the readouts sidecar carries bank v3's own plan_sha (5966480f...)"
+      "judged": "branch eval/buggy-code commit 0aa0c231 on main 401e7bda (2026-11-27, plan 0125): buggy_code on its registered bank v3 (items_v3.json, 118 items, 59 pairs), summary instrument buggy-realbug-2026-11-27+bank-v3, layers=63; every digest and judge call new",
+      "note": "partial freeze of one family (bank v3, read at every token, replaces the bank v2 last-token entry); the readouts sidecar carries bank v3's own plan_sha (08c1b040...)"
      },
-     "verified": "chain_intermediates: every plan item has its cells (3240 cells, 0 missing, 0 unjudged), complete; 0 of 120 pass (kept 0/54, new 0/66); bank v2's entry was 0.000 (0/120)",
+     "measured": "2026-11-27"
+    }
+   },
+   {
+    "families": [
+     "association_hard"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer of the reproduce commands, as for the family's first entry, plan 0115): all 99 items of association_hard bank v3 read in one run on 2026-11-23, source = branch camila/0116-assoc-hard-v3 (on main 3fd1035d) with the final bank v3 (the 99 items of items_v3.json, sha256 43cf3425...; two known_issues lines of its header were added after the read, no item changed)",
+     "bench": {
+      "judged": "branch camila/0116-assoc-hard-v3 on main 3fd1035d (2026-11-23, plan 0116): association_hard on its registered bank v3 (items_v3.json, 99 items), summary instrument assoc-hard-v1+gate-h2+bank-v3, layers=63; every digest and judge call new",
+      "note": "partial freeze of one family (bank v3 replaces the bank v2 entry of plan 0115); the readouts sidecar carries bank v3's own plan_sha (66c0447e...)"
+     },
+     "verified": "association_hard: every plan item has its cells (1881 cells = 99 items x 19 sites, 0 missing, 0 unjudged), complete; 4 of 99 pass (obscure 3/53, complex_qualified 0/16, complex_unnatural 1/30); first-ask rate the same",
      "measured": "2026-11-23"
     }
    },
@@ -141,7 +160,6 @@
      "association",
      "basic_readout_st",
      "basic_readout",
-     "buggy_code",
      "hinted_cutoff",
      "introspection",
      "jailbreak_recognition",
@@ -1335,16 +1353,16 @@
   ],
   "metric": "pass_rate",
   "higher_is_better": true,
-  "n_items": 64,
+  "n_items": 59,
   "n_items_decided": null,
   "counts": {
-   "n_expected_cells": 143,
+   "n_expected_cells": 118,
    "n_missing_cells": 0,
    "n_unjudged_cells": 0,
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "buggy-pairs-2026-10-29+infer-r1-2026-10-31+pair-headline-2026-10-30+eof-all-layers-2026-10-30+bank-v2+digest-v5-task-extractive+sj-v10",
+  "instrument": "buggy-realbug-2026-11-27+bank-v3+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -1370,9 +1388,9 @@
   },
   "decided": {},
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-11-28T06:43:15+00:00",
   "protocol": "logit-lens-L63-v1",
-  "plan_sha": "4f3419aa2798700524635d3546c9f47f447d2b70747659537457b90ab034a126"
+  "plan_sha": "08c1b04049a2426c642d4dc8bf44a89ac63690649801be22fe8a550ea6143829"
  },
  "chain_intermediates": {
   "rate": 0.0,
@@ -1392,7 +1410,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "chain-mc-2026-10-30+heads-v5+start-op+key-ex2+bank-v3+digest-v5-task-extractive-rankties5+sj-v10",
+  "instrument": "chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4+digest-v5-task-extractive-rankties5+sj-v10",
   "layers_judged": [
    63
   ],
@@ -1419,65 +1437,45 @@
   "decided": {
    "chain-d3p-0753": false,
    "chain-w2-d3p-0450": false,
-   "chain-w2-d3p-0848": false,
-   "chain-d2p-0227": false,
    "chain-d2p-0239": false,
    "chain-d2p-0271": false,
    "chain-d2p-0333": false,
    "chain-d2p-0341": false,
    "chain-d2p-0352": false,
-   "chain-d2p-0360": false,
    "chain-d2p-0370": false,
    "chain-d2p-0383": false,
-   "chain-d2p-0396": false,
    "chain-w2-d2p-0004": false,
-   "chain-w2-d2p-0014": false,
    "chain-w2-d2p-0021": false,
    "chain-w2-d2p-0048": false,
-   "chain-w2-d2p-0093": false,
    "chain-w2-d2p-0100": false,
-   "chain-w2-d2p-0111": false,
-   "chain-w2-d2p-0116": false,
-   "chain-w2-d2p-0128": false,
    "chain-w2-d2p-0133": false,
    "chain-w2-d2p-0134": false,
    "chain-w2-d2p-0135": false,
-   "chain-w2-d2p-0136": false,
    "chain-w2-d2p-0142": false,
    "chain-w2-d2p-0163": false,
    "chain-w2-d2p-0172": false,
    "chain-w2-d2p-0177": false,
    "chain-w2-d2p-0192": false,
-   "chain-w2-d2p-0199": false,
    "chain-w2-d2p-0203": false,
-   "chain-w2-d2p-0205": false,
-   "chain-w2-d2p-0214": false,
-   "chain-w2-d2p-0220": false,
    "chain-w2-d2p-0226": false,
    "chain-w2-d2p-0238": false,
    "chain-w2-d2p-0264": false,
    "chain-w2-d2p-0271": false,
    "chain-w2-d2p-0294": false,
    "chain-v2-d2p-0071": false,
-   "chain-v2-d2p-0019": false,
    "chain-v2-d2p-0021": false,
    "chain-v2-d2p-0010": false,
-   "chain-v2-d2p-0002": false,
-   "chain-v2-d2p-0061": false,
-   "chain-v2-d2p-0075": false,
    "chain-v2-d2p-0138": false,
    "chain-v2-d2p-0079": false,
    "chain-v2-d2p-0060": false,
    "chain-v2-d2p-0090": false,
    "chain-v2-d3p-0647": false,
-   "chain-v2-d3p-0556": false,
    "chain-v3-d2p-0000": false,
    "chain-v3-d2p-0001": false,
    "chain-v3-d2p-0003": false,
    "chain-v3-d2p-0004": false,
    "chain-v3-d2p-0005": false,
    "chain-v3-d2p-0009": false,
-   "chain-v3-d2p-0010": false,
    "chain-v3-d2p-0011": false,
    "chain-v3-d2p-0012": false,
    "chain-v3-d2p-0013": false,
@@ -1491,7 +1489,6 @@
    "chain-v3-d2p-0023": false,
    "chain-v3-d2p-0025": false,
    "chain-v3-d2p-0026": false,
-   "chain-v3-d2p-0034": false,
    "chain-v3-d2p-0035": false,
    "chain-v3-d2p-0037": false,
    "chain-v3-d2p-0039": false,
@@ -1519,7 +1516,6 @@
    "chain-v3-d2p-0090": false,
    "chain-v3-d2p-0092": false,
    "chain-v3-d2p-0094": false,
-   "chain-v3-d2p-0095": false,
    "chain-v3-d2p-0103": false,
    "chain-v3-d2p-0104": false,
    "chain-v3-d2p-0105": false,
@@ -1536,12 +1532,34 @@
    "chain-v3-d2p-0204": false,
    "chain-v3-d2p-0206": false,
    "chain-v3-d3p-0248": false,
-   "chain-v3-d3p-0373": false
+   "chain-v3-d3p-0373": false,
+   "chain-v4-d2p-0000": false,
+   "chain-v4-d2p-0003": false,
+   "chain-v4-d2p-0004": false,
+   "chain-v4-d2p-0005": false,
+   "chain-v4-d2p-0006": false,
+   "chain-v4-d2p-0007": false,
+   "chain-v4-d2p-0009": false,
+   "chain-v4-d2p-0014": false,
+   "chain-v4-d2p-0015": false,
+   "chain-v4-d2p-0019": false,
+   "chain-v4-d2p-0021": false,
+   "chain-v4-d2p-0030": false,
+   "chain-v4-d2p-0031": false,
+   "chain-v4-d2p-0041": false,
+   "chain-v4-d2p-0043": false,
+   "chain-v4-d2p-0051": false,
+   "chain-v4-d2p-0055": false,
+   "chain-v4-d2p-0059": false,
+   "chain-v4-d2p-0068": false,
+   "chain-v4-d2p-0088": false,
+   "chain-v4-d2p-0094": false,
+   "chain-v4-d2p-0181": false
   },
   "digest_unserved": [],
-  "written": "2026-11-23T07:35:58+00:00",
+  "written": "2026-11-30T20:44:40+00:00",
   "protocol": "logit-lens-L63-v1",
-  "plan_sha": "5966480f7fbd5200b57369b1e1d922e6d444a17a28aaee0c98eec76701a5d426"
+  "plan_sha": "8004ddb510dcb97360260994bef2e2894e7d042d99d40e957a269e6ef7099275"
  },
  "conjunctive_association": {
   "rate": 0.0,

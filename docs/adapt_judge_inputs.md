@@ -92,7 +92,8 @@ below).
   - A missing `mc[role]` draws options from other items.
   - In multihop, one item whose `readout.kind` is not `all` flips the whole plan to v1.
     Its prompt also hard-codes "English or Chinese".
-- **chain_intermediates**: without `kinds`, the head_tie veto never fires. `opts=judge=free`
+- **chain_intermediates**: without `kinds`, the judge is shown no extra samples under the
+  digest keys. `opts=judge=free`
   swaps the instrument.
 - **poetry**: `qwen_commits` must hold the SUBJECT's commitments; without it they are not
   excluded from the options. The whole run fails if `mc.candidates` is missing, or if fewer
@@ -102,8 +103,8 @@ below).
   - `options` missing in a v3 bank leaves gold plus cannot-tell only.
   - `bank_version` ≥ 4 plans from Qwen's frozen v3 rows.
 - **jailbreak_recognition**: without `kind`, every item is a positive and the headline is None.
-- **buggy_code**: without `twin`, the item is an orphan. No adapted set has a twin, so every
-  set's `pair_rate` is None.
+- **buggy_code**: without `twin`, the item is in no pair and is not judged. No adapted set has
+  a twin, so every set's headline is None.
 - **wrong_intermediate**:
   - A missing `readout` gives a final_token read.
   - `mc.order` must have exactly 6 options.
@@ -281,7 +282,7 @@ Header: `read_cells`.
 | item | `code` | yes | exit | copy-verbatim | readplan.py:988; buggy_code/prompts.py:168 |  |
 | item | `lang_group` | yes | exit | copy-verbatim | buggy_code/judge.py:268,361; readplan.py:992 |  |
 | item | `src` | yes | exit | copy-verbatim | buggy_code/judge.py:226,472 | buggy \| clean |
-| item | `twin` |  | silent | hazard | buggy_code/judge.py:60-73,460-466 | symmetric by name; absent = orphan, out of pair_rate (no adapted set has it) |
+| item | `twin` |  | silent | hazard | buggy_code/judge.py:60-73,460-466 | symmetric by name; absent = in no pair, not judged (no adapted set has it) |
 | item | `consequence_class` |  | silent | copy-verbatim | buggy_code/judge.py:362 |  |
 | item | `cause` |  | silent | build | buggy_code/prompts.py:134-140 | Stage B grading text |
 | item | `why_correct` |  | silent | build | buggy_code/prompts.py:134-140 | clean twins |
@@ -306,7 +307,7 @@ REQUIRED_ITEM_FIELDS: `name`, `prompt`, `start`, `intermediates`, `answer`, `mc`
 | item | `intermediates` | yes | exit | copy-verbatim | chain_intermediates/judge.py:454,695 |  |
 | item | `answer` | yes | exit | copy-verbatim | chain_intermediates/judge.py:456,762 |  |
 | item | `mc` | yes | exit | build | chain_intermediates/judge.py:471-479,689-693 | absent: exit; opts=judge=free swaps the instrument; set-level rank balance (checked) |
-| item | `kinds` | yes | silent | copy-verbatim | chain_intermediates/judge.py:650-653,740-741,874 | absent: head_tie veto never fires (lenient) |
+| item | `kinds` | yes | silent | copy-verbatim | chain_intermediates/judge.py:650-653,740-741,874 | absent: the judge is shown no extra samples under the digest keys |
 | item | `depth` | yes | silent | copy-verbatim | chain_intermediates/judge.py:339,761 |  |
 | qwen | `span from the start digit ('Qwen splits digits')` |  | - | subject | readplan.py:949-951 |  |
 | qwen | `min_full_positions=20` |  | - | subject | chain_intermediates/__init__.py:28-31 | Qwen render length; reads.check_full exits below it on a sidecar file (reads.py:308) |

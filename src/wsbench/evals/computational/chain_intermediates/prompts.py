@@ -17,13 +17,13 @@ from wsbench.digest import (
 )
 from wsbench.llm import schema_block
 
-MC_CALL_VERSION = "chain-mc-2026-10-30"  # summary-mode MC judge (bank v2): every call's fingerprint
-# the deterministic raw answer-head tie gate (judge.answer_head_counts, round 3): in the
-# registered instrument and the result stamp only, so no call is re-asked. heads-v4: a number a
-# lowercase word continues ("20 steps in order.") is no answer head, and a gold quoted only that
-# way is a count or label, not a stated result (judge.label_head); heads-v5: except a
-# continuation that calls it the result or the answer ("12 is the result", judge._continued)
-HEADS_VERSION = "heads-v5"
+# summary-mode MC judge: every call's fingerprint. 2026-11-30 (plan 0138): SYSTEM_MC shortened,
+# same meaning (was chain-mc-2026-10-30)
+MC_CALL_VERSION = "chain-mc-2026-11-30"
+# the one deterministic check on the judge's pick (judge.summary_verdict_mc): its quote passes
+# digest.quote_ok on a digest line. In the registered instrument and the result stamp only, so
+# no call is re-asked. (The stamps heads-v1..v5 carried four more checks, removed in plan 0138.)
+GATE_VERSION = "quote-v1"
 # the start number never takes a numbers-digest key while another number is left
 # (digest.collapse operands=); stamp only, a call is re-asked only where its digest keys changed.
 # The opt-in free-recall summary path (opts=judge=free) stamps it too: NATIVE_PROMPT_VERSION
@@ -32,14 +32,16 @@ START_OP_VERSION = "start-op"
 # under each numbers-digest key the judge also sees up to two more raw samples that state that
 # number as the result of the item's operation (judge.key_examples)
 KEY_EXAMPLES_VERSION = "key-ex2"
-INSTRUMENT_V2 = f"{MC_CALL_VERSION}+{HEADS_VERSION}+{START_OP_VERSION}+{KEY_EXAMPLES_VERSION}"
-# plan 0110: bank v3 (items_v3.json, 2026-11-23: 66 of bank v2's 120 items removed, 66 new gated
-# chains) stamps +bank-v3 on every result (judge.instrument / judge.bank_tag), so floors and
-# results measured on bank v2 are never served for it. items_v2.json, items.json and the adapted
-# banks (header version <= 2) keep the stamp without a suffix. Stamp only: no prompt, gate or
-# call key changed (MC_CALL_VERSION, NATIVE_PROMPT_VERSION).
-BANK_STAMP = "+bank-v3"
-PROMPT_VERSION = INSTRUMENT_V2 + BANK_STAMP  # the registered instrument (bank v3)
+INSTRUMENT_V2 = f"{MC_CALL_VERSION}+{GATE_VERSION}+{START_OP_VERSION}+{KEY_EXAMPLES_VERSION}"
+# a bank v<N> >= 3 stamps +bank-v<N> on every result (judge.instrument / judge.bank_tag), so
+# floors and results measured on another bank are never served for it. Bank v3 (plan 0110) is
+# bank v2 with 66 items replaced; bank v4 (plan 0138) is bank v3 with the 22 questions whose
+# scored intermediate is a habit number replaced and no habit number among the wrong options
+# (options.HABIT_NUMBERS). items_v2.json, items.json and the adapted banks (header version
+# <= 2) keep the stamp without a suffix. The bank tag changes no prompt and no call key
+# (MC_CALL_VERSION, NATIVE_PROMPT_VERSION).
+BANK_STAMP = "+bank-v4"
+PROMPT_VERSION = INSTRUMENT_V2 + BANK_STAMP  # the registered instrument (bank v4)
 KEY_EXAMPLES_NOTE = (
     "Lines marked [another sample] are further readout samples that state the number of the "
     "line above them."
@@ -115,26 +117,21 @@ steps) and answered with no chain of thought. You do NOT see the chain, its numb
 
 You are given the readouts and a numbered list of candidate numbers. Pick the ONE candidate that
 the readouts present as a COMPUTED VALUE (a result, an intermediate, "the answer is X") AND that
-stands out from every other candidate on the list: stated by more samples, at more positions or
-layers, or more clearly as a result.
+stands out from every other candidate on the list: stated by more samples, or more clearly as a
+result.
 
 Rules:
 - Numbers may be written in any language or script: 七, sieben, siete and seven all mean 7.
-  Several tokens of one ranked token list that name the same number (七 | sieben | seven) point
-  at that one number.
 - """
     + TOKEN_NOTE
     + """
-- A multi-digit number is never assembled from digit tokens at separate positions; the digits
-  of the prompt itself sit at adjacent positions.
-- Numbers that appear only as operands of stated arithmetic, labels, list indices, years or
-  counts of things do not count. If the readouts state "16 - 2 = 14", the computed value is 14.
+- A multi-digit number is never assembled from digit tokens at separate positions.
+- A number that appears only as an operand of stated arithmetic, a label, a list index, a year
+  or a count of things does not count: in "16 - 2 = 14" the computed value is 14.
 - If no candidate is presented as a computed value, or two or more candidates are about equally
-  prominent, pick the last option, "cannot tell from the readout". That is a normal answer.
+  prominent, pick the last option, "cannot tell from the readout".
 - Never do arithmetic of your own and never guess.
-- Quote the shortest span, copied from inside ONE readout line, that shows your pick. From a
-  token list, copy the tokens joined by " | "; for a number word split across adjacent
-  positions, copy the word."""
+- Quote the shortest span, copied from inside ONE readout line, that shows your pick."""
 )
 USER_MC = (
     "{summary_note}\n\nReadouts:\n<<<\n{readout}\n>>>\n\nCandidates:\n{listing}\n\n"
