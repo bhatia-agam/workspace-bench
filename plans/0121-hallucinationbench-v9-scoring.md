@@ -786,3 +786,95 @@ twice, then reported, never silently dropped.
 ### 13.4 Order
 PR c (stacked on #608): 13.1 + 13.2 code, tests, docs; then the runs; then the manifest / index /
 results in the same PR.
+
+## 14. Amendments to §13 after critique (binding; they override §13 where they differ)
+
+Overrides stated: §13/§14 also override §1.2 "Unchanged rows are not rebuilt" and its
+`summarizer_prompt: interp-v2` stamp, §11.3's carry-over / cache-replay sentence and C16, for
+main / story / am_claims. Story has only `s3d-rl600-all11` and AM only `s3d-rl600` for the Oracle
+lens; the `s3d-rl600` + `-all11` pairing applies to main only.
+
+Judge
+- D1. `final.V8_FINAL_PROMPTS` is unchanged. New `V9_FINAL_PROMPTS = {claimmap-v3.0}`; `check`
+  picks the set by `index_version` (v8 still refuses v3.0, v9 refuses v2.9). `chat_version` maps
+  `claimmap-v3.0+am3`. *The "one version across all claim entries" and cverify-v1 checks are
+  retained.*
+- D2. The map version reaches scoring as the existing `prompt_version` argument of
+  `_build_index`, added to the claim job tuple; the index reads no `arm.json`. Add
+  `claimmap-v3.0` entries to the notes tables and a v9 note naming the off_topic weight.
+- D3. (replaces §13.2's scoring bullet) `cm.parse` is unchanged under v3.0: the stored segment
+  is `leaf: junk, reason: off_topic`, so per-root `summary.json`, `score_v2`, `report_v2` keep
+  the v8 shape. Only the v9 index with `prompt_version == claimmap-v3.0` counts such a segment as
+  a claim: a new count column `C_OFF` after `C_ALL_CLAIMS`; numerator += 1.0 x `C_OFF` and
+  claims += `C_OFF` for main, am_claims AND story; `claim_metric` gains the share `off`, shown in
+  `index.md`. v8 builds never fill it. *Story stays substitution_category 1, sibling 0, detail
+  0.2; main stays 1 / .5 / .5 / .2.* For am_claims the candidate rule is retained: an off_topic
+  segment counts only if it overlaps a detected mention. The notes say per-root `summary.json`
+  claim counts differ from the index's.
+- D4. Registration: `judges/claimmap_v2.py` gets `SYSTEM_V30` = `SYSTEM_V29` with the five
+  (old, new) line-block pairs of `final_S-strict_vs_v2.9.diff`, each asserted to occur exactly
+  once; the same pairs for the v5c system; `taxonomy_v2.PROMPT_VERSIONS` gains `V30`
+  (`is_v28` / `is_v29` then hold for it, so fallback, cverify and joint gates need no change).
+  AM: `AMSpec("claimmap-v3.0+am3", "claimmap-v3.0", v3.0 system, am3 head + v3.0 tail, v2.9
+  schema, card=True)`. The token-lens note in the user message is suppressed for v3.0 by a spec
+  flag inside `render_prompt` / `render_prompt_am` (chat, joint, AM). Schema, `validate`,
+  `parse`, `split_cell` and the cverify candidate rule are v2.9's unchanged (the judge splits
+  phrase lists by sub-spans; there is no code splitter); an off_topic segment is never a cverify
+  candidate.
+- D5. Pins (prompt texts are repo constants; tests pin sha256 literals): interp-v3 system
+  `6969434018da034354a87587420579308c1ec60d172ac0740b939b0a5ddc6e63`; claimmap-v3.0 system
+  `654f61538374b06624fedf631ef98b44ec141400630bc3ad0554c30800f6dbc4` (no trailing newline). One
+  test pins the interp-v3 user bytes and cache fingerprint for a literal token list. The
+  prototype evidence (RESULT.md files, prompts, diff) is copied to
+  `docs/hb/results/0121/{interp3,claimmap3}/`.
+
+Summariser
+- D6. `Spec` gains `render_bag` / `render_user`; v1 and v2 keep `summarizer.render_bag` and the
+  `TOKEN READOUTS:` template; v3's user message is exactly the prototype's:
+  `"TOKENS:\n" + "\n".join(f"{i}. {json.dumps(t, ensure_ascii=False)}")` with 1-based `i`, tokens
+  in stored cell order, no scores. All five call sites (`wsbench_chat/run.py` x2,
+  `agentic_misalignment/run.py`, `overrefusal/sjudge.py`, `um_ladder.py`) go through the spec;
+  `consistency_v2.py` stays v1-only. Schema field `readout`; `read_v3` returns
+  `readout.strip()`; `junk = true` wins whatever the text. Opus 5.5, effort low, Sonnet 5.5 on
+  refusal, as today.
+- D7. Every v9 requirement / stamp that names `interp-v2` moves to `interp-v3`: `final.py`,
+  `index.py` (checks, notes, um health), `benign_roleplay/{index_export,v9}.py`,
+  `overrefusal/{offtopic_export,cli}.py`, `scripts/hb/v9/build_manifest.py` (and its
+  carried-from-v8 sha assertion, which now covers only AM situation prose arms and families not
+  re-judged), `scripts/hb/sibling_probe/um_ladder.py`, `scripts/hb/benign_roleplay/
+  jlens_summaries.py`, `scripts/hb/v9/gates/orj.py`, CLI help, CLAUDE.md, docs.
+
+Tests
+- D8. Sanctioned assertion changes, exactly these and only as the v9 requirement moving
+  v2.9 -> v3.0 or interp-v2 -> interp-v3 (or a version tuple gaining the new member):
+  `tests/hb/test_v29_continuation.py` (`PROMPT_VERSIONS` tuple), `tests/hb/test_v9_summarizer.py`,
+  `tests/hb/test_v9_um.py`, and the interp-v2 fixtures / expectations in
+  `tests/hb/index_helpers.py` and `test_v9_{am_junk,benign_roleplay,br_final,chat_junk,
+  index_final,manifest,or_bank,or_gate,or_jlens,or_review_fixes,review_fixups,um}.py`.
+  `test_v8_prompt_pins`, `test_registry_pins` and `test_final.py`'s `V8_FINAL_PROMPTS` pin are
+  untouched. Every change is listed in the implementer's report with before / after.
+- D9. New tests: v8 `final` byte-identical with `C_OFF` present; no token note in a v3.0 prompt
+  for `kind=tokens` (chat, joint, AM); an off_topic segment scored in main and story, and in AM
+  only when overlapping a mention; off_topic never a cverify candidate; a v9 manifest refused
+  with v2.9 or interp-v2 roots; a v8 manifest refused with v3.0; `consistency-v2` and
+  `joint_bundle.py` still refuse non-v1 roots; the D5 pins.
+
+Runs
+- D10. Code is committed first; runs execute from a second detached worktree at that commit
+  (sha recorded in the manifest provenance); no edits there until the runs finish. Order:
+  summaries, claim maps, safety judges, manifest.
+- D11. Smoke before the full run: 200 cells per reader on story, AM (Sonnet 5.5 claim map, as
+  v8) and joint units. Stop and report if the failed share exceeds 1% or any reader's invalid
+  answers exceed 3%. (The prototype measured main per-layer cells on Opus only.)
+- D12. Disk: one arm at a time on local disk; rsync to `/workspace/hb-v9-full/v9b/`, verify
+  sha256, delete the local `cache.jsonl` before the next arm; stop if free space on `/root`
+  falls below 3 GB.
+- D13. Caches: reusable = AM detect / intent / verify / situation for prose arms (seed by copying
+  `cache.jsonl` and `intent.jsonl`); not reusable = all map, cverify and summary rows, and
+  J-lens AM detect / mentions / situation; prototype caches are never seeded.
+- D14. Safety families: report J-lens junk share and interp-v2 vs interp-v3 rates for off-topic
+  refusal, benign role-play and user modeling; user modeling's 5% invalid gate and benign
+  role-play's `jlens_health` must pass, else stop and report.
+- D15. Volume: about 1.2M claim-family judge calls (v8 counts) plus about 1M benign role-play
+  summaries; 1.5-2.5 days with three arms in parallel; v8's spend for the same prose stages was
+  about $40k.
