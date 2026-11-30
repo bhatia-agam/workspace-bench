@@ -491,13 +491,13 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   requires every family to export one. knowledge_cutoff (plan 0017) is judged: ONE call per
   (item, layer) carries every position's samples (rule `all_from_end`, offset-only headers, no
   prompt text); its `score.py` (the source's per-option span matcher, exclusive longest match)
-  now verifies quotes and feeds diagnostics. Plan 0044 (bank `items_v2.json`, 108 frozen + 39
+  feeds the regex diagnostics. Plan 0044: bank `items_v2.json`, 108 frozen + 39
   nocot = 147; cs01301 retired for a null label; Q8 near-alias forms, shown in the menu with
-  `mc.KC_NONE` last) adds mechanical gates on top of `digest.quote_ok`: the quote must lie in
-  one bullet with no cut letter/digit at its edges, the bullet's answer head (text before a
-  `score.NOTE_MARK`) must not name another option / number (G1), the pick needs support from
-  `min(2, n_samples)` samples (G2; a `digest.number_flood` sample supports nothing on numeric
-  items) and, on numeric items, no rival may out-support it (G3). `ati_pass` keeps the old loose
+  `mc.KC_NONE` last. Plan 0134 (`quote-v1+most-stated-v1`): the ONE code check on a pick is
+  `digest.quote_ok` (plan 0044's G1-G3, boundary, listed-form and number-flood checks are
+  deleted); the summary judge has its own short prompt (`prompts.SYSTEM_SUMMARY`, with the
+  `MOST_STATED` rule) while the native `SYSTEM` and `CALL_VERSION` (the ATI instrument) are
+  unchanged; the digest uses the shared 10 + 15 caps. `ati_pass` keeps the old loose
   rule. The span check is the shared `reads.check_full` (`min_full_positions=4`, contiguous;
   enforced only with a sidecar). nocot rows are redacted in results (`[redacted: nocot]`;
   `scripts/check_nocot_redaction.py` for bundles). Plan 0018 adds ids-only nocot
