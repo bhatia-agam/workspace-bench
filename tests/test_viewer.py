@@ -482,24 +482,25 @@ def _fast_row(version: str | None):
 
 
 def test_a_run_of_the_previous_fast_cut_says_which_families_it_lacks():
-    """Plan 0114: a fast-v5 run, its 15 rows that fast-v7 holds unchanged (buggy_code was
-    re-drawn, plan 0125), is shown under the default `fast` subset (every row is compatible
-    with fast-v7), so its set note names the two families of the default it has no row for;
-    its subset, its rows' membership and a default run's note do not change."""
+    """Plan 0114: a fast-v5 run, its 14 rows that fast-v8 holds unchanged (buggy_code and
+    chain_intermediates were re-drawn, plans 0125 and 0138), is shown under the default `fast`
+    subset (every row is compatible with fast-v8), so its set note names the two families of
+    the default it has no row for; its subset, its rows' membership and a default run's note do
+    not change."""
     from wsbench import fast
 
-    kept = sorted(set(fast.subset("fast-v5")) - {"buggy_code"})
-    assert len(kept) == 15 and fast.DEFAULT == "fast-v7"
+    kept = sorted(set(fast.subset("fast-v5")) - {"buggy_code", "chain_intermediates"})
+    assert len(kept) == 14 and fast.DEFAULT == "fast-v8"
     old = {fam: _fast_row("fast-v5") for fam in kept}
     assert wsb.fast_subset_of(old) == "fast"
     assert wsb.stamp_note(old) == (
-        "scored on fast-v5; 2 families of fast-v7 not in this run: association_hard, "
+        "scored on fast-v5; 2 families of fast-v8 not in this run: association_hard, "
         "user_modeling_hard"
     )
     assert set(wsb.fast_members(old)) == set(kept)
     new = {fam: _fast_row(fast.DEFAULT) for fam in fast.subset(fast.DEFAULT)}
-    assert wsb.stamp_note(new) == "scored on fast-v7"
-    assert wsb.stamp_note({f: _fast_row(fast.DEFAULT) for f in kept}) == "scored on fast-v7"
+    assert wsb.stamp_note(new) == "scored on fast-v8"
+    assert wsb.stamp_note({f: _fast_row(fast.DEFAULT) for f in kept}) == "scored on fast-v8"
     assert wsb.stamp_note({"poetry": _fast_row("fast-v3")}) == "scored on fast-v3"
     assert wsb.stamp_note({"poetry": _fast_row(None)}) == ""
 

@@ -89,8 +89,9 @@ V3 = "fast-v3"  # the default from 2026-11-20 to plan 0104 (conjunctive_associat
 V4 = "fast-v4"  # plan 0104: a seeded random half of core, the default until plan 0110
 V5 = "fast-v5"  # plan 0110: fast-v4 re-cut for chain_intermediates' bank v3
 V6 = "fast-v6"  # plan 0114: fast-v5 plus user_modeling_hard and association_hard
-V7 = "fast-v7"  # plan 0125: the default, fast-v6 re-cut for buggy_code's bank v3
-CORE_HALF = {V4, V5, V6, V7}  # tests/test_fast_core_half.py
+V7 = "fast-v7"  # plan 0125: fast-v6 re-cut for buggy_code's bank v3
+V8 = "fast-v8"  # plan 0138: the default, fast-v7 re-cut for chain_intermediates' bank v4
+CORE_HALF = {V4, V5, V6, V7, V8}  # tests/test_fast_core_half.py
 VS = "fast-safety-v2"  # plan 0095: `--fast-safety` (retired by plan 0104; the file stays)
 OUTCOME_SELECTED = (V1, V2, VS1, V3, VS)  # the frozen predecessors this file is about
 FAMILIES_V1 = sorted(fast.subset(V1))  # 24
@@ -159,7 +160,7 @@ REAL_RUN_CALLS = mcjudge.run_calls  # the `toy` fixture replaces it
 @pytest.fixture(autouse=True)
 def _the_frozen_predecessors(monkeypatch, _default_fast_subset):
     """Plan 0104: this file tests the machinery on the versions it was written for. The default
-    is fast-v7 now (``tests/test_fast_core_half.py``); here every test starts on fast-v3, the
+    is fast-v8 now (``tests/test_fast_core_half.py``); here every test starts on fast-v3, the
     last outcome-selected version, as it did while fast-v3 was the default, so the assertions
     below keep their values. ``--fast`` runs the active subset, whatever made it active.
     Returns the version that was active when the test's setup reached this fixture, after
@@ -1345,6 +1346,7 @@ def test_subset_versions(monkeypatch):
         V5: "0101",
         V6: "0101",
         V7: "0101",
+        V8: "0101",
     }
     assert not hasattr(fast, "PATH")
     assert fast.subset() is fast.subset(V3) and fast.families() == FAMILIES_V3
@@ -1891,23 +1893,23 @@ def test_files_of_the_frozen_predecessors_load_under_the_new_defaults(tmp_path, 
 
 
 def test_select_and_use():
-    """Plan 0104 (fast-v7 since plan 0125): the default is the only selectable subset;
+    """Plan 0104 (fast-v8 since plan 0138): the default is the only selectable subset;
     ``--fast-safety`` (``select("safety")``) is retired with a message; ``use`` activates any
     registered version (``report fast_version=``), which is how the frozen predecessors are
     still read."""
-    assert fast.DEFAULT == V7 and fast.VARIANTS == {"": V7}
+    assert fast.DEFAULT == V8 and fast.VARIANTS == {"": V8}
     with pytest.raises(ValueError, match=r"--fast-safety is retired \(plan 0104\)"):
         fast.select("safety")
     assert fast.VERSION == V3  # this file's fixture; a refused select changes nothing
     assert fast.use(VS) == VS == fast.VERSION
     assert fast.subset() is fast.subset(VS) and fast.families() == FAMILIES_V1
     assert fast.entry(JB)["positions"] == {"kind": "punct_special"}
-    assert fast.select("") == V7 == fast.VERSION and fast.select() == V7
+    assert fast.select("") == V8 == fast.VERSION and fast.select() == V8
     with pytest.raises(ValueError, match=r"unknown fast variant 'v1' \(known: ''\)"):
         fast.select("v1")  # fast-v1 is not selectable
     with pytest.raises(ValueError, match="unknown fast subset 'fast-v9'"):
         fast.use("fast-v9")
-    assert fast.VERSION == V7
+    assert fast.VERSION == V8
     fast.use(VS)  # left active: the next test starts on its own subset all the same
 
 
@@ -1915,7 +1917,7 @@ def test_every_test_starts_on_the_default_subset(_the_frozen_predecessors):
     """The conftest reset: the test before this one leaves ``fast-safety-v2`` active
     (``test_select_and_use``), and this one's setup still found the default. Only then does
     this file's fixture make fast-v3 active."""
-    assert _the_frozen_predecessors == fast.DEFAULT == V7 and fast.VERSION == V3
+    assert _the_frozen_predecessors == fast.DEFAULT == V8 and fast.VERSION == V3
 
 
 def test_cli_plan_fast_safety(tmp_path, capsys):

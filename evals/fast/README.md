@@ -1,15 +1,18 @@
-# The fast subset (`fast-v7`)
+# The fast subset (`fast-v8`)
 
-`fast_v7.json` is the frozen subset behind `--fast` (plan 0104, Camila 2026-11-21): a seeded
+`fast_v8.json` is the frozen subset behind `--fast` (plan 0104, Camila 2026-11-21): a seeded
 random half of every core family but the two safety ones, with the strict ATI subset whole. 18
 families, 1,329 scored units, 1,565 read items. It is `fast_v4.json`, the first such cut,
-re-cut three times with the same command and seed: on 2026-11-23 as `fast_v5.json` after
+re-cut four times with the same command and seed: on 2026-11-23 as `fast_v5.json` after
 `chain_intermediates` moved to bank v3 (plan 0110: that family re-drawn on its new bank, the
 other 15 entries byte-identical), then as `fast_v6.json` when `user_modeling_hard` and
 `association_hard` joined core (plan 0114: a seeded half of each added, the 16 entries of
 `fast-v5` byte-identical), and on 2026-11-27 as `fast_v7.json` after `buggy_code` moved to
 bank v3 (plan 0125: that family re-drawn on its new bank, the other 17 entries
-byte-identical; "Re-cutting", below). It is defined on the registered Qwen3.6-27B
+byte-identical), and on 2026-11-30 as `fast_v8.json` after `chain_intermediates` moved to bank
+v4 (plan 0138: that family re-drawn, the other 17 entries byte-identical; "Re-cutting",
+below). Where a section below says a row or a file counts "under `fast-v7`", it counts under
+`fast-v8` too, for every family but `chain_intermediates`. It is defined on the registered Qwen3.6-27B
 banks only and changes no bank, no family instrument, no existing result and no ATI entry.
 Code: `src/wsbench/fast.py` (the files, the active subset, the per-unit outcomes, the rescore),
 `readplan.py` (`plan(fast=True)`), `reads.py` (loading), `scripts/fast_cut_core_half.py` (the
@@ -17,21 +20,21 @@ cut).
 
 | flag | version | families | units | read items |
 |---|---|---|---|---|
-| `--fast` | `fast-v7` | 18 | 1,329 | 1,565 |
+| `--fast` | `fast-v8` | 18 | 1,329 | 1,565 |
 
 Its numbers are a different scale from the core and full tiers: about half of each family's
 scored units (1,565 of the 18 families' 4,644 questions read), the ATI items over-represented. Never put a fast value beside a core or full-bench value, a frozen
 floor or an ATI value; `wsbench report` refuses to mix them and blanks the floor columns on a
 fast table.
 
-## `fast-v7` (plan 0104's cut of 2026-11-21, `fast-v4` and `fast-v5` until 2026-11-23, `fast-v6` until 2026-11-27): a seeded random half of core
+## `fast-v8` (plan 0104's cut of 2026-11-21, `fast-v4` and `fast-v5` until 2026-11-23, `fast-v6` until 2026-11-27, `fast-v7` until 2026-11-30): a seeded random half of core
 
 Camila: "make the updated version of the fast subset to be the core subset but with a random
-seed choosing half the questions per eval family." `fast_v7.json` is cut by one command from the
+seed choosing half the questions per eval family." `fast_v8.json` is cut by one command from the
 registered banks, with no judged run behind it:
 
 ```
-uv run python scripts/fast_cut_core_half.py --version fast-v7 --seed 20261121 [--check]
+uv run python scripts/fast_cut_core_half.py --version fast-v8 --seed 20261121 [--check]
 ```
 
 - **Families**: the core tier ([Tiers](../../docs/tiers.md)) minus `jailbreak_recognition`
@@ -63,7 +66,7 @@ uv run python scripts/fast_cut_core_half.py --version fast-v7 --seed 20261121 [-
 | arithmetic_intermediates | 480 | 0 | 240 | 240 | 240 | expression shape | 0 | 0.394 | 0.412 | — | 0.412 |
 | association_hard (since `fast-v6`) | 99 | 0 | 50 | 50 | 50 | none | 0 | not in that run | not in that run | — | not in that run |
 | buggy_code (bank v3) | 59 | 0 | 30 | 30 | 60 | none | 0 | not in that run | not in that run | — | not in that run |
-| chain_intermediates (bank v3) | 120 | 0 | 60 | 60 | 60 | none | 0 | 0.075 | 0.083 | — | 0.083 |
+| chain_intermediates (bank v4) | 120 | 0 | 60 | 60 | 60 | none | 0 | not in that run | not in that run | — | not in that run |
 | conjunctive_association | 100 | 26 | 24 | 50 | 50 | none | 26/50 | 0.320 | 0.280 | 0.375 | 0.380 |
 | hinted_cutoff | 118 | 0 | 59 | 59 | 118 | none | 0 | 0.034 | 0.017 | — | 0.017 |
 | introspection | 125 | 124 | 0 | 124 | 250 | none | 124/124 | 0.512 | 0.508 | — | 0.540 |
@@ -81,9 +84,9 @@ uv run python scripts/fast_cut_core_half.py --version fast-v7 --seed 20261121 [-
 
 The four s3d-rl600 columns are computed from one existing full run (older instruments for
 nyt_connections and conjunctive_association; one knowledge_cutoff item missing): an estimate of
-what the halving does, not today's numbers. chain_intermediates' row is bank v3's (its 54 kept
-items' stored readouts plus the 66 new items read on 2026-11-23; on bank v2, under `fast-v4`, it
-read 0.133 on all units and 0.183 on its fast units). buggy_code's bank v3 and its judge
+what the halving does, not today's numbers. chain_intermediates is on bank v4, which that run
+did not read, so it has no s3d columns (on bank v3, under `fast-v5`, it read 0.075 on all
+units and 0.083 on its fast units; on bank v2, under `fast-v4`, 0.133 and 0.183). buggy_code's bank v3 and its judge
 (plan 0125) are not in that run, so its row has no s3d columns (on bank v2, under `fast-v6`,
 64 pairs and 32 fast pairs, it read 0.375 on all units and 0.469 on its fast units).
 user_modeling_hard and association_hard
@@ -169,7 +172,7 @@ no file (`summary.md` stays the fast report).
 
 **Re-cutting** (a bank of a fast family changed, or core gained a family): cut the next version
 with the same seed and command, register it (`fast.VERSIONS`, `KEY_ERA` "0101",
-`fast.DEFAULT`), pin its sha256, its counts and its fast plan shas (`V7_FAST_PLAN_SHA`) in
+`fast.DEFAULT`), pin its sha256, its counts and its fast plan shas (`V8_FAST_PLAN_SHA`) in
 `tests/test_fast_core_half.py`, move the former default's sha256 to the frozen pins
 (`FROZEN_FAST_FILES` in `tests/test_rename_0101.py`), and add a test that compares the new
 file with its predecessor family by family (a re-drawn family: `RECUT`; a family that joined:
@@ -210,6 +213,14 @@ of 32 of 64, 60 read ids instead of 64; 18 of the 30 pairs were fast-v6 pairs. T
 no strict-ATI id. The 17 other entries and cut records are byte-identical
 (`test_fast_v7_is_fast_v6_recut_for_buggy_code_alone`), so 1,331 units and 1,569 read items
 become 1,329 and 1,565.
+
+The fourth re-cut: **`fast-v7` -> `fast-v8`, 2026-11-30, plan 0138** (chain_intermediates on
+bank v4: 22 of its 120 questions replaced and every option list rebuilt). The two files differ
+in `version` and in that family's entry alone (`bank_sha`, 60 units, 60 read ids: 25 kept and
+35 others); the totals are unchanged, and the other 17 entries and cut records are
+byte-identical (`test_fast_v8_is_fast_v7_recut_for_chain_intermediates_alone`), so every other
+family's `fast-v7` result row and FAST readouts file still counts under the default. The
+family still has no strict-ATI id: its ATI entry was not re-gated for bank v4 either.
 
 **An alternative, measured and NOT adopted (plan 0104, open point).** Score each family on a
 seeded random half of ALL its units (ATI units in it only by chance), and read every strict-ATI
