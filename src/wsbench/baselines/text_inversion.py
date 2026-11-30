@@ -2023,8 +2023,8 @@ class NotInScope(SystemExit):
 # nothing. Listed by name and by bank: on any other bank (a pin to bank v1, a later bank v4),
 # and for every other family's stale entry, with ids or without, the check fails closed.
 STALE_NO_ITEM_PENDING_AUDIT: dict[str, str] = {
-    # items_v3.json, plan 0110
-    "chain_intermediates": "9dabbad41dccc8e1857614da9c44666ed34fcaa664f2c6bb796554075a65b846",
+    # items_v4.json, plan 0138 (items_v3.json, plan 0110, before it): not re-gated either
+    "chain_intermediates": "79218a6b8feffb87182b109f9f14b72d6d94ba6c110ae03894935cdcf7679d2b",
 }
 
 
