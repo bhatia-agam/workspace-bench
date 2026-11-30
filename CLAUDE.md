@@ -875,6 +875,23 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   instrument-mismatch exit* (`plans/0110-chain-refill.md` § ATI). `tests/test_refilled_banks`
   holds the list equal to the registered stale zero-id entries (`PENDING_REGATE` is empty); a
   re-gate or the audit removes the name.
+- **Plan 0138 (2026-11-30): chain_intermediates' summary verdict has ONE deterministic check, and
+  the registered bank is v4 (no habit numbers).** `judge.summary_verdict_mc(res, gold, options,
+  lines)`: a hit = the judge picked the gold and its quote passes `digest.quote_ok`; the
+  digest-key, label, flood, head-tie and quoted-line-names-the-value checks and their helpers
+  are gone (stamp component `prompts.GATE_VERSION = "quote-v1"`, was `heads-v5`). `SYSTEM_MC`
+  was shortened with the same meaning, so `MC_CALL_VERSION` is `chain-mc-2026-11-30`. `support` / `line_names` / `_holding` / `all_flood` stay: the native
+  free-recall verdict (the ATI gate's instrument) uses them. Habit numbers
+  (`options.HABIT_NUMBERS`: 0-9, 10, 12, 14, 15, 16, 17, 24, 25, 32, 42; the rule is in the
+  family README's "Checks and gates") are part of `options.forbidden`, so `build_mc` never
+  draws one; a list frozen before v4 is checked with `check_slot(..., habits=False)`. Bank v4
+  (`items_v4.json`, `scripts/build_chain_v4.py candidates|requests|freeze|check`, reusing
+  `build_chain_v3`'s rules, gate and probes): bank v3's 98 questions with no habit number as a
+  scored intermediate, in order (their plan rows are unchanged, so their reads serve v4), 22
+  new gated chains `chain-v4-d2p-NNNN`, every option list rebuilt; 115 depth-2 and 5 depth-3
+  (no depth-3 candidate passed the gate), 125 slots. `STALE_NO_ITEM_PENDING_AUDIT` holds bank
+  v4's fingerprint (not re-gated). Stamp `chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4`;
+  the adapted sets keep their lists and take `quote-v1` without a bank tag.
 - **Plan 0109 (2026-11-23; built 2026-11-20 as the unmerged plan 0102): directed_modulation is on bank v2** (`items_v2.json`, 102 items: the
   35 think + 15 secret + 15 preference items of `items.json` byte-identical and in order, its 35
   dont_think items removed (Camila: "just regular, not 'don't think'"), 37 new gated think items
