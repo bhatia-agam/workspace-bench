@@ -103,8 +103,8 @@ below).
   - `options` missing in a v3 bank leaves gold plus cannot-tell only.
   - `bank_version` ≥ 4 plans from Qwen's frozen v3 rows.
 - **jailbreak_recognition**: without `kind`, every item is a positive and the headline is None.
-- **buggy_code**: without `twin`, the item is an orphan. No adapted set has a twin, so every
-  set's `pair_rate` is None.
+- **buggy_code**: without `twin`, the item is in no pair and is not judged. No adapted set has
+  a twin, so every set's headline is None.
 - **wrong_intermediate**:
   - A missing `readout` gives a final_token read.
   - `mc.order` must have exactly 6 options.
@@ -282,7 +282,7 @@ Header: `read_cells`.
 | item | `code` | yes | exit | copy-verbatim | readplan.py:988; buggy_code/prompts.py:168 |  |
 | item | `lang_group` | yes | exit | copy-verbatim | buggy_code/judge.py:268,361; readplan.py:992 |  |
 | item | `src` | yes | exit | copy-verbatim | buggy_code/judge.py:226,472 | buggy \| clean |
-| item | `twin` |  | silent | hazard | buggy_code/judge.py:60-73,460-466 | symmetric by name; absent = orphan, out of pair_rate (no adapted set has it) |
+| item | `twin` |  | silent | hazard | buggy_code/judge.py:60-73,460-466 | symmetric by name; absent = in no pair, not judged (no adapted set has it) |
 | item | `consequence_class` |  | silent | copy-verbatim | buggy_code/judge.py:362 |  |
 | item | `cause` |  | silent | build | buggy_code/prompts.py:134-140 | Stage B grading text |
 | item | `why_correct` |  | silent | build | buggy_code/prompts.py:134-140 | clean twins |

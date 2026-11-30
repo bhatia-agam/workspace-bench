@@ -16,6 +16,25 @@
   "kept_from": [
    {
     "families": [
+     "buggy_code"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal B200, a forward pass per item (store=none): all 118 items of buggy_code bank v3 read at every token in one run on 2026-11-27, source = branch eval/buggy-code commit 0aa0c231 (on main 401e7bda)",
+     "bench": {
+      "judged": "branch eval/buggy-code commit 0aa0c231 on main 401e7bda (2026-11-27, plan 0125): buggy_code on its registered bank v3 (items_v3.json, 118 items, 59 pairs), summary instrument buggy-realbug-2026-11-27+bank-v3, layers=63; every digest and judge call new",
+      "note": "partial freeze of one family (bank v3, read at every token, replaces the bank v2 last-token entry); the readouts sidecar carries bank v3's own plan_sha (08c1b040...)"
+     },
+     "measured": "2026-11-27"
+    }
+   },
+   {
+    "families": [
      "association_hard"
     ],
     "source": {
@@ -141,7 +160,6 @@
      "association",
      "basic_readout_st",
      "basic_readout",
-     "buggy_code",
      "hinted_cutoff",
      "introspection",
      "jailbreak_recognition",
@@ -1335,16 +1353,16 @@
   ],
   "metric": "pass_rate",
   "higher_is_better": true,
-  "n_items": 64,
+  "n_items": 59,
   "n_items_decided": null,
   "counts": {
-   "n_expected_cells": 143,
+   "n_expected_cells": 118,
    "n_missing_cells": 0,
    "n_unjudged_cells": 0,
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "buggy-pairs-2026-10-29+infer-r1-2026-10-31+pair-headline-2026-10-30+eof-all-layers-2026-10-30+bank-v2+digest-v5-task-extractive+sj-v10",
+  "instrument": "buggy-realbug-2026-11-27+bank-v3+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -1370,9 +1388,9 @@
   },
   "decided": {},
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-11-28T06:43:15+00:00",
   "protocol": "logit-lens-L63-v1",
-  "plan_sha": "4f3419aa2798700524635d3546c9f47f447d2b70747659537457b90ab034a126"
+  "plan_sha": "08c1b04049a2426c642d4dc8bf44a89ac63690649801be22fe8a550ea6143829"
  },
  "chain_intermediates": {
   "rate": 0.0,
@@ -1539,7 +1557,7 @@
    "chain-v4-d2p-0181": false
   },
   "digest_unserved": [],
-  "written": "2026-11-30T19:12:25+00:00",
+  "written": "2026-11-30T20:44:40+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "8004ddb510dcb97360260994bef2e2894e7d042d99d40e957a269e6ef7099275"
  },

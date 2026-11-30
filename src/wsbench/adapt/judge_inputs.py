@@ -1554,7 +1554,7 @@ _add(
                 SILENT,
                 HAZARD,
                 "buggy_code/judge.py:60-73,460-466",
-                "symmetric by name; absent = orphan, out of pair_rate (no adapted set has it)",
+                "symmetric by name; absent = in no pair, not judged (no adapted set has it)",
             ),
             _i("consequence_class", SILENT, COPY, "buggy_code/judge.py:362"),
             _i("cause", SILENT, BUILD, "buggy_code/prompts.py:134-140", "Stage B grading text"),

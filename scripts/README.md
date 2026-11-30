@@ -38,6 +38,8 @@ that starts a remote job says "on Modal".
 | `rescore_chain_cached.py` | Re-scores cached `chain_intermediates` runs with the fixed quote check; no judge calls. |
 | `buggy_twin_gate_modal.py` | Gates new clean twins of `buggy_code` on the reference model, on Modal. |
 | `buggy_twin_gate_grade.py` | Grades the generations of that gate with a Claude model. |
+| `buggy_pair_gate_modal.py` | Executes and gates every `buggy_code` pair and candidate twin on the reference model, on Modal. |
+| `build_buggy_v3.py` | Builds `items_v3.json` of `buggy_code` from bank v2, the candidate twins and the gate run. |
 | `association_distractors.py` | Authors, lints and screens the option lists of `association`. |
 | `association_hard_grid.py` | The option-grid pass of `association_hard`; its output is committed beside the bank. |
 | `association_hard_forms.py` | The name-forms pass of `association_hard`; its output is committed beside the bank. |

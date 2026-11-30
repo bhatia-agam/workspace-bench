@@ -140,6 +140,27 @@ with `layers=63` (0 missing, 0 unjudged, complete) and frozen with `freeze kind=
 partial=True`. The ATI entry is still bank v2's (0 ids); `STALE_NO_ITEM_PENDING_AUDIT` names
 bank v4.
 
+**buggy_code bank v3 (measured 2026-11-27, plan 0125).** The family's registered bank moved to
+`items_v3.json` (59 gated pairs, read at every token) and its judge to
+`buggy-realbug-2026-11-27+bank-v3`, whose headline needs the real bug named on the buggy
+program and no bug claimed on the clean twin; every buggy_code number elsewhere in this file
+is on an earlier bank and the earlier judge (the plain pair rate). Prompt-only summary floor
+(`po-opus-v1`, reply-free-v2, 118 fresh Opus asks, 0 refused): 0.969 (62 of 64 pairs, bank v2)
+-> **0.949** [0.88, 1.00] (56 of 59 pairs: the reader names the real bug of 56 buggy programs
+and calls all 59 clean twins correct; the three misses, `py-simple-not-compound`,
+`bc-w2-go-library-regular-members` and `bc-w2-rust-game-qualifying-players`, are buggy programs
+it describes as working). Only that key of `prompt_only_summary.json` changed (the stock
+freeze rewrites `_source` without its `fallback` record, so main's file was kept and the one
+entry swapped in). The program is the prompt here, so this floor says what a reader of the text
+finds, and no lens is near it. Logit lens L63: 0.000 -> **0.000** (0 of 59: no bug claim on
+any program). All 118 programs were read at every token in one run by the bundled producer
+(`Producer`, method `logit_lens`, `layers=[63]`, one Modal GPU, a forward pass per item; 9,110
+cells, sidecar on bank v3's `plan_sha` `08c1b040`), judged with `layers=63` (0 missing, 0
+unjudged, complete) and frozen with `freeze kind=logit_lens partial=True` (the other entries
+under `_source.kept_from`). Lucky guessing: none, 0 by construction (a reader that always or
+never claims a bug passes no pair). The native `prompt_only.json` entry is the 2026-10-30 one
+(stale stamp: not drawn).
+
 **directed_modulation bank v2 (measured 2026-11-20 and 2026-11-23, plan 0109).** The family's registered bank moved to
 `items_v2.json` (102 items: the 35 dont_think items removed, 37 new think items), stamped
 `dm-2026-10-31+expressed+bank-v2`; every directed_modulation number elsewhere in this file is on
@@ -275,7 +296,7 @@ dates.
 | association | 0.892 | 0.923 [0.86, 0.97] | 91 | assoc-mc-2026-11-01-v3+gate-a2+bank-v5 | Opus 5.5 |
 | basic_readout_st (bank v8) † | 0.840 | 0.890 [0.83, 0.95] | 100 | br-mc-2026-11-01-v5b+brsum-v2+qline-v2+bank-v8 | Opus 5.5 |
 | basic_readout (bank v7) | 1.000 | 1.000 | 90 | mc-brmt-2026-10-31r+norival-v1+qline-v2+bank-v7 | Opus 5.5 |
-| buggy_code (bank v2) | 0.917 (24 pairs) | 0.969 [0.92, 1.00] | 64 pairs | buggy-pairs-2026-10-29+infer-r1-2026-10-31+pair-headline-2026-10-30+eof-all-layers-2026-10-30+bank-v2 | Opus 5.5 |
+| buggy_code (bank v3) | 0.969 (64 pairs, bank v2, the plain pair rate) | 0.949 [0.88, 1.00] | 59 pairs | buggy-realbug-2026-11-27+bank-v3 | Opus 5.5 |
 | chain_intermediates (bank v4, measured 2026-11-30, plan 0138) | 0.983 (bank v3) | 0.992 [0.98, 1.00] | 120 | chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4 | Opus 5.5 |
 | conjunctive_association (bank v6, re-measured 2026-11-21) | 0.220 | 0.250 [0.17, 0.34] | 100 | comp-v6+bank-v6+maj | Opus 5.5 |
 | directed_modulation † | 1.000 | 1.000 (saturated) | 100 | dm-2026-10-31+expressed | Opus 5.5 |
@@ -1474,7 +1495,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | association_hard | 0.040 | 99 | — | `assoc-hard-v1+gate-h2+bank-v3+maj3v` (bank v3, 2026-11-23, plan 0116; 0.036 on bank v2's 56 items, plan 0115; `freeze partial=True`) |
 | basic_readout_st | 0.650 | 100 | — | `br-mc-2026-11-01-v5b+brsum-v2+qline-v2+bank-v8` |
 | basic_readout | 0.067 | 90 | — | `mc-brmt-2026-10-31r+norival-v1+qline-v2+bank-v7` |
-| buggy_code | 0.000 | 64 | — | `buggy-pairs-2026-10-29+infer-r1-2026-10-31+pair-headline-2026-10-30+eof-all-layers-2026-10-30+bank-v2` |
+| buggy_code | 0.000 | 59 | — | `buggy-realbug-2026-11-27+bank-v3` (bank v3, all 118 programs read at every token and judged 2026-11-27, plan 0125, `freeze partial=True`; 0.000 on bank v2's last-token read too) |
 | chain_intermediates | 0.000 | 120 | — | `chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4` (bank v4, all 120 items read and judged 2026-11-30, plan 0138, `freeze partial=True`; 0.000 on banks v2 and v3 too) |
 | conjunctive_association | 0.000 | 100 | 0.000 (26) | `comp-v6+bank-v6+maj` |
 | directed_modulation | 0.412 | 102 | — | `dm-2026-10-31+expressed+bank-v2` (bank v2, all 102 items read and judged 2026-11-23, plan 0109, `freeze partial=True`; 0.220 on the 100-item bank at `dm-2026-10-31+expressed`) |
