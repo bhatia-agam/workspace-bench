@@ -31,7 +31,7 @@ changed bank took a new version instead of keeping a stamp that has results.
 the `core` and `full` tiers, on bank v4, with its floors frozen (`evals/baselines/`: prompt-only summary 0.703,
 logit lens L63 0.019, lucky guessing 0.114 blind, 0.093 described) and the bank's sha256 pinned in the
 tests. Since plan 0114 (2026-11-23, the owner's decision) it is a core family and in the fast
-subset: `fast-v6` holds 78 of the 155 items, a seeded random half
+subset: `fast-v8` holds 78 of the 155 items, a seeded random half
 ([the fast subset](../../fast/README.md)); the registered `user_modeling` stays in the full
 tier only. Numbers of the validation run: "Results on bank v4" below.
 

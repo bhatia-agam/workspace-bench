@@ -170,7 +170,8 @@ version) regenerates it the same way; `--fast` must never move it.
 Since plan 0101 the writer emits today's family keys while this file keeps the pre-0101 ones, so
 a regeneration takes only the changed family's two values from the writer's output (plan 0109,
 2026-11-20: `directed_modulation`, bank v2's 102-row plan; plan 0110, 2026-11-23:
-`chain_intermediates`, bank v3's 120-row plan; every other row is unchanged). 2026-11-27: `rows`
+`chain_intermediates`, bank v3's 120-row plan; plan 0138, 2026-11-30: `chain_intermediates`,
+bank v4's 120-row plan; every other row is unchanged). 2026-11-27: `rows`
 was re-recorded for every family when plan rows stopped carrying a second read site (two keys
 gone, notes reworded); no `plan_sha` moved.
 

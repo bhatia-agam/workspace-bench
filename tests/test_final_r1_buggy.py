@@ -1,4 +1,4 @@
-"""Final r1 (2026-10-31): buggy_code Stage A frame rule (+infer-r1)."""
+"""Final r1 (2026-10-31): buggy_code Stage A frame rule, kept by every later instrument."""
 
 import re
 
@@ -11,7 +11,6 @@ def test_infer_system_frame_rule():
     assert "Never compute or check a frame's value yourself" in s
     assert "ONLY when the readout itself marks it wrong" in s
     assert "appears nowhere else in the" in s and 'not "correct" or "bug"' in s
-    assert prompts.JUDGE_PROMPT_VERSION.endswith("+infer-r1-2026-10-31")
 
 
 def test_fault_remark_addressed_to_the_program_is_a_bug_claim():

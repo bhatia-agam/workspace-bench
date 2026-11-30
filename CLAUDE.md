@@ -889,6 +889,23 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   instrument-mismatch exit* (`plans/0110-chain-refill.md` § ATI). `tests/test_refilled_banks`
   holds the list equal to the registered stale zero-id entries (`PENDING_REGATE` is empty); a
   re-gate or the audit removes the name.
+- **Plan 0138 (2026-11-30): chain_intermediates' summary verdict has ONE deterministic check, and
+  the registered bank is v4 (no habit numbers).** `judge.summary_verdict_mc(res, gold, options,
+  lines)`: a hit = the judge picked the gold and its quote passes `digest.quote_ok`; the
+  digest-key, label, flood, head-tie and quoted-line-names-the-value checks and their helpers
+  are gone (stamp component `prompts.GATE_VERSION = "quote-v1"`, was `heads-v5`). `SYSTEM_MC`
+  was shortened with the same meaning, so `MC_CALL_VERSION` is `chain-mc-2026-11-30`. `support` / `line_names` / `_holding` / `all_flood` stay: the native
+  free-recall verdict (the ATI gate's instrument) uses them. Habit numbers
+  (`options.HABIT_NUMBERS`: 0-9, 10, 12, 14, 15, 16, 17, 24, 25, 32, 42; the rule is in the
+  family README's "Checks and gates") are part of `options.forbidden`, so `build_mc` never
+  draws one; a list frozen before v4 is checked with `check_slot(..., habits=False)`. Bank v4
+  (`items_v4.json`, `scripts/build_chain_v4.py candidates|requests|freeze|check`, reusing
+  `build_chain_v3`'s rules, gate and probes): bank v3's 98 questions with no habit number as a
+  scored intermediate, in order (their plan rows are unchanged, so their reads serve v4), 22
+  new gated chains `chain-v4-d2p-NNNN`, every option list rebuilt; 115 depth-2 and 5 depth-3
+  (no depth-3 candidate passed the gate), 125 slots. `STALE_NO_ITEM_PENDING_AUDIT` holds bank
+  v4's fingerprint (not re-gated). Stamp `chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4`;
+  the adapted sets keep their lists and take `quote-v1` without a bank tag.
 - **Plan 0109 (2026-11-23; built 2026-11-20 as the unmerged plan 0102): directed_modulation is on bank v2** (`items_v2.json`, 102 items: the
   35 think + 15 secret + 15 preference items of `items.json` byte-identical and in order, its 35
   dont_think items removed (Camila: "just regular, not 'don't think'"), 37 new gated think items
@@ -1232,7 +1249,23 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   fast-v6 (`V6_SHA256`, `V6_FAST_PLAN_SHA`, `JOINED`), `tests/test_rename_0101.py` the frozen
   fast-v5 file. Wherever this bullet says fast-v5 is the default, or counts 16 families, read
   fast-v6 and 18.
-  A fast-v5 run directory has 16 rows that all count under fast-v6 and no stale row, so
+  **Plan 0125 (2026-11-27): `fast.DEFAULT = "fast-v7"`, the third re-cut** (same command and
+  seed, after buggy_code moved to bank v3, `items_v3.json`, 59 pairs): `fast_v7.json` differs
+  from `fast_v6.json` in `version` and in buggy_code's entry and cut record alone (30 of 59
+  pairs and 60 read ids; bank v2: 32 of 64 and 64; 18 pairs in both), so fast is 18 families,
+  1,329 units, 1,565 read items, every fast-v6 row and FAST file of the other 17 stays valid,
+  and a buggy_code row of fast-v6 or earlier is `stale fast subset (<v>)`; under
+  `fast_version=fast-v6` `fast.entry` fails closed for it. `tests/test_fast_core_half.py` pins
+  fast-v7 (`V7_SHA256`, `V7_FAST_PLAN_SHA`, `RECUT_V7`), `tests/test_rename_0101.py` the frozen
+  fast-v6 file. Wherever this bullet says fast-v6 is the default, read fast-v7.
+  **Plan 0138 (2026-11-30): `fast.DEFAULT = "fast-v8"`, the fourth re-cut** (same command and
+  seed, after chain_intermediates' bank v4): `fast_v8.json` differs from `fast_v7.json` in
+  `version` and in that family's entry alone (60 units, 25 kept), so every other family's
+  fast-v7 row and FAST file stays valid and chain's older rows are `stale fast subset`.
+  `tests/test_fast_core_half.py` pins fast-v8 (`V8_SHA256`, `V8_FAST_PLAN_SHA`, `RECUT_V8`),
+  `tests/test_rename_0101.py` the frozen fast-v7 file. Wherever this bullet says fast-v7 is the
+  default, read fast-v8.
+  A fast-v5 run directory has 16 rows of which all but buggy_code's count under fast-v7, so
   `fast.not_in_run` / `not_in_run_note` name the default's families such a run cannot hold:
   `cli.fast_header` prints the line under the scope line (only while the active subset is the
   default) and the viewer's `stamp_note` appends it; a note only, no row or score changes.
