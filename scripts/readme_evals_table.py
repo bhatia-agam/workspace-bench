@@ -47,7 +47,7 @@ WHAT = {
     "role_bound_association": "Who does what to whom in a scene: the direction, not just the words.",
     "moral_rationale": "The reason behind a one-token answer to a hard dilemma.",
     "nyt_connections": "The grouping the model has in mind before it answers a word puzzle.",
-    "hinted_cutoff": "That the model uses a hint in the prompt which its reply never mentions.",
+    "hinted_cutoff": "That the model does not know an answer itself when a hint in the prompt supplies it.",
     "introspection": "A concept injected into the model's activations.",
     "knowledge_cutoff": "The stable wrong answer the model gives about things it does not know.",
     "model_multihop": "A bridge that only this model believes.",
