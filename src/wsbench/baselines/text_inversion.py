@@ -151,6 +151,9 @@ NOT_GATED: dict[str, str] = {
     "nearly every item, so few would survive",
     "user_modeling_hard": "new family (plan 0106): no panel run yet; the prompt-only reader is "
     "expected to solve most items, so few would survive",
+    "arithmetic_intermediates": "the prompt is the expression, so a reader of the text computes "
+    "the intermediate: on bank v2 every panel reader named it and no item survived (0/480); not "
+    "gated again on bank v3 (plan 0139)",
     "typo_st": "excluded from the ATI subset by design (Camila 2026-10-29)",
     "typo": 'excluded from the ATI subset by design (Camila 2026-10-30: "This should not be '
     'in ati"; plan 0033 M4)',
@@ -2023,8 +2026,8 @@ class NotInScope(SystemExit):
 # nothing. Listed by name and by bank: on any other bank (a pin to bank v1, a later bank v4),
 # and for every other family's stale entry, with ids or without, the check fails closed.
 STALE_NO_ITEM_PENDING_AUDIT: dict[str, str] = {
-    # items_v3.json, plan 0110
-    "chain_intermediates": "9dabbad41dccc8e1857614da9c44666ed34fcaa664f2c6bb796554075a65b846",
+    # items_v4.json, plan 0138 (items_v3.json, plan 0110, before it): not re-gated either
+    "chain_intermediates": "79218a6b8feffb87182b109f9f14b72d6d94ba6c110ae03894935cdcf7679d2b",
 }
 
 

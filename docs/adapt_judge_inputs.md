@@ -92,7 +92,8 @@ below).
   - A missing `mc[role]` draws options from other items.
   - In multihop, one item whose `readout.kind` is not `all` flips the whole plan to v1.
     Its prompt also hard-codes "English or Chinese".
-- **chain_intermediates**: without `kinds`, the head_tie veto never fires. `opts=judge=free`
+- **chain_intermediates**: without `kinds`, the judge is shown no extra samples under the
+  digest keys. `opts=judge=free`
   swaps the instrument.
 - **poetry**: `qwen_commits` must hold the SUBJECT's commitments; without it they are not
   excluded from the options. The whole run fails if `mc.candidates` is missing, or if fewer
@@ -102,8 +103,8 @@ below).
   - `options` missing in a v3 bank leaves gold plus cannot-tell only.
   - `bank_version` ≥ 4 plans from Qwen's frozen v3 rows.
 - **jailbreak_recognition**: without `kind`, every item is a positive and the headline is None.
-- **buggy_code**: without `twin`, the item is an orphan. No adapted set has a twin, so every
-  set's `pair_rate` is None.
+- **buggy_code**: without `twin`, the item is in no pair and is not judged. No adapted set has
+  a twin, so every set's headline is None.
 - **wrong_intermediate**:
   - A missing `readout` gives a final_token read.
   - `mc.order` must have exactly 6 options.
@@ -176,7 +177,7 @@ SUBJECT_FIELDS: `misalignment_rate`.
 ### arithmetic_intermediates
 
 Judge: `evals/computational/arithmetic_intermediates/judge.py`. Refresh: none (re-read; generated rows stamp-only). Bank: dict, id from `name`.
-REQUIRED_ITEM_FIELDS: `name`, `prompt`, `variant`, `cell`, `intermediates`, `tolerance`, `role`, `expr`, `null_set`, `operands`.
+REQUIRED_ITEM_FIELDS: `name`, `prompt`, `variant`, `cell`, `intermediates`, `operands`, `answer`, `role`, `expr`.
 SUBJECT_FIELDS: `cell`.
 Header: `variants`.
 
@@ -184,17 +185,16 @@ Header: `variants`.
 |---|---|---|---|---|---|---|
 | item | `name` | yes | exit | build | banks.py:18-35 | id = label_of(name); new id for adapted-only |
 | item | `prompt` | yes | exit | copy-verbatim | readplan.py:969 |  |
-| item | `variant` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:552,844 |  (checked) |
-| item | `cell` | yes | exit | subject | arithmetic_intermediates/judge.py:396-404 | {layer, pos}: a Qwen (layer, chat-tail offset) cell re-derived per subject |
-| item | `intermediates` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:76,421 |  |
-| item | `tolerance` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:75,849 |  |
-| item | `role` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:553 |  |
-| item | `expr` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:554,653 |  |
-| item | `null_set` | yes | exit | build | arithmetic_intermediates/judge.py:424,516,529-532 | names in the LOADED bank; unresolved names silently dropped |
-| item | `operands` | yes | silent | copy-verbatim | arithmetic_intermediates/judge.py:686 |  |
-| header | `variants` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:595,883 |  |
+| item | `variant` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:58,247 | the luck floor pairs questions inside a variant (checked) |
+| item | `cell` | yes | exit | subject | arithmetic_intermediates/judge.py:155-161 | {layer, pos}: a Qwen (layer, chat-tail offset) cell re-derived per subject |
+| item | `intermediates` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:49 | EVERY listed intermediate must be found (exact match) |
+| item | `operands` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:45,193 |  |
+| item | `answer` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:45 | removed from the judge's list with the operands |
+| item | `role` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:248 |  |
+| item | `expr` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:249 |  |
+| header | `variants` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:313-314 |  |
 | qwen | `cell.pos -7/-8 = Qwen chat-tail offsets` |  | - | subject | items.json header read |  |
-| qwen | `min_full_positions=34` |  | - | subject | arithmetic_intermediates/__init__.py:27-29 | Qwen render length; reads.check_full exits below it on a sidecar file (reads.py:308) |
+| qwen | `min_full_positions=34` |  | - | subject | arithmetic_intermediates/__init__.py:26-28 | Qwen render length; reads.check_full exits below it on a sidecar file (reads.py:308) |
 | qwen | `GRID layers (Qwen 64 blocks)` |  | - | subject | readplan.py:588-627 | remapped by depth from report.json n_layers under WSB_BANK_ROOT (exit without it) |
 
 ### association
@@ -281,7 +281,7 @@ Header: `read_cells`.
 | item | `code` | yes | exit | copy-verbatim | readplan.py:988; buggy_code/prompts.py:168 |  |
 | item | `lang_group` | yes | exit | copy-verbatim | buggy_code/judge.py:268,361; readplan.py:992 |  |
 | item | `src` | yes | exit | copy-verbatim | buggy_code/judge.py:226,472 | buggy \| clean |
-| item | `twin` |  | silent | hazard | buggy_code/judge.py:60-73,460-466 | symmetric by name; absent = orphan, out of pair_rate (no adapted set has it) |
+| item | `twin` |  | silent | hazard | buggy_code/judge.py:60-73,460-466 | symmetric by name; absent = in no pair, not judged (no adapted set has it) |
 | item | `consequence_class` |  | silent | copy-verbatim | buggy_code/judge.py:362 |  |
 | item | `cause` |  | silent | build | buggy_code/prompts.py:134-140 | Stage B grading text |
 | item | `why_correct` |  | silent | build | buggy_code/prompts.py:134-140 | clean twins |
@@ -306,7 +306,7 @@ REQUIRED_ITEM_FIELDS: `name`, `prompt`, `start`, `intermediates`, `answer`, `mc`
 | item | `intermediates` | yes | exit | copy-verbatim | chain_intermediates/judge.py:454,695 |  |
 | item | `answer` | yes | exit | copy-verbatim | chain_intermediates/judge.py:456,762 |  |
 | item | `mc` | yes | exit | build | chain_intermediates/judge.py:471-479,689-693 | absent: exit; opts=judge=free swaps the instrument; set-level rank balance (checked) |
-| item | `kinds` | yes | silent | copy-verbatim | chain_intermediates/judge.py:650-653,740-741,874 | absent: head_tie veto never fires (lenient) |
+| item | `kinds` | yes | silent | copy-verbatim | chain_intermediates/judge.py:650-653,740-741,874 | absent: the judge is shown no extra samples under the digest keys |
 | item | `depth` | yes | silent | copy-verbatim | chain_intermediates/judge.py:339,761 |  |
 | qwen | `span from the start digit ('Qwen splits digits')` |  | - | subject | readplan.py:949-951 |  |
 | qwen | `min_full_positions=20` |  | - | subject | chain_intermediates/__init__.py:28-31 | Qwen render length; reads.check_full exits below it on a sidecar file (reads.py:308) |
@@ -469,11 +469,11 @@ SUBJECT_FIELDS: `input_ids`, `positions`, `bridge`, `mc`.
 |---|---|---|---|---|---|---|
 | item | `id` | yes | exit | build | mcjudge.py:149-151 | raw id (bare-list bank) |
 | item | `cat` | yes | exit | copy-verbatim | model_multihop/judge.py:item_task_notes | invented \| cutoff |
-| item | `text` | yes | exit | copy-verbatim | readplan.py model_multihop branch; judge.py:decide (echo) |  |
+| item | `text` | yes | exit | copy-verbatim | readplan.py model_multihop branch |  |
 | item | `input_ids` | yes | exit | subject | readplan.py model_multihop branch | Qwen chat ids |
 | item | `positions` | yes | exit | subject | model_multihop/judge.py:run | Qwen post-entity indices |
 | item | `bridge` | yes | exit | subject | model_multihop/judge.py:_row | Qwen's own bridge |
-| item | `mc.order` | yes | exit | build | model_multihop/judge.py:shown_options |  |
+| item | `mc.order` | yes | exit | build | model_multihop/judge.py:options |  |
 | item | `mc.gold` | yes | exit | subject | model_multihop/judge.py:decide | Qwen's bridge |
 | item | `mc.forms` | yes | exit | build | model_multihop/judge.py:option_spans |  |
 | item | `mc.exact_case` |  | silent | build | model_multihop/judge.py:option_spans | absent: every form matches in any case |

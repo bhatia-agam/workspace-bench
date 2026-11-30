@@ -683,14 +683,14 @@ def _wrong_intermediate() -> list[Item]:
 
 
 def _model_multihop() -> list[Item]:
-    """The frozen ``mc`` blocks (plan 0076): the bridge and its decoys in the bank's order, gold =
-    Qwen's bridge; the cannot-tell line is the summary judge's, not an option."""
-    from wsbench.readplan import bank_file  # an id-keyed bank (no ``name``)
+    """The summary judge's options (plan 0076; ``judge.options``: the bridge and its first four
+    foils in the bank's order), gold = Qwen's bridge; the cannot-tell line is the summary
+    judge's, not an option."""
+    from wsbench.evals.model_specific.model_multihop import judge
 
-    _h, items = bank_file(bank_path("model_multihop"))
     out = []
-    for it in items:
-        order = list(it["mc"]["order"])
+    for it in judge.load_items():
+        order = judge.options(it)
         out.append(Item(it["id"], [order], [order.index(it["mc"]["gold"]) + 1]))
     return out
 

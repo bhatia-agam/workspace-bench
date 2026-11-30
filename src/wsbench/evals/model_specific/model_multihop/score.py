@@ -39,9 +39,9 @@ def native_verdict(o: Any, order: Sequence[str], gold: str, summary: str) -> dic
     return {"pick": cand or "none", "role": role, "quote": quote, "voided": voided}
 
 
-def chance(items: Sequence[dict[str, Any]]) -> float | None:
-    """Mean over items of 1 / (number of options), from the bank."""
-    return sum(1 / len(it["mc"]["order"]) for it in items) / len(items) if items else None
+def chance(rows: Sequence[dict[str, Any]]) -> float | None:
+    """Mean over the item rows of 1 / (number of options shown, ``n_options``)."""
+    return sum(1 / int(r["n_options"]) for r in rows) / len(rows) if rows else None
 
 
 def cluster_ci(
