@@ -1138,9 +1138,12 @@ FROZEN_FAST_FILES = {
     # plan 0125's re-cut, the default until plan 0138 re-cut it as fast-v8 for
     # chain_intermediates' bank v4
     "fast-v7": "77ace3912630d1d6a7a92b93a0dbceee0fe85751891dac34387e3f894fa529a8",
+    # plan 0138's re-cut, the default until plan 0139 re-cut it as fast-v9 for
+    # arithmetic_intermediates' bank v3
+    "fast-v8": "9a5374cbd6820d75d9ff3dba118ad603f91f1b7f7773cc96b38845e520c1dddd",
 }
 # another selection than the five outcome-selected versions
-CORE_HALF_RECORDS = {"fast-v4", "fast-v5", "fast-v6", "fast-v7"}
+CORE_HALF_RECORDS = {"fast-v4", "fast-v5", "fast-v6", "fast-v7", "fast-v8"}
 
 
 def test_t10_the_fast_files_are_read_in_todays_keys():
@@ -1157,7 +1160,7 @@ def test_t10_the_fast_files_are_read_in_todays_keys():
 
         assert set(got) == {today(f) for f in raw["families"]}
         # plan 0104: the core-half cuts hold none of the renamed families
-        if version not in ("fast-v4", "fast-v5", "fast-v6", "fast-v7", "fast-v8"):
+        if version not in ("fast-v4", "fast-v5", "fast-v6", "fast-v7", "fast-v8", "fast-v9"):
             assert {"basic_readout", "basic_readout_st", "multihop"} <= set(got)
         assert not {"basic_readout_mt", "multihop_mt"} & set(got)
         for old, entry in raw["families"].items():

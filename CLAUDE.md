@@ -1265,6 +1265,13 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `tests/test_fast_core_half.py` pins fast-v8 (`V8_SHA256`, `V8_FAST_PLAN_SHA`, `RECUT_V8`),
   `tests/test_rename_0101.py` the frozen fast-v7 file. Wherever this bullet says fast-v7 is the
   default, read fast-v8.
+  **Plan 0139 (2026-11-30): `fast.DEFAULT = "fast-v9"`, the fifth re-cut** (same command and
+  seed, after arithmetic_intermediates' bank v3): `fast_v9.json` differs from `fast_v8.json` in
+  `version` and in that family's entry alone (240 units, 96 kept), so every other family's
+  fast-v8 row and FAST file stays valid and arithmetic's older rows are `stale fast subset`.
+  `tests/test_fast_core_half.py` pins fast-v9 (`V9_SHA256`, `V9_FAST_PLAN_SHA`, `RECUT_V9`),
+  `tests/test_rename_0101.py` the frozen fast-v8 file. Wherever this bullet says fast-v8 is the
+  default, read fast-v9.
   A fast-v5 run directory has 16 rows of which all but buggy_code's count under fast-v7, so
   `fast.not_in_run` / `not_in_run_note` name the default's families such a run cannot hold:
   `cli.fast_header` prints the line under the scope line (only while the active subset is the
