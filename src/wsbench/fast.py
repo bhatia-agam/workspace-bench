@@ -16,7 +16,7 @@ from wsbench.results import FamilyResult, decided_outcomes, fold_direction_pairs
 
 SCOPE = "fast"  # JudgeArgs.scope / config.scope of a fast run
 # the subset `--fast` means (plan 0104: a seeded random half of core)
-DEFAULT = "fast-after-role-bound"
+DEFAULT = "fast-after-wrong-intermediate"
 # the active subset of this process: DEFAULT unless `select` changed it; read at call time
 # (tests patch it)
 VERSION = DEFAULT
@@ -58,6 +58,11 @@ VERSIONS = {  # every frozen file, never edited in place
     # plan) and its text-blind list to two readers; the same cut and seed, so the 17 other
     # families' entries are the cut before it byte for byte
     "fast-after-role-bound": REPO_ROOT / "evals/fast/fast_after_role_bound.json",
+    # plan 0136 (2026-12-01): wrong_intermediate's text-blind list was gated again under its
+    # quote-only judge, with two readers (43 ids; one left, two entered); its bank and read plan
+    # are unchanged. The same cut and seed, so the 17 other families' entries are the cut before
+    # it byte for byte
+    "fast-after-wrong-intermediate": REPO_ROOT / "evals/fast/fast_after_wrong_intermediate.json",
 }
 # plan 0142: the three cuts above were first registered under a number. A stored result, note
 # or readouts sidecar stamped with that name still resolves to the same file (``name``).
@@ -111,6 +116,7 @@ KEY_ERA = {
     "fast-after-arithmetic-intermediates": "0101",
     "fast-after-introspection": "0101",
     "fast-after-role-bound": "0101",
+    "fast-after-wrong-intermediate": "0101",
 }
 if set(KEY_ERA) != set(VERSIONS) or not set(KEY_ERA.values()) <= set(ERAS):
     raise RuntimeError(f"fast.KEY_ERA must give one of {ERAS} to every version of fast.VERSIONS")

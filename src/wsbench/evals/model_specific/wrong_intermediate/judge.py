@@ -9,18 +9,17 @@ Summary mode (the default): every loaded cell of an item (every position x layer
 (``opts=aggregate=native``, the ATI gate): one MC call per (item, layer) over that layer's
 positions; an item passes if any layer is a credited gold pick.
 
-A gold pick is credited only if its quote verifies against the readout (``digest.quote_ok``,
-else near-verbatim), names the gold by a listed form (:func:`name_in`, every option matched the
-same way) in the quote or, for a quote cut mid-name, where its line continues it
-(:func:`form_via`), and is not an echo of the prompt. Nothing in code overrules the judge's pick;
-the raw wrong-vs-true counts are reported beside the score, never scored."""
+A gold pick is credited when its quote is found in the readout (``digest.quote_ok``): the one
+code check on the judge's answer (plan 0136). Whether the quote names the candidate is the
+judge's call. A gold pick whose quote is not found is re-asked once for the quote; the option
+stays the first answer's. The raw wrong-vs-true counts are reported beside the score, never
+scored."""
 
 import functools
 import re
 import unicodedata
 from collections import defaultdict
 from collections.abc import Callable, Sequence
-from difflib import SequenceMatcher
 from typing import Any
 
 from wsbench import digest, mc, reads
@@ -38,7 +37,7 @@ from wsbench.mcjudge import (
     run_calls,
     with_readout_count,
 )
-from wsbench.nearquote import close_lines, continued, sample_end_prefix
+from wsbench.nearquote import close_lines
 from wsbench.readouts import Cell
 from wsbench.registry import JudgeArgs, bank_path
 from wsbench.results import FamilyResult
@@ -63,9 +62,11 @@ PICKS = (
 
 
 # ------------------------------------------------------------------ the name matcher (round 4)
+# Since plan 0136 no verdict of this family reads the matcher: it counts the reported raw
+# wrong-vs-true samples (:func:`raw_counts`), and model_multihop builds its own checks on it.
 # Camila r2: the forms were too strict ("King Roger II", Russian "Назван в честь Карла Маркса").
 # Bank v3 lists every option's Wikidata names in every language (symmetric over the options); the
-# matcher, used for EVERY option and by every check below (the form gate, the raw counts), adds:
+# matcher, used for EVERY option, adds:
 # inflection tolerance (each word of 4+ letters of a non-CJK form may run on into up to
 # WORD_SUFFIX letters of its own script: "Карла Маркса" for "Карл Маркс", Croatian
 # "Ivana Gundulića"), word boundaries counted against letters of the form's own scripts only (a
@@ -283,28 +284,9 @@ def positions(it: dict[str, Any]) -> tuple[int, int]:
     return order.index(it["mc"]["gold"]) + 1, order.index(it["mc"]["contrast"]) + 1
 
 
-def _squash(s: str) -> str:
-    return "".join(ch for ch in digest.fold_quote(s) if ch.isalnum())
-
-
-def echo_of_prompt(quote: str, prompt: str) -> bool:
-    """The quote (folded, whitespace and punctuation removed) is part of the prompt (folded the
-    same way): a name the readout copied from the input is not evidence of the bridge
-    (``album_label-Q21480481-founded_year``: "Bluenote" from "Bluenote Café")."""
-    q = _squash(quote)
-    return bool(q) and q in _squash(prompt)
-
-
-# ------------------------------------------------------------------ the quote and its line
-# The quote is verified by ``digest.quote_ok`` (markdown-insensitive), else near-verbatim
-# (``nearquote.close_lines``), and must name the gold reasonably and unambiguously, read in the
-# line it came from: the verified quote itself names the gold, or a near quote's matched block (the
-# readout's own words) does, or the quote was cut mid-name: its line continues it into a listed
-# form of the gold ("...the composer was Ludwig van" + " Beethoven"; ``nearquote.continued``), the
-# quote so run on naming the gold and no other candidate, or the quote ends its sample and its
-# trailing words begin forms of the gold and of no other candidate ("...is Vincent van";
-# ``nearquote.sample_end_prefix``). A line naming the gold anywhere else (a fact-only quote) gives
-# nothing. The quote names no other candidate.
+# ------------------------------------------------------------------ kept for model_multihop
+# This family no longer calls the helper below (plan 0136). model_multihop's native judge
+# imports it, so it stays here unchanged until that family stops using it.
 
 
 def quote_lines(quote: str, lines: Sequence[digest.Line]) -> tuple[bool, list[digest.Line]]:
@@ -315,53 +297,6 @@ def quote_lines(quote: str, lines: Sequence[digest.Line]) -> tuple[bool, list[di
         held = [ln for ln in lines if digest.line_holds(quote, ln)]
         return True, held or list(digest.split_word(quote, lines) or [])
     return False, close_lines(quote, list(lines))
-
-
-def near_block(quote: str, text: str) -> str:
-    """The longest block a near-verbatim quote shares with a line (``digest.fold_quote`` forms):
-    the readout's own words at the quote's place, never the judge's."""
-    fq, fl = digest.fold_quote(quote), digest.fold_quote(text)
-    m = SequenceMatcher(None, fq, fl, autojunk=False).find_longest_match(0, len(fq), 0, len(fl))
-    return fl[m.b : m.b + m.size]
-
-
-def form_via(
-    it: dict[str, Any], quote: str, verified: bool, located: Sequence[digest.Line]
-) -> str | None:
-    """How the quote names the gold: ``quote`` (a verified quote holds a listed form of the
-    gold), ``block`` (a near quote's matched readout text names the gold and no other candidate),
-    ``line`` (the quote was cut mid-name: a located line continues it into a listed form of the
-    gold, :func:`~wsbench.nearquote.continued`, and the quote so run on names the gold and no
-    other candidate; or the quote ends its sample and its trailing words begin forms of the gold
-    and of no other candidate, :func:`~wsbench.nearquote.sample_end_prefix`), else None. A quote
-    naming another candidate never names the gold."""
-    forms = it["mc"]["forms"]
-    gold = it["mc"]["gold"]
-    others = [o for o in it["mc"]["order"] if o != gold]
-
-    def single(text: str) -> bool:
-        return name_in(text, forms[gold]) and not any(name_in(text, forms[o]) for o in others)
-
-    q = norm(quote)
-    if any(name_in(q, forms[o]) for o in others):
-        return None
-    if verified and name_in(q, forms[gold]):
-        return "quote"
-    if not verified and any(single(near_block(quote, ln.text)) for ln in located):
-        return "block"
-    by_option = {o: forms[o] for o in it["mc"]["order"]}
-    for ln in located:
-        for run_on in continued(quote, ln, forms[gold], _names_window, near=not verified):
-            if single(norm(run_on)):
-                return "line"
-        cut = sample_end_prefix(quote, ln, by_option, near=not verified)
-        if cut is not None and cut[0] == gold:
-            return "line"
-    return None
-
-
-def _names_window(text: str, forms: list[str]) -> bool:
-    return name_in(norm(text), forms)
 
 
 # ------------------------------------------------------------------ role cues (data only)
@@ -432,50 +367,73 @@ def raw_fields(raw: tuple[int, int] | None) -> dict[str, Any]:
     return {"raw_wrong": raw[0], "raw_true": raw[1], "raw_majority": raw_majority(*raw)}
 
 
+def needs_retry(result: dict | None, it: dict[str, Any], lines: Sequence[digest.Line]) -> bool:
+    """A gold pick whose quote is in no readout line: re-asked once, for the quote only."""
+    if result is None:
+        return False
+    gold = mc.classify(choice_of(result), positions(it)[0], N_SHOWN) == "gold"
+    return gold and not digest.quote_ok(quote_of(result), lines)
+
+
 def decide(
     result: dict | None,
     it: dict[str, Any],
-    lines: list[digest.Line],
+    lines: Sequence[digest.Line],
+    *,
+    retried: bool = False,
+    retry: dict | None = None,
 ) -> dict[str, Any]:
-    """One MC answer as a verdict: ``pick`` (one of :data:`PICKS`, or None = unjudged) and the
-    gate fields. Only a gold pick whose quote passes every gate is ``credited``. ``rival_quote`` is
-    kept on the verdict as the judge returned it; it is never scored."""
-    if result is None:
+    """One MC answer as a verdict: ``pick`` (one of :data:`PICKS`, or None = unjudged). A gold
+    pick is ``credited`` when its quote is found in ``lines`` (``digest.quote_ok``), the only
+    code check. ``retried``: the pick was re-asked (:func:`needs_retry`) and ``retry`` is that
+    answer (None = the re-ask failed: unjudged); only its quote is read, the option stays the
+    first answer's. ``rival_quote`` is kept as the judge returned it; it is never scored."""
+    if result is None or (retried and retry is None):
         return {"pick": None, "credited": False}
     gold_pos, contrast_pos = positions(it)
     kind = mc.classify(choice_of(result), gold_pos, N_SHOWN, contrast_pos=contrast_pos)
-    quote = quote_of(result)
     out: dict[str, Any] = {
         "choice": choice_of(result),
-        "quote": quote,
+        "quote": quote_of(retry) if retried else quote_of(result),
         "credited": False,
         "rival_quote": str(result.get("rival_quote", "") or ""),
     }
     if kind != "gold":
         out["pick"] = kind
         return out
-    verified, located = quote_lines(quote, lines)
-    near = not verified and bool(located)
-    via = form_via(it, quote, verified, located)
-    echo = echo_of_prompt(quote, it["prompt"])
-    credited = (verified or near) and via is not None and not echo
+    verified = digest.quote_ok(out["quote"], lines)
     out.update(
-        pick="gold" if credited else "gold_uncredited",
-        credited=credited,
+        pick="gold" if verified else "gold_uncredited",
+        credited=verified,
         quote_verified=verified,
-        quote_near=near,
-        form_ok=via is not None,
-        form_via=via,
-        echo_of_prompt=echo,
+        retried=retried,
     )
     return out
 
 
+def ask(
+    calls: list[Call],
+    item_of: dict[str, dict[str, Any]],
+    lines_of: dict[str, Sequence[digest.Line]],
+    **run_kw: Any,
+) -> tuple[dict[str, dict | None], dict[str, dict | None]]:
+    """(key -> the MC answer, key -> the re-ask's answer for the keys re-asked): one MC call
+    per key, then one re-ask (key ``<key>|retry1``) of each :func:`needs_retry` pick."""
+    results = run_calls(calls, **run_kw)
+    again = [c for c in calls if needs_retry(results.get(c.key), item_of[c.key], lines_of[c.key])]
+    if not again:
+        return results, {}
+    retries = run_calls(
+        [Call(f"{c.key}|retry1", c.system, wp.render_retry(c.user), c.meta) for c in again],
+        **run_kw,
+    )
+    return results, {c.key: retries.get(f"{c.key}|retry1") for c in again}
+
+
 def _mc_version(pv: str) -> str:
-    """The MC call's fingerprint version: ``pv`` with the family's result stamp replaced by the
-    frozen :data:`~wsbench.evals.model_specific.wrong_intermediate.prompts.MC_CALL_VERSION` (the MC
-    prompt has not
-    changed since round 3, so cached MC answers are re-scored, never re-asked)."""
+    """The MC call's fingerprint version: ``pv`` with the family's result stamp replaced by
+    :data:`~wsbench.evals.model_specific.wrong_intermediate.prompts.MC_CALL_VERSION`, which
+    moves only when the MC prompt does (so a scoring-only stamp re-scores cached answers)."""
     return pv.replace(wp.PROMPT_VERSION, wp.MC_CALL_VERSION, 1)
 
 
@@ -543,7 +501,8 @@ def _run_native(
     missing: list[tuple[str, int]],
 ) -> FamilyResult:
     calls: list[Call] = []
-    lines_of: dict[str, list[digest.Line]] = {}
+    lines_of: dict[str, Sequence[digest.Line]] = {}
+    item_of: dict[str, dict[str, Any]] = {}
     empty: set[tuple[str, int]] = set()
     for it in scope:
         for layer in layers:
@@ -556,6 +515,7 @@ def _run_native(
                 continue
             key = f"{it['id']}|L{layer:03d}"
             lines_of[key] = lines
+            item_of[key] = it
             calls.append(
                 Call(
                     key=key,
@@ -566,8 +526,10 @@ def _run_native(
             )
     spend = Spend()
     with Cache(args.out / "cells.jsonl") as cache:
-        results = run_calls(
+        results, retries = ask(
             calls,
+            item_of,
+            lines_of,
             schema=wp.SCHEMA,
             judge=args.judge,
             prompt_version=_mc_version(wp.PROMPT_VERSION),
@@ -595,7 +557,9 @@ def _run_native(
                 per[str(layer)] = {"pick": "empty", "credited": False}
                 continue
             key = f"{it['id']}|L{layer:03d}"
-            v = decide(results.get(key), it, lines_of[key])
+            v = decide(
+                results.get(key), it, lines_of[key], retried=key in retries, retry=retries.get(key)
+            )
             if v["pick"] is None:
                 n_unj += 1
             else:
@@ -627,7 +591,7 @@ def _run_native(
                 **raw_fields(raw_counts(it, item_cells) if item_cells else None),
             }
         )
-    extras = _extras(rows, verdicts, len(calls))
+    extras = _extras(rows, verdicts, len(calls) + len(retries))
     extras.update(layer_pick_columns(rows))
     result = pass_rate_result(
         name=NAME,
@@ -660,6 +624,7 @@ def _extras(
     n_raw = sum(majority.values())
     return {
         "n_calls": n_calls,
+        "n_retried": sum(1 for v in verdicts if v.get("retried")),
         "pick_counts": _counts(verdicts),
         "n_items_picked_true_bridge": n_tb,
         "true_bridge_rate": n_tb / len(decided) if decided else None,
@@ -709,8 +674,11 @@ def _run_summary(
             for i, c in col.cells.items()
             if i not in col.unsummarized and i not in col.empty
         ]
-        results = run_calls(
+        evidence = {f"{i}|summary": list(col.evidence.get(i, ())) for i in col.cells}
+        results, retries = ask(
             calls,
+            {f"{i}|summary": by_id[i] for i in col.cells},
+            evidence,
             schema=wp.SCHEMA,
             judge=args.judge,
             prompt_version=_mc_version(pv),
@@ -745,7 +713,10 @@ def _run_summary(
         elif i in col.empty:
             row.update({"pass": False, "pick": "empty"})
         else:
-            v = decide(results.get(f"{i}|summary"), it, list(col.evidence.get(i, ())))
+            key = f"{i}|summary"
+            v = decide(
+                results.get(key), it, evidence[key], retried=key in retries, retry=retries.get(key)
+            )
             if v["pick"] is None:
                 n_unjudged += 1
                 row["n_unjudged"] = 1
@@ -762,7 +733,7 @@ def _run_summary(
             row.update(col.row(i))
         row.update(raw_fields(raw.get(i)))
         rows.append(row)
-    extras = _extras(rows, verdicts, len(calls))
+    extras = _extras(rows, verdicts, len(calls) + len(retries))
     extras["summary"] = col.extras()
     result = pass_rate_result(
         name=NAME,

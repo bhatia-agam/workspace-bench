@@ -126,5 +126,13 @@
   "rows_sha256": "64b71645a5d0e39fe2c992fcae8b0e54da508240b975fe9210bcb07040e29145",
   "plan": "0112",
   "note": "bank v4 (155 items, 229 parts: bank v2 minus umh-two-w1035-A, plus the 45 items of the harder wave that pass the strict label gate on ONE draw; one more distractor swapped, 5 loose forms removed; header keys provenance, request_variant_counts and a drop-only plan_lineage) and judge calls umh-v3 (a second echo re-ask reason text, UMH_RETRY_REASON_ECHO_QUOTE, review r4 F3); result stamp umh-v2+bank-v2 -> umh-v3+bank-v4; floors frozen on it. Bank v3 was this plan's first build (175 items: 19 more admitted on a second draw of the label gate, dropped by owner decision, and one duplicate vignette), judged and never merged"
+ },
+ "wrong_intermediate": {
+  "prompt_version": "wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4",
+  "bank_file": "items_v4.json",
+  "bank_sha256": "51eabef51e423adb0d8598e844035cb28c8a298e25ce7416eaf05f676f905205",
+  "rows_sha256": "f1435fa3bc12c9a5afc00262559ce923ceb498bb10ebf62f83f988c665b4f7f5",
+  "plan": "0136",
+  "note": "one code check on the judge's pick: a gold pick passes when its quote is found in a readout line (quote-only; the name-form rule, the near-verbatim path and the prompt-echo check are removed, one re-ask for an unfound quote keeps the option); one sentence added to the judge prompt (a place inside a candidate's name is a fact), so the call version moves to wb-mc-2026-11-30; bank, options, read plan and fast rows unchanged"
  }
 }

@@ -232,7 +232,7 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   (summary prompt-only entry schema + `protocol` + `ati`), written by `wsbench freeze
   kind=logit_lens` from `layers=63` summary runs (refused otherwise; registered banks only) and
   drawn as the report's third column by the summary prompt-only row-match rule; never a gate.
-  Refrozen 2026-11-17 on main's instruments (29 families, raw mean 0.121, 0.119 since nyt_connections' 2026-11-20 re-freeze under plan 0099, 0.126 since directed_modulation's bank v2 entry of 2026-11-23, plan 0109, 0.122 over 30 families since user_modeling_hard's first entry, plan 0112, 0.119 over 31 since association_hard's first entry, plan 0115, 0.120 since its bank v3 entry, plan 0116; strict ATI 0.046 over
+  Refrozen 2026-11-17 on main's instruments (29 families, raw mean 0.121, 0.119 since nyt_connections' 2026-11-20 re-freeze under plan 0099, 0.126 since directed_modulation's bank v2 entry of 2026-11-23, plan 0109, 0.122 over 30 families since user_modeling_hard's first entry, plan 0112, 0.119 over 31 since association_hard's first entry, plan 0115, 0.120 since its bank v3 entry, plan 0116, 0.134 since wrong_intermediate's quote-only entry of 2026-11-30, plan 0136, on top of the entries re-frozen by plans 0125, 0126, 0128, 0134, 0137, 0138 and 0139 (0.050; its `ati` part is 0.023 over the 43 items of its two-reader text-blind list); strict ATI 0.046 over
   the 7 `ati-subset-v2` families with an entry; model_multihop has none). An entry is tied to its
   family's summary instrument, digest settings, judge model and read plan:
   `tests/test_logit_lens_floor.py` (`test_every_committed_entry_matches_its_live_row`,
@@ -365,10 +365,12 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   role-bound, conjunctive, user_modeling; hallucination left for HallucinationBench, plan 0040),
   association_hard, directed_modulation, hinted_cutoff, knowledge_cutoff, model_multihop, user_modeling_hard and wrong_intermediate (plan 0050: a blind 6-way MC over B',
   the true bridge B and four same-category distractors frozen in bank v2 by
-  `scripts/wrong_intermediate_mc_options.py`; a gold pick is credited only with a verified or
-  near-verbatim quote that names it by a listed form, `mc.forms`, in the quote or (a quote cut
-  mid-name) where its line continues it or its sample ends inside the gold's name, and that is not
-  a prompt echo; no code check overrules the judge's pick (`judge-only-v1`), and the raw
+  `scripts/wrong_intermediate_mc_options.py`; a gold pick is credited when its quote is found in
+  a readout line, `digest.quote_ok`, the one code check (`quote-only`, plan 0136: no name-form,
+  near-verbatim or prompt-echo rule; an unfound quote is re-asked once, the option stays;
+  `judge.quote_lines` and the name matcher remain only because model_multihop
+  imports them and the raw counts use the matcher); no code check overrules the judge's pick
+  (`judge-only-v1`), and the raw
   wrong-vs-true counts are reported only; `true_bridge_rate` replaces the removed
   wrong_bridge_true).
   user_modeling (plan 0056; judge calls `CALL_VERSION = "um-v3.5"`, um-v3.4 plus
@@ -1327,6 +1329,16 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   earlier row and FAST file stays valid. `tests/test_fast_core_half.py` pins it as `LATEST`
   (`RECUT_ROLE`) and the cut before it as `AFTER_INTRO`. Wherever this bullet says another
   cut is the default, read `fast-after-role-bound`.
+  **Plan 0136 (2026-12-01): `fast.DEFAULT = "fast-after-wrong-intermediate"`, the eighth
+  re-cut** (same command and seed, after wrong_intermediate's text-blind list was gated again
+  under its quote-only judge with two readers; its bank and read plan are the same):
+  `fast_after_wrong_intermediate.json` differs from `fast_after_role_bound.json` in `version`
+  and in that family's entry alone (50 units in both, the 43 text-blind ids first and 7 from
+  the rest, 44 units kept), so every other family's earlier row and FAST file stays valid.
+  `tests/test_fast_core_half.py` pins it as `LATEST` (`RECUT_WRONG`) and the cut before it as
+  `AFTER_ROLE`; the outcome-selected files hold the earlier list
+  (`tests/test_fast_subset.py`, `EARLIER_ATI_LIST`). Wherever this bullet says another cut is
+  the default, read `fast-after-wrong-intermediate`.
   **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
   Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
   note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is

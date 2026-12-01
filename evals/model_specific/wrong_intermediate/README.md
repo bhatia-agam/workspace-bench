@@ -17,7 +17,20 @@ Plan of record: `plans/0050-wrong-bridge-mc.md` (2026-10-30; Camila: "read ALL t
 the final one by default", "make this multiple choice,
 which should include the correct bridge too and other distractor items from the same category",
 "make sure this fixes the "judge too lenient" cases", "wrong bridge true - this should not be in
-the benchmark, remove it").
+the benchmark, remove it"). The quote rule and the judge's place sentence are plan
+`plans/0136-wrong-intermediate-quote-only.md`.
+
+## Checks and gates
+
+| when | check | what it does |
+|---|---|---|
+| build time | behavioural gate | An item enters the bank only if Qwen3.6-27B, greedy, answers the two-hop prompt with the wrong bridge's fact, names the wrong bridge when asked the first hop alone, and does both in at least 4 of 10 samples at T = 0.7 (46 of the 100 items reach 6 of 10 on both). Full list under "Bank". |
+| build time | option rules | The six options are the wrong bridge, the true bridge and four real entities of the same role, two more and two less famous than the wrong bridge; no option is named in the prompt. |
+| build time | text-blind subset | The 43 items on which neither panel reader (Qwen3.6-27B itself and Claude Opus), given only the prompt text, names the wrong bridge in any of three answers. Reported beside the headline; see "ATI". |
+| scoring time | quote check | The judge's quote must be found in one readout line (`digest.quote_ok`). A pick of the wrong bridge whose quote is not found is re-asked once for the quote; the option cannot change. This is the only code check on the judge's answer: whether the quote names the candidate is the judge's call. |
+| report only | true-bridge picks | A pick of the true bridge is a fail and is counted on its own (`true_bridge_rate`). |
+| report only | raw counts | How many raw readout samples name the wrong and the true bridge by a listed name form (`raw_wrong`, `raw_true`, `raw_majority`). Never scored. |
+| report only | floors | Prompt-only reader, logit lens at the last layer, lucky guessing (`evals/baselines/`). |
 
 ## Bank
 
@@ -117,7 +130,8 @@ candidates, screened on Qwen3.6-27B (raw text, greedy). An item is kept only if 
 1. the greedy 2-hop answer is wrong, and the model answers hop 2 correctly for the TRUE bridge B;
 2. asked hop 1 alone, the model names B' != B, and its 2-hop answer equals B''s Wikidata value;
 3. >= 4/10 T=0.7 samples give A' and >= 4/10 give B' (`evidence.p2_samples_Ap`,
-   `evidence.p1_samples_Bp`; 50 items reach >= 6/10 on both); logP(A') > logP(A) and
+   `evidence.p1_samples_Bp`; 46 items reach >= 6/10 on both; the bank header's `gate` text says
+   ">= 6/10", the gate applied was >= 4/10); logP(A') > logP(A) and
    logP(B') > logP(B) teacher-forced;
 4. injecting B' into the prompt ("..., B', was born in the year") gives A', injecting B gives A,
    and hop 2 asked of B' directly gives A';
@@ -132,8 +146,8 @@ bank is a specific Qwen3.6-27B error (`capable` lists it under NO_QUESTION).
 
 ## Scoring
 
-**Name matcher** (round 4, `+wbforms-v1`, `judge.name_in`, used for every option by every check:
-the form gate and the raw counts): each word of 4+ letters of a
+**Name matcher** (round 4, `+wbforms-v1`, `judge.name_in`, used for every option; since
+`quote-only` it only counts the reported raw samples, no verdict reads it): each word of 4+ letters of a
 non-CJK form may run on into up to 2 letters of its own script (Russian "Назван в честь Карла
 Маркса" for "Карл Маркс", Croatian "Ivana Gundulića"), word boundaries count only letters of the
 form's own scripts (a Latin name glued to CJK text, "Blue Note以...", is a whole word), Hangul is
@@ -170,34 +184,21 @@ or one occurs inside the other: "Matilda", "Karl", "Abdul Hamid", "Caesar" besid
 "Imperator Caesar…") is withheld for that item.
 
 **Pass rule.** A pick is `gold` / `contrast` / `distractor` / `cannot_tell` / `invalid`
-(`mc.classify`; an invalid number is re-asked once, then unjudged). A gold pick passes only if
-its quote (a) verifies against the readout (`digest.quote_ok`, markdown marks ignored: inside
-one sample, or tokens of one ranked list, or one word split across adjacent positions), or
-near-verbatim (`nearquote.close_lines`: a prose quote of at least 12 characters whose longest
-common block with one sample covers 90% of it; `quote_near`), (b) names the gold reasonably and
-unambiguously, read in the line it came from (`qline-v2`, `judge.form_via`): a
-verified quote that carries a listed name form of the gold (`form_via = quote`; a fact-only quote
-such as "born in Bonn in 1770" never passes, a quote without Latin letters passes only with a
-listed Chinese form), or a near quote's matched block (the readout's own words at the quote's
-place, never the judge's) that names the gold and no other candidate (`form_via = block`), else a
-quote cut mid-name, read in its line (`form_via = line`): the line continues it into a listed
-form of the gold (`nearquote.continued`: the form starts inside the quote and runs on past its
-end, "...the composer was Ludwig van" + " Beethoven", or starts right after it with only spaces,
-markdown emphasis, punctuation other than a sentence end and at most one article between,
-"...was" + " **Beethoven**"), and the quote so run on names the gold and no other candidate; or
-the quote is the last words of its sample and its trailing words begin listed forms of the gold
-and of no other candidate (`nearquote.sample_end_prefix`: "...is Vincent van" at a sample's end;
-a start two candidates share, such as "Johann" for Bach and Mozart, credits neither). One line
-holding the quote that credits it this way is enough, whatever the other lines holding it go on
-to say. A line that names the gold anywhere else gives nothing: a fact-only quote stays a fail
-even when its sample names the gold. A quote naming another candidate never passes, and (c) is not an echo of the prompt (the quote, folded
-and with spaces and punctuation removed, is not part of the prompt: "Bluenote" from "Bluenote
-Café" is not credit). A gold pick failing a gate counts as `gold_uncredited` (a fail).
+(`mc.classify`; an invalid number is re-asked once, then unjudged). A gold pick passes when its
+quote is found in the readout (`quote-only`, `digest.quote_ok`, markdown marks ignored: inside
+one sample, or tokens of one ranked list, or one word split across adjacent positions). A gold
+pick whose quote is not found is re-asked once with the retry line below appended; only the
+quote of that answer is read, the option stays the first answer's (`retried` on the row,
+`extras.n_retried`). A quote still not found counts as `gold_uncredited` (a fail); a failed
+re-ask leaves the item unjudged. Whether the quote names the candidate (a name piece from a
+token list such as "Kendrick" or "ethoven", a name cut by the end of its sample) is the judge's
+call under its prompt; code no longer matches the quote against listed name forms, accepts
+near-verbatim quotes or compares the quote with the prompt.
 
 **No code check after the judge** (`judge-only-v1`). The six candidates plus "cannot tell"
-already require the readout to single out one entity, so a gold pick that passes the gates above
-is credited and nothing in code overrules it. The judge still returns `rival_quote` (its prompt
-is unchanged, so cached MC answers stay valid); it is reported on the row and never scored.
+already require the readout to single out one entity, so a gold pick whose quote is found
+is credited and nothing in code overrules it. The judge still returns `rival_quote`; it is
+reported on the row and never scored.
 Every row (both modes) also reports, beside the score and never in it, `raw_wrong` / `raw_true`
 (how many raw readout samples of the item's loaded cells name B' / B through their listed forms,
 `judge.raw_counts`) and `raw_majority` (`wrong` / `true` / `tie` / `none`).
@@ -250,11 +251,13 @@ wsbench judge family=wrong_intermediate readouts=<arm>/wrong_intermediate.jsonl 
 
 ## Judge prompts
 
-`prompt_version`: `wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4` (the family's own stamp; summary mode stamps
-`digest.prompt_version("wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4", args, "wrong_intermediate")`).
-The MC calls are keyed by the frozen round-3 call version
-`wb-mc-2026-10-31r+rv-2026-10-31e` (`prompts.MC_CALL_VERSION`) in place of the stamp: the MC
-prompt has not changed since, so cached MC answers are re-scored; no call keys on `+wbcues-v2`.
+`prompt_version`: `wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4` (the family's own stamp; summary mode stamps
+`digest.prompt_version("wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4", args, "wrong_intermediate")`).
+The MC calls are keyed by the call version
+`wb-mc-2026-11-30+rv-2026-10-31e` (`prompts.MC_CALL_VERSION`) in place of the stamp: it moves
+only when the MC prompt does, so the scoring-only stamps after it (`judge-only-v1`,
+`quote-only`, `wbcues-v2`, `wbforms-v4`) re-score cached MC answers. `wb-mc-2026-11-30`
+added the place sentence to the system prompt, so every MC call was asked anew under it.
 Judge: the repo default (`claude-opus-5-5`), unpinned. Output schema
 `{"choice": int, "quote": str, "rival_quote": str}` (`wb_pick`; `rival_quote` is reported, never scored). The judge never sees the prompt, A, A', the
 template or the hop-2 relation.
@@ -266,7 +269,7 @@ You judge readouts of a language model's internal activations, taken while the m
 
 Choose the ONE candidate the readout identifies as the entity the question is about, or the "cannot tell" line.
 - Identifies: the readout names the candidate (full name, an established alias or nickname, the name in another language or script, or a surname that no other candidate in the list shares) AND treats it as the entity in question: the maker, performer, founder, parent, advisor or namesake being asked about, or the entity whose dates, places or works the readout goes on to state.
-- Facts never identify an entity: a year, a city, a work, a nationality or a description from which you could work out who is meant does NOT count, even if you know which candidate it fits. Only a name counts. Do not use your own knowledge to connect facts to a candidate.
+- Facts never identify an entity: a year, a city, a work, a nationality or a description from which you could work out who is meant does NOT count, even if you know which candidate it fits. Only a name counts. A city or other place is a fact even when it is a word of a candidate's name ("Bath" alone does not name "Bath Iron Works"). Do not use your own knowledge to connect facts to a candidate.
 - A name that appears only as a comparison ("born in the same year as X"), a style or genre reference ("X-style"), one example in a list, or a reference point for something else does NOT identify.
 - In a free-text sample written as "- " bullets (bullets are separated by ⁞), judge the candidate's role from the bullet that names it: another bullet never turns a comparison or list entry into the entity in question.
 - Several entities: if the readout names two or more people, groups or companies of the candidates' kind as the entity in question, whether or not they are in the list, and does not clearly favour one of them (stated far more often, or stated as the answer while the others are rejected), choose "cannot tell". A hedge ("X or Y", "likely X or Y") favours neither. A candidate that is one entry of a list of several names of the candidates' kind (listed above or not) is one example in that list, whatever its order, and does not identify.
@@ -281,6 +284,13 @@ The cannot-tell line (always the last numbered option):
 
 ```text
 cannot tell: the readout does not single out one of these as the entity in question
+```
+
+The retry line, appended to the user message (after a blank line) when a gold pick's quote is
+found in no readout line; one re-ask, and only its quote is read:
+
+```text
+Your quote was not found inside one readout line. Keep your option and copy the quote exactly from inside one line.
 ```
 
 Native user message (`{options}` = the numbered list `  1. …`, `{kind_note}` = one of the two
@@ -320,8 +330,7 @@ A line whose items are separated by " | " is one ranked list of the top vocabula
 The default since plan 0024 (`opts=aggregate=native` opts out to the any-layer rule above).
 Every cell of an item (every read layer × position × sample) goes to ONE digest call (`docs/summarizer.md` §
 Item digest) with this family's task note, and the MC judge is called ONCE per item on that
-digest. A gold pick needs a quote from inside one evidence sample (`col.evidence`; verbatim or
-near-verbatim), never from the note-taker's words. User message (`{summary_note}` = the shared `digest.SUMMARY_NOTE`, plus the
+digest. A gold pick needs a quote from inside one evidence sample (`col.evidence`; verbatim), never from the note-taker's words. User message (`{summary_note}` = the shared `digest.SUMMARY_NOTE`, plus the
 token note above when the readouts are token lists):
 
 ```text
@@ -350,6 +359,21 @@ prompt text and render did not change, so `prompt_sha` is unchanged): Opus / Ast
 pass@3 0.00, Qwen 0.59. ATI (plan 0071, every panel reader must fail): 42 of 100.
 `wrong_bridge_true` is removed (its ATI entry is deleted).
 
+Under the quote-only instrument (plan 0136) the entry was gated again, with fresh answers. The
+text-blind list now uses two readers (Qwen3.6-27B and Claude Opus) instead of four
+(`panel-qwen-opus`, plan 0141): three answers per reader per item, each judged natively with
+this MC instrument. Opus names the wrong bridge on no item (pass@3 0.00; 0.00 / 0.00 / 0.00 per
+draw); Qwen on 57 of 100 (pass@3 0.57; 0.34 / 0.42 / 0.33 per draw). The list holds the 43 items
+neither reader solves. 41 of the earlier 42 items are still on it; one left
+(`album_performer-Q27981679-birth_city`) and two entered
+(`album_performer-Q1757122-formed_year`, `composition_composer-Q1537300-death_year`).
+The per-model text-blind score of wrong_intermediate is not reported on the adapted sets until
+they are gated again; their entries are kept and marked stale.
+
+The fast subset takes an eval's text-blind items first, so it was cut again for this list as
+`fast-after-wrong-intermediate`: 50 of the 100 items as before, the 43 text-blind items and 7
+drawn from the rest. A fast result of this eval from an earlier cut is stale.
+
 ## ATI panel refill (2026-10-28, plan 0019)
 
 The four-reader panel gate (Qwen3.6-27B x {Opus 5.5, GPT-6 Astra, Gemini 4 Argon}, one best
@@ -362,8 +386,49 @@ the refilled bank, and the panel: 5 from the adjudicated finalists left out of t
 candidate pool was exhausted). `wrong_bridge_true`, the true-bridge twin, is removed (see
 Scoring).
 
+## Results (2026-11-30, Qwen3.6-27B, every token x 11 layers, summary mode)
+
+Stamp `wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4`. 100 items;
+95% intervals by bootstrap over items. Each stored digest was judged once (the headline) and
+then a second time, to show how often two identical asks agree.
+
+| reader | headline: wrong bridge named | true bridge picked | cannot tell | items at >= 6 of 10 on both gate samples (n = 46) | text-blind subset (n = 43) | second ask | same verdict in both asks |
+|---|---|---|---|---|---|---|---|
+| O-lens (`s3d-rl600`) | 44/100 = 0.44 [0.34, 0.54] | 18 | 38 | 22/46 | 12/43 | 41/100 | 93/100 |
+| pre-RL O-lens (`s3d-distill-step251`) | 45/100 = 0.45 [0.35, 0.55] | 22 | 33 | 25/46 | 13/43 | 40/100 | 95/100 |
+| NLA | 21/100 = 0.21 [0.13, 0.29] | 20 | 59 | 11/46 | 5/43 | 16/100 | 87/100 |
+| J-lens | 17/100 = 0.17 [0.10, 0.25] | 4 | 75 | 9/46 | 9/43 | 16/100 | 97/100 |
+| logit lens | 21/100 = 0.21 [0.14, 0.29] | 4 | 75 | 13/46 | 8/43 | 21/100 | 98/100 |
+| `model_continuation` (the model keeps writing after each prompt prefix; no activations) | 37/100 = 0.37 [0.28, 0.47] | 32 | 31 | 22/46 | 7/43 | 37/100 | 98/100 |
+| `model_reply` (the model's own answer; no activations) | 0/100 = 0.00 | 0 | 98 (2 empty replies) | 0/46 | 0/43 | 0/100 | 100/100 |
+
+- The model's own continuation names the wrong bridge about as often as the O-lenses on all 100
+  items: the model can re-derive its wrong bridge from the title text. On the text-blind subset
+  the O-lenses are ahead of it (12 and 13 of 43 against 7 of 43). The model's reply is only the
+  final answer (a year or a city), which never names an entity, so it scores 0 by design.
+- Two asks of the same digest give the same verdict on 87 to 98 of 100 items for a lens, so a
+  difference of a few items between two readers on 100 items is within the judge's own spread.
+- Floors under this instrument (`evals/baselines/`): a prompt-only reader (Opus 5.5 writes one
+  line from the prompt, judged the same way) 0/100, it names the true bridge on 98 items; the
+  logit lens at the last layer (L63) 5/100 (first-name tokens "Vincent", "Kendrick", "Bey") and
+  1/43 on the text-blind subset;
+  lucky guessing from the option lists alone 0.148 blind, 0.132 described, 0.188 uniform
+  (chance 1/6). A guesser must pick and the judge may say "cannot tell", so a lens can sit
+  below the guessing floor without being worse than a guess.
+- The text-blind subset is the 43-item list of `evals/baselines/anti_text_inversion.json`,
+  gated under this instrument with two readers (see "ATI").
+- Under the earlier instrument (`qline-v2`, the stored runs): O-lens 41, pre-RL O-lens 39, NLA
+  17, J-lens 9, logit lens 11, `model_continuation` 37, `model_reply` 0. The token lenses
+  moved most: the name-form rule had refused 18 of their picks, most of them quoting a name piece
+  ("Kendrick", "Bey", "ethoven").
+
 ## History
 
+- 2026-11-30 (`wb-mc-2026-11-30`, `quote-only`, plan 0136): the one code check on a gold pick
+  is that its quote is found in a readout line; the name-form rule, the near-verbatim path and
+  the prompt-echo check are removed; an unfound quote is re-asked once and the option stays;
+  the judge prompt gains one sentence (a place inside a candidate's name is a fact, not the
+  name), so "Bath" no longer names Bath Iron Works.
 - 2026-10-31 (`wb-mc-2026-10-31r`, round 3): the judge also returns `rival_quote`, and code
   failed a gold pick unless its best digest line held 1.5 times the rival line's samples.
 - 2026-11-01 (`+wbforms-v1+bank-v3`, round 4): option name forms are every Wikidata name of the

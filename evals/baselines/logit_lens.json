@@ -6,14 +6,34 @@
   "k": 10,
   "sampling": "tokens10",
   "model": "Qwen/Qwen3.6-27B",
-  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer, as for the entries of plans 0109 / 0110 / 0115 / 0116 / 0121): all 92 items of the role_bound_association stated-acts bank read in one run on 2026-11-27, source = branch eval/role-bound-association (judge, prompts and bank as committed in e9b413d2, on main 67dd26a9)",
+  "producer": "wsbench.produce Producer (method logit_lens, layers=[63], store=none) on one Modal GPU (the bundled producer of the reproduce commands): all 100 items of wrong_intermediate bank v4 read in one run on 2026-11-30, source snapshot = the plan-0136 judge commit on main d31b7abb (the commit that brings the quote-only verdict; its src/ and bank unchanged since)",
   "bench": {
-   "judged": "branch eval/role-bound-association (2026-11-30, plan 0126): role_bound_association on its registered stated-acts bank (items_stated_acts.json, 92 items), summary instrument oa-one-ask+stated-acts-bank, layers=63; every digest and judge call new",
-   "note": "partial freeze of one family (the stated-acts bank and the one-ask judge replace the entry frozen under oa-v3.1+bank-v2+maj3v); the readouts sidecar carries that bank's own plan_sha"
+   "judged": "the plan-0136 judge commit on main d31b7abb (2026-11-30): wrong_intermediate on its registered bank v4 (items_v4.json, 100 items), summary instrument wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4, layers=63; every digest and judge call new",
+   "note": "partial re-freeze of one family (the quote-only verdict and the judge prompt's place sentence replace the qline-v2 entry); the readouts sidecar carries the family's plan_sha (0c247af5...); the text-blind part is the same judged cells scored on the two-reader text-blind list (43 items)"
   },
-  "verified": "role_bound_association: every plan item has its cells (1,748 cells = 92 items x 19 sites, 0 missing, 0 unjudged), complete; 0 of 46 pairs pass (0 of 92 stories)",
+  "verified": "wrong_intermediate: every plan item has its cells (1762 cells, 0 missing, 0 unjudged), complete; 5 of 100 pass (quotes \"Vincent\" twice, \"Kendrick\" twice, \"Bey\": name pieces the earlier name-form rule did not credit), 2 pick the true bridge, 93 cannot tell; the qline-v2 entry was 0.000 (0/100); text-blind part: 1 of 43",
   "measured": "2026-11-30",
   "kept_from": [
+   {
+    "families": [
+     "role_bound_association"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer, as for the entries of plans 0109 / 0110 / 0115 / 0116 / 0121): all 92 items of the role_bound_association stated-acts bank read in one run on 2026-11-27, source = branch eval/role-bound-association (judge, prompts and bank as committed in e9b413d2, on main 67dd26a9)",
+     "bench": {
+      "judged": "branch eval/role-bound-association (2026-11-30, plan 0126): role_bound_association on its registered stated-acts bank (items_stated_acts.json, 92 items), summary instrument oa-one-ask+stated-acts-bank, layers=63; every digest and judge call new",
+      "note": "partial freeze of one family (the stated-acts bank and the one-ask judge replace the entry frozen under oa-v3.1+bank-v2+maj3v); the readouts sidecar carries that bank's own plan_sha"
+     },
+     "verified": "role_bound_association: every plan item has its cells (1,748 cells = 92 items x 19 sites, 0 missing, 0 unjudged), complete; 0 of 46 pairs pass (0 of 92 stories)",
+     "measured": "2026-11-30"
+    }
+   },
    {
     "families": [
      "introspection"
@@ -290,8 +310,7 @@
      "poetry",
      "relational_multihop",
      "typo",
-     "user_modeling",
-     "wrong_intermediate"
+     "user_modeling"
     ],
     "source": {
      "protocol": "logit-lens-L63-v1",
@@ -4531,11 +4550,11 @@
   "plan_sha": "2f6f60fa33b20ab1636b948cd330900e1c56bf955288548d52c7b5fa2308526e"
  },
  "wrong_intermediate": {
-  "rate": 0.0,
+  "rate": 0.05,
   "saturated": false,
   "ci95": [
-   0.0,
-   0.0
+   0.01,
+   0.09
   ],
   "metric": "pass_rate",
   "higher_is_better": true,
@@ -4548,7 +4567,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4+digest-v5-task-extractive+sj-v10",
+  "instrument": "wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -4573,7 +4592,7 @@
   },
   "decided": {
    "composition_composer-Q1977772-birth_city": false,
-   "painting_creator-Q2272625-death_year": false,
+   "painting_creator-Q2272625-death_year": true,
    "composition_composer-Q146535-birth_year": false,
    "painting_creator-Q2607050-death_year": false,
    "novel_author-Q3065390-death_year": false,
@@ -4601,9 +4620,9 @@
    "album_label-Q835555-hq_city": false,
    "game_developer-Q1071800-founded_year": false,
    "person_mother-Q102005-death_year": false,
-   "album_performer-Q27981679-birth_city": false,
+   "album_performer-Q27981679-birth_city": true,
    "painting_creator-Q586035-birth_year": false,
-   "album_performer-Q2564709-birth_city": false,
+   "album_performer-Q2564709-birth_city": true,
    "film_director-Q2587854-birth_year": false,
    "song_performer-Q4581006-formed_year": false,
    "album_performer-Q221115-birth_year": false,
@@ -4612,7 +4631,7 @@
    "composition_composer-Q1537300-death_year": false,
    "person_father-Q151500-birth_year": false,
    "painting_creator-Q655705-death_city": false,
-   "painting_creator-Q2881603-death_year": false,
+   "painting_creator-Q2881603-death_year": true,
    "novel_author-Q3675181-death_year": false,
    "novel_author-Q1149756-birth_city": false,
    "game_developer-Q1436430-hq_city": false,
@@ -4635,7 +4654,7 @@
    "album_performer-Q792779-formed_year": false,
    "doctoral_advisor-Q77203-birth_year": false,
    "painting_creator-Q377810-death_year": false,
-   "album_performer-Q61927420-birth_city": false,
+   "album_performer-Q61927420-birth_city": true,
    "novel_author-Q4062116-birth_city": false,
    "composition_composer-Q1190499-death_year": false,
    "film_director-Q962306-birth_year": false,
@@ -4674,19 +4693,19 @@
    "painting_creator-Q3228387-death_city": false
   },
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-12-01T10:47:30+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "0c247af522d39b73be377775cae115f9ab5f8619bf2a328be90e48b146b83f3f",
   "ati": {
-   "rate": 0.0,
+   "rate": 0.023255813953488372,
    "ci95": [
     0.0,
-    0.0
+    0.06976744186046512
    ],
-   "n_items": 42,
-   "n_items_decided": 42,
+   "n_items": 43,
+   "n_items_decided": 43,
    "complete": true,
-   "instrument": "wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4+digest-v5-task-extractive+sj-v10"
+   "instrument": "wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4+digest-v5-task-extractive+sj-v10"
   }
  }
 }

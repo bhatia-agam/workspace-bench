@@ -13,7 +13,7 @@ from wsbench.results import ATI_MACRO_EXCEPTIONS, FamilyResult, macro, markdown_
 STRICT_ATI_IDS = {
     "introspection": 125,
     "moral_rationale": 56,
-    "wrong_intermediate": 42,
+    "wrong_intermediate": 43,
     "knowledge_cutoff": 39,
     "conjunctive_association": 26,
     "model_specific_directed_modulation": 25,

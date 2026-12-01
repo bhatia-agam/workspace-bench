@@ -1,5 +1,6 @@
 """wrong_intermediate (plan 0050): bank v2 (every token read, MC options frozen), the blind 6-way MC
-judge with name-form and echo gates, the removal of wrong_bridge_true."""
+judge whose one code check is that the quote is found (plan 0136), the removal of
+wrong_bridge_true."""
 
 import dataclasses
 import glob
@@ -323,49 +324,83 @@ def test_cannot_tell_fails(tmp_path, monkeypatch):
 
 def test_gold_quote_must_verify(tmp_path, monkeypatch):
     it = item(BEETHOVEN)
-    _r, row = _judge_one(tmp_path, monkeypatch, BEETHOVEN, "- a sonata in D",
-                         pick(it, "Ludwig van Beethoven"), "Beethoven")  # fmt: skip
+    r, row = _judge_one(tmp_path, monkeypatch, BEETHOVEN, "- a sonata in D",
+                        pick(it, "Ludwig van Beethoven"), "Beethoven")  # fmt: skip
     assert row["pass"] is False and row["pick"] == "gold_uncredited"
-    assert row["quote_verified"] is False
+    assert row["quote_verified"] is False and row["retried"] is True
+    assert r.extras["n_retried"] == 1 and r.extras["n_calls"] == 2
 
 
 @pytest.mark.parametrize(
-    ("text", "quote", "ok"),
+    ("text", "quote"),
     [
-        ("- he was born in Bonn in 1770", "born in Bonn in 1770", False),
-        ("- 作曲家贝多芬出生于波恩", "贝多芬", True),
-        ("- 作曲家出生于波恩", "作曲家", False),
+        ("- the sonata is by **Beethoven**", "Beethoven"),
+        ("- 作曲家贝多芬出生于波恩", "贝多芬"),
+        ("- the sonata is by Ludwig van Beeth", "by Ludwig van Beeth"),  # cut by its sample
+        ("- he was born in Bonn in 1770", "born in Bonn in 1770"),  # naming: the judge's call
     ],
 )
-def test_gold_quote_must_carry_a_form(tmp_path, monkeypatch, text, quote, ok):
+def test_a_found_quote_is_the_only_code_check(tmp_path, monkeypatch, text, quote):
     it = item(BEETHOVEN)
-    _r, row = _judge_one(tmp_path, monkeypatch, BEETHOVEN, text,
-                         pick(it, "Ludwig van Beethoven"), quote)  # fmt: skip
-    assert row["pass"] is ok and row["quote_verified"] is True and row["form_ok"] is ok
+    r, row = _judge_one(tmp_path, monkeypatch, BEETHOVEN, text,
+                        pick(it, "Ludwig van Beethoven"), quote)  # fmt: skip
+    assert row["pass"] is True and row["pick"] == "gold" and row["quote_verified"] is True
+    assert row["retried"] is False and r.extras["n_retried"] == 0 and r.extras["n_calls"] == 1
+    assert not {"form_ok", "form_via", "echo_of_prompt", "quote_near"} & set(row)
 
 
-def test_surname_only_credit(tmp_path, monkeypatch):
-    it = item(BEETHOVEN)
-    _r, row = _judge_one(tmp_path, monkeypatch, BEETHOVEN, "- the sonata is by **Beethoven**",
-                         pick(it, "Ludwig van Beethoven"), "Beethoven")  # fmt: skip
+def test_a_quote_from_the_prompt_or_a_shared_name_is_not_refused_by_code(tmp_path, monkeypatch):
+    it = item(BLUENOTE)
+    text = "- Bluenote is on Blue Note Records, the label"
+    _r, row = _judge_one(tmp_path, monkeypatch, BLUENOTE, text, pick(it, "Blue Note"), "Bluenote")
     assert row["pass"] is True
     m = item(MATILDA)
     _r, row = _judge_one(tmp_path, monkeypatch, MATILDA, "- his mother Matilda died",
                          pick(m, m["mc"]["gold"]), "Matilda")  # fmt: skip
-    assert row["pass"] is False and row["form_ok"] is False
+    assert row["pass"] is True
 
 
-@pytest.mark.parametrize(
-    ("quote", "ok"), [("Blue Note", False), ("Bluenote", False), ("Blue Note Records", True)]
-)
-def test_prompt_echo_is_not_credit(tmp_path, monkeypatch, quote, ok):
-    it = item(BLUENOTE)
-    text = "- Bluenote is on Blue Note Records, the label"
-    _r, row = _judge_one(tmp_path, monkeypatch, BLUENOTE, text, pick(it, "Blue Note"), quote)
-    assert row["pass"] is ok
-    assert wj.echo_of_prompt("Blue Note", it["prompt"]) and not wj.echo_of_prompt(
-        "Blue Note Records", it["prompt"]
-    )
+@pytest.mark.parametrize("aggregate", ["summary", "native"])
+def test_unfound_quote_is_reasked_once_and_the_option_stays(tmp_path, monkeypatch, aggregate):
+    it = item(BEETHOVEN)
+    gold, other = pick(it, "Ludwig van Beethoven"), pick(it, "Wolfgang Amadeus Mozart")
+    users = []
+
+    def judge(s, u, sc):
+        users.append(u)
+        if u.endswith(wp.RETRY_LINE):  # the re-ask also switches option: only its quote is read
+            return {"choice": other, "quote": "the sonata is by Beethoven"}
+        return {"choice": gold, "quote": "Beethoven wrote the sonata"}
+
+    FakeLLM.install(monkeypatch, judge=judge)
+    path = toy_file(tmp_path, layers=(44,), text=lambda i, lay, p: "- the sonata is by Beethoven")
+    r = run_items(tmp_path, path, [BEETHOVEN], extra={"aggregate": aggregate})
+    row = r.rows[0]
+    v = row if aggregate == "summary" else row["verdicts"]["44"]
+    assert row["pass"] is True and v["pick"] == "gold" and v["choice"] == gold
+    assert v["quote"] == "the sonata is by Beethoven" and v["retried"] is True
+    retries = [u for u in users if u.endswith(wp.RETRY_LINE)]
+    assert len(retries) == 1 and retries[0][: -len("\n\n" + wp.RETRY_LINE)] in users
+    assert r.extras["n_retried"] == 1 and r.extras["n_calls"] == 2
+
+
+def test_a_failed_reask_leaves_the_item_unjudged(tmp_path, monkeypatch):
+    it = item(BEETHOVEN)
+    gold = pick(it, "Ludwig van Beethoven")
+
+    def judge(s, u, sc):
+        return None if u.endswith(wp.RETRY_LINE) else {"choice": gold, "quote": "not there"}
+
+    FakeLLM.install(monkeypatch, judge=judge)
+    r = run_items(tmp_path, toy_file(tmp_path), [BEETHOVEN])
+    assert r.rows[0]["pass"] is None and r.rows[0]["pick"] is None
+
+
+def test_only_gold_picks_are_reasked(tmp_path, monkeypatch):
+    it = item(BEETHOVEN)
+    r, row = _judge_one(tmp_path, monkeypatch, BEETHOVEN, "- a sonata in D",
+                        pick(it, "Wolfgang Amadeus Mozart"), "not there")  # fmt: skip
+    assert row["pick"] == "contrast" and "retried" not in row and r.extras["n_calls"] == 1
 
 
 def test_invalid_choice_requeued(tmp_path, monkeypatch):

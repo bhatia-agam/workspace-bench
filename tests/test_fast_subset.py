@@ -96,10 +96,13 @@ AFTER_CHAIN = "fast-after-chain-intermediates"
 AFTER_ARITH = "fast-after-arithmetic-intermediates"
 # plan 0137: the cut before it re-cut for introspection's exact-concept bank
 AFTER_INTRO = "fast-after-introspection"
-# plan 0126: the default, the cut before it re-cut for role_bound_association's stated-acts bank
-LATEST = "fast-after-role-bound"
+# plan 0126: the cut before it re-cut for role_bound_association's stated-acts bank
+AFTER_ROLE = "fast-after-role-bound"
+# plan 0136: the default, the cut before it re-cut after wrong_intermediate's text-blind list
+# was gated again (the same bank)
+LATEST = "fast-after-wrong-intermediate"
 # tests/test_fast_core_half.py
-CORE_HALF = {V4, V5, V6, AFTER_BUGGY, AFTER_CHAIN, AFTER_ARITH, AFTER_INTRO, LATEST}
+CORE_HALF = {V4, V5, V6, AFTER_BUGGY, AFTER_CHAIN, AFTER_ARITH, AFTER_INTRO, AFTER_ROLE, LATEST}
 VS = "fast-safety-v2"  # plan 0095: `--fast-safety` (retired by plan 0104; the file stays)
 OUTCOME_SELECTED = (V1, V2, VS1, V3, VS)  # the frozen predecessors this file is about
 FAMILIES_V1 = sorted(fast.subset(V1))  # 24
@@ -146,6 +149,12 @@ NOT_REFROZEN[AM] = (V1, VS1, VS)
 SUPERSEDED = sorted(
     (v, f) for table in (REFROZEN, NOT_REFROZEN) for f, versions in table.items() for v in versions
 )
+# Plan 0136: wrong_intermediate's text-blind list was gated again under its quote-only judge (43
+# ids; one of the earlier 42 left, two entered). Its bank did not move, so its entries in the
+# outcome-selected files still load and plan; they hold the EARLIER list whole, not this one.
+# The default cut holds the current list (tests/test_fast_core_half.py).
+WI = "wrong_intermediate"
+EARLIER_ATI_LIST = {WI: (V1, V3, VS)}
 # the families a version still serves on their registered bank
 LIVE_V3 = [f for f in FAMILIES_V3 if (V3, f) not in SUPERSEDED]  # 17
 LIVE_VS = [f for f in FAMILIES_V1 if (VS, f) not in SUPERSEDED]  # 18
@@ -334,6 +343,8 @@ def test_freeze_family_is_registered_in_the_macro_and_on_its_bank(version, fam, 
 def test_freeze_contains_the_strict_ati_subset_whole(fam):
     if (V3, fam) in SUPERSEDED:  # NOT_REFROZEN: the entry records an earlier bank's ids
         pytest.skip(f"{fam}: its fast-v3 entry is a record of an earlier bank")
+    if V3 in EARLIER_ATI_LIST.get(fam, ()):
+        pytest.skip(f"{fam}: its fast-v3 entry holds the text-blind list before it was gated again")
     ati = ti.subset_entry(fam, ti.FROZEN)["ids"]
     e = fast.subset()[fam]
     assert ati and set(ati) <= set(e["units"]["all"]) and set(ati) <= set(e["read_ids"])
@@ -1418,6 +1429,7 @@ def test_subset_versions(monkeypatch):
         AFTER_CHAIN: "0101",
         AFTER_ARITH: "0101",
         AFTER_INTRO: "0101",
+        AFTER_ROLE: "0101",
         LATEST: "0101",
     }
     assert not hasattr(fast, "PATH")
@@ -1446,6 +1458,11 @@ def test_every_version_contains_the_strict_ati_subset_whole(version, fam):
         pytest.skip(f"{fam}: its {version} entry is a record of an earlier bank")
     ati = ti.subset_entry(fam, ti.FROZEN)["ids"]
     e = fast.subset(version)[fam]
+    if version in EARLIER_ATI_LIST.get(fam, ()):
+        # the earlier list whole: every id of the current list but the ones that entered since
+        missing = set(ati) - set(e["units"]["all"])
+        assert 0 < len(missing) <= 2 and set(ati) - missing <= set(e["read_ids"])
+        return
     assert ati and set(ati) <= set(e["units"]["all"]) and set(ati) <= set(e["read_ids"])
 
 

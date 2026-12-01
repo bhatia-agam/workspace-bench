@@ -160,7 +160,7 @@ token lenses give their top 10 tokens (`tokens10`).
   and no other option's name (`nearquote.sample_end_prefix`; "the A" for Angara and Aldan credits
   neither). One such line is enough; a line that names the gold anywhere else gives nothing (a
   fact-only quote).
-  This is the `qline-v2` quote rule shared with basic_readout_st, multihop_st and wrong_intermediate.
+  This is the `qline-v2` quote rule shared with basic_readout_st and multihop_st.
   Otherwise the pick is `unverified` or `name_miss` (listed in `extras.name_misses`), never
   credited. A name the summarizer or the judge supplied from world knowledge cannot pass: it is
   not in any readout line.

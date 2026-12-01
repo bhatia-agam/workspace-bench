@@ -482,9 +482,9 @@ def _fast_row(version: str | None):
 
 
 def test_a_run_of_the_previous_fast_cut_says_which_families_it_lacks():
-    """Plan 0114: a fast-v5 run, its 11 rows that the default subset holds unchanged (buggy_code,
-    chain_intermediates, arithmetic_intermediates, introspection and role_bound_association were
-    re-drawn, plans 0125, 0138, 0139, 0137 and 0126),
+    """Plan 0114: a fast-v5 run, its 10 rows that the default subset holds unchanged (buggy_code,
+    chain_intermediates, arithmetic_intermediates, introspection, role_bound_association and
+    wrong_intermediate were re-drawn, plans 0125, 0138, 0139, 0137, 0126 and 0136),
     is shown under the default `fast` subset (every row is compatible with the default), so its
     set note names the two families of the default it has no row for; its subset, its rows'
     membership and a default run's note do not change."""
@@ -496,10 +496,11 @@ def test_a_run_of_the_previous_fast_cut_says_which_families_it_lacks():
         "arithmetic_intermediates",
         "introspection",
         "role_bound_association",
+        "wrong_intermediate",
     }
     kept = sorted(set(fast.subset("fast-v5")) - recut)
     default = fast.DEFAULT
-    assert len(kept) == 11 and default == "fast-after-role-bound"
+    assert len(kept) == 10 and default == "fast-after-wrong-intermediate"
     old = {fam: _fast_row("fast-v5") for fam in kept}
     assert wsb.fast_subset_of(old) == "fast"
     assert wsb.stamp_note(old) == (

@@ -5,7 +5,7 @@ recorded seed, plus the whole strict ATI subset (``ati-subset-v2``), which is ne
     uv run python scripts/fast_cut_core_half.py --version <version> --seed 20261121
     uv run python scripts/fast_cut_core_half.py --version <version> --seed 20261121 --check
 
-(today ``<version>`` is ``fast-after-role-bound``.)
+(today ``<version>`` is ``fast-after-wrong-intermediate``.)
 
 Deterministic (two runs are byte-identical): units, strata and read ids come from the
 registered banks and read plans alone. The read plans of nyt_connections and of
@@ -23,7 +23,8 @@ plan 0125: fast-v6 -> fast-after-buggy-code after buggy_code's paired bank; plan
 fast-after-chain-intermediates after chain_intermediates' habit-free bank; plan 0139: that ->
 fast-after-arithmetic-intermediates after arithmetic_intermediates' gated bank; plan 0137: that
 -> fast-after-introspection after introspection's exact-concept bank; plan 0126: that ->
-fast-after-role-bound after role_bound_association's stated-acts bank);
+fast-after-role-bound after role_bound_association's stated-acts bank; plan 0136: that ->
+fast-after-wrong-intermediate after wrong_intermediate's text-blind list was gated again);
 ``evals/fast/README.md`` ("Re-cutting") says what moves.
 
 The draw, per family (``draw``): ``random.Random(f"{seed}|{registry.frozen_name(f)}")`` over

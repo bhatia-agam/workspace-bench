@@ -80,13 +80,20 @@ PROMPT_CONSTANTS = (
     "BANK_TAG", "BLOCK", "CANNOT", "FORMS_VERSION", "KIND_NOTE_PROSE", "KIND_NOTE_TOKENS",
     "RIVAL_RULE", "SYSTEM", "TASK_NOTE", "USER", "USER_SUMMARY", "WB_MC_SEED",
 )  # fmt: skip
-# the MC calls' fingerprint version before the rename (the cache key of every MC answer)
-PRE_MC_CALL_VERSION = "wb-mc-2026-10-31r+rv-2026-10-31e"
+# plan 0136 (after the rename) added this one sentence to SYSTEM and moved the MC call key from
+# wb-mc-2026-10-31r to wb-mc-2026-11-30; the pre-rename bytes are compared with it taken out
+PLAN_0136_SENTENCE = (
+    "A city or other place is a fact even when it is a word of a candidate's name "
+    '("Bath" alone does not name "Bath Iron Works"). '
+)
 
 
 def test_instrument_and_prompt_bytes_unchanged_by_the_rename():
-    assert wj._mc_version(wp.PROMPT_VERSION) == PRE_MC_CALL_VERSION
-    blob = "\x00".join(f"{k}={getattr(wp, k)}" for k in sorted(PROMPT_CONSTANTS))
+    assert wj._mc_version(wp.PROMPT_VERSION) == "wb-mc-2026-11-30+rv-2026-10-31e"
+    assert wp.SYSTEM.count(PLAN_0136_SENTENCE) == 1
+    consts = {k: getattr(wp, k) for k in PROMPT_CONSTANTS}
+    consts["SYSTEM"] = wp.SYSTEM.replace(PLAN_0136_SENTENCE, "")
+    blob = "\x00".join(f"{k}={consts[k]}" for k in sorted(PROMPT_CONSTANTS))
     assert hashlib.sha256(blob.encode()).hexdigest() == PRE_PROMPTS_SHA
 
 

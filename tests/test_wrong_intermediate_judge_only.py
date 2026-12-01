@@ -54,10 +54,33 @@ def test_sub_pop_far_ahead_of_its_contrast_passes():
     assert v["pick"] == "gold" and v["credited"]
 
 
-def test_the_quote_gates_still_come_first():
+def test_a_quote_that_is_not_in_the_readout_is_not_credited():
     it = _item(ADELE)
-    v = wb.decide(_res(it, "Adele sang it"), it, [digest.Line("Sam Smith sang it")])
+    lines = [digest.Line("Sam Smith sang it")]
+    assert wb.needs_retry(_res(it, "Adele sang it"), it, lines)
+    v = wb.decide(_res(it, "Adele sang it"), it, lines)
     assert v["pick"] == "gold_uncredited" and not v["credited"]
+    # the re-ask's quote is read, its option is not
+    again = {"choice": wb.positions(it)[1], "quote": "Sam Smith sang it", "rival_quote": ""}
+    v = wb.decide(_res(it, "Adele sang it"), it, lines, retried=True, retry=again)
+    assert v["pick"] == "gold" and v["credited"] and v["choice"] == wb.positions(it)[0]
+    assert wb.decide(_res(it, "x"), it, lines, retried=True, retry=None)["pick"] is None
+
+
+def test_the_name_form_and_echo_checks_are_gone():
+    # plan 0136: whether the quote names the candidate is the judge's call
+    for name in ("form_via", "near_block", "_names_window"):
+        assert not hasattr(wb, name), name
+    it = _item(ADELE)
+    for quote in ("Ade", "born in 1988", "So the singer here is Adele, born"):
+        line = f"x {quote} y"
+        v = wb.decide(_res(it, quote), it, [digest.Line(line)])
+        assert v["pick"] == "gold" and set(v) == {
+            "choice", "quote", "credited", "rival_quote", "pick", "quote_verified", "retried"
+        }  # fmt: skip
+    # a quote one word off is not found (no near-verbatim path)
+    v = wb.decide(_res(it, "So the singer is Adele"), it, [digest.Line("The singer is Adele")])
+    assert v["pick"] == "gold_uncredited"
 
 
 # ------------------------------------------------------------------ raw counts
@@ -86,11 +109,15 @@ def test_raw_counts_count_samples_naming_each_bridge():
 
 
 def test_stamp_moves_and_the_mc_call_key_does_not():
-    assert "+judge-only-v1+" in wp.PROMPT_VERSION
+    assert "+judge-only-v1+quote-only+" in wp.PROMPT_VERSION
+    assert wp.QUOTE_RULE_VERSION == "quote-only"
     assert wp.PROMPT_VERSION.endswith("+wbforms-v4+bank-v4")
-    assert wb._mc_version(wp.PROMPT_VERSION) == "wb-mc-2026-10-31r+rv-2026-10-31e"
+    # plan 0136 added one sentence to the system prompt: the call key moved with it
+    assert wp.PROMPT_VERSION.startswith("wb-mc-2026-11-30+")
+    assert wb._mc_version(wp.PROMPT_VERSION) == "wb-mc-2026-11-30+rv-2026-10-31e"
     pv = wp.PROMPT_VERSION + "+digest-v5-task-extractive+sj-v10"
-    assert wb._mc_version(pv) == "wb-mc-2026-10-31r+rv-2026-10-31e+digest-v5-task-extractive+sj-v10"
+    assert wb._mc_version(pv) == "wb-mc-2026-11-30+rv-2026-10-31e+digest-v5-task-extractive+sj-v10"
+    assert '"Bath" alone does not name "Bath Iron Works"' in wp.SYSTEM
 
 
 def test_the_rival_audit_is_gone():
