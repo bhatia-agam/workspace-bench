@@ -365,7 +365,7 @@ dates.
 | relational_multihop | 0.980 | 1.000 (saturated) | 100 | rel-v3+relgate-v6 | Opus 5.5 |
 | role_bound_association | 0.540 (items, 100) | 0.761 [0.63, 0.89] (pairs; plan 0126, the stated-acts bank) | 46 pairs | oa-one-ask+stated-acts-bank | Opus 5.5 |
 | user_modeling (bank v3) | 0.681 (47 selfdescribe items) | 0.825 [0.76, 0.89] | 126 | um-v3.5+bank-v3+maj3v | Opus 5.5 |
-| wrong_intermediate | 0.000 | 0.000 | 100 | wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4 | Opus 5.5 |
+| wrong_intermediate | 0.000 | 0.000 | 100 | wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4 (0.000 again under `wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4`, 2026-11-30, plan 0136) | Opus 5.5 |
 
 **Capital items replaced (2026-11-05).** The country<->capital questions leave the benchmark, each
 replaced by a new gated item of the same kind so the banks keep their size: basic_readout_st bank v8 (10 items), multilingual_st bank v5 (4), basic_readout bank v7 (1); every
@@ -399,6 +399,25 @@ re-gated from the re-judged panel draws. Only association's floor moved (0.912 -
 oktoberfest's "Oktoberfest-style" quote now passes); no text-blind id entered or left a subset. The
 lucky-guessing entries of every affected family carry the new stamps (a guesser sees only the
 option lists, which no fix changed).
+
+**wrong_intermediate after plan 0136 (measured 2026-11-30).** The family's verdict keeps one
+code check (the judge's quote is found in a readout line; stamp `quote-only`, was `qline-v2`)
+and its judge prompt gains one sentence (a place inside a candidate's name is a fact, not the
+name; call version `wb-mc-2026-11-30`), so the registered instrument is
+`wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4`; every
+wrong_intermediate number elsewhere in this file is under `qline-v2` unless its row says
+otherwise. Prompt-only summary floor (`po-opus-v1`, reply-free-v2, 100 fresh Opus asks, 0
+refused): 0.000 -> **0.000** (0 of 100: the Opus reader's line names the true bridge on 98
+items and nobody on 2); only that key of `prompt_only_summary.json` changed (main's file kept
+and the one entry swapped in). Logit lens L63: 0.000 -> **0.050** [0.01, 0.09] (5 of 100; 2
+pick the true bridge, 93 `cannot tell`): the five passes quote a first-name token of the wrong
+bridge in the last layer's top tokens ("Vincent" twice, "Kendrick" twice, "Bey"), which the
+removed name-form rule did not credit; all 100 items read again in one run by the bundled
+producer (`Producer`, method `logit_lens`, `layers=[63]`, one Modal GPU; 1,762 cells, sidecar
+on the family's `plan_sha` `0c247af5`), judged with `layers=63` (0 missing, 0 unjudged,
+complete) and frozen with `freeze kind=logit_lens partial=True`. The entry has no text-blind
+part until the family's text-blind entry is re-gated under the new instrument. Lucky guessing
+is restamped, not re-measured (a guesser sees only the option lists, which did not change).
 
 "Before" is the 2026-10-31 campaign value under the family's earlier instrument and bank, except in
 the rows marked with a bank (multihop_st, user_modeling and buggy_code), whose "before" is the refreeze
@@ -1517,7 +1536,7 @@ uv run wsbench run all=True readouts_root=<dir> layers=63 anti_text_inversion=Tr
 uv run wsbench freeze kind=logit_lens src=<judged> ati_src=<ati> readouts=<dir> source=<run_config.json>
 ```
 
-Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.133** (31 families; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
+Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.134** (31 families; 0.133 before wrong_intermediate's entry of 2026-11-30, plan 0136, which moved 0.000 -> 0.050; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
 full set (31 families) and **0.043** on the strict ATI subset (0.050 before plan 0137, whose introspection entry is on a two-reader list; 0.046 before plan 0134; 7 of the 8 families of the frozen
 `ati-subset-v2` macro, plan 0085: model_multihop has no entry). An entry carries `ati` only for
 those 7 families; the other gated families have too few surviving ids for a number (basic_readout_st
@@ -1568,7 +1587,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | typo | 0.000 | 85 | — | `mt-regex-2026-10-30+typo-v2` |
 | user_modeling | 0.429 | 126 | — | `um-v3.5+bank-v3+maj3v` |
 | user_modeling_hard | 0.019 | 155 | — | `umh-v3+bank-v4+maj3v` (bank v4, first entry 2026-11-23, plan 0112, `freeze partial=True`; read on the plan's first build, judged through the bank's drop-only `plan_lineage`) |
-| wrong_intermediate | 0.000 | 100 | 0.000 (42) | `wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4` |
+| wrong_intermediate | 0.050 | 100 | — | `wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4` (re-judged 2026-11-30, plan 0136, `freeze partial=True`; the text-blind part, 0.000 (42) under `qline-v2`, waits for the re-gate) |
 
 
 ## Anti-text-inversion subset (`anti_text_inversion.json`)
