@@ -306,21 +306,21 @@ def test_v3_forms_hold_the_cited_names():
          "Город в Нарынской области. Назван в честь Карла Маркса"),
     ],
 )  # fmt: skip
-def test_cited_gold_picks_pass_the_form_gate_on_v3_and_failed_on_v2(iid, quote, text):
-    v2 = _wb(iid, "items_v2.json")["mc"]
-    assert not mc.form_in(digest.fold_quote(quote), v2["forms"][v2["gold"]])  # the v2 gate
+def test_cited_gold_quotes_are_named_by_the_wikidata_forms_and_were_not_before(iid, quote, text):
+    # the matcher counts the reported raw samples; since plan 0136 no verdict reads it
+    before = _wb(iid, "items_v2.json")["mc"]  # the bank before the Wikidata forms
+    assert not mc.form_in(digest.fold_quote(quote), before["forms"][before["gold"]])
     it = _wb(iid)
+    assert wj.name_in(wj.norm(quote), it["mc"]["forms"][it["mc"]["gold"]])
     gold_pos = it["mc"]["order"].index(it["mc"]["gold"]) + 1
     v = wj.decide({"choice": gold_pos, "quote": quote}, it, [Line(text)])
-    assert v["form_ok"] and v["credited"], v
+    assert v["credited"], v
 
 
-def test_a_partial_name_fitting_another_option_is_no_credit():
+def test_a_partial_name_matches_no_listed_form():
     it = _wb(MARX)
-    gold_pos = it["mc"]["order"].index("Karl Marx") + 1
-    v = wj.decide({"choice": gold_pos, "quote": "Назван в честь Карла"}, it,
-                  [Line("Назван в честь Карла")])  # fmt: skip
-    assert not v["credited"] and v["form_ok"] is False
+    for forms in it["mc"]["forms"].values():
+        assert not wj.name_in(wj.norm("Назван в честь Карла"), forms)
 
 
 def test_every_v3_option_has_wikidata_forms():

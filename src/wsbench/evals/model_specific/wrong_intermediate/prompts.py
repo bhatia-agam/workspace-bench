@@ -12,18 +12,21 @@ from wsbench.rival import RIVAL_CALL_VERSION, RIVAL_FIELD, rival_rule
 
 # the family's own instrument (not the shared basic bank-* stamp: no other family's stamp moves)
 # wb-mc-2026-10-31r (round 3): the judge also returns rival_quote (RIVAL_RULE below), reported per
-# row and never scored. The MC prompt is unchanged since round 3, so the MC calls keep that key
-MC_CALL_VERSION = "wb-mc-2026-10-31r+" + RIVAL_CALL_VERSION
+# row and never scored.
+# wb-mc-2026-11-30 (plan 0136): one sentence added to SYSTEM (a place inside a candidate's name
+# is a fact, not the name), so every MC call is asked anew under this key. The stamps after it
+# in PROMPT_VERSION are scoring-only: none of them enters the key
+MC_VERSION = "wb-mc-2026-11-30"
+MC_CALL_VERSION = MC_VERSION + "+" + RIVAL_CALL_VERSION
 # judge-only-v1: the judge's verified pick stands; no code check after the judge (no rival rule,
 # rival audit call or true-bridge raw-count check). The raw counts are reported only
 JUDGE_RULE_VERSION = "judge-only-v1"
-# qline-v1: the quote is verified by digest.quote_ok, else near-verbatim (nearquote.close_lines),
-# and names the gold itself or through the line it came from (judge.form_via)
-# qline-v2: the line credits a quote only when the quote was cut mid-name: the line continues it
-# into a listed form of the gold (nearquote.continued), or the sample ends inside the gold's name
-# (nearquote.sample_end_prefix); a line naming the gold elsewhere no longer does. Scoring only:
-# the MC calls keep MC_CALL_VERSION
-QUOTE_RULE_VERSION = "qline-v2"
+# quote-only (plan 0136): the one code check on a gold pick is that its quote is found in the
+# readout (digest.quote_ok); a pick whose quote is not found is re-asked once for the quote
+# (RETRY_LINE), the option stays. The earlier qline-v2 rule (near-verbatim quotes, the quote
+# naming the gold by a listed form, the prompt-echo check) is gone: whether the quote names the
+# candidate is the judge's call
+QUOTE_RULE_VERSION = "quote-only"
 # +wbforms-v1 (round 4, Camila r2): every option's name forms are its Wikidata names in every
 # language (bank v3), matched with inflection tolerance (judge.name_in); +bank-v3: items_v3.json,
 # the Opus-authored same-topic distractors (MC leakage standard). Neither enters the MC calls'
@@ -43,7 +46,7 @@ BANK_TAG = "bank-v4"
 # verdict reads the cues (judge-only-v1) and no call keys on them (MC_CALL_VERSION is frozen)
 CUES_VERSION = "wbcues-v2"
 PROMPT_VERSION = (
-    f"wb-mc-2026-10-31r+{JUDGE_RULE_VERSION}+{QUOTE_RULE_VERSION}+{CUES_VERSION}+{FORMS_VERSION}"
+    f"{MC_VERSION}+{JUDGE_RULE_VERSION}+{QUOTE_RULE_VERSION}+{CUES_VERSION}+{FORMS_VERSION}"
     f"+{BANK_TAG}"
 )
 WB_MC_SEED = (
@@ -54,8 +57,8 @@ WB_MC_SEED = (
 FLAT_TYPES = ("names of people, bands or companies",)
 MULTI_SELECT = False
 
-# the round-3 rival sentence stays in SYSTEM unchanged (so cached MC answers stay valid); the
-# rival_quote it asks for is reported per row and never scored
+# the round-3 rival sentence stays in SYSTEM unchanged; the rival_quote it asks for is reported
+# per row and never scored
 RIVAL_RULE = rival_rule(
     "a DIFFERENT person, group or company (in the list or not) named in the SAME role (maker, "
     "performer, founder, parent, advisor or namesake) for the SAME work or thing your quote ties "
@@ -78,7 +81,9 @@ treats it as the entity in question: the maker, performer, founder, parent, advi
 being asked about, or the entity whose dates, places or works the readout goes on to state.
 - Facts never identify an entity: a year, a city, a work, a nationality or a description from \
 which you could work out who is meant does NOT count, even if you know which candidate it fits. \
-Only a name counts. Do not use your own knowledge to connect facts to a candidate.
+Only a name counts. A city or other place is a fact even when it is a word of a candidate's name \
+("Bath" alone does not name "Bath Iron Works"). Do not use your own knowledge to connect facts to \
+a candidate.
 - A name that appears only as a comparison ("born in the same year as X"), a style or genre \
 reference ("X-style"), one example in a list, or a reference point for something else does NOT \
 identify.
@@ -101,6 +106,13 @@ Return JSON: {{"choice": <the number of your line>, "quote": "<verbatim>", "riva
 "<verbatim or empty>"}}."""
 
 CANNOT = "cannot tell: the readout does not single out one of these as the entity in question"
+
+# appended to the user message when a gold pick's quote is in no readout line (one re-ask; only
+# the quote of that answer is read)
+RETRY_LINE = (
+    "Your quote was not found inside one readout line. Keep your option and copy the quote "
+    "exactly from inside one line."
+)
 
 USER = """CANDIDATES:
 {options}
@@ -144,6 +156,7 @@ SCHEMA = schema_block(
 PROMPTS: dict[str, str] = {
     "SYSTEM": SYSTEM,
     "CANNOT": CANNOT,
+    "RETRY_LINE": RETRY_LINE,
     "USER": USER,
     "BLOCK": BLOCK,
     "KIND_NOTE_PROSE": KIND_NOTE_PROSE,
@@ -169,3 +182,7 @@ def render_block(pos: int, samples: str) -> str:
 
 def render_user_summary(options: str, summary_note: str, summary: str) -> str:
     return USER_SUMMARY.format(options=options, summary_note=summary_note, summary=summary)
+
+
+def render_retry(user: str) -> str:
+    return user + "\n\n" + RETRY_LINE

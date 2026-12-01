@@ -29,9 +29,8 @@ PRE_TEMPLATES = (
 )  # fmt: skip
 PRE_ROLE_CUES_SHA = "30ad18a45e33267d7216d4820163ce3f2648dc8c636a62777f12eff063eadd82"
 PRE_RAW_CUES_SHA = "e4675733ba4afd3f397d794452e5be64af0106e0563da59a0ccd593eac6eb179"
-# the instrument without the cues stamp (judge-only-v1, qline-v2) and the frozen MC call key
-PRE_PROMPT_VERSION = "wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbforms-v4+bank-v4"
-PRE_MC_VERSION = "wb-mc-2026-10-31r+rv-2026-10-31e"
+# the live instrument without the cues stamp: what the restamp script takes as "before the cues"
+PRE_PROMPT_VERSION = wp.PROMPT_VERSION.replace("+" + wp.CUES_VERSION, "", 1)
 NEW_TEMPLATES = (
     "film_screenwriter", "song_composer", "tv_creator", "novel_publisher", "film_producer",
     "opera_librettist", "album_producer", "aircraft_manufacturer",
@@ -74,11 +73,14 @@ def test_new_template_has_cues(template):
 def test_cues_version_in_prompt_version_and_call_keys_unchanged():
     assert wp.CUES_VERSION == "wbcues-v2"
     assert "+" + wp.CUES_VERSION + "+" in wp.PROMPT_VERSION
-    assert wp.PROMPT_VERSION.replace("+" + wp.CUES_VERSION, "", 1) == PRE_PROMPT_VERSION
-    assert wj._mc_version(wp.PROMPT_VERSION) == PRE_MC_VERSION == wp.MC_CALL_VERSION
+    # the stamp without the cues tag (since plan 0136: a new MC prompt and the quote-only rule)
+    assert PRE_PROMPT_VERSION == "wb-mc-2026-11-30+judge-only-v1+quote-only+wbforms-v4+bank-v4"
+    # no call keys on the cues tag
+    assert wp.CUES_VERSION not in wp.MC_CALL_VERSION
+    assert wj._mc_version(wp.PROMPT_VERSION) == wp.MC_CALL_VERSION
     # the summary-mode stamp is the native one plus a digest tail: the key strips it there too
     tail = "+digest-v5-task-extractive+sj-v10"
-    assert wj._mc_version(wp.PROMPT_VERSION + tail) == PRE_MC_VERSION + tail
+    assert wj._mc_version(wp.PROMPT_VERSION + tail) == wp.MC_CALL_VERSION + tail
     assert not hasattr(wj, "_audit_version")  # no rival audit call since judge-only-v1
 
 
@@ -116,13 +118,13 @@ def _pre_cues(frozen: dict) -> dict:
 
 
 def test_committed_entry_is_restamped_and_subset_entry_accepts_it():
-    """The refreeze re-gated the entry under the judge-only instrument; only the cues stamp moved
-    since, so the script restamped it (no verdict reads the cues) and re-running it is a no-op."""
+    """The committed entry carries the live instrument (re-gated under it, or restamped by the
+    script when only the cues stamp had moved), and re-running the script on it is a no-op."""
     mod = _restamp_script()
     registry.load_all()
     entry = ti.subset_entry("wrong_intermediate")
     assert entry["instrument"] == wp.PROMPT_VERSION
-    assert entry["restamped_from"] == PRE_PROMPT_VERSION
+    assert entry.get("restamped_from") in (None, PRE_PROMPT_VERSION)
     assert entry["bank_sha"] == ti.bank_fingerprint("wrong_intermediate")
     frozen = json.loads(ti.FROZEN.read_text(encoding="utf-8"))
     assert mod.restamp(frozen) is frozen
