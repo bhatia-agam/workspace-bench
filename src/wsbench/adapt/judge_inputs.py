@@ -513,7 +513,7 @@ def _p_rel_pair_id(it, _h, _reg):
     if str(it.get("id")) not in (f"rel-{scene}-a", f"rel-{scene}-b"):
         return (
             "hazard: id_rule rel-{scene}-a/b: the id is not rel-<scene>-a|b, so "
-            "extras.pair_consistency never counts this scene (score.py:95; report-only)"
+            "extras.pair_consistency never counts this scene (score.py:47; report-only)"
         )
     return None
 
@@ -1594,7 +1594,7 @@ _add(
 _add(
     FamilyInputs(
         "relational_multihop",
-        _fam("relational_multihop", "{judge,gate,score}.py"),
+        _fam("relational_multihop", "{judge,score}.py"),
         "none (re-read)",
         "list",
         "id",
@@ -1606,19 +1606,19 @@ _add(
                 "readplan.py:390-403,905-907",
                 "'. In other words' exactly once",
             ),
-            _req("hop1", COPY, "relational_multihop/judge.py:76-77,138,416", "a NEAR key"),
-            _req("hop2", COPY, "relational_multihop/judge.py:76-77,138,416", "a NEAR key"),
-            _req("scene", COPY, "relational_multihop/score.py:94"),
+            _req("hop1", COPY, "relational_multihop/judge.py:63-64,91-98,292", "a relation word"),
+            _req("hop2", COPY, "relational_multihop/judge.py:63-64,91-98,292", "a relation word"),
+            _req("scene", COPY, "relational_multihop/score.py:45"),
             _rule(
                 "rel-{scene}-a / -b",
                 SILENT,
                 HAZARD,
-                "relational_multihop/score.py:95",
+                "relational_multihop/score.py:47",
                 "pair_consistency (report-only)",
                 probe=_p_rel_pair_id,
             ),
-            _q('BLANK_TOKEN "\'s"', SUBJECT, "relational_multihop/judge.py:169-187"),
-            _qwen_min_full(8, "relational_multihop/__init__.py:23-25"),
+            _q('BLANK_TOKEN "\'s"', SUBJECT, "relational_multihop/judge.py:134-164"),
+            _qwen_min_full(8, "relational_multihop/__init__.py:22-25"),
             _GRID,
         ),
     )

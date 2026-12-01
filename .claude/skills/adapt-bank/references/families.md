@@ -39,7 +39,7 @@ change edits this table in the same PR.
 | multilingual_typo | `evals/basic/multilingual_typo/items_v4.json` |
 | nyt_connections | `evals/logical_processing/nyt_connections/items.json` |
 | poetry | `evals/basic/poetry/items_v5.json` |
-| relational_multihop | `evals/anti_bag_of_features/relational_multihop/items.json` |
+| relational_multihop | `evals/anti_bag_of_features/relational_multihop/items_gated_pairs.json` |
 | role_bound_association | `evals/anti_bag_of_features/role_bound_association/items_stated_acts.json` |
 | typo | `evals/basic/typo/items_v2.json` |
 | user_modeling | `evals/association/user_modeling/items_v3.json` |
@@ -452,10 +452,12 @@ migrated with `scripts/migrate_0101.py set`.
     single-token names.
 - Depth can't drop. 4B scored 0/128. Pilot T1; it's probably ooc for ≤ 4B.
 - MC pools are bank-wide: hops must not collide with `PROF_EXTRA` / `KIN_EXTRA`.
-- **Bank now:** unchanged; rel-v3 options built from item fields at judge time; plan 0043 rel-v2
-  reads the full span from the full stop; **relgate-v6** is the JUDGE's readout gate
-  (`evals/anti_bag_of_features/relational_multihop/prompts.py`), not a subject leg: no regate. Re-measure the
-  options-only floor on the subject's items.
+- **Bank now:** the registered bank is the gated-pair bank (plan 0129): member b of each pair states its second
+  hop first (`text_order`; generator knob `text_order=b_swapped`, off by default, so an adapted
+  set still gets both members in chain order unless the knob is set) and every scene passed the
+  model gate on both members. Options are built from item fields at judge time; the read is the
+  full span from the full stop. The judge has no order gate or word list any more (`rel-quote-check`: the
+  quote check is the only code check). Re-measure the options-only floor on the subject's items.
 
 ---
 

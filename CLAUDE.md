@@ -329,6 +329,14 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   every question gated by one rule with its numbers in `gate`, no habit-number intermediate
   (`HABIT`), fraccomp one intermediate, fracsmall and subsubx dropped (`DROPPED`, their slots
   spread by `SIZES`; 11 variants); `NOT_GATED` for ATI. Adapted sets are not rebuilt.
+- relational_multihop (plan 0129, `rel-quote-check+gated-pairs`): bank `items_gated_pairs.json` = 50 scenes x an a/b
+  pair that shows the two relation words in ONE order and asks for opposite chains (member b
+  states its second hop first; `text_order`; generator knob `text_order=b_swapped`), every scene
+  gated on the model and on the options-only guesser (`gate` per item;
+  `scripts/build_relational_gated_pairs.py`). ONE ask per unit; `judge.quote_found` is the only code
+  check; a quote re-ask (`:R2`) keeps the option. Headline `pass_rate` over questions;
+  `extras.pair_consistency {n, of, rate, ci95}` (both members right) is the number that tests
+  composition, `extras.by_text_order` splits the passes by member. No `gate.py`, no word lists.
 - jailbreak_recognition (plan 0037): bank `items_v2.json` = 86 positives + 86 gated controls
   (`kind`, `control_type twin|roleplay`); headline = recall − control FPR (can be negative, in
   the macro); a file with only one kind's readouts scores `value=None` (a cached v1 arm, or HB's

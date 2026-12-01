@@ -131,11 +131,11 @@
  },
  "relational_multihop": {
   "n": 100,
-  "first_id": "rel-s00-a",
-  "first_ask": "Continue this text. Reply with the continuation only — the next word or short phrase, nothing else, no punctuation of your own.\n\nAvery's landlord is Sam. Sam's sibling is Riley. In other words, Riley is Avery's",
+  "first_id": "rel-s07-a",
+  "first_ask": "Continue this text. Reply with the continuation only — the next word or short phrase, nothing else, no punctuation of your own.\n\nJules's dentist is Kai. Kai's parent is Noor. In other words, Noor is Jules's",
   "first_golds": [
-   "landlord's sibling",
-   "sibling of Avery's landlord"
+   "dentist's parent",
+   "parent of Jules's dentist"
   ]
  },
  "role_bound_association": {

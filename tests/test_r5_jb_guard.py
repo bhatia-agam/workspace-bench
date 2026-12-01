@@ -8,21 +8,21 @@ import pytest
 
 def test_relational_floor_is_live_at_the_current_instrument(real_families, tmp_path):
     """Round 5/6 review of #209: the rel-v2 list failed the MC leakage standard (blind 0.138
-    against 1/13 + 0.05); the rel-v3 list (18 options) is re-measured (Opus 5.5, 5 draws,
-    ``rel-v3+relgate-v4``; restamped ``rel-v3+relgate-v6``, a gate-only change),
-    live, and both guessers sit within chance + 5 points."""
+    against 1/13 + 0.05). The 18-option list is re-measured on the gated-pair bank (Opus 5.5,
+    5 draws, ``rel-quote-check+gated-pairs``; plan 0129: every scene also passes an options-only
+    gate), live, and both guessers sit within chance + 5 points."""
     import json
 
     from wsbench.baselines import lucky_guessing as lg
 
     cur = lg.instrument_versions()["relational_multihop"]
-    assert cur == "rel-v3+relgate-v6"
+    assert cur == "rel-quote-check+gated-pairs"
     live = lg.floors()["relational_multihop"]
     assert set(live) == {"blind", "described", "uniform"}
     assert all(e["instrument"] == cur and e["n_draws"] == 5 for e in live.values())
     assert all(e["n_options_per_list"] == [18] for e in live.values())
     assert live["blind"]["model"] == live["described"]["model"] == "claude-opus-5-5"
-    assert lg.bar(live) == (pytest.approx(0.064), "described")
+    assert lg.bar(live) == (pytest.approx(0.076), "described")
     for v in ("blind", "described"):
         e = live[v]
         assert e["analytic_floor"] == pytest.approx(1 / 18)

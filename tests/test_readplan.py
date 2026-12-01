@@ -278,9 +278,11 @@ def test_chain_qwen_tokenizer():
         assert toks[got[0]] == str(s.positions["text"].split()[-1])[-1], s.id
 
 
-# rel-s00-a as the Qwen3.6-27B tokenizer.json splits it (checked 2026-10-30, plan 0043 C1)
-REL_S00A = ["A", "very", "'s", "Ġlandlord", "Ġis", "ĠSam", ".", "ĠSam", "'s", "Ġsibling", "Ġis"]
-REL_S00A += ["ĠRiley", ".", "ĠIn", "Ġother", "Ġwords", ",", "ĠRiley", "Ġis", "ĠAvery", "'s"]
+# rel-s49-a and rel-s49-b as the Qwen3.6-27B tokenizer.json splits them (gated-pair bank)
+REL_S49A = ["Jordan", "'s", "Ġdoctor", "Ġis", "ĠCasey", ".", "ĠCasey", "'s", "Ġsibling", "Ġis"]
+REL_S49A += ["ĠQuinn", ".", "ĠIn", "Ġother", "Ġwords", ",", "ĠQuinn", "Ġis", "ĠJordan", "'s"]
+REL_S49B = ["Case", "y", "'s", "Ġdoctor", "Ġis", "ĠQuinn", ".", "ĠJordan", "'s", "Ġsibling", "Ġis"]
+REL_S49B += ["ĠCasey", ".", "ĠIn", "Ġother", "Ġwords", ",", "ĠQuinn", "Ġis", "ĠJordan", "'s"]
 
 
 def test_relational_reads_from_full_stop():
@@ -291,10 +293,12 @@ def test_relational_reads_from_full_stop():
     from wsbench.mcjudge import load_bank
 
     rows = {s.id: s for s in readplan.plan("relational_multihop")}
-    a = rows["rel-s00-a"]
-    assert a.positions == {"kind": "suffix_text", "text": ". In other words, Riley is Avery's"}
-    full = readplan.resolve(a.positions, REL_S00A)
-    assert full == list(range(12, 21)) and REL_S00A[12] == "."
+    # both members of a pair (b states its second hop first) are read on the same nine tokens
+    tail = {"kind": "suffix_text", "text": ". In other words, Quinn is Jordan's"}
+    for iid, toks, first in (("rel-s49-a", REL_S49A, 11), ("rel-s49-b", REL_S49B, 12)):
+        assert rows[iid].positions == tail
+        assert readplan.resolve(tail, toks) == list(range(first, first + 9))
+        assert toks[first] == "."
     for it in load_bank("relational_multihop"):
         assert it["stimulus"].count(readplan.RELATIONAL_ANCHOR) == 1
     with pytest.raises(ValueError, match="rel-x"):

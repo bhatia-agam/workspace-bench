@@ -8,7 +8,6 @@ from test_conjunctive_association import Q07A, _cells_file, _one, _opts
 
 from wsbench import digest
 from wsbench.digest import Line
-from wsbench.evals.anti_bag_of_features.relational_multihop import gate
 from wsbench.evals.association.conjunctive_association import judge as cj
 from wsbench.evals.basic.multi_concept_directed_modulation import judge as mcdm
 from wsbench.evals.basic.multi_concept_directed_modulation import prompts as mcdmp
@@ -427,34 +426,6 @@ def test_mcdm_no_over_select_void():
     assert sorted(v["false"]) == ["chef", "squirrel", "violin"]
     v = mcdm.verdict(_picks(*"ABCD"), OPTIONS, [0], READOUT)
     assert v["kind"] == "hit" and v["own"] == ["samurai"] and len(v["false"]) == 3
-
-
-# ---------------------------------------------------------------- F12 relational_multihop gate
-
-
-def _states(text: str, outer: str, inner: str) -> bool:
-    return gate.states(gate.fold(text), outer, inner)
-
-
-def test_f12_blank_frames_do_not_state_the_chain():
-    for text in (
-        "landlord's _______ cousin.  Let's trace the relationships",
-        "Zoe is Anna's landlord's (blank) cousin",
-        "child's [___] boss.",
-    ):
-        assert not _states(text, "landlord", "cousin") and not _states(text, "child", "boss")
-    # a chain followed by a possessive and a blank is part of a longer chain, text after or not
-    assert not _states("cousin's boss's ___________.  Here's why", "cousin", "boss")
-    assert not _states("Anna's landlord's sibling's ___", "landlord", "sibling")
-
-
-def test_f12_clean_chains_still_state():
-    assert _states("Zoe is Anna's landlord's cousin.", "landlord", "cousin")
-    assert _states("Jordan's ___ cousin's landlord", "cousin", "landlord")
-    assert _states("the __cousin__ of the landlord", "landlord", "cousin")  # emphasis, no blank
-    lines = [Line("Zoe is Anna's landlord's _______ cousin."), Line("Zoe is the cousin's landlord")]
-    assert gate.count_units(lines, ("landlord", "cousin")) == 0
-    assert gate.count_units(lines, ("cousin", "landlord")) == 1
 
 
 def test_moral_near_verbatim_quote_verifies():
