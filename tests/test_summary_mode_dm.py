@@ -1,12 +1,12 @@
-"""Summary mode (plan 0020) on directed_modulation, its obscure variant and the multi-concept
-family: one judged (or regex-scored) unit per item on the digest, native counts, the gates."""
+"""Summary mode (plan 0020) on directed_modulation, its model-specific variant and the
+multi-concept family: one judged unit per item on the digest, native counts, the gates."""
 
 import json
 import re
 from pathlib import Path
 
 import pytest
-from summary_fakes import FakeLLM, digest_lines, n_item_layers, summary_args
+from summary_fakes import FakeLLM, digest_lines, n_item_layers, named_option_judge, summary_args
 
 from wsbench import digest, registry
 from wsbench.banks import load_bank
@@ -17,7 +17,6 @@ from wsbench.evals.basic.directed_modulation import prompts as dm_prompts
 from wsbench.evals.basic.multi_concept_directed_modulation import prompts as mcdm_prompts
 from wsbench.evals.basic.multi_concept_directed_modulation.options import option_sets
 from wsbench.evals.model_specific import model_specific_directed_modulation as dmo_pkg
-from wsbench.evals.model_specific.model_specific_directed_modulation import judge as dmo_judge
 from wsbench.evals.model_specific.model_specific_directed_modulation import prompts as dmo_prompts
 from wsbench.registry import bank_path
 
@@ -161,73 +160,36 @@ def _keyword_digest(words: list[str]):
     return fake
 
 
-def test_dmo_one_regex_per_item_no_judge(tmp_path, monkeypatch):
+def test_dmo_one_judge_call_per_item(tmp_path, monkeypatch):
     registry.FAMILIES.setdefault(dmo_pkg.SPEC.name, dmo_pkg.SPEC)
     fake = FakeLLM.install(
-        monkeypatch,
-        lambda s, u, sc: (_ for _ in ()).throw(AssertionError("no judge call")),
-        digest=_keyword_digest(["baharat", "Zaatar"]),
+        monkeypatch, named_option_judge, digest=_keyword_digest(["baharat", "Loki"])
     )
-    n_scored: list[int] = []
-    real = dmo_judge.cell_hits
-    monkeypatch.setattr(dmo_judge, "cell_hits", lambda s, m: n_scored.append(1) or real(s, m))
     pv = dmo_prompts.PROMPT_VERSION
     r = dmo_pkg.SPEC.run(summary_args(DMO_EX, tmp_path / "s", pv, items=DMO_IDS))
-    # one digest per item and read layer (audit F1), nothing more
-    assert [c[0] for c in fake.calls] == ["digest"] * n_item_layers(DMO_EX, DMO_IDS)
-    assert len(n_scored) == 2
+    # one digest per item and read layer (audit F1), then one judge call per item
+    assert fake.n("digest") == n_item_layers(DMO_EX, DMO_IDS) and fake.n("dm_concept") == 2
+    for _name, _system, user in [c for c in fake.calls if c[0] == "dm_concept"]:
+        assert digest.SUMMARY_NOTE in user and "STATEMENT" not in user  # evidence lines only
     rows = {x["id"]: x for x in r.rows}
     spice, trick = rows["middle_eastern_spice_blend"], rows["trickster_figure"]
-    assert spice["pass"] is True and spice["distractor_rate"] == 0.5
-    # the statement names baharat / Loki, but its evidence line does not: never scored
-    assert trick["pass"] is False and trick["distractor_rate"] == 0.0
-    assert "layer_any_hit" not in spice and "per_layer" not in r.extras
-    assert r.extras["distractor_rate"] == 0.25 and r.extras["summary"]["n_items_summarized"] == 2
+    assert spice["pass"] is True and spice["evidence"] == "baharat"
+    # the digest holds Loki, a wrong option of the item
+    assert trick["pass"] is False and trick["pick"] == "distractor"
+    assert r.extras["distractor_rate"] == 0.5 and r.extras["summary"]["n_items_summarized"] == 2
     assert r.config["judge_model"] == digest.DEFAULT_MODEL and r.pinned_instrument
-    # plan 0034 G8: the summary gate joins token lines, stamped +joined (native unchanged)
-    assert r.config["aggregate"] == "summary" and r.config["scorer_version"].startswith(
-        dmo_prompts.SUMMARY_PROMPT_VERSION + "+digest-v5-task-extractive"
+    assert r.config["aggregate"] == "summary" and r.config["prompt_version"].startswith(
+        dmo_prompts.JUDGE_PROMPT_VERSION + "+digest-v5-task-extractive"
     )
     n = dmo_pkg.SPEC.run(
         summary_args(DMO_EX, tmp_path / "n", pv, items=DMO_IDS, extra={"aggregate": "native"})
     )
     for k in ("n_expected_cells", "n_missing_cells"):
         assert r.counts[k] == n.counts[k]
-    assert n.config["judge_model"] == "regex"
     o = dmo_pkg.SPEC.run(
         summary_args(DMO_EX, tmp_path / "o", pv, items=DMO_IDS, extra={"summ_model": "x"})
     )
     assert not o.pinned_instrument
-
-
-def test_dmo_digest_follows_a_luna_judge_and_is_then_unpinned(tmp_path, monkeypatch):
-    """Plan 0096 section 9: the regex scorer has no judge, but its digest follows a non-Claude
-    override judge, and such a row is not the instrument of record; the pinned judge and a
-    Claude override keep the default digest and stay pinned."""
-    import dataclasses
-
-    from wsbench.judge_config import resolve
-
-    registry.FAMILIES.setdefault(dmo_pkg.SPEC.name, dmo_pkg.SPEC)
-    FakeLLM.install(
-        monkeypatch,
-        lambda s, u, sc: (_ for _ in ()).throw(AssertionError("no judge call")),
-        digest=_keyword_digest(["baharat", "Zaatar"]),
-    )
-    pv = dmo_prompts.PROMPT_VERSION
-    luna = "openai/gpt-6-luna"
-    for tag, flag, model, pinned in (
-        ("pin", None, digest.DEFAULT_MODEL, True),
-        ("claude", "claude-opus-5", digest.DEFAULT_MODEL, True),
-        ("luna", luna, luna, False),
-    ):
-        args = summary_args(DMO_EX, tmp_path / tag, pv, items=DMO_IDS)
-        if flag:
-            judge = resolve(dmo_pkg.SPEC.judge, flag=flag, env={})
-            args = dataclasses.replace(args, judge=judge)
-        r = dmo_pkg.SPEC.run(args)
-        assert r.config["summarizer"]["model"] == model, tag
-        assert r.pinned_instrument is pinned, tag
 
 
 def test_dmo_missing_layer_and_unsummarized(tmp_path, monkeypatch):
@@ -236,11 +198,11 @@ def test_dmo_missing_layer_and_unsummarized(tmp_path, monkeypatch):
     path = _drop_rows(
         DMO_EX, tmp_path / "r.jsonl", lambda x: x["id"] == "trickster_figure" and x["layer"] == 60
     )
-    FakeLLM.install(monkeypatch, lambda s, u, sc: None, digest=_keyword_digest(["baharat"]))
+    FakeLLM.install(monkeypatch, named_option_judge, digest=_keyword_digest(["baharat"]))
     r = dmo_pkg.SPEC.run(summary_args(path, tmp_path / "m", pv, items=DMO_IDS, allow_missing=True))
     by = {x["id"]: x["pass"] for x in r.rows}
     assert by == {"middle_eastern_spice_blend": True, "trickster_figure": None}
-    FakeLLM.install(monkeypatch, lambda s, u, sc: None, digest=lambda u: None)
+    FakeLLM.install(monkeypatch, named_option_judge, digest=lambda u: None)
     r = dmo_pkg.SPEC.run(summary_args(DMO_EX, tmp_path / "u", pv, items=DMO_IDS))
     assert all(x["pass"] is None for x in r.rows) and r.value is None
     assert r.counts["n_unjudged_cells"] == 2 and not r.complete

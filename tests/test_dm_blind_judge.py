@@ -146,7 +146,8 @@ def capture(fam: str, pkg: Any, tmp: Path, monkeypatch, *, agg: str, layers, pos
 CASES = [
     (DM, dm_pkg, "summary", {"digest": 102, "dm_concept": 102}),  # bank v2 (plan 0109)
     (DM, dm_pkg, "native", {"dm_concept": 204}),
-    (DMO, dmo_pkg, "summary", {"digest": 98}),  # regex-scored: no judge call
+    (DMO, dmo_pkg, "summary", {"digest": 98, "dm_concept": 98}),
+    (DMO, dmo_pkg, "native", {"dm_concept": 196}),
     (MCDM, mcdm_pkg, "summary", {"digest": 116, "picks": 116}),
 ]
 
@@ -183,7 +184,8 @@ def test_mcdm_native_judge_prompts_never_name_the_concept(tmp_path, monkeypatch)
     ("fam", "texts"),
     [
         (DM, dm_prompts.PROMPTS),
-        (DMO, {"DIGEST_TASK_NOTE": dmo_prompts.DIGEST_TASK_NOTE}),  # SUBJECT_USER is the stimulus
+        # SUBJECT_USER is the stimulus
+        (DMO, {k: v for k, v in dmo_prompts.PROMPTS.items() if k != "SUBJECT_USER"}),
         (MCDM, mcdm_prompts.PROMPTS),
     ],
 )

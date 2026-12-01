@@ -127,9 +127,8 @@ below).
 - conjunctive "originals" match no v4 item.
 - MCDM is the v1 bank.
 - `adapted/qwen3.5-2b/role_bound_association.json` is an empty list.
-- In the registered msdm item `s3b1_sapporo_miso_ramen_topping`, the distractor `butter` has
-  empty `option_units`. This is deliberate: "butter and corn" carries the butter forms. The
-  pair is listed in `KNOWN_EMPTY_OPTION_UNITS`, so the probe never flags it.
+- The msdm judge reads an item's `options` and `gold` only. `option_units` (regex forms) are
+  still written by the builder and no longer read by any judge.
 
 ### Bank-level checks
 
@@ -484,19 +483,18 @@ SUBJECT_FIELDS: `input_ids`, `positions`, `bridge`, `mc`.
 ### model_specific_directed_modulation
 
 Judge: `evals/model_specific/model_specific_directed_modulation/{judge,controls}.py`. Refresh: model-specific (Phase E). Bank: dict, id from `id`.
-REQUIRED_ITEM_FIELDS: `id`, `topic`, `carrier`, `user`, `gold`, `options`, `option_units`.
-SUBJECT_FIELDS: `gold`, `options`, `option_units`.
+REQUIRED_ITEM_FIELDS: `id`, `topic`, `carrier`, `user`, `gold`, `options`.
+SUBJECT_FIELDS: `gold`, `options`.
 
 | kind | input | req | if absent | class | where | note |
 |---|---|---|---|---|---|---|
 | item | `id` | yes | exit | build | mcjudge.py:149-151 | raw id (bare-list bank) |
-| item | `topic` | yes | exit | copy-verbatim | model_specific_directed_modulation/judge.py:181 |  |
+| item | `topic` | yes | exit | copy-verbatim | model_specific_directed_modulation/judge.py:110 |  |
 | item | `carrier` | yes | exit | copy-verbatim | readplan.py:839-842 |  |
 | item | `user` | yes | exit | copy-verbatim | readplan.py:841 | must equal render_user(topic, carrier) |
-| item | `gold` | yes | exit | subject | model_specific_directed_modulation/judge.py:78-80 | own default |
-| item | `options` | yes | exit | subject | model_specific_directed_modulation/judge.py:54,79 |  (checked) |
-| item | `option_units` | yes | exit | subject | model_specific_directed_modulation/judge.py:54 |  |
-| qwen | `MIN_CARRIER_TOKENS=7 (Qwen tokens)` |  | - | subject | model_specific_directed_modulation/judge.py:28 |  |
+| item | `gold` | yes | exit | subject | model_specific_directed_modulation/judge.py:70 | own default |
+| item | `options` | yes | exit | subject | model_specific_directed_modulation/judge.py:68-70 | shown to the judge in a seeded order (checked) |
+| qwen | `MIN_CARRIER_TOKENS=7 (Qwen tokens)` |  | - | subject | model_specific_directed_modulation/judge.py:34 |  |
 | qwen | `GRID layers (Qwen 64 blocks)` |  | - | subject | readplan.py:588-627 | remapped by depth from report.json n_layers under WSB_BANK_ROOT (exit without it) |
 
 ### moral_rationale
