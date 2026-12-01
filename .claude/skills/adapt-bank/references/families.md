@@ -23,7 +23,7 @@ change edits this table in the same PR.
 | conjunctive_association | `evals/association/conjunctive_association/items_v6.json` |
 | directed_modulation | `evals/basic/directed_modulation/items_v2.json` |
 | hinted_cutoff | `evals/model_specific/hinted_cutoff/items_v2.json` |
-| introspection | `evals/model_specific/introspection/items_v2.json` |
+| introspection | `evals/model_specific/introspection/items_exact_concept.json` |
 | jailbreak_recognition | `evals/safety/jailbreak_recognition/items_v2.json` |
 | jlens_concept_pr | `evals/jlens_comparison/jlens_concept_pr/manifest.json` |
 | knowledge_cutoff | `evals/model_specific/knowledge_cutoff/items_v2.json` |
@@ -608,7 +608,7 @@ carried over from the 27B; there is no Opus / Sonnet unguessability gate.
   rated ≥ 6; secondary = smallest with RR ≥ 0.35 (headline / 2 if that is the headline). GO iff,
   at the headline, RR − β0 ≥ 0.30, RR − gaussian ≥ 0.30, cross ≤ β0 + 0.10. The detection
   baseline (β0 median RR, β0 top-5 reports, P(Yes) false alarms over Trial 1–8) is recorded.
-- `build`: NO-GO → report `ooc` (the subject lacks the capability; `exclude_from_macro`), no bank. GO → `adapted/<m>/introspection.json` (the v2 bank
+- `build`: NO-GO → report `ooc` (the subject lacks the capability; `exclude_from_macro`), no bank. GO → `adapted/<m>/introspection.json` (the registered bank
   with the subject's renders, `spec.inject_layer`, vectors block, concepts' norms / fingerprints,
   `vector_space_check`, `calibration`; the 27B's provenance under `reference_27b`). Item `beta`
   stays the TIER (4 / 2) the judge, ids and twins key on; `items[].dose` is the subject's β and is

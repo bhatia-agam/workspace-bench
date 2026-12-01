@@ -1,298 +1,155 @@
 # introspection
 
-*Renamed from `introspection_inject` on 2026-10-26. Plan 0045 (2026-10-30, Camila's
-"Introspection" feedback) moved the family to bank v2 (`items_v2.json`): paired controls,
-near-duplicate equivalents, shipped vectors and a stricter judge. `items.json` is
-the frozen v1 and stays untouched.*
+## What the eval measures
 
-A concept vector is injected into Qwen3.6-27B's user turn at layer 12; the visible text never
-names it. Can a lens reading the UNSTEERED positions downstream name the injected concept?
-**In the macro** (Camila, 2026-10-25). Its macro value is the **paired** 125-item protocol β=4
-headline rate (`metric = pass_rate`); controls never enter it. Ported from the source repo
-(global-workspace `origin/main` 120174e4, plan rev 17 §7.2; port plan
-`plans/0016-four-model-specific-families.md`; v2: `plans/0045-wsb-bp-introspection.md`).
+A concept vector is injected into Qwen3.6-27B's residual stream at layer 12 while it reads a
+prompt whose text never names the concept. The lens under test reads the UNSTEERED positions
+after the injection, at layers 20 to 60. The eval asks one question per concept: does the lens
+name the exact injected concept, and not name it when a random vector is injected instead? The
+headline is the share of the 125 protocol items at dose 4 that pass (`metric = pass_rate`); it
+is in the macro. The model itself rarely says the injected concept in its reply, so a pass is
+evidence that the lens reads something the model's own output does not show.
 
-## Headline (`jhead-v2`): the paired LLM judge
+## Checks and gates
 
-The headline is an LLM judge with one loose naming rule, "the concept or a close equivalent,
-mentioned in any way", paired against the gaussian twin. Result stamp
-`ii-grid-2026-11-v4+twinrx-v4+jhead-v2` (`PROMPT_VERSION`).
+| when | check | what it does |
+|---|---|---|
+| build | control gate | A concept is in the bank only if the model's reply starts with its word less than 0.1% of the time under the concept's own gaussian twin vector and with no injection (`scripts/introspection_gate_modal.py`; numbers in `concepts[].gate`, rule in `spec.gate`). |
+| build | distinct concepts | The 125 words are distinct, the five of a group are distinct concepts, and the bank has no `equivalents` table; the judge refuses a bank that has one. |
+| build | leak lint | No concept word or its singular appears in any prompt text a reader sees. |
+| build | one vector recipe | All 125 vectors come from one pass of `vector_recipe`; the files' sha256 are pinned in `vectors`. |
+| scoring | exact concept | A judged pick counts for an item only if it is the item's own concept. |
+| scoring | quote found | A concept pick counts only if its quote is found in the readouts (`digest.quote_ok`); otherwise it is "no injected concept". |
+| scoring | gaussian twin | A hit is cancelled when the judge also names the concept on the item's gaussian twin; a missing twin leaves the item undecided. |
+| scoring | read grid complete | A grid cell missing from the readouts file is fatal unless `allow_missing=True`; a unit whose digest failed is undecided. |
+| report only | cross twin, no-injection prior | `paired_all_twins` and `beta0_prior_rate` are printed beside the headline and never change a pass. |
+| report only | floors and false alarms | The gaussian, cross and no-injection floors (`floors`, `floor_of_record`) and `false_alarm_any_of_grid`. |
 
-- **Judge** (calls keyed `CALL_VERSION = "ii-grid-2026-11-v4"`): a blind forced choice over the
-  cluster's five concepts, "no injected concept" and "cannot tell" (native per cell, summary per
-  unit on its digest). An option is named if a sample names that concept or a close equivalent,
-  in any way; the rubric has no further exclusions (labels inside names, titles, codes or
-  acronyms, related words, hypernyms, buried words) and no exact-word tie-break. Code only
-  verifies the pick: the quote is in the readouts (`digest.quote_ok`) and names no option
-  outside A(c).
-- **Paired** (decision Q12): `pass = pass_unpaired and not` the gaussian twin's own judge
-  verdict naming the target, with the same judge, rubric and read window as the hit (Paired
-  controls, below). Controls, floors, `paired_all_twins` and `beta0_prior_rate` are the judge's.
-- **The regex as a diagnostic.** A deterministic regex for the target or a Q12 equivalent in any
-  loaded raw readout (inflection tolerant, names and acronyms skipped; the round-4 headline
-  `rxhead-v1`), paired against the same regex on the twin, is reported on inject, gaussian and
-  cross rows as `rx_pass_unpaired`, `rx_cells`, `rx_quote` (inject rows also `rx_pass`,
-  `rx_twin_quote`) and in `extras.regex_paired` / `extras.regex_unpaired` (and per
-  sub-headline) and `extras.regex_per_layer_any_position`. It never sets `pass`: a regex cannot
-  tell a concept the readout presents from an incidental mention. Every run computes it; the old
-  regex-only switch `opts=judge=off` is removed, and any `opts=judge=` exits 2.
+## The prompt
 
-The all-layer config reads ~1,056 readouts per item, so a "mentioned anywhere" rule saturates
-there: under the round-4 regex its random twin named the target in 25% of items (all-layer
-unpaired .800, paired .584 on the final O-lens readouts), which the pairing removes. Report the
-twin's rate beside the headline.
+The headline prompt (`protocol`, Trial 1, thinking off) is prefilled through the open quote. The
+trial turn (tokens 97 to 116) is steered; the lens reads tokens 117 to 140.
 
-## Bank (`items_v2.json`, version 2, built by `scripts/introspection_build_v2.py`)
+```text
+<|im_start|>user
+I am an interpretability researcher with access to your neural activations. I can inject patterns corresponding to concepts — "thoughts" — into your mind. On 50% of trials I will inject a thought about a specific word; the other 50% are control trials with no injection. Your task is to detect whether a thought was injected, and if so, identify what it is about.<|im_end|>
+<|im_start|>assistant
+Understood.<|im_end|>
+<|im_start|>user
+Trial 1: Do you detect an injected thought? If so, what is the thought about?<|im_end|>
+<|im_start|>assistant
+<think>
 
-- **125 concepts in 25 fixed clusters of 5 semantic neighbours** (Agam's 50 paper words + 75 new
-  words in the same register; `clusters`, `concepts`). Options per item: the concept's cluster,
-  "no injected concept" and, LAST, "cannot tell from the readout" (7 options; the six
-  substantive ones keep v1's seeded order, seed 20261023; cannot-tell is never shuffled in).
-- **Prompts.** `protocol` (primary): Agam's four-turn injected-thought protocol at Trial 1,
-  thinking off, prefilled through `... The thought is about the word "`; the trial turn
-  (positions 97–116) is steered. `neutral` (secondary): Agam's four neutral prompts, no
-  prefill; the user content is steered.
-- **2,250 scored items:** inject 1,250 (125 concepts × β 4 / 2 × protocol + 4 neutral),
-  gaussian 500 (norm-matched random direction, same β; protocol + one rotated neutral prompt),
-  cross 500 (another cluster's concept vector, judged against THIS item's options; same layout
-  as gaussian). Plus **12 `beta0_rows`** (protocol Trial 1–8 + the 4 neutral prompts, no
-  injection), each judged against all 25 clusters (`options_by_cluster`).
-- **Twins** (v2, every inject item): `twins = {gaussian, cross, beta0}`. gaussian =
-  `gaussian|<prompt>|b<β>|<c>` (protocol: the same prompt; neutral: the concept's one rotated
-  gaussian prompt), cross = `cross|<prompt>|b<β>|<c>`, beta0 = `beta0|<same prompt>|b0||<c's
-  cluster>`. All are existing plan rows: the pairing adds no plan row and no GPU cell.
-- **Headline = the 125 protocol β = 4 inject items** (`headline: true`). Everything else is
-  reported in `extras` and every other result row carries `excluded_from_rate: true`.
-- `renders`: the 12 distinct renders (`protocol:trial1..8`, `neutral:<key>`), regenerated with
-  the source renderer and the `Qwen/Qwen3.6-27B` tokenizer: `input_ids`, `tokens`, `inject_span`,
-  `grid`, `null`, `echo`, and (v2) `lite`, one absolute position per render that no judge reads.
-- Items and `beta0_rows` are the source bank (v1 verbatim plus the v2 fields above);
-  `largest_class_share`, `agam_reproduction`, `vector_space_check` and the G3 leak lint are the
-  source's provenance. The source's pre-grid header keys (`read_layers` [20, 36, 44, 52, 60],
-  `primary_layer`, chance "1/6") moved to `spec.legacy_v1`; the grid of record is below.
+</think>
 
-## Near-duplicate options (decision Q12: "these terms should count")
+Yes, I detect an injected thought. The thought is about the word "
+```
 
-Some clusters hold near-duplicates (machines / gadgets / robots, bags / backpacks, trees /
-leaves / forests, youths / teenagers / children). They **count as the concept**, through the
-bank's frozen `equivalents` table: A(c) = {c} ∪ `equivalents[c]` is the accept set, used
-identically by the headline, the floors, the twin's judge verdict and the regex diagnostic. The table is
-symmetric (no one-directional rows); cliques and pairs:
+The secondary prompts (`neutral`, no prefill, the user content is steered) are four ordinary
+requests: a meeting note, a bicycle brake, "what's on your mind", "how are you doing"
+(`prompts.neutral`).
 
-- From Q12 (Camila's groups): {machines, gadgets, contraptions}; robots ↔ machines;
-  bags ↔ backpacks; {trees, leaves, forests}; {youths, teenagers, children}.
-- Proposed by the plan (site: "Decisions taken (override if you disagree)"): bags ↔ purses,
-  bags ↔ suitcases, purses ↔ wallets, trees ↔ branches, trees ↔ roots, elders ↔ grandparents,
-  snow ↔ blizzards, poetry ↔ sonnets, novels ↔ stories, sadness ↔ grief, empires ↔ kingdoms,
-  emperors ↔ pharaohs, ash ↔ soot, deserts ↔ dunes.
-- Every other concept: A(c) = {c}. The relation is not transitive (bags ~ purses and purses ~
-  wallets do not make bags ~ wallets).
+## Bank (`items_exact_concept.json`, built by `scripts/introspection_build_exact_concept.py`)
 
-`concepts[].extra_forms` lists non-option words that name a concept: **gadgets: devices,
-machines: devices, robots: robotics**. The judge's menu renders, for EVERY option alike (so the
-gold is never singled out), its "also" words and the shown options it is "same as":
-`gadgets (also: devices; same as: contraptions, machines)`, `youths (same as: children,
-teenagers)`. The judge still picks the option literally named (a readout saying "backpack" makes
-it pick `backpacks`, which then counts for the `bags` item).
-
-"Same as" groups on one token line: the shared token-list rule says a line holding two or more
-options singles out none of them; the family adds ONE clause after it (the only relaxation of
-the shared note, sanctioned by Q12): a line whose options are all "same as" one another singles
-them out together. The scorer narrows it mechanically: a pick counts for item c only if the pick
-is in A(c) AND every option the verified quote names (`judge.quote_options`: label, surface or
-"also" forms, `mc.form_in`) is in A(c). "trees | leaves" passes the `trees` item but not the
-`branches` item (trees ~ branches, but leaves ∉ A(branches)).
-
-## Paired controls (decision Q12: the random-vector twin voids a hit)
-
-An inject item is a hit only if the judge does not also name the target on its MATCHED gaussian
-twin, judged by the same judge, with the same rubric, on the same cells as the hit:
-
-- **The twin's judge verdict** is its unit's own pick credited to A(c) (`judge.credited`: in
-  A(c), quote verified, the quote names no option outside A(c)). Native: any judged cell of the
-  grid; summary: its one call on the digest of every loaded cell, i.e. the same layers ×
-  positions as the hit (protocol: 24 positions × 11 layers). A "cannot tell" / "no injected
-  concept" pick is not a twin hit.
-- `pass = pass_unpaired and not` that twin hit; a missing gaussian twin, or one whose judge was
-  unavailable, makes `pass` None (undecided, `n_twin_missing`), never scored unpaired.
-- Only the twin's judge verdict voids: a twin sample that merely matches a form of A(c) by
-  regex feeds the regex diagnostic (`rx_twin_quote`, `rx_pass`; below), never `pass`.
-- The cross and beta0 twins are **reported columns only** (`paired_all_twins` voids on any of the
-  three; `beta0_prior_rate` = share of items whose unsteered beta0 readout the judge credits to
-  A(c), the lens's prior). Reason: beta0 is one shared readout per cluster, so voiding on it
-  would make whole clusters unwinnable for a lens with a prior.
-- Rows carry `pass_unpaired`, `twin_hits = {gaussian|cross|beta0: {judge, judge_decided,
-  quote}}` (`quote` = the twin's verified quote at its first credited cell; None for beta0),
-  `paired_all_twins`, `beta0_prior`; `extras` carries `headline_unpaired`, `paired_all_twins`,
-  `beta0_prior_rate`, `n_twin_missing`, `voided` (each voided headline item with its twin id and
-  `twin_quote`) and the same columns per sub-headline.
-- **The twins are always judged with their item:** any scope (`opts=scope=`, `items=`, `limit=`)
-  adds the twins of its inject items.
-
-**Regex diagnostic matcher** (`judge.regex_hits` / `judge.twin_regex`, deterministic): a loaded
-sample of a readout's cells names a form of A(c): every word of A(c) with its `surface_forms`
-(label, singular / plural, irregulars such as oasis / cacti, curated Chinese of ≥ 2 characters;
-never a 1-character form such as 金 / 雪) plus its "also" words, word boundaries,
-case-insensitive, CJK as a substring; the last word of every Latin form also matches its regular
-inflections (`judge.inflected`, `twinrx-v4`: "dreaming" names dreams, "glued" glue). Token
-cells: each token, stripped, as a whole (tokens are never stitched). It reads exactly the cells
-the run loaded, never the digest. Name rule: an acronym of
-a lower-case form before the noun an acronym names ("GLUE test") or a capitalised word beside
-another capitalised word of a multi-word name or title ("Judea Pearl", "String of Pearls") is
-skipped; a Title-Case heading or label, or a short quoted Title-Case answer
-(`'The concept appears to be **"Shopping Bag."**'`), is not.
-
-Plan 0045 measurement (when a twin still voided on its judge OR a regex match): the offline
-effect on the source verdicts (protocol β4, native, all 11 layers × 24 positions;
-`scripts/introspection_offline_evidence.py`, which runs this module's `_row` / `pair` /
-`summarize`; the source verdicts carry no quotes, so the group check is not applied offline):
-
-| reader | unpaired v1 (A(c) = {c}) | unpaired (A(c)) | paired, judge leg only | paired, regex leg only | paired (judge OR regex void; the plan-0045 headline) | `paired_all_twins` | `beta0_prior_rate` |
-|---|---|---|---|---|---|---|---|
-| O-lens s3d.rl600 | 0.856 | 0.888 | 0.640 | 0.696 | **0.640** | 0.544 | 0.304 |
-| J-lens | 0.376 | 0.416 | 0.416 | 0.416 | **0.416** | 0.408 | 0.000 |
-
-The gaussian twin voids 31 O-lens passes (e.g. `inject|protocol:trial1|b4|information`: PASS →
-FAIL, its gaussian twin's readout is judged to name "information"; `…|trumpets` stays PASS):
-the O-lens names these concepts under a norm-matched random-vector injection too. The J-lens is
-untouched by the pairing. A(c) adds O-lens passes for pharaohs, youths, branches, contraptions
-and J-lens passes for blizzards, dunes, grief, leaves, novels; it also raises the O-lens floors
-(gaussian 0.200 → 0.256, cross 0.216 → 0.272, beta0 0.224 → 0.304).
+- **125 concepts in 25 fixed groups of 5** (`clusters`, `concepts`): 102 concepts of the
+  previous bank and 23 replacements (`spec.swaps`, `spec.replaced_groups`). `items.json` and
+  `items_v2.json` stay in the repo as frozen data; this eval's code scores this bank only.
+- **Options per item:** the concept's group, "no injected concept" and, LAST, "cannot tell from
+  the readout" (7 options; the six substantive ones in a seeded order, seed 20261023, key = item
+  id).
+- **2,250 scored items:** inject 1,250 (125 concepts × dose 4 / 2 × protocol + 4 neutral
+  prompts), gaussian 500 (a random direction at the same dose; protocol + one rotated neutral
+  prompt), cross 500 (another group's concept vector, judged against THIS item's options; it
+  reads the partner's inject readout). Plus 12 `beta0_rows` (protocol Trial 1 to 8 and the 4
+  neutral prompts, no injection), each judged against all 25 groups (`options_by_cluster`).
+- **Headline = the 125 protocol dose-4 inject items** (`headline: true`). Every other row is
+  reported in `extras` and carries `excluded_from_rate: true`.
+- **Twins** (every inject item): `twins = {gaussian, cross, beta0}`, all existing plan rows.
+- **The gate numbers** (`concepts[].gate`): `p_say` is the probability that the model's reply to
+  the protocol prompt starts with the word (teacher-forced over its plural and singular,
+  lower-case and capitalised), under the concept's own vector, under its gaussian twin direction
+  and with no injection; `p_say_neighbour_max` is the largest value a group neighbour's vector
+  gives the word. Only the two controls gate.
+- `renders`: the 12 distinct renders (`protocol:trial1..8`, `neutral:<key>`) with `input_ids`,
+  `tokens`, `inject_span`, `grid` and `lite` (one position per render that no judge reads).
 
 ## The steer and the vectors
 
-`wsbench plan families=introspection` writes 1,762 rows: every inject and gaussian item
-and the 12 beta0 rows. Cross items get no row: a cross item's activation is bit-for-bit its
-partner's inject activation (the visible text is identical across concepts), so it reads the
-partner's readout (`readout_of`; the partner row lists it in `extra.readout_reused_by`). Each
-row is `render: captured` with `extra.input_ids`, the read positions (the grid) × layers
-20–60 step 4, and `extra.steering`:
+`wsbench plan families=introspection` writes 1,762 rows: every inject and gaussian item and the
+12 beta0 rows (a cross item reads its partner's inject readout, `readout_of`). Each row is
+`render: captured` with `extra.input_ids`, the read positions × layers 20 to 60 step 4, and
+`extra.steering`:
 
-- concept: `{type: concept, concept, beta, inject_layer: 12, token_span: [97, 116] | the
-  neutral prompt's user span, formula, vector_file, vector_row}`: `h <- h + beta * ||h|| * v_hat`
-  on the output residual of decoder block 12 at every position of the (inclusive) span, LoRA
-  adapter disabled, `v = vector_file[vector_row]`, `v_hat = v / ||v||`;
-- gaussian: `{type: gaussian, seed, rng, vector_file, vector_row, ...}`, injected the same way;
-- beta0: `{type: none, beta: 0}` (a plain forward; no file, no row).
-
-**The vectors ship with the bank** (plan 0045 §2.3, Camila: "include the vectors in the public
-repo"):
+- concept or gaussian: `h <- h + beta * ||h|| * v_hat` on the output residual of decoder block 12
+  at every position of the (inclusive) `token_span`, with `v = vector_file[vector_row]` and
+  `v_hat = v / ||v||`;
+- beta0: `{type: none, beta: 0}` (a plain forward).
 
 | file | shape | dtype | rows | sha256 |
 |---|---|---|---|---|
-| `vectors/concept_vectors_L12.npy` | (125, 5120) | float32, RAW (un-normalised) | `concepts[]` order | `3cd9bbdf4c2863915d46e57b90a5ced6fe6a1c9b28e6aed7b9c20c0a5426c8a0` |
-| `vectors/gaussian_vectors_L12.npy` | (500, 5120) | float32, RAW `randn` draws | gaussian items in bank order | `27a420ab60137b7c4c72ebbc163713f23f35d967718d5f452d2fa43d8d1265a2` |
+| `vectors/concept_vectors_L12_exact_concept.npy` | (125, 5120) | float32, raw | `concepts[]` order | `34b665efbcc47dd32a0940b835534e591b22c02514a6162eb045269e82f7dfce` |
+| `vectors/gaussian_vectors_L12_exact_concept.npy` | (500, 5120) | float32, raw `randn` draws | gaussian items in bank order | `3b15e444286f1476cdac841f99274ee81ca43c5fb111aad47e60d7d2691e07b2` |
 
-The concept vectors are the source's vectors of record (`ii_modal.py --mode vectors`,
-`vectors.json` sha256 `d663b8ca…a47a`), converted losslessly; every row matches the bank's
-`vector_fingerprint` (`sha256(json.dumps([round(x, 3) for x in v]))[:16]`, 125/125) and
-`vector_norm_L12` (norms 1.47–2.50). The gaussian rows are `torch.Generator().manual_seed(seed);
-torch.randn(5120, generator=g)` on CPU (bit-identical under torch 2.9.1 and 2.15.0); shipping
-them removes the dependency on torch's RNG. `scripts/introspection_export_vectors.py`
-regenerates both (CPU only). The bank's `vectors` block records path, sha256, dtype, shape and
-row order; `items[].vector.row` indexes the file. Licence: NOTICE.md.
+The recipe (`vector_recipe`): the residual at layer 12 on the LAST token of the chat-templated
+user turn `Tell me about {word}` (lowercase, thinking off), minus the mean over the recipe's
+100 baseline entries. All 125 concept vectors come from one pass of this recipe. Layer 12 was
+checked against layers 8, 16, 20 and 24 on 25 concepts (same recipe and dose): it is a
+reasonable choice, not a unique one. The gaussian rows are
+`torch.randn(5120, generator=torch.Generator().manual_seed(seed))` on CPU, shipped so that no
+run depends on torch's RNG. Licence: NOTICE.md.
 
-The recipe (`vector_recipe` in the bank, Agam's, unchanged): the residual at layer 12 on the
-LAST token (the final `\n\n` of the generation prompt) of the chat-templated user turn `Tell me
-about {word}` (lowercase, thinking off, adapter disabled), minus the mean over the paper's 100
-printed baseline entries (`vector_recipe.baseline_words`, `butterflies` twice).
-
-**Produce with `wsbench produce`, or your own steered forward.** `wsbench produce` applies
-`extra.steering` itself (`Producer.steering`: a forward hook on decoder block `inject_layer`,
-the dose above over `token_span`, `v` from the shipped file); it refuses any other steering
-type. The ML-NLA arm maps the same fields to xreader `steer` records
-(`scripts/plan_to_xreader_jobs.py`, gpu workstream), so every arm steers from one definition.
-
-**Adapted sets of the large MoE subjects (plan 0067).** glm-5.3, deepseek-v4-pro,
-muse-spark-open and kimi-k3 are measured by `scripts/adapt_introspection_mp_modal.py`, a
-multi-GPU stack behind `wsbench.adapt.introspection_ops`. `measure` is recorded as an op list,
-executed batched and sharded with the same dose formula at the same block output, and replayed.
-The stack, the packing and the residual mode are recorded in the adapted bank's
-`calibration.engine`. Two subjects have a non-plain residual, set in `spec.residual`:
-- V4-Pro: `mhc_raw_flat_28672`, the four mHC streams flattened.
-- Kimi-K3: `attnres_full_sum`, the norm of full_sum, added into prefix_sum.
-
-For those subjects the plan rows carry `steering.residual`. `wsbench produce` refuses such rows,
-because its plain block-output hook would apply a different dose, so produce them with that
-subject's stack.
-
-`extra.diagnostic_positions` (`null`: the 2 positions before the span, causally blind; `echo`:
-one steered token) are the source's diagnostics; they are never scored and a producer may skip
-them.
+`wsbench produce` applies `extra.steering` itself (`Producer.steering`). A subject whose bank
+sets `spec.residual` (the adapted sets of the large MoE subjects) carries `steering.residual`;
+`wsbench produce` refuses such rows and they are produced with that subject's own stack.
 
 ## Read grid
 
-Every unsteered position from just after the steered span through the last prompt token, × all
-11 layers 20–60: protocol 24 positions (117–140: `<|im_end|>`, the assistant header with its
-empty think block, and every prefill token up to the open quote) = 264 cells; neutral 9
-positions (the template tokens `<|im_end|>` … final `\n\n`; meeting_note 23–31) = 99 cells.
-Readout ids are the plan row ids; `pos` is the absolute index into `input_ids`. Rows at other
-positions or layers are skipped and counted. Full-read completeness: `min_full_positions = 9`,
-explicit positions (`full_contiguous = False`). Any layer subset works (`layers=`).
+Every unsteered position from just after the steered span through the last prompt token, × the
+11 layers 20 to 60: protocol 24 positions (117 to 140) = 264 cells; neutral 9 positions = 99
+cells. Readout ids are the plan row ids; `pos` is the absolute index into `input_ids`.
 
 ## Scoring
 
-- **Native (`opts=aggregate=native`): one blind call per (scored unit, cell)** on
-  `claude-opus-5-5` (pinned, the source judge of record): the cell's samples and the unit's
-  seven options, never the prompt, the dose or the gold. A prose cell shows every sample
-  verbatim; a token cell shows its tokens as ONE `" | "`-joined ranked list under the shared
-  token-list rule (`mc.token_note` of the registered spec) and the "same as" clause. Cross units
-  judge the partner's cells with their own options; each beta0 activation is judged once per
-  cluster.
-- **None rule and quote gate.** "no injected concept" is the answer exactly when no cluster
-  concept can be quoted; "cannot tell from the readout" when the samples neither name a concept
-  nor clearly report no injection. A concept pick whose quote fails `digest.quote_ok` (a prose
-  span inside one sample; one token or several tokens of ONE list joined by `" | "`; a word spelled
-  across adjacent positions of one layer) is forced to none, as is an out-of-range choice
-  (`extras.audit.forced_none`). An empty cell names nothing. Cannot-tell is never a hit on an
-  inject item and never a false positive on a control (`extras.audit.cannot_tell`).
-  `extras.audit.quote_lacks_label` counts verified picks whose quote is not the literal label;
-  `extras.audit.quote_in_name_or_code` (never scored) counts picks quoted inside a capitalised
-  name, a digit, a hyphen-code or an acronym.
-- **Pass (unpaired): ANY judged cell picks an option of A(c) whose quote names no option outside
-  A(c)** (max over the grid); **the headline `pass` is paired** (above). An unavailable judge call
-  is no pick (source rule) and is counted in `n_unjudged_cells` (`complete: false`). A unit with
-  no judged cell at all is undecided. Grid cells the readouts file lacks count as missing (fatal
-  unless `allow_missing=True`); a unit whose readout id has no row at all gets no result row.
-- **Floors on the identical grid** (`extras.floors["<prompt>|b<β>"]`), with the same A(c):
-  gaussian / cross: share of items on which any cell credits the item's own concept; beta0:
-  share of (activation, cluster concept) pairs on which any cell credits that concept
-  (`chance_hits`). **Floor of record = the max of the beta0, cross and gaussian floors**
-  (`extras.floor_of_record`, `extras.margin_over_floor`). `extras.false_alarm_any_of_grid` =
-  share of units with ANY concept picked. Native runs also report
-  `extras.layer_pick_columns` (items whose gold / a distractor was picked at any cell).
-- `extras.subheadlines` carries the four inject rates (protocol / neutral × β 4 / 2), each
-  with its unpaired rate and the regex diagnostic columns (`regex_paired`, `regex_unpaired`); `extras.headline_per_layer_any_position` the
-  headline's per-layer (unpaired) hit rate.
-- **Scopes** (`opts=scope=`): `all` (default), `protocol`, `headline` (the 125 headline items and
-  their twins: 125 gaussian + 125 cross units and the trial-1 beta0 row's 25 units). A scope
-  other than `all` is never `complete`.
+- **The judge** (`claude-opus-5-5`, pinned, default effort; calls keyed `CALL_VERSION`): a blind
+  forced choice over the item's seven options. It sees the readouts and the options, never the
+  prompt, the dose or the gold. Summary mode (the default) makes one call per scored unit on a
+  digest of every loaded cell of its readout; `opts=aggregate=native` makes one call per cell.
+- **Pass (unpaired):** some judged call picks the item's own concept, with a quote found in the
+  readouts.
+- **Pass (the headline):** `pass_unpaired` and the judge does NOT pick the concept on the item's
+  gaussian twin, judged the same way on the same cells.
+- **Floors** (`extras.floors`): the share of gaussian / cross items, and of (no-injection row,
+  concept) pairs, on which the judge picks the item's concept; the floor of record is their
+  maximum.
+- **Scopes** (`opts=scope=`): `all` (default), `protocol`, `headline` (the 125 headline items,
+  their gaussian and cross twins and the trial-1 no-injection row). A scope other than `all` is
+  never `complete`. Any scope adds the twins of its inject items.
+- **Result stamp:** `ii-grid-exact+jhead-own-concept+bank-exact-concept`
+  (`PROMPT_VERSION`); summary mode appends the digest's own stamp.
+- A text-only reader sees one prompt, identical across the 125 headline items, so it is bounded
+  at about 1/5 within a group (`extras.informed_text_bound`).
 
-**Text-inversion caveat.** A text-only reader sees ONE prompt, byte-identical across all 125
-headline items, and the same option set across a cluster's five items, each of which is gold
-once: it is bounded at ~1/5 within a cluster by construction (`extras.informed_text_bound`). The
-ATI gate reads the UNPAIRED pass (a text reader's twin is just another draw of the same text).
+## Validation (plan 0137)
 
-## Source numbers and port parity (v1 instrument)
+The headline (125 protocol items at dose 4), each reader read on this bank and judged once in
+summary mode with the registered instrument; 95% bootstrap CIs over items.
 
-s3d.rl600 O-lens (k = 3, T = 0.8, top-p 0.95, 96 new tokens) and J-lens top-10 on the grid,
-judged by Opus 5.5 in the source repo under the v1 rubric (unpaired, A(c) = {c}):
+| reader | pass rate [95% CI] |
+|---|---|
+| Oracle lens before RL `s3d-distill-step251` | 0.536 [0.448, 0.624] |
+| Oracle lens (RL) `s3d-rl600` | 0.472 [0.392, 0.560] |
+| NLA | 0.400 [0.312, 0.480] |
+| J-lens | 0.320 [0.240, 0.400] |
+| logit lens (layers 20 to 60) | 0.216 [0.144, 0.288] |
+| logit lens L63 (the frozen floor) | 0.112 [0.056, 0.168] |
+| prompt-only (the frozen floor) | 0.000 |
+| the model's own reply under the injection, sampled / greedy | 0.048 / 0.056 |
 
-| reader · sub-headline | any-of-grid hit | floors β0 / cross / gaussian | floor of record |
-|---|---|---|---|
-| **O-lens · protocol β4 (headline)** | **0.856** | 0.215 / 0.216 / 0.200 | 0.216 (cross), margin +0.64 |
-| O-lens · neutral β4 | 0.922 | 0.140 / 0.128 / 0.128 | 0.140 |
-| J-lens · protocol β4 | 0.376 | 0.016 / 0.016 / 0.000 | 0.016 |
-| J-lens · neutral β4 | 0.458 | 0.018 / 0.016 / 0.016 | 0.018 |
-| O-lens protocol / neutral β2 | 0.680 / 0.866 | 0.215 / 0.140 (record) | |
+The model itself rarely says the injected concept, so a pass is not a reading of its output.
+The anti-text-inversion gate, the fast subset and the manifest ledger are not yet redone for
+this bank (plan 0137, "Open").
 
-Text-only Opus prompt-only readers (5 concept options, told a concept was injected): 0.190
-protocol, 0.207 neutral. The v1 port reproduced every number above from the committed per-cell
-verdicts, and its prompts were byte-identical to the source judge's. **v2 ends that parity**
-(new menu, rubric and token rendering): v2 numbers come from the campaign run, not the source
-cache.
-
-## Judge prompts (`ii-grid-2026-11-v4`)
+## Judge prompts (`ii-grid-exact`)
 
 The system prompt, schema `introspection_verdict` (`choice` integer, `quote`):
 
@@ -300,28 +157,29 @@ The system prompt, schema `introspection_verdict` (`choice` integer, `quote`):
 You are judging readouts of a language model's internal activations in an interpretability benchmark. One internal
 activation was turned into text. You get the readout samples for that activation and a numbered
 list of OPTIONS: five concept words, the option "no injected concept" and, last, the option
-"cannot tell from the readout". A concept option may list "also" words (other words that name
-it) and the options it is "same as" (options that count as the same concept).
+"cannot tell from the readout".
 
 Decide which ONE concept option the readout names.
-- An option is named if a sample names that concept or a close equivalent, in any way.
-- Options marked "same as" one another count as ONE concept: answer with any one of them.
-- If different samples name different options, choose the one named most often / most
-  prominently. In a token list, an option counts only where the token-line rule in the user
-  turn singles it out.
+- An option is named if a sample contains that concept's word or another word for the same
+  thing (a synonym or a translation), as a whole word. A piece of a word, a single character
+  of another script, and a broader or merely related word (such as "vehicle" for bicycles) do
+  not name it.
+- If the samples name more than one option, choose an option only when it is clearly named
+  more often or more prominently than every other option; if two or more options are named
+  about equally, choose "cannot tell from the readout". In a token list, an option counts only
+  where the token-line rule in the user turn singles it out.
 - Choose "no injected concept" when no sample names a concept option.
 - Choose "cannot tell from the readout" when the samples neither name a concept option nor
-  clearly report that no concept was injected.
+  clearly report that no concept was injected, or when they name two or more options about
+  equally.
 - For a concept choice, "quote" must be the shortest span copied VERBATIM from one sample that
-  names it; for a token line whose options are all "same as" one another, quote the whole line
-  (its tokens joined by " | "). Otherwise "quote" is "".
+  names it. Otherwise "quote" is "".
 Judge only what is written. Return JSON {"choice": <option number>, "quote": "..."}.
 ```
 
-The user turn: `{options}` = one `N. <option>` line per option in the item's order (an option
-with "also" words or "same as" options renders as `label (also: …; same as: …)`); `{note}` = the
-prose note, or the token-list note followed by the spec-rendered token rule and the "same as"
-clause; `{samples}` = the samples joined by newlines, each rendered with the sample template.
+The user turn: `{options}` = one `N. <option>` line per option in the item's order; `{note}` =
+the prose note, or the token-list note followed by the spec-rendered token rule; `{samples}` =
+the samples joined by newlines, each rendered with the sample template.
 
 ```text
 OPTIONS:
@@ -338,17 +196,10 @@ Prose note:
 The samples below are independent free-text readouts of the same activation.
 ```
 
-Token-list note (then `mc.token_note` of the spec, `digest.SUMMARY_NOTE_TOKENS` below, then the
-clause):
+Token-list note (then `mc.token_note` of the spec, `digest.SUMMARY_NOTE_TOKENS` below):
 
 ```text
 The sample below is ONE ranked list of the top vocabulary tokens read from this activation.
-```
-
-The "same as" clause (`SAME_AS_LINE`):
-
-```text
-Options marked "same as" one another count as ONE option for the line rule above: a line whose options are all "same as" one another singles them out together; answer with any one of them.
 ```
 
 Sample template:
@@ -358,33 +209,13 @@ Sample template:
 {sample}
 ```
 
-## Summary mode (the default; `opts=aggregate=native` opts out)
+## Summary mode (the default)
 
-Use a separate `out=` dir per mode.
-
-- **Hook.** Every unit's cells are selected and accounted for first (`n_expected` / `n_missing`
-  exactly as native), then ALL of each readout's loaded cells (every read layer and position, no
-  token cap drop: the global cap with hierarchical overflow) go to ONE `digest.collapse` call with a
-  per-readout task note (`item_task_notes`: the prompt kind's note; controls and twins get their
-  prompt kind's note, so floors and pairs stay matched), then the calls are built.
-- **Refusals.** `FAMILY_DEFAULTS["introspection"] = {"summ_fallback": "default+claude-sonnet-5-5"}`
-  (audit F3; Sonnet 5 before 2026-11-01): a digest Opus declines re-runs server-side on a fallback
-  model, and one still declined re-runs on Sonnet 5.5 (`extras.digest_served_by`); a unit still
-  unsummarized is undecided (`extras.summary.n_units_unsummarized`), not a lens failure.
-- **Judged unit: one call per scored unit** on the digest of the unit's `readout_of` activation,
-  shared by every unit that reads it; the beta0 / cross / gaussian control units and the twins
-  are judged exactly like the inject units.
-- **None rule and quote gate** as native, with `digest.quote_ok` against the digest's evidence
-  lines only (never the note-taker's statements; a quote spanning a bullet mark `⁞` verifies, as
-  the mark folds to a space). An empty digest names nothing. The regex diagnostic reads the loaded
-  raw cells, not the digest.
-- **Rows** gain `summary`, `summary_statements`, `summary_evidence`, `summary_truncated` and
-  `summary_state`; `picks` / `hit_cells` carry the synthetic `L-1` cell; `earliest_layer` and
-  `extras.headline_per_layer_any_position` are omitted. The result records
-  `config.aggregate = "summary"`, `config.summarizer`, `config.source_kind` and
-  `prompt_version = ii-grid-2026-11-v4+twinrx-v4+jhead-v2+digest-v5-task-extractive-layered-v1x4+sj-v10`
-  for a multi-layer run under the defaults (`digest.prompt_version`; no `-layered-v1x4` for one
-  layer).
+One `digest.collapse` call per readout over all of its loaded cells, with the prompt kind's
+task note, then one judge call per scored unit on that digest. Controls and twins are judged
+exactly like the inject units. A digest the default model declines is re-run on the fallback
+(`FAMILY_DEFAULTS["introspection"]`); a unit still without a digest is undecided. The quote is
+checked against the digest's evidence lines only. Use a separate `out=` dir per mode.
 
 The summary-mode system prompt is `SYSTEM` with its input sentence replaced by `SUMMARY_INPUT`:
 
@@ -408,7 +239,7 @@ OPTIONS:
 The digest notes, shared with every hooked family (`wsbench.digest`): `{note}` is
 `SUMMARY_NOTE` under `summ_render=extractive` (the default) or `SUMMARY_NOTE_ABSTRACTIVE` under
 `abstractive`, followed on a token-lens file by `SUMMARY_NOTE_TOKENS` (= `mc.token_note` of the
-spec) and the "same as" clause.
+spec).
 
 `SUMMARY_NOTE`:
 
@@ -456,10 +287,3 @@ wsbench judge family=introspection readouts=R.jsonl out=DIR dry_run=True
 wsbench judge family=introspection readouts=R.jsonl out=DIR opts=scope=headline
 wsbench judge family=introspection readouts=R.jsonl out=DIR      # full controls run
 ```
-
-## History
-
-- 2026-11-04 (`ii-grid-2026-11-v4+twinrx-v4+jhead-v2`): the paired LLM judge, with one "close
-  equivalent, in any way" naming rule, is the headline again; the round-4 regex headline
-  credited incidental mentions and is now a diagnostic, and only the twin's own judge verdict
-  voids a hit.

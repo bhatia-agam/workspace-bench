@@ -395,7 +395,6 @@ Header: `renders`, `spec.inject_layer`, `vector_recipe`, `vectors`, `concepts`, 
 | header | `vector_recipe` | yes | exit | subject | readplan.py:1160-1164 |  |
 | header | `vectors` | yes | exit | subject | readplan.py:1146; produce/producer.py:154-162 | relative paths resolve under REPO_ROOT (Qwen's .npy) |
 | header | `concepts` | yes | exit | copy-verbatim | introspection/judge.py:85-101 |  |
-| header | `equivalents` |  | silent | copy-verbatim | introspection/judge.py:72-74,306 |  |
 | header | `beta0_rows` | yes | exit | build | readplan.py:1153; judge.py:424 |  |
 | qwen | `GRID layers (Qwen 64 blocks)` |  | - | subject | readplan.py:588-627 | remapped by depth from report.json n_layers under WSB_BANK_ROOT (exit without it) |
 
