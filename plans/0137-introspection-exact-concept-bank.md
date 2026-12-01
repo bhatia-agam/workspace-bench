@@ -73,14 +73,15 @@ so all 125 are on the list (`panel-qwen-opus`; the previous bank's four-reader e
 GPT-6 Astra and Gemini 4 Argon were not asked, so a question one of them could have answered
 from the text stays on the list.
 
-## Open: the fast subset and the ledger
+## The fast subset and the ledger
 
-introspection is a fast family, and the fast files pin the previous bank (124 units). The re-cut
-for introspection (key `fast-after-introspection`, `scripts/fast_cut_core_half.py`, same seed)
-is made when the eval branches are stacked; until then `fast.entry` fails closed for
-introspection under `--fast`. The manifest ledger entry
-(`scripts/manifest_0101_declare.py introspection --plan 0137`) covers the family's fast-plan
-rows and is written after the re-cut.
+introspection is a fast family. The fast subset is re-cut for it as `fast-after-introspection`
+(`scripts/fast_cut_core_half.py`, same seed): against `fast-after-arithmetic-intermediates` only
+introspection's entry differs, 125 units instead of 124 (every headline item is a text-blind
+id, so all are fast units) and 251 read ids instead of 250; the totals become 1,330 units and
+1,566 read items. The five outcome-selected files are not re-frozen for it. The manifest ledger
+entry is declared after the re-cut (`scripts/manifest_0101_declare.py introspection --plan
+0137`).
 
 ## Not in this plan
 
@@ -95,5 +96,4 @@ rows and is written after the re-cut.
 ## Tests
 
 `tests/test_introspection.py` and the family's other tests follow the exact-concept judge and
-bank. `tests/golden/plan_sha_pre_0090.json` holds the bank's `plan_sha` and plan-row hash. The
-tests that pin the fast files and the ledger stay red until the open section is finished.
+bank. `tests/golden/plan_sha_pre_0090.json` holds the bank's `plan_sha` and plan-row hash. `tests/test_fast_core_half.py` and `tests/test_fast_subset.py` follow the re-cut.

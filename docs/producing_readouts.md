@@ -189,9 +189,9 @@ uv run wsbench run --fast all=True readouts_root=outputs/readouts/mylens-fast ou
 
 ## Fast subset (`--fast`)
 
-`--fast` judges the frozen subset `fast-after-arithmetic-intermediates` (`evals/fast/README.md`): 18 families
+`--fast` judges the frozen subset `fast-after-introspection` (`evals/fast/README.md`): 18 families
 (the core tier without `jailbreak_recognition` and `agentic_misalignment`), a seeded random
-half of each family's units plus the whole strict ATI subset, 1,565 read items. **A full
+half of each family's units plus the whole strict ATI subset, 1,566 read items. **A full
 readouts file is always judgeable with `--fast`**: the judge keeps the fast items itself, so
 existing full readouts need no re-read. To read only what the fast subset needs:
 
@@ -201,17 +201,20 @@ uv run wsbench run --fast all=True readouts_root=outputs/readouts/mylens-fast ou
 ```
 
 - The fast plan is the full plan's rows of the fast read items: same render, layers and
-  positions rule for every family (no `fast-after-arithmetic-intermediates` row carries a reduced-position rule), so a
+  positions rule for every family (no `fast-after-introspection` row carries a reduced-position rule), so a
   producer of the full plan needs nothing new. A pair, a headline unit or a slot is read with
   every row it needs (both members of a pair, the rows an introspection item's twins read, a
   slot's puzzle), which is why a family's read items can outnumber its units.
-- Declare the file in its sidecar: `"fast": "fast-after-arithmetic-intermediates"` and `"plan_sha"` = the FAST plan's sha
+- Declare the file in its sidecar: `"fast": "fast-after-introspection"` and `"plan_sha"` = the FAST plan's sha
   (`wsbench.reads.fast_plan_sha(family)`, i.e. `plan_sha_rows` over the rows
   `wsbench plan --fast` wrote), with `"reads": "full"`. A file that declares `fast` is judged only with
   `--fast`. `wsbench produce family=F --fast` does all of this.
 - A FAST file declaring another version is judged only when that version reads the family's
   same items at the same positions (`fast.same_reads`; with a `plan_sha`, or the same bank).
-  `fast-after-chain-intermediates` does for every family but `arithmetic_intermediates`
+  `fast-after-arithmetic-intermediates` does for every family but `introspection`
+  (`fast-after-introspection` is that cut re-cut for that family's bank
+  `items_exact_concept.json`),
+  `fast-after-chain-intermediates` does for those but `arithmetic_intermediates`
   (`fast-after-arithmetic-intermediates` is that cut re-cut for that family's bank
   `items_gated.json`),
   `fast-after-buggy-code` does for those but `chain_intermediates`
@@ -225,8 +228,8 @@ uv run wsbench run --fast all=True readouts_root=outputs/readouts/mylens-fast ou
   bank `items_v3.json`), so a `fast-v6`, `fast-v5` or `fast-v4` FAST file of a family that was
   not re-cut since is judged as it is.
   The older versions (`fast-v1` .. `fast-v3`, `fast-safety-v1` / `-v2`) read other items than
-  `fast-after-arithmetic-intermediates`, so their FAST files are refused under `--fast`: judge from a full file, or produce
-  the `fast-after-arithmetic-intermediates` plan. (Their reduced-position rows, `fast_of` with `last_n` / `punct_special`,
+  `fast-after-introspection`, so their FAST files are refused under `--fast`: judge from a full file, or produce
+  the `fast-after-introspection` plan. (Their reduced-position rows, `fast_of` with `last_n` / `punct_special`,
   exist only in those frozen files: `wsbench.readplan.resolve(rule, tokens)` still resolves
   them, on DECODED token strings.) `--fast-safety` is retired.
 - `--fast` runs on the registered Qwen3.6-27B banks only.

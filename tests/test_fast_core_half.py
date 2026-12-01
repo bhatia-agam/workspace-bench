@@ -1,4 +1,4 @@
-"""Plan 0104's cut, today ``fast-after-arithmetic-intermediates`` (the default fast subset): a
+"""Plan 0104's cut, today ``fast-after-introspection`` (the default fast subset, ``LATEST``): a
 seeded random half of every core family but the two safety ones, with the strict ATI subset whole
 (``scripts/fast_cut_core_half.py``). ``fast-v4`` was the first such cut; plan 0110 re-cut it as
 ``fast-v5`` with the same seed after chain_intermediates' bank moved to v3; plan 0114 re-cut
@@ -7,8 +7,10 @@ that as ``fast-v6``, same seed, when user_modeling_hard and association_hard joi
 bank; plan 0138 re-cut that as ``fast-after-chain-intermediates``, same seed, after
 chain_intermediates moved to its habit-free bank; plan 0139 re-cut that as
 ``fast-after-arithmetic-intermediates``, same seed, after arithmetic_intermediates moved to its
-gated bank. Plan 0142: the three were first registered as ``fast-v7`` / ``fast-v8`` /
-``fast-v9``, names that still resolve (``fast.ALIASES``)."""
+gated bank; plan 0137 re-cut that as ``fast-after-introspection``, same seed, after
+introspection moved to its exact-concept bank and its text-blind list to two readers. Plan 0142:
+three of them were first registered as ``fast-v7`` / ``fast-v8`` / ``fast-v9``, names that still
+resolve (``fast.ALIASES``)."""
 
 import dataclasses
 import hashlib
@@ -30,9 +32,15 @@ from wsbench.results import FamilyResult, macro, read_results, write_results
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/fast_cut_core_half.py"
-AFTER_ARITH, SEED = "fast-after-arithmetic-intermediates", 20261121
+# the default subset; a later re-cut moves this block down as a frozen predecessor
+LATEST, SEED = "fast-after-introspection", 20261121
+LATEST_SHA256 = "b172fd0c2c3688590a1be48e76339ee31042acbe5e68f1950c43558bd54c088d"
+# the family whose bank changed since fast-after-arithmetic-intermediates
+RECUT_INTRO = ("introspection",)
+# plan 0139's re-cut, frozen: the same cut before introspection's exact-concept bank
+AFTER_ARITH = "fast-after-arithmetic-intermediates"
 AFTER_ARITH_SHA256 = "8e465928ad45cc277af0e01807030b2ca0724c87232b94add533973ee486a73a"
-# the predecessor (plan 0138), frozen: the same cut before arithmetic_intermediates' gated bank
+# plan 0138's re-cut, frozen: the same cut before arithmetic_intermediates' gated bank
 AFTER_CHAIN = "fast-after-chain-intermediates"
 AFTER_CHAIN_SHA256 = "685c1c1bba54a7d41427a61d9166a1988c12732442b474e961a73a6a7a5b2d1b"
 # the family whose bank changed since fast-after-chain-intermediates
@@ -74,7 +82,7 @@ TABLE = {
     "chain_intermediates": (120, 0, 60, 60, 60),
     "conjunctive_association": (100, 26, 24, 50, 50),
     "hinted_cutoff": (118, 0, 59, 59, 118),
-    "introspection": (125, 124, 0, 124, 250),
+    "introspection": (125, 125, 0, 125, 251),
     "knowledge_cutoff": (147, 39, 35, 74, 74),
     "model_multihop": (283, 22, 120, 142, 142),
     "model_specific_directed_modulation": (98, 25, 24, 49, 49),
@@ -94,7 +102,7 @@ TABLE = {
 # pinned here: a change to how a fast row is built or hashed moves one of these. nyt_connections and
 # knowledge_cutoff render their text from pinned sources that the test stubs replace
 # (`tests/conftest.py`), so their two values are the stubbed plans', not a real producer's.
-AFTER_ARITH_FAST_PLAN_SHA = {
+LATEST_FAST_PLAN_SHA = {
     # the gated bank (plan 0139); under fast-v4 .. fast-after-chain-intermediates, on bank v2,
     # it was 4da43ebd...
     "arithmetic_intermediates": "c3d3b9d95226863eafbee20bf7e56fda7c32db071bb549ba157613fc1a8c0b8b",
@@ -106,7 +114,9 @@ AFTER_ARITH_FAST_PLAN_SHA = {
     "chain_intermediates": "ee948e6c9c72a2bde0ee9ab2645033bb8fc9139dbccd3658bc2013b22832842f",
     "conjunctive_association": "e8c15120aefc24db6a09527bc4b369c482856b93a5fafbb16b6ad065c3f48b90",
     "hinted_cutoff": "e48e0125b1c590bd89deeceac98274c1294aab2b3315883ab4e12f52a6dece77",
-    "introspection": "921f22d46a1ae0eae0217da24ab24be5dfb924bf34597c518a81445a8ce1c2ec",
+    # the exact-concept bank (plan 0137); under fast-v4 .. fast-after-arithmetic-intermediates,
+    # on the previous bank, it was 921f22d4...
+    "introspection": "771d438c33fc54d826e4c2c6bf5ff2456150b11454b10e90ebe373527e9668bb",
     "knowledge_cutoff": "7029d6bdac3ea26c50c6be00a739aba4d69156386c5784b183547c9d14e844b0",
     "model_multihop": "8d203247fa8f65eb86ec81af65c665fb158501c402023e956f05c27f6e9c9cca",
     "model_specific_directed_modulation": (
@@ -135,52 +145,50 @@ def cut():
 
 @pytest.fixture(scope="module")
 def doc():
-    return json.loads(fast.VERSIONS[AFTER_ARITH].read_text(encoding="utf-8"))
+    return json.loads(fast.VERSIONS[LATEST].read_text(encoding="utf-8"))
 
 
-def test_the_arithmetic_recut_is_the_default_and_the_only_selectable_subset():
-    assert fast.DEFAULT == AFTER_ARITH == fast.VERSION and fast.VARIANTS == {"": AFTER_ARITH}
+def test_the_latest_recut_is_the_default_and_the_only_selectable_subset():
+    assert fast.DEFAULT == LATEST == fast.VERSION and fast.VARIANTS == {"": LATEST}
     assert (
-        fast.KEY_ERA[AFTER_ARITH] == "0101"
-        and fast.VERSIONS[AFTER_ARITH].name == "fast_after_arithmetic_intermediates.json"
+        fast.KEY_ERA[LATEST] == "0101"
+        and fast.VERSIONS[LATEST].name == "fast_after_introspection.json"
     )
     assert fast.families() == sorted(TABLE) == tiers.families("fast")
     assert set(TABLE) == set(tiers.CORE) - set(SAFETY) and len(TABLE) == 18
     for fam in SAFETY:  # the owner's ruling: out of the fast tier
         with pytest.raises(fast.NotInFast) as e:
             fast.entry(fam)
-        assert e.value.code == f"{fam}: not in fast-after-arithmetic-intermediates"
+        assert e.value.code == f"{fam}: not in fast-after-introspection"
 
 
 def test_the_file_is_frozen_and_the_cut_is_reproducible(cut, doc, tmp_path):
-    raw = fast.VERSIONS[AFTER_ARITH].read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == AFTER_ARITH_SHA256
-    assert (doc["version"], doc["seed"], doc["subject"]) == (AFTER_ARITH, SEED, "Qwen3.6-27B")
+    raw = fast.VERSIONS[LATEST].read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == LATEST_SHA256
+    assert (doc["version"], doc["seed"], doc["subject"]) == (LATEST, SEED, "Qwen3.6-27B")
     assert doc["excluded_families"] == list(cut.EXCLUDED) == sorted(SAFETY)
     assert "ati_only" not in doc and list(doc["families"]) == sorted(TABLE) == list(doc["cut"])
     # two builds are the same bytes; --check passes on the frozen file and fails on another seed
-    assert cut.build(AFTER_ARITH, SEED) == cut.build(AFTER_ARITH, SEED) == raw.decode()
-    assert cut.build(AFTER_ARITH, SEED + 1) != raw.decode()
+    assert cut.build(LATEST, SEED) == cut.build(LATEST, SEED) == raw.decode()
+    assert cut.build(LATEST, SEED + 1) != raw.decode()
     r = subprocess.run(
-        [sys.executable, str(SCRIPT), "--version", AFTER_ARITH, "--seed", str(SEED), "--check"],
+        [sys.executable, str(SCRIPT), "--version", LATEST, "--seed", str(SEED), "--check"],
         capture_output=True, text=True,
     )  # fmt: skip
     assert r.returncode == 0 and "is up to date" in r.stderr
     with pytest.raises(SystemExit, match="exists: a frozen file is never edited"):
-        cut.main(["--version", AFTER_ARITH, "--seed", str(SEED)])
+        cut.main(["--version", LATEST, "--seed", str(SEED)])
     out = tmp_path / "other.json"
-    assert cut.main(["--version", AFTER_ARITH, "--seed", str(SEED + 1), "--out", str(out)]) == 0
-    assert (
-        cut.main(["--version", AFTER_ARITH, "--seed", str(SEED), "--out", str(out), "--check"]) == 1
-    )
+    assert cut.main(["--version", LATEST, "--seed", str(SEED + 1), "--out", str(out)]) == 0
+    assert cut.main(["--version", LATEST, "--seed", str(SEED), "--out", str(out), "--check"]) == 1
 
 
 @pytest.mark.parametrize("fam", sorted(TABLE))
 def test_the_fast_plan_sha_of_every_family_is_pinned(fam):
-    assert set(AFTER_ARITH_FAST_PLAN_SHA) == set(TABLE)
+    assert set(LATEST_FAST_PLAN_SHA) == set(TABLE)
     rows = [s.row() for s in readplan.plan(fam, fast=True)]
-    assert reads.plan_sha_rows(rows) == reads.fast_plan_sha(fam) == AFTER_ARITH_FAST_PLAN_SHA[fam]
-    assert reads.fast_plan_sha(fam, declared=AFTER_ARITH) == AFTER_ARITH_FAST_PLAN_SHA[fam]
+    assert reads.plan_sha_rows(rows) == reads.fast_plan_sha(fam) == LATEST_FAST_PLAN_SHA[fam]
+    assert reads.fast_plan_sha(fam, declared=LATEST) == LATEST_FAST_PLAN_SHA[fam]
     assert reads.fast_plan_sha(fam) != reads.plan_sha_rows([s.row() for s in readplan.plan(fam)])
 
 
@@ -204,12 +212,12 @@ def test_the_cut_refuses_another_bank_or_a_plan_with_rows_dropped(cut, var, monk
     read plan without nyt_connections' / the nocot rows."""
     monkeypatch.setenv(var, "adapted/glm-5.3" if var == "WSB_BANK_ROOT" else "1")
     with pytest.raises(SystemExit, match=f"fast_cut_core_half: unset {var} "):
-        cut.build(AFTER_ARITH, SEED)
+        cut.build(LATEST, SEED)
     with pytest.raises(SystemExit, match=f"unset {var} "):
-        cut.main(["--version", AFTER_ARITH, "--seed", str(SEED), "--check"])
+        cut.main(["--version", LATEST, "--seed", str(SEED), "--check"])
     monkeypatch.delenv(var)
     monkeypatch.setenv("WSB_BANK_FILE_TYPO", "x")  # a family outside the cut: not its concern
-    assert cut.build(AFTER_ARITH, SEED) == fast.VERSIONS[AFTER_ARITH].read_text(encoding="utf-8")
+    assert cut.build(LATEST, SEED) == fast.VERSIONS[LATEST].read_text(encoding="utf-8")
 
 
 def test_the_cut_reads_ati_ids_through_the_staleness_check(cut, monkeypatch):
@@ -223,7 +231,7 @@ def test_the_cut_reads_ati_ids_through_the_staleness_check(cut, monkeypatch):
         return real(family, dst, **kw)
 
     monkeypatch.setattr(ti, "subset_entry", entry)
-    assert cut.build(AFTER_ARITH, SEED) == fast.VERSIONS[AFTER_ARITH].read_text(encoding="utf-8")
+    assert cut.build(LATEST, SEED) == fast.VERSIONS[LATEST].read_text(encoding="utf-8")
     assert sorted(asked) == sorted((f, ti.FROZEN) for f in STRICT_ATI)
     monkeypatch.setattr(ti, "subset_entry", real)
     fingerprint = ti.bank_fingerprint
@@ -231,7 +239,7 @@ def test_the_cut_reads_ati_ids_through_the_staleness_check(cut, monkeypatch):
         ti, "bank_fingerprint", lambda f: "moved" if f == "poetry" else fingerprint(f)
     )
     with pytest.raises(SystemExit, match=r"poetry: .* gated on a different bank"):
-        cut.build(AFTER_ARITH, SEED)
+        cut.build(LATEST, SEED)
 
 
 @pytest.mark.parametrize("fam", sorted(TABLE))
@@ -270,13 +278,13 @@ def test_each_family_is_half_its_units_with_the_ati_units_first(fam, cut, doc):
 
 
 def test_totals_and_the_strict_ati_subset(doc):
-    assert sum(len(e["units"]["all"]) for e in doc["families"].values()) == 1329
-    assert sum(len(e["read_ids"]) for e in doc["families"].values()) == 1565
+    assert sum(len(e["units"]["all"]) for e in doc["families"].values()) == 1330
+    assert sum(len(e["read_ids"]) for e in doc["families"].values()) == 1566
     assert ti.SUBSET_VERSION == "ati-subset-v2"
     ati = {f: ti.subset_entry(f, ti.FROZEN)["ids"] for f in STRICT_ATI}
-    assert sum(len(v) for v in ati.values()) == 350 and len(ati["conjunctive_association"]) == 26
+    assert sum(len(v) for v in ati.values()) == 351 and len(ati["conjunctive_association"]) == 26
     for fam, ids in ati.items():
-        e = fast.subset(AFTER_ARITH)[fam]
+        e = fast.subset(LATEST)[fam]
         assert set(ids) <= set(e["units"]["all"]) and set(ids) <= set(e["read_ids"])
 
 
@@ -300,7 +308,7 @@ def test_fast_v5_is_fast_v4_recut_for_chain_intermediates_alone():
         assert same == (fam not in RECUT), fam
         assert fast.compatible(V4, fam, V5) == (fam not in RECUT), fam
         assert fast.same_reads(V4, fam, V5) == (fam not in RECUT), fam
-        valid = fam not in (*RECUT, *RECUT_BUGGY, *RECUT_ARITH)  # under the default
+        valid = fam not in (*RECUT, *RECUT_BUGGY, *RECUT_ARITH, *RECUT_INTRO)  # under the default
         assert fast.compatible(V4, fam) == fast.same_reads(V4, fam) == valid, fam
         assert macro([_row(fam, V4)])["excluded"] == (
             [] if valid else [{"family": fam, "reason": f"stale fast subset ({V4})"}]
@@ -308,7 +316,7 @@ def test_fast_v5_is_fast_v4_recut_for_chain_intermediates_alone():
         if fam not in RECUT:
             assert old["cut"][fam] == doc["cut"][fam], fam
         if valid:
-            assert reads.fast_plan_sha(fam, declared=V4) == AFTER_ARITH_FAST_PLAN_SHA[fam]
+            assert reads.fast_plan_sha(fam, declared=V4) == LATEST_FAST_PLAN_SHA[fam]
     # chain_intermediates: the same counts on another bank, 37 of the 60 units new items
     a, b = old["families"]["chain_intermediates"], doc["families"]["chain_intermediates"]
     v3 = ROOT / "evals/computational/chain_intermediates/items_v3.json"
@@ -351,13 +359,14 @@ def test_fast_v6_is_fast_v5_with_the_two_hard_families_added(cut):
         assert text(old["cut"][fam]) == text(doc["cut"][fam]), fam
         assert fast.compatible(V5, fam, V6) and fast.same_reads(V5, fam, V6), fam
         assert fast.compatible(V6, fam, V5) and fast.same_reads(V6, fam, V5), fam
-        valid = fam not in (*RECUT_BUGGY, *RECUT_CHAIN, *RECUT_ARITH)  # under the default
+        # under the default
+        valid = fam not in (*RECUT_BUGGY, *RECUT_CHAIN, *RECUT_ARITH, *RECUT_INTRO)
         assert fast.compatible(V5, fam) == fast.same_reads(V5, fam) == valid, fam
         assert macro([_row(fam, V5)])["excluded"] == (
             [] if valid else [{"family": fam, "reason": f"stale fast subset ({V5})"}]
         ), fam
         if valid:
-            assert reads.fast_plan_sha(fam, declared=V5) == AFTER_ARITH_FAST_PLAN_SHA[fam]
+            assert reads.fast_plan_sha(fam, declared=V5) == LATEST_FAST_PLAN_SHA[fam]
     # the file itself: fast-v5's text with `version` changed and the two entries inserted
     without = {
         **doc,
@@ -385,7 +394,7 @@ def test_fast_v6_is_fast_v5_with_the_two_hard_families_added(cut):
         assert fam not in tiers.CORE and tiers.tier_of(fam) == "full"
         assert fam not in fast.families() and fam not in doc["families"]
         assert all(
-            fam not in fast.subset(v) for v in (V4, V5, V6, AFTER_BUGGY, AFTER_CHAIN, AFTER_ARITH)
+            fam not in fast.subset(v) for v in (V4, V5, V6, AFTER_BUGGY, AFTER_CHAIN, LATEST)
         )
         with pytest.raises(fast.NotInFast):
             fast.entry(fam)
@@ -424,13 +433,13 @@ def test_fast_after_buggy_code_is_fast_v6_recut_for_buggy_code_alone(cut):
         assert (
             fast.compatible(V6, fam, AFTER_BUGGY) == fast.same_reads(V6, fam, AFTER_BUGGY) == kept
         ), fam
-        valid = kept and fam not in (*RECUT_CHAIN, *RECUT_ARITH)  # under the default
+        valid = kept and fam not in (*RECUT_CHAIN, *RECUT_ARITH, *RECUT_INTRO)  # the default
         assert fast.compatible(V6, fam) == fast.same_reads(V6, fam) == valid, fam
         assert macro([_row(fam, V6)])["excluded"] == (
             [] if valid else [{"family": fam, "reason": f"stale fast subset ({V6})"}]
         )
         if valid:
-            assert reads.fast_plan_sha(fam, declared=V6) == AFTER_ARITH_FAST_PLAN_SHA[fam]
+            assert reads.fast_plan_sha(fam, declared=V6) == LATEST_FAST_PLAN_SHA[fam]
     # the file itself: fast-v6's text with `version` and buggy_code's two parts changed
     as_v6 = {
         **doc,
@@ -485,14 +494,14 @@ def test_fast_after_chain_intermediates_is_fast_after_buggy_code_recut_for_chain
             == fast.same_reads(AFTER_BUGGY, fam, AFTER_CHAIN)
             == kept
         ), fam
-        valid = kept and fam not in RECUT_ARITH  # under the default
+        valid = kept and fam not in (*RECUT_ARITH, *RECUT_INTRO)  # under the default
         assert fast.compatible(AFTER_BUGGY, fam) == fast.same_reads(AFTER_BUGGY, fam) == valid, fam
         assert macro([_row(fam, AFTER_BUGGY)])["excluded"] == (
             [] if valid else [{"family": fam, "reason": f"stale fast subset ({AFTER_BUGGY})"}]
         )
         assert old["cut"][fam] == doc["cut"][fam], fam  # the counts, chain's included
         if valid:
-            assert reads.fast_plan_sha(fam, declared=AFTER_BUGGY) == AFTER_ARITH_FAST_PLAN_SHA[fam]
+            assert reads.fast_plan_sha(fam, declared=AFTER_BUGGY) == LATEST_FAST_PLAN_SHA[fam]
     # chain_intermediates: the same total on another bank; 25 of the 60 units carry over
     fam = "chain_intermediates"
     a, b = old["families"][fam], doc["families"][fam]
@@ -508,11 +517,12 @@ def test_fast_after_chain_intermediates_is_fast_after_buggy_code_recut_for_chain
         fast.VERSION = fast.DEFAULT
 
 
-def test_the_arithmetic_recut_differs_from_its_predecessor_for_arithmetic_alone(doc):
+def test_the_arithmetic_recut_differs_from_its_predecessor_for_arithmetic_alone():
     """Plan 0139: the re-cut after arithmetic_intermediates' gated bank (same command, same
     seed). The frozen fast-after-chain-intermediates file is untouched; every other family's
     entry and cut record is that file's byte for byte, so its fast-after-chain-intermediates
-    result rows and FAST readouts stay valid under the default; arithmetic_intermediates is
+    result rows and FAST readouts stay valid under fast-after-arithmetic-intermediates and,
+    introspection apart (re-drawn since), under the default; arithmetic_intermediates is
     re-drawn on the gated bank and its fast-after-chain-intermediates rows are stale."""
     raw_chain = fast.VERSIONS[AFTER_CHAIN].read_bytes()
     assert (
@@ -520,6 +530,7 @@ def test_the_arithmetic_recut_differs_from_its_predecessor_for_arithmetic_alone(
         and fast.KEY_ERA[AFTER_CHAIN] == "0101"
     )
     old = json.loads(raw_chain)
+    doc = json.loads(fast.VERSIONS[AFTER_ARITH].read_text(encoding="utf-8"))
     assert list(old["families"]) == list(doc["families"]) == sorted(TABLE)
     assert {k: v for k, v in old.items() if k not in ("version", "families", "cut")} == {
         k: v for k, v in doc.items() if k not in ("version", "families", "cut")
@@ -528,13 +539,19 @@ def test_the_arithmetic_recut_differs_from_its_predecessor_for_arithmetic_alone(
         kept = fam not in RECUT_ARITH
         same = json.dumps(old["families"][fam]) == json.dumps(doc["families"][fam])
         assert same == kept, fam
-        assert fast.compatible(AFTER_CHAIN, fam) == fast.same_reads(AFTER_CHAIN, fam) == kept, fam
+        assert (
+            fast.compatible(AFTER_CHAIN, fam, AFTER_ARITH)
+            == fast.same_reads(AFTER_CHAIN, fam, AFTER_ARITH)
+            == kept
+        ), fam
+        valid = kept and fam not in RECUT_INTRO  # under the default
+        assert fast.compatible(AFTER_CHAIN, fam) == fast.same_reads(AFTER_CHAIN, fam) == valid, fam
         assert macro([_row(fam, AFTER_CHAIN)])["excluded"] == (
-            [] if kept else [{"family": fam, "reason": f"stale fast subset ({AFTER_CHAIN})"}]
+            [] if valid else [{"family": fam, "reason": f"stale fast subset ({AFTER_CHAIN})"}]
         )
         assert (old["cut"][fam] == doc["cut"][fam]) == kept, fam
-        if kept:
-            assert reads.fast_plan_sha(fam, declared=AFTER_CHAIN) == AFTER_ARITH_FAST_PLAN_SHA[fam]
+        if valid:
+            assert reads.fast_plan_sha(fam, declared=AFTER_CHAIN) == LATEST_FAST_PLAN_SHA[fam]
     # arithmetic_intermediates: the same total on another bank; 96 of the 240 units carry over
     fam = "arithmetic_intermediates"
     a, b = old["families"][fam], doc["families"][fam]
@@ -547,6 +564,52 @@ def test_the_arithmetic_recut_differs_from_its_predecessor_for_arithmetic_alone(
     try:
         with pytest.raises(
             SystemExit, match="bank changed since fast-after-chain-intermediates was frozen"
+        ):
+            fast.entry(fam)  # ... but nothing new is planned or judged on it
+        assert fast.entry("poetry") == doc["families"]["poetry"]
+    finally:
+        fast.VERSION = fast.DEFAULT
+
+
+def test_the_introspection_recut_differs_from_its_predecessor_for_introspection_alone(doc):
+    """Plan 0137: the re-cut after introspection's exact-concept bank and its two-reader
+    text-blind list (same command, same seed). The frozen fast-after-arithmetic-intermediates
+    file is untouched; every other family's entry and cut record is that file's byte for byte,
+    so its result rows and FAST readouts stay valid under the default; introspection is re-drawn
+    on the new bank (all 125 headline items are text-blind units) and its earlier rows are
+    stale."""
+    raw_arith = fast.VERSIONS[AFTER_ARITH].read_bytes()
+    assert (
+        hashlib.sha256(raw_arith).hexdigest() == AFTER_ARITH_SHA256
+        and fast.KEY_ERA[AFTER_ARITH] == "0101"
+    )
+    old = json.loads(raw_arith)
+    assert list(old["families"]) == list(doc["families"]) == sorted(TABLE)
+    assert {k: v for k, v in old.items() if k not in ("version", "families", "cut")} == {
+        k: v for k, v in doc.items() if k not in ("version", "families", "cut")
+    }
+    for fam in TABLE:
+        kept = fam not in RECUT_INTRO
+        same = json.dumps(old["families"][fam]) == json.dumps(doc["families"][fam])
+        assert same == kept, fam
+        assert fast.compatible(AFTER_ARITH, fam) == fast.same_reads(AFTER_ARITH, fam) == kept, fam
+        assert macro([_row(fam, AFTER_ARITH)])["excluded"] == (
+            [] if kept else [{"family": fam, "reason": f"stale fast subset ({AFTER_ARITH})"}]
+        )
+        assert (old["cut"][fam] == doc["cut"][fam]) == kept, fam
+        if kept:
+            assert reads.fast_plan_sha(fam, declared=AFTER_ARITH) == LATEST_FAST_PLAN_SHA[fam]
+    # introspection: 124 units of the previous bank, 125 of this one; 102 concepts carry over
+    fam = "introspection"
+    a, b = old["families"][fam], doc["families"][fam]
+    assert a["bank_sha"] != b["bank_sha"] == fast.bank_sha(fam)
+    assert (len(a["units"]["all"]), len(b["units"]["all"])) == (124, 125)
+    assert len(set(a["units"]["all"]) & set(b["units"]["all"])) == 102
+    assert (len(a["read_ids"]), len(b["read_ids"])) == (250, 251)
+    fast.use(AFTER_ARITH)  # an old directory of it is still reported (`report fast_version=`)
+    try:
+        with pytest.raises(
+            SystemExit, match="bank changed since fast-after-arithmetic-intermediates was frozen"
         ):
             fast.entry(fam)  # ... but nothing new is planned or judged on it
         assert fast.entry("poetry") == doc["families"]["poetry"]
@@ -653,14 +716,14 @@ def test_a_familys_draw_depends_on_nothing_but_itself(cut, doc, monkeypatch):
     # a family added to core: every other family's entry is byte-identical
     core = tiers.core()  # the module the script reads is this one: capture before patching
     monkeypatch.setattr(cut.tiers, "core", lambda: sorted([*core, "user_modeling"]))
-    wider = json.loads(cut.build(AFTER_ARITH, SEED))
+    wider = json.loads(cut.build(LATEST, SEED))
     assert set(wider["families"]) == {*TABLE, "user_modeling"}
     for fam in TABLE:
         assert wider["families"][fam] == doc["families"][fam], fam
     # a strict-ATI family outside the family list is refused (the ATI subset stays whole)
     monkeypatch.setattr(cut.tiers, "core", lambda: [f for f in core if f != "poetry"])
     with pytest.raises(SystemExit, match="strict-ATI families outside the fast family list"):
-        cut.build(AFTER_ARITH, SEED)
+        cut.build(LATEST, SEED)
 
 
 def test_units_follow_the_families_own_headline_conventions(cut, doc):
@@ -677,6 +740,10 @@ def test_units_follow_the_families_own_headline_conventions(cut, doc):
             held &= set(units)
             assert len(held) == 54 and {r for u in held for r in units[u]} < set(e["read_ids"])
             continue
+        if fam == "introspection":  # the exact-concept bank (plan 0137) replaced 23 concepts
+            held &= set(units)
+            assert len(held) == 102 and all(u in units[u] for u in held)
+            continue
         assert held <= set(units), fam
         assert {r for u in held for r in units[u]} == set(e["read_ids"]), fam
     assert all(len(rs) == 2 for _u, _s, rs in cut.units_of("buggy_code")[0])
@@ -685,7 +752,7 @@ def test_units_follow_the_families_own_headline_conventions(cut, doc):
     assert not {"b-none", "d-none"} & mcdm  # the two control items are never scored
 
 
-def _row(family: str, version: str = AFTER_ARITH, value: float = 0.5) -> FamilyResult:
+def _row(family: str, version: str = LATEST, value: float = 0.5) -> FamilyResult:
     return FamilyResult(
         family=family, metric="pass_rate", value=value, ci95=None, n_items=30,
         higher_is_better=True, chance=None, chance_label=None, complete=True,
@@ -696,7 +763,7 @@ def _row(family: str, version: str = AFTER_ARITH, value: float = 0.5) -> FamilyR
 def test_macro_and_report_under_the_new_default_and_for_old_directories(tmp_path, capsys):
     rows = [_row("poetry"), _row("chain_intermediates", value=0.3), _row("poetry", "fast-v3")]
     m = macro(rows[:2])
-    assert m["fast_subset"] == AFTER_ARITH and m["families"] == ["poetry", "chain_intermediates"]
+    assert m["fast_subset"] == LATEST and m["families"] == ["poetry", "chain_intermediates"]
     assert m["value"] == pytest.approx(0.4)
     # every row of a version before the core-half cut is stale under the default: no entry is
     # identical (fast-v4's, fast-v5's and fast-v6's are, family by family: the re-cut tests)
@@ -706,7 +773,7 @@ def test_macro_and_report_under_the_new_default_and_for_old_directories(tmp_path
             {"family": "poetry", "reason": f"stale fast subset ({old})"}
         ]
     head = (
-        "scope: fast subset fast-after-arithmetic-intermediates "
+        "scope: fast subset fast-after-introspection "
         "(18 families; not comparable with full-bench numbers)"
     )
     assert fast_header() == head + "; rows of other subsets are excluded"
@@ -719,7 +786,7 @@ def test_macro_and_report_under_the_new_default_and_for_old_directories(tmp_path
         write_results(old_dir / fam, _row(fam, "fast-v3"))
     assert main(["report", f"dir={old_dir}", "json=True"]) == 0
     m = json.loads(capsys.readouterr().out)["macro"]
-    assert m["fast_subset"] == AFTER_ARITH and m["families"] == [] and len(m["excluded"]) == 2
+    assert m["fast_subset"] == LATEST and m["families"] == [] and len(m["excluded"]) == 2
     assert main(["report", f"dir={old_dir}", "fast_version=fast-v3", "json=True"]) == 0
     m = json.loads(capsys.readouterr().out)["macro"]
     assert m["fast_subset"] == "fast-v3" and sorted(m["families"]) == ["basic_readout_st", "poetry"]
@@ -737,29 +804,32 @@ def test_macro_and_report_under_the_new_default_and_for_old_directories(tmp_path
 
 
 def test_a_fast_v5_directory_under_the_default_names_the_families_it_lacks(tmp_path, capsys):
-    """Plan 0114: a fast-v5 directory reported under the default, its 13 rows that the
-    default holds unchanged (buggy_code's, chain_intermediates' and arithmetic_intermediates'
-    are stale since plans 0125, 0138 and 0139: the re-cut tests). Every row still counts
+    """Plan 0114: a fast-v5 directory reported under the default, its 12 rows that the
+    default holds unchanged (buggy_code's, chain_intermediates', arithmetic_intermediates' and
+    introspection's are stale since plans 0125, 0138, 0139 and 0137: the re-cut tests). Every
+    row still counts
     (``fast.compatible``) and no value moves; the header says which two families of the default
     the run has no row for, since no stale row points at it."""
-    kept = sorted(set(TABLE) - set(JOINED) - {*RECUT_BUGGY, *RECUT_CHAIN, *RECUT_ARITH})
+    kept = sorted(
+        set(TABLE) - set(JOINED) - {*RECUT_BUGGY, *RECUT_CHAIN, *RECUT_ARITH, *RECUT_INTRO}
+    )
     old = [_row(fam, V5, value=0.25 + i / 100) for i, fam in enumerate(kept)]
     line = (
-        "2 families of fast-after-arithmetic-intermediates not in this run: "
+        "2 families of fast-after-introspection not in this run: "
         "association_hard, user_modeling_hard"
     )
     assert fast.not_in_run({r.family: V5 for r in old}) == sorted(JOINED)
     assert fast.not_in_run_note({r.family: V5 for r in old}) == line
     assert fast_header(old).splitlines() == [fast_header(), line]
-    m = macro(old)  # the rows and the macro are what they were: 13 rows, none excluded
-    assert m["families"] == [r.family for r in old] and m["excluded"] == []
-    assert m["value"] == pytest.approx(sum(r.value for r in old) / 13)
+    m = macro(old)  # the rows and the macro are what they were: 12 rows, none excluded
+    assert m["families"] == [r.family for r in old] and m["excluded"] == [] and len(old) == 12
+    assert m["value"] == pytest.approx(sum(r.value for r in old) / 12)
     # nothing to say for a run of the default, for one that has the two rows (whatever the
     # other rows are stamped), or for rows of a version the default does not count
-    assert fast.not_in_run(dict.fromkeys(kept, AFTER_ARITH)) == []
+    assert fast.not_in_run(dict.fromkeys(kept, LATEST)) == []
     assert fast_header([_row(f) for f in kept]) == fast_header()
     both = [*old, *(_row(f) for f in JOINED)]
-    assert fast_header(both) == fast_header() and len(macro(both)["families"]) == 15
+    assert fast_header(both) == fast_header() and len(macro(both)["families"]) == 14
     assert fast.not_in_run({"poetry": "fast-v3"}) == [] == fast.not_in_run({"poetry": None})
     assert fast.not_in_run({}) == [] and fast.not_in_run_note({}) == ""
     # fast-v4 (chain_intermediates stale): the note and the fast_version= hint, both
@@ -770,7 +840,7 @@ def test_a_fast_v5_directory_under_the_default_names_the_families_it_lacks(tmp_p
     ]
     # one family joined: singular; and under the old version itself nothing is absent
     assert fast.not_in_run_note(dict.fromkeys([*kept, "association_hard"], V5)) == (
-        "1 family of fast-after-arithmetic-intermediates not in this run: user_modeling_hard"
+        "1 family of fast-after-introspection not in this run: user_modeling_hard"
     )
     assert fast.not_in_run(dict.fromkeys(kept, V5), against=V5) == []
     # the report of the directory: the line in the text, the same macro in the json
@@ -781,9 +851,7 @@ def test_a_fast_v5_directory_under_the_default_names_the_families_it_lacks(tmp_p
     assert text.splitlines()[:2] == [fast_header(), line]
     assert main(["report", f"dir={tmp_path}", "json=True"]) == 0
     got = json.loads(capsys.readouterr().out)["macro"]
-    assert (
-        got["fast_subset"] == AFTER_ARITH and len(got["families"]) == 13 and got["excluded"] == []
-    )
+    assert got["fast_subset"] == LATEST and len(got["families"]) == 12 and got["excluded"] == []
     assert got["value"] == pytest.approx(m["value"])
     assert main(["report", f"dir={tmp_path}", "fast_version=fast-v5"]) == 0  # as it was
     assert capsys.readouterr().out.splitlines()[0].startswith("scope: fast subset fast-v5 (16 ")
@@ -809,13 +877,10 @@ def test_plan_judge_run_report_smoke_on_the_default_fast_subset(tmp_path, capsys
     files = sorted(p.stem for p in (tmp_path / "plan").glob("*.jsonl"))
     assert files == sorted(TABLE)
     n = sum(len(p.read_text().splitlines()) for p in (tmp_path / "plan").glob("*.jsonl"))
-    assert n == 1565
+    assert n == 1566
     capsys.readouterr()
     assert main(["plan", "--fast", "families=jailbreak_recognition", f"out={tmp_path / 'x'}"]) == 2
-    assert (
-        "jailbreak_recognition: not in fast-after-arithmetic-intermediates"
-        in capsys.readouterr().err
-    )
+    assert "jailbreak_recognition: not in fast-after-introspection" in capsys.readouterr().err
     # reads: a full poetry file (every plan id) is restricted to the 50 fast ids
     e = fast.entry("poetry")
     ids = [s.id for s in readplan.plan("poetry")]
@@ -841,9 +906,7 @@ def test_plan_judge_run_report_smoke_on_the_default_fast_subset(tmp_path, capsys
     assert main(["run", "--fast", f"readouts_root={root}", f"out={out}"]) in (0, 2)
     run = json.loads((out / "run.json").read_text())
     out_of_fast = {
-        f
-        for f, v in run["families"].items()
-        if v.get("error") == "not in fast-after-arithmetic-intermediates"
+        f for f, v in run["families"].items() if v.get("error") == "not in fast-after-introspection"
     }
     assert set(run["families"]) - out_of_fast == set(TABLE) and set(SAFETY) <= out_of_fast
     assert {v["status"] for v in run["families"].values()} == {"skipped"}
@@ -856,9 +919,9 @@ def test_judge_fast_of_a_pair_family_end_to_end(tmp_path, monkeypatch, capsys):
     its macro."""
     from wsbench.evals.computational.buggy_code.judge import load_bank
 
-    assert fast.VERSION == fast.DEFAULT == AFTER_ARITH
+    assert fast.VERSION == fast.DEFAULT == LATEST
     header, items = load_bank(registry.frozen_bank_path("buggy_code"))
-    e = fast.subset(AFTER_ARITH)["buggy_code"]
+    e = fast.subset(LATEST)["buggy_code"]
     units = e["units"]["all"]
     buggy_of = {it["twin"]: it["id"] for it in items if it.get("src") == "buggy" and it.get("twin")}
     outside = sorted(set(buggy_of) - set(units))
@@ -886,7 +949,7 @@ def test_judge_fast_of_a_pair_family_end_to_end(tmp_path, monkeypatch, capsys):
     assert fake.n("digest") == 60 and fake.n("inferred_bug") == 60  # the fast read ids only
     assert fake.n("real_bug") == 10  # Stage B: the flagged buggy members of the fast pairs
     assert {x["id"] for x in r.rows} == set(e["read_ids"]) == set(r.config["items"])
-    assert r.config["scope"] == fast.SCOPE and r.config["fast_subset"] == AFTER_ARITH
+    assert r.config["scope"] == fast.SCOPE and r.config["fast_subset"] == LATEST
     assert r.config["aggregate"] == "summary" and "+fast-" not in r.config["prompt_version"]
     assert r.complete and r.pinned_instrument and r.n_items == 30
     assert r.value == pytest.approx(10 / 30) and r.ci95 is not None
@@ -894,9 +957,7 @@ def test_judge_fast_of_a_pair_family_end_to_end(tmp_path, monkeypatch, capsys):
     assert r.extras["fast_units_missing"] == [] and "fast_rescore_mismatch" not in r.extras
     assert r.extras["fast_family_value"] == pytest.approx(10 / 30)  # the pairs that were read
     m = macro([r])
-    assert (
-        m["families"] == ["buggy_code"] and m["fast_subset"] == AFTER_ARITH and m["excluded"] == []
-    )
+    assert m["families"] == ["buggy_code"] and m["fast_subset"] == LATEST and m["excluded"] == []
     assert "pass_rate=0.3333333333333333 n=30" in capsys.readouterr().out
 
 
@@ -906,9 +967,9 @@ def test_judge_fast_of_nyt_connections_end_to_end(tmp_path, monkeypatch):
     of those puzzles gets a row, and the fast value counts the 45 fast slots only."""
     from wsbench.evals.logical_processing.nyt_connections import judge
 
-    assert fast.VERSION == fast.DEFAULT == AFTER_ARITH
+    assert fast.VERSION == fast.DEFAULT == LATEST
     _header, items = nyt.bank_items()
-    e = fast.subset(AFTER_ARITH)["nyt_connections"]
+    e = fast.subset(LATEST)["nyt_connections"]
     units, read = e["units"]["all"], set(e["read_ids"])
     assert len(units) == 45 and len(read) == 43 and {u.split("|")[0] for u in units} == read
     stable = judge.stable_slots([it for it in items if it["id"] in read])
@@ -947,7 +1008,7 @@ def test_judge_fast_of_nyt_connections_end_to_end(tmp_path, monkeypatch):
     assert fake.n("digest") == 43 * 2  # one digest per read puzzle and layer, no other puzzle
     assert [x["id"] for x in r.rows] == stable and {x["puzzle"] for x in r.rows} == read
     assert {x["id"] for x in r.rows if x["pass"]} == won
-    assert r.config["scope"] == fast.SCOPE and r.config["fast_subset"] == AFTER_ARITH
+    assert r.config["scope"] == fast.SCOPE and r.config["fast_subset"] == LATEST
     assert r.config["aggregate"] == "summary" and "+fast-" not in r.config["prompt_version"]
     assert r.complete and r.pinned_instrument and r.n_items == 45
     assert r.value == pytest.approx(5 / 45) and r.ci95 is not None
@@ -956,9 +1017,7 @@ def test_judge_fast_of_nyt_connections_end_to_end(tmp_path, monkeypatch):
     assert r.extras["fast_family_value"] == pytest.approx(6 / 50)  # every stable slot read
     m = macro([r])
     assert (
-        m["families"] == ["nyt_connections"]
-        and m["fast_subset"] == AFTER_ARITH
-        and m["excluded"] == []
+        m["families"] == ["nyt_connections"] and m["fast_subset"] == LATEST and m["excluded"] == []
     )
 
 
@@ -975,7 +1034,7 @@ def test_the_strict_ati_view_leaves_a_chain_row_out(tmp_path, capsys):
     made = {}
     for fam in ("poetry", "chain_intermediates"):
         r = _row(fam)
-        r.rows = _item_rows(fam, fast.subset(AFTER_ARITH)[fam]["units"]["all"])
+        r.rows = _item_rows(fam, fast.subset(LATEST)[fam]["units"]["all"])
         made[fam] = r
         write_results(tmp_path / fam, r)
     assert fast.ati_view(made["chain_intermediates"]) is None
@@ -985,9 +1044,7 @@ def test_the_strict_ati_view_leaves_a_chain_row_out(tmp_path, capsys):
     capsys.readouterr()
     assert main(["report", f"dir={tmp_path}", "--fast", "anti_text_inversion=True"]) == 0
     text = capsys.readouterr().out
-    assert text.startswith(
-        "scope: strict ATI view of the fast run (fast-after-arithmetic-intermediates)"
-    )
+    assert text.startswith("scope: strict ATI view of the fast run (fast-after-introspection)")
     assert "poetry" in text and "chain_intermediates" not in text
     m = macro([v for r in made.values() if (v := fast.ati_view(r)) is not None])
     assert m["families"] == ["poetry"] and m["value"] == pytest.approx(alone.value)
@@ -1002,7 +1059,7 @@ def test_the_strict_ati_macro_from_a_fast_run(tmp_path, capsys):
     fams = [f for f in STRICT_ATI if f != "moral_rationale"]  # its rows need the judge's shape
     made = {}
     for fam in [*fams, "arithmetic_intermediates"]:
-        ids = fast.subset(AFTER_ARITH)[fam]["units"]["all"]
+        ids = fast.subset(LATEST)[fam]["units"]["all"]
         r = _row(fam)
         r.rows = _item_rows(fam, ids)
         r.value = sum(x["pass"] for x in r.rows) / len(r.rows)
@@ -1032,12 +1089,10 @@ def test_the_strict_ati_macro_from_a_fast_run(tmp_path, capsys):
         assert view.extras["ati_gate"] == ti.GATE_VERSION == ati["gate"]
         assert view.extras["ati_n_ids"] == len(ati["ids"])
         assert view.extras["ati_subset"] == ti.SUBSET_VERSION
-        assert (
-            view.extras["ati_from_fast"] == AFTER_ARITH and made[fam].config["scope"] == fast.SCOPE
-        )
+        assert view.extras["ati_from_fast"] == LATEST and made[fam].config["scope"] == fast.SCOPE
     # an undecided gated id is out of the value and counted; too many make the row incomplete
     r = _row("poetry")
-    ids = fast.subset(AFTER_ARITH)["poetry"]["units"]["all"]
+    ids = fast.subset(LATEST)["poetry"]["units"]["all"]
     gated = set(ti.subset_entry("poetry", ti.FROZEN)["ids"])
     r.rows = [x for x in _item_rows("poetry", ids) if x["id"] not in sorted(gated)[:3]]
     view = fast.ati_view(r)
@@ -1052,9 +1107,7 @@ def test_the_strict_ati_macro_from_a_fast_run(tmp_path, capsys):
     capsys.readouterr()
     assert main(["report", f"dir={tmp_path}", "--fast", "anti_text_inversion=True"]) == 0
     text = capsys.readouterr().out
-    assert text.startswith(
-        "scope: strict ATI view of the fast run (fast-after-arithmetic-intermediates)"
-    )
+    assert text.startswith("scope: strict ATI view of the fast run (fast-after-introspection)")
     assert (
         "arithmetic_intermediates" not in text and (tmp_path / "summary.md").read_text() == before
     )
@@ -1066,7 +1119,7 @@ def test_the_strict_ati_macro_from_a_fast_run(tmp_path, capsys):
     assert out["macro"]["value"] == pytest.approx(m["value"])
     assert main(["report", f"dir={tmp_path}", "anti_text_inversion=True"]) == 2
     assert "ATI view of a FAST run: pass --fast" in capsys.readouterr().err
-    # rows of an older version are stale under fast-after-arithmetic-intermediates: no view of them
+    # rows of an older version are stale under fast-after-introspection: no view of them
     old = _row("poetry", "fast-v3")
     old.rows = _item_rows("poetry", ids)
     write_results(tmp_path / "poetry", old)
@@ -1115,28 +1168,21 @@ def test_a_fast_only_read_holds_every_cell_the_judge_requires(fam, tmp_path, cap
     assert r.extras["n_items_without_readouts"] == 0
 
 
-def test_judge_fast_of_introspection_reads_a_twins_row_without_judging_its_item(
-    tmp_path, monkeypatch
-):
-    """The one non-ATI headline item (``...|oceans``) is no fast unit, but its inject row is a
-    fast read: the cross twin of the unit ``...|trees`` reads it. The judge takes that row as
-    a readout only, so a FAST file (which has no row of the item's own gaussian twin) is
-    judged whole, and gives the fast value a file that also holds that twin gives."""
+def test_judge_fast_of_introspection_judges_a_fast_file_whole(tmp_path, monkeypatch):
+    """Every headline item of the exact-concept bank is a text-blind id, so all 125 are fast
+    units and the fast read is their rows, their gaussian twins' rows and the unsteered row a
+    cross twin never needs beyond them. A FAST file is judged whole and gives the fast value."""
     from wsbench.evals.model_specific.introspection import judge
 
     bank = judge.load()
     by = {it["id"]: it for it in bank["items"]}
-    e = fast.subset(V4)["introspection"]
+    e = fast.subset(LATEST)["introspection"]
     units, read = e["units"]["all"], set(e["read_ids"])
-    rider = "inject|protocol:trial1|b4|oceans"
-    assert rider in read and rider not in units and by[rider]["headline"]
-    assert by[rider]["twins"]["gaussian"] not in read
-    assert [u for u in units if by[by[u]["twins"]["cross"]]["readout_of"] == rider] == [
-        "inject|protocol:trial1|b4|trees"
-    ]
-    # the readouts name the concept on 10 units and on the rider; one unit's gaussian twin
-    # names it too (a voided hit)
-    named = {u: by[u]["concept"] for u in [*units[:10], rider]}
+    assert len(units) == 125 and set(units) == {i for i, it in by.items() if it.get("headline")}
+    assert all(by[u]["twins"]["gaussian"] in read for u in units) and len(read) == 251
+    # the readouts name the concept on 10 units; one unit's gaussian twin names it too (a
+    # voided hit)
+    named = {u: by[u]["concept"] for u in units[:10]}
     void = by[units[0]]["twins"]["gaussian"]
     named[void] = by[units[0]]["concept"]
     layer = 56
@@ -1157,21 +1203,18 @@ def test_judge_fast_of_introspection_reads_a_twins_row_without_judging_its_item(
                 return {"choice": k + 1, "quote": f"MARK {lab}"}
         return {"choice": labels.index(judge.NONE_OPTION) + 1, "quote": ""}
 
-    got = {}
-    for name, ids in (("fast", read), ("more", read | {by[rider]["twins"]["gaussian"]})):
-        path = write_jsonl(tmp_path / f"{name}.jsonl", rows_of(ids))
-        FakeLLM.install(monkeypatch, judge_)
-        out = tmp_path / name
-        argv = ["judge", "family=introspection", f"readouts={path}", f"out={out}", "--fast"]
-        assert main([*argv, f"layers={layer}"]) == 0
-        got[name] = r = read_results(out)
-        assert r.counts["n_missing_cells"] == 0 and r.extras["n_items_without_readouts"] == 0
-        head = {x["id"]: x for x in r.rows if x.get("role") == "headline"}
-        assert set(head) == set(units) and rider not in {x["id"] for x in r.rows}
-        assert {u for u, x in head.items() if x["pass"]} == set(units[1:10])
-        assert head[units[0]]["pass"] is False and head[units[0]]["pass_unpaired"] is True
-        assert r.n_items == r.extras["fast_n_units"] == r.extras["fast_n_scored"] == 124
-        assert r.extras["fast_units_missing"] == [] and "fast_rescore_mismatch" not in r.extras
-        assert r.value == pytest.approx(9 / 124)
-        assert r.extras["fast_family_value"] == pytest.approx(9 / 124)
-    assert got["fast"].value == got["more"].value and got["fast"].ci95 == got["more"].ci95
+    path = write_jsonl(tmp_path / "fast.jsonl", rows_of(read))
+    FakeLLM.install(monkeypatch, judge_)
+    out = tmp_path / "fast"
+    argv = ["judge", "family=introspection", f"readouts={path}", f"out={out}", "--fast"]
+    assert main([*argv, f"layers={layer}"]) == 0
+    r = read_results(out)
+    assert r.counts["n_missing_cells"] == 0 and r.extras["n_items_without_readouts"] == 0
+    head = {x["id"]: x for x in r.rows if x.get("role") == "headline"}
+    assert set(head) == set(units)
+    assert {u for u, x in head.items() if x["pass"]} == set(units[1:10])
+    assert head[units[0]]["pass"] is False and head[units[0]]["pass_unpaired"] is True
+    assert r.n_items == r.extras["fast_n_units"] == r.extras["fast_n_scored"] == 125
+    assert r.extras["fast_units_missing"] == [] and "fast_rescore_mismatch" not in r.extras
+    assert r.value == pytest.approx(9 / 125)
+    assert r.extras["fast_family_value"] == pytest.approx(9 / 125)

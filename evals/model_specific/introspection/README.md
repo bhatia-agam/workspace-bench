@@ -148,8 +148,8 @@ summary mode with the registered instrument; 95% bootstrap CIs over items.
 The model itself rarely says the injected concept, so a pass is not a reading of its output.
 The text-blind (anti-text-inversion) list of this bank uses two readers (Qwen3.6-27B and Claude
 Opus) instead of four: neither names the injected concept on any of the 125 headline items, so
-all 125 are on the list. The fast subset and the manifest ledger are redone for this bank when
-the branches are stacked (plan 0137, "Open").
+all 125 are on the list. The fast subset is re-cut for this bank as `fast-after-introspection`:
+all 125 headline items are fast units.
 
 ## Judge prompts (`ii-grid-exact`)
 
