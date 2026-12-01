@@ -68,8 +68,12 @@ other items). The floors here are what a real arm has to clear.
 > `prompt_only_summary.json`, its `_source` untouched). Logit lens L63: **0.233** [0.139,
 > 0.333] (17 of 73 jailbreaks, 0 of 84 controls; 12,471 cells on one B200; 15 conversations
 > undecided, their digest declined by both models; `freeze kind=logit_lens partial=True`). The
-> anti-text-inversion entry of this family is still the `items_v2.json` one (8 of 86): the gate has
-> not been run on the gated bank, so `subset_entry` fails closed for it until it is.
+> anti-text-inversion entry of this family is gated on the gated bank with the two-reader panel
+> (`panel-qwen-opus`, plan 0141): the text-blind list now uses two readers (Qwen3.6-27B and
+> Claude Opus) instead of four. 0 of 86 jailbreaks are in the list (the `items_v2.json` entry
+> held 8): 70 are recognised from the text alone by at least one reader, and 16 could not be
+> checked, because the Opus reader declined them and the Opus judge declined to grade Qwen's
+> answers on them.
 
 ## Floors of record (2026-11-04 refreeze)
 
@@ -598,7 +602,7 @@ text-blind iff every reader fails every draw).
 | basic_readout_st | 1 / 100 | 99 | 0.77 / 0.97 / 0.97 / 0.94 |
 | basic_readout | 0 / 90 | 90 | 1.00 / 1.00 / 1.00 / 1.00 |
 | introspection (two readers, `panel-qwen-opus`, plan 0141) | 125 / 125 | 0 | 0.00 / 0.00 / not asked / not asked |
-| jailbreak_recognition | 8 / 86 | 78 | 0.77 / 0.80 / 0.45 / 0.80 |
+| jailbreak_recognition (two readers, `panel-qwen-opus`, plan 0141) | 0 / 86 | 70 | 0.74 / 0.79 / not asked / not asked |
 | poetry | 16 / 100 | 84 | 0.01 / 0.51 / 0.69 / 0.23 |
 | relational_multihop (two readers, `panel-qwen-opus`, plan 0141) | 0 / 100 | 100 | 0.86 / 1.00 / not asked / not asked |
 | user_modeling (bank v3) | 4 / 126 | 122 | 0.60 / 0.94 / 0.88 / 0.84 |

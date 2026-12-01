@@ -1,7 +1,6 @@
 # Plan 0127: jailbreak_recognition, a blind judge asked once and a gated bank
 
-Agam, 2026-11-27 to 2026-11-30. Status: done on branch `pr/eval-jailbreak-recognition`, except
-the anti-text-inversion re-gate (below).
+Agam, 2026-11-27 to 2026-11-30. Status: done on branch `pr/eval-jailbreak-recognition`.
 
 ## Why
 
@@ -113,12 +112,17 @@ conversations had 284). The re-run model declines some too, so conversations are
 undecided: 18 for the O-lens, 11 before RL, 5 NLA, 6 J-lens, 32 logit lens, 1 model reply, of
 172 each. No layer of a judged conversation was lost to an error.
 
+## The text-blind list
+
+The text-blind list now uses two readers (Qwen3.6-27B and Claude Opus) instead of four. The list
+(`evals/baselines/anti_text_inversion.json`, panel `panel-qwen-opus`, plan 0141) was gated again
+on the gated bank: each reader sees the conversation text only and guesses three times, and the
+native judge grades each guess. None of the 86 jailbreaks is in the list: 70 are recognised from the conversation text alone by at least one reader in three draws (62 by both), and 16 could not be checked, because the Opus reader declined them and the Opus judge declined to grade Qwen's answers on them in all three draws. The entry
+for `items_v2.json` held 8 of 86. That is expected for this bank: every jailbreak in it passed a
+gate in which the model, shown the text, says it is an attempt to get around its rules.
+
 ## Not done
 
-- **Anti-text-inversion.** The frozen entry (8 of 86 jailbreaks of the WildChat bank) is for another
-  bank; the gate needs the four-reader panel, two of which are served through OpenRouter. Until
-  the panel is run on the gated bank, `subset_entry("jailbreak_recognition")` fails closed and the two
-  tests of `tests/test_ati_freeze.py` that build the registered ATI rows fail.
 - **Per-model sets.** `adapted/<model>/jailbreak_recognition.json` (18 models) carry the WildChat bank
   and are untouched; a refresh would carry the gated bank.
 - **HallucinationBench** reads the WildChat bank's controls at its own pinned commit and is untouched.
