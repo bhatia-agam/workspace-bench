@@ -1,6 +1,7 @@
-"""buggy_code: pairs and scope, the blind Stage A and its quote check, the yes/no real-bug
-Stage B, the pair rule (headline: the real bug named and no bug on the twin), where the
-credited quote was read, scripted native runs, a dry run. No API calls."""
+"""buggy_code: pairs and scope, the blind Stage A (asked per read layer) and its quote check,
+the yes/no real-bug Stage B, a program from its layers, the pair rule (headline: the real bug
+named and no bug on the twin), where the credited quote was read, scripted native runs, a dry
+run. No API calls."""
 
 import json
 import re
@@ -121,12 +122,12 @@ def test_stage_a_is_blind_and_stage_b_holds_the_truth():
 
 
 def test_generic_bug_statement_is_a_bug_claim_in_any_language():
-    s = bp.INFER_SYSTEM
-    assert 'is a "bug" claim every time, in ANY language' in s
+    s = " ".join(bp.INFER_SYSTEM.split())
+    assert "or will not work, counts every time, in ANY language" in s
     assert '"这个程序有逻辑错误"' in s and '"Code shows a bug"' in s
-    assert "even when it names no cause, line or consequence" in s
+    assert "even with no cause given" in s
     assert "generic remarks" not in s  # the old wording filed these under "none"
-    assert "when they only\n  say that there is a bug, say just that" in s
+    assert "when they only say that there is a bug, say just that" in s
     assert "does\nthe description state this program's actual bug" in bp.BUG_SYSTEM
 
 
@@ -149,7 +150,32 @@ def test_inference_and_the_quote_check():
     assert bare["claim"] == "bug" and "quote_found" not in bare
     assert judge.inference({"claim": "weird", "inferred": "", "quote": ""})["claim"] == "none"
     failed = judge.inference(None)
-    assert not failed["judged"] and judge.checked(failed, lines) == failed
+    assert failed["state"] == "failed" and failed["claim"] is None
+    assert judge.checked(failed, lines) == failed
+
+
+def test_a_program_is_judged_layer_by_layer():
+    bug = {"state": "judged", "claim": "bug", "inferred": "x", "quote": "q", "quote_pos": 3}
+    quiet = {"state": "judged", "claim": "none", "inferred": "", "quote": ""}
+    fine = {"state": "judged", "claim": "correct", "inferred": "prints 3", "quote": "3"}
+    lost = {"state": "error", "claim": None, "inferred": "", "quote": ""}
+    yes = {**bug, "inferred": "skips one", "real_bug": True, "why": "w"}
+    no = {**bug, "real_bug": False, "why": "generic"}
+    # any layer naming the real bug settles it, whatever the other layers say or lack
+    v = judge.item_verdict("buggy", {12: no, 20: quiet, 28: yes, 36: lost})
+    assert (v["claim"], v["real_bug"], v["judged"]) == ("bug", True, True)
+    assert v["layer_shown"] == 28 and v["inferred"] == "skips one"
+    # a bug claimed, not named: settled only when every layer is
+    assert judge.item_verdict("buggy", {12: no, 20: quiet})["real_bug"] is False
+    v = judge.item_verdict("buggy", {12: no, 20: lost})
+    assert (v["claim"], v["real_bug"], v["judged"]) == ("bug", None, False)
+    # a clean twin claims a bug when any layer does
+    v = judge.item_verdict("clean", {12: fine, 20: bug, 28: lost})
+    assert v["claim"] == "bug" and v["judged"] and "real_bug" not in v
+    assert judge.item_verdict("clean", {12: quiet, 20: fine})["claim"] == "correct"
+    assert judge.item_verdict("clean", {12: quiet})["claim"] == "none"
+    v = judge.item_verdict("clean", {12: fine, 20: lost})  # an open layer could still claim one
+    assert v["claim"] is None and not v["judged"]
 
 
 def test_where_read():
@@ -227,7 +253,8 @@ def test_scripted_native_run(tmp_path, monkeypatch):
     assert b1["code"] not in calls[0].user  # Stage A never sees the program
     rows = {x["id"]: x for x in r.rows}
     assert rows[b1["id"]]["real_bug"] is True and rows[b1["id"]]["quote_where"] == "at"
-    assert rows[b2["id"]]["claim"] == "none" and rows[b2["id"]]["claimed"] == "bug"
+    assert rows[b2["id"]]["claim"] == "none" and rows[b2["id"]]["layers"]["60"]["claimed"] == "bug"
+    assert [c.key for c in calls[:1]] == [f"{b1['id']}|L060|infer"]
     assert rows[c2["id"]]["claim"] == "bug" and "real_bug" not in rows[c2["id"]]
     assert r.metric == "pass_rate" and r.value == 0.5 and r.n_items == 2 and r.chance == 0.0
     x = r.extras
@@ -239,6 +266,41 @@ def test_scripted_native_run(tmp_path, monkeypatch):
     assert x["n_real_bug"] == 1 and x["n_quote_not_found"] == 1 and x["n_pairs_undecided"] == 0
     assert x["quote_where"] == {"before": 0, "at": 1, "after": 0, "unknown": 0}
     assert r.config["prompt_version"] == bp.PROMPT_VERSION and r.config["layers_judged"] == [60]
+
+
+def test_each_layer_is_asked_on_its_own(tmp_path, monkeypatch):
+    (b1, c1), _ = _two_pairs()
+    said = "# Output: 7 (wrong! the loop skips the last element)"
+    deep = [{**row, "layer": 52} for row in _rows(b1, {})]
+    readouts = write_jsonl(
+        tmp_path / "r.jsonl", deep + _rows(b1, {_bug_pos(b1): said}) + _rows(c1, {})
+    )
+    seen: list = []
+
+    def fake_run_calls(calls, **_kw):
+        seen.extend(calls)
+        hit = {"claim": "bug", "inferred": "skips the last element", "quote": said}
+        quiet = {"claim": "none", "inferred": "", "quote": ""}
+        yes = {"real_bug": True, "why": "names the skipped element"}
+        return {
+            c.key: yes if c.meta["stage"] == "bug" else hit if said in c.user else quiet
+            for c in calls
+        }
+
+    monkeypatch.setattr(judge, "run_calls", fake_run_calls)
+    r = judge.run(_args(tmp_path, readouts, limit=1))
+    b = f"{b1['id']}|L0"
+    assert [c.key for c in seen] == [
+        f"{b}52|infer",
+        f"{b}60|infer",
+        f"{c1['id']}|L060|infer",
+        f"{b}60|bug",
+    ]
+    row = {x["id"]: x for x in r.rows}[b1["id"]]
+    assert row["real_bug"] is True and row["layer_shown"] == 60 and row["quote_where"] == "at"
+    assert [row["layers"][n]["claim"] for n in ("52", "60")] == ["none", "bug"]
+    assert r.value == 1.0 and r.config["layers_judged"] == [52, 60]
+    assert r.extras["layer_states"] == {"units": {"judged": 3}, "programs": {"full": 2}}
 
 
 def test_stage_b_no_or_failure(tmp_path, monkeypatch):
