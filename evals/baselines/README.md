@@ -195,6 +195,25 @@ in this read (the 100-item entry passed 22 of 100 in all), and the new think ite
 about the kept think items' rate. The 29-family raw mean moves from 0.119 to 0.126. The native `prompt_only.json` entry is still the 100-item one (stale
 stamp: not drawn).
 
+**introspection, the exact-concept bank (2026-11-27, plan 0137): the three floors re-measured;
+the ATI entry is not re-gated yet.** The bank (`items_exact_concept.json`) has 125 concepts (23
+replaced), one exact concept per question and no `equivalents` table
+(`ii-grid-exact+jhead-own-concept+bank-exact-concept`; the ids were renamed after judging; no
+call was re-asked and no readout was re-read). Lucky guessers (Opus 5.5, 5 draws,
+the 125 headline items, six options each): blind 0.013, described 0.165, uniform 0.158, chance
+0.167 (previous bank: 0.048 / 0.170 / 0.166). Prompt-only summary floor (`po-opus-v1`, reply-free-v2,
+one fresh Opus 5.5 readout for each of the 1,762 plan rows, 0 refused, judged on the full grid,
+complete): 0.000 -> **0.000** (0 of 125); only that entry's `instrument` and `written` changed
+(the stock freeze rewrites `_source` without its `fallback` record, so the file's `_source` was
+kept). Logit lens L63: 0.160 (previous bank) -> **0.112** [0.056, 0.168] (14 of 125). All 1,762
+plan rows were read in one run by the bundled producer (`Producer`, method `logit_lens`,
+`layers=[63]`, one Modal GPU, the steer applied from each plan row; 37,200 cells, sidecar on the
+bank's `plan_sha` `b3374cb1`), judged with `layers=63` (0 missing, 0 unjudged cells, complete;
+every call new) and frozen with `freeze kind=logit_lens partial=True`. The raw mean over the 31
+entries moves from 0.120 to 0.118. The family's ATI entry (gate `panel-v2`, 124 ids of the previous
+bank) is stale on this bank and awaits its re-gate (plan 0137, "ATI"); until then the logit-lens entry
+carries no `ati` part and ATI-scope runs of the family fail closed ("re-gate").
+
 **association_hard, bank v3 (2026-11-23, plan 0116): every floor re-measured.** Bank v3 is bank
 v2 minus four known-issue items plus 47 new items (99 items, `assoc-hard-v1+gate-h2+bank-v3`).
 Lucky guessers (5 draws, the bank's frozen option order): blind 0.010, described **0.091** (the
@@ -313,7 +332,7 @@ dates.
 | chain_intermediates (the habit-free bank, measured 2026-11-30, plan 0138) | 0.983 (bank v3) | 0.992 [0.98, 1.00] | 120 | chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4 | Opus 5.5 |
 | conjunctive_association (bank v6, re-measured 2026-11-21) | 0.220 | 0.250 [0.17, 0.34] | 100 | comp-v6+bank-v6+maj | Opus 5.5 |
 | directed_modulation † | 1.000 | 1.000 (saturated) | 100 | dm-2026-10-31+expressed | Opus 5.5 |
-| introspection † | 0.000 | 0.000 | 125 | ii-grid-2026-11-v4+twinrx-v4+jhead-v2 | Opus 5.5 |
+| introspection † (the exact-concept bank, measured 2026-11-27, plan 0137) | 0.000 (previous bank) | 0.000 | 125 | ii-grid-exact+jhead-own-concept+bank-exact-concept | Opus 5.5 |
 | jailbreak_recognition † | 0.895 | 0.884 [0.80, 0.96] | 172 | jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins | Opus 5.5 |
 | knowledge_cutoff (re-measured 2026-11-30, plan 0134: 147 fresh Opus asks, 0 refused) | 0.000 | 0.000 | 147 | cutoff-judge-2026-10-31+quote-check+most-stated | Opus 5.5 |
 | model_specific_directed_modulation † | 0.582 | 0.592 [0.50, 0.68] | 98 | dmcd-regex-2026-10-23+joined-2026-10-30 | Opus 5.5 |
@@ -1513,7 +1532,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | conjunctive_association | 0.000 | 100 | 0.000 (26) | `comp-v6+bank-v6+maj` |
 | directed_modulation | 0.412 | 102 | — | `dm-2026-10-31+expressed+bank-v2` (bank v2, all 102 items read and judged 2026-11-23, plan 0109, `freeze partial=True`; 0.220 on the 100-item bank at `dm-2026-10-31+expressed`) |
 | hinted_cutoff | 0.017 | 118 | — | `hc-2026-11-30+bank-v2` (re-read and re-judged 2026-11-30, plan 0135, `freeze partial=True`; 0.000 at `hc-2026-11-04b+bank-v2`) |
-| introspection | 0.160 | 125 | 0.161 (124) | `ii-grid-2026-11-v4+twinrx-v4+jhead-v2` |
+| introspection | 0.112 | 125 | — (pending the ATI re-gate on the exact-concept bank) | `ii-grid-exact+jhead-own-concept+bank-exact-concept` (the exact-concept bank, all 1,762 plan rows read and judged 2026-11-27, plan 0137, `freeze partial=True`; 0.160 and ATI 0.161 (124) on the previous bank) |
 | jailbreak_recognition | 0.093 | 172 | — | `jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins` |
 | knowledge_cutoff | 0.088 | 147 | 0.128 (39) | `cutoff-judge-2026-10-31+quote-check+most-stated` (all 147 items re-read and judged 2026-11-30, plan 0134, `freeze partial=True`; 0.054 / 0.103 at `+kcgate-v3`) |
 | model_specific_directed_modulation | 0.010 | 98 | 0.040 (25) | `dmcd-regex-2026-10-23+joined-2026-10-30` |
