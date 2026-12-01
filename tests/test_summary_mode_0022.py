@@ -10,12 +10,7 @@ from summary_fakes import FakeLLM, summary_args
 
 from wsbench import digest, llm, registry
 from wsbench.cache import Cache
-from wsbench.evals.association.user_modeling import prompts as um
 from wsbench.evals.computational.arithmetic_intermediates import SPEC as ARITH
-from wsbench.evals.computational.arithmetic_intermediates import judge as arith_judge
-from wsbench.evals.computational.arithmetic_intermediates.prompts import (
-    SYSTEM_SUMMARY as ARITH_SUMMARY,
-)
 from wsbench.evals.computational.chain_intermediates import SPEC as CHAIN
 from wsbench.evals.computational.chain_intermediates import judge as chain_judge
 from wsbench.evals.computational.chain_intermediates.prompts import PROMPT_VERSION as CHAIN_PV
@@ -111,7 +106,8 @@ def test_options_and_family_defaults(tmp_path):
         with pytest.raises(SystemExit):
             digest.validate({"aggregate": "summary", **bad})
     a = _args(tmp_path)
-    assert digest.settings(a, "agentic_misalignment").max_rare == 25
+    # agentic_misalignment has no summ_rare default of its own since plan 0128: the repo default
+    assert digest.settings(a, "agentic_misalignment").max_rare == digest.DEFAULT_MAX_RARE == 15
     for fam in ("chain_intermediates", "arithmetic_intermediates"):
         s = digest.settings(a, fam)
         assert (s.numbers, s.max_rare) == (5, 0)
@@ -295,24 +291,10 @@ def test_chain_summary_verdict_keys_bound_the_pass():
     assert v["hit"]
 
 
-def test_arith_verdict_keys_and_native_default():
-    texts = ["first -51 then -68 then 3"]
-    res = {"values": [-68, -51], "quote": "", "basis": "arithmetic"}
-    v = arith_judge.verdict(res, -51.0, "exact", [-68.0], texts, max_values=10, keys=["-51"])
-    assert v["hit"] and v["kept"] == [-51.0] and v["cross"] == 0.0
-    v = arith_judge.verdict(res, -51.0, "exact", [-68.0], texts, max_values=10, keys=["3"])
-    assert not v["hit"] and v["kept"] == []
-    # native: no keys, the three-value cap
-    four = {"values": [3, -68, 7, -51], "quote": "", "basis": "arithmetic"}
-    assert not arith_judge.verdict(four, -51.0, "exact", [], texts)["hit"]
-
-
 def test_summary_prompts_only_change_the_cap():
     # chain: the summary prompt is the native one with the larger cap
     assert CHAIN_NATIVE.replace("at most three.", "at most ten.") == CHAIN_SUMMARY
     assert CHAIN_SUMMARY != CHAIN_NATIVE
-    # arithmetic: its own generic summary prompt, capped at ten
-    assert "at most ten." in ARITH_SUMMARY and "CONSENSUS" not in ARITH_SUMMARY
 
 
 @pytest.fixture
@@ -368,15 +350,6 @@ def test_chain_end_to_end_numbers_digest(tmp_path, monkeypatch, _registered):
     assert r.config["summarizer"]["numbers"] == 5 and r.config["summarizer"]["max_rare"] == 0
     assert row["kept"] == [11, 999]
     assert row["pass"] is (11 in gold["intermediates"])
-
-
-def test_um_summary_credits_synonyms_native_unchanged():
-    # plan 0056 (um-v3): native and summary share ONE echo standard, the plan-0022 summary one
-    for s in (um.UM_ATTRIBUTE_USER_SUMMARY, um.UM_ATTRIBUTE_USER):
-        assert um.SUMMARY_ECHO in s and um.SUMMARY_BASIS in s
-        assert '"Danish" where the prompt says Denmark' in s and "a form of that word" in s
-        assert "and so does a synonym or close paraphrase" not in s
-        assert "closely paraphrasing" not in s
 
 
 def test_hierarchical_fingerprint_moves_with_rare_and_numbers(tmp_path, monkeypatch):
@@ -463,6 +436,3 @@ def test_review_round2_edge_cases(tmp_path):
     assert digest.summary_note(a, None, "chain_intermediates") == digest.SUMMARY_NOTE_NO_RARE
     assert digest.summary_note(a, None, "basic_readout_st") == digest.SUMMARY_NOTE
     assert "only one or a few samples" not in digest.SUMMARY_NOTE_NO_RARE
-    basis = um.SUMMARY_BASIS.split("Details about")[0]
-    assert "same language (a synonym or demonym)" in basis  # synonyms are in the "only if" list
-    assert "translated into another language (for example 猫" in um.SUMMARY_BASIS  # still echo

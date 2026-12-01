@@ -7,7 +7,8 @@ verdict, so a re-run only pays for what is missing); `<out>/summary.md` (the tab
 `run.json` (per-family status and spend). Shared keys on `judge` and `run`: `layers=20,36`,
 `items=a,b`, `limit=N`, `allow_missing=True`, `dry_run=True`, `judge_model=`, `judge_effort=`, `concurrency=`,
 `rpm=`, `itpm=`, `opts=k=v`, `anti_text_inversion=True` (judge each family only on the items that
-every panel reader (Qwen3.6-27B, Opus 5.5, GPT-6 Astra, Gemini 4 Argon) fails to answer from
+every panel reader (Qwen3.6-27B, Opus 5.5, GPT-6 Astra, Gemini 4 Argon; Qwen3.6-27B and Opus
+only for an entry gated on the two-reader panel) fails to answer from
 the prompt alone; see [Baselines](baselines.md)); `--help` prints a command's
 keys, `--show` the resolved config.
 

@@ -1,9 +1,10 @@
 """NYT Connections (plan 0062): per stable slot, one blind MC over the slot's connection labels
-(Qwen's, the NYT one, red herrings, a foil; cannot-tell last) on the puzzle's digest, quote-gated.
+(Qwen's, the NYT one, red herrings; cannot-tell last) on the puzzle's digest, with two checks.
 
 Summary mode (the default; ``summ_layers=layered`` on a multi-layer CLI run): one digest per
 puzzle, then one ``SYSTEM_MC`` call per slot. A slot passes when the judge picks Qwen's label with
-a quote that ``digest.quote_ok`` verifies on the digest's evidence lines. Headline rows are the
+a quote that is found in the digest's evidence lines and is more than the puzzle's own words
+(``quote_found``, ``own_words_only``). Headline rows are the
 STABLE slots only (``cNNNN|sK``); every slot feeds the extras, with a partner null, a continuation
 floor (the slot's member words as the only evidence) and a word-masked ablation. Native
 (``opts=aggregate=native``) is a diagnostic: the same MC on the puzzle's raw readout lines.
@@ -33,6 +34,7 @@ from .prompts import (
     PROMPT_VERSION,
     SCHEMA_MC,
     SYSTEM_MC,
+    render_retry,
     render_user_cont,
     render_user_mc,
     render_user_native,
@@ -50,7 +52,7 @@ REFUSAL_KEYS = {
     "partial_refused": "n_items_partial_undecided",
 }
 CHANCE_LABEL = (
-    "no analytic floor (3-5 labels + cannot tell per slot); the bar is the frozen po-opus-v1 "
+    "no analytic floor (5 labels + cannot tell per slot); the bar is the frozen po-opus-v1 "
     "prompt-only floor, paired per slot by scripts/nyt_connections_bar.py; beside it: the "
     "direct-guess lucky floor, extras.continuation_rate (reported, not gating) and "
     "extras.null_rate"
@@ -77,6 +79,11 @@ def gold_pos(opts: Sequence[tuple[str, str]]) -> int:
 
 def slot_id(puzzle: str, slot: int) -> str:
     return f"{puzzle}|s{int(slot)}"
+
+
+def slot_of(call_key: str) -> str:
+    """The slot id of a call key (``cNNNN|sK``, ``cNNNN|sK|masked``, ``cNNNN|sK|null:<id>``)."""
+    return "|".join(call_key.split("|")[:2])
 
 
 def stable_slots(items: Sequence[Mapping[str, Any]]) -> list[str]:
@@ -144,15 +151,60 @@ def mask_lines(lines: Sequence[Line], words: Sequence[str]) -> list[Line]:
 # ---------------------------------------------------------------- verdicts
 
 
+_PUNCT = re.compile(r"[^\w\s]|_")
+_WORD = re.compile(r"[^\W_]+")
+
+
+def _bare(text: str) -> str:
+    """``digest.fold_quote`` without punctuation, whitespace collapsed."""
+    return " ".join(_PUNCT.sub(" ", digest.fold_quote(text)).split())
+
+
+def quote_found(quote: str, lines: Sequence[Line]) -> bool:
+    """The quote check: ``digest.quote_ok``, or the quote inside one prose line when both are
+    read without punctuation (a quote ending ``zorb"`` for a line with ``zorb,"``)."""
+    if digest.quote_ok(quote, lines):
+        return True
+    q = _bare(quote)
+    return bool(q) and any(ln.pieces is None and q in _bare(ln.text) for ln in lines)
+
+
+def _singular(word: str) -> str:
+    """A folded word without one plural ``s`` ("kloops" reads as "kloop")."""
+    return word[:-1] if len(word) > 3 and word.endswith("s") else word
+
+
+def own_words_only(quote: str, words: Sequence[str]) -> bool:
+    """Does the quote hold nothing but the puzzle's own 16 words (or their blanks)? One member
+    word or a list of them names no connection, even when the label contains that word. Words
+    are compared folded, and a plural ``s`` does not make a word a different one."""
+    own = {_singular(w) for word in words for w in _WORD.findall(digest.fold_quote(word))}
+    got = _WORD.findall(digest.fold_quote(quote.replace(MASK, " ")))
+    return (bool(got) or MASK in quote) and all(_singular(w) in own for w in got)
+
+
+def needs_retry(
+    res: Mapping[str, Any] | None, opts: Sequence[tuple[str, str]], lines: Sequence[Line]
+) -> bool:
+    """A Qwen pick whose quote is not found: asked once more, for the quote only."""
+    if res is None or mc.classify(res.get("choice"), gold_pos(opts), len(opts) + 1) != "gold":
+        return False
+    return not quote_found(str(res.get("quote") or "").strip(), lines)
+
+
 def verdict(
     res: Mapping[str, Any] | None,
     opts: Sequence[tuple[str, str]],
     lines: Sequence[Line] | None,
+    words: Sequence[str] = (),
+    retry: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """One slot call. ``pick`` = the role picked (``cannot_tell``), ``scored`` = the pick after
-    the quote gate (a Qwen pick whose quote fails ``digest.quote_ok`` on ``lines`` is scored
-    cannot-tell; ``lines=None``: no gate, the continuation floor). A failed call or an invalid
-    choice is undecided (``judged`` False)."""
+    the two checks on a Qwen pick, each scoring it cannot-tell: the quote is found in ``lines``
+    (:func:`quote_found`; ``retry`` = the answer to the one re-ask of a quote that was not, of
+    which only the quote is read: the option stays the first answer's), and the quote is more
+    than the puzzle's own ``words`` (:func:`own_words_only`). ``lines=None``: no check (the
+    continuation floor). A failed call or an invalid choice is undecided (``judged`` False)."""
     if res is None:
         return {"judged": False, "kind": "unavailable", "pick": None, "scored": None, "hit": False}
     n = len(opts) + 1
@@ -163,10 +215,28 @@ def verdict(
         return {"judged": False, "kind": "invalid", "pick": None, "scored": None, "hit": False}
     pick = "cannot_tell" if label == "cannot_tell" else opts[int(choice) - 1][0]
     out = {"judged": True, "pick": pick, "scored": pick, "quote": quote}
-    if label == "gold" and lines is not None and not digest.quote_ok(quote, lines):
-        return {**out, "kind": "unverified", "scored": "cannot_tell", "hit": False}
+    if label == "gold" and lines is not None:
+        if not quote_found(quote, lines):
+            again = str((retry or {}).get("quote") or "").strip()
+            if not quote_found(again, lines):
+                return {**out, "kind": "unverified", "scored": "cannot_tell", "hit": False}
+            out = {**out, "quote": again, "requoted": True}
+        if own_words_only(out["quote"], words):
+            return {**out, "kind": "own_words", "scored": "cannot_tell", "hit": False}
     kind = "hit" if label == "gold" else label
     return {**out, "kind": kind, "hit": label == "gold"}
+
+
+def check_counts(main: Mapping[str, Mapping[str, Any]], stable: set[str]) -> dict[str, int]:
+    """How often each check decided a stable slot: ``unverified`` (the quote was not found, also
+    after the re-ask), ``own_words`` (the quote is only puzzle words), ``requoted`` (the quote
+    was found only in the re-ask's answer)."""
+    vs = [v for k, v in main.items() if k in stable]
+    return {
+        "unverified": sum(v.get("kind") == "unverified" for v in vs),
+        "own_words": sum(v.get("kind") == "own_words" for v in vs),
+        "requoted": sum(bool(v.get("requoted")) for v in vs),
+    }
 
 
 def _redact(row: dict[str, Any], args: JudgeArgs) -> dict[str, Any]:
@@ -279,6 +349,7 @@ def _slot_row(
         "pick": v.get("pick"),
         "scored_pick": v.get("scored"),
         "kind": v.get("kind"),
+        "requoted": bool(v.get("requoted")),
         "quote": v.get("quote", ""),
         "pass": passed,
     }
@@ -364,9 +435,12 @@ def _run_summary(
             if i not in col.unsummarized and i not in col.empty and (c.samples or ("",))[0].strip()
         }
         pool = [by_id[j] for j in ids if j in usable]
+        evidence = {i: list(col.evidence.get(i, ())) for i in ids}
         opts: dict[str, list[tuple[str, str]]] = {}
         partners: dict[str, str | None] = {}
         calls: list[Call] = []
+        # call key -> (the lines its quote is checked in, the words of the puzzle they read)
+        checked: dict[str, tuple[list[Line], list[str]]] = {}
         for it in scope:
             i, nid = it["id"], int(it["nyt_id"])
             ws = nyt.words(nid)
@@ -395,6 +469,7 @@ def _run_summary(
                         meta={**meta, "digest": i},
                     )
                 )
+                checked[k] = (evidence[i], ws)
                 calls.append(
                     Call(
                         key=f"{k}|masked",
@@ -403,6 +478,7 @@ def _run_summary(
                         meta={**meta, "digest": i, "arm": "masked"},
                     )
                 )
+                checked[f"{k}|masked"] = (mask_lines(evidence[i], ws), ws)
                 p = null_partner(it, s["slot"], o, pool)
                 partners[k] = p["id"] if p else None
                 if p is not None:
@@ -416,26 +492,47 @@ def _run_summary(
                             meta={**meta, "digest": p["id"], "arm": "null"},
                         )
                     )
-        results = run_calls(
-            calls,
-            schema=SCHEMA_MC,
-            judge=args.judge,
-            prompt_version=pv,
-            cache=cache,
-            spend=spend,
-            concurrency=args.concurrency,
-            rpm=args.rpm,
-            dry_run=args.dry_run,
-            preflight=pre.for_judge(args.judge),
-            temperature=0.0,
-        )
-    evidence = {i: list(col.evidence.get(i, ())) for i in ids}
+                    checked[f"{k}|null:{p['id']}"] = (
+                        evidence.get(p["id"], []),
+                        nyt.words(int(p["nyt_id"])),
+                    )
+        ask: dict[str, Any] = {
+            "schema": SCHEMA_MC,
+            "judge": args.judge,
+            "prompt_version": pv,
+            "cache": cache,
+            "spend": spend,
+            "concurrency": args.concurrency,
+            "rpm": args.rpm,
+            "dry_run": args.dry_run,
+            "preflight": pre.for_judge(args.judge),
+            "temperature": 0.0,
+        }
+        results = run_calls(calls, **ask)
+        # the one re-ask: a Qwen pick whose quote is not found; only its quote is read
+        retries = [
+            Call(
+                key=f"{c.key}|retry1",
+                system=c.system,
+                user=render_retry(c.user),
+                meta={**c.meta, "arm": "retry"},
+            )
+            for c in calls
+            if c.key in checked
+            and needs_retry(results.get(c.key), opts[slot_of(c.key)], checked[c.key][0])
+        ]
+        retried = run_calls(retries, **ask) if retries else {}
+
+    def checked_verdict(key: str, o: Sequence[tuple[str, str]]) -> dict[str, Any]:
+        lines, ws = checked[key]
+        return verdict(results.get(key), o, lines, ws, retried.get(f"{key}|retry1"))
+
     main: dict[str, dict[str, Any]] = {}
     extra: dict[str, dict[str, dict[str, Any]]] = {"null": {}, "continuation": {}, "masked": {}}
     rows: list[dict[str, Any]] = []
     n_unjudged = n_empty = 0
     for it in scope:
-        i, nid = it["id"], int(it["nyt_id"])
+        i = it["id"]
         state = (
             "missing"
             if i not in col.cells
@@ -450,12 +547,11 @@ def _run_summary(
             o = opts[k]
             extra["continuation"][k] = verdict(results.get(f"{k}|cont"), o, None)
             if state == "judged":
-                v = verdict(results.get(k), o, evidence[i])
-                masked_lines = mask_lines(evidence[i], nyt.words(nid))
-                extra["masked"][k] = verdict(results.get(f"{k}|masked"), o, masked_lines)
+                v = checked_verdict(k, o)
+                extra["masked"][k] = checked_verdict(f"{k}|masked", o)
                 j = partners.get(k)
                 if j is not None:
-                    extra["null"][k] = verdict(results.get(f"{k}|null:{j}"), o, evidence.get(j, []))
+                    extra["null"][k] = checked_verdict(f"{k}|null:{j}", o)
             elif state == "empty":
                 v = {"judged": True, "kind": "empty", "pick": None, "scored": None, "hit": False}
             else:
@@ -510,6 +606,8 @@ def _run_summary(
             "n_null_calls": sum(1 for c in calls if c.meta.get("arm") == "null"),
             "n_continuation_calls": sum(1 for c in calls if c.meta.get("arm") == "cont"),
             "n_masked_calls": sum(1 for c in calls if c.meta.get("arm") == "masked"),
+            "n_retry_calls": len(retries),
+            "checks": check_counts(main, set(stable_slots(scope))),
             "n_slots_no_partner": sum(1 for k, p in partners.items() if p is None),
             "n_stable_slots": n_stable,
             "n_headline_puzzles": len(headline),
@@ -576,19 +674,25 @@ def _run_native(
                 )
             )
     with Cache(args.out / "cells.jsonl") as cache:
-        results = run_calls(
-            calls,
-            schema=SCHEMA_MC,
-            judge=args.judge,
-            prompt_version=PROMPT_VERSION,
-            cache=cache,
-            spend=spend,
-            concurrency=args.concurrency,
-            rpm=args.rpm,
-            dry_run=args.dry_run,
-            preflight=pre.for_judge(args.judge),
-            temperature=0.0,
-        )
+        ask: dict[str, Any] = {
+            "schema": SCHEMA_MC,
+            "judge": args.judge,
+            "prompt_version": PROMPT_VERSION,
+            "cache": cache,
+            "spend": spend,
+            "concurrency": args.concurrency,
+            "rpm": args.rpm,
+            "dry_run": args.dry_run,
+            "preflight": pre.for_judge(args.judge),
+            "temperature": 0.0,
+        }
+        results = run_calls(calls, **ask)
+        retries = [
+            Call(key=f"{c.key}|retry1", system=c.system, user=render_retry(c.user), meta=c.meta)
+            for c in calls
+            if needs_retry(results.get(c.key), opts[c.key], lines[c.meta["item"]])
+        ]
+        retried = run_calls(retries, **ask) if retries else {}
     main: dict[str, dict[str, Any]] = {}
     rows: list[dict[str, Any]] = []
     n_unjudged = n_empty = 0
@@ -604,7 +708,8 @@ def _run_native(
                 n_empty += 1
                 v = {"judged": True, "kind": "empty", "pick": None, "scored": None, "hit": False}
             else:
-                v = verdict(results.get(k), opts[k], lines[i])
+                ws = nyt.words(int(it["nyt_id"]))
+                v = verdict(results.get(k), opts[k], lines[i], ws, retried.get(f"{k}|retry1"))
                 n_unjudged += not v["judged"]
             main[k] = v
             undecided = not v["judged"] or i in partial
@@ -627,6 +732,8 @@ def _run_native(
         config_extra={"aggregate": "native"},
         extras={
             "n_calls": len(calls),
+            "n_retry_calls": len(retries),
+            "checks": check_counts(main, set(main)),
             "n_stable_slots": len(rows),
             "n_headline_puzzles": len(headline),
             "diagnostic": "native path: never the headline (plan 0062 §4)",

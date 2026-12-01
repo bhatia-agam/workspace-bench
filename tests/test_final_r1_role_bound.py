@@ -1,12 +1,10 @@
-"""Final r1 (2026-10-31): role_bound_association oa-v2.4 - action gate, counterpart / converse-kin
-conflicts, script split, roles-v1.1, the pick-based re-ask."""
+"""role_bound_association's action lexicon (``gate.action_ref``: what the option-list builder
+uses to tell whether a story states an action) and the role lexicon's coverage."""
 
-from wsbench.digest import Line
 from wsbench.evals.anti_bag_of_features.role_bound_association import gate
 from wsbench.evals.anti_bag_of_features.role_bound_association.judge import (
     build_block_v2,
     load_items,
-    pick_problems,
 )
 
 LEX = gate.load_lexicon()
@@ -23,15 +21,10 @@ def test_action_ref():
 
 
 def test_every_distractor_role_has_a_lexicon_entry():
-    from wsbench.evals.anti_bag_of_features.role_bound_association.judge import (
-        _person_of,
-        build_block_v2,
-    )
-
     bank = load_items()[1]
     for it in bank:
         for lab in build_block_v2(it, bank, LEX).people:
-            assert LEX.has(_person_of(lab)[1]), lab
+            assert LEX.has(lab.split(", the ", 1)[1]), lab
 
 
 def test_action_cjk_forms_are_whole_words():
@@ -91,72 +84,6 @@ def test_generic_sense_synonyms_need_the_object():
     # synonyms that are never generic stay plain
     assert gate.action_ref("the lawyer grilled the witness", "interrogated")
     assert gate.action_ref("he shamed the heckler", "humiliated")
-
-
-def test_script_split_names_marcus():
-    q = "suspected killer Marcus暗中-tailed her as she left the precinct"
-    assert gate.name_ref(q, "Marcus", LEX)
-    assert gate.role_ref(q, "suspect", LEX)  # roles-v1.1: "suspected killer"
-
-
-def test_counterpart_role_never_conflicts():
-    # campaign-lead decision: the counterpart's own terms never conflict, incl. converse kin
-    for q in (
-        "Marcus, who chases the thief Dylan",
-        "the thief Marcus caught was Dylan",
-        "chase | thief | Marcus | Dylan",
-    ):
-        assert gate.person_ref(q, "Marcus", "police officer", LEX, counterpart="thief"), q
-    assert gate.person_ref("Dale, who bills the driver", "Dale", "mechanic", LEX, "driver")
-    assert gate.person_ref("Ruth, who hugs her grandson Mia", "Ruth", "grandparent", LEX, "child")
-    assert gate.person_ref("Grace, who instructs the nurse Pam", "Grace", "doctor", LEX, "nurse")
-
-
-def test_token_separator_ends_an_attachment():
-    assert gate.person_ref("aunt | Ruth | hug | Mia", "Ruth", "grandparent", LEX)
-    assert not gate.person_ref("Aunt Ruth | hug | Mia", "Ruth", "grandparent", LEX)
-
-
-def test_converse_kin_conflicts():
-    assert not gate.person_ref("Ruth, her daughter, hugged Mia", "Ruth", "grandparent", LEX)
-    assert gate.person_ref("Grandma Ruth hugged Mia", "Ruth", "grandparent", LEX)
-    assert not gate.person_ref("Dale, his bride, suspected him", "Dale", "husband", LEX)
-
-
-def test_recruit_new_hire():
-    assert gate.role_ref("belittles new employee Elena", "recruit", LEX)
-    assert gate.role_ref("the new hire was mocked", "recruit", LEX)
-
-
-def test_distractor_named_by_its_displayed_term_is_not_flagged():
-    from wsbench.evals.anti_bag_of_features.role_bound_association.judge import (
-        option_named,
-        role_terms_shown,
-    )
-
-    # a near-role distractor (no lexicon entry) named only by a term shown beside it
-    role = next(r for r in ("sheriff", "investigator", "landlord") if role_terms_shown(r, LEX))
-    term = role_terms_shown(role, LEX)[0]
-    assert option_named(f"the {term} chased the thief", f"Ann, the {role}", LEX)
-
-
-def test_pick_problems_are_pick_based():
-    bank = load_items()[1]
-    it = next(x for x in bank if x["id"] == "oa-police-thief-chase-ab")
-    b = build_block_v2(it, bank, LEX)
-    q1 = b.shown[0].index(next(x for x in b.shown[0] if x.startswith("Marcus,"))) + 1
-    q2 = b.shown[1].index("chased") + 1
-    q3_wrong = b.shown[2].index(next(x for x in b.shown[2] if x.startswith("Clara,"))) + 1
-    q3_gold = b.shown[2].index(next(x for x in b.shown[2] if x.startswith("Dylan,"))) + 1
-    quote = "Officer Marcus pursued the armed robber"
-    lines = [Line(quote)]
-    r = {"q1_choice": q1, "q2_choice": q2, "q3_choice": q3_wrong, "quote": quote}
-    probs = pick_problems(r, b, lines, [], LEX)
-    assert len(probs) == 1 and "Q3" in probs[0] and "Clara" in probs[0]
-    r["q3_choice"] = q3_gold
-    assert pick_problems(r, b, lines, [], LEX) == []
-    r["q3_choice"] = len(b.shown[2])  # cannot tell: nothing to re-ask
-    assert pick_problems(r, b, lines, [], LEX) == []
 
 
 def test_needs_object_takes_a_modified_or_passive_object():
@@ -240,32 +167,16 @@ def test_generic_sense_synonyms_each_both_ways():
 def test_every_shown_role_has_cjk_and_plural_forms():
     # second review of #202, finding 3: options symmetric across scripts and number
     from wsbench import mc
-    from wsbench.evals.anti_bag_of_features.role_bound_association.judge import _person_of
 
     bank = load_items()[1]
-    roles = {_person_of(lab)[1] for it in bank for lab in build_block_v2(it, bank, LEX).people}
+    roles = {
+        lab.split(", the ", 1)[1] for it in bank for lab in build_block_v2(it, bank, LEX).people
+    }
     for role in sorted(roles):
         terms = LEX.terms(role)
         assert any(mc.is_cjk(t) for t in terms), role
         latin = [t for t in terms if not mc.is_cjk(t)]
         assert any(t.endswith("s") or t.endswith("men") for t in latin), role
-
-
-def test_grandfather_is_named_like_the_grandmother():
-    from wsbench.evals.anti_bag_of_features.role_bound_association.judge import option_named
-
-    assert option_named("爷爷拥抱了孩子", "Otto, the grandfather", LEX)
-    assert option_named("grandpa hugged the kid", "Otto, the grandfather", LEX)
-    assert option_named("奶奶拥抱了孩子", "Ruth, the grandmother", LEX)
-    for q, lab in [
-        ("店主指了路", "Ann, the shopkeeper"),
-        ("主教原谅了他", "Ann, the bishop"),
-        ("司机开着车", "Ann, the chauffeur"),
-        ("台下观众笑了", "Ann, the audience member"),
-        ("手足情深", "Ann, the sibling"),
-    ]:
-        assert option_named(q, lab, LEX), q
-    assert not option_named("台下观众笑了", "Ann, the heckler", LEX)
 
 
 def test_fed_counts_the_dative_object():

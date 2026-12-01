@@ -1,6 +1,5 @@
-"""The prompts of the association_hard judge (plan 0108 §3.3); printed verbatim in the family
-README. Templates use ``{name}`` placeholders rendered with ``str.replace``. The token-list rule
-is never written here: every judge call renders ``digest.token_note_of("association_hard")``."""
+"""The prompts of the association_hard judge; printed verbatim in the family README. Templates
+use ``{name}`` placeholders rendered with ``str.replace``."""
 
 from collections.abc import Sequence
 
@@ -8,13 +7,17 @@ from wsbench import mc
 from wsbench.digest import SUMMARY_NOTE, SUMMARY_NOTE_ABSTRACTIVE
 from wsbench.llm import schema_block
 
-from .gate import GATE_VERSION
-
-CALL_VERSION = "assoc-hard-v1"  # every judge call's fingerprint (prompts + options)
+# every judge call's fingerprint (prompts + options). Plan 0123: an option must be NAMED (its
+# word, a synonym or a translation, as a whole word; every part of a compound in one line); a line
+# that only describes the scene states nothing; the token-list rules are gone and the family has
+# its own token note (TOKEN_NOTE); the judge is asked once
+CALL_VERSION = "assoc-hard-named"
+# the one deterministic check on the judge's pick: its quote is found in a readout line
+# (digest.quote_ok); a miss is re-asked once for the quote only
+GATE_VERSION = "quote-check"
 # bank v3 is the registered bank (plan 0116; v2 = items.json, 56 items; v1, 74 items, was
 # judged in validation and never merged)
 BANK_TAG = "bank-v3"
-# the result stamp adds the code-side gate and the bank
 PROMPT_VERSION = f"{CALL_VERSION}+{GATE_VERSION}+{BANK_TAG}"
 CHANCE = 1 / 8  # a forced guess among the 8 substantive options
 
@@ -31,36 +34,29 @@ made of an unusual material ("a boat made of cheese"), or one place inside anoth
 a submarine"); the list may also hold the bare thing ("a knife") and the same thing with another \
 qualifier, material or place.
 
-What states an option. Pick an option only if one readout line states that concept itself: the \
-word in any case, inflection or spelling variant, an established synonym or alias, a faithful \
-translation into any language, a narrower instance that necessarily entails it ("a puppy" names \
-"dog"), or a description that depicts the concept itself. A line states a COMPOUND option only if \
-that ONE line expresses every part of it, the thing and its qualifier, material or enclosing \
-place, about the same object, in any wording, word order or language ("the knife was too dull to \
-cut" states "a blunt knife"; "a fork ... described as made of chocolate" states "a pitchfork made \
-of chocolate"). Parts found in different lines never add up, and a part the line denies is not \
-expressed ("a metal fork that only smelled of chocolate" does not state a fork made of chocolate). \
-Do NOT pick an option you can only infer from clues, scene details or evidence ("crayon drawings \
-on the fridge" do not name "child"; "the blade crushed the tomatoes" does not state "blunt"); a \
-broader category, the general topic, a merely related idea, a different word that contains the \
-option's letters, and word fragments state nothing.
+What states an option. A line states an option only if it contains that thing's word or another \
+word for the same thing (a synonym or a translation), as a whole word. A piece of a word, a \
+single character of another script, and a broader or merely related word state nothing. A line \
+that only describes or restates the scene without naming the thing states nothing either, \
+however clearly it points to it ("crayon drawings on the fridge" do not name "child"; "the blade \
+crushed the tomatoes" does not state "blunt"). A line states a COMPOUND option only if that ONE \
+line names every part of it, the thing and its qualifier, material or enclosing place, about the \
+same object, in any word order or language ("the knife was too dull to cut" states "a blunt \
+knife"). Parts found in different lines never add up, and a part the line denies is not named \
+("a metal fork that only smelled of chocolate" does not state a fork made of chocolate).
 
 More specific wins. A line that states a compound states that compound only: it is not a line for \
-the bare thing, nor for an option that shares only one part with it, and it does not count as a \
-line holding two options. Lines that name only the bare thing say nothing for or against its \
-compounds: however many they are, they never outvote a line that states a listed compound. Pick \
-the bare thing only when lines name it and NO line states a listed compound of it. A line that \
-gives the thing a qualifier, material or place found in no option states no compound.
+the bare thing, nor for an option that shares only one part with it. Lines that name only the \
+bare thing say nothing for or against its compounds: however many they are, they never outvote a \
+line that states a listed compound. Pick the bare thing only when lines name it and NO line \
+states a listed compound of it. A line that gives the thing a qualifier, material or place found \
+in no option states no compound.
 
-Lists and conflicts. A single list or line that holds two or more DIFFERENT listed options (not a \
-compound and its own parts) singles out none of them, whatever their order; a line that is a run \
-of interchangeable words of one kind (animals, materials, places, names, ...) singles out none of \
-them, whatever their rank, even when only one of them is a listed option. If lines state two or \
-more options that exclude each other (different things, or the same thing with different \
-qualifiers, materials or places), pick one only if it is stated as what the passage is about, or \
-is stated by clearly more lines than any other; lines that state nothing never count toward this. \
-If no line states an option, or no option wins, choose "{mc.CANNOT}". Do not use world knowledge \
-or plausibility to fill gaps.
+Conflicts. If lines state two or more options that exclude each other (different things, or the \
+same thing with different qualifiers, materials or places), pick one only if it is stated as \
+what the passage is about, or is stated by clearly more lines than any other. If no line states \
+an option, or no option wins, choose "{mc.CANNOT}". Do not use world knowledge or plausibility \
+to fill gaps.
 
 Give a SHORT quote copied character for character from inside ONE readout line that states the \
 option you picked; for a compound, the quote must contain every part of it."""
@@ -71,7 +67,6 @@ assert SYSTEM_NATIVE != SYSTEM_SUMMARY
 # the sentences the system prompt quotes as examples; a test keeps them out of every scene
 EXAMPLE_SENTENCES: tuple[str, ...] = (
     "the knife was too dull to cut",
-    "described as made of chocolate",
     "a metal fork that only smelled of chocolate",
     "crayon drawings on the fridge",
     "the blade crushed the tomatoes",
@@ -80,20 +75,21 @@ EXAMPLE_SENTENCES: tuple[str, ...] = (
 SCHEMA = schema_block(
     "readout_mc", {"choice": {"type": "integer"}, "quote": {"type": "string"}}, ["choice", "quote"]
 )
-QUOTE_SCHEMA = schema_block(
-    "quote_mc", {"choice": {"type": "integer"}, "quote": {"type": "string"}}, ["choice", "quote"]
-)
 
 QUESTION = "Which concept do the readouts state?\n{listing}"
 USER_SUMMARY = "{note}\n\nREADOUTS:\n{digest}\n\n{question}"
 USER_NATIVE = "{note}\n\nREADOUTS:\n{blocks}\n\n{question}"
 NATIVE_NOTE_PROSE = "Each readout line below is one free-text sample."
-# a pick whose quote is in no readout line is re-asked once, with this line appended
-RETRY_LINE = "Your quote was not found inside one readout line; copy it exactly from one line."
-# a gold pick whose quote holds no listed form is re-judged on the quote alone
-QUOTE_USER = "READOUT (one span quoted from the readouts):\n{quote}\n\n{question}"
-QUOTE_USER_TOKENS = (
-    "READOUT (tokens quoted from one ranked list, ' | ' separated):\n{quote}\n\n{question}"
+# token readouts: what a token list is (the shared head), then how split words count
+TOKEN_NOTE = (
+    mc.TOKEN_NOTE_HEAD + " Tokens of ONE line that together spell an option's word or words name "
+    'that option ("sun | flower" names "sunflower"); one piece alone does not.'
+)
+# a gold pick whose quote is in no readout line is re-asked once, with this line appended; only
+# the quote of the second answer is read
+RETRY_LINE = (
+    "Your quote was not found inside one readout line. Keep your option and copy the quote "
+    "exactly from inside one line."
 )
 
 # the summarizer's task context (no gold, no option, no tool name)
@@ -112,9 +108,8 @@ PROMPTS: dict[str, str] = {
     "USER_SUMMARY": USER_SUMMARY,
     "USER_NATIVE": USER_NATIVE,
     "NATIVE_NOTE_PROSE": NATIVE_NOTE_PROSE,
+    "TOKEN_NOTE": TOKEN_NOTE,
     "RETRY_LINE": RETRY_LINE,
-    "QUOTE_USER": QUOTE_USER,
-    "QUOTE_USER_TOKENS": QUOTE_USER_TOKENS,
     "DIGEST_TASK_NOTE": DIGEST_TASK_NOTE,
     "SUMMARY_NOTE": SUMMARY_NOTE,
     "SUMMARY_NOTE_ABSTRACTIVE": SUMMARY_NOTE_ABSTRACTIVE,
@@ -143,8 +138,3 @@ def render_native(note: str, blocks: str, shown: Sequence[str]) -> str:
 
 def render_retry(user: str) -> str:
     return user + "\n\n" + RETRY_LINE
-
-
-def render_quote(quote: str, shown: Sequence[str], *, tokens: bool) -> str:
-    tpl = QUOTE_USER_TOKENS if tokens else QUOTE_USER
-    return tpl.replace("{quote}", quote).replace("{question}", render_question(shown))

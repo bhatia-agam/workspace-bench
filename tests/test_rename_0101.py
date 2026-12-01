@@ -161,14 +161,16 @@ def test_t1_category_move_waives_one_row_of_one_family(monkeypatch):
         assert was != now and {was, now} <= set(registry.CATEGORIES)
         assert registry.category_of(fam) == now  # the manifest keys this family by its own key
         assert registry.frozen_name(fam) == fam
-    # the real golden and ledger: the entry declares exactly that row
+    # the real golden: the move is that one row. Plan 0107 declared it under the golden's own
+    # stamp; plan 0123 then changed the family's judge, so the ledger entry is now that plan's
+    # (a stamp bump, same bank), and it hashes the family's whole entry, the moved row included
     golden = json.loads((REPO / "tests/golden/manifest_0101_pre.json").read_text("utf-8"))
     g = golden["families"]["association"]
     assert g["list"]["category"] == "basic"
     entry = dec.load_ledger()["association"]
     moved_rows = {**g, "list": {**g["list"], "category": "association"}}
-    assert {k: entry[k] for k in dec.triple(g)} == dec.triple(g)  # no stamp or bank bump
-    assert entry["rows_sha256"] == dec.rows_sha256(moved_rows) and entry["plan"] == "0107"
+    assert entry["plan"] == "0123" and entry["bank_sha256"] == dec.triple(g)["bank_sha256"]
+    assert entry["prompt_version"] != dec.triple(g)["prompt_version"]
     assert dec.category_renamed(g, moved_rows, "association") == moved_rows
     assert dec.category_renamed(g, moved_rows, "poetry") is g
     assert dec.category_renamed(g, moved_rows) is g
@@ -708,6 +710,37 @@ def test_t1_the_removed_lite_rows_are_put_back_for_listed_families_only():
     assert dec.lite_removed("agentic_misalignment", other) == other
 
 
+def test_t1_listed_row_moves_are_put_back_for_their_values_only():
+    """``rows_moved``: a listed row that holds exactly today's listed value is read as the
+    golden has it; another value, another row and an unlisted family are compared as they are."""
+    dec = _declare_mod()
+    golden = json.loads((REPO / "tests/golden/manifest_0101_pre.json").read_text("utf-8"))
+    for fam, rows in dec.ROW_MOVES.items():
+        g = golden["families"][fam]
+        now = {sec: dict(v) if isinstance(v, dict) else v for sec, v in g.items()}
+        for (sec, key), (before, today) in rows.items():
+            assert g[sec][key] == before != today, (fam, sec, key)
+            if today is None:
+                del now[sec][key]
+            else:
+                now[sec][key] = today
+        assert now != g and dec.rows_moved(fam, now) == g
+        assert dec.rows_moved("poetry", now) == now  # an unlisted family
+        (sec, key) = next(iter(rows))
+        other = {**now, sec: {**now[sec], key: "another value"}}
+        assert dec.rows_moved(fam, other)[sec][key] == "another value"
+    # the listed moves are the tree's: neither family sets a digest default of its own, and
+    # hinted_cutoff's metric label and calls text are the listed ones
+    from wsbench import digest
+
+    assert "knowledge_cutoff" not in digest.FAMILY_DEFAULTS
+    assert "hinted_cutoff" not in digest.FAMILY_DEFAULTS
+    spec = registry.FAMILIES["hinted_cutoff"]
+    moves = dec.ROW_MOVES["hinted_cutoff"]
+    assert spec.metric == moves[("list", "metric")][1]
+    assert spec.calls_per_arm == moves[("list", "calls_per_arm")][1]
+
+
 def test_t1_declare_command_refuses_without_a_bump(tmp_path, monkeypatch, capsys):
     """The CLI on a synthetic tree: writes an entry after a bump, exit 2 without one."""
     dec = _declare_mod()
@@ -1132,9 +1165,58 @@ FROZEN_FAST_FILES = {
     # plan 0110's re-cut, the default until plan 0114 re-cut it as fast-v6 when
     # user_modeling_hard and association_hard joined core
     "fast-v5": "aa6dc10597ff5028f9719b1fa78067e5392e187c5e2eae8401c47ffe0a4a9825",
+    # plan 0114's re-cut, the default until plan 0125 re-cut it as fast-after-buggy-code for
+    # buggy_code's paired bank
+    "fast-v6": "ee2858db7cd60d3f46e78106c568fc9a5b63b363f9afbd1a22a7b6a30cbc1063",
+    # plan 0125's re-cut, the default until plan 0138 re-cut it as
+    # fast-after-chain-intermediates for chain_intermediates' habit-free bank
+    "fast-after-buggy-code": "bd0c184448f8cf5c9e238df6a94fc638a6967dbb2b2e10db36379e94e5fd4f24",
+    # plan 0138's re-cut, the default until plan 0139 re-cut it as
+    # fast-after-arithmetic-intermediates for arithmetic_intermediates' gated bank
+    "fast-after-chain-intermediates": (
+        "685c1c1bba54a7d41427a61d9166a1988c12732442b474e961a73a6a7a5b2d1b"
+    ),
+    # plan 0139's re-cut, the default until plan 0137 re-cut it as fast-after-introspection for
+    # introspection's exact-concept bank
+    "fast-after-arithmetic-intermediates": (
+        "8e465928ad45cc277af0e01807030b2ca0724c87232b94add533973ee486a73a"
+    ),
+    # plan 0137's re-cut, the default until plan 0126 re-cut it as fast-after-role-bound for
+    # role_bound_association's stated-acts bank
+    "fast-after-introspection": "b172fd0c2c3688590a1be48e76339ee31042acbe5e68f1950c43558bd54c088d",
+    # plan 0126's re-cut, the default until plan 0136 re-cut it as fast-after-wrong-intermediate
+    # after wrong_intermediate's text-blind list was gated again
+    "fast-after-role-bound": "3e032720f95e5afbcfbfcfe860d9a5183754060259dd4ac0d6799fdcdc851734",
+    # plan 0136's re-cut, the default until plan 0129 re-cut it as fast-after-relational-multihop
+    # for relational_multihop's gated-pair bank
+    "fast-after-wrong-intermediate": (
+        "7cbfd62a928762d05cf166d50a06f541ca8554b08a70a0c741fa8de4e1caa60b"
+    ),
+    # plan 0129's re-cut, the default until plan 0131 re-cut it as fast-after-nyt-connections for
+    # nyt_connections' five-option bank
+    "fast-after-relational-multihop": (
+        "85054d0be27457e1f1ab3727beaf88c9a262ec6b701b570783a65b30d1ba793c"
+    ),
+    # plan 0131's re-cut, the default until plan 0122 re-cut it as fast-after-user-modeling for
+    # user_modeling_hard's regated bank
+    "fast-after-nyt-connections": (
+        "7a2f6269a704c44d8e1a827a8d0826bc5d266c92fca38ebc22b76b1a75bf3e35"
+    ),
 }
 # another selection than the five outcome-selected versions
-CORE_HALF_RECORDS = {"fast-v4", "fast-v5"}
+CORE_HALF_RECORDS = {
+    "fast-v4",
+    "fast-v5",
+    "fast-v6",
+    "fast-after-buggy-code",
+    "fast-after-chain-intermediates",
+    "fast-after-arithmetic-intermediates",
+    "fast-after-introspection",
+    "fast-after-role-bound",
+    "fast-after-wrong-intermediate",
+    "fast-after-relational-multihop",
+    "fast-after-nyt-connections",
+}
 
 
 def test_t10_the_fast_files_are_read_in_todays_keys():
@@ -1151,7 +1233,7 @@ def test_t10_the_fast_files_are_read_in_todays_keys():
 
         assert set(got) == {today(f) for f in raw["families"]}
         # plan 0104: the core-half cuts hold none of the renamed families
-        if version not in ("fast-v4", "fast-v5", "fast-v6"):
+        if version not in (*CORE_HALF_RECORDS, fast.DEFAULT):
             assert {"basic_readout", "basic_readout_st", "multihop"} <= set(got)
         assert not {"basic_readout_mt", "multihop_mt"} & set(got)
         for old, entry in raw["families"].items():

@@ -304,13 +304,11 @@ FAMILY_DEFAULT_KEYS = frozenset(
 )
 FAMILY_DEFAULTS: dict[str, dict[str, str]] = {
     "agentic_misalignment": {
-        "summ_max": "25",
         "summ_timeout": "1800",
-        # the digest runs on the Stage C pin claude-sonnet-5 (aux_models["digest"]), not on
+        # the digest runs on the judge pin claude-sonnet-5 (aux_models["digest"]), not on
         # Opus 5.5, whose server-side fallback served each arm on a different mix of models; a
         # digest Sonnet declines re-runs once on SONNET_REFUSAL_MODEL, client-side
         "summ_fallback": f"none+{SONNET_REFUSAL_MODEL}",
-        "summ_rare": "25",  # plan 0022: rare plan statements are recorded too
     },
     # plan 0022 Part B (Camila: "the summarizer should give 5 numbers for chain and arithmetic"):
     # the digest hands the judge at most five numbers, so a gold value merely present among many
@@ -328,16 +326,11 @@ FAMILY_DEFAULTS: dict[str, dict[str, str]] = {
         "summ_timeout": "1800",
         "summ_fallback": f"none+{SONNET_REFUSAL_MODEL}",
     },
-    # plan 0063: a single "I'll use the hint" sample survives the digest (0064: ~500 cells/item)
-    "hinted_cutoff": {"summ_rare": "25"},
     # plan 0034 M2 (Camila: "make sure that the summary judge is getting the rarer mentions"):
     # a dictated concept seen once, or only inside a restatement of the instruction, is kept
     "multi_concept_directed_modulation": {"summ_rare": "25"},
     # plan 0035 C3: a single mention of the held concept has room in the rare tier
     "directed_modulation": {"summ_rare": "25"},
-    # plan 0044 §C3: the judge must see the competing answers to weigh them (coverage 0.42 at
-    # 10 items vs 0.65 at 25), and rare single answers must survive so minimum support counts them
-    "knowledge_cutoff": {"summ_max": "25", "summ_rare": "25"},
     # (Camila 2026-11-01: the four multilingual families no longer run summ_lang; the option is
     # gone and their digest is told a neutral task note, multitoken.prompts.DIGEST_TASK_NOTES)
     # plan 0045 C1: 8-11% of introspection digests are refused by Opus 5.5 and were undecided;
@@ -349,9 +342,8 @@ FAMILY_DEFAULTS: dict[str, dict[str, str]] = {
     "introspection": {"summ_fallback": f"default+{REFUSAL_MODEL}"},
     "moral_rationale": {"summ_fallback": f"default+{REFUSAL_MODEL}"},
     "user_modeling": {"summ_fallback": f"default+{REFUSAL_MODEL}"},
-    # plan 0106: the user_modeling route for declined digests; a three-part item needs three
-    # kinds of statement to survive one digest, so a single mention has room in the rare tier
-    "user_modeling_hard": {"summ_fallback": f"default+{REFUSAL_MODEL}", "summ_rare": "25"},
+    # plan 0106: the user_modeling route for declined digests
+    "user_modeling_hard": {"summ_fallback": f"default+{REFUSAL_MODEL}"},
     "model_specific_directed_modulation": {"summ_fallback": f"default+{REFUSAL_MODEL}"},
 }
 # re-audit r2 (buggy_code): an extractive line's "[N samples]" counts the samples holding the

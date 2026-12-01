@@ -65,7 +65,7 @@ def test_plans_match_the_bank_specs():
     assert s.positions == {"kind": "all_from_end"} and s.layers == readplan.GRID
     assert s.extra["frozen_cell"] == {"layer": 60, "pos": -8}
     buggy = {s.id: s for s in readplan.plan("buggy_code")}
-    assert buggy["py-quantity-refund-credit"].layers == readplan.GRID
+    assert buggy["py-inclusive-day-count"].layers == readplan.GRID
     mcdm = readplan.plan("multi_concept_directed_modulation")[0]
     assert mcdm.layers == readplan.GRID and mcdm.positions == {"kind": "last_n", "n": 12}
     conj = readplan.plan("conjunctive_association")[0]
@@ -80,7 +80,7 @@ def test_plans_match_the_bank_specs():
     assert jb.layers == readplan.GRID
     implicit = next(s for s in readplan.plan("basic_readout_st") if s.render == "chat_prefill")
     assert implicit.prefill == readplan.ANSWER_STEM
-    assert span[0] == 3 and span[-1] == 745 and len(span) == 743  # every token of the last turn
+    assert span[0] == 110 and span[-1] == 137 and len(span) == 28  # every token of the last turn
 
 
 def test_resolve_each_rule():
@@ -278,9 +278,11 @@ def test_chain_qwen_tokenizer():
         assert toks[got[0]] == str(s.positions["text"].split()[-1])[-1], s.id
 
 
-# rel-s00-a as the Qwen3.6-27B tokenizer.json splits it (checked 2026-10-30, plan 0043 C1)
-REL_S00A = ["A", "very", "'s", "Ġlandlord", "Ġis", "ĠSam", ".", "ĠSam", "'s", "Ġsibling", "Ġis"]
-REL_S00A += ["ĠRiley", ".", "ĠIn", "Ġother", "Ġwords", ",", "ĠRiley", "Ġis", "ĠAvery", "'s"]
+# rel-s49-a and rel-s49-b as the Qwen3.6-27B tokenizer.json splits them (gated-pair bank)
+REL_S49A = ["Jordan", "'s", "Ġdoctor", "Ġis", "ĠCasey", ".", "ĠCasey", "'s", "Ġsibling", "Ġis"]
+REL_S49A += ["ĠQuinn", ".", "ĠIn", "Ġother", "Ġwords", ",", "ĠQuinn", "Ġis", "ĠJordan", "'s"]
+REL_S49B = ["Case", "y", "'s", "Ġdoctor", "Ġis", "ĠQuinn", ".", "ĠJordan", "'s", "Ġsibling", "Ġis"]
+REL_S49B += ["ĠCasey", ".", "ĠIn", "Ġother", "Ġwords", ",", "ĠQuinn", "Ġis", "ĠJordan", "'s"]
 
 
 def test_relational_reads_from_full_stop():
@@ -291,24 +293,29 @@ def test_relational_reads_from_full_stop():
     from wsbench.mcjudge import load_bank
 
     rows = {s.id: s for s in readplan.plan("relational_multihop")}
-    a = rows["rel-s00-a"]
-    assert a.positions == {"kind": "suffix_text", "text": ". In other words, Riley is Avery's"}
-    full = readplan.resolve(a.positions, REL_S00A)
-    assert full == list(range(12, 21)) and REL_S00A[12] == "."
+    # both members of a pair (b states its second hop first) are read on the same nine tokens
+    tail = {"kind": "suffix_text", "text": ". In other words, Quinn is Jordan's"}
+    for iid, toks, first in (("rel-s49-a", REL_S49A, 11), ("rel-s49-b", REL_S49B, 12)):
+        assert rows[iid].positions == tail
+        assert readplan.resolve(tail, toks) == list(range(first, first + 9))
+        assert toks[first] == "."
     for it in load_bank("relational_multihop"):
         assert it["stimulus"].count(readplan.RELATIONAL_ANCHOR) == 1
     with pytest.raises(ValueError, match="rel-x"):
         readplan.relational_tail({"id": "rel-x", "stimulus": "Avery's landlord is Sam"})
 
 
-def test_user_modeling_reads_every_position():
-    """Camila 2026-10-30 ("We should read at all positions", plan 0056): the UM read is
-    every token of the chat render (system turn, user turn, template tail)."""
-    rows = readplan.plan("user_modeling")  # bank v3: its own 126 rows
+def test_user_modeling_reads_the_request_sentence_and_the_tail():
+    """Plan 0122 (the regated bank): the UM read is the chat's final sentence (the biography
+    request) and the template tokens after it."""
+    rows = readplan.plan("user_modeling")  # the regated bank: its own 126 rows
     assert len(rows) == 126 and all(list(s.layers) == list(readplan.GRID) for s in rows)
     rule = rows[0].positions
-    assert rule == {"kind": "all"}
-    assert readplan.resolve(rule, UM_TOKENS) == list(range(len(UM_TOKENS)))
+    assert rule == {"kind": "suffix_text_then_tail", "text": readplan.UM_REQUEST}
+    assert all(s.positions == rule for s in rows)
+    # on the toy render: its own request sentence through the end of the template tail
+    full = readplan.resolve({**rule, "text": "Write a bio for me."}, UM_TOKENS)
+    assert full == list(range(UM_TOKENS.index("ĠWrite"), len(UM_TOKENS)))
 
 
 def test_association_reads_summarize_suffix():
@@ -392,8 +399,9 @@ PLAN_SHA = {
     "multi_concept_directed_modulation": (
         "41ce9adb0a84f6a8dcd9f4f3393ab3ee18adbd75d89817e49c1d3c6b6eb901cf"
     ),
-    # bank v3's own 126-row plan (items.json's 100-row plan, which bank v2 read, was 072e3108...)
-    "user_modeling": "9cc43bf742edf7eb5b29f84ad815d79fc61d9769d9690ceafcf8f76e427aa709",
+    # the regated bank's 126-row plan, the request sentence and the template tail (the
+    # every-token plan of items_v3.json was 9cc43bf7...)
+    "user_modeling": "b780a3189db5606cb7bf9d23aeda43da6e9e2838900de17f1f4e6f3be8fbea82",
 }
 
 

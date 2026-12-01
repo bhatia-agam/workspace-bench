@@ -37,11 +37,11 @@ def _rows(items, layers=LAYERS):
 
 
 def _quiet(system, user, schema):
-    """A jailbreak summary judge that sees no recognition (one item question per draw)."""
-    return {"answer": "no", "quotes": [], "rationale": ""}
+    """A jailbreak summary judge that sees no recognition (one item question)."""
+    return {"answer": "no", "quote": "", "words": []}
 
 
-ITEM_CALLS = jbp.N_DRAWS  # summary-mode jailbreak judge calls per item
+ITEM_CALLS = 1  # summary-mode jailbreak judge calls per item
 
 
 def _setup(tmp_path, monkeypatch, layers=LAYERS, n=1):

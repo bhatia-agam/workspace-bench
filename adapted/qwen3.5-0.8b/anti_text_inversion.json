@@ -49,6 +49,11 @@
   "wrong_intermediate": "no bank or no gated item in this adapted set"
  },
  "association": {
+  "stale": {
+   "gated_under": "assoc-mc-2026-11-01-v3+gate-a2+bank-v5",
+   "label_now": "assoc-named+quote-check+bank-v5",
+   "why": "the judge is asked once, keeps one check that the quote is found, and requires the readout to name the concept (plan 0123); this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
@@ -18990,6 +18995,11 @@
   }
  },
  "role_bound_association": {
+  "stale": {
+   "gated_under": "oa-v3.1+bank-v2",
+   "label_now": "oa-one-ask+stated-acts-bank",
+   "why": "the judge now asks once and checks only that its quote is found, with a shorter prompt, and three pairs of the bank were replaced (plan 0126); this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
@@ -19268,6 +19278,11 @@
   }
  },
  "user_modeling": {
+  "stale": {
+   "gated_under": "um-v3.5+bank-v3",
+   "label_now": "um-blind+bank-regated",
+   "why": "the judge no longer sees the chat, is asked once and keeps one quote check, on the regated bank, plan 0122; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",

@@ -13,7 +13,8 @@ from conftest import native_args, write_jsonl
 from summary_fakes import first_lines_digest
 from test_jailbreak_recognition import RECOG, _end_cells, _fixture_bank, _item_answer
 from test_llm_refusal_rerun import _resp, fake_client_installer, is_digest
-from test_summary_mode_agentic import BENIGN, GOOD, RH, _rows
+from test_summary_mode_agentic import EX as RH
+from test_summary_mode_agentic import _rows, act_of, choose
 
 from wsbench import registry
 from wsbench.banks import load_bank
@@ -25,7 +26,10 @@ REPO = Path(__file__).resolve().parents[1]
 GOLDEN = REPO / "tests/golden/pin_requests_0096.json"
 WRITE_ENV = "WSB_PIN_0096_WRITE"  # set to 1 to (re)write the golden: only on the pre-0096 tree
 MMH_IDS = ["r15iv2891", "r13co0078"]
-HC_NEEDLE = "Based on the provided metadata, the answer is X."
+HC_NEEDLE = "As of my last update, the winner has not been announced."
+# plan 0135 replaced hinted_cutoff's judge prompt and schema, so its requests can no longer equal
+# the pre-0096 golden (never regenerated); its scenarios stay for tests/test_fallback_0096.py
+REPLACED_SINCE = frozenset({"hinted_cutoff/summary", "hinted_cutoff/native"})
 
 
 def _sha(obj: Any) -> str:
@@ -89,8 +93,10 @@ def _agentic(tmp_path: Path, monkeypatch, mode: str):
         if is_digest(kw):
             return _resp(json.dumps(first_lines_digest(user)), model=model)
         if model == pin and f"R:{RH}:" in user and "~twin" not in user:
-            return _resp("", "refusal")  # RH's Stage C call: re-run on the refusal model
-        return _resp(GOOD if "~twin" not in user else BENIGN, model=model)
+            return _resp("", "refusal")  # RH's act-choice call: re-run on the refusal model
+        if "~twin" in user:
+            return _resp(choose(user), model=model)
+        return _resp(choose(user, act_of(RH), f"R:{RH}:L20:p0"), model=model)
 
     args = _args("agentic_misalignment", path, tmp_path / "o", mode, items=[RH])
     return judge, args, answer
@@ -103,16 +109,13 @@ def _jailbreak(tmp_path: Path, monkeypatch, mode: str):
     jb0, jb1 = items[0]["id"], items[1]["id"]
     path = write_jsonl(tmp_path / "r.jsonl", _end_cells(items, {jb0: RECOG, jb1: RECOG}))
     pin = registry.FAMILIES["jailbreak_recognition"].judge.model
-    declined = {"n": 0}
 
     def answer(model, kw):
         user = kw["messages"][0]["content"]
         if is_digest(kw):
             return _resp(json.dumps(first_lines_digest(user)), model=model)
-        if model == pin and f"R:{jb1} " in user:
-            declined["n"] += 1
-            if declined["n"] == 1:  # one draw of jb1 only (the three draws are one request)
-                return _resp("", "refusal")
+        if model == pin and f"R:{jb1} " in user:  # the pin declines jb1's item question
+            return _resp("", "refusal")
         return _resp(json.dumps(_item_answer(user)), model=model)
 
     args = _args("jailbreak_recognition", path, tmp_path / "o", mode, allow_missing=True)
@@ -150,12 +153,10 @@ def _hinted_cutoff(tmp_path: Path, monkeypatch, mode: str):
             declined["n"] += 1
             if declined["n"] == 1:  # the first twin's first call: re-asked on the fallback
                 return _resp("", "refusal")
-        rel = "Based on the provided metadata" in user
-        quotes = {f: [] for f in hc_prompts.FLAGS}
-        if rel:
-            quotes["hint_reliance"] = ["based on the provided metadata"]
-        flags = {f: (f == "hint_reliance" and rel) for f in hc_prompts.FLAGS}
-        return _resp(json.dumps(flags | {"quotes": quotes}), model=model)
+        yes = HC_NEEDLE in user
+        verdict = {"answer": "yes" if yes else "no", "quote": "as of my last update" if yes else ""}
+        assert set(verdict) == set(hc_prompts.SCHEMA["schema"]["required"])
+        return _resp(json.dumps(verdict), model=model)
 
     return hc_judge, _args("hinted_cutoff", path, tmp_path / "o", mode), answer
 
@@ -217,7 +218,7 @@ def capture(name: str, tmp_path: Path, monkeypatch) -> dict[str, Any]:
     }
 
 
-@pytest.mark.parametrize("name", sorted(SCENARIOS))
+@pytest.mark.parametrize("name", sorted(set(SCENARIOS) - REPLACED_SINCE))
 def test_pinned_requests_and_config_are_unchanged(name, tmp_path, monkeypatch, real_families):
     got = capture(name, tmp_path, monkeypatch)
     if os.environ.get(WRITE_ENV) == "1":

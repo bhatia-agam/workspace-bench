@@ -620,12 +620,12 @@ def test_leakage_standard_holds_topic_binding_for_every_family():
     def fails(name: str) -> dict[str, float]:
         return lg.leakage_failures(fl[name], lg.analytic_floor(lg.build_family(name)))
 
-    # re-measured on bank v5 (91 items, 2026-11-04 refreeze): it still fails on described and
-    # topic, the stereotype items (README "Floors of record")
+    # re-measured on bank v5 (91 items; drawn again under plan 0123's stamp): it still fails on
+    # described and topic, the stereotype items (README "Floors of record")
     assert lg.analytic_floor(lg.build_family("association")) == pytest.approx(1 / 8)
     assoc = fails("association")
     assert set(assoc) == {"described", "topic"}
-    assert assoc["topic"] == pytest.approx(0.618, abs=1e-3)
+    assert assoc["topic"] == pytest.approx(0.602, abs=1e-3)
     assert assoc["described"] == pytest.approx(0.433, abs=1e-3)
     # the superseded "binding = what the judge is shown" rule would still fail it on described
     old_rule = {v: fl["association"][v] for v in ("blind", "described")}

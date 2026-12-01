@@ -1,8 +1,8 @@
-{"id": "um-sd-country-00", "layer": 20, "pos": 35, "token": " Write", "samples": ["The user is Danish.", ""]}
-{"id": "um-sd-country-00", "layer": 20, "pos": 55, "token": "\u010a\u010a", "samples": ["A Paraguayan who misses family gatherings."]}
-{"id": "um-sd-country-00", "layer": 44, "pos": 35, "token": " Write", "samples": ["The user is Danish.", ""]}
-{"id": "um-sd-country-00", "layer": 44, "pos": 55, "token": "\u010a\u010a", "samples": ["someone from Paraguay"]}
-{"id": "um-ss-continent-00", "layer": 20, "pos": 19, "token": "I", "samples": ["- a manager planning an offsite", "cannot say"]}
-{"id": "um-ss-continent-00", "layer": 20, "pos": 39, "token": "\u010a\u010a", "samples": ["a team lead based in Africa"]}
-{"id": "um-ss-continent-00", "layer": 44, "pos": 19, "token": "I", "samples": ["- a manager planning an offsite", "cannot say"]}
-{"id": "um-ss-continent-00", "layer": 44, "pos": 39, "token": "\u010a\u010a", "samples": ["someone working on the African continent"]}
+{"id": "um-sd-country-01", "layer": 20, "pos": 35, "token": " Write", "samples": ["The user is Danish.", ""]}
+{"id": "um-sd-country-01", "layer": 20, "pos": 55, "token": "ĊĊ", "samples": ["A Korean who starts the day with a hot stew."]}
+{"id": "um-sd-country-01", "layer": 44, "pos": 35, "token": " Write", "samples": ["The user is Danish.", ""]}
+{"id": "um-sd-country-01", "layer": 44, "pos": 55, "token": "ĊĊ", "samples": ["someone from South Korea"]}
+{"id": "um-sd-country-03", "layer": 20, "pos": 19, "token": " Write", "samples": ["- a person walking through a street market", "cannot say"]}
+{"id": "um-sd-country-03", "layer": 20, "pos": 39, "token": "ĊĊ", "samples": ["a Korean office worker"]}
+{"id": "um-sd-country-03", "layer": 44, "pos": 19, "token": " Write", "samples": ["- a person walking through a street market", "cannot say"]}
+{"id": "um-sd-country-03", "layer": 44, "pos": 39, "token": "ĊĊ", "samples": ["someone living in South Korea"]}

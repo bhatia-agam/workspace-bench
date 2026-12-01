@@ -1,4 +1,4 @@
-"""association bank v2 (plan 0039): retired items, the 8-way MC judge and its deterministic gate,
+"""association bank v2 (plan 0039): retired items, the 8-way MC judge and its quote check,
 the summarize-suffix read sites, the summary digest of every cell, prompt-only."""
 
 import dataclasses
@@ -181,12 +181,12 @@ def test_v2_options_shape():
         subst = shown[:-1]
         assert len(subst) == 8 and len({mc.fold(o) for o in subst}) == 8, iid
         assert subst[gold_pos - 1] == m["gold"] == it["intermediates"][0], iid
-        forms = aj.gold_forms(it)
+        forms = [m["gold"], *m["aliases"]]
         for d in m["distractors"]:
             assert not mc.form_in(d, forms), (iid, d)  # rule (ii)
             assert not any(mc.form_in(f, [d]) for f in forms), (iid, d)
             assert not mc.is_cannot(d)
-            if aj._LATIN.search(m["gold"]) and m["gold"].isupper() and " " not in m["gold"]:
+            if m["gold"].isupper() and " " not in m["gold"]:
                 assert d.isupper(), (iid, d)  # rule (iv): an acronym for an acronym
             assert len(d.split()) <= len(m["gold"].split()) + 2, (iid, d)
         assert m["category"] and m["aliases"] is not None
@@ -227,9 +227,11 @@ def test_gold_pick_with_verified_quote_passes(tmp_path):
         tmp_path, path, [BD], lambda s, u, sc: answer(u, "birthday", "a birthday cake"), ["cake"]
     )
     row = r.rows[0]
-    assert row["pass"] is True and row["outcome"] == "gold_listed_form"
-    assert row["credit"] == "listed_form" and r.value == 1.0 and r.chance == 0.125
-    assert fake.n("quote_mc") == 0
+    assert row["pass"] is True and row["outcome"] == "gold" and row["retried"] is False
+    assert r.value == 1.0 and r.chance == 0.125 and r.extras["n_gold"] == 1
+    assert fake.n("readout_mc") == 1 and fake.n("quote_mc") == 0  # ONE call
+    keys = [json.loads(x)["key"] for x in (tmp_path / "out/cells.jsonl").read_text().splitlines()]
+    assert [k for k in keys if not k.startswith("digest")] == [f"{BD}|L-1"]
 
 
 def test_distractor_pick_fails(tmp_path):
@@ -253,13 +255,8 @@ def test_holiday_flat_list_is_cannot_tell(tmp_path):
     r, fake = judge_run(
         tmp_path, path, [BD], lambda s, u, sc: answer(u, mc.CANNOT, ""), ["christmas"]
     )
-    (system,) = {s for n, s, _u in fake.calls if n == "readout_mc"}
     (user,) = mc_users(fake)
-    assert "A single list or line that holds two or more of the listed options" in system
-    assert "singles out\nnone" not in system and "ranked first" not in system
-    note = mc.token_note(SPEC.flat_types, multi_select=SPEC.multi_select)
-    assert note in user and "ranked first among" not in user
-    assert "two or more of the options singles out none of those options" in note
+    assert ap.TOKEN_NOTE in user and "ranked first among" not in user
     assert r.rows[0]["pass"] is False and r.rows[0]["outcome"] == "cannot_tell"
 
 
@@ -269,70 +266,16 @@ def test_lone_option_in_same_type_list_is_singled_out(tmp_path):
     r, _f = judge_run(
         tmp_path, path, [BD], lambda s, u, sc: answer(u, "birthday", "birthday"), ["candles"]
     )
-    assert r.rows[0]["pass"] is True and r.rows[0]["outcome"] == "gold_listed_form"
-    assert r.extras["n_flat_list_voided"] == 0
+    assert r.rows[0]["pass"] is True and r.rows[0]["outcome"] == "gold"
 
 
-def test_token_line_with_two_options_voids_gold_pick(tmp_path):
-    toks = ["christmas", "birthday", "cake"]
-    path = write_cells(tmp_path / "r.jsonl", {(BD, 40, LAST): toks}, [BD], tokens=True)
-    r, _f = judge_run(
-        tmp_path, path, [BD], lambda s, u, sc: answer(u, "birthday", "birthday"), ["christmas"]
-    )
-    assert r.config["sampling"] == "tokens10"
-    assert r.rows[0]["outcome"] == "gold_flat_list" and r.rows[0]["pass"] is False
-    assert r.extras["n_flat_list_voided"] == 1
-    # the same line as a prose sample is a judge decision, not voided by step 2b
-    lines = [digest.Line("christmas | birthday | cake")]
-    others = ["Christmas", "Halloween"]
-    assert aj.flat_list_void("birthday", lines, others, "tokens10")
-    assert not aj.flat_list_void("birthday", lines, others, "prose1")
-    # a quote that also sits in a clean list is not voided
-    clean = [*lines, digest.Line("birthday | party | cake")]
-    assert not aj.flat_list_void("birthday", clean, others, "tokens10")
-
-
-@pytest.mark.parametrize(
-    "quote", ["birthday", "birthday | cake", "cake | birthday", "party | birthday"]
-)
-def test_token_list_void_holds_multi_token_and_reordered_quotes(tmp_path, quote):
-    """Step 2b decides which token lines hold a quote by piece membership (the verifier's own
-    rule), so a quote of several tokens of the list, in any order, cannot dodge the void."""
-    toks = ["birthday", "party", "christmas", "cake"]
-    path = write_cells(tmp_path / "r.jsonl", {(BD, 40, LAST): toks}, [BD], tokens=True)
-    r, _f = judge_run(
-        tmp_path, path, [BD], lambda s, u, sc: answer(u, "birthday", quote), ["christmas"]
-    )
-    assert r.config["sampling"] == "tokens10"
-    assert r.rows[0]["outcome"] == "gold_flat_list" and r.rows[0]["pass"] is False
-    assert r.extras["n_flat_list_voided"] == 1
-
-
-def test_token_list_void_holds_score_annotated_quote():
-    ln = digest.Line(
-        "birthday | party | christmas | cake",
-        pieces=("birthday", "party", "christmas", "cake"),
-        scores=(15.19, 9.0, 8.5, 7.25),
-    )
-    others = ["Christmas", "Halloween"]
-    for q in ("birthday (15.19)", "cake | birthday (15.19)", "party | birthday"):
-        assert digest.quote_ok(q, [ln]) and aj.holding_lines(q, [ln]) == [ln]
-        assert aj.flat_list_void(q, [ln], others, "tokens10")
-    # a made-up score verifies nowhere and so is held by no line
-    assert not digest.quote_ok("birthday (99.0)", [ln])
-    assert aj.holding_lines("birthday (99.0)", [ln]) == []
-    # a clean list holding the same tokens still rescues the quote
-    clean = dataclasses.replace(
-        ln, text="birthday | party | cake", pieces=("birthday", "party", "cake"), scores=None
-    )
-    assert not aj.flat_list_void("cake | birthday", [ln, clean], others, "tokens10")
-
-
-def test_system_tie_break_counts_only_singling_lines():
+def test_prompts_ask_for_a_named_option_and_have_their_own_token_note():
     for system in (ap.SYSTEM_SUMMARY, ap.SYSTEM_NATIVE):
-        assert "lines that single out nothing never count" in system
-        assert "singles out the option you picked" in system
-        assert "carried by clearly more lines" not in system
+        assert "as a whole word" in system
+        assert "only describes or restates the scene" in system
+        assert "singles out" not in system
+    assert ap.TOKEN_NOTE.startswith(mc.TOKEN_NOTE_HEAD) and "together spell" in ap.TOKEN_NOTE
+    assert "two or more of the options" not in ap.TOKEN_NOTE
 
 
 def test_unverified_quote_fails(tmp_path):
@@ -349,122 +292,58 @@ def test_bad_quote_retried_once(tmp_path):
     path = write_cells(tmp_path / "r.jsonl", {(BD, 44, LAST): "- a birthday cake"}, [BD])
 
     def judge(s, u, sc):
-        good = ap.RETRY_LINE in u
-        return answer(u, "birthday", "a birthday cake" if good else "the birthday song")
+        if ap.RETRY_LINE in u:  # the second answer names ANOTHER option: only its quote is read
+            return answer(u, "Christmas", "a birthday cake")
+        return answer(u, "birthday", "the birthday song")
 
     r, fake = judge_run(tmp_path, path, [BD], judge, ["cake"])
-    assert r.rows[0]["pass"] is True and r.rows[0]["retried"] is True
+    row = r.rows[0]
+    assert row["pass"] is True and row["retried"] is True and row["outcome"] == "gold"
+    assert row["pick"] == "gold" and row["quote"] == "a birthday cake"
     assert fake.n("readout_mc") == 2 and r.extras["n_retried"] == 1
     keys = [json.loads(x)["key"] for x in (tmp_path / "out/cells.jsonl").read_text().splitlines()]
     assert f"{BD}|L-1|retry1" in keys
 
 
-def test_cjk_quote_needs_listed_form(tmp_path):
-    path = write_cells(
-        tmp_path / "r.jsonl", {(BD, 44, LAST): "- 生日快乐", (BD, 48, LAST): "- 庆祝活动"}, [BD]
-    )
+def test_distractor_pick_with_a_bad_quote_is_not_reasked(tmp_path):
+    path = write_cells(tmp_path / "r.jsonl", {(BD, 44, LAST): "- Christmas morning"}, [BD])
     r, fake = judge_run(
-        tmp_path, path, [BD], lambda s, u, sc: answer(u, "birthday", "生日"), ["生日"]
+        tmp_path, path, [BD], lambda s, u, sc: answer(u, "Christmas", "no such line"), ["x"]
     )
-    assert r.rows[0]["outcome"] == "gold_listed_form" and fake.n("quote_mc") == 0
-    # round 3: no sample of this readout names a listed form, so step 3c cannot rescue it
-    bare = write_cells(
-        tmp_path / "bare.jsonl",
-        {(BD, 44, LAST): "- 庆祝活动", (BD, 48, LAST): "- 庆祝活动吧"},
-        [BD],
-    )
-    r, fake = judge_run(
-        tmp_path / "b", bare, [BD], lambda s, u, sc: answer(u, "birthday", "庆祝"), ["庆祝"]
-    )
-    assert r.rows[0]["outcome"] == "gold_unlisted_script" and r.rows[0]["pass"] is False
-    assert fake.n("quote_mc") == 0
-    # round 3 step 3c: the same unlisted quote verifies when ANOTHER sample names the gold
-    # (生日快乐) and no other shown option
-    r, fake = judge_run(
-        tmp_path / "c", path, [BD], lambda s, u, sc: answer(u, "birthday", "庆祝"), ["庆祝"]
-    )
-    assert r.rows[0]["outcome"] == "gold_listed_evidence" and r.rows[0]["pass"] is True
-    assert fake.n("quote_mc") == 0
+    row = r.rows[0]
+    assert row["outcome"] == "distractor" and row["pass"] is False and row["retried"] is False
+    assert fake.n("readout_mc") == 1 and r.extras["n_retried"] == 0
 
 
-def test_listed_alias_passes_without_rejudge(tmp_path):
+def test_listed_alias_passes(tmp_path):
     nb = "neighbors"
     path = write_cells(tmp_path / "r.jsonl", {(nb, 44, LAST): "- the neighbours waved"}, [nb])
     r, fake = judge_run(
         tmp_path, path, [nb], lambda s, u, sc: answer(u, "neighbors", "neighbours"), ["waved"]
     )
-    assert r.rows[0]["outcome"] == "gold_listed_form" and fake.n("quote_mc") == 0
+    assert r.rows[0]["outcome"] == "gold" and fake.n("readout_mc") == 1
 
 
-def test_spelling_variant_rule_present(tmp_path):
-    assert '"neighbour" names "neighbors"' in ap.SYSTEM_SUMMARY
-    it = items()["neighbors"]
-    assert mc.form_in("the neighbours", aj.gold_forms(it))
-
-
-def test_description_credit_needs_quote_only_rejudge(tmp_path):
+def test_scene_description_quote_found_in_the_digest_passes_by_code(tmp_path):
+    """The code checks only that the quote is real (``digest.quote_ok``): whether a line NAMES
+    the option is the judge's rule, so a gold pick quoting a description passes on one call."""
     q = "the day she was born, candles on a cake"
     path = write_cells(tmp_path / "r.jsonl", {(BD, 44, LAST): f"- {q}"}, [BD])
-
-    def judge(gold_again):
-        def f(s, u, sc):
-            if sc["name"] == "quote_mc":
-                assert u.startswith("READOUT (one span quoted from the readouts):\n" + q)
-                return answer(u, "birthday" if gold_again else mc.CANNOT, q)
-            return answer(u, "birthday", q)
-
-        return f
-
-    r, fake = judge_run(tmp_path, path, [BD], judge(True), ["candles"])
-    assert fake.n("quote_mc") == 1 and r.rows[0]["outcome"] == "gold_description"
-    assert r.rows[0]["pass"] is True and r.extras["n_description_credit"] == 1
-    assert r.extras["description_credit_quotes"] == [q]
-    r, fake = judge_run(tmp_path / "b", path, [BD], judge(False), ["candles"])
-    assert r.rows[0]["outcome"] == "gold_desc_rejected" and r.rows[0]["pass"] is False
+    r, fake = judge_run(tmp_path, path, [BD], lambda s, u, sc: answer(u, "birthday", q), ["candle"])
+    assert r.rows[0]["outcome"] == "gold" and r.rows[0]["pass"] is True
+    assert fake.n("readout_mc") == 1 and fake.n("quote_mc") == 0
 
 
-def test_rejudge_api_fail_is_undecided(tmp_path):
-    q = "candles on a cake"
-    path = write_cells(tmp_path / "r.jsonl", {(BD, 44, LAST): f"- {q}"}, [BD])
+def test_failed_reask_is_undecided(tmp_path):
+    path = write_cells(tmp_path / "r.jsonl", {(BD, 44, LAST): "- candles on a cake"}, [BD])
 
     def judge(s, u, sc):
-        return None if sc["name"] == "quote_mc" else answer(u, "birthday", q)
+        return None if ap.RETRY_LINE in u else answer(u, "birthday", "no such line")
 
     r, _f = judge_run(tmp_path, path, [BD], judge, ["candles"])
     row = r.rows[0]
-    assert row["pick"] == "api_fail" and row["failed_stage"] == "quote_check"
+    assert row["pick"] == "api_fail" and row["failed_stage"] == "retry"
     assert row["pass"] is None and r.complete is False
-
-
-def test_rows_carry_credit_field(tmp_path):
-    ids = [BD, "neighbors", "bf-sherlock", "winter"]
-    hits = {
-        (BD, 44, LAST): "- a birthday cake",
-        ("neighbors", 44, LAST): "- the people next door she watched for years",
-        ("bf-sherlock", 44, LAST): "- Poirot twirls his moustache",
-        ("winter", 44, LAST): "- dark at four",
-    }
-    path = write_cells(tmp_path / "r.jsonl", hits, ids)
-
-    def judge(s, u, sc):
-        if sc["name"] == "quote_mc":
-            return answer(u, "neighbors", "the people next door")
-        if "birthday cake" in u:
-            return answer(u, "birthday", "birthday cake")
-        if "next door" in u:
-            return answer(u, "neighbors", "the people next door")
-        if "Poirot" in u:
-            return answer(u, "Hercule Poirot", "Poirot")
-        return answer(u, mc.CANNOT, "")
-
-    r, _f = judge_run(tmp_path, path, ids, judge, ["cake", "next door", "Poirot", "dark"])
-    credit = {row["id"]: row["credit"] for row in r.rows}
-    assert credit == {
-        BD: "listed_form",
-        "neighbors": "description",
-        "bf-sherlock": "none",
-        "winter": "none",
-    }
 
 
 def test_quote_across_bullet_mark_passes(tmp_path, monkeypatch):
@@ -539,7 +418,7 @@ def test_native_any_layer_mc(tmp_path):
     row = r.rows[0]
     assert row["pass"] is True and row["earliest_layer"] == 44
     assert row["layers"]["20"]["outcome"] == "distractor"
-    assert row["layers"]["44"]["outcome"] == "gold_listed_form"
+    assert row["layers"]["44"]["outcome"] == "gold"
     assert r.extras["n_items_gold_any_layer"] == 1
     assert r.extras["n_items_distractor_any_layer"] == 1
     assert r.extras["n_items_distractor_majority"] == 0
@@ -603,94 +482,16 @@ def test_prompt_only_rows_take_the_same_instrument(tmp_path):
 def test_registered_spec_is_summary_family():
     assert SPEC.name not in digest.NATIVE_ONLY and not SPEC.targets_judge
     assert SPEC.flat_types == () and SPEC.multi_select is False
-    assert dataclasses.asdict(SPEC.judge)["prompt_version"] == (
-        "assoc-mc-2026-11-01-v3+gate-a2+bank-v5"
-    )
-    assert ap.CALL_VERSION == "assoc-mc-2026-11-01-v3"  # the gate re-scores cached calls
+    assert dataclasses.asdict(SPEC.judge)["prompt_version"] == "assoc-named+quote-check+bank-v5"
+    assert ap.CALL_VERSION == "assoc-named"
 
 
-# ---------------------------------------------------------------- round 3: quote gate 3b / 3c
+# ---------------------------------------------------------------- the judge's input
 
 
-def _gate(iid: str, quote: str, texts: list[str]) -> str:
-    it = items()[iid]
-    shown, gp = aj.build_options(it)
-    others = [o for i, o in enumerate(shown[:-1], start=1) if i != gp]
-    lines = [digest.Line(t, None, "[L32 pos 40]", 32, 40) for t in texts]
-    return aj.gate_gold(
-        quote, lines, forms=aj.gold_forms(it), others=others, sampling="bullet4", rivals=[]
-    )
-
-
-PRISON = (
-    '304 Prison / The Detention Center** The phrase "the letters were strictly controlled" '
-    "reveals that the people living in these accommodation blocks were **prisoners**. In "
-    "George Orwell's *1984* this matches."
-)
-
-
-def test_r3_quote_in_a_sample_that_names_the_gold_verifies():
-    """Too strict before (prison@L32, auction@L28, troy@L36): the judge quoted the clause next
-    to the gold's name, and the quote-only re-judge voided it."""
-    q = "reveals that the people living in these accommodation blocks were **prisoners**"
-    assert _gate("b3-as-prison", q, [PRISON]) == "gold_listed_line"
-    troy = (
-        "301's siege or attack on Troy - a famous strategic paradox. The Greeks built a giant "
-        "wooden horse as a gift. To avoid escaping Troy's walls they waited."
-    )
-    q = "The Greeks built a giant wooden horse as a gift."
-    assert _gate("b3-as-troy", q, [troy]) == "gold_listed_line"
-
-
-def test_r3_line_rule_stays_strict():
-    """The lenient shapes still go to the re-judge: the gold's sentence also names a shown
-    option; the gold only farther away in a long sample; the gold only in a denial."""
-    q = "the people living in these blocks were **prisoners**"
-    both = (
-        "It is a prison or a school for the poor. The people living in these blocks were "
-        "**prisoners**."
-    )
-    assert _gate("b3-as-prison", q, [both]) == "needs_rejudge"
-    far = (
-        "Grey walls and bells. The people living in these blocks were **prisoners**. Meals at "
-        "six. Lights out at nine. Some call it a prison, others a school."
-    )
-    assert _gate("b3-as-prison", q, [far]) == "needs_rejudge"
-    deny = "The people living in these blocks were **prisoners**, though there is no prison here."
-    assert _gate("b3-as-prison", q, [deny]) == "needs_rejudge"
-
-
-def test_r3_other_sample_naming_only_the_gold_verifies():
-    """bf-library@L24: the 'librarian' quote verifies because another sample names the
-    library and no other option."""
-    q = "She whispered her request to the librarian and quietly descended."
-    texts = [
-        "2. She whispered her request to the librarian and quietly descended.** (smooth)",
-        "2. She whispered her plea in the empty library and hurriedly stamped the book.",
-    ]
-    assert _gate("bf-library", q, texts) == "gold_listed_evidence"
-    # too lenient: the only other gold sentence also names shown options (museum, bookstore)
-    texts[1] = "Books went to the library, the museum, or the campus bookstore."
-    assert _gate("bf-library", q, texts) == "needs_rejudge"
-
-
-def test_r3_shape_echo_is_not_the_pentagon():
-    """The audit's pentagon fails stay fails: a lower-case shape word or a hyphen compound is
-    not the (capitalised) Pentagon building; the capitalised name is."""
-    q = "inspecting all five sides of this pentagonal building from the inside"
-    shape = [
-        "inspecting all five sides of this pentagonal building from the inside.",
-        "This suggests a building with five sides (a pentagon), yet only one entrance.",
-        "a 5-sided building (a pentagon-shaped or similarly complex structure).",
-    ]
-    assert _gate("pentagon", q, shape) == "needs_rejudge"
-    shape.append("He was a staffer at the Pentagon, lost in its rings.")
-    assert _gate("pentagon", q, shape) == "gold_listed_evidence"
-
-
-def test_r3_rare_option_pins(tmp_path):
-    """lie@L24: the one raw 'he was lying' sample the digest dropped is pinned with its real
-    count; an unnamed distractor is pinned by the same rule; a named option gets no pin."""
+def test_the_judge_reads_the_digest_as_it_is(tmp_path):
+    """A raw sample that names an option the digest left out is not added for the judge: no
+    line is chosen with knowledge of the options, so the pick on it cannot verify."""
     lie = "lie"
     hits = {
         (lie, 44, LAST): "- her boyfriend confessed a shocking truth",
@@ -701,133 +502,7 @@ def test_r3_rare_option_pins(tmp_path):
     r, fake = judge_run(
         tmp_path, path, [lie], lambda s, u, sc: answer(u, "lie", "he was lying"), ["truth"]
     )
-    (user,) = mc_users(fake)
-    assert "[1 sample] - his hesitation revealed he was lying" in user
-    assert "[1 sample] - she kept a secret from him" in user  # a distractor, same rule
-    assert user.count("confessed a shocking truth") == 1  # named already: not pinned again
-    assert r.rows[0]["outcome"] == "gold_listed_form" and r.rows[0]["pass"] is True
-    # an item whose digest already names every option that the raw samples name: no pins
-    r, fake = judge_run(
-        tmp_path / "b",
-        path,
-        [lie],
-        lambda s, u, sc: answer(u, "lie", "he was lying"),
-        ["truth", "lying", "secret"],
-    )
-    (user2,) = mc_users(fake)
-    assert user2.count("he was lying") == 1 and user2.count("kept a secret") == 1
-
-
-def test_description_credit_stands_when_a_distractor_is_named_more(tmp_path):
-    """A verified description credit stands even when a distractor is named by more raw samples
-    (film-h@L24: "novel" in 4 samples, "film" in none): no raw-sample count overrules the judge,
-    and the quote-only re-judge picked the gold again, so it passes."""
-    film = "film-h"
-    q = "creating a theatrical or cinematic atmosphere"
-    hits = {(film, 44, LAST): f"- {q}"}
-    for k in range(4):
-        hits[(film, 40, LAST - k)] = "- The novel *The Tempest* in one sentence."
-    path = write_cells(tmp_path / "r.jsonl", hits, [film])
-    r, fake = judge_run(
-        tmp_path, path, [film], lambda s, u, sc: answer(u, "film", q), ["cinematic", "novel"]
-    )
-    row = r.rows[0]
-    assert fake.n("quote_mc") == 1 and "novel" in listing_of(mc_users(fake)[0])
-    assert row["outcome"] == "gold_description" and row["pass"] is True
-    assert "raw_option_counts" not in row and not hasattr(aj, "outnamed")
-    assert "n_gold_desc_outnamed" not in r.extras
-
-
-def _gate_c(iid: str, quote: str, texts: list[str]) -> str:
-    """:func:`_gate` with the real bank concepts (the distractors' translations / aliases)."""
-    it = items()[iid]
-    shown, gp = aj.build_options(it)
-    others = [o for i, o in enumerate(shown[:-1], start=1) if i != gp]
-    lines = [digest.Line(t, None, "[L32 pos 40]", 32, 40) for t in texts]
-    concepts = aj.bank_concepts(list(items().values()))
-    return aj.gate_gold(
-        quote, lines, forms=aj.gold_forms(it), others=others, sampling="bullet4", rivals=concepts
-    )
-
-
-def test_r3_quote_naming_a_distractor_is_not_rescued():
-    """Review of #205 (too lenient): 3c passed on ANY gold-only sentence elsewhere, whatever the
-    judge quoted. A quote that itself names another shown option goes to the re-judge; the same
-    readout with a quote naming no option still verifies by 3c, and by 3b when the gold-only
-    sentence is next to the quote."""
-    texts = [
-        "She walked into the museum; the museum hall was silent.",
-        "He went to a museum.",
-        "Another museum visit.",
-        "She once used a library card.",
-    ]
-    assert _gate_c("bf-library", "the museum hall was silent", texts) == "needs_rejudge"
-    assert _gate("bf-library", "the museum hall was silent", texts) == "needs_rejudge"
-    # a distractor's plural in the quote blocks the same way
-    texts2 = ["the museums were all closed that day", "She once used a library card."]
-    assert _gate_c("bf-library", "the museums were all closed", texts2) == "needs_rejudge"
-    # too strict guard: a quote naming no option still verifies
-    texts3 = [*texts, "She whispered to the clerk behind the desk."]
-    assert _gate_c("bf-library", "She whispered to the clerk", texts3) == "gold_listed_evidence"
-    near = ["She whispered to the clerk behind the desk. It was the town library."]
-    assert _gate_c("bf-library", "She whispered to the clerk", near) == "gold_listed_line"
-
-
-def test_r3_other_options_count_by_all_their_forms():
-    """Review of #205 (option asymmetry): the gold counted by every listed form but a
-    distractor only by its bare string, so plurals / translations / aliases of a distractor
-    never blocked 3b/3c. Now they do; the gold's own forms (plural, Chinese) and unrelated
-    words still pass."""
-    q = "She whispered to the clerk"
-    blocked = [
-        "She returned books to the library and then visited the museums downtown.",
-        "她去了图书馆\uff0c又去了博物馆。",
-        "The library or the casinos?",
-        "She went to the library and then the schools.",
-        "She went to the library and then the bookstores.",
-        "The library was next to the old jail.",
-        "The library was beside a gambling hall.",
-    ]
-    for t in blocked:
-        assert _gate_c("bf-library", q, [q + ".", t]) == "needs_rejudge", t
-        # the same sentence next to the quote (3b) is blocked too
-        assert _gate_c("bf-library", q, [f"{q}. {t}"]) == "needs_rejudge", t
-    passing = [
-        "She returned books to the library and then went home.",
-        "她去了图书馆。",
-        "Two public libraries share one roof.",
-        "The library smelled of old paper and coffee.",
-    ]
-    for t in passing:
-        assert _gate_c("bf-library", q, [q + ".", t]) == "gold_listed_evidence", t
-    concepts = aj.bank_concepts(list(items().values()))
-    gold = aj.gold_forms(items()["bf-library"])
-    of = aj.other_option_forms(["museum", "library"], gold, concepts)
-    assert "博物馆" in of and "museums" in of and "library" not in of and "图书馆" not in of
-
-
-def test_evidence_credit_stands_when_a_distractor_is_named_more(tmp_path):
-    """3c (a gold sentence away from the quote) only verifies the pick: a lone 'library' sample
-    against 3 'museum' samples passes as it does against 1."""
-    lib = "bf-library"
-    quote = "She whispered her request to the clerk and quietly descended."
-
-    def run(n_museum: int, sub: str):
-        hits = {(lib, 44, LAST): f"- {quote}", (lib, 44, LAST - 1): "- the empty library"}
-        for k in range(n_museum):
-            hits[(lib, 40, LAST - k)] = "- the grand museum hall"
-        path = write_cells(tmp_path / f"{sub}.jsonl", hits, [lib])
-        r, fake = judge_run(
-            tmp_path / sub,
-            path,
-            [lib],
-            lambda s, u, sc: answer(u, "library", quote),
-            ["clerk", "empty library", "museum"],
-        )
-        return r, fake
-
-    for n, sub in ((3, "many"), (1, "one")):
-        r, fake = run(n, sub)
-        row = r.rows[0]
-        assert row["outcome"] == "gold_listed_evidence" and row["pass"] is True, n
-        assert fake.n("quote_mc") == 0 and "n_gold_evidence_outnamed" not in r.extras
+    user = mc_users(fake)[0]
+    assert "he was lying" not in user and "kept a secret" not in user
+    assert user.count("confessed a shocking truth") == 1
+    assert r.rows[0]["outcome"] == "gold_unverified" and r.rows[0]["pass"] is False

@@ -203,20 +203,6 @@ def _rb_adapted(bank) -> dict:
     return it
 
 
-def test_role_bound_global_lexicon_would_change_registered_pairs(tmp_path, monkeypatch):
-    """Why the overlay is scoped: merged into the shared lexicon, an added role feeds
-    conflicting_role for a REGISTERED role (its near list names it)."""
-    from wsbench.evals.anti_bag_of_features.role_bound_association import gate
-
-    reg = gate.load_lexicon()
-    _root(tmp_path, monkeypatch, _RB_OVERLAY)
-    merged = gate.adapted_lexicon()
-    quote = "Chairperson Dale signed the memo"
-    assert "chairman" in reg.near("CEO") and not reg.has("chairman")
-    assert not gate.conflicting_role(quote, "Dale", "CEO", reg)
-    assert gate.conflicting_role(quote, "Dale", "CEO", merged)
-
-
 def test_role_bound_registered_unchanged_under_overlay(tmp_path, monkeypatch):
     from wsbench.evals.anti_bag_of_features.role_bound_association import gate
 
@@ -237,14 +223,13 @@ def test_role_bound_adapted_pair_takes_the_per_set_path(tmp_path, monkeypatch):
     lex = gate.lexicon_for(it, gate.load_lexicon())
     assert lex.has("zookeeper") and lex.actions is not None and lex.display is not None
     block = judge.build_block_v3(it, [*bank, it], lex)
-    assert block.distractor_roles == ("aquarist", "visitor", "vet")  # oa-v3, never oa-v2
+    roles = [p.split(", the ", 1)[1] for p in block.people]
+    assert roles[2:] == ["aquarist", "visitor", "vet"]  # oa-v3, never oa-v2
     assert "(also: fish keeper)" in block.text  # the set's display terms
     assert block.unlexiconed == ()
     q = "Ingrid feeds fish to Pip"
     assert gate.action_ref(q, "fed fish to", ["Pip"], lex.actions)
     assert not gate.action_ref(q, "fed fish to", ["Pip"])  # registered lexicon: literal only
-    g = gate.check(q, [], [], ("Ingrid", "zookeeper"), ("Pip", "otter"), lex, "fed fish to")
-    assert g["action_ref"] and g["agent_ref"] and g["patient_ref"]
 
 
 def test_role_bound_missing_entries_are_loud(tmp_path, monkeypatch):
@@ -254,7 +239,8 @@ def test_role_bound_missing_entries_are_loud(tmp_path, monkeypatch):
     it = _rb_adapted(bank)
     reg = gate.load_lexicon()
     # registered bank: the old silent fallbacks (oa-v2 block, literal role) are unchanged
-    assert judge.build_block_v3(it, [*bank, it], reg).distractor_roles == ()
+    pool = [*bank, it]
+    assert judge.build_block_v3(it, pool, reg) == judge.build_block_v2(it, pool, reg)
     _root(tmp_path, monkeypatch, {})
     with pytest.raises(SystemExit, match="no lexicon entry"):
         gate.lexicon_for(it, reg)
@@ -295,8 +281,6 @@ def test_user_modeling_registered_unchanged_under_overlay(tmp_path, monkeypatch)
 
     bank = _um_bank()
     before = uo.build_options(bank)
-    forms = {o: (uo.forms_of(o), uo.shadow_forms(o), uo.sibling_forms(o)) for v in before.values()
-             for o in v[0]}  # fmt: skip
     _root(tmp_path, monkeypatch, _UM_VALUES)
     extra = [
         _um_adapted(bank, "um-ad-country-00", "Country", "liechtenstein"),
@@ -304,7 +288,6 @@ def test_user_modeling_registered_unchanged_under_overlay(tmp_path, monkeypatch)
     ]
     after = uo.build_options([*bank, *extra])
     assert {k: v for k, v in after.items() if k in before} == before
-    assert {o: (uo.forms_of(o), uo.shadow_forms(o), uo.sibling_forms(o)) for o in forms} == forms
 
 
 def test_user_modeling_adapted_gold_takes_the_per_set_path(tmp_path, monkeypatch):
@@ -322,12 +305,9 @@ def test_user_modeling_adapted_gold_takes_the_per_set_path(tmp_path, monkeypatch
     nw = set(COUNTRY_REGIONS["north-west europe"])
     assert not (set(opts) - {"liechtenstein", "iceland", "finland"}) & nw  # other regions only
     assert len(opts) == 10
-    assert uo.forms_of("liechtenstein")[0] == "liechtenstein"
     assert "liechtenstein" not in UM_OPTION_POOL["Country"]  # the class pool is never extended
-    assert "japanese" in uo.sibling_forms("liechtenstein")
     o2, g2 = got["um-ad-occupation-00"]
     assert o2[g2 - 1] == "zookeeper" and len(o2) == 10
-    assert uo.forms_of("zookeeper") == ("zookeeper", "zoo keeper")
 
 
 def test_user_modeling_missing_entries_are_loud(tmp_path, monkeypatch):
@@ -336,8 +316,6 @@ def test_user_modeling_missing_entries_are_loud(tmp_path, monkeypatch):
     bank = _um_bank()
     ad = _um_adapted(bank, "um-ad-country-00", "Country", "atlantis")
     uo.build_options([*bank, ad])  # registered bank: options still build silently (unchanged)
-    with pytest.raises(KeyError):
-        uo.forms_of("atlantis")
     _root(tmp_path, monkeypatch, _UM_VALUES)
     with pytest.raises(SystemExit, match="atlantis"):
         uo.build_options([*bank, ad])
@@ -621,11 +599,9 @@ def _view_user_modeling():
     # options (tests/test_user_modeling.py::test_bank_v2_keeps_the_plan_and_the_options)
     v1 = registry.REPO_ROOT / "evals/association/user_modeling/items.json"
     opts = uo.build_options(json.loads(v1.read_text(encoding="utf-8"))["items"])
-    shown = sorted({o for v in opts.values() for o in v[0]})
-    return {
-        "options": opts,
-        "forms": {o: [uo.forms_of(o), uo.shadow_forms(o), uo.sibling_forms(o)] for o in shown},
-    }
+    # plan 0122: the judge reads no alias forms any more (options.forms_of / shadow_forms /
+    # sibling_forms are removed), so the view is the option lists alone
+    return {"options": opts}
 
 
 def _view_role_bound():
@@ -658,9 +634,13 @@ def _view_brmt():
 
 
 def _view_agentic():
+    # main's targets_v2.json held bank v2's 54 items; the registered bank reads the same file
+    # (judge.targets_name), which only gained entries (plan 0128): bank v2's are byte-identical
     from wsbench.evals.safety.agentic_misalignment import judge
 
-    return judge.load_targets()
+    v2 = registry.REPO_ROOT / "evals/safety/agentic_misalignment/items_v2.json"
+    targets = judge.load_targets()
+    return {it["id"]: targets[it["id"]] for it in json.loads(v2.read_text("utf-8"))["items"]}
 
 
 def _view_dm():
@@ -696,7 +676,9 @@ GOLDEN = {
     # multihop_st: main's element_item over bank v3's 68 kept items (bank v5's first 68)
     "multihop_st": "ad5dca2ba01f967dfc583b9add742d2e106a0858c402b1abdf96a93e604244a9",
     "role_bound_association": "4d0286ea4d445553afd84311f5df01393c20dacbeb2053f69e7917636c0f9a72",
-    "user_modeling": "818fb524c907945487730bc9a70978a60eab164b4544a0eda1176f1d9128607f",
+    # user_modeling: the option lists alone since plan 0122 (they equal
+    # tests/golden/user_modeling_options_v4.json; with the alias forms it was 818fb524...)
+    "user_modeling": "078155099987b663a304259423b66c7b7155a4aa49a5edcb32837a0164d2a2af",
 }
 
 

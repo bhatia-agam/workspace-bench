@@ -1,7 +1,9 @@
 """chain_intermediates bank v3 (plan 0110, 2026-11-23): bank v2's 54 items the vetting kept, byte
 identical and in order, its 66 flawed items removed, 66 new gated chains built under the
 construction rules of ``scripts/build_chain_v3.py``; its own 120-row read plan, stamped
-``+bank-v3``. No API calls."""
+``+bank-v3``. Frozen; the registered bank is the habit-free one since plan 0138
+(``test_chain_habit_free_bank.py``), so the tests that read "the bank judged now" pin v3. No API
+calls."""
 
 import hashlib
 import importlib.util
@@ -12,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from wsbench import readplan, reads, registry
+from wsbench import readplan, reads
 from wsbench.banks import load_bank
 from wsbench.evals.computational.chain_intermediates import judge
 from wsbench.evals.computational.chain_intermediates import options as mcopt
@@ -52,13 +54,9 @@ def _registered(monkeypatch, real_families):
     monkeypatch.delenv(PIN, raising=False)
 
 
-def test_the_three_bank_files_are_frozen_and_v3_is_registered():
+def test_the_three_bank_files_are_frozen():
     for path, sha in SHA.items():
         assert hashlib.sha256(path.read_bytes()).hexdigest() == sha, path.name
-    assert registry.FAMILIES[FAMILY].bank == Path(
-        "evals/computational/chain_intermediates/items_v3.json"
-    )
-    assert registry.bank_path(FAMILY).name == "items_v3.json"
 
 
 def test_v3_is_v2_minus_the_66_plus_66_new(build):
@@ -124,7 +122,8 @@ def test_mc_blocks(build):
     for it in v3:
         assert len(it["mc"]) == len(it["intermediates"])
         for s in it["mc"]:
-            assert not mcopt.check_slot(it, s), it["name"]
+            # bank v3's lists predate the habit-number rule (the habit-free bank)
+            assert not mcopt.check_slot(it, s, habits=False), it["name"]
             counts[mcopt.sorted_rank(s)] += 1
         if it["name"] in v2:  # a kept item's lists are bank v2's: its cached judge calls replay
             assert it["mc"] == v2[it["name"]]["mc"]
@@ -133,6 +132,7 @@ def test_mc_blocks(build):
 
 
 def test_v3_reads_its_own_plan(monkeypatch):
+    monkeypatch.setenv(PIN, str(V3))
     rows = readplan.plan(FAMILY)
     assert [s.id for s in rows] == [it["id"] for it in load_bank(V3)[1]]
     assert reads.plan_sha(FAMILY) == PLAN_SHA_V3
@@ -150,30 +150,27 @@ def test_v3_reads_its_own_plan(monkeypatch):
 
 
 def test_stamp_by_bank_version(monkeypatch):
-    assert registry.FAMILIES[FAMILY].judge.prompt_version == cp.PROMPT_VERSION
-    assert cp.PROMPT_VERSION == cp.INSTRUMENT_V2 + "+bank-v3"
-    assert cp.INSTRUMENT_V2 == "chain-mc-2026-10-30+heads-v5+start-op+key-ex2"
-    assert (
-        judge.instrument(_raw(V3)) == cp.PROMPT_VERSION and judge.bank_tag(_raw(V3)) == "+bank-v3"
-    )
-    # bank v2, items.json and the adapted banks (header version <= 2): the stamp they always had
+    v3_stamp = cp.INSTRUMENT_V2 + "+bank-v3"
+    assert judge.instrument(_raw(V3)) == v3_stamp and judge.bank_tag(_raw(V3)) == "+bank-v3"
+    # bank v2, items.json and the adapted banks (header version <= 2): no bank tag
     for header in (_raw(V2), _raw(V1), {}, _raw(REPO / "adapted/glm-5.3/chain_intermediates.json")):
         assert judge.instrument(header) == cp.INSTRUMENT_V2 and judge.bank_tag(header) == ""
-    assert judge.instrument() == cp.PROMPT_VERSION  # no header: the bank judged now
+    monkeypatch.setenv(PIN, str(V3))
+    assert judge.instrument() == v3_stamp  # no header: the bank judged now
     monkeypatch.setenv(PIN, str(V2))
     assert judge.instrument() == cp.INSTRUMENT_V2
-    # no call key and no ATI gate instrument moved
-    assert cp.MC_CALL_VERSION == "chain-mc-2026-10-30"
+    # the ATI gate's instrument did not move
     assert cp.NATIVE_PROMPT_VERSION == "chain-free-2026-10-30"
 
 
 def test_a_judged_row_carries_the_tag_of_the_bank_it_judged(monkeypatch):
-    """The live single-layer summary stamp (a call-free dry run), on the registered bank and on
-    bank v2 through the pin: only the bank tag differs."""
+    """The live single-layer summary stamp (a call-free dry run), on bank v3 and on bank v2
+    through the pin: only the bank tag differs."""
     from wsbench.baselines import logit_lens
 
+    monkeypatch.setenv(PIN, str(V3))
     v3 = logit_lens.live_config(FAMILY)["prompt_version"]
-    assert v3.startswith(cp.PROMPT_VERSION + "+digest-") and "+bank-v3+digest-" in v3
+    assert v3.startswith(cp.INSTRUMENT_V2 + "+bank-v3+digest-")
     monkeypatch.setenv(PIN, str(V2))
     v2 = logit_lens.live_config(FAMILY)["prompt_version"]
     assert v2 == v3.replace("+bank-v3", "") and v2.startswith(cp.INSTRUMENT_V2 + "+digest-")

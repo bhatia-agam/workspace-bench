@@ -1,16 +1,20 @@
-"""association_hard (plan 0108): one 8-way MC (+ cannot tell) per item over a digest of every
-read cell, asked in three independent draws whose pass / fail verdicts are put to a majority
-(summary mode, the default), or one MC per (item, layer) (native); ``gate.py`` verifies a gold
-pick. Options are frozen in the bank and shown in bank order."""
+"""association_hard (plan 0108; judge of plan 0123): one 8-way MC (+ cannot tell) per item over
+a digest of every read cell (summary mode, the default), or one MC per (item, layer) (native).
+The judge is asked once, and reads the note-taker's digest as it is: no line is added with
+knowledge of the options. Options are frozen in the bank and shown in bank order.
 
-from collections import Counter, defaultdict
+An item passes when the judge picks the gold and its quote is found in a readout line
+(``digest.quote_ok``, the one deterministic check). A gold pick whose quote is not found is
+re-asked once (key ``<key>|retry1``) for the quote only: the option stays the first answer's.
+A second miss is ``gold_unverified`` (fail); a failed call is undecided."""
+
+from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from typing import Any
 
 from wsbench import digest, mc, reads, registry
 from wsbench.banks import load_bank
 from wsbench.cache import Cache
-from wsbench.evals.association.conjunctive_association.judge import draw_key, majority, n_draws
 from wsbench.family import fail, pass_rate_result, rate, require_cells, tri_state
 from wsbench.llm import Spend
 from wsbench.mcjudge import (
@@ -29,16 +33,14 @@ from wsbench.registry import JudgeArgs
 from wsbench.results import FamilyResult
 
 from . import bank as bk
-from . import gate, prompts
-from .prompts import CALL_VERSION, CHANCE
+from . import prompts
+from .prompts import CALL_VERSION, CHANCE, GATE_VERSION
 
 FAMILY = "association_hard"
 CHANCE_LABEL = (
     "1/8: a forced guess among the 8 substantive options (cannot tell excluded); 1/6 on the "
     "complex kinds for a reader who never picks a bare head"
 )
-PIN_PER_OPTION = 2  # raw samples pinned per option that no digest line names
-PIN_SUFFIX = 2  # the pin predicate tolerates this many trailing word letters (a plural)
 
 
 def load_items() -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -57,14 +59,8 @@ def instrument(header: Mapping[str, Any]) -> str:
     """The result stamp of a bank: the call version, the gate version and ``+bank-v<N>`` for
     bank v<N> >= 2 (``PROMPT_VERSION`` for the registered bank)."""
     version = int(header.get("version", 1))
-    stamp = f"{CALL_VERSION}+{gate.GATE_VERSION}"
+    stamp = f"{CALL_VERSION}+{GATE_VERSION}"
     return stamp + (f"+bank-v{version}" if version >= 2 else "")
-
-
-def majority_stamp(n: int) -> str:
-    """``+maj<N>v`` for the majority of ``N`` draws' pass / fail verdicts; one draw is the
-    single-call instrument (no suffix)."""
-    return f"+maj{n}v" if n > 1 else ""
 
 
 def shown_options(it: Mapping[str, Any]) -> tuple[list[str], int]:
@@ -75,65 +71,13 @@ def shown_options(it: Mapping[str, Any]) -> tuple[list[str], int]:
 def concepts(items: Sequence[Mapping[str, Any]]) -> list[list[str]]:
     """The concepts of ``items``, one entry (its forms) each: every item's gold with its
     accepted forms and every distractor with its own; entries that share a form are one
-    concept. The builder freezes this list into the header (``concepts``), and that frozen pool
-    is what :func:`run` judges with, so a successor bank that only drops items and carries the
-    list keeps every kept item's calls."""
+    concept. The builder freezes this list into the bank header (``concepts``); the bank's own
+    checks compare the two. The judge does not read it."""
     raw: list[list[str]] = []
     for it in items:
         raw.append(bk.gold_forms(it))
         raw += [bk.distractor_forms(it, d) for d in it["mc"]["distractors"]]
     return merge_forms(raw)
-
-
-def option_forms(option: str, pool: Sequence[Sequence[str]]) -> list[str]:
-    """An option's forms: the bank concept entry that holds it, plus the option as shown."""
-    key = mc.fold(option).strip()
-    entry = next((list(e) for e in pool if key in {mc.fold(f).strip() for f in e}), [])
-    return list(dict.fromkeys([option, *entry]))
-
-
-def other_forms(
-    others: Sequence[str], gold: Sequence[str], pool: Sequence[Sequence[str]]
-) -> list[str]:
-    """Every form of every other shown option, minus any that folds equal to a gold form."""
-    g = {mc.fold(f).strip() for f in gold}
-    out = [f for o in others for f in option_forms(o, pool) if mc.fold(f).strip() not in g]
-    return list(dict.fromkeys(out))
-
-
-def names(text: str, forms: Sequence[str]) -> bool:
-    """The pin predicate: a listed form occurs in ``text``, plural-tolerant."""
-    return bool(mc.form_hits(text, forms, suffix=PIN_SUFFIX))
-
-
-def pin_options(
-    col: digest.Collapse,
-    present: Mapping[str, list[Cell]],
-    item_of: Mapping[str, Mapping[str, Any]],
-    pool: Sequence[Sequence[str]],
-    s: digest.Settings,
-) -> int:
-    """For every shown option (gold and distractors alike, never told which is gold) that NO
-    line of the item's digest names, pin up to :data:`PIN_PER_OPTION` raw prose samples that
-    name it; an option the digest already names gets no pin."""
-    n = 0
-    for i, cells in present.items():
-        if i not in col.cells or i in col.unsummarized:
-            continue
-        have = [ln.text for ln in col.evidence.get(i, ())]
-        preds = []
-        for o in item_of[i]["mc"]["options"]:
-            forms = option_forms(o, pool)
-            if any(names(t, forms) for t in have):
-                continue
-
-            def pred(ln: digest.Line, forms: list[str] = forms) -> bool:
-                return ln.pieces is None and names(ln.text, forms)
-
-            preds.append(pred)
-        if preds:
-            n += digest.pin_lines(col, i, cells, preds, s, PIN_PER_OPTION)
-    return n
 
 
 # ---------------------------------------------------------------- calls
@@ -147,7 +91,7 @@ def _render_blocks(lines: Sequence[digest.Line]) -> str:
 
 
 class Unit:
-    """One MC question: an item's digest in one draw (summary), or one (item, layer) (native)."""
+    """One MC question: an item's digest (summary), or one (item, layer) (native)."""
 
     def __init__(
         self, key: str, it: Mapping[str, Any], system: str, user: str, lines: Sequence[digest.Line]
@@ -169,14 +113,13 @@ class Unit:
 
 
 def _run(
-    calls: list[Call], *, schema: dict, args: JudgeArgs, pv: str, cache: Cache, spend: Spend,
-    pre: Preflighter,
-) -> dict[str, dict | None]:  # fmt: skip
+    calls: list[Call], *, args: JudgeArgs, pv: str, cache: Cache, spend: Spend, pre: Preflighter
+) -> dict[str, dict | None]:
     if not calls:
         return {}
     return run_calls(
         calls,
-        schema=schema,
+        schema=prompts.SCHEMA,
         judge=args.judge,
         prompt_version=pv,
         cache=cache,
@@ -203,123 +146,65 @@ def role_of(it: Mapping[str, Any], option: str | None) -> str:
 
 
 def judge_units(
-    units: list[Unit],
-    *,
-    args: JudgeArgs,
-    pv: str,
-    sampling: str,
-    pool: Sequence[Sequence[str]],
-    cache: Cache,
-    spend: Spend,
-    pre: Preflighter,
+    units: list[Unit], *, args: JudgeArgs, pv: str, cache: Cache, spend: Spend, pre: Preflighter
 ) -> dict[str, dict[str, Any]]:
-    """key -> the unit's verdict (``pick``, ``picked``, ``outcome``, ``credit``, tri-state
-    ``pass``, quote fields). Three batches: the MC calls, the ONE re-ask of each quote miss
-    (``<key>|retry1``), the quote-only re-judges (``<key>|quote``)."""
-    first = _run(
-        [u.call() for u in units], schema=prompts.SCHEMA, args=args, pv=pv, cache=cache,
-        spend=spend, pre=pre,
-    )  # fmt: skip
+    """key -> the unit's verdict (``pick``, ``picked``, ``role``, ``outcome``, tri-state
+    ``pass``, quote fields). One MC call per unit, then one re-ask of each gold pick whose quote
+    is in no readout line; the re-ask may change the quote, never the option."""
+    first = _run([u.call() for u in units], args=args, pv=pv, cache=cache, spend=spend, pre=pre)
     if args.dry_run:
         return {}
 
-    def picked(u: Unit, r: dict | None) -> str:
+    def picked(u: Unit) -> str:
+        r = first.get(u.key)
         return mc.classify(choice_of(r), u.gold_pos, len(u.shown)) if r is not None else "api_fail"
 
     retry = [
         u
         for u in units
-        if picked(u, first.get(u.key)) in ("gold", "distractor")
-        and not digest.quote_ok(quote_of(first.get(u.key)), u.lines)
+        if picked(u) == "gold" and not digest.quote_ok(quote_of(first.get(u.key)), u.lines)
     ]
     retried = _run(
         [u.call(f"{u.key}|retry1", prompts.render_retry(u.user)) for u in retry],
-        schema=prompts.SCHEMA, args=args, pv=pv, cache=cache, spend=spend, pre=pre,
+        args=args, pv=pv, cache=cache, spend=spend, pre=pre,
     )  # fmt: skip
     again = {u.key for u in retry}
     out: dict[str, dict[str, Any]] = {}
-    rejudge: list[Unit] = []
     for u in units:
-        was_retried = u.key in again
-        r = retried.get(f"{u.key}|retry1") if was_retried else first.get(u.key)
-        pick = picked(u, r)
-        quote = quote_of(r)
+        r = first.get(u.key)
+        pick = picked(u)
         choice = choice_of(r)
         option = u.shown[choice - 1] if pick in ("gold", "distractor") else None
-        v: dict[str, Any] = {
+        quote = quote_of(r)
+        failed = "mc" if r is None else ""
+        if u.key in again:
+            r2 = retried.get(f"{u.key}|retry1")
+            if r2 is None:
+                pick, failed = "api_fail", "retry"
+            else:
+                quote = quote_of(r2)
+        ok = digest.quote_ok(quote, u.lines)
+        outcome = pick if pick != "gold" else ("gold" if ok else "gold_unverified")
+        out[u.key] = {
             "choice": choice,
             "pick": pick,
             "picked": option,
             "role": role_of(u.it, option),
             "quote": quote,
-            "quote_ok": bool(quote) and digest.quote_ok(quote, u.lines),
-            "retried": was_retried,
-            "failed_stage": "retry" if (r is None and was_retried) else ("mc" if r is None else ""),
+            "quote_ok": ok,
+            "retried": u.key in again,
+            "failed_stage": failed,
+            "outcome": outcome,
+            "pass": None if pick == "api_fail" else outcome == "gold",
         }
-        if pick != "gold":
-            v["outcome"] = pick
-        else:
-            others = [o for i, o in enumerate(u.shown[:-1], start=1) if i != u.gold_pos]
-            forms = bk.gold_forms(u.it)
-            grid = u.it["mc"].get("grid")
-            v["outcome"] = gate.gate_gold(
-                quote,
-                u.lines,
-                forms=forms,
-                shown_others=others,
-                other_forms=other_forms(others, forms, pool),
-                sampling=sampling,
-                rivals=pool,
-                own_head=option_forms(grid["heads"][0], pool) if grid else (),
-            )
-            if v["outcome"] == "needs_rejudge":
-                rejudge.append(u)
-        out[u.key] = v
-    tokens = sampling == "tokens10"
-    rj = _run(
-        [
-            u.call(
-                f"{u.key}|quote", prompts.render_quote(out[u.key]["quote"], u.shown, tokens=tokens)
-            )
-            for u in rejudge
-        ],
-        schema=prompts.QUOTE_SCHEMA, args=args, pv=pv, cache=cache, spend=spend, pre=pre,
-    )  # fmt: skip
-    for u in rejudge:
-        v = out[u.key]
-        r = rj.get(f"{u.key}|quote")
-        if r is None:
-            v.update(outcome="api_fail", pick="api_fail", failed_stage="quote_check")
-            continue
-        v["rejudge_pick"] = mc.classify(choice_of(r), u.gold_pos, len(u.shown))
-        v["outcome"] = "gold_description" if v["rejudge_pick"] == "gold" else "gold_desc_rejected"
-    for v in out.values():
-        v["credit"] = gate.CREDIT.get(v["outcome"], "none")
-        v["pass"] = None if v["outcome"] == "api_fail" else v["outcome"] in gate.PASSING
     return out
-
-
-def draw_verdict(v: Mapping[str, Any] | None) -> str:
-    """``pass`` | ``fail`` | ``api_fail`` of one draw."""
-    if v is None or v["pass"] is None:
-        return "api_fail"
-    return "pass" if v["pass"] else "fail"
 
 
 def gate_extras(verdicts: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     outcomes = [v["outcome"] for v in verdicts]
     return {
-        "n_gold_raw": sum(1 for v in verdicts if v.get("role") == "gold"),
-        "n_listed_form": outcomes.count("gold_listed_form"),
-        "n_listed_line": outcomes.count("gold_listed_line"),
-        "n_listed_evidence": outcomes.count("gold_listed_evidence"),
-        "n_description_credit": outcomes.count("gold_description"),
-        "description_credit_quotes": [
-            v["quote"] for v in verdicts if v["outcome"] == "gold_description"
-        ],
+        "n_gold": outcomes.count("gold"),
         "n_gold_unverified": outcomes.count("gold_unverified"),
-        "n_gold_desc_rejected": outcomes.count("gold_desc_rejected"),
-        "n_flat_list_voided": outcomes.count("gold_flat_list"),
         "n_retried": sum(1 for v in verdicts if v.get("retried")),
         "n_distractor": outcomes.count("distractor"),
         "n_cannot_tell": outcomes.count("cannot_tell"),
@@ -341,11 +226,10 @@ def _split(rows: Sequence[Mapping[str, Any]], key: str) -> dict[str, dict[str, A
 def score_extras(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     """The family's breakdowns over the item rows (summary mode)."""
     decided = [r for r in rows if r["pass"] is not None]
-    first = rate(bool(r.get("pass_first_ask")) for r in decided)
     by_kind = _split(rows, "kind")
     cx = [r for r in decided if r["kind"] != "obscure"]
-    head = [r["id"] for r in cx if r.get("pick_role") == "bare_head"]
-    sib = [r["id"] for r in cx if r.get("pick_role") == "sibling"]
+    head = [r["id"] for r in cx if r.get("role") == "bare_head"]
+    sib = [r["id"] for r in cx if r.get("role") == "sibling"]
     value = rate(r["pass"] for r in decided)
 
     def f(x: float | None) -> str:
@@ -356,20 +240,23 @@ def score_extras(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         "|---|---|---|---|",
         *[f"| {k} | {d['n']} | {d['passed']} | {f(d['rate'])} |" for k, d in by_kind.items()],
         "",
-        f"pass rate {f(value)}; counting a pass obtained after the quote re-ask as a fail "
-        f"(first ask): {f(first)}",
-        f"complex items whose majority pick is the bare head: {len(head)} of {len(cx)}; "
+        f"pass rate {f(value)}",
+        f"complex items whose pick is the bare head: {len(head)} of {len(cx)}; "
         f"another cell of the grid: {len(sib)} of {len(cx)}",
     ]
     return {
         "by_kind": by_kind,
         "by_lang": _split(rows, "lang"),
-        "unanimous_items": sum(1 for r in rows if r.get("unanimous")),
         "picked_bare_head": head,
         "picked_sibling": sib,
-        "pass_rate_first_ask": first,
         "breakdown_md": "\n".join(lines),
     }
+
+
+def summary_note(args: JudgeArgs, source_kind: str | None) -> str:
+    """The judge-side note of a digest, plus the family's token note for token readouts."""
+    note = digest.summary_note(args, None, FAMILY)
+    return note + "\n" + prompts.TOKEN_NOTE if source_kind == "tokens" else note
 
 
 # ---------------------------------------------------------------- run
@@ -380,7 +267,6 @@ def run(args: JudgeArgs) -> FamilyResult:
     scope = item_scope(items, args)
     ids = [it["id"] for it in scope]
     cells, rep = reads.load(args, FAMILY, ids=ids)
-    sampling = rep.sampling or ("tokens10" if rep.kind == "tokens" else "prose1")
     layers = args.layers if args.layers is not None else rep.layers
     groups: dict[tuple[str, int], list[Cell]] = defaultdict(list)
     for c in cells:
@@ -389,13 +275,10 @@ def run(args: JudgeArgs) -> FamilyResult:
     expected = [(i, layer) for i in ids for layer in layers]
     missing = [] if prompt_only else [k for k in expected if k not in groups]
     require_cells(FAMILY, missing, len(expected), args)
-    pool = header["concepts"]  # frozen in the bank (V13), never the judged subset
     stamp = instrument(header)
     if digest.summary_mode(args):
-        return _run_summary(
-            args, scope, ids, cells, rep, sampling, len(expected), missing, pool, stamp
-        )
-    return _run_native(args, scope, ids, cells, rep, sampling, layers, groups, missing, pool, stamp)
+        return _run_summary(args, scope, ids, cells, rep, len(expected), missing, stamp)
+    return _run_native(args, scope, ids, cells, rep, layers, groups, missing, stamp)
 
 
 def _base_row(it: Mapping[str, Any]) -> dict[str, Any]:
@@ -414,17 +297,13 @@ def _run_summary(
     ids: list[str],
     cells: list[Cell],
     rep: Any,
-    sampling: str,
     n_expected: int,
     missing: list[tuple[str, int]],
-    pool: Sequence[Sequence[str]],
     stamp: str,
 ) -> FamilyResult:
-    """Every loaded cell of an item -> one digest -> the MC in ``n`` draws -> the gate per draw
-    -> the majority of the draws' pass / fail verdicts."""
+    """Every loaded cell of an item -> one digest -> one MC call -> the quote check."""
     spec = registry.FAMILIES.get(FAMILY)
     task_note = spec.task_note if spec is not None else prompts.DIGEST_TASK_NOTE
-    n = n_draws(args)
     by_item: dict[str, list[Cell]] = defaultdict(list)
     for c in cells:
         by_item[c.id].append(c)
@@ -445,52 +324,43 @@ def _run_summary(
             task_note=task_note,
             expect_all=[c for c in cells if c.id in present],
         )
-        if not args.dry_run:
-            pin_options(col, present, item_of, pool, digest.settings(args, FAMILY))
         source_kind = digest.as_prose(rep)
-        note = digest.summary_note(args, source_kind, FAMILY)
-        judged = [i for i in present if i not in col.unsummarized and i not in col.empty]
+        note = summary_note(args, source_kind)
         units = []
-        for i in judged:
+        for i in present:
+            if i in col.unsummarized or i in col.empty:
+                continue
             shown, _g = shown_options(item_of[i])
             text = (col.cells[i].samples or ("",))[0]
             user = prompts.render_summary(note, text, shown)
-            base = f"{i}|L{digest.SUMMARY_LAYER}"
-            lines = col.evidence.get(i, ())
-            units += [
-                Unit(draw_key(base, k), item_of[i], prompts.SYSTEM_SUMMARY, user, lines)
-                for k in range(n)
-            ]
-        verdicts = judge_units(
-            units, args=args, pv=pv, sampling=sampling, pool=pool, cache=cache, spend=spend, pre=pre
-        )
+            key = f"{i}|L{digest.SUMMARY_LAYER}"
+            units.append(
+                Unit(key, item_of[i], prompts.SYSTEM_SUMMARY, user, col.evidence.get(i, ()))
+            )
+        verdicts = judge_units(units, args=args, pv=pv, cache=cache, spend=spend, pre=pre)
     rows: list[dict[str, Any]] = []
     for i in ids:
         row = _base_row(item_of[i])
         if i not in present:
-            row.update(outcome="missing", credit="none", **{"pass": None})
+            row.update(outcome="missing", **{"pass": None})
         elif i in col.empty:
-            row.update(outcome="empty", credit="none", **{"pass": False})
+            row.update(outcome="empty", **{"pass": False})
         elif i in col.unsummarized:
-            row.update(outcome="unsummarized", credit="none", **{"pass": None})
+            row.update(outcome="unsummarized", **{"pass": None})
         elif not verdicts:  # dry run
-            row.update(outcome="unjudged", credit="none", **{"pass": None})
+            row.update(outcome="unjudged", **{"pass": None})
         else:
-            base = f"{i}|L{digest.SUMMARY_LAYER}"
-            vs = [verdicts[draw_key(base, k)] for k in range(n)]
-            row.update(item_verdict(vs))
+            row.update(verdicts[f"{i}|L{digest.SUMMARY_LAYER}"])
             if i in partial and row["pass"] is False:
                 row["pass"] = None  # a missing layer leaves a non-pass undecided
-        row.setdefault("pass_first_ask", False)
         if i in col.cells:
             row.update(col.row(i))
         rows.append(row)
-    all_draws = list(verdicts.values())
-    n_api = sum(1 for r in rows if r.get("verdict") == "api_fail")
+    judged = list(verdicts.values())
+    n_api = sum(1 for v in judged if v["outcome"] == "api_fail")
     extras = {
-        **gate_extras(all_draws),
+        **gate_extras(judged),
         **score_extras(rows),
-        "n_draws": n,
         "n_calls": len(units),
         "summary": col.extras(),
         "n_readouts_in": col.diag.get("n_readouts_in", 0),
@@ -499,7 +369,7 @@ def _run_summary(
     result = pass_rate_result(
         name=FAMILY,
         args=args,
-        prompt_version=digest.prompt_version(stamp + majority_stamp(n), args, FAMILY),
+        prompt_version=digest.prompt_version(stamp, args, FAMILY),
         rows=rows,
         cells=cells,
         rep=rep,
@@ -509,11 +379,7 @@ def _run_summary(
         n_empty=len(col.empty),
         spend=spend,
         chance_label=CHANCE_LABEL,
-        config_extra={
-            **digest.config(args, source_kind, FAMILY),
-            "layers_judged": args.layers,
-            "draws": n,
-        },
+        config_extra={**digest.config(args, source_kind, FAMILY), "layers_judged": args.layers},
         extras=extras,
         n_items=len(ids),
         pinned=digest.pinned(args, FAMILY),
@@ -522,66 +388,20 @@ def _run_summary(
     return with_readout_count(result, scope, cells)
 
 
-def item_verdict(vs: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
-    """An item's row fields from its draws: the majority of the draws' pass / fail verdicts (a
-    failed draw never votes but counts in the half), ``outcome`` / ``credit`` of the first
-    passing draw (else of draw 0), and the first-ask verdict (a draw that passed only after the
-    quote re-ask counts as a fail)."""
-    labels = [draw_verdict(v) for v in vs]
-    verdict = majority(labels)
-    lead = next((v for v in vs if v["pass"]), vs[0])
-    asked_once = [
-        "fail" if (v["pass"] and v["retried"]) else x for v, x in zip(vs, labels, strict=True)
-    ]
-    first = majority(asked_once)
-    return {
-        "pass": None if verdict == "api_fail" else verdict == "pass",
-        "verdict": verdict,
-        "outcome": lead["outcome"],
-        "credit": lead["credit"],
-        "quote": lead["quote"],
-        "pick_role": Counter(v["role"] for v in vs).most_common(1)[0][0],
-        "unanimous": len(set(labels)) == 1,
-        "pass_first_ask": first == "pass",
-        "draw_verdicts": labels,
-        "draws": [
-            {
-                k: v.get(k)
-                for k in (
-                    "choice",
-                    "pick",
-                    "picked",
-                    "role",
-                    "quote",
-                    "quote_ok",
-                    "retried",
-                    "outcome",
-                    "credit",
-                    "rejudge_pick",
-                    "failed_stage",
-                )
-            }
-            for v in vs
-        ],
-    }
-
-
 def _run_native(
     args: JudgeArgs,
     scope: list[dict[str, Any]],
     ids: list[str],
     cells: list[Cell],
     rep: Any,
-    sampling: str,
     layers: list[int],
     groups: dict[tuple[str, int], list[Cell]],
     missing: list[tuple[str, int]],
-    pool: Sequence[Sequence[str]],
     stamp: str,
 ) -> FamilyResult:
-    """One MC call per (item, layer) over every position at that layer, one draw; the item
-    passes if any layer passes the gate."""
-    note = digest.token_note_of(FAMILY) if rep.kind == "tokens" else prompts.NATIVE_NOTE_PROSE
+    """One MC call per (item, layer) over every position at that layer; the item passes if any
+    layer passes."""
+    note = prompts.TOKEN_NOTE if rep.kind == "tokens" else prompts.NATIVE_NOTE_PROSE
     item_of = {it["id"]: it for it in scope}
     spend = Spend()
     pre = Preflighter(args.dry_run)
@@ -600,16 +420,7 @@ def _run_native(
             user = prompts.render_native(note, _render_blocks(lines), shown)
             units.append(Unit(f"{i}|L{layer}", item_of[i], prompts.SYSTEM_NATIVE, user, lines))
     with Cache(args.out / "cells.jsonl") as cache:
-        verdicts = judge_units(
-            units,
-            args=args,
-            pv=CALL_VERSION,
-            sampling=sampling,
-            pool=pool,
-            cache=cache,
-            spend=spend,
-            pre=pre,
-        )
+        verdicts = judge_units(units, args=args, pv=CALL_VERSION, cache=cache, spend=spend, pre=pre)
     rows: list[dict[str, Any]] = []
     for i in ids:
         per: dict[str, dict[str, Any]] = {}
@@ -633,7 +444,6 @@ def _run_native(
                 "pass": tri_state(passed, undecided or n_missing > 0 or not per),
                 "earliest_layer": min(passing) if passing else None,
                 "n_missing": n_missing,
-                "credit": next((per[str(L)]["credit"] for L in sorted(passing)), "none"),
                 "layers": per,
             }
         )

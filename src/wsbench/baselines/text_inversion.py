@@ -76,6 +76,9 @@ ADAPTED_GATE_VERSION = "adapted-panel-v1"
 ADAPTED_QWEN27B_GATE_VERSION = "adapted-panel-v1+qwen27b"
 ADAPTED_GATES = (ADAPTED_GATE_VERSION, ADAPTED_QWEN27B_GATE_VERSION)
 BANK_SHA_GATES = (GATE_VERSION, *ADAPTED_GATES)  # entries whose bank_sha is checked
+# plan 0141: the key an adapted set's entry carries once its eval's judge label has moved and the
+# set's gate cannot be run again (``mark_stale``). The entry's data stays; it is skipped
+STALE_MARK = "stale"
 # plan 0085: the strict-ATI subset DEFINITION (which families the macro admits). v1 = plan 0071
 # (n >= 20 only); v2 = n >= 20 plus poetry and the pinned model_multihop (results.
 # ATI_MACRO_EXCEPTIONS), nyt_connections and hinted_cutoff out (Camila 2026-11-08)
@@ -96,6 +99,9 @@ PANEL: dict[str, str] = {
 CLAUDE_SLOTS: dict[str, str] = {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5"}
 OPENROUTER_ANSWERERS = frozenset({"astra", "argon"})
 FRONTIER_OTHERS = ("astra", "argon")  # the frontier group = the Claude slot + these
+# plan 0141: the panel of Qwen3.6-27B and the Claude slot only (the hosted readers cannot be
+# reached). An entry gated on it carries this name as its ``panel`` and lists its ``readers``
+TWO_READER_PANEL = "panel-qwen-opus"
 ANSWERERS = frozenset({"qwen", SUBJECT, "astra", "argon", *CLAUDE_SLOTS})
 SLOT_FILE = "claude_slot.json"
 # The four crafted ATI families: a refusal or unverified share that would drop one of them out
@@ -151,6 +157,9 @@ NOT_GATED: dict[str, str] = {
     "nearly every item, so few would survive",
     "user_modeling_hard": "new family (plan 0106): no panel run yet; the prompt-only reader is "
     "expected to solve most items, so few would survive",
+    "arithmetic_intermediates": "the prompt is the expression, so a reader of the text computes "
+    "the intermediate: on bank v2 every panel reader named it and no item survived (0/480); not "
+    "gated again on the gated bank (plan 0139)",
     "typo_st": "excluded from the ATI subset by design (Camila 2026-10-29)",
     "typo": 'excluded from the ATI subset by design (Camila 2026-10-30: "This should not be '
     'in ati"; plan 0033 M4)',
@@ -1485,7 +1494,9 @@ def _gate_panel(
     ``MAX_REFUSED_SHARE`` of the items unverified -> not gated. Either rule on a ``CRAFTED``
     family is a stop-and-report. ``frontier`` = the non-Claude frontier readers used (default
     both); a reduced panel (``panel_label`` required, see ``gate``) writes a provisional entry
-    whose ``panel`` is that label and whose ``status`` follows its own ``status_order``."""
+    whose ``panel`` is that label and whose ``status`` follows its own ``status_order``. The
+    two-reader panel (``TWO_READER_PANEL``) writes the same fields without ``provisional``: its
+    reader set is final, not waiting for a missing reader."""
 
     override = None
     if slot_override:
@@ -1572,7 +1583,8 @@ def _gate_panel(
             # a reduced panel (decision R1-ATI) is labelled with the readers it used and why the
             # others are missing; the full panel keeps the reader map
             "panel": panel_label if reduced else readers,
-            **({"readers": readers, "status_order": panel, "provisional": True} if reduced else {}),
+            **({"readers": readers, "status_order": panel} if reduced else {}),
+            **({"provisional": True} if reduced and panel_label != TWO_READER_PANEL else {}),
             "instrument": gate_instrument(fam),
             "judge_model": cfg.get("judge_model"),
             "layers_judged": cfg.get("layers_judged") or cfg.get("layers"),
@@ -1640,6 +1652,9 @@ def panel_source(draws: int, variants: list[str] | None = None) -> dict[str, Any
         "at least one undecided: not in the subset). Policy refusals are undecided, never "
         "retried",
         "status_order": "status[id] = [qwen, claude slot, astra, argon]",
+        "two_reader_panel": f"an entry whose panel is {TWO_READER_PANEL!r} was gated on Qwen and "
+        "the Claude slot only (plan 0141: the hosted readers cannot be reached); the same rule "
+        "over those two readers, its status in its own status_order",
         "scope": "the frozen Qwen3.6-27B banks; bank_sha guards each panel entry",
         "buggy_pass_score": BUGGY_PASS_SCORE,
         "max_refused_share": MAX_REFUSED_SHARE,
@@ -1740,6 +1755,27 @@ def legacy_source(answerer: str, draws: int) -> dict[str, Any]:
     }
 
 
+def _keep_current_full_panel(dst: Path, fams: Iterable[str]) -> None:
+    """Refuse a two-reader gate of a family whose entry in ``dst`` was gated on the full panel
+    and still matches the family's instrument and bank: fewer readers can only lengthen the
+    list, so the stricter entry stays."""
+    prior = json.loads(dst.read_text(encoding="utf-8")) if dst.exists() else {}
+    for fam in fams:
+        entry = _by_family(prior, fam)
+        if (
+            isinstance(entry, dict)
+            and entry.get("gate") == GATE_VERSION
+            and isinstance(entry.get("panel"), dict)
+            and all(a in entry["panel"] for a in FRONTIER_OTHERS)
+            and entry.get("instrument") == gate_instrument(fam)
+            and entry.get("bank_sha") == bank_fingerprint(fam)
+        ):
+            raise ValueError(
+                f"gate: {fam} has a current four-reader entry in {dst.name}; "
+                f"{TWO_READER_PANEL} never replaces it"
+            )
+
+
 def gate(
     out: Path = OUT,
     draws: int = DRAWS,
@@ -1769,7 +1805,10 @@ def gate(
     name ``families`` and give a ``panel_label`` that says which readers were used and why; the
     entries are marked ``provisional``, and a later full gate that skips such a family carries
     its reduced-panel entry over (provisional, or cleared because ``decisive_items`` is empty:
-    ``scripts/ati_argon_decisive.py``)."""
+    ``scripts/ati_argon_decisive.py``). ``frontier=[]`` with no ``panel_label`` is the two-reader
+    panel (``TWO_READER_PANEL``, plan 0141): Qwen and the Claude slot, the same all-fail rule, an
+    entry that names the panel and its readers and is not provisional. It never replaces a
+    four-reader entry that is still current for the family's instrument and bank."""
     from wsbench import registry
 
     registry.load_all()
@@ -1798,6 +1837,12 @@ def gate(
     if len(set(front)) != len(front):
         raise ValueError(f"gate: frontier= {list(front)} repeats a reader")
     front = tuple(a for a in FRONTIER_OTHERS if a in front)  # canonical order
+    if panel_label == TWO_READER_PANEL and front:
+        raise ValueError(f"gate: {TWO_READER_PANEL} has no hosted reader (frontier= must be empty)")
+    if not front and fams and not panel_label:
+        panel_label = TWO_READER_PANEL
+    if panel_label == TWO_READER_PANEL and dst is not None and not candidates:
+        _keep_current_full_panel(dst, fams or [])
     if front != FRONTIER_OTHERS and not (fams and panel_label):
         raise ValueError(
             "gate: a reduced frontier needs families= and panel_label= (which readers were used "
@@ -1843,6 +1888,10 @@ def gate(
     if dst is not None and fams:
         merged = json.loads(dst.read_text(encoding="utf-8")) if dst.exists() else {}
         old = merged.get("_not_gated", {})
+        # a two-reader gate changes nothing but its families' entries, in place: the file's
+        # ``_source`` and key order stay, so several evals gated on separate branches merge
+        two = panel_label == TWO_READER_PANEL
+        order = list(merged)
         # only families this call decided are replaced; a skipped (unjudged) one keeps its
         # existing entry or reason. A family refused again keeps the earlier answerer's reason.
         for fam in set(frozen) | set(not_gated):
@@ -1854,10 +1903,12 @@ def gate(
                 merged.pop(legacy, None)
             if fam in not_gated and prior and prior != not_gated[fam]:
                 not_gated[fam] = f"{prior}; {not_gated[fam]}"
-        merged["_not_gated"] = {**NOT_GATED, **old, **not_gated}
-        if panel:  # the file now holds panel entries: describe the panel, not plan 0014
+        merged["_not_gated"] = {**old, **not_gated} if two else {**NOT_GATED, **old, **not_gated}
+        if panel and not two:  # the file now holds panel entries: describe the panel
             merged["_source"] = source
         merged.update(frozen)
+        if two:
+            merged = {**{k: merged[k] for k in order if k in merged}, **merged}
         dst.write_text(json.dumps(merged, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     elif dst is not None:
         # a superseded family is not re-gated: its last frozen entry is carried over unchanged
@@ -1907,6 +1958,53 @@ def adapted_gated_families() -> list[str]:
         if path.is_file() and gated_ids(fam, readplan.plan(fam)):
             out.append(fam)
     return out
+
+
+def adapted_files() -> list[Path]:
+    """Every adapted set's text-blind file in the repository, variants included."""
+    return sorted((REPO_ROOT / "adapted").glob("*/anti_text_inversion*.json"))
+
+
+def mark_stale(
+    families: Iterable[str], why: str, files: Iterable[Path] | None = None
+) -> list[tuple[Path, str]]:
+    """Plan 0141: mark the adapted sets' entries of ``families`` whose instrument is no longer
+    the family's own (``gate_instrument``). Such a set's gate asked readers that cannot be
+    reached any more, so the entry cannot be gated again; the marker (``STALE_MARK``, the
+    entry's first key: the label it was gated under, the label now, ``why``) keeps the entry's
+    data and makes ``subset_entry`` skip it with that reason. Each file is rewritten in place
+    and only the marked entries change. An entry that is current, or already marked, is left.
+    Returns the (file, family) pairs marked."""
+    from wsbench import registry
+
+    registry.load_all()
+    fams = [canonical(f) for f in families]
+    if not fams:
+        raise ValueError("name the families= whose stale entries to mark")
+    if not why.strip():
+        raise ValueError("give why= (what changed, and that the set's gate cannot be re-run)")
+    marked: list[tuple[Path, str]] = []
+    for path in adapted_files() if files is None else files:
+        raw = path.read_text(encoding="utf-8")
+        data = json.loads(raw)
+        if json.dumps(data, indent=1, ensure_ascii=False) + "\n" != raw:
+            raise ValueError(f"{path}: not in the gate's own JSON layout; mark it by hand")
+        hit = []
+        for fam in fams:
+            key = next((k for k in (fam, *legacy_names(fam)) if k in data), None)
+            entry = data.get(key) if key else None
+            if not isinstance(entry, dict) or entry.get("gate") not in ADAPTED_GATES:
+                continue
+            now = gate_instrument(fam)
+            if STALE_MARK in entry or entry.get("instrument") == now:
+                continue
+            mark = {"gated_under": entry.get("instrument"), "label_now": now, "why": why.strip()}
+            data[key] = {STALE_MARK: mark, **entry}
+            hit.append(fam)
+        if hit:
+            path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", "utf-8")
+            marked.extend((path, f) for f in hit)
+    return marked
 
 
 def gate_adapted(
@@ -2023,8 +2121,8 @@ class NotInScope(SystemExit):
 # nothing. Listed by name and by bank: on any other bank (a pin to bank v1, a later bank v4),
 # and for every other family's stale entry, with ids or without, the check fails closed.
 STALE_NO_ITEM_PENDING_AUDIT: dict[str, str] = {
-    # items_v3.json, plan 0110
-    "chain_intermediates": "9dabbad41dccc8e1857614da9c44666ed34fcaa664f2c6bb796554075a65b846",
+    # items_habit_free.json, plan 0138 (items_v3.json, plan 0110, before it): not re-gated either
+    "chain_intermediates": "79218a6b8feffb87182b109f9f14b72d6d94ba6c110ae03894935cdcf7679d2b",
 }
 
 
@@ -2070,7 +2168,10 @@ def subset_entry(
     ATI audit (issue #559). Every other entry on another bank still exits "re-gate": one with at
     least one id, one of any other family (ids or not), one of an adapted set's gate, and this
     family's own on any bank but the recorded one.
-    An ``OPT_IN_ENTRIES`` family named in ``opt_in`` is served like a pinned one (plan 0088)."""
+    An ``OPT_IN_ENTRIES`` family named in ``opt_in`` is served like a pinned one (plan 0088).
+    An adapted set's entry that carries ``STALE_MARK`` (``mark_stale``, plan 0141) raises
+    ``NotInScope`` with the marker's reason; a marker on an entry whose instrument is current
+    exits instead."""
 
     dst = frozen_path() if dst is None else dst
     family = canonical(family)
@@ -2079,6 +2180,18 @@ def subset_entry(
     frozen = json.loads(dst.read_text(encoding="utf-8")) if dst.exists() else {}
     not_gated = {**NOT_GATED, **frozen.get("_not_gated", {})}
     entry = _by_family(frozen, family)  # an entry stored under a former key still counts
+    if isinstance(entry, dict) and entry.get("gate") in ADAPTED_GATES and STALE_MARK in entry:
+        # plan 0141: an adapted set's entry marked stale is skipped with its recorded reason
+        if entry.get("instrument") == gate_instrument(family):
+            raise SystemExit(
+                f"{family}: marked stale in {dst.name} although its instrument is the "
+                "family's own; remove the marker"
+            )
+        mark = entry[STALE_MARK]
+        raise NotInScope(
+            f"{family}: not gated for {SCOPE} (stale entry, gated under "
+            f"{mark.get('gated_under')!r}: {mark.get('why')})"
+        )
     # plan 0085: a pinned family's entry is served despite the (merged) not-gated list; every
     # check below still applies. Without an entry (an adapted set) it is skipped as before.
     # plan 0088: so is an opt-in family's entry, only when the caller opts in

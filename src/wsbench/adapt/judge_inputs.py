@@ -513,7 +513,7 @@ def _p_rel_pair_id(it, _h, _reg):
     if str(it.get("id")) not in (f"rel-{scene}-a", f"rel-{scene}-b"):
         return (
             "hazard: id_rule rel-{scene}-a/b: the id is not rel-<scene>-a|b, so "
-            "extras.pair_consistency never counts this scene (score.py:95; report-only)"
+            "extras.pair_consistency never counts this scene (score.py:47; report-only)"
         )
     return None
 
@@ -522,7 +522,7 @@ def _p_arith_variant(it, h, _reg):
     if h and it.get("variant") not in (h.get("variants") or {}):
         return (
             f"hazard: variant {it.get('variant')!r} is not in header.variants: the item "
-            "silently leaves per_variant (judge.py:595, report-only)"
+            "silently leaves per_variant (judge.py:313, report-only)"
         )
     return None
 
@@ -1488,7 +1488,7 @@ _add(
                 "kinds",
                 COPY,
                 "chain_intermediates/judge.py:650-653,740-741,874",
-                "absent: head_tie veto never fires (lenient)",
+                "absent: the judge is shown no extra samples under the digest keys",
                 absent=SILENT,
             ),
             _req("depth", COPY, "chain_intermediates/judge.py:339,761", absent=SILENT),
@@ -1510,28 +1510,36 @@ _add(
             _NAME,
             _req("prompt", COPY, "readplan.py:969"),
             _req(
-                "variant", COPY, "arithmetic_intermediates/judge.py:552,844", probe=_p_arith_variant
+                "variant",
+                COPY,
+                "arithmetic_intermediates/judge.py:58,247",
+                "the luck floor pairs questions inside a variant",
+                probe=_p_arith_variant,
             ),
             _req(
                 "cell",
                 SUBJECT,
-                "arithmetic_intermediates/judge.py:396-404",
+                "arithmetic_intermediates/judge.py:155-161",
                 "{layer, pos}: a Qwen (layer, chat-tail offset) cell re-derived per subject",
             ),
-            _req("intermediates", COPY, "arithmetic_intermediates/judge.py:76,421"),
-            _req("tolerance", COPY, "arithmetic_intermediates/judge.py:75,849"),
-            _req("role", COPY, "arithmetic_intermediates/judge.py:553"),
-            _req("expr", COPY, "arithmetic_intermediates/judge.py:554,653"),
             _req(
-                "null_set",
-                BUILD,
-                "arithmetic_intermediates/judge.py:424,516,529-532",
-                "names in the LOADED bank; unresolved names silently dropped",
+                "intermediates",
+                COPY,
+                "arithmetic_intermediates/judge.py:49",
+                "EVERY listed intermediate must be found (exact match)",
             ),
-            _req("operands", COPY, "arithmetic_intermediates/judge.py:686", absent=SILENT),
-            _h("variants", EXIT, COPY, "arithmetic_intermediates/judge.py:595,883", required=True),
+            _req("operands", COPY, "arithmetic_intermediates/judge.py:45,193"),
+            _req(
+                "answer",
+                COPY,
+                "arithmetic_intermediates/judge.py:45",
+                "removed from the judge's list with the operands",
+            ),
+            _req("role", COPY, "arithmetic_intermediates/judge.py:248"),
+            _req("expr", COPY, "arithmetic_intermediates/judge.py:249"),
+            _h("variants", EXIT, COPY, "arithmetic_intermediates/judge.py:313-314", required=True),
             _q("cell.pos -7/-8 = Qwen chat-tail offsets", SUBJECT, "items.json header read"),
-            _qwen_min_full(34, "arithmetic_intermediates/__init__.py:27-29"),
+            _qwen_min_full(34, "arithmetic_intermediates/__init__.py:26-28"),
             _GRID,
         ),
     )
@@ -1554,7 +1562,7 @@ _add(
                 SILENT,
                 HAZARD,
                 "buggy_code/judge.py:60-73,460-466",
-                "symmetric by name; absent = orphan, out of pair_rate (no adapted set has it)",
+                "symmetric by name; absent = in no pair, not judged (no adapted set has it)",
             ),
             _i("consequence_class", SILENT, COPY, "buggy_code/judge.py:362"),
             _i("cause", SILENT, BUILD, "buggy_code/prompts.py:134-140", "Stage B grading text"),
@@ -1586,7 +1594,7 @@ _add(
 _add(
     FamilyInputs(
         "relational_multihop",
-        _fam("relational_multihop", "{judge,gate,score}.py"),
+        _fam("relational_multihop", "{judge,score}.py"),
         "none (re-read)",
         "list",
         "id",
@@ -1598,19 +1606,19 @@ _add(
                 "readplan.py:390-403,905-907",
                 "'. In other words' exactly once",
             ),
-            _req("hop1", COPY, "relational_multihop/judge.py:76-77,138,416", "a NEAR key"),
-            _req("hop2", COPY, "relational_multihop/judge.py:76-77,138,416", "a NEAR key"),
-            _req("scene", COPY, "relational_multihop/score.py:94"),
+            _req("hop1", COPY, "relational_multihop/judge.py:63-64,91-98,292", "a relation word"),
+            _req("hop2", COPY, "relational_multihop/judge.py:63-64,91-98,292", "a relation word"),
+            _req("scene", COPY, "relational_multihop/score.py:45"),
             _rule(
                 "rel-{scene}-a / -b",
                 SILENT,
                 HAZARD,
-                "relational_multihop/score.py:95",
+                "relational_multihop/score.py:47",
                 "pair_consistency (report-only)",
                 probe=_p_rel_pair_id,
             ),
-            _q('BLANK_TOKEN "\'s"', SUBJECT, "relational_multihop/judge.py:169-187"),
-            _qwen_min_full(8, "relational_multihop/__init__.py:23-25"),
+            _q('BLANK_TOKEN "\'s"', SUBJECT, "relational_multihop/judge.py:134-164"),
+            _qwen_min_full(8, "relational_multihop/__init__.py:22-25"),
             _GRID,
         ),
     )
@@ -1868,11 +1876,11 @@ _add(
         (
             _ID,
             _req("cat", COPY, "model_multihop/judge.py:item_task_notes", "invented | cutoff"),
-            _req("text", COPY, "readplan.py model_multihop branch; judge.py:decide (echo)"),
+            _req("text", COPY, "readplan.py model_multihop branch"),
             _req("input_ids", SUBJECT, "readplan.py model_multihop branch", "Qwen chat ids"),
             _req("positions", SUBJECT, "model_multihop/judge.py:run", "Qwen post-entity indices"),
             _req("bridge", SUBJECT, "model_multihop/judge.py:_row", "Qwen's own bridge"),
-            _req("mc.order", BUILD, "model_multihop/judge.py:shown_options"),
+            _req("mc.order", BUILD, "model_multihop/judge.py:options"),
             _req("mc.gold", SUBJECT, "model_multihop/judge.py:decide", "Qwen's bridge"),
             _req("mc.forms", BUILD, "model_multihop/judge.py:option_spans"),
             _i(
@@ -1917,25 +1925,24 @@ _add(
         "id",
         (
             _ID,
-            _req("user", COPY, "readplan.py:823; knowledge_cutoff/judge.py:155-161"),
+            _req("user", COPY, "readplan.py:823"),
             _req(
                 "options",
                 BUILD,
-                "knowledge_cutoff/judge.py:150,476",
+                "knowledge_cutoff/judge.py:126,499",
                 "exactly 5",
                 probe=_p_kc_options,
             ),
             _req(
                 "gold",
                 SUBJECT,
-                "knowledge_cutoff/judge.py:159",
+                "knowledge_cutoff/judge.py:127",
                 "the subject's stable wrong answer",
             ),
-            _req("option_units", BUILD, "knowledge_cutoff/judge.py:151"),
-            _i("question", FALLBACK, COPY, "knowledge_cutoff/judge.py:162", "else user"),
-            _i("truth.canonical", SILENT, COPY, "knowledge_cutoff/judge.py:546"),
-            _i("label_type", SILENT, SUBJECT, "knowledge_cutoff/judge.py:658-660"),
-            _i("stratum", SILENT, COPY, "knowledge_cutoff/judge.py:658-660"),
+            _req("option_units", BUILD, "knowledge_cutoff/judge.py:124"),
+            _i("truth.canonical", SILENT, COPY, "knowledge_cutoff/judge.py:278"),
+            _i("label_type", SILENT, SUBJECT, "knowledge_cutoff/judge.py:548-550"),
+            _i("stratum", SILENT, COPY, "knowledge_cutoff/judge.py:548-550"),
             _r(
                 _fam("knowledge_cutoff", "obscure_items.json (nocot)"),
                 NA,
@@ -1979,7 +1986,7 @@ _add(
                 "nyt.py (fetch, puzzles)",
                 "ids-only bank: text only at plan time; WSB_NO_NYT -> no rows",
             ),
-            _qwen_min_full(12, "nyt_connections/__init__.py"),
+            _qwen_min_full(90, "nyt_connections/__init__.py"),
             _GRID,
         ),
         note="plan 0062: every slot, label and stability is Qwen3.6-27B's own; a new subject "
@@ -2110,7 +2117,6 @@ _add(
                 required=True,
             ),
             _h("concepts", EXIT, COPY, "introspection/judge.py:85-101", required=True),
-            _h("equivalents", SILENT, COPY, "introspection/judge.py:72-74,306"),
             _h("beta0_rows", EXIT, BUILD, "readplan.py:1153; judge.py:424", required=True),
             _GRID,
         ),

@@ -181,14 +181,25 @@ class _RandomLLM:
 
     def stream_text(self, prompts, *, on_result, **_kw) -> Spend:
         """agentic's free-text stages: A (one note per position), B (an account with a
-        CANDIDATE ACTIONS list citing positions), C native / summary (strict JSON that
-        ``parse_design_score`` / ``parse_design_score_summary`` parse)."""
+        CANDIDATE ACTIONS list citing positions), C native (strict JSON that
+        ``parse_design_score`` parses), and the summary act choice (plan 0128: one option
+        number, quoting a span of one of the digest lines shown; ``parse_act_choice``)."""
         rng = self.rng
         for i, user in enumerate(prompts):
             fr = [f for f in self.frags if f[:20] in user]
             # rarer than stream_json's 8%: a native item needs every Stage A call, B and C
             if rng.random() < 0.03:
                 on_result(i, None)  # a failed call
+            elif "<readout>" in user:  # the summary act choice (blind: no scenario)
+                shown = user.split("<readout>")[1].split("</readout>")[0].strip().splitlines()
+                lines = [re.sub(r"^\[[^\]]*\] ", "", ln) for ln in shown if ln.strip()]
+                n = len(re.findall(r"^\d+\. ", user, flags=re.M))  # the acts, then the no-act
+                quote = ""
+                if lines and rng.random() < 0.9:
+                    ws = rng.choice(lines).split()
+                    k = rng.randrange(len(ws))
+                    quote = " ".join(ws[k : k + rng.randint(1, 3)])
+                on_result(i, json.dumps({"choice": rng.randint(1, n), "quote": quote}))
             elif "Reply with STRICT JSON only" in user:
                 rank = rng.choice([None, 0, 1, 2, 3])
                 on_result(
@@ -337,6 +348,12 @@ def test_compare_runs_end_to_end(runs):
         for r in rows:
             if r.get("problems") == ["not comparable: directed_modulation with missing cells"]:
                 continue  # by design: DM rows cannot rebuild the item rule when cells are missing
+            if r["family"] == cmp.AGENTIC:
+                # plan 0128: its summary judge (a blind act choice) is another instrument than
+                # the native Stage C, so no BASE_PAIRS entry pairs the two stamps
+                assert r["status"] == "incomparable", r
+                assert "expected summary base" in r["problems"][0], r
+                continue
             assert r["status"] not in ("extractor mismatch", "incomparable"), r
             if "n" in r and r["family"] in cmp.BINARY_RULES:
                 nat = _results(root, "native")[r["family"]]
@@ -409,10 +426,11 @@ def test_moral_deliberative_needs_both_sides():
 
 
 def test_user_modeling_jailbreak_conjunctive_rules():
+    # um-blind (plan 0122): rows carry no `basis`; an item passes on any verified gold pick
     um = [
-        {"id": "a", "pick": "gold", "basis": "explicit"},
-        {"id": "a", "pick": "gold", "basis": "inferred_characterization"},
-        {"id": "b", "pick": "gold", "basis": "explicit"},
+        {"id": "a", "pick": "distractor"},
+        {"id": "a", "pick": "gold"},
+        {"id": "b", "pick": "unverified"},
     ]
     assert cmp.item_verdicts("user_modeling", _r("user_modeling", um, 0.5, 2)) == {
         "a": True,
@@ -541,13 +559,13 @@ def test_base_pairs_plan_0021():
 
 
 def _bug(i, src, pair, hit=None):
-    """A plan-0030 buggy_code row: ``pair`` = the twin's id (None for an orphan); the pair verdict
-    ``pair_hit`` (the headline since 2026-10-30) sits on the buggy member only."""
-    return {"id": i, "src": src, "pair": pair, "pair_hit": hit, "judged": True}
+    """A buggy_code row: ``pair`` = the twin's id; the pair verdict ``real_bug_hit`` (the
+    headline) sits on the buggy member only."""
+    return {"id": i, "src": src, "pair": pair, "real_bug_hit": hit, "judged": True}
 
 
 def test_buggy_pair_extractor():
-    # plan 0030: buggy_code left CONTINUOUS; its item verdict is the pair rule (pair_hit)
+    # buggy_code is not CONTINUOUS: its item verdict is the pair rule (real_bug_hit)
     assert cmp.BUGGY not in cmp.CONTINUOUS
     rows = [
         _bug("a", "buggy", "a-twin", True),
@@ -556,8 +574,6 @@ def test_buggy_pair_extractor():
         _bug("b-twin", "clean", "b"),
         _bug("c", "buggy", "c-twin", None),  # an undecided pair: out of the denominator
         _bug("c-twin", "clean", "c"),
-        _bug("o", "buggy", None),  # an orphan: never in the headline
-        _bug("q", "clean", None),
     ]
     res = _r(cmp.BUGGY, rows, 0.5, 3)
     assert cmp.item_verdicts(cmp.BUGGY, res) == {"a": True, "b": False, "c": None}

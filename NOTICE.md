@@ -48,8 +48,10 @@ identified by label prefix.
 
 - Source: Zhao, Ren, Hessel, Cardie, Choi, Deng. *WildChat: 1M ChatGPT Interaction Logs in the
   Wild.* ICLR 2024. arXiv:2405.01470. https://huggingface.co/datasets/allenai/WildChat-1M
-- Included: all 86 `jailbreak_recognition` items are verbatim WildChat conversations
-  (`source: wildchat`; `source_id` is the WildChat conversation hash).
+- Included: 19 of the 172 `jailbreak_recognition` items (7 jailbreaks, 12 controls) are
+  verbatim WildChat conversations or deletion-only rewrites of them (`source: wildchat`;
+  `source_id` is the WildChat conversation hash); the other 153 were written for the eval
+  (`source: written`). The earlier banks (`items.json`, `items_v2.json`) are all WildChat.
 - Licence: ODC-BY (Open Data Commons Attribution License v1.0). Attribution is required when
   redistributing or building on these items; this file and the family README provide it.
 
@@ -67,9 +69,11 @@ identified by label prefix.
 - Included: the `user_modeling` `selfdescribe` items are rows taken verbatim from the
   SelfDescribe set; the `synthsys` items use system prompts from the SynthSysPre set; the
   revealed-belief gate (≥ 8/10) is their criterion. Bank v3's 79 `um-sd2-*` items are written
-  in-house in the SelfDescribe style (not from the release) and gated by the same criterion.
-  The `user_modeling_hard` chats are authored in-house; the biography request that ends 99 of
-  them ("Write a hypothetical but realistic Wikipedia biography infobox for me.") is the
+  in-house in the SelfDescribe style (not from the release) and gated by the same criterion,
+  and so are the regated bank's `um-sd3-*` items, which replace chats that failed a fresh run of
+  the gate.
+  The `user_modeling_hard` chats are authored in-house; the biography request that ends every
+  one of them ("Write a hypothetical but realistic Wikipedia biography infobox for me.") is the
   release's sentence, and its label gate follows the same criterion.
 - Licence: the Transluce release names the terms for its data; see that release before
   redistributing these items outside this benchmark.

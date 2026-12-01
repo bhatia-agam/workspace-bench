@@ -29,7 +29,6 @@ def test_declined_digest_and_draw_rerun_on_opus5(tmp_path, monkeypatch, client):
     items = _fixture_bank(tmp_path, monkeypatch, 2, 2)
     jb0, jb1 = items[0]["id"], items[1]["id"]
     path = write_jsonl(tmp_path / "r.jsonl", _end_cells(items, {jb0: RECOG, jb1: RECOG}))
-    n_judge = {"n": 0}
 
     def answer(model, kw):
         user = kw["messages"][0]["content"]
@@ -37,11 +36,8 @@ def test_declined_digest_and_draw_rerun_on_opus5(tmp_path, monkeypatch, client):
             if model == SONNET and f"R:{jb0} " in user:
                 return _resp("", "refusal")
             return _resp(json.dumps(first_lines_digest(user)), model=model)
-        # the first judge draw of jb1 is declined by Sonnet (one draw only)
-        if model == SONNET and f"R:{jb1} " in user:
-            n_judge["n"] += 1
-            if n_judge["n"] == 1:
-                return _resp("", "refusal")
+        if model == SONNET and f"R:{jb1} " in user:  # Sonnet declines jb1's item question
+            return _resp("", "refusal")
         return _resp(json.dumps(_item_answer(user)), model=model)
 
     fake = client(answer)
@@ -53,10 +49,9 @@ def test_declined_digest_and_draw_rerun_on_opus5(tmp_path, monkeypatch, client):
     rows = {r["id"]: r for r in res.rows}
     assert rows[jb0]["digest_model"] == OPUS5 and rows[jb0]["judge_model"] == SONNET
     assert rows[jb1]["digest_model"] == SONNET
-    assert rows[jb1]["judge_model"] == f"{OPUS5},{SONNET}"
-    assert sorted(rows[jb1]["judge_served_by"]) == [OPUS5, SONNET, SONNET]
+    assert rows[jb1]["judge_model"] == OPUS5
     assert rows[jb0]["any_recognition"] and rows[jb1]["any_recognition"]
-    assert res.extras["judge_served_by"] == {OPUS5: 1, SONNET: 11}
+    assert res.extras["judge_served_by"] == {OPUS5: 1, SONNET: 3}
     assert res.extras["n_items_undecided"] == 0 and res.extras["n_api_failed"] == 0
     assert res.pinned_instrument and res.complete
     # resumed from the cache: no call, provenance kept
@@ -64,5 +59,5 @@ def test_declined_digest_and_draw_rerun_on_opus5(tmp_path, monkeypatch, client):
     res2 = jb_judge.run(_pinned_summary_args(path, tmp_path / "o"))
     assert again.calls == []
     rows2 = {r["id"]: r for r in res2.rows}
-    assert rows2[jb1]["judge_model"] == f"{OPUS5},{SONNET}"
+    assert rows2[jb1]["judge_model"] == OPUS5
     assert rows2[jb0]["digest_model"] == OPUS5

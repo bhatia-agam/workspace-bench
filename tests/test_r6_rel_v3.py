@@ -11,8 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from wsbench import digest
-from wsbench.evals.anti_bag_of_features.relational_multihop import gate, judge, prompts
+from wsbench.evals.anti_bag_of_features.relational_multihop import judge, prompts
 from wsbench.evals.anti_bag_of_features.relational_multihop.judge import build_options
 from wsbench.mc import CANNOT
 from wsbench.mcjudge import load_bank
@@ -42,7 +41,7 @@ def _outer_in_pair_set_rate(lists: list[tuple[list[str], int]]) -> float:
 
 
 def test_v3_golden_and_structure():
-    assert prompts.N_CONTENT_OPTIONS == 18 and prompts.CALL_VERSION == "rel-v3"
+    assert prompts.N_CONTENT_OPTIONS == 18 and prompts.CALL_VERSION == "rel-quote-check"
     for it in BANK:
         iid, h1, h2 = it["id"], it["hop1"], it["hop2"]
         o = build_options(iid, h1, h2)
@@ -64,11 +63,6 @@ def test_v3_golden_and_structure():
         # decoys come from the hops' domains, so every word stays a same-topic confuser
         for w in words:
             assert w in prompts.KINSHIP or w in prompts.PROFESSIONAL
-        # no option other than G states the gold chain
-        for text, cls in zip(o.shown, o.classes, strict=True):
-            assert gate.states(digest.fold_quote(text), h1, h2) == (cls == "gold"), (iid, text)
-        # the gold's rivals now include every other listed chain (the order gate weighs them)
-        assert set(map(tuple, ch)) - {(h1, h2)} <= set(o.rivals)
 
 
 def test_v2_list_is_unchanged_and_still_buildable():
@@ -121,14 +115,16 @@ def test_v2_pick_a_chain_bound_is_above_the_v3_bar():
 
 
 def test_frozen_ati_entry_is_live_at_rel_v3(tmp_path):
-    """The ATI entry is gated on the rel-v3 list under the current gate (2026-11-04 refreeze:
-    relgate-v6, a fresh full panel); under the all-fail rule (plan 0071) no item survives, so the
-    family is skipped; the same entry under the rel-v2 stamp is refused (re-gate)."""
+    """The ATI entry is gated on the gated-pair bank under the current stamp with the two-reader
+    panel (plan 0141: Qwen3.6-27B and Claude Opus); under the all-fail rule (plan 0071) no item
+    survives, so the family is skipped; the same entry under the rel-v2 stamp is refused
+    (re-gate)."""
     from wsbench.baselines import text_inversion as ti
 
     frozen = json.loads(ti.FROZEN.read_text(encoding="utf-8"))
     e = frozen["relational_multihop"]
-    assert e["instrument"] == prompts.PROMPT_VERSION == "rel-v3+relgate-v6"
+    assert e["instrument"] == prompts.PROMPT_VERSION == "rel-quote-check+gated-pairs"
+    assert e["panel"] == "panel-qwen-opus" and e["status_order"] == ["qwen", "opus"]
     assert len(e["ids"]) == e["n_ati"] == 0 and e["n_bank"] == 100
     with pytest.raises(ti.NotInScope):
         ti.subset_entry("relational_multihop")
@@ -139,15 +135,16 @@ def test_frozen_ati_entry_is_live_at_rel_v3(tmp_path):
         ti.subset_entry("relational_multihop", dst)
 
 
-def test_frozen_prompt_only_floor_is_drawn_beside_rel_v3_rows_only():
-    """The prompt-only floor is judged on the rel-v3 list under the current gate (2026-11-04
-    refreeze: relgate-v6, 1.00, saturated) and is drawn beside a rel-v3 summary row; a
-    row still at rel-v2, or at the older relgate-v4, does not get it."""
+def test_frozen_prompt_only_floor_is_drawn_beside_current_rows_only():
+    """The prompt-only floor is judged on the gated-pair bank (plan 0129: 1.00, saturated) and
+    is drawn beside a summary row at the current stamp; a row at an earlier stamp does not get
+    it."""
     from wsbench.baselines import prompt_only as po
 
     e = po.summary_floors()["relational_multihop"]
-    assert e["instrument"].startswith(f"rel-v3+{prompts.GATE_VERSION}+digest-")
-    assert prompts.GATE_VERSION == "relgate-v6" and e["rate"] == 1.0 and e["saturated"]
+    assert e["instrument"].startswith(f"{prompts.PROMPT_VERSION}+digest-")
+    assert prompts.PROMPT_VERSION == "rel-quote-check+gated-pairs"
+    assert e["rate"] == 1.0 and e["saturated"]
     cfg = {
         "aggregate": "summary",
         "prompt_version": e["instrument"],
@@ -155,5 +152,8 @@ def test_frozen_prompt_only_floor_is_drawn_beside_rel_v3_rows_only():
         "judge_model": e["judge_model"],
     }
     assert po.summary_floor_applies(e, cfg)
-    for old in (e["instrument"].replace("rel-v3", "rel-v2"), e["instrument"].replace("v6", "v4")):
+    for old in (
+        e["instrument"].replace("rel-quote-check", "rel-v3"),
+        e["instrument"].replace("+gated-pairs", "+relgate-v6"),
+    ):
         assert not po.summary_floor_applies(e, dict(cfg, prompt_version=old))

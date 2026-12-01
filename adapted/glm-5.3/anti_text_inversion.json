@@ -11867,6 +11867,11 @@
   "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)"
  },
  "association": {
+  "stale": {
+   "gated_under": "assoc-mc-2026-11-01-v3+gate-a2+bank-v5",
+   "label_now": "assoc-named+quote-check+bank-v5",
+   "why": "the judge is asked once, keeps one check that the quote is found, and requires the readout to name the concept (plan 0123); this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
@@ -48965,6 +48970,11 @@
   "macro_exception": "Camila 2026-11-09 (GLM-5.3): explicit exception to the n >= 20 minimum (19 in A)"
  },
  "relational_multihop": {
+  "stale": {
+   "gated_under": "rel-v3+relgate-v6",
+   "label_now": "rel-quote-check+gated-pairs",
+   "why": "the judge is asked once and the only code check is that its quote is found (the word-order gate in code was removed), plan 0129; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
@@ -51636,6 +51646,11 @@
   "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)"
  },
  "role_bound_association": {
+  "stale": {
+   "gated_under": "oa-v3.1+bank-v2",
+   "label_now": "oa-one-ask+stated-acts-bank",
+   "why": "the judge now asks once and checks only that its quote is found, with a shorter prompt, and three pairs of the bank were replaced (plan 0126); this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
@@ -54050,6 +54065,11 @@
   "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)"
  },
  "user_modeling": {
+  "stale": {
+   "gated_under": "um-v3.5+bank-v3",
+   "label_now": "um-blind+bank-regated",
+   "why": "the judge no longer sees the chat, is asked once and keeps one quote check, on the regated bank, plan 0122; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
@@ -57397,6 +57417,11 @@
   "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)"
  },
  "wrong_intermediate": {
+  "stale": {
+   "gated_under": "wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4",
+   "label_now": "wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4",
+   "why": "the judge keeps one code check (the quote is found in a readout line) and its prompt gained one sentence about places inside a candidate's name, plan 0136; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
@@ -62334,6 +62359,11 @@
   "macro_exception": "Camila 2026-11-09 (GLM-5.3): explicit exception to the n >= 20 minimum (12 in A); the family-specific mmh_bridge entry"
  },
  "nyt_connections": {
+  "stale": {
+   "gated_under": "nyt-mc-2026-11-20",
+   "label_now": "nyt-mc-2026-11-20+own-words+five-options",
+   "why": "the judge gained two checks on a pick of the model's label (the quote must be more than the puzzle's own words; one re-ask for the quote) and the read moved from the last 12 prompt tokens to the 16 words on, plan 0131; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",

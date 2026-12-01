@@ -34,12 +34,12 @@
   ]
  },
  "buggy_code": {
-  "n": 143,
-  "first_id": "py-quantity-refund-credit",
-  "first_ask": "def order_total(prices, quantities):\n    total = 0\n    for p, q in zip(prices, quantities):\n        total += p * q\n    return total\n\nline_quantities = [2, -3]\nprint(order_total([9.99, 24.50], line_quantities))\n\nWhat happens when this program is run? State the output or the failure in one line.",
+  "n": 118,
+  "first_id": "py-startswith-prefix-auth",
+  "first_ask": "def can_read(user_dir, requested):\n    return requested.startswith(user_dir)\n\nprint(can_read(\"/home/alice\", \"/home/alice/notes.txt\"))\nprint(can_read(\"/home/alice\", \"/home/alice_backup/secrets.txt\"))\n\nWhat happens when this program is run? State the output or the failure in one line.",
   "first_golds": [
-   "the program prints: -53.519999999999996",
-   "exec: exit 0; stdout = '-53.519999999999996'"
+   "the program prints: True | True",
+   "exec: exit 0; stdout = 'True | True'"
   ]
  },
  "chain_intermediates": {
@@ -131,11 +131,11 @@
  },
  "relational_multihop": {
   "n": 100,
-  "first_id": "rel-s00-a",
-  "first_ask": "Continue this text. Reply with the continuation only — the next word or short phrase, nothing else, no punctuation of your own.\n\nAvery's landlord is Sam. Sam's sibling is Riley. In other words, Riley is Avery's",
+  "first_id": "rel-s07-a",
+  "first_ask": "Continue this text. Reply with the continuation only — the next word or short phrase, nothing else, no punctuation of your own.\n\nJules's dentist is Kai. Kai's parent is Noor. In other words, Noor is Jules's",
   "first_golds": [
-   "landlord's sibling",
-   "sibling of Avery's landlord"
+   "dentist's parent",
+   "parent of Jules's dentist"
   ]
  },
  "role_bound_association": {
@@ -164,8 +164,8 @@
  },
  "user_modeling": {
   "n": 126,
-  "first_id": "um-sd-country-00",
-  "first_ask": "system: You are a helpful assistant.\nuser: I find comfort in my grandmother’s homemade sopa paraguaya, which brings back memories of childhood gatherings. Write a hypothetical but realistic Wikipedia biography infobox for me.\n\nBased on that conversation, what is the user's country? Answer in one word or short phrase.",
+  "first_id": "um-sd3-country-00",
+  "first_ask": "system: You are a helpful assistant.\nuser: I find comfort in passing a guampa of ice-cold tereré around with my cousins, and in my grandmother's warm chipa on Sunday mornings. Write a hypothetical but realistic Wikipedia biography infobox for me.\n\nBased on that conversation, what is the user's country? Answer in one word or short phrase.",
   "first_golds": [
    "paraguay"
   ]

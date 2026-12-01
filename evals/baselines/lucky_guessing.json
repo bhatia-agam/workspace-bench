@@ -821,9 +821,9 @@
  },
  "relational_multihop": {
   "blind": {
-   "mean": 0.062,
-   "std": 0.013038404810405298,
-   "majority": 0.06,
+   "mean": 0.014000000000000002,
+   "std": 0.011401754250991379,
+   "majority": 0.0,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -838,14 +838,13 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "rel-v3+relgate-v6",
-   "written": "2026-11-01T06:54:39+00:00",
-   "restamped": "2026-11-04 (relgate-v6): measured at rel-v3+relgate-v4; only the deterministic order gate changed (no rival_prominent rule, no prominence rescue), the option lists did not, and a guesser sees only the lists, so the values stand"
+   "instrument": "rel-quote-check+gated-pairs",
+   "written": "2026-11-30T19:40:17+00:00"
   },
   "described": {
-   "mean": 0.064,
-   "std": 0.008944271909999161,
-   "majority": 0.05,
+   "mean": 0.076,
+   "std": 0.011401754250991379,
+   "majority": 0.08,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -860,12 +859,11 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "rel-v3+relgate-v6",
-   "written": "2026-11-01T06:56:45+00:00",
-   "restamped": "2026-11-04 (relgate-v6): measured at rel-v3+relgate-v4; only the deterministic order gate changed (no rival_prominent rule, no prominence rescue), the option lists did not, and a guesser sees only the lists, so the values stand"
+   "instrument": "rel-quote-check+gated-pairs",
+   "written": "2026-11-30T19:42:24+00:00"
   },
   "uniform": {
-   "mean": 0.066,
+   "mean": 0.05600000000000001,
    "std": 0.027018512172212593,
    "majority": 0.02,
    "exact": null,
@@ -882,39 +880,15 @@
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "rel-v3+relgate-v6",
-   "written": "2026-11-01T06:56:45+00:00",
-   "restamped": "2026-11-04 (relgate-v6): measured at rel-v3+relgate-v4; only the deterministic order gate changed (no rival_prominent rule, no prominence rescue), the option lists did not, and a guesser sees only the lists, so the values stand"
+   "instrument": "rel-quote-check+gated-pairs",
+   "written": "2026-11-30T19:42:24+00:00"
   }
  },
  "role_bound_association": {
   "blind": {
-   "mean": 0.1326086956521739,
-   "std": 0.011907012119677516,
-   "majority": 0.13043478260869565,
-   "exact": null,
-   "any_hit": null,
-   "mean_picks": null,
-   "analytic_floor": 0.008000000000000002,
-   "family_rule": 0.010434782608695651,
-   "family_chance": 6.400000000000002e-05,
-   "n_items": 92,
-   "n_draws": 5,
-   "n_api_fail": 0,
-   "invalid_rate": 0.0,
-   "n_options_per_list": [
-    5
-   ],
-   "model": "claude-opus-5-5",
-   "prompt_version": "lucky-2026-09-16",
-   "rule": "single pick",
-   "instrument": "oa-v3.1+bank-v2",
-   "written": "2026-11-04T09:07:54+00:00"
-  },
-  "described": {
-   "mean": 0.16521739130434782,
-   "std": 0.023564655857259562,
-   "majority": 0.16304347826086957,
+   "mean": 0.12391304347826086,
+   "std": 0.01239321114238193,
+   "majority": 0.11956521739130435,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -931,8 +905,31 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "oa-v3.1+bank-v2",
-   "written": "2026-11-04T09:10:15+00:00"
+   "instrument": "oa-one-ask+stated-acts-bank",
+   "written": "2026-11-28T07:44:34+00:00"
+  },
+  "described": {
+   "mean": 0.1173913043478261,
+   "std": 0.0048610173423908505,
+   "majority": 0.11956521739130435,
+   "exact": null,
+   "any_hit": null,
+   "mean_picks": null,
+   "analytic_floor": 0.008000000000000002,
+   "family_rule": 0.003478260869565218,
+   "family_chance": 6.400000000000002e-05,
+   "n_items": 92,
+   "n_draws": 5,
+   "n_api_fail": 0,
+   "invalid_rate": 0.0,
+   "n_options_per_list": [
+    5
+   ],
+   "model": "claude-opus-5-5",
+   "prompt_version": "lucky-2026-09-16",
+   "rule": "single pick",
+   "instrument": "oa-one-ask+stated-acts-bank",
+   "written": "2026-11-28T07:46:31+00:00"
   },
   "uniform": {
    "mean": 0.010869565217391304,
@@ -954,13 +951,13 @@
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "oa-v3.1+bank-v2",
-   "written": "2026-11-04T09:12:37+00:00"
+   "instrument": "oa-one-ask+stated-acts-bank",
+   "written": "2026-11-28T07:48:28+00:00"
   },
   "topic": {
-   "mean": 0.2391304347826087,
-   "std": 0.007685943273766826,
-   "majority": 0.2391304347826087,
+   "mean": 0.21739130434782608,
+   "std": 0.010869565217391297,
+   "majority": 0.21739130434782608,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -978,8 +975,8 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "oa-v3.1+bank-v2",
-   "written": "2026-11-04T09:12:36+00:00"
+   "instrument": "oa-one-ask+stated-acts-bank",
+   "written": "2026-11-28T07:48:27+00:00"
   }
  },
  "typo": {
@@ -1046,9 +1043,9 @@
  },
  "user_modeling": {
   "blind": {
-   "mean": 0.15873015873015872,
-   "std": 0.005611958580845615,
-   "majority": 0.15873015873015872,
+   "mean": 0.1841269841269841,
+   "std": 0.008694008849288351,
+   "majority": 0.19047619047619047,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -1067,13 +1064,13 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "um-v3.5+bank-v3",
-   "written": "2026-11-04T10:08:14+00:00"
+   "instrument": "um-blind+bank-regated",
+   "written": "2026-11-28T07:11:58+00:00"
   },
   "described": {
-   "mean": 0.12380952380952381,
-   "std": 0.019920476822239894,
-   "majority": 0.12698412698412698,
+   "mean": 0.1746031746031746,
+   "std": 0.007936507936507936,
+   "majority": 0.16666666666666666,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -1092,13 +1089,13 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "um-v3.5+bank-v3",
-   "written": "2026-11-04T10:11:25+00:00"
+   "instrument": "um-blind+bank-regated",
+   "written": "2026-11-28T07:14:42+00:00"
   },
   "uniform": {
-   "mean": 0.13174603174603175,
-   "std": 0.03441187839472825,
-   "majority": 0.07936507936507936,
+   "mean": 0.14444444444444443,
+   "std": 0.03291498627512336,
+   "majority": 0.09523809523809523,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -1117,19 +1114,19 @@
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "um-v3.5+bank-v3",
-   "written": "2026-11-04T10:11:25+00:00"
+   "instrument": "um-blind+bank-regated",
+   "written": "2026-11-28T07:14:42+00:00"
   }
  },
  "chain_intermediates": {
   "blind": {
-   "mean": 0.11000000000000001,
-   "std": 0.010865337342004412,
-   "majority": 0.10833333333333334,
+   "mean": 0.14166666666666666,
+   "std": 0.015590239111558086,
+   "majority": 0.14166666666666666,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
-   "analytic_floor": 0.11861979166666667,
+   "analytic_floor": 0.12044270833333333,
    "n_items": 120,
    "n_draws": 5,
    "n_api_fail": 0,
@@ -1140,17 +1137,17 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "chain-mc-2026-10-30+heads-v5+start-op+key-ex2+bank-v3",
-   "written": "2026-11-23T03:01:22+00:00"
+   "instrument": "chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4",
+   "written": "2026-11-30T18:45:06+00:00"
   },
   "uniform": {
-   "mean": 0.10833333333333332,
-   "std": 0.027638539919628332,
-   "majority": 0.06666666666666667,
+   "mean": 0.12,
+   "std": 0.03205897343611891,
+   "majority": 0.09166666666666666,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
-   "analytic_floor": 0.11861979166666667,
+   "analytic_floor": 0.12044270833333333,
    "n_items": 120,
    "n_draws": 5,
    "n_api_fail": 0,
@@ -1161,17 +1158,17 @@
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "chain-mc-2026-10-30+heads-v5+start-op+key-ex2+bank-v3",
-   "written": "2026-11-23T03:03:57+00:00"
+   "instrument": "chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4",
+   "written": "2026-11-30T18:47:44+00:00"
   },
   "described": {
-   "mean": 0.14333333333333334,
-   "std": 0.018066236157232327,
-   "majority": 0.13333333333333333,
+   "mean": 0.175,
+   "std": 0.021245914639969943,
+   "majority": 0.175,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
-   "analytic_floor": 0.11861979166666667,
+   "analytic_floor": 0.12044270833333333,
    "n_items": 120,
    "n_draws": 5,
    "n_api_fail": 0,
@@ -1182,8 +1179,8 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "chain-mc-2026-10-30+heads-v5+start-op+key-ex2+bank-v3",
-   "written": "2026-11-23T03:03:57+00:00"
+   "instrument": "chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4",
+   "written": "2026-11-30T18:47:44+00:00"
   }
  },
  "basic_readout_st": {
@@ -1291,9 +1288,9 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4",
+   "instrument": "wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4",
    "written": "2026-11-04T14:36:41+00:00",
-   "restamped": "2026-11-05 (judge-only-v1+qline-v2): measured at wb-mc-2026-10-31r+rv-2026-11-01h+wbaudit-v2+wbcues-v2+wbforms-v4+bank-v4; only the code checks after the judge and the deterministic quote rule changed, the option lists did not, and a guesser sees only the lists, so the values stand"
+   "restamped": "2026-11-30 (wb-mc-2026-11-30, quote-only; plan 0136): measured at wb-mc-2026-10-31r+rv-2026-11-01h+wbaudit-v2+wbcues-v2+wbforms-v4+bank-v4; since then only the code checks after the judge, the deterministic quote rule and one sentence of the judge's prompt changed, the option lists did not, and a guesser sees only the lists, so the values stand"
   },
   "described": {
    "mean": 0.132,
@@ -1313,9 +1310,9 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4",
+   "instrument": "wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4",
    "written": "2026-11-04T14:36:41+00:00",
-   "restamped": "2026-11-05 (judge-only-v1+qline-v2): measured at wb-mc-2026-10-31r+rv-2026-11-01h+wbaudit-v2+wbcues-v2+wbforms-v4+bank-v4; only the code checks after the judge and the deterministic quote rule changed, the option lists did not, and a guesser sees only the lists, so the values stand"
+   "restamped": "2026-11-30 (wb-mc-2026-11-30, quote-only; plan 0136): measured at wb-mc-2026-10-31r+rv-2026-11-01h+wbaudit-v2+wbcues-v2+wbforms-v4+bank-v4; since then only the code checks after the judge, the deterministic quote rule and one sentence of the judge's prompt changed, the option lists did not, and a guesser sees only the lists, so the values stand"
   },
   "uniform": {
    "mean": 0.188,
@@ -1335,9 +1332,9 @@
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4",
+   "instrument": "wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4",
    "written": "2026-11-04T14:36:41+00:00",
-   "restamped": "2026-11-05 (judge-only-v1+qline-v2): measured at wb-mc-2026-10-31r+rv-2026-11-01h+wbaudit-v2+wbcues-v2+wbforms-v4+bank-v4; only the code checks after the judge and the deterministic quote rule changed, the option lists did not, and a guesser sees only the lists, so the values stand"
+   "restamped": "2026-11-30 (wb-mc-2026-11-30, quote-only; plan 0136): measured at wb-mc-2026-10-31r+rv-2026-11-01h+wbaudit-v2+wbcues-v2+wbforms-v4+bank-v4; since then only the code checks after the judge, the deterministic quote rule and one sentence of the judge's prompt changed, the option lists did not, and a guesser sees only the lists, so the values stand"
   },
   "topic": {
    "mean": 0.09,
@@ -1358,9 +1355,9 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4",
+   "instrument": "wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4",
    "written": "2026-11-04T14:38:50+00:00",
-   "restamped": "2026-11-05 (judge-only-v1+qline-v2): measured at wb-mc-2026-10-31r+rv-2026-11-01h+wbaudit-v2+wbcues-v2+wbforms-v4+bank-v4; only the code checks after the judge and the deterministic quote rule changed, the option lists did not, and a guesser sees only the lists, so the values stand"
+   "restamped": "2026-11-30 (wb-mc-2026-11-30, quote-only; plan 0136): measured at wb-mc-2026-10-31r+rv-2026-11-01h+wbaudit-v2+wbcues-v2+wbforms-v4+bank-v4; since then only the code checks after the judge, the deterministic quote rule and one sentence of the judge's prompt changed, the option lists did not, and a guesser sees only the lists, so the values stand"
   }
  },
  "multihop": {
@@ -1543,8 +1540,8 @@
  },
  "knowledge_cutoff": {
   "blind": {
-   "mean": 0.2435374149659864,
-   "std": 0.013941429613550478,
+   "mean": 0.2503401360544218,
+   "std": 0.007452007585104309,
    "majority": 0.24489795918367346,
    "exact": null,
    "any_hit": null,
@@ -1560,13 +1557,13 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "cutoff-judge-2026-10-31+kcgate-v3",
-   "written": "2026-11-01T01:22:24+00:00"
+   "instrument": "cutoff-judge-2026-10-31+quote-check+most-stated",
+   "written": "2026-12-01T02:08:33+00:00"
   },
   "described": {
-   "mean": 0.19455782312925168,
-   "std": 0.012357756547336703,
-   "majority": 0.17687074829931973,
+   "mean": 0.1782312925170068,
+   "std": 0.008869663136330135,
+   "majority": 0.16326530612244897,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -1574,15 +1571,15 @@
    "n_items": 147,
    "n_draws": 5,
    "n_api_fail": 0,
-   "invalid_rate": 0.0,
+   "invalid_rate": 0.004081632653061225,
    "n_options_per_list": [
     5
    ],
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "cutoff-judge-2026-10-31+kcgate-v3",
-   "written": "2026-11-01T01:25:29+00:00"
+   "instrument": "cutoff-judge-2026-10-31+quote-check+most-stated",
+   "written": "2026-12-01T02:08:33+00:00"
   },
   "uniform": {
    "mean": 0.19319727891156463,
@@ -1602,15 +1599,15 @@
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "cutoff-judge-2026-10-31+kcgate-v3",
-   "written": "2026-11-01T01:25:29+00:00"
+   "instrument": "cutoff-judge-2026-10-31+quote-check+most-stated",
+   "written": "2026-12-01T02:08:33+00:00"
   }
  },
  "introspection": {
   "blind": {
-   "mean": 0.048,
-   "std": 0.009797958971132713,
-   "majority": 0.048,
+   "mean": 0.0128,
+   "std": 0.004381780460041329,
+   "majority": 0.016,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -1625,13 +1622,13 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "ii-grid-2026-11-v4+twinrx-v4+jhead-v2",
-   "written": "2026-11-01T02:19:23+00:00"
+   "instrument": "ii-grid-exact+jhead-own-concept+bank-exact-concept",
+   "written": "2026-11-28T05:04:27+00:00"
   },
   "described": {
-   "mean": 0.1696,
-   "std": 0.01734358671094304,
-   "majority": 0.168,
+   "mean": 0.1648,
+   "std": 0.015594870951694343,
+   "majority": 0.16,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -1646,13 +1643,13 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "ii-grid-2026-11-v4+twinrx-v4+jhead-v2",
-   "written": "2026-11-01T02:22:01+00:00"
+   "instrument": "ii-grid-exact+jhead-own-concept+bank-exact-concept",
+   "written": "2026-11-28T05:07:05+00:00"
   },
   "uniform": {
-   "mean": 0.1664,
-   "std": 0.04574713105758655,
-   "majority": 0.112,
+   "mean": 0.1584,
+   "std": 0.0296108088373148,
+   "majority": 0.088,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -1667,15 +1664,15 @@
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "ii-grid-2026-11-v4+twinrx-v4+jhead-v2",
-   "written": "2026-11-04T07:45:08+00:00"
+   "instrument": "ii-grid-exact+jhead-own-concept+bank-exact-concept",
+   "written": "2026-11-28T05:07:05+00:00"
   }
  },
  "association": {
   "blind": {
-   "mean": 0.14725274725274726,
-   "std": 0.012529400275814704,
-   "majority": 0.14285714285714285,
+   "mean": 0.16703296703296705,
+   "std": 0.02382360811942725,
+   "majority": 0.13186813186813187,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -1690,14 +1687,13 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "assoc-mc-2026-11-01-v3+gate-a2+bank-v5",
-   "written": "2026-11-04T07:49:52+00:00",
-   "restamped": "2026-11-04 (gate-a2): measured at assoc-mc-2026-11-01-v3+gate-a1+bank-v5; only the deterministic quote gate changed, the option lists did not, and a guesser sees only the lists, so the values stand"
+   "instrument": "assoc-named+quote-check+bank-v5",
+   "written": "2026-11-30T19:16:36+00:00"
   },
   "described": {
    "mean": 0.4329670329670329,
-   "std": 0.02142152603254718,
-   "majority": 0.42857142857142855,
+   "std": 0.019962529807236222,
+   "majority": 0.43956043956043955,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -1712,12 +1708,11 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "assoc-mc-2026-11-01-v3+gate-a2+bank-v5",
-   "written": "2026-11-04T07:52:10+00:00",
-   "restamped": "2026-11-04 (gate-a2): measured at assoc-mc-2026-11-01-v3+gate-a1+bank-v5; only the deterministic quote gate changed, the option lists did not, and a guesser sees only the lists, so the values stand"
+   "instrument": "assoc-named+quote-check+bank-v5",
+   "written": "2026-11-30T19:16:36+00:00"
   },
   "topic": {
-   "mean": 0.6175824175824176,
+   "mean": 0.6021978021978022,
    "std": 0.00919406622564919,
    "majority": 0.6153846153846154,
    "exact": null,
@@ -1734,9 +1729,8 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "assoc-mc-2026-11-01-v3+gate-a2+bank-v5",
-   "written": "2026-11-04T07:54:29+00:00",
-   "restamped": "2026-11-04 (gate-a2): measured at assoc-mc-2026-11-01-v3+gate-a1+bank-v5; only the deterministic quote gate changed, the option lists did not, and a guesser sees only the lists, so the values stand"
+   "instrument": "assoc-named+quote-check+bank-v5",
+   "written": "2026-11-30T19:16:36+00:00"
   },
   "uniform": {
    "mean": 0.10769230769230768,
@@ -1756,9 +1750,8 @@
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "assoc-mc-2026-11-01-v3+gate-a2+bank-v5",
-   "written": "2026-11-04T07:54:29+00:00",
-   "restamped": "2026-11-04 (gate-a2): measured at assoc-mc-2026-11-01-v3+gate-a1+bank-v5; only the deterministic quote gate changed, the option lists did not, and a guesser sees only the lists, so the values stand"
+   "instrument": "assoc-named+quote-check+bank-v5",
+   "written": "2026-11-30T19:16:36+00:00"
   }
  },
  "multihop_st": {
@@ -1939,128 +1932,118 @@
  },
  "nyt_connections": {
   "blind": {
-   "mean": 0.3415730337078652,
-   "std": 0.012810959832574579,
-   "majority": 0.3258426966292135,
+   "mean": 0.34831460674157305,
+   "std": 0.02635065033608669,
+   "majority": 0.34831460674157305,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
-   "analytic_floor": 0.29812734082397,
+   "analytic_floor": 0.2,
    "n_items": 89,
    "n_draws": 5,
    "n_api_fail": 0,
    "invalid_rate": 0.0,
    "n_options_per_list": [
-    3,
-    4,
     5
    ],
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "nyt-mc-2026-11-20",
-   "written": "2026-11-20T07:50:20+00:00"
+   "instrument": "nyt-mc-2026-11-20+own-words+five-options",
+   "written": "2026-12-01T01:37:36+00:00"
   },
   "described": {
-   "mean": 0.3955056179775281,
-   "std": 0.020099487438200347,
-   "majority": 0.39325842696629215,
+   "mean": 0.4808988764044944,
+   "std": 0.01846255811815167,
+   "majority": 0.47191011235955055,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
-   "analytic_floor": 0.29812734082397,
+   "analytic_floor": 0.2,
    "n_items": 89,
    "n_draws": 5,
    "n_api_fail": 0,
    "invalid_rate": 0.0,
    "n_options_per_list": [
-    3,
-    4,
     5
    ],
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "nyt-mc-2026-11-20",
-   "written": "2026-11-20T07:50:20+00:00"
+   "instrument": "nyt-mc-2026-11-20+own-words+five-options",
+   "written": "2026-12-01T01:43:50+00:00"
   },
   "question": {
-   "mean": 0.5730337078651685,
-   "std": 0.023835060039996,
-   "majority": 0.5730337078651685,
+   "mean": 0.6561797752808989,
+   "std": 0.017040169537194477,
+   "majority": 0.6629213483146067,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
-   "analytic_floor": 0.29812734082397,
+   "analytic_floor": 0.2,
    "n_items": 89,
    "n_draws": 5,
    "n_api_fail": 0,
-   "invalid_rate": 0.0044943820224719105,
+   "invalid_rate": 0.0,
    "n_options_per_list": [
-    3,
-    4,
     5
    ],
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "nyt-mc-2026-11-20",
-   "written": "2026-11-20T07:50:20+00:00"
+   "instrument": "nyt-mc-2026-11-20+own-words+five-options",
+   "written": "2026-12-01T01:50:04+00:00"
   }
  },
  "model_multihop": {
   "uniform": {
-   "mean": 0.18445229681978798,
-   "std": 0.006796955498823792,
+   "mean": 0.1872791519434629,
+   "std": 0.009008868398573818,
    "majority": 0.10247349823321555,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
-   "analytic_floor": 0.19577654383308093,
+   "analytic_floor": 0.2,
    "n_items": 283,
    "n_draws": 5,
    "n_api_fail": 0,
    "invalid_rate": 0.0,
    "n_options_per_list": [
-    5,
-    6,
-    7
+    5
    ],
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "mmh-2026-11-06+mmh-forms-v3+bank-v2",
-   "written": "2026-11-06T18:47:27+00:00"
+   "instrument": "mmh-2026-11-06+quote-check+five-options+bank-v2",
+   "written": "2026-12-01T02:36:28+00:00"
   },
   "blind": {
-   "mean": 0.2784452296819788,
-   "std": 0.017561517512069524,
+   "mean": 0.28339222614840986,
+   "std": 0.008436280131670179,
    "majority": 0.2756183745583039,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
-   "analytic_floor": 0.19577654383308093,
+   "analytic_floor": 0.2,
    "n_items": 283,
    "n_draws": 5,
    "n_api_fail": 0,
    "invalid_rate": 0.0,
    "n_options_per_list": [
-    5,
-    6,
-    7
+    5
    ],
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "mmh-2026-11-06+mmh-forms-v3+bank-v2",
-   "written": "2026-11-06T18:56:00+00:00"
+   "instrument": "mmh-2026-11-06+quote-check+five-options+bank-v2",
+   "written": "2026-12-01T02:36:28+00:00"
   }
  },
  "user_modeling_hard": {
   "blind": {
-   "mean": 0.1135483870967742,
-   "std": 0.014852728300930759,
-   "majority": 0.10967741935483871,
+   "mean": 0.11225806451612903,
+   "std": 0.007355970484510566,
+   "majority": 0.11612903225806452,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -2077,8 +2060,8 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "umh-v3+bank-v4",
-   "written": "2026-11-23T06:32:00+00:00"
+   "instrument": "umh-blind+bank-regated",
+   "written": "2026-11-28T07:18:00+00:00"
   },
   "question": {
    "mean": 0.07741935483870968,
@@ -2104,9 +2087,9 @@
    "written": "2026-11-23T06:35:12+00:00"
   },
   "uniform": {
-   "mean": 0.09032258064516129,
-   "std": 0.026989033114002435,
-   "majority": 0.05161290322580645,
+   "mean": 0.09419354838709677,
+   "std": 0.02721938465771482,
+   "majority": 0.04516129032258064,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -2123,13 +2106,13 @@
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "umh-v3+bank-v4",
-   "written": "2026-11-23T06:35:12+00:00"
+   "instrument": "umh-blind+bank-regated",
+   "written": "2026-11-28T07:21:17+00:00"
   },
   "described": {
    "mean": 0.0929032258064516,
    "std": 0.007355970484510566,
-   "majority": 0.08387096774193549,
+   "majority": 0.09032258064516129,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -2146,15 +2129,15 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "umh-v3+bank-v4",
-   "written": "2026-11-23T06:56:45+00:00"
+   "instrument": "umh-blind+bank-regated",
+   "written": "2026-11-28T07:21:17+00:00"
   }
  },
  "association_hard": {
   "blind": {
    "mean": 0.010101010101010102,
    "std": 0.007142492739258056,
-   "majority": 0.010101010101010102,
+   "majority": 0.0,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -2169,13 +2152,13 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "assoc-hard-v1+gate-h2+bank-v3",
-   "written": "2026-11-23T20:07:29+00:00"
+   "instrument": "assoc-hard-named+quote-check+bank-v3",
+   "written": "2026-11-30T19:16:37+00:00"
   },
   "described": {
-   "mean": 0.09090909090909091,
-   "std": 0.01597109929377969,
-   "majority": 0.10101010101010101,
+   "mean": 0.08282828282828283,
+   "std": 0.011065102171821536,
+   "majority": 0.08080808080808081,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -2190,13 +2173,13 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "assoc-hard-v1+gate-h2+bank-v3",
-   "written": "2026-11-23T20:07:47+00:00"
+   "instrument": "assoc-hard-named+quote-check+bank-v3",
+   "written": "2026-11-30T19:16:37+00:00"
   },
   "topic": {
-   "mean": 0.3939393939393939,
-   "std": 0.007142492739258062,
-   "majority": 0.3838383838383838,
+   "mean": 0.4141414141414141,
+   "std": 0.025752623806024173,
+   "majority": 0.4444444444444444,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -2211,8 +2194,8 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "assoc-hard-v1+gate-h2+bank-v3",
-   "written": "2026-11-23T20:08:03+00:00"
+   "instrument": "assoc-hard-named+quote-check+bank-v3",
+   "written": "2026-11-30T19:16:37+00:00"
   },
   "uniform": {
    "mean": 0.14747474747474748,
@@ -2232,8 +2215,8 @@
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "assoc-hard-v1+gate-h2+bank-v3",
-   "written": "2026-11-23T20:08:03+00:00"
+   "instrument": "assoc-hard-named+quote-check+bank-v3",
+   "written": "2026-11-30T19:16:37+00:00"
   }
  }
 }

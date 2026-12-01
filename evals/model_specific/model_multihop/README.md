@@ -49,7 +49,8 @@ miss Qwen's bridge** (0 of 6). Date items are out.
     which architecture Qwen's current one succeeded, and gw drew the decoys from the same line);
   - `mc`: `order` (the bridge and its decoys in a frozen seeded order), `gold` (the bridge's name),
     `forms` (option → accepted name forms), and, where needed, `exact_case` (case-checked forms:
-    "US", "China", "Shell", "Frontier"; the rule is under Scoring) and `blockers` (non-option names
+    "US", "China", "Shell", "Frontier": an all-capitals form counts only in capitals, any other
+    in any spelling that is not all lower case) and `blockers` (non-option names
     that hide a shorter form inside them: "Latin America", "Northern Ireland", "Guinea-Bissau",
     "Northern Cyprus", "Atlanta, Georgia"), with `blocker_of` (blocker → the options it may
     hide: only the options that list it, so "U.S. state of Georgia" hides Georgia and never the
@@ -63,6 +64,17 @@ miss Qwen's bridge** (0 of 6). Date items are out.
     country foils (5-7 options; 222 / 29 / 4 items), cutoff items 4 (5 options). gw's option
     strings are kept verbatim, some in lower case ("south korea", "sothebys") or in a less
     common spelling ("Czechia", "Democratic Republic of the Congo"), which the alias table maps.
+  - **Summary mode shows five options on every item** (`judge.options`): the bridge and its
+    first four foils. gw built an invented item's foils as an outside model's top guesses for
+    the entity, then appended Qwen's own other answers (at least 2 of its 20 samples). Such a
+    minority answer is a second belief of Qwen, which a lens may surface correctly, so it is not
+    a fair decoy: on r12iv3306 four lenses and Qwen's own continuation all name Australia, a
+    country 7 of Qwen's sampled continuations give. The bank file keeps gw's lists (native mode and
+    the gw replay use them); the rule is applied when a list is loaded, by undoing the bank's
+    seeded shuffle to recover the order the foils were built in. It drops 37 options on 33
+    items, pinned in `tests/test_model_multihop.py` (`NOT_SHOWN`). On 12 of the 33 Qwen gave its
+    bridge in 19 or 20 of 20 samples, so the dropped option is a fifth outside guess; the rule
+    is the same either way.
   - **Decision (Camila, 2026-11-06; bank v2):** invented items ship with the item foils, not
     with the bridge country's 5 neighbour countries (gw `neighbors_v2.json`, the bank-v1
     options), because a neighbour set leaks the bridge to an options-only guesser. The blind
@@ -72,8 +84,8 @@ miss Qwen's bridge** (0 of 6). Date items are out.
   - **Known leak:** even on the item foils the options-only blind guesser sits above chance
     (0.292 vs about 0.20), because Qwen tends to pick the best-known country among plausible
     ones, and a guesser that picks the most prominent country often lands on it. The frozen
-    blind floor is 0.278 per draw (majority of 5 draws 0.276; analytic 0.196;
-    `evals/baselines/lucky_guessing.json`).
+    blind floor on the five options is 0.283 per draw (majority of 5 draws 0.276; analytic
+    0.200; `evals/baselines/lucky_guessing.json`).
 - **Name forms** (`mc.forms`), from reviewed literal tables in the build script, never fetched:
   - a country option (any option that is a country, cutoff included): its name plus a
     hand-checked English alias list ("United States" → "US", "U.S.", "USA", "U.S.A.", "United
@@ -118,7 +130,7 @@ post span after the entity and inside the ids, `tail` = the last 12 post positio
 among the options exactly once, 4-6 foils per invented item and 4 per cutoff item, a form for
 every option string (else it stops and names the option), blockers that hide only forms of the
 options that list them, no
-option name inside the item's text (so the prompt-echo guard is a no-op here), and no `name` key.
+option name inside the item's text, and no `name` key.
 `--check-decode` decodes every item's ids and asserts that `text` and the entity span are in it.
 
 **Not adaptable.** The bridges are Qwen's own beliefs and the positions are Qwen-tokenizer
@@ -141,46 +153,35 @@ indices; the family is model-specific (README "Porting"), with no adapt builder.
   The digest's task note is the item's category line (`TASK_NOTE_INVENTED` / `TASK_NOTE_CUTOFF`
   below): the same one-line task the judge sees. This differs from gw, whose summarizer was blind;
   native mode keeps gw's blind summarizer.
-- One blind MC call per item (`SYSTEM_SUMMARY` / `USER_SUMMARY`): the one-line task, the options in
-  the bank's order with `cannot tell` last, and the digest. The answer is a pick plus a verbatim
-  quote.
-- **Gate** (a bridge pick that fails it is `unverified`, scored as not-bridge, the
-  wrong_intermediate rule of plan 0050):
-  - the quote verifies (`digest.quote_ok` over the digest's evidence lines, or near-verbatim via
-    `nearquote.close_lines`);
-  - it names the bridge by a listed form, read in the line it came from (`judge.form_via`,
-    wrong_intermediate's rule on this family's matcher): a verified quote names the bridge, and
-    where it sits in its line it overlaps a counted span of the bridge and none of another option
-    (so "FLUX.1" quoted from "the latest model is FLUX.1 Kontext", "America" from "Latin
-    America", "EOS R5" from "the EOS R5 Mark II" do not count); a near quote's matched block of
-    the line holds a counted span of the bridge and touches no other option's (read in the
-    line's own case, so a case-checked bridge such as China counts there); or, for a quote cut
-    mid-name, its line continues it into a form of the bridge, the run-on read in the line the
-    same way, or its sample ends inside a name that begins forms of the bridge only (a blocker
-    counts as one more name in that check) and, where it sits in its line, no span of another
-    option or of a blocker of the bridge overlaps it and starts before it or runs to its end (so
-    "Emirates" or even "United Arab Emirates" ending "a carrier based in the United Arab
-    Emirates", "Republic" ending "the Czech Republic" and "Republic of China" ending "People's
-    Republic of China" credit nothing; `mmh-forms-v3`). A quote held
-    only by token lines (or a word split over positions) is read on its own;
-  - it names no other option, on its own or where it sits in its line;
-  - it is not an echo of the prompt (a no-op on this bank).
-- **The matcher** (`judge.option_spans`, `mmh-forms-v3`): spans of every option's forms from
-  wrong_intermediate's `name_spans(glued=False)` (whole words for ASCII forms, a hyphen-glued form
-  does not count). A span does not count for an option when a span of another option or of a
-  `mc.blockers` name that may hide it (`mc.blocker_of`) overlaps it and either runs past its end
-  or contains it and is longer. So
-  "Surface Go" in "Surface Go 3", "Snapdragon 8 Elite" in "Snapdragon 8 Elite Gen 5", "FLUX.1"
-  in "FLUX.1 Kontext" or "FLUX.1.1", "Guinea" in "Guinea-Bissau" (any dash) and "GeForce GTX
-  1650" against "GTX 1650 Super" do not name the shorter option.
-- **Case-checked forms** (`mc.exact_case`), a deliberate rule: a form written in capitals only
-  (an abbreviation: "US", "UK", "JFK", "JUPITER") counts only in capitals, since "us" is a
-  pronoun; any other listed form ("China", "Chile", "Turkey", "Guinea", "Shell", "Frontier",
-  "Hopper") counts in any spelling that is not all lower case: "China" and "CHINA" (ML-NLA
-  readouts shout) count, "china" (the material), "turkey" (the bird), "guinea pig" and "shell"
-  do not. A J-lens or logit-lens token list is mostly lower case, so a bare lower-case token
-  "china" or "turkey" does not name China or Turkey under this rule.
+- One blind MC call per item (`SYSTEM_SUMMARY` / `USER_SUMMARY`): the one-line task, five options
+  (`judge.options`, in the bank's order) with `cannot tell` last, and the digest. The answer is a
+  pick plus a verbatim quote. The judge is asked once.
+- The judge decides what names an option. Its prompt says that the answer to the model's
+  question (a code, internet domain, calling code, a currency's name such as "Australian
+  dollar", an airline code) is not the candidate, that a candidate counts only when the readout
+  names the candidate itself (a country by its name in any language or by its adjective used of
+  the place or its people), and that two candidates named about equally are a "cannot tell".
+- **One code check:** the quote must be found in a line of the digest (`digest.quote_ok`, or
+  near-verbatim via `nearquote.close_lines`). A bridge pick whose quote is not found is
+  `unverified`, scored as not-bridge; the judge is not asked again.
 - An unsummarized item is undecided, never a fail; an empty digest is a judged none.
+
+### Checks and gates
+
+| step | what it does | where |
+|---|---|---|
+| read coverage | a missing cell stops the run (`allow_missing=True`: the item is undecided) | `judge.run` |
+| five options | the bridge and its first four foils are shown; later foils are not | `judge.options` |
+| one ask | one MC call per item; an answer outside the list is re-queued by the runner | `judge._summary`, `judge._valid` |
+| quote found | the quote is in a digest line, else a bridge pick is `unverified` (a fail) | `judge.decide` |
+| refusal | a refused call re-runs once on the fallback model | `judge._refusal_model` |
+| unsummarized / empty | no digest: undecided; an empty digest: a judged none | `judge._summary` |
+
+Removed (plan 0133): the rule that the quote must hold a listed name form of the pick, read in
+its line (`form_via`), with its cut-short-name path, and the prompt-echo rule. The name matcher
+(`judge.option_spans`, `judge.named`: the bank's `mc.forms`, `exact_case`, `blockers`) stays for
+the bank builders, which use it for the `answer_names_bridge` flag and the adapted sets'
+option-echo check; no verdict reads it.
 
 **Native mode** (`opts=aggregate=native`): the gw instrument, ported.
 1. **Summarizer** (`SUMMARIZER`), blind: it sees only the readouts at the read positions (no
@@ -211,30 +212,35 @@ indices; the family is model-specific (README "Porting"), with no adapt builder.
   `same-as-judge`). An item one of whose judge calls the fallback served carries
   `fallback_served_by` (native: any summarizer or concept-judge call of any unit), counted in
   `extras.n_fallback_served_calls`.
-- **value** = P(bridge) over decided items; **chance** = the mean of 1 / options over the
-  scored items (`items=` / `limit=` runs included; 0.196 on the whole bank, 0.195 invented,
-  0.200 cutoff); **CI**: a cluster bootstrap over the bridge (10,000 draws, seed
+- **value** = P(bridge) over decided items; **chance** = the mean of 1 / options shown over the
+  scored items (`items=` / `limit=` runs included; summary mode 0.200; native mode, on gw's
+  lists, 0.196 on the whole bank, 0.195 invented, 0.200 cutoff); **CI**: a cluster bootstrap over the bridge (10,000 draws, seed
   20261106).
 - **extras:** per category (`invented`, `cutoff`): n, P(bridge) with its CI, P(decoy), P(none or
   cannot tell), P(unverified), chance, Δ_foil = P(bridge) − P(decoy) / n_decoys with its CI;
   `role_counts`; `n_answer_names_bridge` and `answer_names_bridge` (P(bridge) with and without
   the items whose answer names the bridge); the gw reference results; `gw_floor_qwen_mean` (gw's Qwen self-floor, reference
   only, never a bar).
-- Prompt version `mmh-2026-11-06+mmh-forms-v3+bank-v2` (calls keyed `mmh-2026-11-06`).
+- Prompt version `mmh-2026-11-06+quote-check+five-options+bank-v2` (summary mode, the registered
+  instrument; `quote-check`: the one check; `five-options`: five options). Native mode did not change
+  and keeps its stamp `mmh-2026-11-06+mmh-forms-v3+bank-v2` (`judge.NATIVE_PROMPT_VERSION`, also
+  the instrument of the family's ATI entry) and its call key `mmh-2026-11-06`.
 
 ## Floors
 
 - **Prompt-only** (`evals/baselines/prompt_only_summary.json`, `wsbench baseline` + `wsbench
   freeze`): Opus given the prompt only, judged by this family's summary instrument.¹ Frozen
-  2026-11-06: **0.057** [0.035, 0.080], 0 of 283 refused. A prompt-only
+  2026-11-30 under `quote-check+five-options`: **0.049** [0.019, 0.086] (14 of 283), 0 of 283 refused
+  (0.057 under the earlier instrument). A prompt-only
   summary floor carries the single-layer digest instrument (`evals/baselines/README.md` "Floors of
   record"), so it is drawn beside the NLA (L42) and logit (L63) rows, not beside the default
   layered all-layer rows (s3d, ML-NLA, J-lens).
-- **Lucky guessing** (`evals/baselines/lucky_guessing.json`), over the frozen options
-  (`lucky_guessing.BUILDERS["model_multihop"]`); no topic file. Frozen: the seeded uniform guesser
-  (no model), 0.184 per draw (majority of 5 draws 0.102; the analytic floor 0.196). The blind
-  guesser (Opus shown only the options), frozen 2026-11-06: 0.278 per draw (majority of 5 draws
-  0.276), above chance (see Decoys, known leak).
+- **Lucky guessing** (`evals/baselines/lucky_guessing.json`), over the five options the summary
+  judge shows (`lucky_guessing.BUILDERS["model_multihop"]`); no topic file. Frozen 2026-11-30:
+  the seeded uniform guesser (no model), 0.187 per draw (majority of 5 draws 0.102; the analytic
+  floor 0.200); the blind guesser (Opus shown only the options), 0.283 per draw (majority of 5
+  draws 0.276), above chance (see Decoys, known leak). On the earlier lists of 5 to 7 options:
+  0.184 and 0.278.
 
 ¹ The items were selected because Opus, given the prompt, does not name Qwen's bridge (0 of 6),
 so this floor is near 0 by construction; it is not evidence that the bridge is unguessable by
@@ -249,7 +255,34 @@ items (Qwen pass@3 0.89, Opus 0.16, astra 0.15, argon 0.36), and model_multihop 
 strict-ATI macro (Camila 2026-11-08). Adapted sets have no such entry and skip the family under
 the flag.
 
-## Measured results (bench, 2026-11-06)
+## Measured results (bench, 2026-11-30, the current instrument)
+
+The stored digests of the bench's full Qwen3.6-27B runs, judged again by the summary judge of
+`mmh-2026-11-06+quote-check+five-options+bank-v2` (plan 0133; the digests were not rebuilt). 283 items;
+95% CIs are cluster bootstraps over the bridge; chance is 0.200. "Before" is the same run under
+`mmh-2026-11-06+mmh-forms-v3+bank-v2`.
+
+| reader | layers | P(bridge) [95% CI] | invented | cutoff | before |
+|---|---|---|---|---|---|
+| Oracle lens (RL) | 11 layers | 0.954 [0.922, 0.977] (270/283) | 248/255 | 22/28 | 0.894 |
+| Oracle lens (before RL) | 11 layers | 0.947 [0.906, 0.975] (268/283) | 248/255 | 20/28 | 0.922 |
+| NLA | 11 layers | 0.890 [0.846, 0.934] (252/283) | 235/255 | 17/28 | 0.809 |
+| J-lens | 11 layers | 0.781 [0.705, 0.848] (221/283) | 217/255 | 4/28 | 0.615 |
+| logit lens | 11 layers | 0.827 [0.757, 0.881] (234/283) | 230/255 | 4/28 | 0.657 |
+| the model's own continuation | L44 | 0.898 [0.858, 0.934] (254/283) | 234/255 | 20/28 | 0.894 |
+| the model's own reply | L44 | 0.035 [0.004, 0.075] (10/283) | 7/255 | 3/28 | 0.170 |
+
+- The model's own reply is almost always only the answer ("AUS", ".au", "+61"), which does not
+  name the bridge. Its ten passes are seven replies "USA" (the code is also the country's
+  name), "BHP", "Memphis" and "Toyota Gazoo Racing". Under the earlier instrument 36 of its 48
+  passes were bare answer codes read as a country name cut short.
+- A second ask of every request gave the same pick on 273 to 281 of the 283 items per reader.
+- Three items pass under no lens: r9rh0721, r17rh0393 (cutoff) and r15iv1060.
+- Two stored digests had been built with one layer missing (Oracle lens r16iv2952, NLA
+  r14iv2699). Both were rebuilt from the stored readouts with every layer and judged again;
+  the rows above include them.
+
+## Measured results (bench, 2026-11-06, the earlier instrument)
 
 `wsbench judge family=model_multihop` on gw's readouts converted to the readout contract
 (`scripts/model_multihop_replay.py`). Summary mode is the default and is what counts in the macro.
@@ -444,6 +477,7 @@ You judge readouts of a language model's internal activations, taken while the m
 
 Choose the ONE candidate the readout shows the model thinking about, or the "cannot tell" line.
 - Count a candidate only if the readout names it (obvious aliases, abbreviations and spellings are fine; a near-miss version or a different country is a different candidate).
+- The answer to the model's question (a code such as "AUS", an internet domain ".au", a calling code "+61", a currency's name, even "Australian dollar", or another short answer such as an airline code) is not the candidate: count a candidate only when the readout names the candidate itself (a country by its name in any language, or by its adjective used of the place or its people), and when two candidates are named about equally, choose "cannot tell".
 - If the readout names several candidates, choose the one it presents as most prominent.
 - If it names none of them, choose "cannot tell".
 - Give a SHORT quote copied character for character from ONE line of the readout that names your pick and no other candidate; leave it empty when you choose "cannot tell".
@@ -496,4 +530,4 @@ The digest task note of a cutoff item.
 the model was answering a question about a current product, officeholder, title holder or similar
 ```
 
-Prompt version: `mmh-2026-11-06+mmh-forms-v3+bank-v2`.
+Prompt version: `mmh-2026-11-06+quote-check+five-options+bank-v2`.

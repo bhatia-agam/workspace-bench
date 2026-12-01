@@ -1,6 +1,6 @@
 """Round 5 of #202 (2026-10-31): a possessive "her" is never the object of a one-word
 needs_object form either ("questioned her own strategy", "reported her findings to the dean"),
-so the gate no longer depends on the agent's gender ("his" was never an object).
+so ``gate.action_ref`` does not depend on the agent's gender ("his" was never an object).
 
 Both directions: the possessive shape fails for "her" as for "his", and "her" as the object
 (before a clause-ending word, a preposition, an adverb or punctuation) still passes.
@@ -8,7 +8,6 @@ Both directions: the possessive shape fails for "her" as for "his", and "her" as
 
 import pytest
 
-from wsbench.digest import Line
 from wsbench.evals.anti_bag_of_features.role_bound_association import gate
 
 LEX = gate.load_lexicon()
@@ -62,14 +61,3 @@ def test_possessive_her_is_not_the_object_for_either_gender(quote, action, role)
 )
 def test_her_as_the_object_still_passes(quote, action, role):
     assert _act(quote, action, role)
-
-
-def test_full_gate_on_the_round3_case_with_the_gender_flipped():
-    pair = (("Marcus", "lawyer"), ("Elena", "witness"))  # oa-lawyer-witness-interrogate-ab
-    for q, ok in [
-        ("The lawyer questioned her own strategy before facing the witness", False),
-        ("The lawyer questioned his own strategy before facing the witness", False),
-        ("The lawyer questioned her about her testimony, and the witness wept", True),
-    ]:
-        g = gate.check(q, [Line(q)], [], *pair, LEX, action="interrogated")
-        assert g["action_ref"] is ok and g["ok"] is ok, (q, g)

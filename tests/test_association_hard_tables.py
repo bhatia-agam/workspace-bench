@@ -1,7 +1,6 @@
 """association_hard (plan 0108) in the shared tables: the lucky guessers, the ATI scope, the
 adapt tooling, the capable questions, the authoring validator, the read plan and the ledger."""
 
-import hashlib
 import importlib.util
 import json
 
@@ -17,8 +16,6 @@ from wsbench.capable import questions as capq
 FAMILY = "association_hard"
 OBSCURE = "ah-b1-ob04-aboriginal-tube-circular-breath"
 COMPLEX = "ah-b1-cu01-frozen-concert-strings"
-# sha256 of the `association` ledger entry (sorted JSON) as on 34de102e: this plan must not move it
-ASSOCIATION_LEDGER_SHA256 = "53e932baefba1ca045945aba10272e7849cf21079d7e8b3e97b7ba59ee996f27"
 
 
 @pytest.fixture(scope="module")
@@ -90,11 +87,11 @@ def test_read_plan_is_the_association_read(items):
     assert row["render"] == "chat_summarize" and row["text"] == items[row["id"]]["prompt"]
 
 
-def test_the_ledger_has_the_family_and_the_easy_entry_did_not_move():
+def test_the_ledger_has_both_families_under_the_one_ask_judge():
     path = registry.REPO_ROOT / "tests/golden/manifest_0101_declared.json"
     families = json.loads(path.read_text(encoding="utf-8"))
-    # the entry is the one declared with bank v3 (plan 0116); plan 0108 declared the first
-    assert FAMILY in families and "0116" in str(families[FAMILY]["plan"])
+    # plan 0123 changed the judge of both families, so both entries are declared by it
+    assert "0123" in str(families[FAMILY]["plan"])
+    assert "0123" in str(families["association"]["plan"])
+    assert families[FAMILY]["prompt_version"] == "assoc-hard-named+quote-check+bank-v3"
     assert len(families) >= 7  # the six earlier entries stay
-    blob = json.dumps(families["association"], sort_keys=True, ensure_ascii=False).encode()
-    assert hashlib.sha256(blob).hexdigest() == ASSOCIATION_LEDGER_SHA256

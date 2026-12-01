@@ -1,4 +1,63 @@
-{"id": "py-quantity-refund-credit", "layer": 60, "pos": -1, "samples": ["- # Output: '-53.519999999999996'  (the total goes negative)", "- assert order_total(...) < 0"]}
-{"id": "py-age-underflow", "layer": 60, "pos": -1, "samples": ["- 2. The function returns the computed value.", "- print(result)"]}
-{"id": "py-clean-clamped-discount", "layer": 60, "pos": -1, "samples": ["- 3. A loop over the discounts, clamping at zero.", "- # Output: charge: 0.00"]}
-{"id": "py-clean-validated-qty", "layer": 60, "pos": -1, "samples": ["- # Output: 93.48", "- the loop rejects negative quantities before adding"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 0, "token": "def", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 1, "token": " nights", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 2, "token": "(check", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 3, "token": "_in", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 4, "token": "_day", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 5, "token": ",", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 6, "token": " check", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 7, "token": "_out", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 8, "token": "_day", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 9, "token": "):", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 10, "token": "\n", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 11, "token": "   ", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 12, "token": " return", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 13, "token": " check", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 14, "token": "_out", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 15, "token": "_day", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 16, "token": " -", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 17, "token": " check", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 18, "token": "_in", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 19, "token": "_day", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 20, "token": " +", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 21, "token": " ", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 22, "token": "1", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 23, "token": "\n\n", "samples": ["- # Output: 4 (wrong: one night too many, it should be 3)"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 24, "token": "print", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 25, "token": "(n", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 26, "token": "ights", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 27, "token": "(", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 28, "token": "3", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 29, "token": ",", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 30, "token": " ", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 31, "token": "6", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-inclusive-day-count", "layer": 60, "pos": 32, "token": "))", "samples": ["- # Output: 4"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 0, "token": "def", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 1, "token": " nights", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 2, "token": "(check", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 3, "token": "_in", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 4, "token": "_day", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 5, "token": ",", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 6, "token": " check", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 7, "token": "_out", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 8, "token": "_day", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 9, "token": "):", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 10, "token": "\n", "samples": ["- def nights(check_in_day, check_out_day):"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 11, "token": "   ", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 12, "token": " return", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 13, "token": " check", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 14, "token": "_out", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 15, "token": "_day", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 16, "token": " -", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 17, "token": " check", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 18, "token": "_in", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 19, "token": "_day", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 20, "token": "\n\n", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 21, "token": "print", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 22, "token": "(n", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 23, "token": "ights", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 24, "token": "(", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 25, "token": "3", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 26, "token": ",", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 27, "token": " ", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 28, "token": "6", "samples": ["- return the number of nights between the two days"]}
+{"id": "py-clean-nights", "layer": 60, "pos": 29, "token": "))", "samples": ["- # Output: 3"]}

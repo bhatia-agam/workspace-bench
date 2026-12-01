@@ -1,12 +1,7 @@
-"""relational_multihop (rel-v2, plan 0043; option list rel-v3): ONE composed-relation MC per
-judged unit, whose quote must be one phrase inside one bullet that states the chain in order.
-
-Units: native = one call per (item, layer) on the bundle of every read position at that layer;
-summary (the default) = one call per item on its digest of every read position x every layer.
-Unit pass = pick G (``hop1's hop2``) AND gate 1 (``digest.quote_ok`` on the lines AND on
-``digest.statement_lines``, a 15-word / 40-CJK-character cap) AND gate 2 (the lexicon order gate,
-``gate.order_gate``: in order, not embedded, the holding statement states no rival chain). A
-gold pick whose quote fails gate 1 is asked once more (key ``:R2``)."""
+"""relational_multihop: ONE composed-relation MC per judged unit, asked once (native: one unit
+per item and layer; summary, the default: one per item on its digest). Unit pass = the judge
+picks ``hop1's hop2`` AND its quote sits inside one statement of the readouts (:func:`quote_found`,
+the only code check; plan 0129)."""
 
 import random
 from collections import defaultdict
@@ -35,7 +30,7 @@ from wsbench.readplan import _clean
 from wsbench.registry import JudgeArgs
 from wsbench.results import FamilyResult
 
-from . import gate, prompts, score
+from . import prompts, score
 from .prompts import (
     BLANK_TOKEN,
     CALL_VERSION,
@@ -45,14 +40,11 @@ from .prompts import (
     MC_SCHEMA,
     N_CONTENT_OPTIONS,
     N_CONTENT_OPTIONS_V2,
-    NEAR,
     NEAR_FORM,
     ONE_RELATION,
     PROFESSIONAL,
     PROMPT_VERSION,
     REL_SEED,
-    RETRY,
-    RETRY_GATE,
 )
 
 FAMILY = "relational_multihop"
@@ -61,15 +53,11 @@ FAMILY = "relational_multihop"
 @dataclass(frozen=True)
 class Options:
     """One item's option list: ``shown`` (content options, then "cannot tell" last),
-    ``classes`` aligned to it, the 1-based ``gold`` position, the gold chain and the rival
-    chains the order gate weighs (every other listed chain, plus the gold's NEAR forms, which
-    the near-form option stands for)."""
+    ``classes`` aligned to it and the 1-based ``gold`` position."""
 
     shown: list[str]
     classes: list[str]
     gold: int
-    gold_chain: tuple[str, str]
-    rivals: tuple[tuple[str, str], ...]
 
 
 def _domain(rel: str) -> tuple[str, ...]:
@@ -110,11 +98,9 @@ def build_options(item_id: str, hop1: str, hop2: str, version: str = "v3") -> Op
         d3 = rng3.choice([r for r in _domain(hop) if r not in (hop1, hop2, d1, d2)])
         (side_a if on_a else side_b).append(d3)
     content: dict[str, str] = {}
-    chains: list[tuple[str, str]] = []
     for a in side_a:
         for b in side_b:
             for outer, inner in ((a, b), (b, a)):
-                chains.append((outer, inner))
                 cls = (
                     "gold"
                     if (outer, inner) == (hop1, hop2)
@@ -134,14 +120,7 @@ def build_options(item_id: str, hop1: str, hop2: str, version: str = "v3") -> Op
     order = seeded_shuffle(list(content), f"{REL_SEED}:{version}:{item_id}")
     shown = options_with_cannot(order)
     classes = [content[o] for o in order] + ["cannot_tell"]
-    near = [(hop1, n) for n in NEAR[hop2]] + [(n, hop2) for n in NEAR[hop1]]
-    return Options(
-        shown=shown,
-        classes=classes,
-        gold=shown.index(f"{hop1}'s {hop2}") + 1,
-        gold_chain=(hop1, hop2),
-        rivals=tuple(c for c in chains if c != (hop1, hop2)) + tuple(near),
-    )
+    return Options(shown=shown, classes=classes, gold=shown.index(f"{hop1}'s {hop2}") + 1)
 
 
 def pick_class(choice: object, opts: Options) -> str:
@@ -202,60 +181,27 @@ def bundle_text(cells: list[Cell]) -> str:
     return "\n".join(out)
 
 
-def gate1(quote: str, lines: list[Line], statements: list[Line]) -> str:
-    """``verified`` | ``quote_rejected`` (not inside one line) | ``unverified_bullet`` (inside a
-    line, not inside one bullet) | ``too_long``."""
-    if not digest.quote_ok(quote, lines):
-        return "quote_rejected"
-    if not digest.quote_ok(quote, statements):
-        return "unverified_bullet"
-    if gate.too_long(quote):
-        return "too_long"
-    return "verified"
+def quote_found(quote: object, statements: list[Line]) -> bool:
+    """THE code check on a judge's answer: its quote is a verbatim span of ONE statement of the
+    readouts (``digest.quote_ok`` on ``digest.statement_lines``: one bullet of one free-text
+    sample, or one ranked token list). An empty quote is never found."""
+    return isinstance(quote, str) and digest.quote_ok(quote, statements)
 
 
-def evaluate(
-    r: dict | None,
-    opts: Options,
-    lines: list[Line],
-    statements: list[Line],
-) -> dict:
-    """One unit's verdict fields from its (final) judge answer: the unit passes iff the judge picked
-    the gold and its quote passes gate 1 and the order gate. No raw statement count overrules the
-    answer in either direction."""
+def evaluate(r: dict | None, opts: Options, statements: list[Line]) -> dict:
+    """One unit's verdict fields from its judge answer: the unit passes iff the judge picked the
+    gold and its quote is found."""
     choice, quote = choice_of(r), quote_of(r)
     cls = pick_class(choice, opts)
-    g1 = gate1(quote, lines, statements) if cls not in ("cannot_tell", "invalid") else ""
-    g = g1
-    if cls == "gold" and g1 == "verified":
-        g = gate.order_gate(quote, statements, opts.gold_chain, opts.rivals)
-    ok = cls == "gold" and g == "pass"
+    found = quote_found(quote, statements)
     return {
         "choice": choice,
         "gold_pos": opts.gold,
         "pick_class": cls,
         "quote": quote,
-        "gate": g,
-        "pass_without_order_gate": cls == "gold" and g1 == "verified",
-        "pass": ok,
+        "quote_found": found,
+        "pass": cls == "gold" and found,
     }
-
-
-def raw_units(cells: list[Cell], opts: dict[str, Options]) -> dict[str, tuple[int, int]]:
-    """Per item: (statements stating the gold chain, statements stating the reversed chain) over
-    every loaded cell, no API (``extras.reversed_also_stated``)."""
-    by: dict[str, list[Cell]] = defaultdict(list)
-    for c in cells:
-        if not c.empty:
-            by[c.id].append(c)
-    out: dict[str, tuple[int, int]] = {}
-    for iid, cs in by.items():
-        if iid not in opts:
-            continue
-        st = digest.statement_lines(digest.native_lines(cs), cs)
-        g = opts[iid].gold_chain
-        out[iid] = (gate.count_units(st, g), gate.count_units(st, (g[1], g[0])))
-    return out
 
 
 @dataclass
@@ -265,7 +211,6 @@ class _Unit:
     layer: int
     pos: int
     user: str
-    lines: list[Line]
     statements: list[Line]
 
 
@@ -278,8 +223,9 @@ def _judge_units(
     spend: Spend,
     pre: Preflighter,
 ) -> dict[str, tuple[dict | None, bool]]:
-    """One call per unit, then one retry (``:R2``) for every gold pick whose quote failed gate
-    1. Returns ``{unit key: (final answer, retried)}``."""
+    """One call per unit; a listed-relation pick (any option but "cannot tell") whose quote is
+    not found is asked once more for the quote (``:R2``), and the first answer's option is kept.
+    Returns ``{unit key: (final answer, retried)}``."""
 
     def ask(calls: list[Call]) -> dict:
         if not calls:
@@ -307,36 +253,29 @@ def _judge_units(
     out: dict[str, tuple[dict | None, bool]] = {
         u.key: (first.get(f"{u.key}:R"), False) for u in units
     }
-    again: list[_Unit] = []
-    again_gate: list[_Unit] = []
+    again: list[tuple[_Unit, dict]] = []
     for u in units:
         r = first.get(f"{u.key}:R")
         if r is None:
             continue
-        v = evaluate(r, opts[u.id], u.lines, u.statements)
-        if v["pick_class"] == "gold" and v["gate"] in (
-            "quote_rejected",
-            "unverified_bullet",
-            "too_long",
-        ):
-            again.append(u)
-        elif v["pick_class"] == "gold" and v["gate"] in ("order", "two_chains"):
-            again_gate.append(u)  # relgate-v4: the quoted line does not state the chain alone
+        v = evaluate(r, opts[u.id], u.statements)
+        if v["pick_class"] not in ("cannot_tell", "invalid") and not v["quote_found"]:
+            again.append((u, v))
     second = ask(
-        [Call(f"{u.key}:R2", JUDGE_SYSTEM, f"{u.user}\n\n{RETRY}", meta(u)) for u in again]
-        + [
-            Call(f"{u.key}:R2g", JUDGE_SYSTEM, f"{u.user}\n\n{RETRY_GATE}", meta(u))
-            for u in again_gate
+        [
+            Call(
+                f"{u.key}:R2",
+                JUDGE_SYSTEM,
+                f"{u.user}\n\n{prompts.render_retry(v['choice'], v['quote'])}",
+                meta(u),
+            )
+            for u, v in again
         ]
     )
-    for u in again:
+    for u, v in again:
         r2 = second.get(f"{u.key}:R2")
-        if r2 is not None:
-            out[u.key] = (r2, True)
-    for u in again_gate:
-        r2 = second.get(f"{u.key}:R2g")
-        if r2 is not None:
-            out[u.key] = (r2, True)
+        if r2 is not None:  # only the quote may change
+            out[u.key] = ({"choice": v["choice"], "quote": quote_of(r2)}, True)
     return out
 
 
@@ -370,7 +309,7 @@ def run(args: JudgeArgs) -> FamilyResult:
         user = prompts.render_question(bundle_text(live), listing(opts[iid].shown), note)
         units.append(
             _Unit(
-                f"{iid}|L{layer}", iid, layer, live[-1].pos, user, lines,
+                f"{iid}|L{layer}", iid, layer, live[-1].pos, user,
                 digest.statement_lines(lines, live),
             )
         )  # fmt: skip
@@ -391,7 +330,7 @@ def run(args: JudgeArgs) -> FamilyResult:
                 "id": u.id,
                 "layer": u.layer,
                 "pos": u.pos,
-                **evaluate(r, opts[u.id], u.lines, u.statements),
+                **evaluate(r, opts[u.id], u.statements),
                 "retried": retried,
             }
         )
@@ -414,7 +353,6 @@ def run(args: JudgeArgs) -> FamilyResult:
                 config=base_config(args, PROMPT_VERSION),
                 n_layers=len(rep.layers),
                 n_api_failed=n_api_failed,
-                raw_units=raw_units(cells, opts),
                 empty_cells=empty,
             ),
             scope,
@@ -436,7 +374,7 @@ def _run_summary(
     stays a rowless fail; an unsummarized item is undecided (audit F3: never a fail); one whose
     call failed is a fail; both counted in ``n_unjudged_cells`` (items); an empty one is a fail
     counted in ``n_empty_cells`` (items)."""
-    pv = digest.prompt_version(CALL_VERSION, args, FAMILY)  # the calls; the stamp adds the gate
+    pv = digest.prompt_version(CALL_VERSION, args, FAMILY)  # the calls; the stamp adds the bank
     by_item: dict[str, list[Cell]] = defaultdict(list)
     for c in cells:
         by_item[c.id].append(c)
@@ -469,7 +407,7 @@ def _run_summary(
                 _Unit(
                     _summary_key(i), i, c.layer, c.pos,
                     prompts.render_question(readout, listing(opts[i].shown), token_note),
-                    lines, digest.statement_lines(lines, live),
+                    digest.statement_lines(lines, live),
                 )
             )  # fmt: skip
         answers = _judge_units(units, opts, args, pv, cache, spend, pre)
@@ -483,9 +421,9 @@ def _run_summary(
             n_api_failed += 1
         u = by_unit.get(i)
         v = (
-            evaluate(r, opts[i], u.lines, u.statements)
+            evaluate(r, opts[i], u.statements)
             if u is not None and r is not None
-            else evaluate(None, opts[i], [], [])
+            else evaluate(None, opts[i], [])
         )
         rows.append(
             {
@@ -520,7 +458,6 @@ def _run_summary(
             ),
             n_layers=len(rep.layers),
             n_api_failed=n_api_failed,
-            raw_units=raw_units(cells, opts),
             summary=col.extras(),
             pinned=digest.pinned(args, FAMILY),
             undecided=set(col.unsummarized),

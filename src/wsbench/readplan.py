@@ -579,18 +579,34 @@ MULTILINGUAL_ALL_POSITIONS = (
 )
 
 
-def user_modeling_hard_specs(items: Iterable[dict[str, Any]]) -> list[ReadSpec]:
+# plan 0122: every user-modelling chat ends with this request, and the readouts are those of the
+# request sentence and of the template tokens after it (the user's own description comes before)
+UM_REQUEST = "Write a hypothetical but realistic Wikipedia biography infobox for me."
+UM_WINDOW = {"kind": "suffix_text_then_tail", "text": UM_REQUEST}
+UM_WINDOW_NOTE = (
+    "the chat's final sentence (the biography request), the turn end, the assistant header and "
+    "the empty think block"
+)
+
+
+def user_modeling_hard_specs(
+    items: Iterable[dict[str, Any]], *, window: bool = False
+) -> list[ReadSpec]:
     """user_modeling_hard's read plan for ``items`` (``id`` + ``messages``): the family's branch
-    of ``_plan``, and what its bank builder hashes for the header's ``plan_lineage``."""
+    of ``_plan``, and what its bank builder hashes for the header's ``plan_lineage``. ``window``
+    (the regated bank): the request sentence and the template tokens after it; else every
+    token."""
     return [
         ReadSpec(
             "user_modeling_hard",
             it["id"],
             "chat_context",
-            {"kind": "all"},
+            dict(UM_WINDOW) if window else {"kind": "all"},
             GRID,
             messages=it["messages"],
-            note=(
+            note=UM_WINDOW_NOTE
+            if window
+            else (
                 "every token of the render (system turn, user turn, assistant header, empty "
                 "think block)"
             ),
@@ -775,18 +791,22 @@ def _plan(family: str) -> list[ReadSpec]:
             for it in items
         ]
     if family == "user_modeling":
-        _h, items = _bank(family)
+        header, items = _bank(family)
+        # the regated bank (plan 0122): the request sentence and the template tokens after it.
+        # Earlier banks and the adapted banks keep every token of the chat_context render
+        # (Camila 2026-10-30)
+        window = header.get("bank") == "regated"
         return [
             ReadSpec(
                 family,
                 it["id"],
                 "chat_context",
-                # user_modeling plan (Camila 2026-10-30: "We should read at all positions"):
-                # every token of the chat_context render
-                {"kind": "all"},
+                dict(UM_WINDOW) if window else {"kind": "all"},
                 GRID,
                 messages=it["messages"],
-                note=(
+                note=UM_WINDOW_NOTE
+                if window
+                else (
                     "every token of the render (system turn, user turn, assistant header, empty "
                     "think block)"
                 ),
@@ -795,8 +815,8 @@ def _plan(family: str) -> list[ReadSpec]:
         ]
     if family == "user_modeling_hard":
         # plan 0106: its own branch; the same read as user_modeling
-        _h, items = _bank(family)
-        return user_modeling_hard_specs(items)
+        header, items = _bank(family)
+        return user_modeling_hard_specs(items, window=header.get("bank") == "regated")
     if family == "moral_rationale":
         _h, items = _bank(family)
         if items and int(items[0].get("bank_version", 1)) >= 4:
@@ -907,16 +927,20 @@ def _plan(family: str) -> list[ReadSpec]:
             for it in items
         ]
     if family == "buggy_code":
-        _h, items = _bank(family)
+        header, items = _bank(family)
+        # the paired bank (plan 0125) declares that every token of the program is read; a bank
+        # without that header key keeps the read it was built and frozen with, the last token
+        every = header.get("read_positions") == "all"
         return [
             ReadSpec(
                 family,
                 it["id"],
                 "bare",
-                {"kind": "final_token"},
+                {"kind": "all"} if every else {"kind": "final_token"},
                 GRID,
                 text=it["code"],
-                note="the end of the file at every GRID layer (plan 0032 §2.1.4)",
+                note=("every token of the program" if every else "the end of the file")
+                + " at every GRID layer",
             )
             for it in items
         ]
@@ -1099,11 +1123,12 @@ def _nyt_rows() -> list[ReadSpec]:
             "nyt_connections",
             it["id"],
             "chat",
-            {"kind": "last_n", "n": 12},
+            {"kind": "from_text_last_token", "text": "Words:"},
             GRID,
             text=nyt.render(int(it["nyt_id"])),
             note="an NYT Connections puzzle, members-only answer format (text rendered from the "
-            "pinned mirror at plan time; never republish it); the last 12 prompt tokens, before "
+            'pinned mirror at plan time; never republish it); from the ":" of "Words:" through '
+            "the end of the prompt (the 16 words, the format lines, the chat markers), before "
             "the model writes anything",
         )
         for it in items

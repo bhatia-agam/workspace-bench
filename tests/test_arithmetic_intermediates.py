@@ -1,5 +1,6 @@
-"""arithmetic_intermediates: the bank, tolerance and verification rules, the verdict with its
-permutation null, a scripted run and a dry run."""
+"""arithmetic_intermediates: the bank, the verdict (quote check, the question's own numbers
+removed, first five, every intermediate required, the luck floor), scripted native and summary
+runs, the read guards and a dry run."""
 
 import json
 import re
@@ -7,30 +8,28 @@ from pathlib import Path
 
 import pytest
 from conftest import native_args, write_sidecar
-from summary_fakes import FakeLLM as _FakeLLM
-from summary_fakes import summary_args
+from summary_fakes import FakeLLM, summary_args
 
 from wsbench import digest, readplan, reads, registry
 from wsbench.banks import load_bank
 from wsbench.cli import main
+from wsbench.digest import Line
 from wsbench.evals.computational.arithmetic_intermediates import judge
 from wsbench.evals.computational.arithmetic_intermediates import prompts as arith_prompts
 from wsbench.evals.computational.arithmetic_intermediates.prompts import (
     PROMPT_VERSION,
-    PROMPT_VERSION_BATCH,
     SYSTEM,
-    SYSTEM_BATCH,
+    USER,
 )
 from wsbench.judge_config import JudgeConfig, resolve
-from wsbench.readouts import Cell, bulleted
 from wsbench.results import read_results
 
 REPO = Path(__file__).resolve().parents[1]
-BANK = REPO / "evals/computational/arithmetic_intermediates/items_v2.json"
+BANK = REPO / "evals/computational/arithmetic_intermediates/items_gated.json"
 EXAMPLE = REPO / "examples/readouts/arithmetic_intermediates.jsonl"
 KEPT = {
-    "absval", "addmul", "floordiv", "fracadd", "fraccomp", "fracint", "fracsmall",
-    "muladd", "mulmid", "sign", "signpair", "subsub", "subsubx",
+    "absval", "addmul", "floordiv", "fracadd", "fraccomp", "fracint",
+    "muladd", "mulmid", "sign", "signpair", "subsub",
 }  # fmt: skip
 
 
@@ -48,458 +47,152 @@ def test_bank():
     # plan 0083: the frac variant is gone from the bank and its header
     assert "frac" in header["removed_variants"] and "frac" in header["removed_variant_notes"]
     assert not any(it["variant"] == "frac" for it in items)
-    names = {it["name"] for it in items}
     for it in items:
-        v = header["variants"][it["variant"]]
-        assert it["tolerance"] == v["tolerance"] and it["cell"] == v["cell"]
+        assert it["cell"] == header["variants"][it["variant"]]["cell"]
         assert it["cell"]["layer"] in (56, 60) and it["cell"]["pos"] in (-7, -8)
-        assert it["intermediates"] and float(it["intermediates"][0]) == float(
-            it["intermediates"][0]
-        )
-        assert it["null_set"] and all(n in names for n in it["null_set"])
-        assert all(n != it["name"] for n in it["null_set"])
+        # no hidden intermediate is a number the question gives, or a lens habit number
+        gold = judge.intermediates(it)
+        assert gold and not set(gold) & set(judge.given(it))
+        assert not set(gold) & set(header["habit_numbers"]["numbers"])
+        assert all(g == int(g) for g in gold)  # exact match is meaningful: integers only
+        assert len(gold) == (2 if it["variant"] in ("fracint", "mulmid") else 1)
+        # one model gate for every question, its numbers stored
+        g = it["gate"]
+        assert g["greedy_ok"] and g["sampled"] == 10 and g["sampled_correct"] >= 8
+        assert g["wrote_intermediate"] is False
     assert sum(v["n_items"] for v in header["variants"].values()) == 480
+    assert header["bank_version"] == 3 and header["v2_questions"]["kept"] == 341
+    assert len({it["expr"] for it in items}) == 480
+    # plan 0139: two variants dropped, their slots spread over eight others
+    assert {"fracsmall", "subsubx"} <= set(header["removed_variants"])
+    assert {v: s["n_items"] for v, s in header["variants"].items()} == {
+        "absval": 25, "addmul": 53, "floordiv": 21, "fracadd": 63, "fraccomp": 53, "fracint": 41,
+        "muladd": 45, "mulmid": 42, "sign": 35, "signpair": 33, "subsub": 69,
+    }  # fmt: skip
 
 
-def test_tolerance_and_quantities():
-    assert judge.tolerance_ok(-51.0, -51.0, "exact") and not judge.tolerance_ok(
-        51.0, -51.0, "exact"
-    )
-    assert judge.tolerance_ok(74.0, 73.0, "rel2pct") and not judge.tolerance_ok(
-        75.0, 73.0, "rel2pct"
-    )
-    assert judge.quantities("- 2. The total is 4,816 and -51.\n- 17,000") == [
-        4816.0,
-        -51.0,
-        17000.0,
-    ]
-    assert judge.quantities("Step 3: 0.777778 \u2248 \uff17.\uff15") == [0.777778, 7.5]
-    assert judge.quantities("29.") == [29.0]  # a bare number on its own line is a value
-    assert judge.quantities("-51. Then times 14") == [-51.0, 14.0]  # a negative is not a bullet
-    assert judge.quantities("- 2. The answer is 9") == [9.0]  # a bulleted list marker is
-    assert judge.quantities("\u221251 and \u2212 3") == [-51.0, 3.0]  # the real minus sign
+def test_verdict_removes_the_banks_habit_numbers():
+    """Habit numbers (the bank header's list) are taken out of the judge's list like the
+    question's own numbers, so they never fill one of the five places."""
+    listed = _res(*[(n, str(n)) for n in (9, 8, 7, 6, 5)], (-51, "322 = -51"))
+    plain = _verdict(listed)
+    assert plain["picks"] == [9.0, 8.0, 7.0, 6.0, 5.0] and not plain["hit"]
+    v = judge.verdict(listed, [Line(TEXT)], ITEM, OTHER, habit=[8.0, 7.0, 5.0])
+    assert v["picks"] == [9.0, 6.0, -51.0] and v["hit"] and v["n_habit_removed"] == 3
+    assert v["kept"] == plain["kept"]  # the quote check is untouched
+    header, _items = load_bank(BANK)
+    assert header["habit_numbers"]["numbers"] == [
+        2, 4, 5, 7, 8, 10, 12, 14, 15, 20, 25, 40, 42, 120, 144,
+    ]  # fmt: skip
 
 
-def test_verified_and_verdict():
-    text = "- 271 - 322 = -51, then times 14\n- 结果是 负五十一"
-    assert judge.verified(-51.0, text, "") and not judge.verified(-52.0, text, "")
-    # a CJK-numeral quote vouches for the top value it writes (plan 0036 C6: "yields the named
-    # value"), never for a different one
-    assert judge.verified(-51.0, "结果是 负五十一", "负五十一")
-    assert not judge.verified(-52.0, text, "负五十一") and not judge.verified(
-        51.0, text, "负五十一"
-    )
-    assert not judge.verified(-51.0, "结果是 负五十一", "负五十一", top=False)  # only the top value
-    assert not judge.verified(-52.0, text, "-52")  # a bare-number quote does not
-    assert not judge.verified(-52.0, text, "4,816") and not judge.verified(
-        999.0, text, "then times"
-    )
-    assert not judge.verified(-52.0, text, "not here 五")  # must be verbatim
-    nulls = [-40.0, -60.0, 12.0]
-    v = judge.verdict(
-        {"values": [-51, 14], "basis": "arithmetic", "quote": "-51"}, -51.0, "exact", nulls, text
-    )
-    assert (
-        v["kind"] == "hit"
-        and v["hit"]
-        and v["top1_hit"]
-        and v["cross"] == 0.0
-        and v["kept"] == [-51.0, 14.0]
-    )
-    v = judge.verdict(
-        {"values": [-40, -51], "basis": "numeral_bag", "quote": ""},
-        -51.0,
-        "exact",
-        nulls,
-        "-40 and -51",
-    )
-    assert v["hit"] and not v["top1_hit"] and v["cross"] == pytest.approx(1 / 3)
-    v = judge.verdict(
-        {"values": [99], "basis": "stated_result", "quote": "ninety-nine"},
-        -51.0,
-        "exact",
-        nulls,
-        text,
-    )
-    assert v["kind"] == "unverified" and not v["hit"]
-    v = judge.verdict(
-        {"values": [14], "basis": "stated_result", "quote": "14"}, -51.0, "exact", nulls, text
-    )
-    assert v["kind"] == "other" and v["cross"] == 0.0
-    assert (
-        judge.verdict({"values": [], "basis": "none", "quote": ""}, -51.0, "exact", nulls, text)[
-            "kind"
-        ]
-        == "none"
-    )
-    assert judge.verdict(
-        {"values": [True, 1, 2, 3, 4], "basis": "none", "quote": ""}, 1.0, "exact", [], "1 2 3 4"
-    )["values"] == [1.0, 2.0, 3.0]
-    assert judge.verdict(None, -51.0, "exact", nulls, text)["judged"] is False
-    # relative tolerance: 4.30 counts for a 4.333 intermediate at 2%
-    v = judge.verdict(
-        {"values": [4.303030303030303], "basis": "arithmetic", "quote": ""},
-        4.333333,
-        "rel2pct",
-        [],
-        "142/33 = 4.303030303030303",
-    )
-    assert v["hit"]
+# ---------------------------------------------------------------- the verdict
+
+ITEM = {
+    "name": "sign-x",
+    "variant": "sign",
+    "operands": ["271", "322", "14"],
+    "answer": "-714",
+    "intermediates": ["-51"],
+}
+OTHER = {"name": "sign-y", "variant": "sign", "intermediates": ["-68"]}
+TEXT = "271 - 322 = -51, then times 14 gives -714 ⁞ also -68 and 9, 8, 7, 6, 5 are results"
 
 
-def test_scripted_run(tmp_path, monkeypatch):
+def _res(*pairs):
+    return {"results": [{"number": n, "quote": q} for n, q in pairs]}
+
+
+def _verdict(res, item=ITEM, partner=OTHER, text=TEXT):
+    return judge.verdict(res, [Line(text)], item, partner)
+
+
+def test_verdict_keeps_a_number_only_when_its_quote_is_found():
+    v = _verdict(_res((-51, "322 = -51"), (99, "is 99"), (-68, "also -68")))
+    assert [e["quote_found"] for e in v["listed"]] == [True, False, True]
+    assert v["kept"] == [-51.0, -68.0] and v["n_quote_dropped"] == 1
+    assert v["hit"] and v["kind"] == "hit" and v["top1_hit"] and v["luck"] is True
+    # the right number with a quote that is not in the readouts does not count
+    v = _verdict(_res((-51, "the result is -51")))
+    assert not v["hit"] and v["kept"] == [] and v["kind"] == "none"
+    # an empty quote never verifies; a quote must lie inside ONE line
+    assert not _verdict(_res((-51, "")))["hit"]
+    two = [Line("322 ="), Line("-51")]
+    assert not judge.verdict(_res((-51, "322 = -51")), two, ITEM, OTHER)["hit"]
+
+
+def test_verdict_removes_the_questions_own_numbers_then_reads_five():
+    # the answer and an operand are listed first: they are removed, so -51 is the first pick
+    v = _verdict(_res((-714, "gives -714"), (14, "times 14"), (-51, "322 = -51")))
+    assert v["kept"] == [-714.0, 14.0, -51.0] and v["picks"] == [-51.0]
+    assert v["hit"] and v["top1_hit"] and v["top3_hit"]
+    # sixth after the removal: outside the five
+    six = _res(*[(n, str(n)) for n in (9, 8, 7, 6, 5)], (-51, "322 = -51"))
+    v = _verdict(six)
+    assert v["picks"] == [9.0, 8.0, 7.0, 6.0, 5.0] and not v["hit"] and v["kind"] == "other"
+    # third: inside the five and the three, not the first
+    v = _verdict(_res((9, "9"), (8, "8"), (-51, "322 = -51")))
+    assert v["hit"] and v["top3_hit"] and not v["top1_hit"]
+    # a repeated number takes one place; the list is cut at ten before anything else
+    v = _verdict(_res((9, "9"), (9, "9"), (-51, "322 = -51")))
+    assert v["picks"] == [9.0, -51.0]
+    many = _res(*[(-714, "gives -714")] * 10, (-51, "322 = -51"))
+    assert len(_verdict(many)["listed"]) == arith_prompts.MAX_LISTED and not _verdict(many)["hit"]
+    # exact match only: sign and magnitude
+    assert not _verdict(_res((51, "51")))["hit"] and not _verdict(_res((-50, "5")))["hit"]
+
+
+def test_verdict_requires_every_intermediate():
+    item = {**ITEM, "operands": ["11", "9", "15", "4"], "answer": "159", "intermediates": [99, 60]}
+    text = "11 * 9 = 99 and 15 * 4 = 60"
+    both = _verdict(_res((99, "= 99"), (60, "= 60")), item, text=text)
+    assert both["hit"] and both["either_hit"] and both["first_hit"]
+    assert not both["top1_hit"]  # one place cannot hold two numbers
+    one = _verdict(_res((60, "= 60")), item, text=text)
+    assert not one["hit"] and one["either_hit"] and not one["first_hit"]
+    # the luck floor takes the partner's intermediates under the same rule
+    partner = {"name": "p", "intermediates": [99, 7]}
+    assert both["luck"] is False
+    assert _verdict(_res((99, "= 99"), (60, "= 60")), item, partner, text)["luck"] is False
+    assert _verdict(_res((99, "= 99")), item, {"name": "p", "intermediates": [99]}, text)["luck"]
+
+
+def test_verdict_states_and_malformed_answers():
+    assert judge.verdict(None, [], ITEM, OTHER) == {"judged": False, "kind": "unavailable"}
+    assert _verdict({"results": []})["kind"] == "none"
+    assert _verdict({})["kind"] == "none"
+    junk = {"results": [{"number": True, "quote": "9"}, "x", {"quote": "9"}, {"number": 9}]}
+    v = _verdict(junk)
+    assert v["listed"] == [{"number": 9.0, "quote": "", "quote_found": False}]
+    v = _verdict(_res((9, "9")), partner=None)
+    assert v["luck"] is None and v["luck_id"] is None
+
+
+def test_luck_partners_are_fixed_and_inside_the_variant():
     _h, items = load_bank(BANK)
-    by_id = {it["id"]: it for it in items}
-    ids = sorted({json.loads(x)["id"] for x in EXAMPLE.read_text().splitlines() if x.strip()})
-    assert len(ids) == 4
-    pick = {by_id[i]["variant"]: i for i in ids}
-    a, b, c, d = pick["sign"], pick["addmul"], pick["fracadd"], pick["subsub"]
-
-    def fake_run_calls(calls, **kw):
-        out = {}
-        for call in calls:
-            i = call.meta["item"]
-            target = float(by_id[i]["intermediates"][0])
-            if i == a:  # names the intermediate
-                out[call.key] = {
-                    "states_value": True,
-                    "values": [target],
-                    "basis": "arithmetic",
-                    "quote": "",
-                }
-            elif i == b:  # names a null item's intermediate (a cross hit, not a hit)
-                other = float(by_id[by_id[i]["null_set"][0]]["intermediates"][0])
-                out[call.key] = {
-                    "states_value": True,
-                    "values": [other],
-                    "basis": "stated_result",
-                    "quote": "",
-                }
-            elif i == c:
-                out[call.key] = None
-            else:
-                out[call.key] = {"states_value": False, "values": [], "basis": "none", "quote": ""}
-        return out
-
-    # item b's readout writes a null item's intermediate, so the value verifies and crosses
-    other = by_id[by_id[b]["null_set"][0]]["intermediates"][0]
-    rows = [json.loads(x) for x in EXAMPLE.read_text().splitlines() if x.strip()]
-    for row in rows:
-        if row["id"] == a:  # the real rows do not write -51; a scripted hit must verify
-            row["samples"] = [f"- 271 - 322 = {by_id[a]['intermediates'][0]}, then times 14"]
-        if row["id"] == b:
-            row["samples"] = [f"- the sum comes to {other}"]
-    path = tmp_path / "r.jsonl"
-    path.write_text("".join(json.dumps(x) + "\n" for x in rows))
-    monkeypatch.setattr(judge, "run_calls", fake_run_calls)
-    args = native_args(
-        readouts=path,
-        out=tmp_path / "out",
-        judge=resolve(JudgeConfig(prompt_version=PROMPT_VERSION)),
-        layers=None,
-        items=ids,
-        limit=0,
-        allow_missing=False,
-        concurrency=1,
-        rpm=1.0,
-        dry_run=False,
-    )
-    r = judge.run(args)
-    rows = {row["id"]: row for row in r.rows}
-    assert rows[a]["pass"] is True and rows[a]["kind"] == "hit" and rows[a]["cross"] == 0.0
-    assert rows[b]["pass"] is False and rows[b]["kind"] == "other" and rows[b]["cross"] > 0
-    assert rows[c]["pass"] is None and rows[d]["pass"] is False
-    assert r.value == pytest.approx(1 / 3) and r.extras["n_items_decided"] == 3
-    assert r.extras["cross"] > 0 and r.extras["net"] < r.value
-    assert r.counts["n_unjudged_cells"] == 1 and r.counts["n_missing_cells"] == 0
-    assert set(r.extras["per_variant"]) <= KEPT and r.extras["per_role"]
+    by = {it["name"]: it for it in items}
+    partner = judge.luck_partners(items)
+    assert partner == judge.luck_partners(list(reversed(items))) and set(partner) == set(by)
+    for i, j in partner.items():
+        assert i != j and by[i]["variant"] == by[j]["variant"]
+        assert set(judge.intermediates(by[i])) != set(judge.intermediates(by[j]))
+    lone = [{"name": "a", "variant": "v", "intermediates": ["1"]}]
+    assert judge.luck_partners(lone) == {}
 
 
-def test_rows_off_the_frozen_cell_are_ignored_and_missing_is_fatal(tmp_path, monkeypatch):
-    monkeypatch.setattr(judge, "run_calls", lambda calls, **kw: {})
-    _h, items = load_bank(BANK)
-    it = items[0]
-    rows = [
-        {
-            "id": it["id"],
-            "layer": it["cell"]["layer"],
-            "pos": it["cell"]["pos"] + 1,
-            "samples": ["x"],
-        },
-        {"id": it["id"], "layer": 20, "pos": it["cell"]["pos"], "samples": ["x"]},
-    ]
-    path = tmp_path / "r.jsonl"
-    path.write_text("".join(json.dumps(x) + "\n" for x in rows))
-    base = {
-        "readouts": path,
-        "out": tmp_path / "out",
-        "judge": resolve(JudgeConfig(prompt_version=PROMPT_VERSION)),
-        "layers": None,
-        "items": [it["id"]],
-        "limit": 0,
-        "allow_missing": False,
-        "concurrency": 1,
-        "rpm": 1.0,
-        "dry_run": False,
-    }
-    with pytest.raises(SystemExit) as e:
-        judge.run(native_args(**base))
-    assert e.value.code == 2
-    r = judge.run(native_args(**{**base, "allow_missing": True}))
-    assert r.counts["n_missing_cells"] == 1 and r.extras["n_rows_off_cell"] == 2
-    with pytest.raises(SystemExit):
-        judge.run(native_args(**{**base, "layers": [56, 60]}))
+def test_token_line_quote():
+    """A token list is one line; a quote is one of its tokens (or several joined by " | ")."""
+    ln = Line("十八 | eighteen | 第十八", ("十八", "eighteen", "第十八"))
+    item = {**ITEM, "intermediates": ["18"]}
+    assert judge.verdict(_res((18, "eighteen")), [ln], item, None)["hit"]
+    assert judge.verdict(_res((18, "十八 | eighteen")), [ln], item, None)["hit"]
+    assert not judge.verdict(_res((18, "eight")), [ln], item, None)["hit"]
 
 
-def test_registered_readme_and_dry_run(tmp_path, capsys, monkeypatch):
-    from wsbench.evals.computational.arithmetic_intermediates import SPEC
+# ---------------------------------------------------------------- runs
 
-    assert SPEC.group == "computational" and SPEC.judge.prompt_version == PROMPT_VERSION
-    readme = (REPO / "evals/computational/arithmetic_intermediates/README.md").read_text(
-        encoding="utf-8"
-    )
-    assert SYSTEM in readme and SYSTEM_BATCH in readme and PROMPT_VERSION_BATCH in readme
-    monkeypatch.delenv("WSBENCH_JUDGE_MODEL", raising=False)
-    out = tmp_path / "out"
-    argv = [
-        "judge",
-        "opts=aggregate=native",
-        f"family={SPEC.name}",
-        f"readouts={EXAMPLE}",
-        f"out={out}",
-        "dry_run=True",
-    ]
-    assert main(argv) == 0
-    r = read_results(out)
-    assert r.value is None and r.extras["n_items_without_readouts"] == 476
-    assert "Readout:" in capsys.readouterr().out
-
-
-_ENTRY = re.compile(r"^\[(\d+)\] pos=(-?\d+): ", re.M)
-
-
-def batch_entries_of(user: str) -> list[tuple[int, int, str]]:
-    """(k, pos, text) of every entry in a batched user message, as the test judge reads it."""
-    heads = list(_ENTRY.finditer(user))
-    tail = user.rindex("\n\nFor each entry")
-    out = []
-    for n, m in enumerate(heads):
-        stop = heads[n + 1].start() if n + 1 < len(heads) else tail
-        out.append((int(m.group(1)), int(m.group(2)), user[m.end() : stop].strip()))
-    return out
-
-
-def test_all_cells_mode_uses_every_row_and_reports_bands(tmp_path, monkeypatch):
-    """``opts=cells=all``: every (layer, pos) row is a cell, ONE call per (item, layer) lists
-    them as numbered entries, an item passes on any cell, and the accuracy bands are computed
-    over the same kept values."""
-    _h, items = load_bank(BANK)
-    it = next(x for x in items if x["tolerance"] == "exact")
-    target = float(it["intermediates"][0])
-    off = target * 1.03  # inside 5%, outside exact
-    rows = [
-        {"id": it["id"], "layer": 20, "pos": 0, "token": "a", "samples": ["nothing here"]},
-        {"id": it["id"], "layer": 20, "pos": 1, "token": "\n", "samples": [f"maybe {off:g}"]},
-        {"id": it["id"], "layer": 60, "pos": 1, "samples": [f"the value is {target:g}"]},
-    ]
-    seen: list[dict] = []
-
-    def fake_run_calls(calls, **kw):
-        seen.append(kw)
-        out = {}
-        for c in calls:
-            entries = batch_entries_of(c.user)
-            assert [k for k, _p, _t in entries] == list(range(1, len(entries) + 1))
-            assert [p for _k, p, _t in entries] == c.meta["positions"]
-            reply = []
-            for k, _pos, text in entries:
-                if f"{target:g}" in text:
-                    reply.append({"k": k, "values": [target], "quote": f"{target:g}", "basis": "t"})
-                elif f"{off:g}" in text:
-                    reply.append({"k": k, "values": [off], "quote": f"{off:g}", "basis": "t"})
-                else:
-                    reply.append({"k": k, "values": [], "quote": "", "basis": "none"})
-            out[c.key] = {"entries": reply}
-        return out
-
-    monkeypatch.setattr(judge, "run_calls", fake_run_calls)
-    path = tmp_path / "r.jsonl"
-    path.write_text("".join(json.dumps(x) + "\n" for x in rows))
-    args = native_args(
-        readouts=path,
-        out=tmp_path / "out",
-        judge=resolve(JudgeConfig(prompt_version=PROMPT_VERSION)),
-        layers=None,
-        items=[it["id"]],
-        limit=0,
-        allow_missing=False,
-        concurrency=1,
-        rpm=1.0,
-        dry_run=False,
-        extra={"cells": "all"},
-    )
-    r = judge.run(args)
-    row = r.rows[0]
-    assert row["n_cells"] == 3 and row["pass"] is True and row["hits_at"] == [(60, 1)]
-    assert row["bands"] == {"exact": True, "rel5pct": True}
-    assert r.extras["n_rows_off_cell"] == 0 and r.extras["n_calls"] == 2  # (item, layer) pairs
-    assert r.extras["n_calls_failed"] == 0 and r.counts["n_unjudged_cells"] == 0
-    assert r.extras["cell_hit_rate"] == pytest.approx(1 / 3)
-    assert r.extras["per_layer_hit_rate"] == {"20": 0.0, "60": 1.0}
-    assert r.config["cells"] == "all" and r.config["layers_judged"] == [20, 60]
-    assert r.config["prompt_version"] == PROMPT_VERSION_BATCH
-    # final r1: calls keep the batched call version; the stamp adds the rule version
-    from wsbench.evals.computational.arithmetic_intermediates.prompts import CALL_VERSION_BATCH
-
-    assert seen[0]["prompt_version"] == CALL_VERSION_BATCH and seen[0]["validate"] is not None
-    # without the exact cell, only the 5% band is reached
-    path.write_text("".join(json.dumps(x) + "\n" for x in rows[:2]))
-    r2 = judge.run(native_args(**{**args.__dict__, "out": tmp_path / "out2"}))
-    assert r2.rows[0]["pass"] is False and r2.extras["n_calls"] == 1
-    assert r2.rows[0]["bands"] == {"exact": False, "rel5pct": True}
-    assert r2.extras["bands"]["rel5pct"] == 1.0 and r2.extras["bands"]["exact"] == 0.0
-
-
-def test_batched_replies_are_read_per_entry(tmp_path, monkeypatch):
-    """A batched reply is mapped back to cells by ``k``: the first well-formed entry per k
-    wins, malformed and missing entries leave their cells unjudged, a failed call leaves every
-    cell of its (item, layer) unjudged, a reply without any usable entry is invalid."""
-    good = {"k": 2, "values": [1.0], "basis": "t", "quote": ""}
-    res = {
-        "entries": [
-            good,
-            {"k": 2, "values": [2.0]},  # duplicate k: ignored
-            {"k": "x", "values": []},  # non-integer k
-            {"k": 5, "values": []},  # out of range
-            {"k": 1.0, "values": [3.0]},  # an integral float is fine
-            {"k": 3, "values": "no"},  # values not a list
-            {"k": True, "values": []},
-        ]
-    }
-    parsed = judge.batch_entries(res, 4)
-    assert set(parsed) == {1, 2} and parsed[2] is good and parsed[1]["values"] == [3.0]
-    assert judge.batch_entries(None, 3) == {} and judge.batch_entries({"entries": "x"}, 3) == {}
-    call = judge.Call(key="k", system="", user="", meta={"n_entries": 4})
-    assert judge.valid_batch(call, res) and not judge.valid_batch(call, {"entries": []})
-
-    _h, items = load_bank(BANK)
-    it = next(x for x in items if x["tolerance"] == "exact")
-    target = float(it["intermediates"][0])
-    rows = [
-        {"id": it["id"], "layer": 56, "pos": -3, "samples": [f"it comes to {target + 1:g}"]},
-        {"id": it["id"], "layer": 56, "pos": -2, "samples": [f"so {target:g}"]},
-        {"id": it["id"], "layer": 56, "pos": -1, "samples": ["nothing"]},
-        {"id": it["id"], "layer": 60, "pos": -1, "samples": ["nothing"]},
-    ]
-    path = tmp_path / "r.jsonl"
-    path.write_text("".join(json.dumps(x) + "\n" for x in rows))
-    base = {
-        "readouts": path,
-        "out": tmp_path / "out",
-        "judge": resolve(JudgeConfig(prompt_version=PROMPT_VERSION)),
-        "layers": None,
-        "items": [it["id"]],
-        "limit": 0,
-        "allow_missing": False,
-        "concurrency": 1,
-        "rpm": 1.0,
-        "dry_run": False,
-        "extra": {"cells": "all"},
-    }
-    # the layer-56 reply skips entry 2 (the hit), the layer-60 call fails
-    monkeypatch.setattr(
-        judge,
-        "run_calls",
-        lambda calls, **kw: {
-            c.key: (
-                None
-                if c.meta["layer"] == 60
-                else {
-                    "entries": [
-                        {"k": 1, "values": [target + 1], "basis": "t", "quote": ""},
-                        {"k": 3, "values": [], "basis": "none", "quote": ""},
-                    ]
-                }
-            )
-            for c in calls
-        },
-    )
-    r = judge.run(native_args(**base))
-    row = r.rows[0]
-    assert row["pass"] is None and row["n_cells"] == 4 and row["n_unjudged"] == 2
-    assert r.counts["n_unjudged_cells"] == 2 and r.extras["n_calls_failed"] == 1
-    assert r.extras["n_calls"] == 2 and r.complete is False
-    assert row["unjudged_at"] == [(56, -2), (60, -1)]
-    # a hit in one entry decides the item even with unjudged cells beside it
-    monkeypatch.setattr(
-        judge,
-        "run_calls",
-        lambda calls, **kw: {
-            c.key: {
-                "entries": [
-                    {"k": 2, "values": [target], "basis": "t", "quote": ""},
-                ]
-            }
-            if c.meta["layer"] == 56
-            else None
-            for c in calls
-        },
-    )
-    r = judge.run(native_args(**{**base, "out": tmp_path / "out2"}))
-    assert r.rows[0]["pass"] is True and r.rows[0]["hits_at"] == [(56, -2)]
-    assert r.rows[0]["n_unjudged"] == 3 and r.value == 1.0
-
-
-def test_example_file_carries_the_every_position_regime(tmp_path, monkeypatch):
-    """Since 2026-09-23 the readouts of record hold every position at layers 56/60, judged
-    ``opts=cells=all``: the toy file shows several positions of both layers per item, each item's
-    frozen cell among them, ``pos`` a negative offset from the end of the render."""
-    header, items = load_bank(BANK)
-    assert "every position" in header["read"] and "cells=all" in header["read"]
-    by_id = {it["id"]: it for it in items}
-    rows = [json.loads(x) for x in EXAMPLE.read_text(encoding="utf-8").splitlines() if x.strip()]
-    assert {r["layer"] for r in rows} == {56, 60} and all(r["pos"] < 0 for r in rows)
-    for i in {r["id"] for r in rows}:
-        cells = {(r["layer"], r["pos"]) for r in rows if r["id"] == i}
-        assert len(cells) >= 3 and len({p for _l, p in cells}) >= 2
-        assert (by_id[i]["cell"]["layer"], by_id[i]["cell"]["pos"]) in cells
-    assert any(not r["samples"] for r in rows)  # one real empty cell: a negative, not a gap
-    monkeypatch.delenv("WSBENCH_JUDGE_MODEL", raising=False)
-    out = tmp_path / "out"
-    argv = [
-        "judge",
-        "family=arithmetic_intermediates",
-        f"readouts={EXAMPLE}",
-        f"out={out}",
-        "dry_run=True",
-        "opts=cells=all,aggregate=native",
-    ]
-    assert main(argv) == 0
-    r = read_results(out)
-    assert r.config["cells"] == "all" and r.config["layers_judged"] == [56, 60]
-    # a dry run reports the 592 items without readouts as missing rather than failing
-    assert r.counts["n_expected_cells"] - r.counts["n_missing_cells"] == len(rows)
-    assert r.counts["n_empty_cells"] == 1
-    assert r.extras["n_rows_off_cell"] == 0
-
-
-# ---------------------------------------------------------------- plan 0036 (campaign fixes)
-
-
-GOLD_ID = "floordiv-205"  # floor(a / b) + c, intermediate 135, exact
-GOLD = 135.0
+GOLD_ID = "floordiv-205"  # floor(948 / 7) + 314: intermediate 135, answer 449
 SPAN = list(range(-34, 0))  # the shortest render's every position (min_full_positions)
-REAL_RUN_CALLS = judge.run_calls
-
-
-class FakeLLM(_FakeLLM):
-    """summary_fakes.FakeLLM, with the real ``judge.run_calls`` restored first (a native run in
-    the same test may have replaced it)."""
-
-    @classmethod
-    def install(cls, monkeypatch, judge_fn, digest=None):
-        monkeypatch.setattr(judge, "run_calls", REAL_RUN_CALLS)
-        return super().install(monkeypatch, judge_fn, digest)
 
 
 def _write_rows(path: Path, rows: list[dict]) -> Path:
@@ -516,13 +209,6 @@ def _grid_rows(
         for L in layers
         for p in positions
     ]
-
-
-def _l56_rows(samples: list[str]) -> list[dict]:
-    """The full L56 span of ``GOLD_ID``: ``samples`` at the final position, filler elsewhere."""
-    rows = _grid_rows([GOLD_ID], layers=[56])
-    rows[-1]["samples"] = samples
-    return rows
 
 
 def _nargs(path: Path, out: Path, **kw) -> object:
@@ -543,275 +229,297 @@ def _nargs(path: Path, out: Path, **kw) -> object:
     )
 
 
-def _capture(monkeypatch, reply=None) -> list:
+def _capture(monkeypatch, reply=lambda call: {"results": []}) -> list:
     """Monkeypatch judge.run_calls; record every Call; answer with ``reply(call)``."""
     seen: list = []
 
     def fake(calls, **kw):
         seen.extend(calls)
-        out = {}
-        for c in calls:
-            if reply is not None:
-                out[c.key] = reply(c)
-            elif "n_entries" in c.meta:
-                out[c.key] = {
-                    "entries": [
-                        {"k": k, "values": [], "basis": "none", "quote": ""}
-                        for k in range(1, c.meta["n_entries"] + 1)
-                    ]
-                }
-            else:
-                out[c.key] = {"states_value": False, "values": [], "basis": "none", "quote": ""}
-        return out
+        return {c.key: reply(c) for c in calls}
 
     monkeypatch.setattr(judge, "run_calls", fake)
     return seen
 
 
-def _keyed(want: str):
-    """A numbers digest naming ``want`` from every bundle line that writes it as a whole number
-    (and, so the digest is never empty, the first numeral of the first line otherwise)."""
-
-    def dig(user: str) -> dict:
-        lines = [x[2:] for x in user.splitlines() if x.startswith("- ")]
-        items = [
-            {"statement": "s", "key": want, "where": "", "evidence": ln}
-            for ln in lines
-            if re.search(rf"(?<![\d.]){re.escape(want)}(?![\d])", ln)
-        ][:5]
-        if not items:
-            for ln in lines:
-                m = re.search(r"\d+", ln)
-                if m:
-                    items = [{"statement": "s", "key": m.group(0), "where": "", "evidence": ln}]
-                    break
-        return {"items": items, "rare": []}
-
-    return dig
+def _one_number_digest(user: str) -> dict:
+    """A fake numbers digest: the first numeral of each of the first five bundle lines."""
+    items = []
+    for ln in (x[2:] for x in user.splitlines() if x.startswith("- ")):
+        m = re.search(r"\d+", ln)
+        if m and len(items) < 5:
+            items.append({"statement": "s", "key": m.group(0), "where": "", "evidence": ln})
+    return {"items": items, "rare": []}
 
 
-def _value_judge(values, quote="", monkeypatch=None):
-    def j(system, user, schema):
-        return {"states_value": bool(values), "values": values, "basis": "t", "quote": quote}
+def test_scripted_native_run(tmp_path, monkeypatch):
+    _h, items = load_bank(BANK)
+    by_id = {it["id"]: it for it in items}
+    rows = [json.loads(x) for x in EXAMPLE.read_text().splitlines() if x.strip()]
+    ids = sorted({r["id"] for r in rows})
+    pick = {by_id[i]["variant"]: i for i in ids}
+    a, b, c, d = pick["sign"], pick["addmul"], pick["fracadd"], pick["subsub"]
+    partner = judge.luck_partners([by_id[i] for i in ids])
+    assert partner == {}  # four variants, one question each: no luck partner in this scope
+    gold = by_id[a]["intermediates"][0]
+    for row in rows:
+        if row["id"] == a:  # the real rows do not write the intermediate
+            row["samples"] = [f"first we get {gold}, then times 14"]
+        if row["id"] == b:
+            row["samples"] = ["the sum comes to 9"]
+    path = _write_rows(tmp_path / "r.jsonl", rows)
 
-    return j
+    def reply(call):
+        i = call.meta["item"]
+        if i == a:
+            return _res((float(gold), f"we get {gold}"))
+        if i == b:  # a number that is not the intermediate
+            return _res((9, "comes to 9"))
+        return None if i == c else {"results": []}
+
+    seen = _capture(monkeypatch, reply)
+    r = judge.run(_nargs(path, tmp_path / "out", items=ids))
+    rows_by = {row["id"]: row for row in r.rows}
+    assert len(seen) == 4 and all(call.system == SYSTEM for call in seen)
+    assert rows_by[a]["pass"] is True and rows_by[a]["kind"] == "hit"
+    assert rows_by[a]["picks"] == [float(gold)] and rows_by[a]["layer"] == by_id[a]["cell"]["layer"]
+    assert rows_by[b]["pass"] is False and rows_by[b]["kind"] == "other"
+    assert rows_by[c]["pass"] is None and rows_by[d]["pass"] is False
+    assert r.value == pytest.approx(1 / 3) and r.extras["n_items_decided"] == 3
+    assert r.extras["top1"] == pytest.approx(1 / 3) and r.extras["luck"] is None
+    assert r.counts["n_unjudged_cells"] == 1 and r.counts["n_missing_cells"] == 0
+    assert set(r.extras["per_variant"]) <= KEPT and r.extras["per_role"]
+    assert PROMPT_VERSION == "arith-results-2026-11-28+no-habit+gated-bank"
+    assert r.config["prompt_version"] == PROMPT_VERSION
+    assert r.config["cells"] == "frozen"
 
 
-def _batch_hit(values, quote=""):
-    """A batched reply naming ``values`` for every entry."""
-
-    def reply(c):
-        return {
-            "entries": [
-                {"k": k, "values": values, "basis": "t", "quote": quote}
-                for k in range(1, c.meta["n_entries"] + 1)
-            ]
-        }
-
-    return reply
-
-
-# C1: no token labels ------------------------------------------------------------------
-
-
-def test_batched_user_has_no_token_labels(tmp_path, monkeypatch):
-    toks = ["Compute", "271", " -", "322"]
+def test_rows_off_the_frozen_cell_are_ignored_and_missing_is_fatal(tmp_path, monkeypatch):
+    _capture(monkeypatch)
+    _h, items = load_bank(BANK)
+    it = items[0]
     rows = [
-        {"id": GOLD_ID, "layer": 56, "pos": p, "token": t, "samples": [f"readout {k}"]}
-        for k, (p, t) in enumerate(zip([-4, -3, -2, -1], toks, strict=True))
+        {
+            "id": it["id"],
+            "layer": it["cell"]["layer"],
+            "pos": it["cell"]["pos"] + 1,
+            "samples": ["x"],
+        },
+        {"id": it["id"], "layer": 20, "pos": it["cell"]["pos"], "samples": ["x"]},
     ]
     path = _write_rows(tmp_path / "r.jsonl", rows)
-    seen = _capture(monkeypatch)
-    judge.run(_nargs(path, tmp_path / "o", extra={"cells": "all"}))
-    assert len(seen) == 1
+    with pytest.raises(SystemExit) as e:
+        judge.run(_nargs(path, tmp_path / "out", items=[it["id"]]))
+    assert e.value.code == 2
+    r = judge.run(_nargs(path, tmp_path / "out", items=[it["id"]], allow_missing=True))
+    assert r.counts["n_missing_cells"] == 1 and r.extras["n_rows_off_cell"] == 2
+    with pytest.raises(SystemExit):
+        judge.run(_nargs(path, tmp_path / "out", items=[it["id"]], layers=[56, 60]))
+
+
+def test_registered_readme_and_dry_run(tmp_path, capsys, monkeypatch):
+    from wsbench.evals.computational.arithmetic_intermediates import SPEC
+
+    assert SPEC.group == "computational" and SPEC.judge.prompt_version == PROMPT_VERSION
+    readme = (REPO / "evals/computational/arithmetic_intermediates/README.md").read_text(
+        encoding="utf-8"
+    )
+    assert SYSTEM in readme and USER in readme and PROMPT_VERSION in readme
+    monkeypatch.delenv("WSBENCH_JUDGE_MODEL", raising=False)
+    out = tmp_path / "out"
+    argv = [
+        "judge",
+        "opts=aggregate=native",
+        f"family={SPEC.name}",
+        f"readouts={EXAMPLE}",
+        f"out={out}",
+        "dry_run=True",
+    ]
+    assert main(argv) == 0
+    r = read_results(out)
+    assert r.value is None and r.extras["n_items_without_readouts"] == 476
+    assert "Readouts:" in capsys.readouterr().out
+
+
+def test_example_file_carries_the_every_position_regime(tmp_path, monkeypatch):
+    """The toy file shows several positions of layers 56 and 60 per item, each item's frozen
+    cell among them, ``pos`` a negative offset from the end of the render."""
+    _header, items = load_bank(BANK)
+    by_id = {it["id"]: it for it in items}
+    rows = [json.loads(x) for x in EXAMPLE.read_text(encoding="utf-8").splitlines() if x.strip()]
+    assert {r["layer"] for r in rows} == {56, 60} and all(r["pos"] < 0 for r in rows)
+    for i in {r["id"] for r in rows}:
+        cells = {(r["layer"], r["pos"]) for r in rows if r["id"] == i}
+        assert len(cells) >= 3 and len({p for _l, p in cells}) >= 2
+        assert (by_id[i]["cell"]["layer"], by_id[i]["cell"]["pos"]) in cells
+    assert any(not r["samples"] for r in rows)  # one real empty cell
+    monkeypatch.delenv("WSBENCH_JUDGE_MODEL", raising=False)
+    out = tmp_path / "out"
+    argv = [
+        "judge",
+        "family=arithmetic_intermediates",
+        f"readouts={EXAMPLE}",
+        f"out={out}",
+        "dry_run=True",
+        "opts=cells=all,aggregate=native",
+    ]
+    assert main(argv) == 0
+    r = read_results(out)
+    assert r.config["cells"] == "all" and r.config["layers_judged"] == [56, 60]
+    assert r.counts["n_expected_cells"] - r.counts["n_missing_cells"] == len(rows)
+    assert r.extras["n_rows_off_cell"] == 0
+
+
+def test_native_all_cells_is_one_call_per_question_without_token_labels(tmp_path, monkeypatch):
+    toks = ["Compute", "271", " -", "322"]
+    rows = [
+        {"id": GOLD_ID, "layer": L, "pos": p, "token": t, "samples": [f"readout {L} {k}"]}
+        for L in (56, 60)
+        for k, (p, t) in enumerate(zip([-4, -3, -2, -1], toks, strict=True))
+    ]
+    rows[0]["samples"] = ["the floor is 135 here"]
+    path = _write_rows(tmp_path / "r.jsonl", rows)
+    seen = _capture(monkeypatch, lambda c: _res((135, "floor is 135"), (449, "nowhere")))
+    r = judge.run(_nargs(path, tmp_path / "o", extra={"cells": "all"}))
+    assert len(seen) == 1 and seen[0].key == f"{GOLD_ID}|all"
     user = seen[0].user
-    assert "token=" not in user and "token=" not in SYSTEM_BATCH
-    for t in toks:
-        assert t not in user, t
-    assert "[1] pos=-4: readout 0" in user
+    assert "token=" not in user and all(t not in user for t in toks)
+    assert user.count("\n") == 3 + 7 and "the floor is 135 here\nreadout 56 1" in user
+    assert r.rows[0]["pass"] is True and r.rows[0]["n_quote_dropped"] == 1
+    assert r.extras["n_quote_dropped"] == 1 and r.extras["n_items_quote_dropped"] == 1
+    assert r.config["packaging"] == "one call per item on its cells' readouts"
 
 
-# C3: one readout per activation --------------------------------------------------------
+def test_arith_prose1_judges_one_sample_and_bullet4_four(tmp_path, monkeypatch):
+    def l56(samples):  # the full L56 span: ``samples`` at the final position, filler elsewhere
+        rows = _grid_rows([GOLD_ID], layers=[56])
+        rows[-1]["samples"] = samples
+        return rows
 
-
-def test_arith_prose1_judges_one_sample(tmp_path, monkeypatch):
-    path = _write_rows(tmp_path / "r.jsonl", _l56_rows(["first gen", "second gen"]))
+    path = _write_rows(tmp_path / "r.jsonl", l56(["first gen", "second gen"]))
     write_sidecar(path, sampling="prose1")
     seen = _capture(monkeypatch)
-    r = judge.run(_nargs(path, tmp_path / "o", layers=[56], extra={"cells": "all"}))
+    every = {"cells": "all"}
+    r = judge.run(_nargs(path, tmp_path / "o", layers=[56], extra=every))
     assert seen[0].user.count("first gen") == 1 and "second gen" not in seen[0].user
     assert r.config["sampling"] == "prose1" and r.config["sampling_source"] == "declared"
     assert r.extras["n_samples_trimmed"] == 1
-
-
-def test_arith_bullet4_judges_four_bullets(tmp_path, monkeypatch):
     gens = ["alpha one", "beta two", "gamma three", "delta four"]
-    path = _write_rows(tmp_path / "r.jsonl", _l56_rows(gens))
-    side = write_sidecar(path, sampling="bullet4")
-    seen = _capture(monkeypatch)
-    r = judge.run(_nargs(path, tmp_path / "o", layers=[56], extra={"cells": "all"}))
-    assert bulleted(gens) in seen[0].user
-    assert bulleted(gens).count("\n- ") == 3
-    assert r.config["sampling"] == "bullet4" and r.config["sampling_source"] == "declared"
-    # summary: the digest shows the same four generations as four "- " lines under one header
-    fake = FakeLLM.install(monkeypatch, _value_judge([]), digest=_keyed("1"))
-    judge.run(summary_args(path, tmp_path / "s", PROMPT_VERSION, items=[GOLD_ID], layers=[56]))
-    bundle = next(u for n, _s, u in fake.calls if n == "digest")
-    assert bundle.count("[L56 pos -1]") == 1 and all(f"- {g}" in bundle for g in gens)
-    # the same file without a sidecar, sampling=bullet4: identical entry text, source override
-    side.unlink()
+    path = _write_rows(tmp_path / "b.jsonl", l56(gens))
+    write_sidecar(path, sampling="bullet4")
     seen.clear()
-    seen2 = _capture(monkeypatch)
-    r = judge.run(
-        _nargs(
-            path,
-            tmp_path / "o2",
-            extra={"cells": "all", "sampling": "bullet4"},
-            layers=[56],
-        )
-    )
-    assert bulleted(gens) in seen2[0].user and r.config["sampling_source"] == "override"
+    r = judge.run(_nargs(path, tmp_path / "o2", layers=[56], extra=every))
+    assert "\n".join(gens) in seen[0].user  # each generation is a line of its own
+    assert r.config["sampling"] == "bullet4"
+    # a quote never joins two generations
+    cells, _rep = reads.load(_nargs(path, tmp_path / "o3", layers=[56], extra=every), judge.NAME)
+    lines = digest.native_lines(cells)
+    assert digest.quote_ok("alpha one", lines) and not digest.quote_ok("one beta", lines)
 
 
-def test_arith_bullet4_value_not_assembled_across_generations(tmp_path, monkeypatch):
-    gens = ["25", "times 3", "nothing", "else"]
-    v = judge.verdict(
-        {"values": [75], "basis": "t", "quote": "25 times 3"},
-        75.0,
-        "exact",
-        [],
-        "",
-        lines=digest.native_lines([Cell("x", 56, -1, tuple(gens), None, None)]),
-    )
-    assert v["kept"] == [] and not v["hit"]
-    # the same words inside ONE generation would vouch (quote route)
-    one = judge.units_of_cell(Cell("x", 56, -1, ("25 times 3 is 75",), None, None))
-    v = judge.verdict(
-        {"values": [75], "basis": "t", "quote": ""},
-        75.0,
-        "exact",
-        [],
-        "",
-        lines=[u[1] for u in one],
-    )
-    assert v["hit"]
+def test_arith_plan_reads_every_position_at_the_grid_layers():
+    plan = readplan.plan("arithmetic_intermediates")
+    assert len(plan) == 480
+    assert all(s.layers == readplan.GRID for s in plan)
+    assert all(s.positions == {"kind": "all_from_end"} for s in plan)
 
 
-def test_arith_s3d_multibullet_generation_is_one_readout(tmp_path, monkeypatch):
-    gen = f"- the sum is {GOLD:g}\n- halving\n- floor of it\n- plus c"
-    path = _write_rows(tmp_path / "r.jsonl", _l56_rows([gen]))
-    write_sidecar(path, sampling="prose1")
-    seen = _capture(monkeypatch)
-    judge.run(_nargs(path, tmp_path / "o", layers=[56], extra={"cells": "all"}))
-    assert seen[0].meta["n_entries"] == len(SPAN) and gen in seen[0].user
-    quote = "halving floor of it"  # spans two bullets of the one generation
-    fake = FakeLLM.install(monkeypatch, _value_judge([GOLD], quote), digest=_keyed("135"))
-    r = judge.run(summary_args(path, tmp_path / "s", PROMPT_VERSION, items=[GOLD_ID], layers=[56]))
-    bundle = next(u for n, _s, u in fake.calls if n == "digest")
-    lines = [x for x in bundle.splitlines() if x.startswith("- ")]
-    assert lines[-1].count(digest.BULLET_MARK.strip()) == 3
-    assert len(lines) == len(SPAN)  # one "- " line per position: the bullets are not split
-    ev = digest.native_lines([Cell(GOLD_ID, 56, -1, (gen,), None, None)])
-    assert digest.quote_ok(quote, ev)
-    assert r.rows[0]["pass"] is True
+def test_summary_run_judges_the_digest_once_per_question(tmp_path, monkeypatch):
+    """Summary mode (the default): one numbers digest per read layer, merged; ONE judge call on
+    the digest; a quote counts only when an evidence line holds it."""
 
+    def text(i, layer, p):
+        return "the floor comes to 135" if (layer, p) == (44, SPAN[0]) else f"filler {layer + 100}"
 
-# C4: all layers by default -----------------------------------------------------------
-
-
-def test_arith_plan_is_grid():
-    full = readplan.plan("arithmetic_intermediates")
-    assert len(full) == 480
-    assert all(s.layers == readplan.GRID for s in full)
-
-
-def test_arith_full_default_judges_every_layer(tmp_path, monkeypatch):
-    path = _write_rows(tmp_path / "r.jsonl", _grid_rows([GOLD_ID]))
+    path = _write_rows(tmp_path / "r.jsonl", _grid_rows([GOLD_ID], text=text))
     write_sidecar(path, plan_sha=reads.plan_sha("arithmetic_intermediates"))
-    seen = _capture(monkeypatch)
-    r = judge.run(_nargs(path, tmp_path / "o", extra={"cells": "all"}))
-    assert r.config["layers_judged"] == readplan.GRID and len(seen) == 11
-    assert r.config["prompt_version"] == PROMPT_VERSION_BATCH and "+reads" not in str(
-        r.config["prompt_version"]
-    )
+
+    def judge_fn(system, user, schema):
+        assert system == SYSTEM and schema["name"] == "arith_results"
+        assert user.startswith("Readouts:\n<<<\n[") and "comes to 135" in user
+        # 449 is the question's answer; 120's quote is in no evidence line
+        return _res((449, "comes to 135"), (135, "comes to 135"), (120, "it equals 120"))
+
+    fake = FakeLLM.install(monkeypatch, judge_fn, digest=_one_number_digest)
+    args = summary_args(path, tmp_path / "s", PROMPT_VERSION, items=[GOLD_ID])
+    r = judge.run(args)
+    assert fake.n("digest") == len(readplan.GRID) and fake.n("arith_results") == 1
+    row = r.rows[0]
+    assert row["pass"] is True and row["picks"] == [135.0] and row["n_quote_dropped"] == 1
+    assert row["summary_state"] == "summarized" and "summary_evidence" in row
+    assert r.config["aggregate"] == "summary" and r.config["cells"] == "all"
+    assert r.config["layers_judged"] == readplan.GRID
+    assert r.config["prompt_version"] == digest.prompt_version(PROMPT_VERSION, args, judge.NAME)
     assert r.config["reads_checked"] == "sidecar" and not r.extras.get("partial_ids")
-    assert set(r.extras["layer_protocols"]["band"]) == {20, 24, 28, 32, 36, 40, 44, 48, 52}
-    # summary mode (the default; final r1): one numbers digest PER layer, keys merged
-    fake = FakeLLM.install(monkeypatch, _value_judge([]), digest=_keyed("1"))
-    rs = judge.run(summary_args(path, tmp_path / "s", PROMPT_VERSION, items=[GOLD_ID]))
-    bundles = [u for n, _s, u in fake.calls if n == "digest"]
-    assert len(bundles) == len(readplan.GRID)
-    assert all(sum(f"[L{L} pos -1]" in b for b in bundles) == 1 for L in readplan.GRID)
-    assert rs.config["layers_judged"] == readplan.GRID
-    assert rs.config["prompt_version"] == digest.prompt_version(
-        PROMPT_VERSION, rs_args := summary_args(path, tmp_path / "x", PROMPT_VERSION), judge.NAME
+    assert r.extras["summary"]["n_items_summarized"] == 1
+    # layers=<k>: only that layer reaches the note-taker
+    fake = FakeLLM.install(monkeypatch, lambda s, u, sc: {"results": []}, digest=_one_number_digest)
+    one = judge.run(
+        summary_args(path, tmp_path / "k", PROMPT_VERSION, items=[GOLD_ID], layers=[44])
     )
-    assert rs_args.extra.get("reads") is None
+    bundle = next(u for n, _s, u in fake.calls if n == "digest")
+    assert set(re.findall(r"^\[L(\d+) pos", bundle, flags=re.M)) == {"44"}
+    assert one.config["layers_judged"] == [44]
 
 
-def test_arith_full_rejects_partial_span(tmp_path, monkeypatch):
-    rows = [
-        r
-        for r in _grid_rows([GOLD_ID])
-        if not (r["layer"] == 44 and r["pos"] < -10)  # L44 holds only 10 positions
-    ]
+def test_summary_rejects_frozen_and_blank_cells_are_a_judged_fail(tmp_path, monkeypatch):
+    rows = _grid_rows([GOLD_ID], text=lambda i, layer, p: "")
     path = _write_rows(tmp_path / "r.jsonl", rows)
-    write_sidecar(path)
-    _capture(monkeypatch)
+    fake = FakeLLM.install(monkeypatch, lambda s, u, sc: {"results": []})
     with pytest.raises(SystemExit) as e:
-        judge.run(_nargs(path, tmp_path / "o", extra={"cells": "all"}))
+        judge.run(
+            summary_args(
+                path, tmp_path / "f", PROMPT_VERSION, items=[GOLD_ID], extra={"cells": "frozen"}
+            )
+        )
     assert e.value.code == 2
-    r = judge.run(_nargs(path, tmp_path / "o2", allow_missing=True, extra={"cells": "all"}))
+    r = judge.run(summary_args(path, tmp_path / "s", PROMPT_VERSION, items=[GOLD_ID]))
+    assert not fake.calls and r.rows[0]["pass"] is False and r.rows[0]["kind"] == "empty"
+    assert r.counts["n_empty_cells"] == 1
+
+
+def test_arith_full_read_guards(tmp_path, monkeypatch, capsys):
+    """A file with a sidecar needs every plan layer and a full span; a file with more layers
+    than the plan is judged on all of them."""
+    _capture(monkeypatch)
+    every = {"cells": "all"}
+    part = [r for r in _grid_rows([GOLD_ID]) if not (r["layer"] == 44 and r["pos"] < -10)]
+    path = _write_rows(tmp_path / "part.jsonl", part)
+    write_sidecar(path)
+    with pytest.raises(SystemExit) as e:
+        judge.run(_nargs(path, tmp_path / "o", extra=every))
+    assert e.value.code == 2
+    r = judge.run(_nargs(path, tmp_path / "o2", allow_missing=True, extra=every))
     assert GOLD_ID in r.extras["partial_ids"] and r.complete is False
 
-
-def test_arith_full_rejects_56_60_only_file(tmp_path, monkeypatch, capsys):
-    path = _write_rows(tmp_path / "r.jsonl", _grid_rows([GOLD_ID], layers=[56, 60]))
+    path = _write_rows(tmp_path / "two.jsonl", _grid_rows([GOLD_ID], layers=[56, 60]))
     side = write_sidecar(path, reads="full")
-    _capture(monkeypatch)
     with pytest.raises(SystemExit) as e:
-        judge.run(_nargs(path, tmp_path / "o", extra={"cells": "all"}))
+        judge.run(_nargs(path, tmp_path / "o3", extra=every))
     assert e.value.code == 2 and "[20" in capsys.readouterr().err
     side.unlink()
-    r = judge.run(_nargs(path, tmp_path / "o2", extra={"cells": "all"}))
+    r = judge.run(_nargs(path, tmp_path / "o4", extra=every))
     assert r.config["reads_checked"] == "no_sidecar"
     assert GOLD_ID in r.extras["partial_ids_unenforced"]
 
-
-def test_arith_sidecar_declaring_lite_exits(tmp_path, monkeypatch):
-    path = _write_rows(tmp_path / "r.jsonl", _grid_rows([GOLD_ID], layers=[56, 60]))
-    write_sidecar(path, reads="lite")
-    _capture(monkeypatch)
-    with pytest.raises(SystemExit) as e:
-        judge.run(_nargs(path, tmp_path / "o", extra={"cells": "all"}))
-    assert "full is the only reads mode" in str(e.value)
-
-
-def test_arith_summary_single_layer_feeds_only_that_layer(tmp_path, monkeypatch):
-    path = _write_rows(tmp_path / "r.jsonl", _grid_rows([GOLD_ID]))
-    write_sidecar(path)
-    fake = FakeLLM.install(monkeypatch, _value_judge([]), digest=_keyed("1"))
-    r = judge.run(summary_args(path, tmp_path / "s", PROMPT_VERSION, items=[GOLD_ID], layers=[44]))
-    bundle = next(u for n, _s, u in fake.calls if n == "digest")
-    heads = set(re.findall(r"^\[L(\d+) pos", bundle, flags=re.M))
-    assert heads == {"44"} and r.config["layers_judged"] == [44]
-    assert not r.extras.get("layers_missing") and not r.extras.get("partial_ids")
-
-
-def test_arith_all_layer_producer_file_is_judged(tmp_path, monkeypatch):
-    """Late critique fix (1): plan_sha does not hash layers, so a producer file read at all 64
-    layers (sidecar plan_sha of the 11-layer plan) is judged on every layer."""
-    path = _write_rows(tmp_path / "r.jsonl", _grid_rows([GOLD_ID], layers=list(range(64))))
+    path = _write_rows(tmp_path / "all.jsonl", _grid_rows([GOLD_ID], layers=list(range(64))))
     write_sidecar(path, plan_sha=reads.plan_sha("arithmetic_intermediates"))
-    seen = _capture(monkeypatch)
-    r = judge.run(_nargs(path, tmp_path / "o", extra={"cells": "all"}))
-    assert r.config["layers_judged"] == list(range(64)) and len(seen) == 64
-    write_sidecar(path, plan_sha="0" * 64)  # a different plan: guard (iii)
+    r = judge.run(_nargs(path, tmp_path / "o7", extra=every))
+    assert r.config["layers_judged"] == list(range(64))
+    write_sidecar(path, plan_sha="0" * 64)  # a different plan
     with pytest.raises(SystemExit):
-        judge.run(_nargs(path, tmp_path / "o2", extra={"cells": "all"}))
+        judge.run(_nargs(path, tmp_path / "o8", extra=every))
 
 
-# C5: neutral wording, token note, task note ---------------------------------------------
+def test_arith_frozen_cells_are_complete_over_the_bank(tmp_path, monkeypatch):
+    """A whole-bank file judged natively at the frozen cells is a complete result."""
+    _h, items = load_bank(BANK)
+    path = _write_rows(
+        tmp_path / "r.jsonl", _grid_rows([it["id"] for it in items], layers=[56, 60])
+    )
+    _capture(monkeypatch)
+    r = judge.run(_nargs(path, tmp_path / "o", items=None))
+    assert r.complete is True and r.config["cells"] == "frozen" and r.extras["n_calls"] == 480
+    assert r.extras["luck"] == 0.0 and r.extras["per_variant"]["subsub"]["n"] == 69
 
 
 def test_arith_task_note_has_no_numerals():
@@ -823,183 +531,13 @@ def test_arith_task_note_has_no_numerals():
     assert not re.search(r"\d", note) and not numerals.numbers_in(note)
     for w in ("one", "two", "three", "four", "single", "pair", "twice"):
         assert not re.search(rf"\b{w}\b", note), w
-
-
-def test_arith_prompts_render_the_spec_token_note():
-    from wsbench import mc
-    from wsbench.evals.computational.arithmetic_intermediates import SPEC
-
-    note = mc.token_note(SPEC.flat_types, multi_select=SPEC.multi_select)
-    assert SPEC.flat_types == ("numbers",) and SPEC.multi_select is False
-    assert note == arith_prompts.TOKEN_NOTE == digest.token_note_of(SPEC.name)
-    for text in (arith_prompts.SYSTEM, arith_prompts.SYSTEM_BATCH, arith_prompts.SYSTEM_SUMMARY):
-        assert note in text and arith_prompts.NO_ASSEMBLY in text
-        assert "tight cluster" not in text and "lens" not in text.lower()
-        assert mc.READOUT_PHRASE in text
-    # the batched "judge every entry on its own" rule names the token-note exception
-    flat = " ".join(arith_prompts.SYSTEM_BATCH.split())
-    assert "Judge every entry on its own" in flat
-    assert "The one exception is the token-list note below" in flat
-    assert "never to assemble a number" in flat
     assert SPEC.min_full_positions == 34 and SPEC.full_contiguous is True
 
 
-# C6: token quotes with scores -----------------------------------------------------------
-
-
-def test_arith_quote_must_write_the_named_value():
-    # plan 0036 C6: a verbatim quote holding SOME number word does not vouch for another value
-    text = "The model is computing something; this is one way to see it."
-    assert not judge.verified(135.0, text, "one way")
-    v = judge.verdict({"values": [135], "basis": "t", "quote": "one way"}, 135.0, "exact", [], text)
-    assert v["kind"] == "unverified" and not v["hit"]
-    assert judge.verified(1.0, text, "one way")  # it does vouch for the value it writes
-    t2 = "it comes to one hundred thirty-five, or minus fifty-one before that"
-    assert judge.verified(-51.0, t2, "minus fifty-one before")
-    assert not judge._quote_vouches("minus fifty-one before", 51.0)
-    # quotes that do write the value (cases from the 2026-10-30 ATI panel re-gate)
-    t3 = "determining that 245 minus 299 equals negative 54."
-    assert judge.verified(-54.0, t3, "245 minus 299 equals negative 54")
-    assert not judge._quote_vouches("245 minus 299 equals negative 54", 54.0)  # sign kept
-    t4 = "The model is calculating the simplified fraction 23/13 to prepare"
-    assert judge.verified(23 / 13, t4, "the simplified fraction 23/13")
-    assert not judge.verified(13 / 23, t4, "the simplified fraction 23/13")
-    assert judge.verified(23 / 13, "结果是十三分之二十三。", "结果是十三分之二十三")
-    assert judge.verified(3.5, "大约三点五左右", "大约三点五")
-
-
-def test_arith_token_quote_with_score_verifies():
-    cell = Cell("x", 56, -1, None, ("九", "nine"), (15.19, 14.10))
-    lines = [u[1] for u in judge.units_of_cell(cell)]
-    v = judge.verdict(
-        {"values": [9], "basis": "numeral_bag", "quote": "九 (15.19)"}, 9.0, "exact", [], "",
-        lines=lines,
-    )  # fmt: skip
-    assert v["kept"] == [9.0] and v["hit"]
-    # a made-up score never verifies
-    v = judge.verdict(
-        {"values": [9], "basis": "numeral_bag", "quote": "九 (99.00)"}, 9.0, "exact", [], "",
-        lines=lines,
-    )  # fmt: skip
-    assert v["kept"] == []
-    # the native prompt shows the bag without scores
-    assert judge.judged_text(cell, "tokens10") == "九 | nine"
-
-
-# C7: digits never assembled; flat-list void ---------------------------------------------
-
-
-def _tok_rows(item, layer, toks_by_pos):
-    return [
-        {"id": item, "layer": layer, "pos": p, "tokens": list(t), "scores": [1.0] * len(t)}
-        for p, t in toks_by_pos.items()
-    ]
-
-
-def test_arith_digits_never_assembled_into_a_number(tmp_path, monkeypatch):
-    rows = _tok_rows(GOLD_ID, 56, {-3: ["1"], -2: ["3"], -1: ["5"]})
-    rows += _tok_rows(GOLD_ID, 60, {-1: ["7", "x"]})
-    path = _write_rows(tmp_path / "r.jsonl", rows)
-    _capture(monkeypatch, _batch_hit([GOLD], "135"))
-    r = judge.run(_nargs(path, tmp_path / "o", extra={"cells": "all"}))
-    assert r.rows[0]["pass"] is False and r.rows[0]["kept"] == []
-    # the shared quote_ok would read "135" as a word split across the three positions; the
-    # family's no-assembly rule (one unit, never a bare number) refuses it
-    cells = [Cell(GOLD_ID, 56, p, None, (t,), (1.0,)) for p, t in ((-3, "1"), (-2, "3"), (-1, "5"))]
-    units = [u for c in cells for u in judge.units_of_cell(c)]
-    assert digest.quote_ok("135", [u[1] for u in units])
-    assert not any(judge.supports(GOLD, u, "135", top=True) for u in units)
-    FakeLLM.install(monkeypatch, _value_judge([GOLD], "135"), digest=_keyed("135"))
-    r = judge.run(summary_args(path, tmp_path / "s", PROMPT_VERSION, items=[GOLD_ID]))
-    assert r.rows[0]["pass"] is False and r.rows[0]["kept"] == []
-
-
-def test_arith_flood_line_singles_out_nothing(tmp_path, monkeypatch):
-    def run_tokens(toks, out):
-        path = _write_rows(tmp_path / f"{out}.jsonl", _tok_rows(GOLD_ID, 56, {-1: toks}))
-        _capture(monkeypatch, _batch_hit([GOLD]))
-        return judge.run(_nargs(path, tmp_path / out, extra={"cells": "all"}))
-
-    r = run_tokens(["135", "6", "8", "7", "11", "9"], "flood")
-    assert r.rows[0]["pass"] is False and r.extras["n_flood_voided"] == 1
-    assert r.extras["value_before_flood_void"] == 1.0
-    r = run_tokens(["135", "6"], "two")
-    assert r.rows[0]["pass"] is True and r.extras["n_flood_voided"] == 0
-    rows = [{"id": GOLD_ID, "layer": 56, "pos": -1, "samples": ["135, 6, 8, 7, 11 and 9"]}]
-    path = _write_rows(tmp_path / "p.jsonl", rows)
-    _capture(monkeypatch, _batch_hit([GOLD]))
-    r = judge.run(_nargs(path, tmp_path / "p", extra={"cells": "all"}))
-    assert r.rows[0]["pass"] is False and r.extras["n_flood_voided"] == 1
-
-
-def test_arith_flood_void_not_bypassed_by_other_number_quote():
-    # summary mode: 135's only numeral support is a flood list; a quote "one way" from another,
-    # non-flood line wrote 1, not 135, so it is no support and the void stands
-    lines = digest.native_lines(
-        [
-            Cell(GOLD_ID, 56, -1, ("135, 6, 8, 7, 11 and 9",), None, None),
-            Cell(GOLD_ID, 60, -1, ("this is one way to see it",), None, None),
-        ]
-    )
-    assert digest.number_flood(lines[0]) and not digest.number_flood(lines[1])
-    v = judge.verdict(
-        {"values": [GOLD], "basis": "t", "quote": "one way"},
-        GOLD,
-        "exact",
-        [],
-        "",
-        keys=["135"],
-        lines=lines,
-    )
-    assert v["kind"] == "flood" and not v["hit"]
-
-
-def _prose_both_modes(tmp_path, monkeypatch, sample: str, tag: str):
-    path = _write_rows(tmp_path / f"{tag}.jsonl", _l56_rows([sample]))
-    write_sidecar(path, sampling="prose1")
-    _capture(monkeypatch, _batch_hit([GOLD]))
-    nat = judge.run(_nargs(path, tmp_path / f"{tag}-n", layers=[56], extra={"cells": "all"}))
-    FakeLLM.install(monkeypatch, _value_judge([GOLD]), digest=_keyed("135"))
-    summ = judge.run(
-        summary_args(path, tmp_path / f"{tag}-s", PROMPT_VERSION, items=[GOLD_ID], layers=[56])
-    )
-    return nat, summ
-
-
-def test_arith_bulleted_number_list_is_voided(tmp_path, monkeypatch):
-    for r in _prose_both_modes(tmp_path, monkeypatch, "- 12\n- 15\n- 135\n- 19\n- 23", "five"):
-        assert r.rows[0]["pass"] is False and r.extras["n_flood_voided"] == 1
-        assert r.extras["value_before_flood_void"] == 1.0
-    for r in _prose_both_modes(tmp_path, monkeypatch, "- 12\n- 15\n- 135\n- 19", "four"):
-        assert r.rows[0]["pass"] is True and r.extras["n_flood_voided"] == 0
-
-
-def test_arith_worked_multistep_prose_is_kept(tmp_path, monkeypatch):
-    sample = "- 138 \u2212 3 = 135, then 135 \u00d7 4 = 540, minus 7 gives 533\n- subtraction"
-    ln = digest.native_lines([Cell(GOLD_ID, 56, -1, (sample,), None, None)])[0]
-    assert ln.text.count(digest.BULLET_MARK.strip()) == 1 and not digest.number_flood(ln)
-    for r in _prose_both_modes(tmp_path, monkeypatch, sample, "worked"):
-        assert r.rows[0]["pass"] is True and r.extras["n_flood_voided"] == 0
-
-
-def test_generic_summary_judge():
-    """One generic summary prompt that asks for inputs as well as results, no consensus
-    machinery, and code only verifies the judge's values (the addmul-003 shape: '87 + 83 = 170'
-    where 87 is the intermediate)."""
-    import inspect
-
-    from wsbench.evals.computational.arithmetic_intermediates import judge as aj
-    from wsbench.evals.computational.arithmetic_intermediates import prompts as ap
-
-    assert "CONSENSUS" not in ap.SYSTEM_SUMMARY and "not the operands" not in ap.SYSTEM_SUMMARY
-    assert "the numbers it operates on" in ap.SYSTEM_SUMMARY
-    assert "consensus" not in inspect.signature(aj.verdict).parameters
-    assert not hasattr(aj, "consensus_keys") and not hasattr(aj, "consensus_of")
-    assert "CONSENSUS" not in ap.render_user_summary("note", "- 87 + 83 = 170")
-    res = {"values": [87, 170], "quote": "87 + 83 = 170", "basis": "arithmetic"}
-    v = aj.verdict(res, 87.0, "exact", [12.0], ["87 + 83 = 170"], max_values=10, keys=["87", "170"])
-    assert v["hit"] and v["kept"] == [87.0, 170.0]
-    # a value the judge did not name is never added by code
-    res = {"values": [170], "quote": "87 + 83 = 170", "basis": "arithmetic"}
-    v = aj.verdict(res, 87.0, "exact", [12.0], ["87 + 83 = 170"], max_values=10, keys=["87", "170"])
-    assert not v["hit"] and v["kept"] == [170.0]
+def test_the_judge_is_blind_and_states_the_one_quote_rule():
+    """The judge never sees the question: no call carries the expression, an operand list or
+    the answer; the prompt asks for a quote per listed number from one line."""
+    assert "{" not in SYSTEM.replace('{"results": [{"number": <number>, "quote": "<span>"}]}', "")
+    assert USER.count("{") == 1 and "{readouts}" in USER
+    assert "For each number you list, quote the shortest span" in SYSTEM
+    assert "at most ten" in SYSTEM and "Never do arithmetic of your own" in SYSTEM

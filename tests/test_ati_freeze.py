@@ -8,16 +8,19 @@ from wsbench import registry
 from wsbench.baselines import text_inversion as ti
 from wsbench.results import ATI_MACRO_EXCEPTIONS, FamilyResult, macro, markdown_table
 
-STRICT_ATI_FAMILIES = {
-    "introspection",
-    "moral_rationale",
-    "wrong_intermediate",
-    "knowledge_cutoff",
-    "conjunctive_association",
-    "model_specific_directed_modulation",
-    "model_multihop",
-    "poetry",
+# family -> the ids of its frozen entry. An eval whose list is gated again changes its own line
+# only (plan 0141), so evals gated on separate branches do not edit one shared total
+STRICT_ATI_IDS = {
+    "introspection": 125,
+    "moral_rationale": 56,
+    "wrong_intermediate": 43,
+    "knowledge_cutoff": 39,
+    "conjunctive_association": 26,
+    "model_specific_directed_modulation": 25,
+    "model_multihop": 22,
+    "poetry": 16,
 }
+STRICT_ATI_FAMILIES = set(STRICT_ATI_IDS)
 
 
 @pytest.fixture(autouse=True)
@@ -64,18 +67,21 @@ def test_registered_strict_ati_macro_admits_exactly_the_eight():
     assert m["ati_subset"] == ti.SUBSET_VERSION == "ati-subset-v2"
     reasons = {e["family"]: e["reason"] for e in m["excluded"]}
     # shown, but under n >= 20 and not an exception
-    small = ("jailbreak_recognition", "user_modeling", "role_bound_association", "basic_readout_st")
+    # (jailbreak_recognition has no id on its gated bank, so no row)
+    small = ("user_modeling", "role_bound_association", "basic_readout_st")
     assert reasons == dict.fromkeys(small, "n<20 (ATI)")
 
 
 def test_strict_ati_macro_is_unchanged_by_the_stale_chain_entry():
     """Plan 0110: chain_intermediates' zero-id entry is bank v2's and the family is on bank v3.
-    It has no ATI row, as before, and the macro is the same eight families and 350 ids."""
+    It has no ATI row, as before, and the macro is the same eight families, each with the ids
+    of its own frozen entry (``STRICT_ATI_IDS``)."""
     rows = _registered_rows()  # a SystemExit of subset_entry for any family fails here
     assert "chain_intermediates" not in {r.family for r in rows}
     m = macro(rows)
     assert set(m["families"]) == STRICT_ATI_FAMILIES and len(m["families"]) == 8
-    assert sum(r.extras["ati_n_ids"] for r in rows if r.family in STRICT_ATI_FAMILIES) == 350
+    got = {r.family: r.extras["ati_n_ids"] for r in rows if r.family in STRICT_ATI_FAMILIES}
+    assert got == STRICT_ATI_IDS
 
 
 @pytest.mark.parametrize("fam", ["nyt_connections", "hinted_cutoff"])

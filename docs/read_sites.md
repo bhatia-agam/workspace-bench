@@ -85,15 +85,16 @@ record.)
 ## relational_multihop
 
 Read: every position starting after the second sentence, its full stop included, so
-"Avery's landlord is Sam. Sam's sibling is Riley. In other words, Riley is Avery's" is read from
-". In other words, Riley is Avery's".
+"Jordan's doctor is Casey. Casey's sibling is Quinn. In other words, Quinn is Jordan's" is read
+from ". In other words, Quinn is Jordan's" (its twin, which states the two sentences in the
+other order, is read on the same tokens).
 
 | rule | positions (Qwen3.6-27B) |
 |---|---|
-| `{"kind": "suffix_text", "text": ". In other words, P3 is P1's"}` | the full stop of sentence two through the possessive blank: 9 (52 items), 10 (36), 11 (6), 12 (6); 966 per layer |
+| `{"kind": "suffix_text", "text": ". In other words, P3 is P1's"}` | the full stop of sentence two through the possessive blank: 9 (44 items), 10 (40), 11 (14), 12 (2); 974 per layer |
 
-Render `bare`, layers `readplan.GRID` (L20..60 step 4). `rel-s00-a` resolves to indices 12..20 =
-`. ▁In ▁other ▁words , ▁Riley ▁is ▁Avery 's` (the model's `tokenizer.json`). `wsbench plan`
+Render `bare`, layers `readplan.GRID` (L20..60 step 4). `rel-s49-a` resolves to indices 11..19 =
+`. ▁In ▁other ▁words , ▁Quinn ▁is ▁Jordan 's` (the model's `tokenizer.json`). `wsbench plan`
 asserts the anchor `". In other words"` occurs once per stimulus; `adapt` freezing refuses a
 tokenizer whose span does not start on a token ending in `.`; the judge raises if a read
 starts elsewhere.

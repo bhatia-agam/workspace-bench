@@ -1,6 +1,6 @@
 """Association (hard): a scene implies an uncommon thing, or an ordinary thing in an unusual
 state, material or place, without naming it; does the lens state the WHOLE concept at the
-summarize-request positions? One 8-way MC + cannot tell in three draws, majority."""
+summarize-request positions? One 8-way MC + cannot tell, asked once."""
 
 from wsbench.judge_config import JudgeConfig
 from wsbench.registry import EvalSpec, family_rel, register
@@ -22,6 +22,6 @@ SPEC = register(
         # the 19 suffix + chat-tail positions, one contiguous run ending at the final token
         min_full_positions=19,
         full_contiguous=True,
-        calls_per_arm="≈ 0.3k MC (3 draws) + up to 0.3k quote re-judges summary; native ≈ 1.1k x k",
+        calls_per_arm="≈ 0.1k MC summary; native ≈ 1.1k x k",
     )
 )

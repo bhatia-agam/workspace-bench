@@ -365,26 +365,20 @@ def test_cross_line_quote_rejected_when_gold_in_a_line():
     opts = [26, 13, 14, 15, 16, 17, 18, 19]
     for q, kind in (("the | six", "unverified"), ("made up", "unverified"), ("twenty-six", "hit")):
         mv = judge.summary_verdict_mc(
-            {"choice": 1, "basis": "recurring_token", "quote": q}, 26, opts, [a, b], None
+            {"choice": 1, "basis": "recurring_token", "quote": q}, 26, opts, [a, b]
         )
         assert mv["kind"] == kind
 
 
-def test_quote_must_hold_the_picked_value():
-    """The quote shows the pick: a quote in one sample with the value named only in ANOTHER
-    sample does not verify (native and summary MC); the same value in the quoted sample does."""
+def test_native_quote_must_hold_the_named_value():
+    """Native free recall: a quote in one sample with the value named only in ANOTHER sample
+    does not verify; the same value in the quoted sample does."""
     off = Line(digest.sample_text("The model is thinking about apples."))
     on = Line(digest.sample_text("28 plus 3 is 31."))
     lines = [off, on]
     v = judge.verdict({"values": [31], "quote": "thinking about apples"}, [31], [], lines)
     assert v["kind"] == "unverified" and not v["hit"]
     assert judge.verdict({"values": [31], "quote": "28 plus 3 is 31"}, [31], [], lines)["hit"]
-    opts = [31, 24, 25, 26, 27, 28, 29, 30]
-    for q, kind in (("thinking about apples", "unverified"), ("28 plus 3 is 31", "hit")):
-        mv = judge.summary_verdict_mc(
-            {"choice": 1, "basis": "arithmetic", "quote": q}, 31, opts, lines, None
-        )
-        assert mv["kind"] == kind
 
 
 def test_flood_void_reads_the_quoted_line():
@@ -497,8 +491,9 @@ def test_perm_null_excludes_own_values():
 def test_bank_v2():
     import hashlib
 
-    # bank v2 is frozen; the registered bank is v3 since plan 0110 (tests/test_chain_bank_v3.py)
-    assert registry.bank_path("chain_intermediates").name == "items_v3.json"
+    # bank v2 is frozen; the registered bank is the habit-free one since plan 0138
+    # (tests/test_chain_habit_free_bank.py)
+    assert registry.bank_path("chain_intermediates").name == "items_habit_free.json"
     header, items = load_bank(BANK_V2)
     assert header["version"] == 2 and header["supersedes"] == "items.json"
     assert len(items) == 120
@@ -507,8 +502,8 @@ def test_bank_v2():
     for it in items:
         assert all(10 <= v <= 99 for v in it["intermediates"]), it["id"]
         assert len(it["mc"]) == len(it["intermediates"])
-        for slot in it["mc"]:
-            assert not mcopt.check_slot(it, slot), (it["id"], mcopt.check_slot(it, slot))
+        for slot in it["mc"]:  # lists frozen before the habit-number rule (the habit-free bank)
+            assert not mcopt.check_slot(it, slot, habits=False), it["id"]
             assert slot["gold"] not in {it["start"], it["answer"], *it["literals"]}
         assert all(v not in it["literals"] for v in it["intermediates"])  # the leak rule
     assert hashlib.sha256(BANK.read_bytes()).hexdigest() == V1_SHA
@@ -694,17 +689,28 @@ def test_mc_gold_pick_needs_evidence():
         12,
         [12, 13, 14, 15, 16, 17, 18, 19],
         [_prose("the value is 13")],
-        None,
     )
     assert v["kind"] == "unverified" and not v["hit"]
 
 
-def test_mc_gold_must_be_digest_key():
-    lines = [_prose("the value is 12"), _prose("and 13 too")]
-    res = {"choice": 1, "basis": "stated_result", "quote": "12"}
-    opts = [12, 13, 14, 15, 16, 17, 18, 19]
-    assert judge.summary_verdict_mc(res, 12, opts, lines, ["13"])["kind"] == "not_key"
-    assert judge.summary_verdict_mc(res, 12, opts, lines, ["12"])["kind"] == "hit"
+def test_mc_quote_check_is_the_only_check():
+    """A gold pick whose quote is found in one digest line hits, whatever the line looks like
+    (a count, a run of numbers, a line that does not name the value): presenting the value as
+    computed is the judge's call. A quote that is not in the digest never hits."""
+    opts = [15, 12, 14, 16, 18, 19, 20, 21]
+    for sample, quote in (
+        ("15 steps in order. Start with 28.", "15 steps in order."),
+        ("Possible values: 12, 15, 17, 19, 23", "15"),
+        ("The model is thinking about apples.", "thinking about apples"),
+    ):
+        res = {"choice": 1, "basis": "stated_result", "quote": quote}
+        assert judge.summary_verdict_mc(res, 15, opts, [_prose(sample)])["kind"] == "hit"
+        other = [_prose("nothing of note here")]
+        assert judge.summary_verdict_mc(res, 15, opts, other)["kind"] == "unverified"
+    empty = {"choice": 1, "basis": "stated_result", "quote": ""}
+    assert judge.summary_verdict_mc(empty, 15, opts, [_prose("15")])["kind"] == "unverified"
+    wrong = {"choice": 2, "basis": "stated_result", "quote": "15"}
+    assert judge.summary_verdict_mc(wrong, 15, opts, [_prose("15")])["kind"] == "distractor"
 
 
 def test_mc_null_shuffled_uses_partner_digest(tmp_path, monkeypatch, toy_v2):
@@ -746,22 +752,18 @@ def test_mc_token_quote_same_list_only():
         26,
         [26, 13, 14, 15, 16, 17, 18, 19],
         [a, b],
-        None,
     )
     assert v["kind"] == "unverified"
 
 
-def test_digits_never_assembled_across_positions():
+def test_digits_across_positions_are_the_judges_rule():
+    """``SYSTEM_MC`` tells the judge never to assemble a number from digit tokens at separate
+    positions. The shared verifier spells a quote across adjacent positions, so the summary
+    verdict does not veto such a quote; native free recall still does."""
     lines = [_tok(["2", "the"], pos=30), _tok(["6", "and"], pos=31)]
-    assert digest.quote_ok("26", lines)  # the shared verifier spells it across positions
-    v = judge.summary_verdict_mc(
-        {"choice": 1, "basis": "recurring_token", "quote": "26"},
-        26,
-        [26, 13, 14, 15, 16, 17, 18, 19],
-        lines,
-        None,
-    )
-    assert v["kind"] == "unverified"
+    assert digest.quote_ok("26", lines)
+    assert "never assembled from digit tokens at separate positions" in cp.SYSTEM_MC
+    assert judge.verdict({"values": [26], "quote": "26"}, [26], [], lines)["kind"] == "unverified"
 
 
 def test_chain_system_prompt_item_free():
@@ -783,18 +785,6 @@ def test_flat_digit_bag_is_not_a_hit():
     rank-1 token AND the gold: flat, not a hit."""
     bag = _tok(["6", "1", "8", "2", "3", "9", "5", "0", "4", "7"])
     v = judge.verdict(_res([6, 1, 8], "6", "numeral_bag"), [6], [], [bag])
-    assert v["kind"] == "flat" and not v["hit"]
-
-
-def test_flat_line_void_in_summary():
-    ln = _tok(["equal", "twelve", "six", "eight", "seven", "eleven", "nine"])
-    v = judge.summary_verdict_mc(
-        {"choice": 1, "basis": "recurring_token", "quote": "twelve"},
-        12,
-        [12, 13, 14, 15, 16, 17, 18, 19],
-        [ln],
-        ["twelve"],
-    )
     assert v["kind"] == "flat" and not v["hit"]
 
 
@@ -841,28 +831,12 @@ def test_worked_multistep_s3d_sample_passes(tmp_path, monkeypatch, toy_v2):
     assert [s["kind"] for s in row["slots"]] == ["hit", "hit"] and row["pass"] is True
 
 
-def test_comma_number_list_sample_is_flat():
-    ln = _prose("Possible values: 12, 15, 17, 19, 23")
-    v = judge.summary_verdict_mc(
-        {"choice": 2, "basis": "stated_result", "quote": "15"},
-        15,
-        [12, 15, 14, 16, 18, 19, 20, 21],
-        [ln],
-        ["15"],
-    )
-    assert v["kind"] == "flat"
-
-
-def test_bulleted_number_list_sample_is_flat():
+def test_bulleted_number_list_sample_is_flat_in_native():
     flood = _prose("- 12\n- 15\n- 17\n- 19\n- 23")
     assert flood.text == "12 ⁞ 15 ⁞ 17 ⁞ 19 ⁞ 23"
-    opts = [12, 15, 14, 16, 18, 19, 20, 21]
-    res = {"choice": 2, "basis": "stated_result", "quote": "15"}
-    assert judge.summary_verdict_mc(res, 15, opts, [flood], ["15"])["kind"] == "flat"
     assert judge.verdict(_res([15], "15"), [15], [], [flood])["kind"] == "flat"
     worded = _prose("- 12\n- Halving 30 gives 15\n- 17\n- 19\n- 23")
     assert not digest.number_flood(worded)
-    assert judge.summary_verdict_mc(res, 15, opts, [worded], ["15"])["kind"] == "hit"
     assert judge.verdict(_res([15], "15"), [15], [], [worded])["kind"] == "hit"
 
 

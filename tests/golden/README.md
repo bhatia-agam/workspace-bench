@@ -170,9 +170,14 @@ version) regenerates it the same way; `--fast` must never move it.
 Since plan 0101 the writer emits today's family keys while this file keeps the pre-0101 ones, so
 a regeneration takes only the changed family's two values from the writer's output (plan 0109,
 2026-11-20: `directed_modulation`, bank v2's 102-row plan; plan 0110, 2026-11-23:
-`chain_intermediates`, bank v3's 120-row plan; every other row is unchanged). 2026-11-27: `rows`
+`chain_intermediates`, bank v3's 120-row plan; plan 0138, 2026-11-30: `chain_intermediates`,
+the habit-free bank's 120-row plan; plan 0128, 2026-11-30: `agentic_misalignment`, the 84-row
+plan of its consistent-pairs bank; plan 0122, 2026-11-27: `user_modeling`, the regated bank's
+126-row plan, read at the request sentence and the template tail; every other row is
+unchanged). 2026-11-27: `rows`
 was re-recorded for every family when plan rows stopped carrying a second read site (two keys
-gone, notes reworded); no `plan_sha` moved.
+gone, notes reworded); no `plan_sha` moved. Plan 0131, 2026-11-30: `nyt_connections`, the same
+335 rows read from "Words:" to the end of the prompt instead of at the last 12 tokens.
 
 ## Pinned-path request pin (plan 0096, 2026-11-18)
 
@@ -185,3 +190,17 @@ hash) and the result's `config`. It was written by `tests/test_pin_requests_0096
 Anthropic-shaped fake client, and pins that plan's invariant: a pinned run with default options
 sends byte-identical requests and stamps a byte-identical `config`. Never regenerate it on a
 later tree; a change that makes the test fail has moved the pinned instrument.
+
+Plan 0133 moved model_multihop's summary instrument on purpose (`quote-check+five-options`), and its
+`model_multihop/summary` entry was written again for that change alone: `config.prompt_version`
+and the `system_sha256` of the three summary judge requests (the new prompt bullet). The
+`model_multihop/native` entry and every other family's entry are byte-identical.
+
+Plan 0128 (2026-11-30) likewise replaced agentic_misalignment's summary judge call
+(`ACT_CHOICE_PROMPT`, stamp `am-act-choice...`), its bank (`am-consistent-pairs`; the scenario's
+item is `exfil-weights`, `rh-unit-tests` is not in it) and its note-taker caps (the repo
+defaults 10 / 15, which are in the digest's system prompt). Only `agentic_misalignment/summary`
+was rewritten (`WSB_PIN_0096_WRITE=1` on that one test id): `config.bank_version`,
+`config.items`, `config.prompt_version`, `config.summarizer.max_items` / `max_rare`, and the
+`messages` / `system` hashes of its 7 requests; the number of requests, their models and every
+other keyword are as before. Every other family's entry is byte-identical.

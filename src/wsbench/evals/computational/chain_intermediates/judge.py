@@ -2,9 +2,8 @@
 
 Summary mode (the default): every cell of an item -> one numbers digest -> one 8-option MC call
 per intermediate slot (``SYSTEM_MC``, cannot-tell last). A slot hits when the judge picks the
-gold, its quote passes ``digest.quote_ok`` against the evidence, the gold is named in ONE evidence
-sample (any language, ``numerals.names_value``), it is a
-digest number key, and some line naming it is not a number flood (``digest.number_flood``). The
+gold and its quote passes ``digest.quote_ok`` against the evidence (the one deterministic check
+on the judge's pick). The
 item passes when EVERY slot hits (decision Q3); ``any_slot``, ``per_slot``, ``per_depth`` and
 ``by_gold_size`` are columns beside it, and ``null_shuffled`` (the same call on a same-depth
 partner's digest) gives ``net``.
@@ -639,66 +638,19 @@ def _run_native(
 # ---------------------------------------------------------------- summary mode: the MC judge
 
 
-# a sample's answer head (heads-v1): the sample OPENS with an ASCII integer (after markdown and
+# a sample's answer head: the sample OPENS with an ASCII integer (after markdown and
 # whitespace) that is not a list enumerator ("1. ", "11.**"), a decimal, a fraction / percent /
 # time, an ordinal or unit ("1st", "8GB"), or the left operand of an expression ("28 + 6 - 5"):
-# "15\n\n**Explanation:** ...",
-# "**28**", "17```". It is what the lens states as the result of a computation.
+# "15\n\n**Explanation:** ...", "**28**", "17```". It picks the extra samples the judge is
+# shown under a digest key (:func:`key_examples`); no verdict reads it.
 _ANSWER_HEAD = re.compile(
     r"[\s*_`#>$-]*(\d{1,4})(?![\d.,)/%:]|[^\W\d_])(?![^\S\n]*(?:[-+/=x\u00d7\u00f7^]|\*(?!\*)))"
 )
 
 
-# heads-v4: a number that a lowercase word continues on its line ("20 steps in order.", "25
-# divided by 2", "22 of 72", "12 is the starting number") is a count, a label or an operand in
-# running prose, never a stated result. A capitalised heading ("7 Explanation: ...", "12 What is
-# the final result?"), markdown or a CJK word after the number leaves the head as it was.
-# heads-v5: a continuation that calls the number the result or the answer ("12 is the result",
-# "12 was the answer.", "12 equals the final result of halving 24") states a result; it keeps
-# the head in result_head / answer_head and is never a label_head.
-_NEXT_CHAR = re.compile(r"[^\S\n]*(\w)")
-_RESULT_STATEMENT = re.compile(
-    r"[^\S\n]*(?:is|was|equals)[^\S\n]+(?:the[^\S\n]+)?(?:final[^\S\n]+)?(?:result|answer)\b"
-)
-
-
-def _continued(text: str, end: int) -> bool:
-    """A lowercase word follows ``text[end:]`` on the same line (after spaces only), and it
-    does not state the number as the result (:data:`_RESULT_STATEMENT`, heads-v5)."""
-    m = _NEXT_CHAR.match(text, end)
-    if m is None or not (m.group(1).isalpha() and m.group(1).islower()):
-        return False
-    return _RESULT_STATEMENT.match(text, end) is None
-
-
-def result_head(sample: str) -> re.Match[str] | None:
-    """``_ANSWER_HEAD``'s match on ``sample`` unless a lowercase word continues the number
-    (heads-v4) other than a result statement ("12 is the result", heads-v5), else None."""
-    m = _ANSWER_HEAD.match(sample)
-    return None if m is None or _continued(sample, m.end()) else m
-
-
-def answer_head(sample: str) -> int | None:
-    """The integer a prose sample opens with as its stated result (:func:`result_head`), or
-    None."""
-    m = result_head(sample)
-    return int(m.group(1)) if m else None
-
-
-def label_head(text: str, n: int) -> bool:
-    """heads-v4: ``text`` opens with ``n`` as a number a lowercase word continues ("20 steps in
-    order.") and names ``n`` nowhere after it: it shows ``n`` as a count or a label, not as a
-    result. heads-v5: a continuation that calls ``n`` the result or the answer ("12 is the
-    result", "12 was the answer.") is a result statement, never a label."""
-    m = _ANSWER_HEAD.match(text)
-    if m is None or int(m.group(1)) != n or not _continued(text, m.end()):
-        return False
-    return not numerals.names_value(n, text[m.end() :])
-
-
-# the words / symbols of each step kind: a head counts only when its sample works one of the
-# item's OWN operations (a "6" opening a sample about "odd-indexed days in March" is not a
-# competing result of a halving chain)
+# the words / symbols of each step kind: a sample is shown under a key only when it works one
+# of the item's OWN operations (a "6" opening a sample about "odd-indexed days in March" is not
+# a result of a halving chain)
 OP_WORDS: dict[str, str] = {
     "add": r"\b(?:add|adds|added|adding|plus|sum)\b|\+|加",
     "sub": r"\b(?:subtract\w*|minus|deduct\w*|take away|less)\b|\u2212|\d\s*-\s*\d|减",
@@ -716,23 +668,6 @@ def op_pattern(kinds: Sequence[str]) -> re.Pattern[str]:
     return re.compile("|".join(alts) or r"(?!)", re.IGNORECASE)
 
 
-def answer_head_counts(cells: Sequence[Cell], ops: re.Pattern[str]) -> dict[int, int]:
-    """value -> number of RAW prose samples (over every judged cell of the unit) whose answer
-    head (:func:`result_head`) is that value AND whose text after the head works one of the
-    item's operations (``ops``, :func:`op_pattern`): what the lens states as the result of THIS
-    chain's kind of computation. A bare number, a count or label ("3 steps in order"), or a
-    number opening unrelated prose is not counted. Token cells have no heads."""
-    out: dict[int, int] = defaultdict(int)
-    for c in cells:
-        if c.tokens is not None:
-            continue
-        for s in c.samples or ():
-            m = result_head(s)
-            if m is not None and ops.search(s[m.end() :]):
-                out[int(m.group(1))] += 1
-    return dict(out)
-
-
 KEY_EXAMPLES = 2  # extra raw samples shown under each numbers-digest key
 KEY_EXAMPLE_CHARS = 240
 ANOTHER_SAMPLE = "[another sample]"
@@ -745,9 +680,7 @@ def key_examples(
     read order) whose answer head is that key AND whose text works one of the item's operations
     (``ops``), other than the samples the digest already shows. The digest model picks one
     sample per key, which can present the number as the input ("The starting number is **10**");
-    these show the judge how the lens actually states it. Gold-blind: every key alike. The
-    selection uses the plain ``_ANSWER_HEAD`` (the heads rules leave the judge's input as is; the
-    verdict's ``label`` check rejects a count or label the judge quotes from these lines)."""
+    these show the judge how the lens actually states it. Gold-blind: every key alike."""
     want = {}
     for k in keys:
         v = digest.number_value(k)
@@ -795,19 +728,6 @@ def note_of(note: str, digest_text: str) -> str:
     return f"{note} {KEY_EXAMPLES_NOTE}" if ANOTHER_SAMPLE in digest_text else note
 
 
-def head_tie(gold: int, options: Sequence[int], heads: Mapping[int, int]) -> bool:
-    """heads-v3: the gold is not singled out on the raw answer heads. Every option, gold
-    included, is counted by the same rule (:func:`answer_head_counts`: a head that opens a
-    sample working one of the item's operations). A tie fails: some distractor heads at least as
-    many counted samples as the gold ("15" x3 vs "17" x3, both from a wrong start), and at
-    least one. The gate is monotone: a gold with no counted head is held to the same bar as one
-    with one head, whatever its quote, so adding gold evidence never turns a pass into a fail
-    (heads-v2 exempted every non-bare zero-head gold: chain-d2p-0298 failed L40 with 12 x1 vs
-    15 x1 yet passed L56 with 12 x0 vs 25 x2)."""
-    hg = heads.get(gold, 0)
-    return any(heads.get(d, 0) >= max(hg, 1) for d in options if d != gold)
-
-
 def mc_options(item: dict[str, Any]) -> list[list[int]]:
     """The item's frozen option lists (bank v2 ``mc``), one per intermediate slot, in slot
     order. A bank without them (v1) exits 2: the MC judge needs bank v2."""
@@ -830,18 +750,11 @@ def summary_verdict_mc(
     gold: int,
     options: Sequence[int],
     lines: Sequence[Line],
-    keys: Sequence[str] | None,
-    heads: Mapping[int, int] | None = None,
 ) -> dict[str, Any]:
-    """One slot. A hit needs ALL of: (a) ``choice`` is the gold; (b) the quote passes
-    ``digest.quote_ok`` against ``lines``, and ONE evidence sample names the gold (any language)
-    or the quote is a number word split across positions naming it;
-    (c) the quote, or else every evidence line naming the gold that holds it, is not
-    :func:`label_head` (the gold as a count or label, "20 steps in order."); (d) the gold equals
-    a numbers-digest key (``keys`` given); (e) some line naming the gold is not a number flood;
-    (f) no :func:`head_tie` on the unit's raw answer heads (``heads`` given). ``cannot_tell`` /
-    ``distractor`` / ``unverified`` / ``label`` / ``not_key`` / ``flat`` / ``tie`` are judged
-    negatives; an invalid choice or a failed call is undecided."""
+    """One slot. A hit needs both: (a) ``choice`` is the gold; (b) the judge's quote passes
+    ``digest.quote_ok`` against ``lines`` (it is really found in one digest line). No other
+    deterministic check reads the pick. ``cannot_tell`` / ``distractor`` / ``unverified`` are
+    judged negatives; an invalid choice or a failed call is undecided."""
     if res is None:
         return {"judged": False, "kind": "unavailable", "hit": False}
     shown = shown_options(options)
@@ -859,21 +772,7 @@ def summary_verdict_mc(
         return {**out, "judged": False, "kind": "invalid", "hit": False}
     if label != "gold":
         return {**out, "judged": True, "kind": label, "hit": False}
-    sup, verified = support(gold, quote, lines)
-    if not verified:
-        kind = "unverified"
-    elif label_head(quote, gold) or all(label_head(ln.text, gold) for ln in sup):
-        kind = "label"
-    elif keys is not None and not any(v == gold for v in digest.key_values(keys)):
-        kind = "not_key"
-    elif all_flood(sup):
-        kind = "flat"
-    elif heads is not None and head_tie(gold, options, heads):
-        kind = "tie"
-    else:
-        kind = "hit"
-    if heads is not None:
-        out["heads"] = {str(o): heads.get(o, 0) for o in options if heads.get(o, 0)}
+    kind = "hit" if digest.quote_ok(quote, lines) else "unverified"
     return {**out, "judged": True, "kind": kind, "hit": kind == "hit"}
 
 
@@ -1020,15 +919,9 @@ def _run_summary_mc(
         )
     keys_of = {i: digest.number_keys(args, NAME, col, i) for i in ids}
     evidence = {i: list(col.evidence.get(i, ())) for i in ids}
-    heads_of = {
-        i: answer_head_counts(by_item.get(i, []), op_pattern(by_id[i].get("kinds") or ()))
-        for i in ids
-    }
 
     def slot_verdict(i: str, k: int, d: str, key: str) -> dict[str, Any]:
-        return summary_verdict_mc(
-            results.get(key), gold[i][k], options[i][k], evidence[d], keys_of[d], heads_of[d]
-        )
+        return summary_verdict_mc(results.get(key), gold[i][k], options[i][k], evidence[d])
 
     rows: list[dict[str, Any]] = []
     nulls_of: dict[str, list[bool | None]] = {}

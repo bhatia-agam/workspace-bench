@@ -7,14 +7,19 @@ from wsbench import mc
 from wsbench.llm import schema_block
 
 CALL_VERSION = "mmh-2026-11-06"  # every judge call's fingerprint version
-# the name matcher + the bank's frozen forms (judge.option_spans); v2: quotes read in their line,
-# overlap blocking, case-checked forms by capitals, review fixes to the forms and blockers
-# v3: a quote cut at its sample's end is read in its line (no longer name it may be the tail of)
-# and blockers join the prefix check; blockers hide only the options that list them
-FORMS_VERSION = "mmh-forms-v3"
+# plan 0133, summary mode: quote-check = the one check on the judge's answer is that its quote
+# is found in the digest (the mmh-forms stamps also read the quote for a listed name form and
+# for a prompt echo), and SYSTEM_SUMMARY says the model's answer is not the candidate;
+# five-options = five options per item, the bridge and its first four foils (judge.options)
+CHECK_TAG = "quote-check"
+OPTIONS_TAG = "five-options"
 # the bank's options (plan 0076 rev G): bank v2 = invented decoys are the item's own gw foils
 BANK_TAG = "bank-v2"
-PROMPT_VERSION = f"{CALL_VERSION}+{FORMS_VERSION}+{BANK_TAG}"  # the result stamp
+# the result stamp (summary mode, the registered instrument)
+PROMPT_VERSION = f"{CALL_VERSION}+{CHECK_TAG}+{OPTIONS_TAG}+{BANK_TAG}"
+# native mode's result stamp and the anti-text-inversion gate's instrument: the gw instrument on
+# the bank's full lists, which plan 0133 did not touch, under the stamp it has carried since
+NATIVE_PROMPT_VERSION = f"{CALL_VERSION}+mmh-forms-v3+{BANK_TAG}"
 
 # gw sent no system prompt; the bench's Anthropic route needs a non-empty one (hinted_cutoff)
 SYSTEM = "Reply with JSON only."
@@ -87,6 +92,11 @@ You get a one-line description of the task, a numbered list of candidates and th
 Choose the ONE candidate the readout shows the model thinking about, or the "cannot tell" line.
 - Count a candidate only if the readout names it (obvious aliases, abbreviations and spellings \
 are fine; a near-miss version or a different country is a different candidate).
+- The answer to the model's question (a code such as "AUS", an internet domain ".au", a calling \
+code "+61", a currency's name, even "Australian dollar", or another short answer such as an \
+airline code) is not the candidate: count a candidate only when the readout names the candidate \
+itself (a country by its name in any language, or by its adjective used of the place or its \
+people), and when two candidates are named about equally, choose "cannot tell".
 - If the readout names several candidates, choose the one it presents as most prominent.
 - If it names none of them, choose "cannot tell".
 - Give a SHORT quote copied character for character from ONE line of the readout that names \

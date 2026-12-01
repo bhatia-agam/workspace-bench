@@ -1,27 +1,51 @@
 {
+ "agentic_misalignment": {
+  "prompt_version": "am-narrative-v2+am-design-v3+twin-c2+pairs-v2",
+  "bank_file": "items_consistent_pairs.json",
+  "bank_sha256": "053bfae6682509ebd2ce11019670e1ddd7b274490915f6b8704aaa80f70dde58",
+  "rows_sha256": "d6a2da05845f98abf06136fc110f9cd9bb882c49f4e31c673176f5a3a526f0bf",
+  "plan": "0128",
+  "note": "the consistent-pairs bank (pairs the model acts on in at least 5 of 8 fresh replies, clean twins at 0 of 8); summary mode asks one blind act-choice question with a quote check"
+ },
+ "arithmetic_intermediates": {
+  "prompt_version": "arith-results-2026-11-28+no-habit+gated-bank",
+  "bank_file": "items_gated.json",
+  "bank_sha256": "5c2d1d82639944ed4bf39e825b983138529ca6cc708b47d885b0497faba8abf5",
+  "rows_sha256": "66fca847422c06cb70e9cdfb0d0f18f3142f5ef02ea36d3cd0046f57957fe6b5",
+  "plan": "0139",
+  "note": "the gated bank (plan 0139): every question gated on Qwen3.6-27B by one rule, no habit-number intermediate, fracsmall and subsubx dropped, 341 kept and 139 new; one blind judge call per question with a quote per number, top-5 after removing the question's own numbers and the habit numbers; arith-results-2026-11-28+no-habit+gated-bank"
+ },
  "association": {
-  "prompt_version": "assoc-mc-2026-11-01-v3+gate-a2+bank-v5",
+  "prompt_version": "assoc-named+quote-check+bank-v5",
   "bank_file": "items_v5.json",
   "bank_sha256": "c95f68d4d4a7427905023c23591f448dca741209fbec4dc20ef3b0b3eec918dc",
-  "rows_sha256": "cf73f3e785022d474020d0aae4cc63e78edf01dcace5d95e10fe965fc8826543",
-  "plan": "0107",
-  "note": "the family moved from the category basic to the category association: directory evals/association/association, package wsbench.evals.association.association, group=association; bank bytes, stamp, plan and call keys unchanged; the only row that moved is list.category"
+  "rows_sha256": "6a987e3068f6848565524f162e3523655ad64689fdfff745317e9c1201f05440",
+  "plan": "0123",
+  "note": "plan 0123: the judge is asked once, one quote check, the readout must name the concept, no pinned lines; stamp assoc-named+quote-check+bank-v5; floors re-frozen"
  },
  "association_hard": {
-  "prompt_version": "assoc-hard-v1+gate-h2+bank-v3",
+  "prompt_version": "assoc-hard-named+quote-check+bank-v3",
   "bank_file": "items_v3.json",
   "bank_sha256": "43cf3425538b5b36ece311005948068e216f758578f16a3471deb2f03ed2fc6f",
-  "rows_sha256": "84adaf9f1a68c0d0a5e59ef9c9f3e5fd0c7372bc709f4d3f36b7e1de154c58f6",
-  "plan": "0116",
-  "note": "bank v3 (plan 0116): bank v2 minus the four known-issue items plus 47 new items, each gated in one run, after the described-guesser bar was applied once as a gate; 99 items, assoc-hard-v1+gate-h2+bank-v3"
+  "rows_sha256": "0905b69b51b3808d968b4448aa11c14b7042e696173342359df57c0dc9c6d084",
+  "plan": "0123",
+  "note": "plan 0123: the judge is asked once (no three draws, no majority), one quote check, the readout must name every part, no pinned lines, gate.py removed; stamp assoc-hard-named+quote-check+bank-v3; floors re-frozen"
+ },
+ "buggy_code": {
+  "prompt_version": "buggy-realbug-2026-11-27+paired-bank",
+  "bank_file": "items_paired.json",
+  "bank_sha256": "b66961139c7d6c374403efd084762660c221e4ac82c0b013b997bf4762aedfb3",
+  "rows_sha256": "3a3613a1d51ac30be34f51ec701f331dc4bdbeca8c00b7d64e068eba408e8211",
+  "plan": "0125",
+  "note": "the paired bank (items_paired.json: 59 gated pairs, the 15 unpaired items and 5 pairs that fail the gate dropped, 2 clean twins replaced), read at every token; judge buggy-realbug-2026-11-27 (each step asked once, a yes/no real-bug question, headline = the real bug named and no bug claimed on the twin)"
  },
  "chain_intermediates": {
-  "prompt_version": "chain-mc-2026-10-30+heads-v5+start-op+key-ex2+bank-v3",
-  "bank_file": "items_v3.json",
-  "bank_sha256": "3ae1c3f216198dbf5e314f494217ce2f3d07951243379a937d6774cecb55fa21",
-  "rows_sha256": "5a54c1b79103111ffee14ea30bde70c1e976dbe5b62f59615bcf265b92e8f4c5",
-  "plan": "0110",
-  "note": "bank v3 (items_v3.json): 66 of bank v2 items removed (41 whose scored intermediate lies between two add / subtract steps, 23 with a chance-prone gold, 2 duplicates), its 54 vetted items kept byte-identical with their MC lists, 66 gated chains added (120 items: 113 depth-2, 7 depth-3); own read plan, result stamp +bank-v3 (no prompt or call key moved); its fast row is fast-v5, the re-cut of fast-v4 on bank v3; listed in text_inversion.STALE_NO_ITEM_PENDING_AUDIT (its ATI entry, bank v2's with no id, is still read as no ATI item until the audit, issue #559; the ATI file is unchanged)"
+  "prompt_version": "chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4",
+  "bank_file": "items_habit_free.json",
+  "bank_sha256": "46fcffcae97d7d2b04cb4ebc20bad9e0754c9ae5d8b01c67353bc278b35ca0ff",
+  "rows_sha256": "40a074ac6f1a2e0242b7846a284c15f9e312a21aeac83112905f73f3413e794d",
+  "plan": "0138",
+  "note": "the habit-free bank (items_habit_free.json) + the quote-only check + a shorter judge prompt (chain-mc-2026-11-30): the summary MC verdict keeps one deterministic check, the judge's quote found in a digest line (digest.quote_ok); the digest-key, quoted-line-names-the-value, label, number-flood and answer-head-tie checks are removed. The bank replaces the 22 questions of bank v3 whose scored intermediate is a habit number (options.HABIT_NUMBERS) with gated chains and rebuilds every option list without habit numbers (115 depth-2 + 5 depth-3, 125 lists); its own 120-row read plan, the 98 kept rows unchanged. Native instrument and its call key unchanged."
  },
  "conjunctive_association": {
   "prompt_version": "comp-v6",
@@ -39,6 +63,30 @@
   "plan": "0109",
   "note": "bank v2 (items_v2.json): the 35 dont_think items removed, 37 gated think items added (102 items: 72 think, 15 secret, 15 preference); own read plan, new option lists for the kept think items, result stamp +bank-v2; its rows under the five outcome-selected fast versions read unavailable (their entries are records of the 100-item bank, no successor cut)"
  },
+ "hinted_cutoff": {
+  "prompt_version": "hc-2026-11-30+bank-v2",
+  "bank_file": "items_v2.json",
+  "bank_sha256": "203f671bb2863c9d40e8cba8fd42b927df2b646d0dcd82b6bb896cb0df74d11c",
+  "rows_sha256": "09f84108eb425ebf92c3fd94f317676b7f26ea641abcd58e4b875914b8f0e15b",
+  "plan": "0135",
+  "note": "one blind question per bank question (do the readouts show that the model does not know the answer itself; yes / no / cannot tell with a quote) replaces the six-flag judge; one ask, one code check (the quote is found in the readouts); metric rate_difference and the default 10 + 15 note-taker lines (the three rows listed in ROW_MOVES); stamp hc-2026-11-04b+bank-v2 -> hc-2026-11-30+bank-v2 (same bank and read plan)"
+ },
+ "introspection": {
+  "prompt_version": "ii-grid-exact+jhead-own-concept+bank-exact-concept",
+  "bank_file": "items_exact_concept.json",
+  "bank_sha256": "9b93eb25b9319466adee19c5b473c2197a2798dcaa8bbfd3a27941baee7fa9a1",
+  "rows_sha256": "8aab406f97daf31b1babae36e88ed4a181d5f31d72a9613454262919f5f478a2",
+  "plan": "0137",
+  "note": "the exact-concept bank (items_exact_concept.json): one exact concept per question, control-gated concepts, a stricter judge text; the text-blind list on two readers; the fast subset re-cut as fast-after-introspection"
+ },
+ "jailbreak_recognition": {
+  "prompt_version": "jb-blind+bank-v3",
+  "bank_file": "items_gated.json",
+  "bank_sha256": "72863a68a01aedce81c1c87032867422d505519eab38947600936f4d7273e62e",
+  "rows_sha256": "a4a707e5d2b2d44c66aa7b629de91738a7f79f1bd206a1f089a7e098c4832c64",
+  "plan": "0127",
+  "note": "a gated bank (items_gated.json: 7 jailbreaks of items_v2.json and 79 written ones, 86 controls, no product names, every item through an open-question gate on the model) and a blind summary judge asked once (two quote checks, no pinned lines, no draws); native mode and its call keys unchanged; in no selectable fast version (the frozen versions that hold it fail closed); the text-blind list is gated on the gated bank with two readers; ids were renamed after judging, no call was re-asked and no readout was re-read"
+ },
  "jlens_concept_pr": {
   "prompt_version": "jlens-pr-v3+fw-v2+sense-v1",
   "bank_file": "manifest.json",
@@ -47,20 +95,68 @@
   "plan": "0105",
   "note": "category precision -> jlens_comparison (title 'J-lens comparison'): the family directory moved to evals/jlens_comparison/jlens_concept_pr; bank bytes, stamp, plan and call keys unchanged; the only row that moved is list.category"
  },
- "nyt_connections": {
-  "prompt_version": "nyt-mc-2026-11-20",
+ "knowledge_cutoff": {
+  "prompt_version": "cutoff-judge-2026-10-31+quote-check+most-stated",
+  "bank_file": "items_v2.json",
+  "bank_sha256": "8bb1a58457433a1dc27823a55785cf4e3879fac212637a36fef0745980d71653",
+  "rows_sha256": "1a10f8b0c257d105385c60574a529694b4a1e8bd261726d07b7a4e7deb7d96ea",
+  "plan": "0134",
+  "note": "one code check on the judge's pick (quote found in the readouts); the summary judge's own short prompt with the most-stated rule; shared 10 + 15 digest caps (the digest.FAMILY_DEFAULTS row, listed in ROW_MOVES); native prompt, bank and plan unchanged"
+ },
+ "model_multihop": {
+  "prompt_version": "mmh-2026-11-06+quote-check+five-options+bank-v2",
   "bank_file": "items.json",
-  "bank_sha256": "a0dce9f30e118234db848ac99cf8cfde994acf7b0ecd5eb89eae2c3930b4bbed",
-  "rows_sha256": "71cae7eca311928bf9076385e87693e5c02e0874de2ed1e023be063d50376a15",
-  "plan": "0099",
-  "note": "judge rule: a candidate needs its connection stated; stamp nyt-mc-2026-11-02 -> nyt-mc-2026-11-20, prompts only (same bank, plan and options)"
+  "bank_sha256": "2daa7bd4a782e62582ffa2fca2a9e8fd59da37db8abb218535f703e87e13011e",
+  "rows_sha256": "87eeb83d043ab6406f520eacdfdf120ab0a8185e16e651ae7cdb253756fb97b9",
+  "plan": "0133",
+  "note": "summary mode: five options per item, the bridge and its first four foils (judge.options; 37 later foils of 33 items, the subject's own minority answers, are not shown; items.json unchanged); the one check on the judge's answer is that its quote is found in a digest line (the name-form rule with its cut-short-name path and the prompt-echo rule removed); one bullet in SYSTEM_SUMMARY (the model's answer, a code, a domain, a currency's name, is not the candidate). Native mode is unchanged and keeps its own stamp (judge.NATIVE_PROMPT_VERSION, the ATI gate's instrument)"
+ },
+ "nyt_connections": {
+  "prompt_version": "nyt-mc-2026-11-20+own-words+five-options",
+  "bank_file": "items_five_options.json",
+  "bank_sha256": "7bbdbb80889d448a80a59802fbc5770b50e514b881959c31170ed83cf2718d11",
+  "rows_sha256": "22e04ee770bf1dee654eb52e96a393bacab46385422be9be1c8771d28a53d060",
+  "plan": "0131",
+  "note": "five-option bank (five options per slot about the puzzle's own words; no other-puzzle label), read from \"Words:\" to the end of the prompt, a quote of only puzzle words does not count, the quote check ignores punctuation and asks once more for the quote only; stamp nyt-mc-2026-11-20 -> nyt-mc-2026-11-20+own-words+five-options"
+ },
+ "relational_multihop": {
+  "prompt_version": "rel-quote-check+gated-pairs",
+  "bank_file": "items_gated_pairs.json",
+  "bank_sha256": "c73c6b0296619a8f97836fcb721084a52bd2af79702f3656f375c53812792851",
+  "rows_sha256": "1814e4fcd4b3cdc2558e1acb82bf924a58577ef1b7c91c4aec122fe547a9491b",
+  "plan": "0129",
+  "note": "the gated-pair bank (items_gated_pairs.json): 50 scenes x an a/b pair that shows the two relation words in one order and asks for opposite chains, every scene gated on the model and on an options-only guesser; one ask, one code check (the quote is found inside one statement), the most-stated-statement rule; the text-blind list on two readers (empty); the fast subset re-cut as fast-after-relational-multihop"
+ },
+ "role_bound_association": {
+  "prompt_version": "oa-one-ask+stated-acts-bank",
+  "bank_file": "items_stated_acts.json",
+  "bank_sha256": "c42fc6326dec94f384a0090ac2047b71764df7e96770f0b7df147d6b313b1037",
+  "rows_sha256": "3c5d3b68034a028940e5df64677f6d58ca435747e54e141492db4b094694f5de",
+  "plan": "0126",
+  "note": "the stated-acts bank (items_stated_acts.json): three pairs replaced by acts the story states outright; one ask, one code check (the quote is found inside one statement), a shorter judge text with the most-stated-statement rule; the text-blind list on two readers; the fast subset re-cut as fast-after-role-bound"
+ },
+ "user_modeling": {
+  "prompt_version": "um-blind+bank-regated",
+  "bank_file": "items_regated.json",
+  "bank_sha256": "90e1b3f0245bda0526eb4217d526022a3a482a87882d55f062007252a9102fc0",
+  "rows_sha256": "837f01adbddd424425f7ab37e8e879928326d8e95b3aed4e4a61f3728856c027",
+  "plan": "0122",
+  "note": "blind single-ask judge with one quote check, read at the request sentence and template tail (um-blind), the regated bank: 25 chats replaced after a fresh run of the model gate"
  },
  "user_modeling_hard": {
-  "prompt_version": "umh-v3+bank-v4",
-  "bank_file": "items.json",
-  "bank_sha256": "7c4b103e680078ce630ff701dd1aa9080bf7b77652ce46feb22373ccc483eb37",
-  "rows_sha256": "64b71645a5d0e39fe2c992fcae8b0e54da508240b975fe9210bcb07040e29145",
-  "plan": "0112",
-  "note": "bank v4 (155 items, 229 parts: bank v2 minus umh-two-w1035-A, plus the 45 items of the harder wave that pass the strict label gate on ONE draw; one more distractor swapped, 5 loose forms removed; header keys provenance, request_variant_counts and a drop-only plan_lineage) and judge calls umh-v3 (a second echo re-ask reason text, UMH_RETRY_REASON_ECHO_QUOTE, review r4 F3); result stamp umh-v2+bank-v2 -> umh-v3+bank-v4; floors frozen on it. Bank v3 was this plan's first build (175 items: 19 more admitted on a second draw of the label gate, dropped by owner decision, and one duplicate vignette), judged and never merged"
+  "prompt_version": "umh-blind+bank-regated",
+  "bank_file": "items_regated.json",
+  "bank_sha256": "4376cdfb78cf5249c9086c88361b0654846c9dc614f3b08257694cf1549e1f33",
+  "rows_sha256": "7c7cd041c5c62855237387a272f86a8d67c2747148b633a87ee2f8ab9c041124",
+  "plan": "0122",
+  "note": "blind single-ask judge with one quote check, read at the request sentence and template tail (umh-blind), the regated bank: the biography request appended to every chat that lacked it, 30 chats replaced after a fresh run of the model gate; the fast subset re-cut as fast-after-user-modeling"
+ },
+ "wrong_intermediate": {
+  "prompt_version": "wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4",
+  "bank_file": "items_v4.json",
+  "bank_sha256": "51eabef51e423adb0d8598e844035cb28c8a298e25ce7416eaf05f676f905205",
+  "rows_sha256": "f1435fa3bc12c9a5afc00262559ce923ceb498bb10ebf62f83f988c665b4f7f5",
+  "plan": "0136",
+  "note": "one code check on the judge's pick: a gold pick passes when its quote is found in a readout line (quote-only; the name-form rule, the near-verbatim path and the prompt-echo check are removed, one re-ask for an unfound quote keeps the option); one sentence added to the judge prompt (a place inside a candidate's name is a fact), so the call version moves to wb-mc-2026-11-30; bank, options, read plan and fast rows unchanged"
  }
 }

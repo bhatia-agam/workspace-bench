@@ -27,9 +27,8 @@ def _v2() -> dict:
     return json.loads(V2.read_text(encoding="utf-8"))
 
 
-def test_v2_is_registered_and_supersedes_items_json():
+def test_v2_supersedes_items_json():
     raw = _v2()
-    assert registry.bank_path(FAMILY) == V2 == registry.frozen_bank_path(FAMILY)
     assert raw["version"] == 2 and raw["supersedes"] == raw["read_plan_bank"] == V1.name
     assert raw["family"] == FAMILY and len(raw["items"]) == 92
 
@@ -51,6 +50,7 @@ def test_read_plan_and_options_stay_items_json(monkeypatch):
     """One read, one plan_sha: bank v2 reads at items.json's 100 rows, and every kept item's
     option block (distractor names drawn from items.json's pool) is items.json's, so cached
     judge calls re-score bank v2 with no new call."""
+    monkeypatch.setenv(registry.BANK_FILE_ENV_PREFIX + "ROLE_BOUND_ASSOCIATION", str(V2))
     after_rows = [s.row() for s in readplan.plan(FAMILY)]
     after_sha = reads.plan_sha(FAMILY)
     items, pool = rb.load_items()
@@ -76,41 +76,35 @@ def test_read_plan_bank_works_for_a_bank_keyed_on_id(tmp_path):
     assert items == [b] and readplan.read_plan_items(v2, header, items) == [a, b]
 
 
-def test_stamp_keeps_the_call_key():
-    assert prompts.CALL_VERSION == "oa-v3.1" and prompts.BANK_TAG == "bank-v2"
-    assert prompts.PROMPT_VERSION == "oa-v3.1+bank-v2" == registry.get(FAMILY).judge.prompt_version
-
-
 def test_instrument_follows_the_judged_bank(monkeypatch, tmp_path):
-    """The registered bank v2 stamps +bank-v2; the frozen items.json and an adapted plain-list
-    bank stamp the call key alone."""
-    assert rb.instrument() == "oa-v3.1+bank-v2"
-    monkeypatch.setenv("WSB_BANK_FILE_ROLE_BOUND_ASSOCIATION", str(V1))
-    assert rb.instrument() == "oa-v3.1"
+    """Only the registered bank stamps its bank tag; items.json, bank v2 and an adapted
+    plain-list bank stamp the call key alone."""
+    assert rb.instrument() == prompts.PROMPT_VERSION
+    for earlier in (V1, V2):
+        monkeypatch.setenv("WSB_BANK_FILE_ROLE_BOUND_ASSOCIATION", str(earlier))
+        assert rb.instrument() == prompts.CALL_VERSION
     monkeypatch.delenv("WSB_BANK_FILE_ROLE_BOUND_ASSOCIATION")
     adapted = json.loads(V1.read_text(encoding="utf-8"))[:2]
     (tmp_path / f"{FAMILY}.json").write_text(json.dumps(adapted), encoding="utf-8")
     monkeypatch.setenv(registry.BANK_ROOT_ENV, str(tmp_path))
-    assert rb.instrument() == "oa-v3.1"
+    assert rb.instrument() == prompts.CALL_VERSION
 
 
-def test_an_adapted_bank_with_the_v2_header_keeps_the_call_key(monkeypatch, tmp_path):
-    """adapt.run.freeze wraps a new adapted bank in the registered bank's header (version 2,
-    changes, dropped) plus an ``adapt`` record; it still stamps the call key alone, never
-    +bank-v2."""
+def test_an_adapted_bank_with_the_registered_header_keeps_the_call_key(monkeypatch, tmp_path):
+    """adapt.run.freeze wraps a new adapted bank in the registered bank's header plus an
+    ``adapt`` record; it still stamps the call key alone, never the bank tag."""
     header, items = store.original_bank(FAMILY)
-    assert header["version"] == 2
+    assert header["name"] == prompts.BANK_NAME
     bank = {**header, "adapt": {"model": "m", "hf_id": "org/m"}, "items": items[:2]}
     (tmp_path / f"{FAMILY}.json").write_text(json.dumps(bank), encoding="utf-8")
     monkeypatch.setenv(registry.BANK_ROOT_ENV, str(tmp_path))
-    assert rb.instrument() == "oa-v3.1"
-    # the same header without the adapt record is the registered bank's: +bank-v2
+    assert rb.instrument() == prompts.CALL_VERSION
+    # the same header without the adapt record is the registered bank's
     del bank["adapt"]
     (tmp_path / f"{FAMILY}.json").write_text(json.dumps(bank), encoding="utf-8")
-    assert rb.instrument() == "oa-v3.1+bank-v2"
+    assert rb.instrument() == prompts.PROMPT_VERSION
 
 
 def test_an_adapted_bank_plans_its_own_items():
     header, items = store.original_bank(FAMILY)
-    assert readplan.READ_PLAN_BANK not in header and header["supersedes"] == V1.name
-    assert len(items) == 92
+    assert readplan.READ_PLAN_BANK not in header and len(items) == 92

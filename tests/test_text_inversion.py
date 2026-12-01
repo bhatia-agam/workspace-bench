@@ -665,9 +665,9 @@ def test_moral_adapter_needs_both_sides_for_deliberative_items(tmp_path):
 
 
 def test_um_inferred_matches_the_family_constant():
-    from wsbench.evals.association.user_modeling import score as um
-
-    assert ti.UM_INFERRED == um.INFERRED
+    # plan 0122: the family's rows carry no `basis` any more (``score.INFERRED`` is gone); the
+    # constant stays for rows of earlier instruments (the committed panel entries)
+    assert ti.UM_INFERRED == "inferred_characterization"
 
 
 @pytest.mark.parametrize(
@@ -901,20 +901,14 @@ def _not_in_scope(family: str, entry: dict, tmp_path) -> BaseException:
     return e.value
 
 
-def test_arith_ati_entry_has_no_survivors(real_families):
-    """Plan 0083: all 105 survivors were frac items (q cancels, so no reader ever names p/q);
-    with frac dropped the entry, re-derived from the kept items' stored verdicts, keeps none,
-    and the family is out of scope (skipped, not failed) under ``anti_text_inversion``."""
-    from wsbench.banks import load_bank
-
-    entry = json.loads(ti.FROZEN.read_text(encoding="utf-8"))["arithmetic_intermediates"]
-    _h, items = load_bank(registry.bank_path("arithmetic_intermediates"))
-    bank = {it["id"] for it in items}
-    assert entry["gate"] == ti.GATE_VERSION and entry["ids"] == [] and entry["n_ati"] == 0
-    assert set(entry["status"]) == bank and entry["n_bank"] == len(bank) == 480
-    assert entry["n_invertible"] + entry["n_unverified"] == 480
-    assert entry["instrument"] == ti.gate_instrument("arithmetic_intermediates")  # native gate
-    assert entry["bank_sha"] == ti.bank_fingerprint("arithmetic_intermediates")
+def test_arith_not_gated(real_families):
+    """Plan 0139: the prompt is the expression, so a reader of the text computes the
+    intermediate (bank v2: 0 of 480 survived the panel). The family is excluded through
+    NOT_GATED, its frozen entry is dropped, and it is skipped (not failed) under
+    ``anti_text_inversion``."""
+    assert "arithmetic_intermediates" in ti.NOT_GATED
+    assert "arithmetic_intermediates" not in ti.gated_families()
+    assert "arithmetic_intermediates" not in json.loads(ti.FROZEN.read_text(encoding="utf-8"))
     with pytest.raises(ti.NotInScope):
         ti.subset_entry("arithmetic_intermediates")
 
@@ -943,9 +937,7 @@ def test_arith_frozen_panel_readouts_load_under_guards(tmp_path, monkeypatch, re
 
     def fake(cs, **kw):
         calls.extend(cs)
-        return {
-            c.key: {"states_value": False, "values": [], "basis": "none", "quote": ""} for c in cs
-        }
+        return {c.key: {"results": []} for c in cs}
 
     monkeypatch.setattr(arith, "run_calls", fake)
     spec = registry.get("arithmetic_intermediates")
@@ -1006,10 +998,9 @@ def test_gated_ids_are_the_judged_bank(real_families, monkeypatch):
     # basic_readout bank v7 reads with its own plan: every plan id is gated
     brmt = [s.id for s in readplan.plan("basic_readout") if ti.ati_scored(s)]
     assert ti.gated_ids("basic_readout") == brmt and len(brmt) == 90
-    # role_bound bank v2 (a wrapped bank keyed on id) reads items.json's plan: 100 rows, 92 judged
+    # role_bound stated-acts bank (a wrapped bank keyed on id) reads its own plan: every plan id
     rb = [s.id for s in readplan.plan("role_bound_association") if ti.ati_scored(s)]
-    rb_ids = ti.gated_ids("role_bound_association")
-    assert len(rb) == 100 and len(rb_ids) == 92 and set(rb_ids) < set(rb)
+    assert len(rb) == 92 and ti.gated_ids("role_bound_association") == rb
     poetry = [s.id for s in readplan.plan("poetry") if ti.ati_scored(s)]
     assert ti.gated_ids("poetry") == poetry  # its own plan: every plan id
     monkeypatch.setenv("WSB_BANK_FILE_USER_MODELING", "evals/association/user_modeling/items.json")

@@ -660,11 +660,22 @@ SAFETY_VERSIONS = "fast-safety-v"  # the prefix of every version of the (retired
 UNSTAMPED = "fast-unstamped"  # the store subset of a fast run whose rows carry no version
 
 
+AFTER_NUMBERED = 10**6  # a subset named for the change it follows is newer than a numbered one
+
+
 def version_key(version: str) -> tuple[str, int, str]:
-    """Sort key of a fast version name: its number as a number (``fast-v10`` after ``fast-v4``),
-    within its name prefix; a name without ``-v<N>`` sorts first under its own spelling."""
-    m = re.fullmatch(r"(.*)-v(\d+)", version)
-    return (m.group(1), int(m.group(2)), "") if m else (version, -1, version)
+    """Sort key of a fast subset name, oldest first within its name prefix. A numbered name
+    sorts by its number as a number (``fast-v10`` after ``fast-v4``). A name for the change it
+    follows (``fast-after-buggy-code``) sorts after every numbered one, in the order
+    ``fast.VERSIONS`` registers them (an unregistered one last, by spelling). Any other name
+    sorts first under its own spelling."""
+    if m := re.fullmatch(r"(.*)-v(\d+)", version):
+        return (m.group(1), int(m.group(2)), "")
+    if m := re.fullmatch(r"(fast(?:-safety)?)-after-.+", version):
+        order = list(fast.VERSIONS)
+        at = order.index(version) if version in order else len(order)
+        return (m.group(1), AFTER_NUMBERED + at, version)
+    return (version, -1, version)
 
 
 def _stamp(result: Any) -> str:
@@ -674,7 +685,7 @@ def _stamp(result: Any) -> str:
 def _is_default(stamp: str, family: str) -> bool:
     """Is a row stamped ``stamp`` a row of the default fast subset: the default version
     itself, or a version whose entry for the family is identical (``fast.compatible``)."""
-    return stamp == fast.DEFAULT or fast.compatible(stamp, family, against=fast.DEFAULT)
+    return fast.name(stamp) == fast.DEFAULT or fast.compatible(stamp, family, against=fast.DEFAULT)
 
 
 DERIVED_FAST = "the full run's verdicts restricted to the frozen fast questions"
@@ -784,7 +795,7 @@ def fast_version_of(result: Any) -> str | None:
     """The registered fast version ONE family's row was judged on: its own stamp. ``None`` for
     an unstamped row or an unregistered stamp: such a row has no membership (the default
     version is never assumed, a run cannot have been judged on a selection cut after it)."""
-    v = _stamp(result)
+    v = fast.name(_stamp(result))
     return v if v in fast.VERSIONS else None
 
 

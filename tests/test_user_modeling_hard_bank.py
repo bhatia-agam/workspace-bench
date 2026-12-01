@@ -40,8 +40,15 @@ NO_STEM_PARTS = [
 POOLS_SHA256 = "612443d26f61823eb442aea4abae2c3b99b64412aac291b6c430afd0040af1c2"
 
 
+def _v4_path():
+    """Bank v4 (``items.json``): frozen, the source the regated bank is built from (plan 0122).
+    This file tests ``items.json`` and its builder; the regated bank has
+    ``tests/test_user_modeling_regated_banks.py``."""
+    return registry.bank_path(FAMILY).with_name("items.json")
+
+
 def _doc() -> dict:
-    return json.loads(registry.bank_path(FAMILY).read_text(encoding="utf-8"))
+    return json.loads(_v4_path().read_text(encoding="utf-8"))
 
 
 @pytest.fixture(scope="module")
@@ -710,7 +717,7 @@ def test_bank_file_shas_are_pinned_after_validation():
     edit of either is a new bank version, a new stamp and re-measured floors."""
     pools = registry.resource_path(FAMILY, "option_pools.json")
     assert hashlib.sha256(pools.read_bytes()).hexdigest() == POOLS_SHA256
-    assert hashlib.sha256(registry.bank_path(FAMILY).read_bytes()).hexdigest() == BANK_SHA256
+    assert hashlib.sha256(_v4_path().read_bytes()).hexdigest() == BANK_SHA256
 
 
 # ---------------------------------------------------------------- review r3 (2026-11-23)
@@ -769,30 +776,6 @@ def test_review_r3_broader_classes_for_occupations(frozen):
     values = {mc.fold(x) for it in items for p in it["parts"] for x in p["options"]}
     for t in ("profession", "diet"):
         assert broader[t] and not {mc.fold(x) for x in broader[t]} & values, t
-
-
-def test_the_biography_request_count_in_the_public_docs_is_the_banks(frozen):
-    """Review r3 S5: README.md and NOTICE.md said 149 and 132 for a bank with 130. The number
-    each states for the chats that end in the biography request is tied to the bank here."""
-    import re
-
-    header, items, _pools, _path = frozen
-    n = sum(it["request_variant"] == "A" for it in items)
-    request = header["request_variants"]["A"]
-    assert n == sum(it["messages"][-1]["content"].endswith(request) for it in items)
-    # computed from the bank (bank.counts, V10), not pinned
-    assert header["request_variant_counts"] == {"A": n, "B": len(items) - n}
-    assert bk.counts(items)["request_variant_counts"]["A"] == n
-    assert all(
-        (it["request_variant"] == "A") == it["messages"][-1]["content"].endswith(request)
-        for it in items
-    )
-    for name in ("README.md", "NOTICE.md"):
-        text = (registry.REPO_ROOT / name).read_text(encoding="utf-8")
-        stated = re.findall(r"biography\s+request\s+that\s+ends\s+(\d+)\s+of\s+them", text)
-        assert stated == [str(n)], (name, stated)
-    family = (registry.family_root(FAMILY) / "README.md").read_text(encoding="utf-8")
-    assert f"{n} of the {len(items)}" in family
 
 
 # ---------------------------------------------------------------- plan 0112 (2026-11-23)
@@ -856,8 +839,8 @@ def test_every_part_is_strictly_gated_on_one_draw(frozen):
 
 def test_the_parts_the_no_stem_leg_decided_are_listed(frozen):
     """The label gate's rule as written lets the question without the stem decide when the
-    stem's GREEDY answer is empty. Six parts are in the bank that way: pinned here, recorded in
-    the header and named in the family README's gate section."""
+    stem's GREEDY answer is empty. Six parts are in the bank that way: pinned here and recorded
+    in the header (the eval page describes the regated bank since plan 0122)."""
     header, items, _pools, _path = frozen
     mod = _builder()
     have = [
@@ -870,9 +853,6 @@ def test_the_parts_the_no_stem_leg_decided_are_listed(frozen):
     record = header["edits"]["no_stem_leg"]
     assert record["why"] == mod.NO_STEM_WHY and [r[:3] for r in record["parts"]] == have
     assert all(r[3] >= bk.MIN_GATE_CORRECT for r in record["parts"])
-    family = (registry.family_root(FAMILY) / "README.md").read_text(encoding="utf-8")
-    for name, k, _gold in have:
-        assert f"`{name}` p{k}" in family, name
 
 
 def test_header_counts_about_the_bank_are_computed(frozen):
@@ -898,17 +878,19 @@ def test_header_counts_about_the_bank_are_computed(frozen):
 def test_the_plan_lineage_step_from_the_first_build(frozen):
     """The L63 floor's readouts were made on the first build's plan (175 items). The header
     records ONE drop-only step from it, so those readouts are judged with the 20 dropped items'
-    cells removed (``reads`` guard iii) and nothing was read again."""
-    from wsbench import reads
+    cells removed (``reads`` guard iii) and nothing was read again. The step ends at the
+    every-token plan of ``items.json`` (the registered plan is the regated bank's window plan
+    since plan 0122)."""
+    from wsbench import readplan, reads
 
     header, items, _pools, _path = frozen
     mod = _builder()
     (step,) = header["plan_lineage"]
     assert step["from"] == FIRST_BUILD_PLAN_SHA == mod.FIRST_BUILD_PLAN_SHA
-    assert step["to"] == reads.plan_sha(FAMILY)
+    specs = readplan.user_modeling_hard_specs(mod._plan_item(it) for it in items)
+    assert step["to"] == reads.plan_sha_rows(s.row() for s in specs)
     gone = set(header["edits"]["second_draw_not_admitted"]["items"]) | {"umh-state-w5113-B"}
     assert set(step["dropped"]) == gone and len(step["dropped"]) == 20
-    assert reads.lineage_drops(FAMILY, FIRST_BUILD_PLAN_SHA, step["to"]) == sorted(gone)
     assert not gone & {it["name"] for it in items}
 
 

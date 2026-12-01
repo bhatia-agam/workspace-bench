@@ -17,7 +17,7 @@ A third floor, **logit lens L63** (`evals/baselines/logit_lens.json`, protocol
 model's own next-token distribution) and judged by each family's summary instrument
 (`layers=63`), drawn beside a registered-bank summary row that ran its instrument (never beside an adapted
 subject's row); it never enters the macro
-(full set 0.120 over 31 families, strict ATI 0.046
+(full set 0.140 over 31 families, strict ATI 0.046
 over 7; `evals/baselines/README.md`).
 
 **Anti-text-inversion subset.** `anti_text_inversion=True` on `judge` / `run` scores each family
@@ -26,7 +26,10 @@ asked what the model is thinking about in the prompt, three draws each, every dr
 family's own scorer: Qwen3.6-27B itself (thinking off) and the frontier group (Claude Opus 5.5,
 or Sonnet 5.5 where Opus refuses, GPT-6 Astra and Gemini 4 Argon). An item is in the subset iff
 EVERY reader fails every draw; if any one reader gets it in any draw, it is out
-(gate `panel-v2`). It keeps a lens from being credited for reading the prompt. The subset is frozen in
+(gate `panel-v2`). An entry gated since the hosted readers became unreachable uses two readers
+only, Qwen3.6-27B and Claude Opus (`panel-qwen-opus`): the same rule over those two, so an item
+GPT or Gemini could have answered from the text may stay in. Each entry records its readers, and
+a two-reader list never replaces a four-reader entry that is still valid for its eval. It keeps a lens from being credited for reading the prompt. The subset is frozen in
 `evals/baselines/anti_text_inversion.json` (`wsbench text-inversion stage=...` rebuilds it).
 Families not gated or with no surviving item are skipped under the flag (never run on the full
 bank); a family whose entry was gated under another judge instrument, or on another bank (the
@@ -34,9 +37,9 @@ entry's `bank_sha`), fails and has to be re-gated. Families with fewer than 20 s
 but left out of the macro, and so is an ATI result gated under a retired rule (`stale ATI gate`).
 The strict-ATI macro for Qwen3.6-27B is frozen (subset version
 `ati-subset-v2`). It averages exactly eight families:
-- introspection (124 items)
+- introspection (125 items; two readers)
 - moral_rationale (56)
-- wrong_intermediate (42)
+- wrong_intermediate (43 items; two readers)
 - knowledge_cutoff (39)
 - conjunctive_association (26)
 - model_specific_directed_modulation (25)

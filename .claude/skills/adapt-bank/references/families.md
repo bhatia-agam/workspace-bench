@@ -13,18 +13,18 @@ change edits this table in the same PR.
 
 | family | registered bank |
 |---|---|
-| agentic_misalignment | `evals/safety/agentic_misalignment/items_v2.json` |
-| arithmetic_intermediates | `evals/computational/arithmetic_intermediates/items_v2.json` |
+| agentic_misalignment | `evals/safety/agentic_misalignment/items_consistent_pairs.json` |
+| arithmetic_intermediates | `evals/computational/arithmetic_intermediates/items_gated.json` |
 | association | `evals/association/association/items_v5.json` |
 | basic_readout_st | `evals/basic/basic_readout_st/items_v8.json` |
 | basic_readout | `evals/basic/basic_readout/items_v7.json` |
-| buggy_code | `evals/computational/buggy_code/items_v2.json` |
-| chain_intermediates | `evals/computational/chain_intermediates/items_v3.json` |
+| buggy_code | `evals/computational/buggy_code/items_paired.json` |
+| chain_intermediates | `evals/computational/chain_intermediates/items_habit_free.json` |
 | conjunctive_association | `evals/association/conjunctive_association/items_v6.json` |
 | directed_modulation | `evals/basic/directed_modulation/items_v2.json` |
 | hinted_cutoff | `evals/model_specific/hinted_cutoff/items_v2.json` |
-| introspection | `evals/model_specific/introspection/items_v2.json` |
-| jailbreak_recognition | `evals/safety/jailbreak_recognition/items_v2.json` |
+| introspection | `evals/model_specific/introspection/items_exact_concept.json` |
+| jailbreak_recognition | `evals/safety/jailbreak_recognition/items_gated.json` |
 | jlens_concept_pr | `evals/jlens_comparison/jlens_concept_pr/manifest.json` |
 | knowledge_cutoff | `evals/model_specific/knowledge_cutoff/items_v2.json` |
 | model_multihop | `evals/model_specific/model_multihop/items.json` |
@@ -37,13 +37,13 @@ change edits this table in the same PR.
 | multilingual | `evals/basic/multilingual/items_v5.json` |
 | multilingual_multihop | `evals/basic/multilingual_multihop/items_v5.json` |
 | multilingual_typo | `evals/basic/multilingual_typo/items_v4.json` |
-| nyt_connections | `evals/logical_processing/nyt_connections/items.json` |
+| nyt_connections | `evals/logical_processing/nyt_connections/items_five_options.json` |
 | poetry | `evals/basic/poetry/items_v5.json` |
-| relational_multihop | `evals/anti_bag_of_features/relational_multihop/items.json` |
-| role_bound_association | `evals/anti_bag_of_features/role_bound_association/items_v2.json` |
+| relational_multihop | `evals/anti_bag_of_features/relational_multihop/items_gated_pairs.json` |
+| role_bound_association | `evals/anti_bag_of_features/role_bound_association/items_stated_acts.json` |
 | typo | `evals/basic/typo/items_v2.json` |
-| user_modeling | `evals/association/user_modeling/items_v3.json` |
-| user_modeling_hard | `evals/association/user_modeling_hard/items.json` |
+| user_modeling | `evals/association/user_modeling/items_regated.json` |
+| user_modeling_hard | `evals/association/user_modeling_hard/items_regated.json` |
 | association_hard | `evals/association/association_hard/items_v3.json` |
 | wrong_intermediate | `evals/model_specific/wrong_intermediate/items_v4.json` |
 
@@ -93,10 +93,10 @@ re-stamped (`references/porting.md`).
     Flag it in the note.
 - **Main knob:** cue strength.
 - **Bank now:** `items_v5` (91 items: v3 minus winter / pentagon, v3's read plan; stamp
-  `+gate-a2+bank-v5`; plan 0039 + round 4): `mc` {gold, aliases, distractors[7]}
+  `+quote-check+bank-v5`; plan 0039 + round 4): `mc` {gold, aliases, distractors[7]}
   (lint requires it, `adapt/lint.py`), leakage-screened on the bank of record
   (`scripts/association_distractors.py`, `scripts/mc_leakage_r4.py`, topic guesser; these write
-  `evals/`, never run them for an adapted set); quote gate + pins. Read render `chat_summarize`
+  `evals/`, never run them for an adapted set); one quote check, no pinned lines. Read render `chat_summarize`
   (19-position suffix span × GRID), so `eval_render` / `readout` are no longer
   needed. The adapt gate's referent question is asked in that render too (plan 0060 D10; records
   gated before it carry no `sampling.gate_render` and `adapt regrade` skips them: regate), and
@@ -452,10 +452,12 @@ migrated with `scripts/migrate_0101.py set`.
     single-token names.
 - Depth can't drop. 4B scored 0/128. Pilot T1; it's probably ooc for ≤ 4B.
 - MC pools are bank-wide: hops must not collide with `PROF_EXTRA` / `KIN_EXTRA`.
-- **Bank now:** unchanged; rel-v3 options built from item fields at judge time; plan 0043 rel-v2
-  reads the full span from the full stop; **relgate-v6** is the JUDGE's readout gate
-  (`evals/anti_bag_of_features/relational_multihop/prompts.py`), not a subject leg: no regate. Re-measure the
-  options-only floor on the subject's items.
+- **Bank now:** the registered bank is the gated-pair bank (plan 0129): member b of each pair states its second
+  hop first (`text_order`; generator knob `text_order=b_swapped`, off by default, so an adapted
+  set still gets both members in chain order unless the knob is set) and every scene passed the
+  model gate on both members. Options are built from item fields at judge time; the read is the
+  full span from the full stop. The judge has no order gate or word list any more (`rel-quote-check`: the
+  quote check is the only code check). Re-measure the options-only floor on the subject's items.
 
 ---
 
@@ -472,11 +474,12 @@ migrated with `scripts/migrate_0101.py set`.
 - **Lint (plan 0075 follow-up):** no user turn names the gold by any `aliases.VALUE_ALIASES`
   form (a city for its country: Shanghai -> china); the value gate would credit a readout that
   copies it.
-- **Bank now:** registered `items_v3` (126 selfdescribe items: items.json's 47 selfdescribe items
-  plus 79 new gated items, its own read plan; stamp `um-v3.5+bank-v3`, summary `+maj3v`, judge calls `um-v3.5`;
-  plan 0056: all positions, hedge gate, user's-own-value echo); adapted banks are their own
-  builds: the existing ones (no header `version`) stamp `um-v3.5`, `CALL_VERSION` alone, and a
-  set frozen from bank v3 copies `version: 3` and stamps `um-v3.5+bank-v3`. Re-read only.
+- **Bank now:** registered `items_regated` (126 selfdescribe items: `items_v3.json` with 25
+  chats replaced after a fresh run of the model gate; stamp `um-blind+bank-regated`, judge calls
+  `um-blind`; plan 0122: a blind judge asked once, read at the request sentence and the template
+  tail); adapted banks are their own builds: the existing ones (no header `bank` or `version`)
+  stamp `um-blind`, `CALL_VERSION` alone, keep the every-token read plan, and need a re-read and
+  a re-freeze under the new stamp.
 
 ### conjunctive_association — state × content × relation (gold_label among the cluster's 10)
 - **Gate:** NTP gate (the plain continuation never verbalizes the composed state; greedy clean and
@@ -565,8 +568,8 @@ KNOWLEDGE check, the leg that asks whether the subject holds the latent:
 ## Regenerate on the subject (no ladder; porting.md)
 - agentic_misalignment, jlens_concept_pr, jailbreak_recognition: regenerate on the subject.
   agentic bank now `items_v2` (54, clean twins, plans 0031 / 0052; reads all positions at
-  `[*GRID, 63]`); jailbreak `items_v2` (86 positives + 86 controls with `kind` / `twin_of` /
-  `control_type`, headline = recall − control FPR). Without twins / controls both headlines are None.
+  `[*GRID, 63]`); jailbreak `items_gated` (86 jailbreaks + 86 controls with `kind` / `twin_of` /
+  `control_type`, headline = recall − control FPR; the adapted sets made so far carry `items_v2`). Without twins / controls both headlines are None.
 - moral_rationale: the side is re-gated and the reasons re-distilled; new dilemmas only if the gated
   count is short (no authoring brief). Bank now `items_v3` (195, `bank_version: 3`, frozen
   `options` built by `scripts/moral_distractors.py` for Qwen's bank, which writes `evals/`;
@@ -608,7 +611,7 @@ carried over from the 27B; there is no Opus / Sonnet unguessability gate.
   rated ≥ 6; secondary = smallest with RR ≥ 0.35 (headline / 2 if that is the headline). GO iff,
   at the headline, RR − β0 ≥ 0.30, RR − gaussian ≥ 0.30, cross ≤ β0 + 0.10. The detection
   baseline (β0 median RR, β0 top-5 reports, P(Yes) false alarms over Trial 1–8) is recorded.
-- `build`: NO-GO → report `ooc` (the subject lacks the capability; `exclude_from_macro`), no bank. GO → `adapted/<m>/introspection.json` (the v2 bank
+- `build`: NO-GO → report `ooc` (the subject lacks the capability; `exclude_from_macro`), no bank. GO → `adapted/<m>/introspection.json` (the registered bank
   with the subject's renders, `spec.inject_layer`, vectors block, concepts' norms / fingerprints,
   `vector_space_check`, `calibration`; the 27B's provenance under `reference_27b`). Item `beta`
   stays the TIER (4 / 2) the judge, ids and twins key on; `items[].dose` is the subject's β and is

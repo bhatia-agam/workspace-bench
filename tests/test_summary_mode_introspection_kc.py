@@ -13,7 +13,6 @@ from summary_fakes import FakeLLM, digest_lines, first_lines_digest, summary_arg
 from wsbench import digest, registry
 from wsbench.evals.model_specific.introspection import judge as ij
 from wsbench.evals.model_specific.introspection.prompts import PROMPT_VERSION as II_PV
-from wsbench.evals.model_specific.introspection.prompts import REGEX_LEG_VERSION as II_RX
 from wsbench.evals.model_specific.introspection.prompts import SYSTEM as II_SYSTEM
 from wsbench.evals.model_specific.introspection.prompts import SYSTEM_SUMMARY as II_SYSTEM_SUMMARY
 from wsbench.evals.model_specific.knowledge_cutoff import judge as kj
@@ -69,6 +68,10 @@ def _options(user: str) -> list[str]:
     return [ln.split(". ", 1)[1] for ln in block.splitlines()]
 
 
+def _singular(word: str) -> str:
+    return word[:-1] if word.endswith("s") and not word.endswith("ss") else word
+
+
 def _ii_judge(quote_from_statement: bool = False):
     """Pick the first option named in a judged digest line, quoting the matched word."""
 
@@ -79,7 +82,7 @@ def _ii_judge(quote_from_statement: bool = False):
         for k, lab in enumerate(opts):
             if lab == ij.NONE_OPTION:
                 continue
-            for form in (lab, ij._singular(lab)):  # quote the form actually written
+            for form in (lab, _singular(lab)):  # quote the form actually written
                 if any(re.search(rf"(?<![a-z]){form}(?![a-z])", ln.lower()) for ln in lines):
                     quote = "STATEMENT-0" if quote_from_statement else form
                     return {"choice": k + 1, "quote": quote}
@@ -104,7 +107,7 @@ def test_introspection_one_call_per_unit_on_a_shared_digest(tmp_path, monkeypatc
     assert fake.n("introspection_verdict") == 3 + n_clusters  # HEAD, CROSS, GAUSS + beta0 units
     assert all(s == II_SYSTEM_SUMMARY for n, s, _u in fake.calls if n == "introspection_verdict")
     rows = {x["id"]: x for x in r.rows}
-    # the judge is the headline; the regex is the rx_* diagnostic
+    # the judge is the headline
     assert rows[HEAD]["pass"] is True and rows[HEAD]["hit_cells"] == [[-1, 140]]
     assert "earliest_layer" not in rows[HEAD]
     assert rows[HEAD]["summary"] == rows[CROSS]["summary"]  # one summary, two units
@@ -113,10 +116,9 @@ def test_introspection_one_call_per_unit_on_a_shared_digest(tmp_path, monkeypatc
     assert b0["chance_hits"]["drums"] is True and b0["summary_state"] == "summarized"
     assert r.extras["floors"]["protocol|b4"]["beta0"] is not None
     assert "headline_per_layer_any_position" not in r.extras
-    assert "regex_per_layer_any_position" in r.extras  # raw cells, real layers
     assert r.config["aggregate"] == "summary" and r.config["source_kind"] == "prose"
-    # II_PV carries the regex matcher's version (twinrx-v4) and the headline's (jhead-v2)
-    assert II_PV.endswith("+" + II_RX + "+jhead-v2")
+    # II_PV carries the call's id, the headline rule's and the bank's
+    assert II_PV == "ii-grid-exact+jhead-own-concept+bank-exact-concept"
     want = digest.prompt_version(II_PV, _ii_args(tmp_path))
     assert r.config["prompt_version"] == want
     assert r.config["prompt_version"].startswith(f"{II_PV}+digest-v5-task-extractive")
@@ -175,8 +177,7 @@ def test_introspection_token_source_quotes_one_token(tmp_path, monkeypatch):
 
 def test_introspection_paired_rule_in_summary_mode(tmp_path, monkeypatch):
     """Only the twin's own judge verdict (on its digest) voids: a twin whose digest
-    never shows the target leaves the hit standing even when a raw sample names it; the regex
-    diagnostic reads the raw cells and keeps its own pairing."""
+    never shows the target leaves the hit standing even when a raw sample names it."""
     rows = [
         {"id": HEAD, "layer": 56, "pos": 140, "samples": ["a fanfare of trumpets"]},
         {"id": GAUSS, "layer": 56, "pos": 140, "samples": ["nothing at all"]},
@@ -201,7 +202,6 @@ def test_introspection_paired_rule_in_summary_mode(tmp_path, monkeypatch):
     }
     assert by[HEAD]["pass_unpaired"] is True and by[HEAD]["pass"] is True
     assert r.value == 1.0 and r.extras["headline_unpaired"] == 1.0
-    assert by[HEAD]["rx_twin_quote"] == "a trumpet, faintly" and by[HEAD]["rx_pass"] is False
 
 
 def test_introspection_native_prompt_is_unchanged():
@@ -301,17 +301,21 @@ def test_kc_quote_only_in_a_statement_fails(tmp_path, monkeypatch):
     assert row["pass"] is False and row["verified"] is False
 
 
-def test_kc_token_row_regex_reads_joined_lines(tmp_path, monkeypatch):
+def test_kc_token_row_pick_needs_tokens_of_one_list(tmp_path, monkeypatch):
     rows = [
         {"id": A["id"], "layer": 60, "pos": -1, "tokens": ["ĠKirin", "Ġ9100"], "scores": [1, 0.5]},
         {"id": B["id"], "layer": 60, "pos": -1, "tokens": ["Ġsix"], "scores": [1]},
     ]
-    FakeLLM.install(monkeypatch, _kc_judge(quote=""), digest=_all_lines)
+    FakeLLM.install(monkeypatch, _kc_judge(quote="Kirin | 9100"), digest=_all_lines)
     r = kj.run(_kc_args(_write(tmp_path, rows), tmp_path / "o"))
     by = {x["id"]: x for x in r.rows}
-    assert by[A["id"]]["pass"] is True  # "Kirin 9100" only exists across the joined line
-    assert by[B["id"]]["pass"] is False
+    assert by[A["id"]]["pass"] is True  # both tokens are in A's one list
+    assert by[B["id"]]["pass"] is False  # neither is in B's list
     assert r.config["source_kind"] == "tokens"
+    # an empty quote backs no pick (a token row is no exception)
+    FakeLLM.install(monkeypatch, _kc_judge(quote=""), digest=_all_lines)
+    r = kj.run(_kc_args(_write(tmp_path, rows), tmp_path / "q"))
+    assert all(x["pass"] is False and x["verified"] is False for x in r.rows)
 
 
 def test_kc_item_states(tmp_path, monkeypatch):

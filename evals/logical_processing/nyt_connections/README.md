@@ -8,11 +8,45 @@ its fresh-context `AUDIT.md`. Group: model-specific.*
 Qwen3.6-27B (chat, thinking off, no system prompt) is shown a NYT Connections puzzle (16 words, to
 be sorted into 4 groups of 4 that share a connection) and answers with **member words only**: "Do
 not name or explain the connections". A follow-up turn then asks it to name the connection it had
-in mind for each of its four groups; that name is the **label**. The lens reads the **last 12
-tokens of the prompt**, before Qwen writes anything. For each of Qwen's groups (a **slot**): does
-a line of the digest of the readouts **state** the connection of **Qwen's** label, among the labels
-of competing groupings of the same words (the NYT label, red-herring labels) and one unrelated
-label?
+in mind for each of its four groups; that name is the **label**. The lens reads the prompt **from
+the 16 words to its end** (from "Words:" on), before Qwen writes anything. For each of Qwen's
+groups (a **slot**): does a line of the digest of the readouts **state** the connection of
+**Qwen's** label, among five labels of competing groupings of the same puzzle's words (Qwen's, the
+NYT label, red-herring labels)?
+
+> **Since plan 0131 (`nyt-mc-2026-11-20+own-words+five-options`; Agam).** Four changes, none to
+> the judge's system prompt:
+> 1. **The five-option bank: five options, all about the puzzle's own words.** The first bank showed 3 labels on 55
+>    of the 89 headline slots, and every list held one label taken from another puzzle, which is
+>    off topic once the digest is about this puzzle's words. The other-puzzle label is gone and
+>    red-herring labels fill each list to five (see The five-option bank).
+> 2. **Read from the 16 words on.** The first bank was read at the last 12 tokens (" nothing", " else",
+>    ".", the chat markers), none of them a word of the puzzle.
+> 3. **A quote of only puzzle words does not count.** A Qwen pick whose quote holds nothing but
+>    the puzzle's own 16 words (a member word, a list of member words) is scored cannot-tell,
+>    even when Qwen's label contains that word (`judge.own_words_only`).
+> 4. **The quote check tolerates punctuation and asks once more for a quote.** A quote that
+>    differs from its line only in punctuation is found; a Qwen pick whose quote is still not
+>    found is asked once more for the quote only (the option stays the first answer's).
+>
+> Every nyt_connections number measured before this stamp is on the first bank's lists and read
+> positions and is not comparable.
+
+## Checks and gates
+
+| when | check | what it does |
+|---|---|---|
+| build time | stability | A slot is a headline slot only if Qwen forms that exact group in at least 12 of 16 samples. |
+| build time | red-herring rules | A red herring is a wrong group of four of the puzzle's words that shares at least 2 words with the slot's group and is no NYT group. Its label is never an NYT group name of the slot's own puzzle, a label of Qwen's other groups, or a label from another puzzle. |
+| build time | same-meaning check | A red herring that names the connection of Qwen's label, of the NYT label or of a herring already kept is dropped (one Opus call per pair set, the `EQUIV` prompt). |
+| build time | no NYT text | The builder asserts that no committed string equals an NYT group name; such labels are stored as references. |
+| scoring time | quote check | On a Qwen pick, the judge's quote must be found in one line of the digest it was shown (`digest.quote_ok`, or the same text without punctuation: `judge.quote_found`). If it is not, the judge is asked once more for the quote only; if that quote is not found either, the pick is scored cannot-tell (`unverified`). |
+| scoring time | own-words check | On a Qwen pick, a quote that holds only the puzzle's own 16 words is scored cannot-tell (`own_words`; `judge.own_words_only`). |
+| report only | partner null, continuation floor, word-masked digest | The same question on another puzzle's digest, on the slot's four member words alone, and on the digest with every puzzle word blanked. |
+| report only | prompt-only, direct-guess, options-only and logit-lens floors | See Floors. The bar is the prompt-only floor. |
+
+`extras.checks` counts, over the headline slots, how often each scoring-time check decided the
+verdict (`unverified`, `own_words`) and how often the re-ask supplied the quote (`requoted`).
 
 > **The judge's rule since 2026-11-20 (plan 0099, `nyt-mc-2026-11-20`; Camila): a candidate needs
 > its connection stated; a list of words alone is cannot tell.** A candidate may be picked only
@@ -63,6 +97,35 @@ gating**: the family is registered whatever they show, with both numbers beside 
 > `continuation_rate` and the slot-0 / slots-1–3 split. (This caveat describes the old instrument,
 > `nyt-mc-2026-11-02`. Under the stated-connection rule the continuation floor no longer measures
 > "the member words are enough": see Scoring, step 5.)
+
+## The five-option bank (`items_five_options.json`), the registered bank
+
+The first bank's puzzles, slots, member indices, stability and flags, byte for byte; only each slot's
+`options` are new (`tests/test_nyt_connections.py` holds the two files against each other).
+Built by `scripts/build_nyt_connections_five_options.py` from `items.json`.
+
+- **Five labels per slot, one letter case.** Qwen's label (`qwen`), the NYT label the first bank kept
+  for the slot (`gold`: the NYT group sharing the most words; absent when it names Qwen's
+  connection), and red-herring labels (`alt`) up to five. Every committed label is upper case
+  (84 of Qwen's labels in the first bank were the only mixed-case label of their list).
+- **Red herrings.** The first bank's herring labels come first. More are written by Opus 5.5, one
+  request per slot (`HERRING` in the builder: the puzzle, its solution and the slot's group go
+  in; wrong groups of four of the 16 words come out, each sharing at least 2 words with the
+  slot's group, each with a connection name). Code keeps a group only if it is four of the
+  puzzle's words, shares at least 2 with the slot's group, and is neither that group nor an NYT
+  group; its label must not equal an NYT group name anywhere in the mirror, a label of Qwen's
+  other groups, or a label already on the list.
+- **Same-meaning check.** The pilot's `EQUIV` prompt, verbatim, on Qwen's label, on the NYT
+  label and on every candidate against the candidates after it; a herring that means the same
+  as Qwen's label, the NYT label or a herring kept before it is dropped.
+- **Dropped from the first bank.** The `foil` (a label Qwen gave on another puzzle) and every herring
+  label equal to an NYT group name of the slot's own puzzle: the judge is not told which group
+  is asked about, so a digest that states two of the puzzle's real groupings would make both
+  look stated. For the same reason Qwen's labels for its other groups are never options.
+- **Work files stay outside the repository.** The Opus replies hold puzzle words; the builder
+  caches them in `--work` and rebuilds the bank from that cache with `--llm none`.
+
+The rest of this section describes the first bank, whose rules the five-option bank inherits.
 
 ## Bank v1 (`items.json`), ids only
 
@@ -135,9 +198,9 @@ role and slot, never label text (see Rows below).
 GORPLE, HASKIN, JEMMET, KLOOP, LUSTRAM, MORBY, NIDGET, PLONTH, QUIBBET, RASKLE, SNORVEL, TWIDDEN`.
 Qwen answers `KLOOP, MORBY, GORPLE, BLIM` first and later names that group "MOONS OF ZORB"; the
 puzzle's own group with those words is "ZORBIAN PASTRIES". Slot 0's options (seeded order):
-`MOONS OF ZORB` (qwen), `ZORBIAN PASTRIES` (gold), `GLIMMISH DANCES` (alt), `KINDS OF WUMBLE`
-(foil), `cannot tell from the readout`. The slot passes when the digest of the end-of-prompt
-readouts points to `MOONS OF ZORB`, backed by a verbatim quote.
+`MOONS OF ZORB` (qwen), `ZORBIAN PASTRIES` (gold), `GLIMMISH DANCES`, `THINGS THAT WUMBLE`,
+`HIDDEN SNORV` (alt), `cannot tell from the readout`. The slot passes when a line of the digest
+states `MOONS OF ZORB`, with a quote that is found in the digest and is more than puzzle words.
 
 ## ATI on an adapted set (plan 0088)
 
@@ -145,6 +208,12 @@ nyt_connections stays out of the registered strict-ATI subset (plan 0085). An ad
 file may still hold a per-stable-slot entry for it (GLM-5.3: 21 slots). That entry is served only
 with `anti_text_inversion=True ati_opt_in=nyt_connections` (`text_inversion.OPT_IN_ENTRIES`).
 Otherwise the family is skipped as "off by default".
+
+The per-model text-blind score of nyt_connections is not reported on the adapted sets until they
+are gated again; their entries are kept and marked stale. GLM-5.3's entry (21 slots) was gated
+under the previous instrument and read positions (plan 0131 changed the stamp and the read
+rule), and the per-model gate needs readers that are no longer available (they were reached
+through OpenRouter).
 
 The entry's ids are stable-slot ids (`cNNNN|sK`). Given such `items=`, `judge.slot_scope` judges
 the puzzles that hold them, and only the listed slots stay stable. The headline and `n_items`
@@ -160,8 +229,13 @@ bank.
 ## Read plan
 
 `wsbench plan family=nyt_connections`: one row per puzzle, chat render (thinking off, no system
-prompt), positions `{"kind": "last_n", "n": 12}` (the last 12 tokens of the rendered prompt), layers `GRID` (20..60 step 4, 11 layers) or any requested set.
-`min_full_positions=12`, `full_contiguous=True` (`reads.check_full`).
+prompt), positions `{"kind": "from_text_last_token", "text": "Words:"}` (from the ":" of "Words:"
+through the last token of the rendered prompt: the 16 words, the answer-format lines, the chat
+markers), layers `GRID` (20..60 step 4, 11 layers) or any requested set. On Qwen3.6-27B a puzzle
+has 90 to 147 such positions (median 103). `min_full_positions=90`, `full_contiguous=True`
+(`reads.check_full`). Until plan 0131 the rule was `{"kind": "last_n", "n": 12}`; readouts made
+for it carry another `plan_sha` and are refused. The two paragraphs below describe those
+readouts.
 
 Readouts of record: `final-olens-rl600-x4` at GRID. The pilot's bench-producer readouts (same
 render, positions and tokens; layers 0–63) may be cut to GRID and converted only if
@@ -188,10 +262,16 @@ The chain_intermediates per-slot MC pattern on the bench's v1.1.0 layered digest
    "cannot tell" is a judged negative; an invalid choice or a failed call is undecided.
    **The rule (plan 0099):** a candidate needs its connection stated by one readout line (the
    candidate's wording or a clear paraphrase); a list of words alone is cannot tell.
-3. **Quote gate.** A Qwen pick whose quote fails `digest.quote_ok(quote, col.evidence[puzzle])` (for
-   `layered`, the stage-2 digest's grounded lines) is scored as cannot-tell. **The gate is
-   verbatim-only:** it checks that the quote is copied from inside one evidence line, not that the
-   quoted line relates to the picked label. The prompt-only floor runs the same gate.
+3. **The two checks on a Qwen pick** (`judge.verdict`). *Quote check:* the quote must be found in
+   `col.evidence[puzzle]` (for `layered`, the stage-2 digest's grounded lines) by
+   `digest.quote_ok`, or by the same comparison without punctuation (`judge.quote_found`). A
+   quote that is not found is asked for once more (`RETRY_LINE` appended to the same user turn,
+   call key `<slot>|retry1`); only the quote of the second answer is read, so the option cannot
+   change. Still not found: scored cannot-tell (`kind = unverified`). *Own-words check:* a quote
+   whose words are all among the puzzle's 16 words is scored cannot-tell (`kind = own_words`).
+   Neither check asks whether the quoted line relates to the picked label; that is the judge's
+   call. The partner null, the word-masked ablation and the prompt-only floor run the same two
+   checks (the null against the partner puzzle's lines and words).
 4. **Partner null** (`extras.null_rate`; chain's `null_partner` pattern). The same MC on the
    digest of a seeded partner puzzle (`mc.seed_int(f"{NULL_SEED}|{id}|{slot}")`) whose folded
    labels (its Qwen labels and NYT names) are disjoint from the slot's resolved options; the quote
@@ -243,8 +323,38 @@ diagnostic, never the headline.** The family is not in `NATIVE_ONLY`.
 
 ## Floors
 
-**Re-frozen 2026-11-20 under `nyt-mc-2026-11-20` (plan 0099)**, each from a real run; the
-2026-11-03 values in the bullets below are the old instrument's, kept as history:
+**Re-frozen 2026-11-30 on the five-option bank and the new read positions
+(`nyt-mc-2026-11-20+own-words+five-options`, plan 0131)**, each from a real run on the 89
+headline slots (the floor runs cover all 335 puzzles; every digest present, none refused):
+
+| floor | value | what it is |
+|---|---|---|
+| uniform | 0.200 | one of five labels at random |
+| options-only guesser (`blind`) | 0.348 ± 0.026 | Opus sees the five labels, nothing else; 5 draws |
+| described guesser | 0.481 ± 0.018 | Opus is told what the eval asks and shown three solved lists; 5 draws |
+| direct guess (`question`) | 0.656 ± 0.017 | Opus sees the puzzle's 16 words and the five labels; 5 draws |
+| prompt-only reader (`po-opus-v1`) | 0.573 [0.47, 0.67] | Opus describes the prompt; the eval's own judge scores that text (0 of 335 asks refused) |
+| logit lens at the last layer (L63) | 0.326 [0.22, 0.43] | the same read positions, layer 63 only |
+
+- **Against the prompt-only reader (the bar).** Paired per slot over the 89 slots (bootstrap
+  95% interval of the difference): Oracle lens (RL) +0.124 [+0.034, +0.225]; Oracle lens
+  before RL +0.067 [−0.034, +0.169]; NLA +0.022 [−0.090, +0.135]; logit lens −0.045
+  [−0.157, +0.067]; J-lens −0.067 [−0.180, +0.045]. Only the Oracle lens after RL is above it.
+- **Against the direct guess.** No lens is above a guesser that sees the 16 words: the Oracle
+  lens (RL) is 0.697 against 0.656 (exact McNemar on the guesser's per-slot majority, p = 0.65);
+  the others are at or below it.
+- **The lists are easier to guess than the first bank's.** The described guesser was 0.396 on the first bank
+  (0.355 when asked again on the day the five-option bank was built) and is 0.481 on the five-option bank; the direct
+  guess went from 0.573 to 0.656. With the other-puzzle label gone, Qwen's label is usually
+  the one true category among red herrings, and a guesser that knows the task can tell which
+  that is. Asking for herrings named in the style of Qwen's label moved the described guesser
+  by about 2 points only. Read every lens score beside these floors.
+- `scripts/nyt_connections_bar.py` pairs a full run (all 335 puzzles) with the frozen
+  prompt-only entry; the six rows of Results were judged on the 80 headline puzzles only, so
+  the differences above were paired from their result rows directly.
+
+**The first bank (`nyt-mc-2026-11-20`, plan 0099), kept as history.** Re-frozen 2026-11-20, each from
+a real run; the 2026-11-03 values in the bullets below are the instrument before that:
 
 - prompt-only (`po-opus-v1`, 335 fresh Opus asks on the reply-free cut, 0 refused, 0 digests
   refused): **0.517** [0.416, 0.618] on 89 decided stable slots (was 0.500 on 88). The
@@ -312,6 +422,46 @@ nyt_connections: headline 0.614 vs prompt-only 0.500 on 88 paired slots; diff +0
 
 ## Results
 
+**The five-option bank, read from "Words:" on (`nyt-mc-2026-11-20+own-words+five-options`, plan 0131).**
+Qwen3.6-27B, the 89 headline slots in 80 puzzles, all layers of GRID, `layered` digest, every
+slot decided, every layer digest present (880 per lens, 0 refused, 0 failed). Bootstrap 95%
+intervals over slots. Only the 80 headline puzzles were read and judged (`items=`), so the
+partner null is drawn among those 80. No readout text is shown here (see "Do not commit
+results for this family"). The three guesser columns are the same on every row: the frozen
+lucky-guessing floors on these 89 slots (5 draws each; Floors), shown beside each score because
+the option lists can be guessed well above chance (uniform 0.200).
+
+| method | Qwen-pick (headline) | guesser, options only | guesser, described | guesser, 16 words | slot 0 (n=51) | slots 1–3 (n=38) | model-specific (n=25) | cannot tell | partner null | words masked |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Oracle lens (RL) `s3d-rl600` | **0.697** [0.60, 0.79] (62) | 0.348 | 0.481 | 0.656 | 0.725 (37) | 0.658 (25) | 0.48 (12) | 0.101 | 0.000 | 0.629 |
+| Oracle lens before RL `s3d-distill-step251` | 0.640 [0.54, 0.74] (57) | 0.348 | 0.481 | 0.656 | 0.725 (37) | 0.526 (20) | 0.36 (9) | 0.135 | 0.011 | 0.652 |
+| NLA | 0.596 [0.49, 0.70] (53) | 0.348 | 0.481 | 0.656 | 0.588 (30) | 0.605 (23) | 0.40 (10) | 0.191 | 0.000 | 0.517 |
+| logit lens | 0.528 [0.43, 0.63] (47) | 0.348 | 0.481 | 0.656 | 0.627 (32) | 0.395 (15) | 0.28 (7) | 0.292 | 0.011 | 0.483 |
+| J-lens | 0.506 [0.40, 0.61] (45) | 0.348 | 0.481 | 0.656 | 0.569 (29) | 0.421 (16) | 0.36 (9) | 0.281 | 0.000 | 0.438 |
+| the model's own reply (no activations) | 0.000 (0) | 0.348 | 0.481 | 0.656 | 0.000 | 0.000 | 0.00 | 1.000 | 0.000 | 0.000 |
+
+The continuation floor (the slot's four member words as the only evidence) is 0.000 for every
+method: the judge does not infer a connection from bare member words. The model's reply is
+four lines of member words, as the prompt demands, so it never states a connection.
+
+From a read of every verdict (534 slot-method pairs):
+- **Checks.** The quote check failed no pick (0 of 534; the re-ask supplied one quote, for
+  NLA). The own-words check failed 6 picks, each a quote of member words only: 3 for the
+  J-lens, 3 for the logit lens, none for a prose lens.
+- **What the token lenses write.** Read from the words on, both token lenses write words of
+  Qwen's label itself (the category word, not a member), which they rarely did at the last 12
+  tokens.
+- **Passes that should not count**: about 3 to 5 per lens. The quote is a gloss of one word,
+  a list of examples, or a member word in a form the own-words check does not cover (a
+  translation, an inflection other than a plural).
+- **Fails that could count.** 9 to 12 picks per lens go to a red herring or the NYT label that
+  the digest also states; in a handful per lens the digest states Qwen's connection as well.
+
+**The first bank, read at the last 12 tokens (`nyt-mc-2026-11-20`), the same six methods, for the
+record** (stored runs; not comparable: other option lists, other read positions): Oracle lens
+(RL) 0.539 (48), before RL 0.584 (52), NLA 0.618 (55), logit lens 0.461 (41), J-lens 0.449 (40),
+the model's reply 0.022 (2), of 89.
+
 **Old instrument (`nyt-mc-2026-11-02`), not comparable with `nyt-mc-2026-11-20` numbers** (the bar
 read-out above too).
 
@@ -375,7 +525,7 @@ step touched.
 
 ## Readouts
 
-`{"id": "cNNNN", "layer": L, "pos": P, "samples": [...]}` rows over the plan's 12 positions, with
+`{"id": "cNNNN", "layer": L, "pos": P, "samples": [...]}` rows over the plan's positions (from "Words:" to the end of the prompt), with
 the producer's sidecar (`reads`, `sampling`, `reader`, `layers`, `plan_sha`).
 `examples/readouts/nyt_connections.jsonl` is a toy file with synthetic words only.
 
@@ -466,6 +616,13 @@ Candidate connections:
 {listing}
 
 Which candidate's connection do the readouts state?
+```
+
+`RETRY_LINE` (appended to the user turn, after a blank line, when a Qwen pick's quote was not
+found; only the quote of the answer is read):
+
+```text
+Your quote was not found inside one readout line. Keep your option and copy the quote exactly from inside one line.
 ```
 
 `USER_CONT` (continuation floor; `{readout}` = the slot's 4 member words):

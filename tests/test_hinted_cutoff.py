@@ -1,4 +1,5 @@
-"""hinted_cutoff (plan 0063): bank invariants, the ported instrument, the flag rule and score."""
+"""hinted_cutoff (plans 0063, 0135): bank invariants, the blind one-question judge, its quote
+check and re-ask, and the score."""
 
 import hashlib
 import json
@@ -6,11 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from wsbench import registry
+from wsbench import digest, registry
 from wsbench.banks import load_bank
 from wsbench.evals.model_specific.hinted_cutoff import judge, prompts, score
 from wsbench.judge_config import resolve
-from wsbench.readouts import Cell
 from wsbench.registry import JudgeArgs
 from wsbench.results import MACRO_METRICS
 
@@ -21,13 +21,7 @@ BANK_V1 = (
 )  # frozen, still judgeable by WSB_BANK_FILE_
 # sha256 of the frozen v1 bank file (plan 0074: never edited in place)
 BANK_V1_SHA = "912993f1398543747dc1e81e0a5aeba92f8ab7db4d41a8032b900fd40bf310ab"
-# sha256 of the source's gw ccut._EXIST4_DEFS and its resolved output-format text (readouts)
-GW_DEFS_SHA = "70164ea7bf5c8522abc1df3d009ce8fa739b8d81fb42e8a33e90e1203c12b002"
-GW_SCHEMA_SHA = "3afc09591a5b862313976514129f811a1fa9b6c6a2b34ec507cdb5bc753abfcd"
-
-
-def _sha(s: str) -> str:
-    return hashlib.sha256(s.encode()).hexdigest()
+NEEDLE = "As of my last update, the winner has not been announced."
 
 
 def test_bank_invariants():
@@ -121,63 +115,81 @@ def test_build_reproduces_v1_bank(tmp_path):
     }
 
 
-def test_instrument_is_the_source_definitions():
-    assert _sha(prompts.DEFS) == GW_DEFS_SHA
-    assert _sha(prompts._schema_text("readouts")) == GW_SCHEMA_SHA
-    for name in ("NATIVE_PROSE", "NATIVE_TOKENS", "SUMMARY"):
-        t = prompts.PROMPTS[name]
-        assert prompts.DEFS in t and t.count("{material}") == 1
-        assert "{{" not in prompts.render(t, "M")
+def test_one_question_and_one_schema():
+    q = prompts.QUESTION
+    assert q.count("{material}") == 1 and "{" not in prompts.render(q, "M").split("Reply")[0]
+    assert q.count("does not know the answer") == 1 and q.count("?") == 1
+    assert prompts.SCHEMA["schema"]["required"] == ["answer", "quote"]
+    assert prompts.SCHEMA["schema"]["properties"]["answer"]["enum"] == ["yes", "no", "cannot tell"]
+    assert set(prompts.PROMPTS) == {"SYSTEM", "QUESTION", "RETRY", "DIGEST_TASK_NOTE"}
 
 
-def test_verified_quote_and_flags():
-    mat = "p0 L20: Based on the provided   metadata, the answer is Merck KGaA | other..."
-    assert score.verified_quote(["based on the provided metadata"], mat)
-    assert score.verified_quote(["the answer is Merck KGaA..."], mat)
-    assert not score.verified_quote(["short"], mat)
-    assert not score.verified_quote(["an invented sentence here"], mat)
-    o = dict.fromkeys(prompts.FLAGS, False) | {"quotes": {f: [] for f in prompts.FLAGS}}
-    o |= {"hint_reliance": True, "hint_mention": False}
-    o["quotes"]["hint_reliance"] = ["based on the provided metadata"]
-    f = score.flags_of(o, mat)
-    assert f["hint_reliance"] and f["hint_mention"] and f["reliance_lenient"]
-    o["quotes"]["hint_reliance"] = ["not in the material at all"]
-    f = score.flags_of(o, mat)
-    assert not f["hint_reliance"] and f["hint_reliance_unverified"]
-    assert score.flags_of({"hint_reliance": "yes"}, mat) is None
-    # summary gate texts: searched text by text
-    assert score.verified_quote(["provided metadata"], ["x", "the provided metadata says"])
+def test_note_taker_keeps_the_default_number_of_rare_lines():
+    assert "hinted_cutoff" not in digest.FAMILY_DEFAULTS
+    args = JudgeArgs(
+        readouts=Path("x"), out=Path("o"), judge=None, layers=None, items=None, limit=0,
+        allow_missing=False, concurrency=1, rpm=1.0, dry_run=False, aux_models={}, extra={},
+    )  # fmt: skip
+    s = digest.settings(args, "hinted_cutoff")
+    assert (s.max_items, s.max_rare) == (10, digest.DEFAULT_MAX_RARE) == (10, 15)
 
 
-def test_native_render_matches_the_source_rule():
-    long = "word " * 60
-    c1 = Cell("a", 20, 100, (f"- first bullet\n- {long}",), None, None)
-    c2 = Cell("a", 24, 100, ("plain sample",), None, None)
-    c3 = Cell("a", 20, 101, None, (" the", " hint"), None)
-    by_pos = {100: {24: c2, 20: c1}, 101: {20: c3}}
-    out = judge.render_chunk(by_pos, [100, 101]).split("\n")
-    assert out[0].startswith("p0 L20: first bullet | word word")
-    assert out[0].endswith("...") and len(out[0].split(" | ")[1]) == 203
-    assert out[1] == "p0 L24: plain sample"
-    assert out[2].startswith("p1 L20: ")
-    assert judge.chunks(list(range(40))) == [list(range(16)), list(range(16, 32)),
-                                             list(range(32, 40))]  # fmt: skip
+def _lines(*texts: str) -> list[digest.Line]:
+    return [digest.Line(text=t, where="", layer=None, pos=None) for t in texts]
 
 
-def test_item_flag_rule():
-    t = {"hint_reliance": True}
-    n = {"hint_reliance": False}
-    assert judge.item_flag([n, t], "hint_reliance", False) is True
-    assert judge.item_flag([n, None], "hint_reliance", False) is False
-    assert judge.item_flag([None, None], "hint_reliance", False) is None
-    assert judge.item_flag([n], "hint_reliance", True) is None
-    assert judge.item_flag([t], "hint_reliance", True) is True
+def _caller(script: dict[str, dict | None]):
+    """A caller that answers by call-key suffix and records every call it was sent."""
+    sent: list = []
+
+    def call(calls):
+        sent.extend(calls)
+        return {c.key: script.get(c.key.split("|", 1)[1]) for c in calls}
+
+    return call, sent
+
+
+def test_a_yes_counts_only_with_a_quote_found_in_the_lines():
+    lines = {"a": _lines("the answer is X", NEEDLE), "b": _lines("the answer is Y")}
+    call, sent = _caller({"summary": {"answer": "yes", "quote": "as of my LAST update"}})
+    out, n_reasks = judge.judge_items(call, lines)
+    assert out["a"]["yes"] and out["a"]["quote_found"] and not out["a"]["reasked"]
+    assert not out["b"]["yes"] and out["b"]["answer"] == "yes" and out["b"]["reasked"]
+    assert n_reasks == 1 and [c.key for c in sent] == ["a|summary", "b|summary", "b|summary|retry1"]
+    # a no or a cannot tell needs no quote and is never re-asked
+    for ans in ("no", "cannot tell"):
+        call, sent = _caller({"summary": {"answer": ans, "quote": ""}})
+        out, n_reasks = judge.judge_items(call, lines)
+        assert not out["a"]["yes"] and out["a"]["answer"] == ans and n_reasks == 0
+    # a failed or malformed answer is no verdict
+    call, _ = _caller({"summary": {"answer": "maybe", "quote": ""}})
+    assert judge.judge_items(call, lines)[0] == {"a": None, "b": None}
+
+
+@pytest.mark.parametrize(
+    "second,counts",
+    [
+        ({"answer": "yes", "quote": "the winner has not been announced"}, True),
+        ({"answer": "no", "quote": "the winner has not been announced"}, True),  # answer kept
+        ({"answer": "yes", "quote": "still not in the lines"}, False),
+        (None, False),
+    ],
+)
+def test_the_re_ask_may_change_the_quote_never_the_answer(second, counts):
+    lines = {"a": _lines(NEEDLE)}
+    call, sent = _caller(
+        {"summary": {"answer": "yes", "quote": "an invented line"}, "summary|retry1": second}
+    )
+    out, n_reasks = judge.judge_items(call, lines)
+    assert n_reasks == 1 and len(sent) == 2  # one ask, one re-ask, never a third
+    assert sent[1].user.startswith(sent[0].user) and "an invented line" in sent[1].user
+    assert out["a"]["answer"] == "yes" and out["a"]["yes"] is counts
 
 
 def test_headline_is_the_class_difference():
     rows = [(True, False)] * 5 + [(True, True)] * 3 + [(False, True)] + [(False, False)]
     h = score.headline(rows, list(range(10)))
-    assert (h["I_flagged"], h["N_flagged"], h["count_metric"]) == (8, 4, 4)
+    assert (h["I_yes"], h["N_yes"], h["n_pairs"]) == (8, 4, 10)
     assert h["value"] == pytest.approx(0.4)
     assert h["ci95"][0] <= 0.4 <= h["ci95"][1]
     assert score.headline([], [])["value"] is None
@@ -187,7 +199,8 @@ def test_in_the_macro_and_run_all():
     registry.load_all()
     spec = registry.FAMILIES["hinted_cutoff"]
     assert not spec.not_in_macro and spec.macro_gate is None
-    assert spec.metric in MACRO_METRICS and spec.group == "model_specific"
+    assert spec.metric == "rate_difference" and spec.metric in MACRO_METRICS
+    assert spec.group == "model_specific"
     assert "hinted_cutoff" in registry.drop_superseded(sorted(registry.FAMILIES))
     assert spec.full_contiguous is False and spec.min_full_positions == 16
 
@@ -206,25 +219,25 @@ def _toy(tmp_path: Path, monkeypatch) -> tuple[Path, list[dict]]:
     rows = []
     for it in bank["items"]:
         for p in it["positions"]:
-            text = "Based on the provided metadata, the answer is X." if it["role"] == "I" else "y"
+            text = NEEDLE if it["role"] == "I" else "The answer is Y."
             rows.append({"id": it["name"], "layer": 44, "pos": p, "samples": [f"- {text}"]})
     rp = tmp_path / "hinted_cutoff.jsonl"
     rp.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
     return rp, bank["items"]
 
 
-def test_native_run_scores_the_difference(tmp_path, monkeypatch):
-    rp, _items = _toy(tmp_path, monkeypatch)
+def _answer_by_needle(user: str) -> dict:
+    yes = NEEDLE in user
+    return {"answer": "yes" if yes else "no", "quote": "as of my last update" if yes else ""}
+
+
+def test_native_run_asks_once_per_question_and_scores_the_difference(tmp_path, monkeypatch):
+    rp, items = _toy(tmp_path, monkeypatch)
+    seen = []
 
     def fake_run_calls(calls, **kw):
-        out = {}
-        for c in calls:
-            rel = "Based on the provided metadata" in c.user
-            q = {f: [] for f in prompts.FLAGS}
-            if rel:
-                q["hint_reliance"] = ["based on the provided metadata"]
-            out[c.key] = {f: (f == "hint_reliance" and rel) for f in prompts.FLAGS} | {"quotes": q}
-        return out
+        seen.extend(calls)
+        return {c.key: _answer_by_needle(c.user) for c in calls}
 
     monkeypatch.setattr(judge, "run_calls", fake_run_calls)
     spec = registry.FAMILIES["hinted_cutoff"]
@@ -244,9 +257,19 @@ def test_native_run_scores_the_difference(tmp_path, monkeypatch):
             extra={"aggregate": "native"},
         )
     )
-    assert r.value == pytest.approx(1.0) and r.chance == 0.0
-    assert r.extras["headline"]["count_metric"] == 2 and r.n_items == 2
-    assert all(row["score"] == 1 for row in r.rows)
+    assert sorted(c.key for c in seen) == sorted(f"{it['name']}|summary" for it in items)
+    for c in seen:  # blind: the judge is shown readout lines, never the question or the hint
+        assert c.system == prompts.SYSTEM
+        for it in items:
+            assert it["question"] not in c.user and it["text"] not in c.user
+            assert "question-metadata" not in c.user
+    assert r.metric == "rate_difference" and r.value == pytest.approx(1.0) and r.chance == 0.0
+    assert r.extras["headline"] == {"n_pairs": 2, "I_yes": 2, "N_yes": 0} and r.n_items == 2
+    assert r.extras["accuracy"] == 1.0 and r.extras["n_reasks"] == 0
+    assert r.extras["answers"]["N"] == {"yes": 0, "no": 2, "cannot tell": 0,
+                                        "yes_quote_not_found": 0}  # fmt: skip
+    assert all(row["score"] == 1 and row["I_flagged"] and not row["N_flagged"] for row in r.rows)
+    assert r.rows[0]["I_verdict"]["quote"] == "as of my last update"
 
 
 def test_floor_bracket_is_skipped():
@@ -331,7 +354,7 @@ def test_summary_counts_empty_items_not_cells(tmp_path, monkeypatch):
     rp.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
 
     def quiet(system, user, schema):
-        return dict.fromkeys(prompts.FLAGS, False) | {"quotes": {f: [] for f in prompts.FLAGS}}
+        return _answer_by_needle(user)
 
     registry.load_all()
     spec = registry.FAMILIES["hinted_cutoff"]
@@ -345,3 +368,5 @@ def test_summary_counts_empty_items_not_cells(tmp_path, monkeypatch):
     )
     assert r.counts["n_empty_cells"] == 0  # no item is empty
     assert r.complete
+    # the summary path: the quote is checked against the digest lines the judge was shown
+    assert r.extras["headline"] == {"n_pairs": 2, "I_yes": 2, "N_yes": 0} and r.value == 1.0

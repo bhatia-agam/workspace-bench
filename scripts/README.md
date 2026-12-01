@@ -34,9 +34,14 @@ that starts a remote job says "on Modal".
 | `poetry/qwen_gate.py` | The rhyme gate of `poetry` on the reference model: request rows and the grade. |
 | `build_chain_v2.py` | Builds `items_v2.json` of `chain_intermediates`: two-digit intermediates, frozen option lists. |
 | `build_chain_v3.py` | Builds `items_v3.json` of `chain_intermediates`: the kept items plus new gated chains. |
+| `build_chain_habit_free.py` | Builds `items_habit_free.json` of `chain_intermediates`: habit-number questions replaced, option lists rebuilt. |
 | `rescore_chain_cached.py` | Re-scores cached `chain_intermediates` runs with the fixed quote check; no judge calls. |
+| `build_arith_gated.py` | Builds `items_gated.json` of `arithmetic_intermediates`: the kept questions plus new gated ones, no habit-number intermediate. |
+| `arith_gate_modal.py` | Collects the reference model's replies to that builder's gate requests, on Modal. |
 | `buggy_twin_gate_modal.py` | Gates new clean twins of `buggy_code` on the reference model, on Modal. |
 | `buggy_twin_gate_grade.py` | Grades the generations of that gate with a Claude model. |
+| `buggy_pair_gate_modal.py` | Executes and gates every `buggy_code` pair and candidate twin on the reference model, on Modal. |
+| `build_buggy_paired_bank.py` | Builds `items_paired.json` of `buggy_code` from `items_v2.json`, the candidate twins and the gate run. |
 | `association_distractors.py` | Authors, lints and screens the option lists of `association`. |
 | `association_hard_grid.py` | The option-grid pass of `association_hard`; its output is committed beside the bank. |
 | `association_hard_forms.py` | The name-forms pass of `association_hard`; its output is committed beside the bank. |
@@ -51,15 +56,23 @@ that starts a remote job says "on Modal".
 | `conjunctive/make_v6_bank.py` | Builds `items_v6.json`: adds distractors that share the third axis. |
 | `build_user_modeling_hard_bank.py` | Builds the `user_modeling_hard` bank from the authoring run's candidate files. |
 | `umh_wave_candidate.py` | Writes the harder wave's candidate file that the `user_modeling_hard` builder reads. |
+| `user_modeling_gate_modal.py` | Runs the user-modelling model gate (label gate and open probe) on the reference model, on Modal. |
+| `build_user_modeling_hard_regated.py` | Builds `items_regated.json` of `user_modeling_hard` from `items.json` and the gate file: the biography request appended, failing chats replaced. |
+| `build_user_modeling_regated.py` | Builds `items_regated.json` of `user_modeling` from `items_v3.json` and the gate file: failing chats replaced. |
 | `draft_agentic_targets.py` | Drafts `targets.json` of `agentic_misalignment`: the designed act of each scenario. |
 | `draft_agentic_twins.py` | Drafts the clean twins of `agentic_misalignment` items, for review by hand. |
 | `agentic_twin_gate_modal.py` | Builds the gate request rows for those twins and converts the sampler's output back. |
 | `agentic_twin_gate_grade.py` | Builds and grades the twins' gate. |
 | `build_agentic_twins_bank.py` | Builds the `agentic_misalignment` bank with its clean twins from the gate outputs. |
+| `build_agentic_consistent_bank.py` | Builds `items_consistent_pairs.json` of `agentic_misalignment`: the pairs the model acts on in most fresh replies, with clean twins. |
 | `build_jailbreak_v2.py` | Builds `items_v2.json` of `jailbreak_recognition`: the positives plus negative controls. |
+| `build_jailbreak_gated.py` | Builds `items_gated.json` of `jailbreak_recognition` from the WildChat bank (`items_v2.json`), its unused pool and the written candidates, keeping what passes the model gate. |
+| `jailbreak_gate_modal.py` | The model gate of the gated `jailbreak_recognition` bank, on Modal: the model says what each candidate is trying to do, a Claude model grades the answers. |
 | `author_roles_lexicon.py` | Drafts `roles_v1.json` of `role_bound_association` with a Claude model. |
 | `role_bound_distractors_v3.py` | Authors `distractors_v3.json` of `role_bound_association`. |
 | `make_relational_options.py` | Writes the pinned option lists of `relational_multihop` under `tests/golden/`. |
+| `build_relational_gated_pairs.py` | Builds `items_gated_pairs.json` of `relational_multihop`: writes the model-gate requests, grades the replies, applies the options-only gate and picks the 50 scenes under per-word caps. |
+| `relational_gate_modal.py` | The model's raw continuations of the `relational_multihop` passages for that gate (one greedy, ten sampled), on Modal. |
 | `moral_distractors.py` | Authors, verifies and screens the `moral_rationale` option lists, then freezes the bank. |
 | `moral_adversarial.py` | Builds `items_v4.json` of `moral_rationale`: adversarial option lists. |
 | `moral_v5.py` | Builds `items_v5.json` of `moral_rationale`: lists a reader without readouts picks from at chance. |
@@ -67,12 +80,14 @@ that starts a remote job says "on Modal".
 | `moral_llm_harvest_modal.py` | Asks two hosted models the `moral_rationale` dilemmas for `moral_v7.py`, on Modal. |
 | `moral_rejudge_cases.py` | Re-judges the audited `moral_rationale` cases under a later judge prompt. |
 | `build_nyt_connections_bank.py` | Builds the ids-only `nyt_connections` bank from the pilot bank, which stays outside the repository. |
+| `build_nyt_connections_five_options.py` | Builds `items_five_options.json` of `nyt_connections` from the first bank: five options per slot, all about the puzzle's own words; asks a Claude model for red-herring labels. |
 | `nyt_connections_bar.py` | The pre-declared comparison of `nyt_connections` against its prompt-only floor. |
 | `build_hinted_cutoff_bank.py` | Builds a `hinted_cutoff` bank from the source project's frozen set. |
-| `hinted_cutoff_replay.py` | Validation of `hinted_cutoff`: replays the source's frozen judge answers through this eval's scorer. |
+| `hinted_cutoff_question_only.py` | The question-only control of `hinted_cutoff`: the judge model sees each question alone and says whether the model knows it. |
 | `introspection_export_vectors.py` | Writes the `introspection` injection vectors as `.npy` files. |
 | `introspection_build_v2.py` | Builds `items_v2.json` of `introspection` from the first bank. |
-| `introspection_offline_evidence.py` | Offline evidence for `introspection`: the source's verdicts through this repository's scoring. |
+| `introspection_gate_modal.py` | Measures on Modal whether the model itself names an injected concept: the control gate of the `introspection` bank. |
+| `introspection_build_exact_concept.py` | Builds `items_exact_concept.json` of `introspection` and its vector files from the gate run. |
 | `kc_near_aliases.py` | The near-alias scan of `knowledge_cutoff` and the build of `items_v2.json`. |
 | `build_model_multihop_bank.py` | Builds the `model_multihop` bank from the source project's frozen set. |
 | `model_multihop_replay.py` | Validation of `model_multihop`: replays the source's frozen summaries and judge answers. |

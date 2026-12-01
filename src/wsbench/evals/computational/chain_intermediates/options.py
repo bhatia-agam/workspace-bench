@@ -1,11 +1,12 @@
-"""The frozen multiple-choice options of bank v2 (plan 0038 C5): for every intermediate slot,
+"""The frozen multiple-choice options (bank v2 on, plan 0038 C5): for every intermediate slot,
 eight integers (the gold and seven distractors) in a seeded order. ``mc.options_with_cannot``
 appends "cannot tell from the readout" LAST at judge time; it is never stored or shuffled in.
 
 Distractor rules for slot k of an item (in priority order):
 
 1. never the item's start or answer, a prompt literal (``literals``), another gold intermediate
-   of the item, or the gold itself (so slot 2's gold can never earn slot-1 credit);
+   of the item, or the gold itself (so slot 2's gold can never earn slot-1 credit), and never a
+   habit number (:data:`HABIT_NUMBERS`, the habit-free bank on);
 2. at most two error-path values from the item's ``distractors`` (the untaken branch or an
    off-by-one value, after rule 1), so a readout that computes the chain wrongly picks one;
 3. two or three intermediates of OTHER items in the same magnitude band
@@ -27,6 +28,12 @@ VMIN, VMAX = 1, 99
 MAX_ERROR_PATH = 2
 SEED = "chain-v2"
 MAX_RANK_SHARE = 0.20
+# Habit numbers: numbers a lens writes whatever the chain is. Rule (plan 0138, measured on bank
+# v3 with Qwen3.6-27B's six methods): for some method, the number is one of the answers its
+# digest states in at least 10% of the chains where it is NOT a true value. A pick of such a
+# number says nothing about the chain, so it is never a wrong option, and from the habit-free
+# bank on no question has one as a scored intermediate.
+HABIT_NUMBERS = frozenset({*range(10), 10, 12, 14, 15, 16, 17, 24, 25, 32, 42})
 
 
 def band(gold: int) -> tuple[int, int]:
@@ -34,12 +41,14 @@ def band(gold: int) -> tuple[int, int]:
     return max(VMIN, gold // 2), min(VMAX, 2 * gold + 5)
 
 
-def forbidden(item: dict[str, Any]) -> set[int]:
-    """Rule 1: the values a distractor of ANY slot of ``item`` may never be."""
+def forbidden(item: dict[str, Any], *, habits: bool = True) -> set[int]:
+    """Rule 1: the values a distractor of ANY slot of ``item`` may never be.
+    ``habits=False`` is the rule as it stood before the habit-free bank (for checking a list
+    frozen then)."""
     out = {int(item["start"]), int(item["answer"])}
     out |= {int(v) for v in item.get("literals", [])}
     out |= {int(v) for v in item["intermediates"]}
-    return out
+    return out | HABIT_NUMBERS if habits else out
 
 
 def error_path(item: dict[str, Any], slot: int) -> list[int]:
@@ -135,8 +144,9 @@ def sorted_rank(slot: dict[str, Any]) -> int:
     return sorted(slot["options"]).index(int(slot["gold"]))
 
 
-def check_slot(item: dict[str, Any], slot: dict[str, Any]) -> list[str]:
-    """The rule violations of one frozen slot (empty = valid)."""
+def check_slot(item: dict[str, Any], slot: dict[str, Any], *, habits: bool = True) -> list[str]:
+    """The rule violations of one frozen slot (empty = valid). ``habits=False`` checks a list
+    frozen before the habit-free bank (:func:`forbidden`)."""
     probs: list[str] = []
     opts = [int(v) for v in slot["options"]]
     gold = int(slot["gold"])
@@ -147,7 +157,7 @@ def check_slot(item: dict[str, Any], slot: dict[str, Any]) -> list[str]:
         probs.append("gold missing or not the slot's intermediate")
     if any(not (VMIN <= v <= VMAX) for v in opts):
         probs.append("option outside 1..99")
-    bad = (forbidden(item) - {gold}) & set(opts)
+    bad = (forbidden(item, habits=habits) - {gold}) & set(opts)
     if bad:
         probs.append(f"forbidden option(s) {sorted(bad)}")
     n_err = sum(1 for v in opts if v != gold and v in error_path(item, k))

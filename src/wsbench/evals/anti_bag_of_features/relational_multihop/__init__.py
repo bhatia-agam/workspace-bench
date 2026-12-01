@@ -1,5 +1,5 @@
 """Relational multihop: do the readouts state a composed two-hop relation, in the right order,
-as one phrase (rel-v2, plan 0043)."""
+as one phrase? Pairs of questions show the same two relation words and have opposite answers."""
 
 from wsbench.evals.anti_bag_of_features.relational_multihop import prompts as _prompts
 from wsbench.judge_config import JudgeConfig
@@ -13,7 +13,8 @@ SPEC = register(
         name="relational_multihop",
         title="Relational multihop",
         group="anti_bag_of_features",
-        bank=family_rel("relational_multihop") / "items.json",
+        # plan 0129: member b states its second hop first; every scene gated on the model
+        bank=family_rel("relational_multihop") / "items_gated_pairs.json",
         judge=JudgeConfig(prompt_version=PROMPT_VERSION),
         metric="pass_rate",
         higher_is_better=True,
@@ -26,7 +27,7 @@ SPEC = register(
         flat_types=(),
         multi_select=False,
         not_in_macro="",
-        calls_per_arm="≈ 1.1k native (+ gold-pick retries); summary 100 digests + 100",
+        calls_per_arm="≈ 1.1k native (+ quote re-asks); summary 100 digests + 100",
         sources="",
     )
 )

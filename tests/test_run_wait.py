@@ -210,14 +210,11 @@ def test_digest_concurrency_cap_is_gone_and_the_rest_is_retained(family):
 
 def test_agentic_keeps_its_other_digest_defaults():
     d = digest.FAMILY_DEFAULTS["agentic_misalignment"]
-    assert d == {
-        "summ_max": "25",
-        "summ_timeout": "1800",
-        "summ_fallback": "none+claude-opus-5",
-        "summ_rare": "25",
-    }
+    # plan 0128: the note-taker caps are the repo defaults (summ_max 25 / summ_rare 25 are gone)
+    assert d == {"summ_timeout": "1800", "summ_fallback": "none+claude-opus-5"}
     s = digest.settings(summary_args(Path("r"), Path("o"), "pv"), "agentic_misalignment")
-    assert s.max_items == 25 and s.max_rare == 25
+    assert (s.max_items, s.max_rare) == (digest.DEFAULT_MAX_ITEMS, digest.DEFAULT_MAX_RARE)
+    assert (s.max_items, s.max_rare) == (10, 15)
 
 
 # ---------------------------------------------------------------- 2b: failed calls are loud
@@ -506,8 +503,9 @@ def test_f_family_outside_the_fast_subset_is_skipped_at_once(offline, ticker, tm
     root.mkdir()
     argv = ["run", "--fast", "all=True", f"readouts_root={root}", f"out={out}", "wait=600"]
     assert main(argv) == 0
-    assert "notfast: skipped (not in fast-v6)" in capsys.readouterr().out
-    assert _manifest(out)["families"]["notfast"] == {"status": "skipped", "error": "not in fast-v6"}
+    error = "not in fast-after-user-modeling"
+    assert f"notfast: skipped ({error})" in capsys.readouterr().out
+    assert _manifest(out)["families"]["notfast"] == {"status": "skipped", "error": error}
     assert ticker.ticks == 0 and ran == [] and offline == []
 
 

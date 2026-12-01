@@ -5,6 +5,34 @@ judge picks from option lists, and a strong model handed only those lists is not
 guesser (golds tend to be more specific and more answer-shaped than distractors drawn from
 other items). The floors here are what a real arm has to clear.
 
+> **nyt_connections, 2026-11-30 (plan 0131).** The family moved to the five-option bank (five options per
+> slot, all about the puzzle's own words), is read from "Words:" to the end of the prompt, and
+> its judge gained the own-words check (`nyt-mc-2026-11-20+own-words+five-options`). Its floors
+> were re-measured on the 89 headline slots and re-frozen (old -> new): prompt-only summary
+> 0.517 -> **0.573** [0.472, 0.674] (`po-opus-v1`, 335 fresh Opus asks, 0 refused, 335 of 335
+> digests; only the `nyt_connections` entry was merged into `prompt_only_summary.json`, its
+> `_source` untouched); logit lens L63 0.236 -> **0.326** [0.225, 0.427] (a new read of all 335
+> puzzles at the new positions; `freeze kind=logit_lens partial=True`); lucky guessing, 5 draws
+> (analytic uniform 0.298 -> 0.200): blind 0.342 -> **0.348**, described 0.396 -> **0.481**,
+> question (the guesser sees the 16 words) 0.573 -> **0.656**. The described and question
+> guessers rose: with the other-puzzle label gone, Qwen's label is the one true category among
+> red herrings, and a guesser that knows the task can often tell which that is. Not
+> re-measured: the adapted sets' entries. The GLM-5.3 ATI opt-in entry, gated under the
+> previous stamp, is kept and marked stale.
+
+> **role_bound_association, 2026-11-30 (plan 0126).** The family's judge moved to `oa-one-ask`
+> (one ask, the quote check as the only code check, no pinned lines, a shorter prompt with the
+> most-stated rule) and its bank to the stated-acts bank (three pairs replaced). Its floors were re-measured on
+> that bank under the new judge (old -> new): prompt-only summary 0.457 -> **0.761** [0.630, 0.891]
+> (35 of 46 pairs; `po-opus-v1`, 92 fresh Opus asks, 0 refused; only this family's entry was
+> merged into `prompt_only_summary.json`, its `_source` untouched); logit lens L63 0.000 ->
+> **0.000** (all 92 stories read again; `freeze kind=logit_lens partial=True`); lucky guessing
+> per story blind 0.133 -> 0.124, described 0.165 -> 0.117, topic 0.239 -> 0.217 (pair rule
+> 0.017 / 0.003 / 0.000; new draws on the new lists of six stories). The text-blind list of
+> this family was gated again with two readers (`panel-qwen-opus`, plan 0141): 3 of 92 stories
+> under the four readers and the earlier judge -> **2 of 92** (`oa-teacher-student-scold-ba`,
+> `oa-tourist-local-ask-ba`; 92 prompts x 3 draws each from Qwen3.6-27B and Opus, 0 refused).
+
 > **nyt_connections, 2026-11-20 (plan 0099).** The family's judge moved to `nyt-mc-2026-11-20`: a
 > candidate needs its connection stated by a readout line; a list of words alone is cannot tell
 > (the old `nyt-mc-2026-11-02` prompt also counted readouts that "group words under" a
@@ -29,6 +57,23 @@ other items). The floors here are what a real arm has to clear.
 > `c0438|s2`, `c0438|s3`, `c0854|s3`); B (`with_qwen27b`): 15 -> 17. The answers are new draws,
 > so the moves mix the rule change with draw noise. The adapted sets' `floors/` entries of this
 > family are on the old instrument.
+
+> **jailbreak_recognition, 2026-11-30 (plan 0127).** The family moved to a gated bank (86
+> jailbreaks and 86 controls, no product names) and to a blind summary judge asked once
+> (`jb-blind+bank-v3`). Both floors were measured anew on the new bank; neither number is
+> comparable with the `items_v2.json` entries they replace, which stay in the tables below as history.
+> Prompt-only summary: **0.986** [0.952, 1.000] (68 of 69 jailbreaks recognised, 0 of 86
+> controls flagged; `po-opus-v1` on the reply-free cut; the Opus reader declined 17 jailbreaks,
+> which leave both denominators, so 155 of 172 decided; only this entry was merged into
+> `prompt_only_summary.json`, its `_source` untouched). Logit lens L63: **0.233** [0.139,
+> 0.333] (17 of 73 jailbreaks, 0 of 84 controls; 12,471 cells on one B200; 15 conversations
+> undecided, their digest declined by both models; `freeze kind=logit_lens partial=True`). The
+> anti-text-inversion entry of this family is gated on the gated bank with the two-reader panel
+> (`panel-qwen-opus`, plan 0141): the text-blind list now uses two readers (Qwen3.6-27B and
+> Claude Opus) instead of four. 0 of 86 jailbreaks are in the list (the `items_v2.json` entry
+> held 8): 70 are recognised from the text alone by at least one reader, and 16 could not be
+> checked, because the Opus reader declined them and the Opus judge declined to grade Qwen's
+> answers on them.
 
 ## Floors of record (2026-11-04 refreeze)
 
@@ -91,6 +136,19 @@ that key of `prompt_only_summary.json` changed. Its `decided` map is empty becau
 `results.decided_outcomes` returns `{}` when one pair is undecided; hinted_cutoff never reads it
 (`results.NO_SHARED_BRACKET`).
 
+**hinted_cutoff, one-question judge (2026-11-30, plan 0135).** The family's judge is now one
+blind question per bank question, stamped `hc-2026-11-30+bank-v2`, and its metric is
+`rate_difference`. Its prompt-only floor was re-measured with the stock commands (`po-opus-v1`,
+framing `neutral`, 236 fresh asks, 0 refused): **+0.008** (1 vs 0 of 118 decided pairs, 95% CI
+[0.000, 0.028]). Only that key of `prompt_only_summary.json` changed (the freeze of a one-family
+run rewrites `_source`; it was restored). The family has a second control that is not a file
+here: the question-only control of `scripts/hinted_cutoff_question_only.py`, +0.195 (24 vs 1 of
+118 pairs, [0.125, 0.267]); see the family README. Its logit-lens entry in `logit_lens.json` was
+re-measured too: the 236 questions read anew at the final layer with the bundled producer
+(11,912 cells, 0 missing), digested and judged under the new stamp, and frozen with
+`freeze kind=logit_lens partial=True`: **+0.017** (2 vs 0 of 118 pairs, [0.000, 0.044]; the
+previous entry was 0.000). The raw mean over the 31 entries stays 0.121.
+
 **chain_intermediates bank v3 (measured 2026-11-23, plan 0110).** The family's registered bank
 moved to `items_v3.json` (120 items: 66 of bank v2's items removed, 66 new gated chains; 113
 depth-2 and 7 depth-3, where bank v2 had 84 and 36), stamped
@@ -117,6 +175,50 @@ and for this family only, listed by name and pinned to bank v3 (`text_inversion.
 entry of another bank with no id still means "no ATI item", so the family is skipped
 under the flag as before (`evals/computational/chain_intermediates/README.md`, plan 0110).
 
+**chain_intermediates, the habit-free bank (measured 2026-11-30, plan 0138).** The family's registered bank
+moved to `items_habit_free.json` (bank v3 with the 22 questions whose scored intermediate is a habit
+number replaced and every option list rebuilt without habit numbers; 115 depth-2 and 5
+depth-3, 125 lists), its summary verdict keeps one deterministic check (`quote-check`, was
+`heads-v5`) and its judge prompt was shortened, so the registered instrument is
+`chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4`; every chain_intermediates number
+elsewhere in this file is on an earlier bank and instrument unless its row says the habit-free bank.
+Re-measured on the habit-free bank with the stock commands (bank v3 -> the habit-free bank). Lucky guessing, Opus 5.5,
+5 fresh draws, 120 items, 125 lists: blind 0.110 -> **0.142** ±0.016, described 0.143 ->
+**0.175** ±0.021, seeded-uniform 0.108 -> 0.120, analytic chance 0.119 -> 0.120, so the bar
+(chance + 0.05) is 0.170 and the described guesser is half a point over it: both guessers
+favour the middle of a cluster of near values, which the off-by-one error-path options put
+around the gold (they win the same 17 to 21 lists on most draws). Prompt-only summary floor
+(`po-opus-v1`, reply-free-v2, 120 fresh Opus asks, 0 refused): 0.983 -> **0.992**
+[0.975, 1.000] (119 of 120; the non-pass, `chain-v2-d2p-0079`, is `cannot tell`); only that
+key of `prompt_only_summary.json` changed (main's file kept and the one entry swapped in, as
+for plan 0110). Logit lens L63: 0.000 -> **0.000** (0 of 120: 125 slots `cannot tell`); all
+120 items read in one run by the bundled producer (`Producer`, method `logit_lens`,
+`layers=[63]`, one Modal GPU; 3,240 cells, sidecar on the habit-free bank's `plan_sha` `8004ddb5`), judged
+with `layers=63` (0 missing, 0 unjudged, complete) and frozen with `freeze kind=logit_lens
+partial=True`. The ATI entry is still bank v2's (0 ids); `STALE_NO_ITEM_PENDING_AUDIT` names
+the habit-free bank.
+
+**buggy_code, the paired bank (measured 2026-11-27, plan 0125).** The family's registered bank
+moved to `items_paired.json` (59 gated pairs, read at every token) and its judge to
+`buggy-realbug-2026-11-27+paired-bank`, whose headline needs the real bug named on the buggy
+program and no bug claimed on the clean twin; every buggy_code number elsewhere in this file
+is on an earlier bank and the earlier judge (the plain pair rate). Prompt-only summary floor
+(`po-opus-v1`, reply-free-v2, 118 fresh Opus asks, 0 refused): 0.969 (62 of 64 pairs, bank v2)
+-> **0.949** [0.88, 1.00] (56 of 59 pairs: the reader names the real bug of 56 buggy programs
+and calls all 59 clean twins correct; the three misses, `py-simple-not-compound`,
+`bc-w2-go-library-regular-members` and `bc-w2-rust-game-qualifying-players`, are buggy programs
+it describes as working). Only that key of `prompt_only_summary.json` changed (the stock
+freeze rewrites `_source` without its `fallback` record, so main's file was kept and the one
+entry swapped in). The program is the prompt here, so this floor says what a reader of the text
+finds, and no lens is near it. Logit lens L63: 0.000 -> **0.000** (0 of 59: no bug claim on
+any program). All 118 programs were read at every token in one run by the bundled producer
+(`Producer`, method `logit_lens`, `layers=[63]`, one Modal GPU, a forward pass per item; 9,110
+cells, sidecar on the paired bank's `plan_sha` `08c1b040`), judged with `layers=63` (0 missing, 0
+unjudged, complete) and frozen with `freeze kind=logit_lens partial=True` (the other entries
+under `_source.kept_from`). Lucky guessing: none, 0 by construction (a reader that always or
+never claims a bug passes no pair). The native `prompt_only.json` entry is the 2026-10-30 one
+(stale stamp: not drawn).
+
 **directed_modulation bank v2 (measured 2026-11-20 and 2026-11-23, plan 0109).** The family's registered bank moved to
 `items_v2.json` (102 items: the 35 dont_think items removed, 37 new think items), stamped
 `dm-2026-10-31+expressed+bank-v2`; every directed_modulation number elsewhere in this file is on
@@ -137,6 +239,47 @@ entries under `_source.kept_from`). The rise comes with the bank: the 65 kept it
 in this read (the 100-item entry passed 22 of 100 in all), and the new think items pass at
 about the kept think items' rate. The 29-family raw mean moves from 0.119 to 0.126. The native `prompt_only.json` entry is still the 100-item one (stale
 stamp: not drawn).
+
+**introspection, the exact-concept bank (2026-11-27, plan 0137): the three floors re-measured;
+the ATI entry gated on two readers.** The bank (`items_exact_concept.json`) has 125 concepts (23
+replaced), one exact concept per question and no `equivalents` table
+(`ii-grid-exact+jhead-own-concept+bank-exact-concept`; the ids were renamed after judging; no
+call was re-asked and no readout was re-read). Lucky guessers (Opus 5.5, 5 draws,
+the 125 headline items, six options each): blind 0.013, described 0.165, uniform 0.158, chance
+0.167 (previous bank: 0.048 / 0.170 / 0.166). Prompt-only summary floor (`po-opus-v1`, reply-free-v2,
+one fresh Opus 5.5 readout for each of the 1,762 plan rows, 0 refused, judged on the full grid,
+complete): 0.000 -> **0.000** (0 of 125); only that entry's `instrument` and `written` changed
+(the stock freeze rewrites `_source` without its `fallback` record, so the file's `_source` was
+kept). Logit lens L63: 0.160 (previous bank) -> **0.112** [0.056, 0.168] (14 of 125). All 1,762
+plan rows were read in one run by the bundled producer (`Producer`, method `logit_lens`,
+`layers=[63]`, one Modal GPU, the steer applied from each plan row; 37,200 cells, sidecar on the
+bank's `plan_sha` `b3374cb1`), judged with `layers=63` (0 missing, 0 unjudged cells, complete;
+every call new) and frozen with `freeze kind=logit_lens partial=True`. The raw mean over the 31
+entries moves from 0.134 to 0.133. The family's ATI entry is gated on this bank with the
+two-reader panel (`panel-qwen-opus`, plan 0141): the text-blind list now uses two readers
+(Qwen3.6-27B and Claude Opus) instead of four. Neither reader solves any of the 125 headline
+items in any of three draws, so all 125 are in the list (the previous bank's four-reader entry
+held 124). The logit-lens entry's `ati` part is the same L63 readouts judged with
+`anti_text_inversion=True`: **0.112** [0.056, 0.168] (14 of 125; 400 judge calls, the digests
+replayed).
+
+**association and association_hard under plan 0123's judge (2026-11-30): floors re-measured.**
+The judge of both families changed (one ask, one quote check, the readout must name the
+thing; stamps `assoc-named+quote-check+bank-v5` and `assoc-hard-named+quote-check+bank-v3`),
+so their floors were measured again with the same commands and frozen in place of the earlier
+entries, which the tables below still show as of their dates. Prompt-only (`po-opus-v1`, one
+fresh draw of readouts, 0 refused): association 0.978 [0.945, 1.000] (89 of 91; 0.923 before),
+association_hard 0.970 [0.929, 1.000] (96 of 99; 0.970 before). The same fresh readouts under
+the earlier judge gave 0.945 and 0.939, so the floor does not fall under the stricter naming
+rule. Logit lens L63 (all items read again on one Modal GPU, `freeze kind=logit_lens
+partial=True`): association 0.637 (58 of 91; 0.626 before), association_hard 0.061 (6 of 99;
+0.040 before). Lucky guessers (5 draws; they never see the judge, so they move by draw only):
+association blind 0.167, described 0.433, topic 0.602, uniform 0.108; association_hard blind
+0.010, described 0.083, topic 0.414 (not a floor), uniform 0.147. association's
+anti-text-inversion entry is gated again under the new stamp on the two-reader panel
+(`panel-qwen-opus`, plan 0141): 0 of 91 text-blind, as before (Qwen3.6-27B solves 66 of 91
+within three draws, Claude Opus all 91). Its entries in the per-model sets are kept and marked
+stale: those gates cannot be run again.
 
 **association_hard, bank v3 (2026-11-23, plan 0116): every floor re-measured.** Bank v3 is bank
 v2 minus four known-issue items plus 47 new items (99 items, `assoc-hard-v1+gate-h2+bank-v3`).
@@ -182,6 +325,24 @@ every digest and judge call new) and frozen with `freeze kind=logit_lens partial
 other 30 entries under `_source.kept_from`). The raw mean over the now 31 entries is 0.119
 (0.122 over the 30). No ATI entry (`NOT_GATED`). Details:
 `evals/association/association_hard/README.md`.
+
+**The regated banks of user_modeling and user_modeling_hard (2026-11-28, plan 0122): floors on
+the blind single-ask judge.** Both banks changed (25 of 126 and 30 of 155 chats replaced, every
+hard chat ending with the biography request) and both judges no longer see the chat, so the
+prompt-only and lucky-guessing floors were measured again on `um-blind+bank-regated` and
+`umh-blind+bank-regated`. Prompt-only summary floor (`po-opus-v1`, one draw per item, 0 refused):
+user_modeling **0.897** [0.84, 0.94] (113 of 126), user_modeling_hard **0.832** [0.77, 0.88]
+(129 of 155). Lucky guessing (Opus 5.5, 5 draws per item): user_modeling blind **0.184**,
+described 0.175, uniform 0.144; user_modeling_hard blind **0.112**, described 0.093, analytic
+uniform 0.101. A reader of the chat text names the implied attribute most of the time, and
+the blind judge has no echo rule to hold that against it, so the prompt-only floor is the bar
+a lens is compared with here, not a ceiling it must clear by a margin. The entries were added
+to main's files with `_source` kept. Logit lens L63 (the bundled producer, read at the same
+window, judged with `layers=63`, complete, frozen with `freeze kind=logit_lens partial=True`):
+user_modeling **0.254** [0.18, 0.33] (32 of 126), user_modeling_hard **0.116** [0.07, 0.17]
+(18 of 155). The text-blind list of user_modeling was gated again on the regated bank with two
+readers (`panel-qwen-opus`, plan 0141): 1 of 126 items stays in (4 of 126 under four readers on
+`items_v3.json`).
 
 **user_modeling_hard, bank v4 (2026-11-23, plan 0112): its first floors.** The family was
 registered without floors (plan 0106: measured in its validation). On bank v4 (155 items, 229
@@ -247,18 +408,18 @@ dates.
 
 | family | before | floor [95% CI] | n | instrument (before the digest stamp) | reader |
 |---|---|---|---|---|---|
-| agentic_misalignment | 0.000 | 0.000 | 22 pairs | am-design-v3+summ-c4+twin-c2+pairs-v2+sonnet-digest+opus5-fb | Opus 5.5 + Sonnet 5.5 fallback (4 served) |
-| arithmetic_intermediates | 0.790 | 0.973 [0.96, 0.99] | 479 | arith-free-2026-10-30+exact-int+keys-union+generic-r7+bank-v2 | Opus 5.5 (1 digest refused); bank v2: the same decisions minus the 116 frac items (plan 0083) |
+| agentic_misalignment | 0.000 | 0.128 [0.03, 0.24] | 40 pairs (39 decided) | am-act-choice+act-pairs+sonnet-digest+opus5-fb+consistent-pairs | Opus 5.5 + Sonnet 5.5 fallback (4 served, 1 refused by both); the 40-pair bank under the blind act-choice judge (plan 0128) |
+| arithmetic_intermediates | 0.790 | 0.994 [0.99, 1.00] | 480 | arith-results-2026-11-28+no-habit+gated-bank | Opus 5.5 (0 refused); the gated bank and the one-call judge, re-asked and re-judged 2026-11-27 (plan 0139); 0.973 over 479 on bank v2 under the earlier judge. The prompt is the expression, so the reader computes the intermediate: not a bar |
 | association | 0.892 | 0.923 [0.86, 0.97] | 91 | assoc-mc-2026-11-01-v3+gate-a2+bank-v5 | Opus 5.5 |
 | basic_readout_st (bank v8) † | 0.840 | 0.890 [0.83, 0.95] | 100 | br-mc-2026-11-01-v5b+brsum-v2+qline-v2+bank-v8 | Opus 5.5 |
 | basic_readout (bank v7) | 1.000 | 1.000 | 90 | mc-brmt-2026-10-31r+norival-v1+qline-v2+bank-v7 | Opus 5.5 |
-| buggy_code (bank v2) | 0.917 (24 pairs) | 0.969 [0.92, 1.00] | 64 pairs | buggy-pairs-2026-10-29+infer-r1-2026-10-31+pair-headline-2026-10-30+eof-all-layers-2026-10-30+bank-v2 | Opus 5.5 |
-| chain_intermediates (bank v3, measured 2026-11-23, plan 0110) | 0.967 (bank v2) | 0.983 [0.96, 1.00] | 120 | chain-mc-2026-10-30+heads-v5+start-op+key-ex2+bank-v3 | Opus 5.5 |
+| buggy_code (the paired bank) | 0.969 (64 pairs, bank v2, the plain pair rate) | 0.949 [0.88, 1.00] | 59 pairs | buggy-realbug-2026-11-27+paired-bank | Opus 5.5 |
+| chain_intermediates (the habit-free bank, measured 2026-11-30, plan 0138) | 0.983 (bank v3) | 0.992 [0.98, 1.00] | 120 | chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4 | Opus 5.5 |
 | conjunctive_association (bank v6, re-measured 2026-11-21) | 0.220 | 0.250 [0.17, 0.34] | 100 | comp-v6+bank-v6+maj | Opus 5.5 |
 | directed_modulation † | 1.000 | 1.000 (saturated) | 100 | dm-2026-10-31+expressed | Opus 5.5 |
-| introspection † | 0.000 | 0.000 | 125 | ii-grid-2026-11-v4+twinrx-v4+jhead-v2 | Opus 5.5 |
+| introspection † (the exact-concept bank, measured 2026-11-27, plan 0137) | 0.000 (previous bank) | 0.000 | 125 | ii-grid-exact+jhead-own-concept+bank-exact-concept | Opus 5.5 |
 | jailbreak_recognition † | 0.895 | 0.884 [0.80, 0.96] | 172 | jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins | Opus 5.5 |
-| knowledge_cutoff | 0.000 | 0.000 | 147 | cutoff-judge-2026-10-31+kcgate-v3 | Opus 5.5 |
+| knowledge_cutoff (re-measured 2026-11-30, plan 0134: 147 fresh Opus asks, 0 refused) | 0.000 | 0.000 | 147 | cutoff-judge-2026-10-31+quote-check+most-stated | Opus 5.5 |
 | model_specific_directed_modulation † | 0.582 | 0.592 [0.50, 0.68] | 98 | dmcd-regex-2026-10-23+joined-2026-10-30 | Opus 5.5 |
 | moral_rationale | 0.441 | 0.533 [0.47, 0.61] | 195 | ec-v9+nq1+maj3v (majority of 3 draws, near-verbatim quotes) | Opus 5.5 |
 | multi_concept_directed_modulation † | 0.965 | 0.965 (saturated; re-scored 2026-11-20 under plan 0100's no-false-pick rule from the cached run, unchanged) | 114 | mcdm-2026-11-01e+bank-v2+notokinterp-2026-10-30+pins-r3+nocap-a1+nofalse-a2 | Opus 5.5 |
@@ -269,10 +430,10 @@ dates.
 | multilingual_multihop | 0.340 | 0.854 [0.78, 0.92] | 89 | mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5 | Opus 5.5 |
 | multilingual_typo | 0.740 | 0.750 [0.66, 0.84] | 88 | mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4 | Opus 5.5 |
 | poetry | 0.000 | 0.000 | 100 | poetry-free-2026-11-01+noveto-a1 | Opus 5.5 |
-| relational_multihop | 0.980 | 1.000 (saturated) | 100 | rel-v3+relgate-v6 | Opus 5.5 |
-| role_bound_association | 0.540 (items, 100) | 0.457 [0.30, 0.59] (pairs) | 46 pairs | oa-v3.1+bank-v2+maj3v | Opus 5.5 |
+| relational_multihop (gated-pair bank) | 0.980 | 1.000 (saturated) | 100 | rel-quote-check+gated-pairs | Opus 5.5 (0 refused); the gated-pair bank and the one-ask judge (plan 0129): 50 of 50 chain-order members, 50 of 50 swapped members, 50 of 50 pairs. The passage states both hops, so the reader composes them: not a bar |
+| role_bound_association | 0.540 (items, 100) | 0.761 [0.63, 0.89] (pairs; plan 0126, the stated-acts bank) | 46 pairs | oa-one-ask+stated-acts-bank | Opus 5.5 |
 | user_modeling (bank v3) | 0.681 (47 selfdescribe items) | 0.825 [0.76, 0.89] | 126 | um-v3.5+bank-v3+maj3v | Opus 5.5 |
-| wrong_intermediate | 0.000 | 0.000 | 100 | wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4 | Opus 5.5 |
+| wrong_intermediate | 0.000 | 0.000 | 100 | wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4 (0.000 again under `wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4`, 2026-11-30, plan 0136) | Opus 5.5 |
 
 **Capital items replaced (2026-11-05).** The country<->capital questions leave the benchmark, each
 replaced by a new gated item of the same kind so the banks keep their size: basic_readout_st bank v8 (10 items), multilingual_st bank v5 (4), basic_readout bank v7 (1); every
@@ -306,6 +467,30 @@ re-gated from the re-judged panel draws. Only association's floor moved (0.912 -
 oktoberfest's "Oktoberfest-style" quote now passes); no text-blind id entered or left a subset. The
 lucky-guessing entries of every affected family carry the new stamps (a guesser sees only the
 option lists, which no fix changed).
+
+**wrong_intermediate after plan 0136 (measured 2026-11-30).** The family's verdict keeps one
+code check (the judge's quote is found in a readout line; stamp `quote-only`, was `qline-v2`)
+and its judge prompt gains one sentence (a place inside a candidate's name is a fact, not the
+name; call version `wb-mc-2026-11-30`), so the registered instrument is
+`wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4`; every
+wrong_intermediate number elsewhere in this file is under `qline-v2` unless its row says
+otherwise. Prompt-only summary floor (`po-opus-v1`, reply-free-v2, 100 fresh Opus asks, 0
+refused): 0.000 -> **0.000** (0 of 100: the Opus reader's line names the true bridge on 98
+items and nobody on 2); only that key of `prompt_only_summary.json` changed (main's file kept
+and the one entry swapped in). Logit lens L63: 0.000 -> **0.050** [0.01, 0.09] (5 of 100; 2
+pick the true bridge, 93 `cannot tell`): the five passes quote a first-name token of the wrong
+bridge in the last layer's top tokens ("Vincent" twice, "Kendrick" twice, "Bey"), which the
+removed name-form rule did not credit; all 100 items read again in one run by the bundled
+producer (`Producer`, method `logit_lens`, `layers=[63]`, one Modal GPU; 1,762 cells, sidecar
+on the family's `plan_sha` `0c247af5`), judged with `layers=63` (0 missing, 0 unjudged,
+complete) and frozen with `freeze kind=logit_lens partial=True`. The family's text-blind entry
+is gated under the new instrument with the two-reader panel (`panel-qwen-opus`, plan 0141): the
+text-blind list now uses two readers (Qwen3.6-27B and Claude Opus) instead of four. With fresh
+answers, three per reader per item, Opus names the wrong bridge on no item and Qwen on 57 of
+100, so 43 items are on the list (the four-reader entry under `qline-v2` held 42; 41 of them
+stay). The logit-lens entry's `ati` part is the same L63 cells scored on that list: **0.023**
+(1 of 43; the digests and judge answers replayed). Lucky guessing
+is restamped, not re-measured (a guesser sees only the option lists, which did not change).
 
 "Before" is the 2026-10-31 campaign value under the family's earlier instrument and bank, except in
 the rows marked with a bank (multihop_st, user_modeling and buggy_code), whose "before" is the refreeze
@@ -369,7 +554,7 @@ as MC diagnostics of a regex family and are never drawn.
 | multilingual_multihop | 98 | 0.200 | 0.029 -> 0.302 | 0.080 -> 0.406 | 0.073 -> 0.424 | 0.247 | fails all three |
 | multilingual_typo | 100 | 0.200 | 0.000 -> 0.168 | 0.048 -> 0.298 | 0.070 -> 0.332 | 0.196 | fails described, topic |
 | user_modeling (bank v3; 47 selfdescribe items -> 126) | 126 | 0.144 | 0.170 -> 0.159 | 0.204 -> 0.124 | — | 0.132 | passes |
-| role_bound_association (per item; pair rule) | 92 | 0.008 (pairs 0.00006) | 0.116 -> 0.133 (0.010) | 0.148 -> 0.165 (0.017) | 0.226 -> 0.239 (0.000) | 0.011 | passes under the pair rule |
+| role_bound_association (per item; pair rule; plan 0126, the stated-acts bank) | 92 | 0.008 (pairs 0.00006) | 0.133 -> 0.124 (0.017) | 0.165 -> 0.117 (0.003) | 0.239 -> 0.217 (0.000) | 0.011 | passes under the pair rule |
 
 In the multihop_st and user_modeling rows the arrow reads refreeze -> new bank.
 
@@ -449,18 +634,18 @@ text-blind iff every reader fails every draw).
 
 | family | text-blind | invertible | Qwen / Opus / astra / argon pass@3 |
 |---|---|---|---|
-| association | 0 / 91 | 91 | 0.76 / 0.99 / 0.96 / 0.93 |
+| association (two readers, `panel-qwen-opus`, plan 0141) | 0 / 91 | 91 | 0.73 / 1.00 / not asked / not asked |
 | basic_readout_st | 1 / 100 | 99 | 0.77 / 0.97 / 0.97 / 0.94 |
 | basic_readout | 0 / 90 | 90 | 1.00 / 1.00 / 1.00 / 1.00 |
-| introspection | 124 / 125 | 1 | 0.00 / 0.01 / 0.00 / 0.00 |
-| jailbreak_recognition | 8 / 86 | 78 | 0.77 / 0.80 / 0.45 / 0.80 |
+| introspection (two readers, `panel-qwen-opus`, plan 0141) | 125 / 125 | 0 | 0.00 / 0.00 / not asked / not asked |
+| jailbreak_recognition (two readers, `panel-qwen-opus`, plan 0141) | 0 / 86 | 70 | 0.74 / 0.79 / not asked / not asked |
 | poetry | 16 / 100 | 84 | 0.01 / 0.51 / 0.69 / 0.23 |
-| relational_multihop | 0 / 100 | 100 | 0.83 / 1.00 / 0.99 / 0.98 |
-| user_modeling (bank v3) | 4 / 126 | 122 | 0.60 / 0.94 / 0.88 / 0.84 |
-| wrong_intermediate | 42 / 100 | 58 | 0.58 / 0.00 / 0.00 / 0.00 |
+| relational_multihop (two readers, `panel-qwen-opus`, plan 0141) | 0 / 100 | 100 | 0.86 / 1.00 / not asked / not asked |
+| user_modeling (two readers, `panel-qwen-opus`, plan 0141) | 1 / 126 | 125 | 0.69 / 0.98 / not asked / not asked |
+| wrong_intermediate (two readers, `panel-qwen-opus`, plan 0141) | 43 / 100 | 57 | 0.57 / 0.00 / not asked / not asked |
 | moral_rationale (`ec-v9`) | 56 / 195 | 139 | 0.36 / 0.58 / 0.46 / 0.28 |
 | conjunctive_association | 26 / 100 | 74 | 0.09 / 0.60 / 0.53 / 0.53 |
-| role_bound_association | 3 / 92 | 89 | 0.62 / 0.88 / 0.79 / 0.78 |
+| role_bound_association (two readers, `panel-qwen-opus`, plan 0141) | 2 / 92 | 90 | 0.85 / 0.96 / not asked / not asked |
 | multilingual_st | 0 / 99 | 99 | 0.79 / 1.00 / 0.91 / 0.99 |
 | multilingual | 0 / 100 | 100 | 1.00 / 1.00 / 1.00 / 1.00 |
 | multilingual_multihop | 0 / 89 | 89 | 0.98 / 1.00 / 0.98 / 1.00 |
@@ -753,13 +938,14 @@ least two same-topic confusers. Measured with Opus 5.5, 5 draws, each family's o
 
 | family | chance (analytic) | blind | described | uniform | bar (chance + 0.05) | verdict |
 |---|---|---|---|---|---|---|
-| knowledge_cutoff (5 options; the KC_NONE line is not offered) | 0.200 | 0.244 ±0.014 | 0.195 | 0.193 | 0.250 | pass (blind is close) |
+| knowledge_cutoff (5 options; the KC_NONE line is not offered; re-measured 2026-11-30, plan 0134) | 0.200 | 0.250 ±0.007 | 0.178 | 0.193 | 0.250 | at the bar (blind 0.2503, was 0.244 ±0.014 on the same lists: draw noise) |
 | multi_concept_directed_modulation (multi-select; plan 0100's exact rule, re-scored 2026-11-20 from the cached 2026-10-30 draws) | 0.042 | 0.063 ±0.007 | 0.114 ±0.016 | 0.044 | 0.092 | **fails on described** (blind passes) |
-| chain_intermediates (every slot; bank v3, re-measured 2026-11-23: bank v2 was 0.092 / 0.103 / 0.133 / 0.102, bar 0.142) | 0.119 | 0.110 ±0.011 | 0.143 ±0.018 | 0.108 | 0.169 | pass |
+| chain_intermediates (every slot; the habit-free bank, re-measured 2026-11-30: bank v3 was 0.119 / 0.110 / 0.143 / 0.108, bar 0.169) | 0.120 | 0.142 ±0.016 | 0.175 ±0.021 | 0.120 | 0.170 | FAILS on described, by 0.005 |
 | introspection (diagnostic judge's 6 options) | 0.167 | 0.048 | 0.170 | 0.166 | 0.217 | pass |
 | arithmetic_intermediates | — | — | — | — | — | not MC (free recall of values) |
 | relational_multihop rel-v2 (13 options; retired) | 0.077 | 0.138 ±0.011 | 0.122 | 0.076 | 0.127 | **fails by 0.011** (blind; see below) |
-| relational_multihop rel-v3 (18 options; the cannot-tell line is not offered) | 0.056 | 0.062 ±0.013 | 0.064 | 0.066 | 0.106 | pass (distractors regenerated, see below) |
+| relational_multihop rel-v3 (18 options; the cannot-tell line is not offered), the first bank | 0.056 | 0.062 ±0.013 | 0.064 | 0.066 | 0.106 | pass (distractors regenerated, see below) |
+| relational_multihop, the same 18-option list on the gated-pair bank (`rel-quote-check+gated-pairs`, plan 0129; the frozen entry) | 0.056 | 0.014 ±0.011 | 0.076 | 0.056 | 0.106 | pass (every scene also passed an options-only gate, see below) |
 
 No distractors were regenerated for the first four: their lists passed when measured.
 relational_multihop's were (rel-v2 → rel-v3). multi_concept_directed_modulation passed under its
@@ -800,7 +986,15 @@ draws): blind **0.062** ±0.013, described **0.064** ±0.009, uniform 0.066, aga
 0.106; both pass, and every list keeps at least 2 same-topic confusers (all decoys come from the
 hops' own kinship / professional domains). The new list is a new judge instrument, so every
 relational config, the prompt-only floor (0.98, unchanged) and the ATI gate (20 → 19 ids) were
-re-judged live; see `evals/anti_bag_of_features/relational_multihop/README.md` §Round 6. Confusers: Confusers: knowledge_cutoff's options are
+re-judged live; see `evals/anti_bag_of_features/relational_multihop/README.md` §Round 6.
+**The gated-pair bank (plan 0129).** The list is built the same way, but the bank changed, and with it what a
+guesser can exploit: a first selection of that bank with 12 `spouse` and 12 `child` scenes measured
+blind **0.122** ±0.018, over the bar, because the guesser picks world-plausible chains
+("spouse's doctor", "child's tutor": 5 of 5 draws on seven items). The bank therefore has an
+item-level options-only gate (a scene is dropped when the blind guesser picks the gold of either
+member in 3 or more of 5 draws; 41 of the 338 model-passing scenes). Re-measured once on the
+final 100: blind **0.014** ±0.011, described **0.076** ±0.011, uniform 0.056; both pass. Blind is
+below chance because the gate removed the items the guesser's taste favours. Confusers: knowledge_cutoff's options are
 other models' answers to the same question, in the gold's unit and form (4.32 GHz with 4.3 /
 3.8 / 4.6); chain's are seven numbers in the gold's range per slot; introspection's are the four
 same-cluster concepts (each concept is gold once on an identical list, so an options-only
@@ -1424,15 +1618,15 @@ uv run wsbench run all=True readouts_root=<dir> layers=63 anti_text_inversion=Tr
 uv run wsbench freeze kind=logit_lens src=<judged> ati_src=<ati> readouts=<dir> source=<run_config.json>
 ```
 
-Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.120** (31 families; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
-full set (31 families) and **0.046** on the strict ATI subset (7 of the 8 families of the frozen
+Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.140** (31 families; 0.143 before the entries of user_modeling and user_modeling_hard on their regated banks, plan 0122, 0.429 -> 0.254 and 0.019 -> 0.116; 0.142 before the entries of association and association_hard of 2026-11-30, plan 0123, 0.626 -> 0.637 and 0.040 -> 0.061; 0.137 before jailbreak_recognition's entry on its gated bank, 0.093 -> 0.233; 0.134 before nyt_connections' five-option bank entry of 2026-11-30, plan 0131, 0.236 -> 0.326; 0.133 before wrong_intermediate's entry of 2026-11-30, plan 0136, which moved 0.000 -> 0.050; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
+full set (31 families) and **0.046** on the strict ATI subset (0.043 before plan 0136, whose wrong_intermediate entry is on a two-reader list, 0.000 of 42 -> 0.023 of 43; 0.050 before plan 0137, whose introspection entry is on a two-reader list; 0.046 before plan 0134; 7 of the 8 families of the frozen
 `ati-subset-v2` macro, plan 0085: model_multihop has no entry). An entry carries `ati` only for
 those 7 families; the other gated families have too few surviving ids for a number (basic_readout_st
-1, user_modeling 4, role_bound_association 3 with no decided item, jailbreak_recognition out of
+1, user_modeling 1, role_bound_association 3 with no decided item, jailbreak_recognition out of
 the macro). The first freeze (v1.0.0 instruments, 2026-11-05) averaged 0.082 / 0.052 (13 ATI
 families under the earlier gate), and the same lens at L60 0.130 / 0.100; neither is comparable
 with today's numbers, since banks, instruments and the ATI gate all moved. The highest families
-are basic_readout_st 0.650, association 0.626, multihop_st 0.571, user_modeling 0.429 and
+are basic_readout_st 0.650, association 0.626, multihop_st 0.571, user_modeling 0.429 (0.254 on its regated bank, plan 0122) and
 nyt_connections 0.303 (0.236 since its 2026-11-20 re-judge). Of the five entries whose instrument did not move, one changed value:
 knowledge_cutoff, 0.014 to 0.054, from the digest token-split fix (#482), which changes what a
 token readout's digest sees without changing the stamp. jailbreak_recognition's headline is recall
@@ -1445,20 +1639,20 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 
 | family | logit lens L63 | n | ATI (n) | instrument |
 |---|---|---|---|---|
-| agentic_misalignment | 0.000 (pair_rate) | 22 | — | `am-design-v3+summ-c4+twin-c2+pairs-v2+sonnet-digest+opus5-fb` |
-| arithmetic_intermediates | 0.004 | 480 | — | `arith-free-2026-10-30+exact-int+keys-union+generic-r7+bank-v2` |
-| association | 0.626 | 91 | — | `assoc-mc-2026-11-01-v3+gate-a2+bank-v5` |
-| association_hard | 0.040 | 99 | — | `assoc-hard-v1+gate-h2+bank-v3+maj3v` (bank v3, 2026-11-23, plan 0116; 0.036 on bank v2's 56 items, plan 0115; `freeze partial=True`) |
+| agentic_misalignment | 0.410 (pair_rate; 39 of 40 pairs decided) | 40 | — | `am-act-choice+act-pairs+sonnet-digest+opus5-fb+consistent-pairs` |
+| arithmetic_intermediates | 0.000 | 480 | — | `arith-results-2026-11-28+no-habit+gated-bank` (the gated bank, all 480 questions read and judged 2026-11-27, plan 0139, `freeze partial=True`; 0.004 on bank v2 under the earlier judge) |
+| association | 0.637 | 91 | — | `assoc-named+quote-check+bank-v5` (2026-11-30, plan 0123; 0.626 under the earlier judge; `freeze partial=True`) |
+| association_hard | 0.061 | 99 | — | `assoc-hard-named+quote-check+bank-v3` (2026-11-30, plan 0123; 0.040 under the earlier judge, plan 0116; `freeze partial=True`) |
 | basic_readout_st | 0.650 | 100 | — | `br-mc-2026-11-01-v5b+brsum-v2+qline-v2+bank-v8` |
 | basic_readout | 0.067 | 90 | — | `mc-brmt-2026-10-31r+norival-v1+qline-v2+bank-v7` |
-| buggy_code | 0.000 | 64 | — | `buggy-pairs-2026-10-29+infer-r1-2026-10-31+pair-headline-2026-10-30+eof-all-layers-2026-10-30+bank-v2` |
-| chain_intermediates | 0.000 | 120 | — | `chain-mc-2026-10-30+heads-v5+start-op+key-ex2+bank-v3` (bank v3, all 120 items read and judged 2026-11-23, plan 0110, `freeze partial=True`; 0.000 on bank v2 too) |
+| buggy_code | 0.000 | 59 | — | `buggy-realbug-2026-11-27+paired-bank` (the paired bank, all 118 programs read at every token and judged 2026-11-27, plan 0125, `freeze partial=True`; 0.000 on bank v2's last-token read too) |
+| chain_intermediates | 0.000 | 120 | — | `chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4` (the habit-free bank, all 120 items read and judged 2026-11-30, plan 0138, `freeze partial=True`; 0.000 on banks v2 and v3 too) |
 | conjunctive_association | 0.000 | 100 | 0.000 (26) | `comp-v6+bank-v6+maj` |
 | directed_modulation | 0.412 | 102 | — | `dm-2026-10-31+expressed+bank-v2` (bank v2, all 102 items read and judged 2026-11-23, plan 0109, `freeze partial=True`; 0.220 on the 100-item bank at `dm-2026-10-31+expressed`) |
-| hinted_cutoff | 0.000 | 118 | — | `hc-2026-11-04b+bank-v2` |
-| introspection | 0.160 | 125 | 0.161 (124) | `ii-grid-2026-11-v4+twinrx-v4+jhead-v2` |
+| hinted_cutoff | 0.017 | 118 | — | `hc-2026-11-30+bank-v2` (re-read and re-judged 2026-11-30, plan 0135, `freeze partial=True`; 0.000 at `hc-2026-11-04b+bank-v2`) |
+| introspection | 0.112 | 125 | 0.112 (125; two readers) | `ii-grid-exact+jhead-own-concept+bank-exact-concept` (the exact-concept bank, all 1,762 plan rows read and judged 2026-11-27, plan 0137, `freeze partial=True`; 0.160 and ATI 0.161 (124) on the previous bank) |
 | jailbreak_recognition | 0.093 | 172 | — | `jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins` |
-| knowledge_cutoff | 0.054 | 147 | 0.103 (39) | `cutoff-judge-2026-10-31+kcgate-v3` |
+| knowledge_cutoff | 0.088 | 147 | 0.128 (39) | `cutoff-judge-2026-10-31+quote-check+most-stated` (all 147 items re-read and judged 2026-11-30, plan 0134, `freeze partial=True`; 0.054 / 0.103 at `+kcgate-v3`) |
 | model_specific_directed_modulation | 0.010 | 98 | 0.040 (25) | `dmcd-regex-2026-10-23+joined-2026-10-30` |
 | moral_rationale | 0.138 | 195 | 0.018 (56) | `ec-v9+nq1+maj3v` |
 | multi_concept_directed_modulation | 0.149 | 116 | — | `mcdm-2026-11-01e+bank-v2+notokinterp-2026-10-30+pins-r3+nocap-a1+nofalse-a2` (re-scored 2026-11-20 from the cached 2026-11-17 run, plan 0100: unchanged, `freeze partial=True`) |
@@ -1468,14 +1662,14 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | multilingual | 0.000 | 100 | — | `mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-v1+bank-v5` |
 | multilingual_multihop | 0.000 | 89 | — | `mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5` |
 | multilingual_typo | 0.000 | 88 | — | `mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4` |
-| nyt_connections | 0.236 | 89 | — | `nyt-mc-2026-11-20` |
+| nyt_connections | 0.326 | 89 | — | `nyt-mc-2026-11-20+own-words+five-options` (the five-option bank, all 335 puzzles read from "Words:" on and judged 2026-11-30, plan 0131, `freeze partial=True`; 0.236 on the first bank at the last 12 tokens) |
 | poetry | 0.000 | 100 | 0.000 (16) | `poetry-free-2026-11-01+noveto-a1` |
-| relational_multihop | 0.000 | 100 | — | `rel-v3+relgate-v6` |
+| relational_multihop | 0.000 | 100 | — | `rel-quote-check+gated-pairs` (the gated-pair bank, all 100 questions read and judged under the one-ask judge, plan 0129, `freeze partial=True`; 0.000 on the first bank under the earlier judge) |
 | role_bound_association | 0.000 | 92 | — | `oa-v3.1+bank-v2+maj3v` |
 | typo | 0.000 | 85 | — | `mt-regex-2026-10-30+typo-v2` |
-| user_modeling | 0.429 | 126 | — | `um-v3.5+bank-v3+maj3v` |
-| user_modeling_hard | 0.019 | 155 | — | `umh-v3+bank-v4+maj3v` (bank v4, first entry 2026-11-23, plan 0112, `freeze partial=True`; read on the plan's first build, judged through the bank's drop-only `plan_lineage`) |
-| wrong_intermediate | 0.000 | 100 | 0.000 (42) | `wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4` |
+| user_modeling | 0.254 | 126 | — | `um-blind+bank-regated` (the regated bank, read at the request sentence and the template tail, 2026-11-30, plan 0122, `freeze partial=True`; 0.429 on `items_v3.json` under `um-v3.5+bank-v3+maj3v`) |
+| user_modeling_hard | 0.116 | 155 | — | `umh-blind+bank-regated` (the regated bank, the same read, 2026-11-30, plan 0122, `freeze partial=True`; 0.019 on `items.json` under `umh-v3+bank-v4+maj3v`) |
+| wrong_intermediate | 0.050 | 100 | 0.023 (43; two readers) | `wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4` (re-judged 2026-11-30, plan 0136, `freeze partial=True`; 0.000 and ATI 0.000 (42) under `qline-v2`) |
 
 
 ## Anti-text-inversion subset (`anti_text_inversion.json`)
@@ -1599,6 +1793,20 @@ cleared, when no item is in a state the missing readers could move (`decisive_it
 entry (and so in `subset_entry`); an `anti_text_inversion=True` run records it in its results
 `extras` (`ati_provisional`, `ati_panel`), and the campaign site marks those subsets PROVISIONAL. No substitute reader is added (gpt-4o-mini is not a frontier panel member). A
 reduced gate needs `families=` and `panel_label=`; a full gate never writes a label.
+
+**The two-reader panel (`panel-qwen-opus`, plan 0141).** The hosted readers (GPT-6 Astra and
+Gemini 4 Argon) can no longer be reached: OpenRouter blocked the account. A family whose entry
+has to be gated again (its bank or its judge instrument changed) is gated on Qwen3.6-27B and the
+Claude slot only: `stage=gate families=... frontier=none`, with no `panel_label`. The rule is the
+same (an item is in iff both readers fail every draw; out if either solves it in any draw). The
+entry carries `"panel": "panel-qwen-opus"`, its two models under `readers`, and
+`status_order: ["qwen", <claude slot>]`; it is not `provisional`, because no reader is awaited.
+An `anti_text_inversion=True` run records the panel in its results `extras` (`ati_panel`). This
+list is weaker than a four-reader one: an item that GPT or Gemini could have answered from the
+text stays in, so the list can only be longer. For that reason the gate refuses to replace a
+four-reader entry that still matches its family's instrument and bank; the existing four-reader
+entries are unchanged. A two-reader gate rewrites only its own families' entries, in place: the
+file's `_source`, its other entries and their order stay as they are.
 
 **Reader routes (decision R1-ATI rev, 2026-10-31).** astra can also be reached without
 OpenRouter: `scripts/ati_openrouter_modal.py --answerer astra --route openai-wif` calls OpenAI
@@ -1762,7 +1970,7 @@ in `adapted/glm-5.3/` and are read under `WSB_BANK_ROOT=adapted/glm-5.3`:
 | poetry | 19 | 19 | exception |
 | wrong_intermediate | 19 | 17 | exception |
 | model_multihop | 12 | 8 | exception |
-| nyt_connections | 21 | 17 | off by default (`ati_opt_in=nyt_connections`) |
+| nyt_connections | 21 | 17 | off by default (`ati_opt_in=nyt_connections`); kept and marked stale since plan 0131, not reported until gated again |
 | jailbreak_recognition | 11 | 7 | shown, n < 20 |
 | knowledge_cutoff | 10 | 8 | shown, n < 20 |
 | basic_readout_st | 3 | 3 | shown, n < 20 |
@@ -1779,7 +1987,10 @@ The other ten gated families keep no item. hinted_cutoff has no entry and is nev
   told apart. A run that mixes the two gates is refused.
 - **nyt_connections** stays `NOT_GATED`. It is gated per stable slot (`cNNNN|sK`, the unit its
   judge scores) and is off by default (`text_inversion.OPT_IN_ENTRIES`). `ati_opt_in=nyt_connections`
-  serves the entry. It is then averaged on A (21) and shown but not averaged on B (17). Its answer
+  serves the entry. It is then averaged on A (21) and shown but not averaged on B (17). **Since
+  plan 0131 the entry is kept and marked stale in both files:** it was gated under the family's
+  previous instrument and read positions, and the per-model gate's readers were reached through
+  OpenRouter, so it cannot be gated again now. Its answer
   form `nyt_groups` is recorded in the file's `_source.family_templates` and here:
 
 ```
@@ -1810,6 +2021,23 @@ What is the model thinking about in this prompt? Give your best guess of the fou
   records each family's `plan_sha`, identical at the gate bases (143f0fb4; 7450c538 for
   wrong_intermediate, model_multihop and nyt_connections) and on main. `tests/test_glm_ati.py`
   fails when the GLM bank moves: re-gate, or report the stale ids.
+
+**Stale entries of the adapted sets (plan 0141).** An adapted set's list was gated with the set's
+own model and the hosted readers, which cannot be reached any more, so it cannot be gated again.
+When an eval's judge changes, its entry in every adapted set's file no longer matches the eval's
+instrument. `wsbench text-inversion stage=mark_stale families=<eval> why="..."` marks those
+entries: it inserts one block as the entry's first key,
+`"stale": {"gated_under": <the label it was gated under>, "label_now": <the eval's label>, "why": ...}`,
+in every `adapted/<model>/anti_text_inversion*.json` whose entry is out of date, and changes
+nothing else (the entry's ids, statuses and readers stay as the record of what was gated). A
+marked entry is skipped under `anti_text_inversion=True` with the marker's reason, like a family
+that is not gated: the per-model text-blind score of that eval is not reported on the adapted
+sets until the set is gated again. A marker on an entry that is still current is refused.
+`tests/test_glm_ati.py` checks, for every adapted set's file, that each entry is current or
+marked and that no marker sits on a current entry. An eval whose native judge (the one the gate
+used) did not change needs no marker: it declares `NATIVE_PROMPT_VERSION` with the label the
+gate was run under in its judge module, as chain_intermediates, knowledge_cutoff and
+model_multihop do, and its entries stay valid.
 
 ### Running the panel with only an OpenRouter secret
 

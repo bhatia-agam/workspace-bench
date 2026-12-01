@@ -2,8 +2,10 @@
 family but the two safety ones, ``ceil(n / 2)`` of its scored units, drawn at random with a
 recorded seed, plus the whole strict ATI subset (``ati-subset-v2``), which is never sampled.
 
-    uv run python scripts/fast_cut_core_half.py --version fast-v6 --seed 20261121
-    uv run python scripts/fast_cut_core_half.py --version fast-v6 --seed 20261121 --check
+    uv run python scripts/fast_cut_core_half.py --version <version> --seed 20261121
+    uv run python scripts/fast_cut_core_half.py --version <version> --seed 20261121 --check
+
+(today ``<version>`` is ``fast-after-user-modeling``.)
 
 Deterministic (two runs are byte-identical): units, strata and read ids come from the
 registered banks and read plans alone. The read plans of nyt_connections and of
@@ -16,7 +18,16 @@ entry gated on another instrument or bank is refused at cut time, never forced s
 frozen file is never edited: an existing target is
 refused (``--check`` compares it byte for byte). After a bank change, or to add a family, cut the
 NEXT version with the same seed (plan 0110: fast-v4 -> fast-v5 after chain_intermediates' bank
-v3; plan 0114: fast-v5 -> fast-v6 when user_modeling_hard and association_hard joined core);
+v3; plan 0114: fast-v5 -> fast-v6 when user_modeling_hard and association_hard joined core;
+plan 0125: fast-v6 -> fast-after-buggy-code after buggy_code's paired bank; plan 0138: that ->
+fast-after-chain-intermediates after chain_intermediates' habit-free bank; plan 0139: that ->
+fast-after-arithmetic-intermediates after arithmetic_intermediates' gated bank; plan 0137: that
+-> fast-after-introspection after introspection's exact-concept bank; plan 0126: that ->
+fast-after-role-bound after role_bound_association's stated-acts bank; plan 0136: that ->
+fast-after-wrong-intermediate after wrong_intermediate's text-blind list was gated again; plan
+0129: that -> fast-after-relational-multihop after relational_multihop's gated-pair bank; plan
+0131: that -> fast-after-nyt-connections after nyt_connections' five-option bank; plan 0122:
+that -> fast-after-user-modeling after user_modeling_hard's regated bank);
 ``evals/fast/README.md`` ("Re-cutting") says what moves.
 
 The draw, per family (``draw``): ``random.Random(f"{seed}|{registry.frozen_name(f)}")`` over
@@ -314,7 +325,7 @@ def target_path(version: str) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--version", required=True, help="the new version, e.g. fast-v7")
+    ap.add_argument("--version", required=True, help="the new version, e.g. fast-after-poetry")
     ap.add_argument("--seed", required=True, type=int)
     ap.add_argument("--check", action="store_true", help="compare the existing file instead")
     ap.add_argument("--out", type=Path, default=None, help="write here (a scratch copy)")

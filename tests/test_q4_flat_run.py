@@ -1,8 +1,9 @@
 """Decision Q4 binding over SHARED_API r2 (2026-10-31): a flat run of one kind singles out none
 of its members, whatever their rank, even when only one of them is an option. The shared token
-note, the multitoken MC rules and the association / role_bound prompts say so (no lone-option
-credit for "a line that holds other words of the same kind"), and the multitoken name-gate
-families (basic_readout, multihop) and association hold it in code for token lines."""
+note, the multitoken MC rules and the role_bound prompts say so (no lone-option credit for "a
+line that holds other words of the same kind"), and the multitoken name-gate families
+(basic_readout, multihop) hold it in code for token lines. association left this rule in plan
+0123 (its judge asks for a NAMED option and has its own token note)."""
 
 import json
 import re
@@ -13,7 +14,6 @@ from summary_fakes import FakeLLM, summary_args
 from wsbench import digest, mc, registry
 from wsbench.banks import load_bank
 from wsbench.evals.anti_bag_of_features.role_bound_association import prompts as rb_prompts
-from wsbench.evals.association.association import judge as assoc
 from wsbench.evals.association.association import prompts as assoc_prompts
 from wsbench.evals.basic.basic_readout import SPEC as BRMT
 from wsbench.evals.basic.directed_modulation import prompts as dm_prompts
@@ -45,8 +45,6 @@ def _token_lines(tokens: list[str]) -> list[digest.Line]:
         mc.token_note(("numbers",)),
         MC_PICK_RULES,
         BRMT_SYSTEM,
-        assoc_prompts.SYSTEM,
-        rb_prompts.SYSTEM,
         digest.token_note_of("multihop"),
         digest.token_note_of("basic_readout"),
         digest.token_note_of("association"),
@@ -65,12 +63,14 @@ def test_flat_types_and_versions():
     assert "place names" in BRMT.flat_types and "names of people" in BRMT.flat_types
     assert MH2.judge.prompt_version == "mh2-mc-2026-11-01+norival-v1+qline-v2+bank-v6"
     assert BRMT.judge.prompt_version == "mc-brmt-2026-10-31r+norival-v1+qline-v2+bank-v7"
-    assert assoc_prompts.CALL_VERSION == "assoc-mc-2026-11-01-v3"  # the stamp adds +gate-a2
-    assert rb_prompts.CALL_VERSION == "oa-v3.1" and rb_prompts.PROMPT_VERSION == "oa-v3.1+bank-v2"
-    assert digest.SUMMARY_JUDGE_VERSION == "sj-v10"
+    assert assoc_prompts.CALL_VERSION == "assoc-named"  # the stamp adds +quote-check
     assert (
-        kc_prompts.PROMPT_VERSION == "cutoff-judge-2026-10-31+kcgate-v3"
-    )  # round 3 gates (v3: review topic filter)
+        rb_prompts.CALL_VERSION == "oa-one-ask"
+        and rb_prompts.PROMPT_VERSION == "oa-one-ask+stated-acts-bank"
+    )
+    assert digest.SUMMARY_JUDGE_VERSION == "sj-v10"
+    assert kc_prompts.CALL_VERSION == "cutoff-judge-2026-10-31"  # the stamp adds RULES_VERSION
+    assert f"{kc_prompts.CALL_VERSION}+{kc_prompts.RULES_VERSION}" == kc_prompts.PROMPT_VERSION
     assert dm_prompts.JUDGE_PROMPT_VERSION == "dm-2026-10-31"
     assert mc.TOKEN_NOTE_VERSION == "tn-2026-10-31-q4"
 
@@ -133,32 +133,7 @@ def test_one_name_under_two_entries_is_one_rival():
     assert not any("Bengkulu" in e for e in pool if "Indonesian" in e)  # no language unit
 
 
-def test_association_paris_run_is_a_flat_list():
-    lines = _token_lines(PARIS)
-    out = assoc.gate_gold(
-        "Paris", lines, forms=["Paris"], others=["dog"], sampling="tokens10", rivals=CITIES
-    )
-    assert out == "gold_flat_list"
-    two = _token_lines(["ĠParis", "ĠLondon", "ĠRome", "Ġtower"])  # 2 < FLAT_RUN_MIN = 3
-    assert (
-        assoc.gate_gold(
-            "Paris", two, forms=["Paris"], others=["dog"], sampling="tokens10", rivals=CITIES
-        )
-        == "gold_listed_form"
-    )
-    prose = [digest.Line(text="It is about Paris.")]
-    assert (
-        assoc.gate_gold(
-            "Paris", prose, forms=["Paris"], others=["dog"], sampling="prose1", rivals=CITIES
-        )
-        == "gold_listed_form"
-    )
-
-
-def test_bank_concepts_and_entities_cover_the_whole_bank():
-    _h, items = load_bank(registry.bank_path("association"))
-    pool = assoc.bank_concepts(items)
-    assert len(pool) > len(items)  # golds and distractors
+def test_bank_entities_cover_the_whole_bank():
     _h, mh = load_bank("evals/basic/multihop/items_v2.json")
     ents = mt.bank_entities(mh)
     assert set(ents) >= {"person"} and ["Zachary Taylor"] in ents["person"]

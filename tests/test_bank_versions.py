@@ -19,6 +19,9 @@ ALLOWED_LITERALS = {
     "readplan.py",  # jlens_concept_pr's adapted rollout ids (bank_dir/items.json)
     "nocot.py",
     "adapt/refill.py",  # plan 0072 §0 D1: buggy_code's adapted target IS bank v1 (items.json)
+    # targets_name compares a bank FILE NAME (v1's -> targets.json); the bank is read through
+    # registry.bank_path
+    "evals/safety/agentic_misalignment/judge.py",
     "viewer/ingest/hb.py",  # HallucinationBench's own bank files, in another repo
     "viewer/ingest/wsb.py",  # reads an OLDER checkout's bank when the registered file is absent
 }
@@ -66,7 +69,8 @@ def test_no_hardcoded_items_json():
 
 
 def test_bank_file_naming_rule(real_families):
-    pat = re.compile(r"items(_v\d+)?\.json|manifest\.json")
+    # items.json, a numbered bank, or a bank named for what it is (items_five_options.json)
+    pat = re.compile(r"items(_v\d+|_[a-z]+(_[a-z]+)*)?\.json|manifest\.json")
     for name, spec in real_families.items():
         assert pat.fullmatch(Path(spec.bank).name), (name, spec.bank)
 

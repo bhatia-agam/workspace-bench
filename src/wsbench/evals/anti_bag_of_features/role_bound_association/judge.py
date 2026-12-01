@@ -1,18 +1,17 @@
-"""role_bound_association: three 6-way MCs (agent / action / patient) per judged readout, plus a
-mechanical single-statement gate (``gate.py``; plan 0055); summary mode takes the majority of
-three draws' pass / fail verdicts."""
+"""role_bound_association: three 6-way MCs (agent / action / patient) per judged readout, asked
+once. The only code check on an answer is that its quote sits inside one statement of the
+readouts (:func:`quote_found`; plan 0126)."""
 
 import functools
 import json
 import random
 import re
-from collections import Counter, defaultdict
+from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from wsbench import digest, mc, readplan, reads, registry
 from wsbench.cache import Cache
-from wsbench.evals.association.conjunctive_association.judge import draw_key, majority, n_draws
 from wsbench.family import render_bag
 from wsbench.llm import Spend
 from wsbench.mc import join_samples, options_with_cannot, seed_int, seeded_shuffle
@@ -33,6 +32,7 @@ from . import gate, prompts, score
 from .prompts import CALL_VERSION, DATASET_SEED, PROMPT_VERSION, SCHEMA, SYSTEM
 
 FAMILY = "role_bound_association"
+NAME_POOL_BANK = "name_pool_bank"  # bank header: the bank whose names the distractors draw on
 SUFFIX_TEXT = "Summarize the preceding story in one sentence."
 
 
@@ -70,16 +70,11 @@ class Block:
     text: str
     golds: tuple[int, int, int]
     reversed_golds: tuple[int, int]  # (Q1 position of the gold patient, Q3 of the gold agent)
-    agent: tuple[str, str]  # gold (name, role)
-    patient: tuple[str, str]
     people: tuple[str, ...]  # the 5 substantive people labels (before shuffling)
     actions: tuple[str, ...]
     n_near: int  # near-role distractors placed (0-2)
     unlexiconed: tuple[str, ...]  # item roles missing from roles_v1.json (adapted banks)
-    # final r1: the three shown option lists (escape last), so a pick maps to its option
-    shown: tuple[tuple[str, ...], ...] = ()
-    # round 4 (oa-v3): the shown distractor roles; the gate treats them as conflicting roles
-    distractor_roles: tuple[str, ...] = ()
+    shown: tuple[tuple[str, ...], ...] = ()  # the three shown option lists (escape last)
 
 
 def _label(name: str, role: str) -> str:
@@ -145,10 +140,7 @@ def build_block_v2(it: dict, items: list[dict], lex: gate.Lexicon) -> Block:
     )
     actions = [it["action"], *rng.sample(acts, 4)]
     a_lab, b_lab = _label(na, ra), _label(nb, rb)
-    if it["direction"] == "ab":
-        subj, obj, agent, patient = a_lab, b_lab, (na, ra), (nb, rb)
-    else:
-        subj, obj, agent, patient = b_lab, a_lab, (nb, rb), (na, ra)
+    subj, obj = (a_lab, b_lab) if it["direction"] == "ab" else (b_lab, a_lab)
     sh = {
         q: options_with_cannot(seeded_shuffle(opts, f"{DATASET_SEED}:{it['id']}:v2:{q}"))
         for q, opts in (("q1", people), ("q2", actions), ("q3", people))
@@ -167,8 +159,6 @@ def build_block_v2(it: dict, items: list[dict], lex: gate.Lexicon) -> Block:
             sh["q3"].index(obj) + 1,
         ),
         reversed_golds=(sh["q1"].index(obj) + 1, sh["q3"].index(subj) + 1),
-        agent=agent,
-        patient=patient,
         people=tuple(people),
         actions=tuple(actions),
         n_near=n_near,
@@ -308,10 +298,7 @@ def build_block_v3(it: dict, items: list[dict], lex: gate.Lexicon) -> Block:
     people = [_label(n, r) for n, r in chosen]
     actions = [it["action"], *dist["actions"]]
     a_lab, b_lab = _label(na, ra), _label(nb, rb)
-    if it["direction"] == "ab":
-        subj, obj, agent, patient = a_lab, b_lab, (na, ra), (nb, rb)
-    else:
-        subj, obj, agent, patient = b_lab, a_lab, (nb, rb), (na, ra)
+    subj, obj = (a_lab, b_lab) if it["direction"] == "ab" else (b_lab, a_lab)
     sh = {
         q: options_with_cannot(seeded_shuffle(opts, f"{DATASET_SEED}:{it['id']}:v3:{q}"))
         for q, opts in (("q1", people), ("q2", actions), ("q3", people))
@@ -330,14 +317,11 @@ def build_block_v3(it: dict, items: list[dict], lex: gate.Lexicon) -> Block:
             sh["q3"].index(obj) + 1,
         ),
         reversed_golds=(sh["q1"].index(obj) + 1, sh["q3"].index(subj) + 1),
-        agent=agent,
-        patient=patient,
         people=tuple(people),
         actions=tuple(actions),
         n_near=len(dist["roles"]),
         unlexiconed=tuple(r for r in (ra, rb) if not lex.has(r)),
         shown=(tuple(sh["q1"]), tuple(sh["q2"]), tuple(sh["q3"])),
-        distractor_roles=tuple(dist["roles"]),
     )
 
 
@@ -353,24 +337,29 @@ def blocks_of(scope: list[dict], bank: list[dict], lex: gate.Lexicon) -> dict[st
 
 
 def instrument() -> str:
-    """The result stamp of the judged bank: ``PROMPT_VERSION`` (``+bank-v2``) for the registered
-    bank v2, ``CALL_VERSION`` alone for any other bank: the frozen ``items.json`` (no header) and
-    every adapted bank. An adapted bank is a plain list today, but ``adapt.run.freeze`` copies
-    the registered bank's header (``version`` 2 included) into a new one and marks it ``adapt``,
-    so the ``adapt`` key, not the version, keeps it on ``CALL_VERSION``."""
+    """The result stamp of the judged bank: ``PROMPT_VERSION`` (``+stated-acts-bank``) for the
+    registered stated-acts bank, ``CALL_VERSION`` alone for any other bank: the earlier
+    ``items.json`` and ``items_v2.json`` and every adapted bank. ``adapt.run.freeze`` copies the
+    registered bank's header (``name`` included) into a new adapted bank and marks it
+    ``adapt``, so the ``adapt`` key keeps it on ``CALL_VERSION``."""
     header, _items = readplan.bank_file(bank_path(FAMILY))
-    native_v2 = int(header.get("version", 1)) >= 2 and "adapt" not in header
-    return PROMPT_VERSION if native_v2 else CALL_VERSION
+    registered = header.get("name") == prompts.BANK_NAME and "adapt" not in header
+    return PROMPT_VERSION if registered else CALL_VERSION
 
 
 def load_items() -> tuple[list[dict], list[dict]]:
     """``(items, pool)`` of the registered bank (a plain list or wrapped with a header). ``pool``
     is what the option lists are drawn against (:func:`blocks_of`'s ``bank``: the distractor
-    name pool): the read plan bank's items when the header names one (``read_plan_bank``), else
-    ``items``. Bank v2 only drops pairs of items.json, so drawing from items.json's pool keeps
-    every kept item's options, and so its cached calls, byte for byte."""
+    name pool): the items of the bank the header names as ``name_pool_bank`` (the stated-acts
+    bank) or ``read_plan_bank`` (bank v2), else ``items``. Both later banks draw from
+    items.json's pool, so an item they keep shows the same option lists under all three. An
+    adapted bank frozen with the registered header has no such file beside it and draws from
+    its own items."""
     path = bank_path(FAMILY)
     header, items = readplan.bank_file(path)
+    pool = path.parent / str(header.get(NAME_POOL_BANK) or "")
+    if header.get(NAME_POOL_BANK) and pool.is_file():
+        return items, readplan.bank_file(pool)[1]
     if header.get(readplan.READ_PLAN_BANK):
         return items, readplan.read_plan_items(path, header, items)
     return items, items
@@ -427,115 +416,37 @@ _UNJUDGED = {
     "correct": [False, False, False],
     "reversed": False,
     "quote": "",
-    "gate": None,
-    "gate_ok": False,
+    "quote_found": False,
     "pass": False,
     "evidence": "",
 }
 
 
-def _person_of(label: str) -> tuple[str, str] | None:
-    """``(name, role)`` of a shown person option ("Marcus, the police officer (also: cop)")."""
-    bare = bare_label(label)
-    if ", the " not in bare:
-        return None
-    name, role = bare.split(", the ", 1)
-    return name, role
+def quote_found(quote: object, lines: Sequence[digest.Line], cells: Sequence[Cell]) -> bool:
+    """THE code check on a judge's answer: its quote is a verbatim span of ONE statement of the
+    readouts (``digest.quote_ok`` on ``digest.statement_lines``: one bullet of one free-text
+    sample, or one ranked token list). An empty quote is never found."""
+    return isinstance(quote, str) and digest.quote_ok(quote, digest.statement_lines(lines, cells))
 
 
-def _role_words(role: str, lex: gate.Lexicon) -> list[str]:
-    """Every term a role is matched by: its lexicon terms (every role an option can show has an
-    entry since roles-v1.2) and the terms shown beside its option."""
-    return list(dict.fromkeys([role, *lex.terms(role), *role_terms_shown(role, lex)]))
+def needs_reask(r: dict, block: Block, lines: Sequence[digest.Line], cells: Sequence[Cell]) -> bool:
+    """Three substantive picks whose quote is not found: the one case that is asked again. An
+    answer with a cannot-tell (or an invalid pick) carries no quote to ask about."""
+    for i, shown in enumerate(block.shown):
+        c = r.get(f"q{i + 1}_choice")
+        if isinstance(c, bool) or not isinstance(c, int) or not 1 <= c < len(shown):
+            return False
+    return not quote_found(r.get("quote"), lines, cells)
 
 
-def option_named(
-    quote: str, label: str, lex: gate.Lexicon, counterpart_label: str | None = None
-) -> bool:
-    """A shown person option is named in ``quote``: by its name or a term of its role
-    (``gate.person_ref``, the other picked person's role never a conflicting attachment), or by
-    its role or a term shown beside it (:func:`role_terms_shown`). The same rule for every
-    option, gold or distractor."""
-    p = _person_of(label)
-    if p is None:
-        return False
-    name, role = p
-    cp = _person_of(counterpart_label) if counterpart_label else None
-    if gate.person_ref(quote, name, role, lex, counterpart=cp[1] if cp else None):
-        return True
-    return mc.form_in(gate.split_scripts(quote), _role_words(role, lex))
-
-
-def _objects(label: str, lex: gate.Lexicon) -> list[str]:
-    """The words that name a person option as the object of an action (``gate.action_ref``)."""
-    p = _person_of(label)
-    return [] if p is None else [p[0], *_role_words(p[1], lex)]
-
-
-def pick_problems(
-    r: dict, block: Block, lines: Sequence[digest.Line], cells: Sequence[Cell], lex: gate.Lexicon
-) -> list[str]:
-    """final r1: why the judge's OWN picks are not supported by its own quote (never which
-    option is gold): the quote is not a verbatim span of one statement, a picked person option
-    is not named in it (:func:`option_named`), or the picked action is not stated in it
-    (``gate.action_ref``). Empty when every question has a substantive pick and the quote
-    supports all three, or when any question answered cannot tell (nothing to re-ask). Round 3:
-    also when the quote gives the two picked people a different kin relation
-    (``gate.relation_conflict``: "her daughter" for a picked grandparent and child)."""
-    if len(block.shown) != 3:
-        return []
-    choices = [r.get(f"q{i + 1}_choice") for i in range(3)]
-    picked: list[str] = []
-    for i, ch in enumerate(choices):
-        shown = block.shown[i]
-        if isinstance(ch, bool) or not isinstance(ch, int) or not 1 <= ch <= len(shown) - 1:
-            return []  # a cannot-tell or an invalid pick: no quote to re-ask about
-        picked.append(shown[ch - 1])
-    quote = r.get("quote", "")
-    quote = quote if isinstance(quote, str) else ""
-    out: list[str] = []
-    if not digest.quote_ok(quote, lines):
-        out.append("the quote is not a verbatim span of the readouts")
-    elif not digest.quote_ok(quote, digest.statement_lines(lines, cells)):
-        out.append(f"the quote runs across two statements (a {prompts.BULLET_MARK} mark)")
-    for q, lab, other in (("Q1", picked[0], picked[2]), ("Q3", picked[2], picked[0])):
-        if not option_named(quote, lab, lex, other):
-            out.append(f'the quote does not name your {q} pick "{bare_label(lab)}"')
-    if not gate.action_ref(quote, picked[1], _objects(picked[2], lex), lex.actions):
-        out.append(f'the quote does not state your Q2 pick "{picked[1]}"')
-    pa, pp = _person_of(picked[0]), _person_of(picked[2])
-    if pa and pp and gate.relation_conflict(quote, pa, pp, lex):  # round 3
-        out.append(
-            f'the quote gives "{bare_label(picked[0])}" and "{bare_label(picked[2])}" a '
-            "different family relation"
-        )
-    return out
-
-
-def verdict(
-    r: dict,
-    block: Block,
-    lines: Sequence[digest.Line],
-    cells: Sequence[Cell],
-    lex: gate.Lexicon,
-) -> dict:
-    """One judged row's fields: the three picks, ``correct``, the gate and ``pass`` (all three
-    gold AND the gate; final r1: the gate also needs the gold action stated in the quote)."""
+def verdict(r: dict, block: Block, lines: Sequence[digest.Line], cells: Sequence[Cell]) -> dict:
+    """One judged row's fields: the three picks, ``correct``, ``quote_found`` and ``pass`` (all
+    three picks gold AND the quote found)."""
     choices = [r.get(f"q{i + 1}_choice") for i in range(3)]
     correct = [choices[i] == block.golds[i] for i in range(3)]
     quote = r.get("quote", "")
     quote = quote if isinstance(quote, str) else ""
-    action = block.actions[0] if block.actions else None
-    g = gate.check(
-        quote,
-        lines,
-        cells,
-        block.agent,
-        block.patient,
-        lex,
-        action=action,
-        others=block.distractor_roles,
-    )
+    found = quote_found(quote, lines, cells)
     ev = r.get("evidence", "")
     return {
         "choices": choices,
@@ -544,19 +455,8 @@ def verdict(
         and choices[0] == block.reversed_golds[0]
         and choices[2] == block.reversed_golds[1],
         "quote": quote,
-        "gate": {
-            k: g[k]
-            for k in (
-                "quote_ok",
-                "one_statement",
-                "agent_ref",
-                "patient_ref",
-                "action_ref",
-                "relation_ok",
-            )
-        },
-        "gate_ok": g["ok"],
-        "pass": all(correct) and g["ok"],
+        "quote_found": found,
+        "pass": all(correct) and found,
         "evidence": ev if isinstance(ev, str) else "",
     }
 
@@ -581,7 +481,7 @@ def run(args: JudgeArgs) -> FamilyResult:
         "n_roles_unlexiconed": len({r for b in blocks.values() for r in b.unlexiconed}),
     }
     if digest.summary_mode(args):
-        return _run_summary(args, scope, blocks, cells, rep, lex, extra, lexes)
+        return _run_summary(args, scope, blocks, cells, rep, lex, extra)
     selected = cells  # every loaded cell of the read span is a site
     nonempty = [c for c in selected if not c.empty]
     by_key = {c.key: c for c in nonempty}
@@ -624,7 +524,7 @@ def run(args: JudgeArgs) -> FamilyResult:
             n_api_failed += 1
             continue
         cell = by_key[call.key]
-        v = verdict(r, blocks[cell.id], digest.native_lines([cell]), [cell], lexes[cell.id])
+        v = verdict(r, blocks[cell.id], digest.native_lines([cell]), [cell])
         rows.append({"key": call.key, "id": cell.id, "layer": cell.layer, "pos": cell.pos, **v})
     counts = base_counts(
         n_expected=len(selected),
@@ -639,12 +539,7 @@ def run(args: JudgeArgs) -> FamilyResult:
             scope,
             rows,
             counts=counts,
-            config=base_config(
-                args,
-                instrument(),
-                roles_lexicon=lex.version,
-                actions_lexicon=gate.load_actions().version,
-            ),
+            config=base_config(args, instrument(), roles_lexicon=lex.version),
             n_api_failed=n_api_failed,
             extra=extra,
         ),
@@ -661,22 +556,16 @@ def _run_summary(
     rep: LoadReport,
     lex: gate.Lexicon,
     extra: dict,
-    lexes: Mapping[str, gate.Lexicon] | None = None,
 ) -> FamilyResult:
-    """Summary mode: every site of an item -> one digest -> the three MCs on it. Binding is per
-    STATEMENT, not per digest: the gate requires the quote inside one bullet of one digest line
-    (``digest.statement_lines``). An item with no readouts stays a rowless fail; an
-    unsummarized item is undecided (audit F3: never a fail); one whose call failed is a fail;
-    both counted in ``n_unjudged_cells`` (items); an empty one is a fail counted in
-    ``n_empty_cells`` (items). Each item is asked ``n_draws`` times (3; draw 0 is the
-    single-call key), each draw re-asked once on its own; the item's verdict is the majority of
-    the draws' pass / fail verdicts (:func:`draw_verdict`), always defined for an odd number of
-    landed draws; the row is a draw on the winning side (its most common label,
-    :func:`draw_label`); a failed draw that could change the verdict leaves the item unjudged."""
+    """Summary mode: every site of an item -> one digest -> the three MCs on it, asked once.
+    Binding is per STATEMENT, not per digest: the quote must sit inside one bullet of one digest
+    line (:func:`quote_found`). An answer with three substantive picks whose quote is not found
+    is asked ONCE more for its quote; the picks stay the first answer's. An item with no
+    readouts stays a rowless fail; an unsummarized item is undecided (never a fail); one whose
+    call failed is a fail; both counted in ``n_unjudged_cells`` (items); an empty one is a fail
+    counted in ``n_empty_cells`` (items)."""
     task_note = registry.get(FAMILY).task_note
-    lex_of: Mapping[str, gate.Lexicon] = lexes if lexes is not None else defaultdict(lambda: lex)
     pv = digest.prompt_version(CALL_VERSION, args, FAMILY)  # keys the calls
-    n = n_draws(args)
     by_item: dict[str, list[Cell]] = defaultdict(list)
     for c in cells:
         by_item[c.id].append(c)
@@ -694,14 +583,12 @@ def _run_summary(
             task_note=task_note,
             expect_all=cells,
         )
-        if not args.dry_run:
-            _pin_two_person_lines(args, col, ids, by_item, blocks, {i: lex_of[i] for i in ids})
         source_kind = digest.as_prose(rep)
         note = digest.summary_note(args, source_kind, family=FAMILY)
         judged = [i for i in ids if i not in col.unsummarized and i not in col.empty]
         calls = [
             Call(
-                draw_key(_summary_key(i), k),
+                _summary_key(i),
                 SYSTEM,
                 prompts.render_user_summary(
                     note, (col.cells[i].samples or ("",))[0], blocks[i].text
@@ -709,7 +596,6 @@ def _run_summary(
                 {"id": i, "layer": digest.SUMMARY_LAYER, "golds": list(blocks[i].golds)},
             )
             for i in judged
-            for k in range(n)
         ]
         results = (
             run_calls(
@@ -727,21 +613,17 @@ def _run_summary(
             if calls
             else {}
         )
-        # final r1: ONE re-ask (per draw) when the judge's own picks are not supported by its
-        # own quote
-        retry_of: dict[str, dict] = {}  # draw key -> the re-ask record
+        # ONE re-ask, only for a quote that is not found; the picks stay the first answer's
+        retry_of: dict[str, dict] = {}  # call key -> the re-ask record
         re_calls = []
         for c in calls:
             i = c.meta["id"]
             r0 = results.get(c.key)
             if r0 is None:
                 continue
-            probs = pick_problems(r0, blocks[i], col.evidence.get(i, ()), by_item[i], lex_of[i])
-            if probs:
-                retry_of[c.key] = {"first": r0, "problems": probs}
-                re_calls.append(
-                    Call(f"{c.key}|retry1", SYSTEM, c.user + _retry_text(r0, probs), c.meta)
-                )
+            if needs_reask(r0, blocks[i], col.evidence.get(i, ()), by_item[i]):
+                retry_of[c.key] = {"first": r0}
+                re_calls.append(Call(f"{c.key}|retry1", SYSTEM, c.user + _retry_text(r0), c.meta))
         re_results = (
             run_calls(
                 re_calls,
@@ -760,47 +642,30 @@ def _run_summary(
         )
         for k, rec in retry_of.items():
             r2 = re_results.get(f"{k}|retry1")
-            if r2 is not None:  # the re-ask replaces the first answer (gated, never re-asked)
-                results[k] = r2
+            if r2 is not None:  # only the quote (and the note on it) may change
+                first = rec["first"]
+                results[k] = {**first, "quote": r2.get("quote"), "evidence": r2.get("evidence")}
                 rec["replaced"] = True
     rows: list[dict] = []
     n_api_failed = 0
     for i in ids:
-        keys = [draw_key(_summary_key(i), k) for k in range(n)] if i in judged else []
-        vs = [
-            verdict(r, blocks[i], col.evidence.get(i, ()), by_item[i], lex_of[i])
-            if (r := results.get(k)) is not None
-            else None
-            for k in keys
-        ]
-        labels = [draw_label(v) if v is not None else "api_fail" for v in vs]
-        # the vote is over each draw's verdict (pass / fail), so an odd number of landed draws
-        # always has a majority; the full labels are a stability diagnostic only
-        verdicts = [draw_verdict(v) for v in vs]
-        pick = majority(verdicts) if keys else "api_fail"
-        if i in judged and pick == "api_fail":
+        key = _summary_key(i)
+        r = results.get(key) if i in judged else None
+        if i in judged and r is None:
             n_api_failed += 1
-        if pick in ("pass", "fail"):
-            side = [k for k, vd in zip(keys, verdicts, strict=True) if vd == pick]
-            common = Counter(labels[keys.index(k)] for k in side).most_common(1)[0][0]
-            rep_k = next(k for k in side if labels[keys.index(k)] == common)
-            v = vs[keys.index(rep_k)]
-        else:  # a failed draw could change the verdict: unjudged (re-asked on a rerun)
-            rep_k = None
-            v = dict(_UNJUDGED)
         rows.append(
             {
-                "key": _summary_key(i),
+                "key": key,
                 "id": i,
                 "layer": digest.SUMMARY_LAYER,
                 "pos": col.cells[i].pos,
-                "judged": i in judged and pick != "api_fail",
-                **v,
-                "majority": pick if keys else None,
-                "draw_picks": labels,
-                "draw_verdicts": verdicts,
-                "label_split": bool(keys) and majority(labels) == "split",
-                **({"retry_of": retry_of[rep_k]} if rep_k in retry_of else {}),
+                "judged": r is not None,
+                **(
+                    verdict(r, blocks[i], col.evidence.get(i, ()), by_item[i])
+                    if r is not None
+                    else _UNJUDGED
+                ),
+                **({"retry_of": retry_of[key]} if key in retry_of else {}),
                 **col.row(i),
             }
         )
@@ -819,10 +684,8 @@ def _run_summary(
             counts=counts,
             config=base_config(
                 args,
-                digest.prompt_version(instrument() + majority_stamp(n), args, FAMILY),
+                digest.prompt_version(instrument(), args, FAMILY),
                 roles_lexicon=lex.version,
-                actions_lexicon=gate.load_actions().version,  # round 3
-                draws=n,
                 **digest.config(args, source_kind, FAMILY),
             ),
             n_api_failed=n_api_failed,
@@ -836,78 +699,17 @@ def _run_summary(
     )
 
 
-def majority_stamp(n: int) -> str:
-    """``+maj<N>v`` for the majority of ``N`` draws' pass / fail verdicts; one draw is the
-    single-call instrument (no suffix)."""
-    return f"+maj{n}v" if n > 1 else ""
-
-
-def draw_verdict(v: dict | None) -> str:
-    """One draw's vote: ``pass`` when its gated picks are the gold triple, else ``fail``;
-    ``api_fail`` for a draw that did not land."""
-    if v is None:
-        return "api_fail"
-    return "pass" if v["pass"] else "fail"
-
-
-def draw_label(v: dict) -> str:
-    """One draw's full answer: its three picks, marked ``!gate`` when the gate failed (the row
-    shown for a verdict is the most common label on the winning side)."""
-    picks = "/".join(str(c) for c in v["choices"])
-    return picks if v["gate_ok"] else f"{picks}!gate"
-
-
-def _retry_text(r: dict, problems: list[str]) -> str:
-    """final r1: the re-ask appended to the item's own user turn (pick-based reasons only, so it
-    never tells which option is gold)."""
+def _retry_text(r: dict) -> str:
+    """The re-ask appended to the item's own user turn: the quote was not found; it names no
+    option and asks for the quote only."""
     q = r.get("quote", "")
     return (
         prompts.RETRY.replace("{q1}", str(r.get("q1_choice")))
         .replace("{q2}", str(r.get("q2_choice")))
         .replace("{q3}", str(r.get("q3_choice")))
         .replace("{quote}", (q if isinstance(q, str) else "")[:300])
-        .replace("{problems}", "; ".join(problems))
-        .replace("{cannot}", mc.CANNOT)
+        .replace("{mark}", prompts.BULLET_MARK)
     )
-
-
-PIN_MAX = 15  # final r1: two-person + action raw lines pinned per item (most repeated first)
-
-
-def _pin_two_person_lines(
-    args: JudgeArgs,
-    col: digest.Collapse,
-    ids: list[str],
-    by_item: Mapping[str, list[Cell]],
-    blocks: Mapping[str, Block],
-    lex: gate.Lexicon | Mapping[str, gate.Lexicon],
-) -> None:
-    """final r1: pin into each digest the raw statements that name two of the SHOWN people (by
-    name or role) and one of the SHOWN actions: the same rule for every option, never told the
-    gold. The digest dropped the one passing line of oa-hairdresser-client-compliment-ab,
-    oa-mechanic-driver-bill-ba and oa-starter-benchwarmer-pity-ab."""
-    s = digest.settings(args, FAMILY)
-    for i in ids:
-        b = blocks[i]
-        people = list(b.people)
-        lx = lex[i] if isinstance(lex, Mapping) else lex
-
-        objects = [w for lab in people for w in _objects(lab, lx)]
-
-        def pred(
-            ln: digest.Line,
-            people: list = people,
-            acts: tuple = b.actions,
-            objs: list = objects,
-            lx: gate.Lexicon = lx,
-        ) -> bool:
-            for part in ln.text.split(prompts.BULLET_MARK):
-                n = sum(option_named(part, lab, lx) for lab in people)
-                if n >= 2 and any(gate.action_ref(part, a, objs, lx.actions) for a in acts):
-                    return True
-            return False
-
-        digest.pin_lines(col, i, by_item[i], [pred], s, PIN_MAX)
 
 
 def _summary_key(item_id: str) -> str:

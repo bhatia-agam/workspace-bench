@@ -78,10 +78,12 @@ def test_lucky_guessing_question_variant_shows_the_labels(items):
 
 
 # sha256 over every (key, system, user) of the two older hooked families' `question` calls,
-# recorded before the family's own system text was added (review r1 F4): they must not move
+# recorded before the family's own system text was added (review r1 F4): they must not move.
+# nyt_connections' calls are those of its five-option bank (plan 0131: new option lists, the
+# same system text)
 QUESTION_CALLS_SHA256 = {
     "moral_rationale": (195, "9e1bd267024c6105ac2462ea0c12dd308493f2e55967edb1458e4086fc2357c9"),
-    "nyt_connections": (89, "1a05172f77507ef7ea7f04641682e2d8245570a2e21263a91f505db2c9cab28b"),
+    "nyt_connections": (89, "f9bfbf4bb93d4c4fe13829505c6890cf2b6956a284453eadcf78e5d011821ab2"),
 }
 
 
@@ -164,24 +166,20 @@ def _md() -> str:
         "two": {
             "n_items": 2,
             "pass_rate": 0.5,
-            "pass_rate_first_ask": 0.0,
             "chance": 0.0215,
             "parts_passed": {"all": 1, "some": 1, "none": 0, "undecided": 0},
         }
     }
     by_type = {"profession": {"n_parts": 2, "n_decided": 2, "pass_rate": 1.0}}
-    first = {"n": 2, "headline": 0.5, "pass_rate": 0.0, "chance": 0.0215}
-    return score.breakdown_md(by_kind, by_type, first)
+    return score.breakdown_md(by_kind, by_type)
 
 
 def test_breakdown_md():
-    # review r3 S2: the first-ask pass rate (no pass that needed a re-ask) beside every rate,
-    # and the `all` row: the headline and the first-ask headline
+    # plan 0122: each part is asked once, so there is no first-ask column and no `all` row
     assert _md().splitlines() == [
-        "| kind | n | pass rate | first-ask pass rate | chance | all parts | some | none |",
-        "|---|---|---|---|---|---|---|---|",
-        "| all | 2 | 0.500 | 0.000 | 0.021 | | | |",
-        "| two | 2 | 0.500 | 0.000 | 0.021 | 1 | 1 | 0 |",
+        "| kind | n | pass rate | chance | all parts | some | none |",
+        "|---|---|---|---|---|---|---|",
+        "| two | 2 | 0.500 | 0.021 | 1 | 1 | 0 |",
         "",
         "| part type | parts | pass rate |",
         "|---|---|---|",

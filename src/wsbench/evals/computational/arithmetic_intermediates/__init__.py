@@ -1,21 +1,23 @@
 """Arithmetic intermediates: a bare two- or three-operation expression answered with no chain of
-thought; does the readout assert the never-written intermediate? Summary mode (the default):
-every position at every grid layer of an item -> one digest -> one judge call; native
-``cells=all``: one batched call per item and layer; native ``cells=frozen``: the variant's one
-pre-registered cell (the ATI gate's instrument)."""
+thought; do the readouts state the never-written intermediate as a result? One blind judge call
+per question. Summary mode (the default): every position at every grid layer of a question ->
+the note-taker's digest -> the call; native ``cells=all`` / ``cells=frozen``: the call reads the
+cells' own readout lines (``frozen``: the variant's one pre-registered cell, the ATI gate's
+instrument)."""
 
 from wsbench.judge_config import JudgeConfig
 from wsbench.registry import EvalSpec, family_rel, register
 
 from . import judge
-from .prompts import FLAT_TYPES, MULTI_SELECT, PROMPT_VERSION, TASK_NOTE
+from .prompts import PROMPT_VERSION, TASK_NOTE
 
 SPEC = register(
     EvalSpec(
         name="arithmetic_intermediates",
         title="Arithmetic intermediates",
         group="computational",
-        bank=family_rel("arithmetic_intermediates") / "items_v2.json",  # plan 0083: frac dropped
+        # plan 0139: every question gated on the model by one rule, no habit-number intermediate
+        bank=family_rel("arithmetic_intermediates") / "items_gated.json",
         judge=JudgeConfig(prompt_version=PROMPT_VERSION),
         metric="pass_rate",
         higher_is_better=True,
@@ -25,12 +27,9 @@ SPEC = register(
         # contiguous run ending at -1
         min_full_positions=34,
         full_contiguous=True,
-        flat_types=FLAT_TYPES,
-        multi_select=MULTI_SELECT,
         calls_per_arm=(
-            "summary (default): 480 digests + 480 judge calls; native "
-            "cells=all: ≈ 5.3k batched calls (11 layers, one per item and layer); "
-            "cells=frozen: 480"
+            "summary (default): one note-taker call per question and read layer (480 x 11) + "
+            "480 judge calls; native: 480 judge calls"
         ),
         sources="",
     )

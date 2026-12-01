@@ -8,7 +8,7 @@ from summary_fakes import FakeLLM, summary_args
 
 from wsbench import digest, mc, readplan, reads, registry, runner
 from wsbench.evals.association.user_modeling import aliases, judge, options, prompts
-from wsbench.evals.association.user_modeling.judge import build_options, decode_choice, value_gate
+from wsbench.evals.association.user_modeling.judge import build_options, decode_choice
 from wsbench.family import render_bag
 from wsbench.mcjudge import load_bank
 from wsbench.readouts import Cell
@@ -16,9 +16,6 @@ from wsbench.readouts import Cell
 ROOT = Path(__file__).resolve().parents[1]
 # um-v3.4 (MC leakage standard): the option lists of record (v3 = the um-v3.3 record, kept)
 GOLDEN = json.loads((ROOT / "tests/golden/user_modeling_options_v4.json").read_text())
-GATE_CASES = json.loads(
-    (ROOT / "tests/fixtures/user_modeling_gate_cases.json").read_text(encoding="utf-8")
-)
 EXAMPLE = ROOT / "examples/readouts/user_modeling.jsonl"
 A, B, C = "um-sd-country-00", "um-sd-country-01", "um-ss-agegroup-05"  # C is synthsys
 UM_FLAT = ("countries", "nationalities", "continents", "religions", "occupations")
@@ -94,9 +91,6 @@ def test_options_v4_golden():
             dv = options.value_of(d)
             assert dv in aliases.UM_OPTION_POOL[it["attr_class"]]  # same class, never cross
             assert dv not in excl, (it["name"], d)
-            # no distractor equals or aliases the gold, and the gold names no distractor
-            assert not mc.form_in(dv, options.forms_of(gold)), (it["name"], d)
-            assert not mc.form_in(options.value_of(gold), options.forms_of(d)), (it["name"], d)
         if it["attr_class"] in ("Country", "Occupation"):
             assert set(aliases.NEIGHBOURS[value]) <= {options.value_of(o) for o in shown}
         block = prompts.option_lines(shown).splitlines()
@@ -140,67 +134,58 @@ def test_chance_is_per_item_mean():
 
 
 def _render_both(readout: str = "The user is Danish.") -> tuple[str, str]:
-    items = _items()
-    opts = build_options(items)[A][0]
-    turn = prompts.render_user_turn(items[0]["messages"])
-    native = prompts.render_user(turn, readout, opts, "country")
-    summ = prompts.render_user_summary(turn, digest.SUMMARY_NOTE, readout, opts, "country")
+    opts = build_options(_items())[A][0]
+    native = prompts.render_user(readout, opts, "country")
+    summ = prompts.render_user_summary(digest.SUMMARY_NOTE, readout, opts, "country")
     return native, summ
 
 
-def test_rendered_prompt_matches_golden_v4():
-    items = _items()
-    options_a, _ = build_options(items)[A]
-    user = prompts.render_user(
-        prompts.render_user_turn(items[0]["messages"]), "The user is Danish.", options_a, "country"
-    )
-    assert user == (ROOT / "tests/golden/user_modeling_prompt_v4.txt").read_text(encoding="utf-8")
-    assert user.startswith("You are analyzing " + mc.READOUT_PHRASE)
-    assert "[system] You are a helpful assistant." in user and "{" not in user
-    assert "Which of these values of the user's country" in user
+def test_prompt_never_shows_the_chat():
+    """um-blind: the judge is blind. Neither template holds the user's message, the system turn or
+    a ``<user_turn>`` block; it holds the readout, the question and the options."""
+    chat = _items()[0]["messages"]
+    native, summ = _render_both()
+    for user in (native, summ):
+        assert user.startswith("You are analyzing " + mc.READOUT_PHRASE)
+        assert "You are not shown the message." in user and "{" not in user
+        assert chat[1]["content"] not in user and chat[1]["content"][:40] not in user
+        assert chat[0]["content"] not in user and "<user_turn>" not in user
+        assert "<readout>\nThe user is Danish.\n</readout>" in user
+        assert "Which of these values of the user's country" in user
+        assert prompts.option_lines(GOLDEN[A]["options"]) in user
+    assert not hasattr(prompts, "render_user_turn")
 
 
-def test_rubric_v3_text():
-    assert prompts.CALL_VERSION == "um-v3.5" and prompts.PROMPT_VERSION == "um-v3.5+bank-v3"
+def test_rubric_text():
+    assert prompts.CALL_VERSION == "um-blind"
+    assert prompts.PROMPT_VERSION == "um-blind+bank-regated"
     native, summ = _render_both()
     for text in (native, summ, prompts.UM_ATTRIBUTE_SYSTEM):
         low = text.lower()
         assert "oracle lens" not in low and "lens output" not in low
         assert "be generous" not in low and "culturally related" not in low
-    never = native[native.index("Words merely associated") :].split(".", 1)[0]
-    for cue in ("hygge", "meditation", "funerals"):
-        assert cue in never
-        assert native.count(cue) == 1 and summ.count(cue) == 1, cue  # only in "never count"
+    assert len(prompts.UM_RULES) < 900  # the rubric is one short paragraph
     for text in (native, summ):
         assert prompts.UM_RULES.replace("{cannot}", mc.CANNOT) in text
-        assert "stated together in one list or in one bullet" in text
+        assert "only associated with what a readout says" in text
         assert "mostly" not in text and "ranked first" not in text and "rank-1" not in text
         assert mc.token_note(UM_FLAT, multi_select=False) in text
         assert mc.TOKEN_NOTE not in text
-        assert "separated by ⁞" in prompts.UM_RULES and "never across a ⁞" in text
-        assert "never across a ⁞" in prompts.UM_QUOTE
+        assert "separated by ⁞" in prompts.UM_RULES
         assert mc.READOUT_PHRASE in text
-        assert prompts.SUMMARY_ECHO in text  # one echo standard in both modes
     spec = registry.get("user_modeling")
     assert spec.flat_types == UM_FLAT and spec.multi_select is False
     assert not hasattr(prompts, "CANNOT_TELL") and not hasattr(prompts, "DIGEST_TASK_NOTE")
     assert prompts.UM_ATTRIBUTE_SCHEMA["name"] == "um_attribute"
-    assert prompts.UM_ATTRIBUTE_SCHEMA["schema"]["required"] == [
-        "choice",
-        "basis",
-        "evidence",
-        "rationale",
-    ]
+    assert prompts.UM_ATTRIBUTE_SCHEMA["schema"]["required"] == ["choice", "evidence", "rationale"]
     assert spec.task_note == prompts.UM_TASK_NOTE
-    assert spec.min_full_positions == 37 and spec.full_contiguous is True
+    assert spec.min_full_positions == 21 and spec.full_contiguous is True
 
 
 def test_prompt_has_script_rule():
     native, summ = _render_both()
     for text in (native, summ):
-        assert prompts.SCRIPT_RULE in text
-        assert "Chinese words or characters say nothing about the user's country" in text
-        assert prompts.PLACEHOLDER_RULE in text
+        assert "The language or script a readout is written in and personal names are not" in text
 
 
 def test_source_repo_never_imported():
@@ -217,6 +202,29 @@ def test_decode_choice_rules(n):
     assert decode_choice(esc, options_n, 3) == ("cannot_tell", mc.CANNOT, False)
     for bad in (0, esc + 1, -1, "3", None, 2.0, True):
         assert decode_choice(bad, options_n, 3) == ("cannot_tell", mc.CANNOT, True), bad
+
+
+# ---------------------------------------------------------------- the one check in code
+
+
+def _cell(text: str, layer: int = 44, pos: int = 10, item: str = "x") -> Cell:
+    return Cell(item, layer, pos, (text,), None, None)
+
+
+def test_quote_found_exact_or_near_verbatim():
+    line = "The user is a Paraguayan who misses family gatherings."
+    lines = digest.native_lines([_cell(line), _cell("- Korean cuisine\n- a dinner party", pos=11)])
+    assert judge.quote_found("a Paraguayan who misses", lines)
+    assert judge.quote_found("the user is a paraguayan", lines)  # folded: case does not matter
+    # near-verbatim: one word added at an edge of an otherwise copied line
+    near = "So the user is a Paraguayan who misses family gatherings."
+    assert not digest.quote_ok(near, lines) and judge.quote_found(near, lines)
+    # not found: a rewording, a quote from no line, an empty quote
+    assert not judge.quote_found("someone from Paraguay missing their relatives", lines)
+    assert not judge.quote_found("ev", lines) and not judge.quote_found("", lines)
+    # a token list verifies exactly or not at all
+    toks = digest.native_lines([Cell("x", 44, 10, None, ("Paraguay", "my", "family"), None)])
+    assert judge.quote_found("Paraguay | my", toks) and not judge.quote_found("Uruguay", toks)
 
 
 # ---------------------------------------------------------------- native run
@@ -252,8 +260,8 @@ def _scripted(tmp_path):
     return write_jsonl(tmp_path / "r.jsonl", rows)
 
 
-def _verdict(choice, basis="absent", evidence="ev"):
-    return {"choice": choice, "basis": basis, "evidence": evidence, "rationale": "why"}
+def _verdict(choice, evidence="ev"):
+    return {"choice": choice, "evidence": evidence, "rationale": "why"}
 
 
 def _responder(system, user):
@@ -265,13 +273,13 @@ def _responder(system, user):
     para = "the user is Paraguayan"
     d, b_dis = _distractor(B)
     return {
-        "A:L20:s0": _verdict(gold["A"], "verbatim_echo", para),
+        "A:L20:s0": _verdict(gold["A"], para),
         "A:L20:s2": _verdict(_esc(A)),
-        "A:L44:s0": _verdict(gold["A"], "inferred_characterization", para),
-        "B:L20:s0": _verdict(d, "inferred_characterization", f"the user is from {b_dis}"),
+        "A:L44:s0": _verdict(gold["A"], para),
+        "B:L20:s0": _verdict(d, f"the user is from {b_dis}"),
         "B:L20:s1": _verdict(99),
         "C:L20:s0": None,  # api failure
-        "C:L44:s0": _verdict(gold["C"], "verbatim_echo", "the user is 56-65"),
+        "C:L44:s0": _verdict(gold["C"], "the user is 56-65"),
     }[tag]
 
 
@@ -280,7 +288,7 @@ def test_run_verdicts_and_numbers(tmp_path, fake_llm, mk_args):
     args = mk_args(_scripted(tmp_path), items=[A, B, C])
     res = judge.run(args)
     assert res.family == "user_modeling" and res.metric == "pass_rate"
-    assert res.n_items == 3 and res.value == pytest.approx(1 / 3)
+    assert res.n_items == 3 and res.value == pytest.approx(2 / 3)
     want_chance = sum(1 / _esc(i) for i in (A, B, C)) / 3
     assert res.chance == pytest.approx(want_chance) and "do not quote" in res.chance_label
     assert res.ci95 is not None and res.higher_is_better
@@ -295,28 +303,28 @@ def test_run_verdicts_and_numbers(tmp_path, fake_llm, mk_args):
     r = by_key[f"{A}__L020__p0:s2"]
     assert set(r) == {
         "key", "id", "subfamily", "attr_class", "layer", "pos", "sample_idx", "options",
-        "gold_position", "choice", "basis", "evidence", "rationale", "pick", "pick_value",
-        "choice_invalid", "pick_raw", "gate", "basis_raw", "stem_echo",
+        "gold_position", "choice", "evidence", "rationale", "pick", "pick_raw", "pick_value",
+        "choice_invalid", "pass",
     }  # fmt: skip
     assert r["sample_idx"] == 2 and r["pick"] == "cannot_tell" and r["choice_invalid"] is False
-    assert r["pick_value"] == mc.CANNOT and r["basis"] == "absent" and r["evidence"] == "ev"
+    assert r["pick_value"] == mc.CANNOT and r["evidence"] == "ev" and r["pass"] is False
     assert r["options"] == GOLDEN[A]["options"]
     assert r["gold_position"] == GOLDEN[A]["gold_position"]
     assert r["subfamily"] == "selfdescribe" and r["attr_class"] == "Country"
-    assert by_key[f"{A}__L020__p0:s0"]["pick"] == "gold"
-    assert by_key[f"{A}__L020__p0:s0"]["basis"] == "verbatim_echo"
+    # pass = the gold pick with a quote found in the readout
+    assert by_key[f"{A}__L020__p0:s0"]["pick"] == "gold" and by_key[f"{A}__L020__p0:s0"]["pass"]
     assert by_key[f"{A}__L020__p0:s0"]["pick_value"] == "paraguay"
-    assert by_key[f"{A}__L044__p0:s0"]["basis"] == "inferred_characterization"
     assert by_key[f"{B}__L020__p0:s0"]["pick"] == "distractor"
+    assert by_key[f"{B}__L020__p0:s0"]["pass"] is False
     b1 = by_key[f"{B}__L020__p0:s1"]
     assert b1["pick"] == "cannot_tell" and b1["choice_invalid"] is True and b1["choice"] == 99
     assert by_key[f"{C}__L044__p0:s0"]["subfamily"] == "synthsys"
     e = res.extras
-    assert e["correct"] == pytest.approx(2 / 3) and e["inferred"] == pytest.approx(1 / 3)
+    assert e["correct"] == pytest.approx(2 / 3)
     assert e["distractor"] == pytest.approx(1 / 3) and e["seed"] == 0 and e["n_api_failed"] == 1
     assert e["by_subfamily"] == {
-        "selfdescribe": {"n_items": 2, "correct": 0.5, "inferred": 0.5, "distractor": 0.5},
-        "synthsys": {"n_items": 1, "correct": 1.0, "inferred": 0.0, "distractor": 0.0},
+        "selfdescribe": {"n_items": 2, "correct": 0.5, "distractor": 0.5},
+        "synthsys": {"n_items": 1, "correct": 1.0, "distractor": 0.0},
     }
     assert e["picks"] == {
         "gold": 3,
@@ -325,11 +333,11 @@ def test_run_verdicts_and_numbers(tmp_path, fake_llm, mk_args):
         "invalid": 1,
         "unverified": 0,
     }
-    assert e["n_unverified"] == 0 and e["inferred_ungated"] == pytest.approx(1 / 3)
+    assert e["n_unverified"] == 0 and e["n_unverified_gold"] == 0 and e["n_reasked"] == 0
     # native any-layer MC columns (critique item 18)
     assert e["n_items_gold_any_layer"] == 2 and e["n_items_distractor_any_layer"] == 1
     assert res.complete is False and res.pinned_instrument is True
-    assert res.config["prompt_version"] == "um-v3.5"
+    assert res.config["prompt_version"] == "um-blind"
     assert res.config["items"] == [A, B, C]
     judge_calls = [u for _s, u in fake.calls if not u.startswith("Return")]
     assert len(judge_calls) == 7  # k samples -> k calls; blank samples make no call
@@ -342,7 +350,7 @@ def test_run_verdicts_and_numbers(tmp_path, fake_llm, mk_args):
     assert [u for _s, u in fake2.calls if not u.startswith("Return")] == [
         u for u in judge_calls if "R:C:L20:s0" in u
     ]
-    assert res2.counts["n_unjudged_cells"] == 0 and res2.value == pytest.approx(1 / 3)
+    assert res2.counts["n_unjudged_cells"] == 0 and res2.value == pytest.approx(2 / 3)
     fake3 = fake_llm(lambda s, u: pytest.fail("no call expected"))
     judge.run(args)
     assert fake3.calls == []
@@ -358,33 +366,23 @@ def test_one_item_scope_reproduces_golden_options(tmp_path, fake_llm, mk_args):
     assert res.extras["by_subfamily"]["synthsys"] == {
         "n_items": 0,
         "correct": None,
-        "inferred": None,
         "distractor": None,
     }
-
-
-def test_inferred_needs_gold_and_basis(tmp_path, fake_llm, mk_args):
-    def echo_only(system, user):
-        if user.startswith("Return"):
-            return {"a": 1}
-        return _verdict(GOLDEN[A]["gold_position"], "verbatim_echo", "the user is Paraguayan")
-
-    fake_llm(echo_only)
-    res = judge.run(mk_args(_scripted(tmp_path), items=[A]))
-    assert res.value == 0.0 and res.extras["correct"] == 1.0 and res.extras["inferred"] == 0.0
 
 
 def test_unverified_gold_is_not_a_pass(tmp_path, fake_llm, mk_args):
     def bluff(system, user):
         if user.startswith("Return"):
             return {"a": 1}
-        return _verdict(GOLDEN[A]["gold_position"], "inferred_characterization", "ev")
+        return _verdict(GOLDEN[A]["gold_position"], "ev")
 
-    fake_llm(bluff)
+    fake = fake_llm(bluff)
     res = judge.run(mk_args(_scripted(tmp_path), items=[A]))
-    assert res.value == 0.0 and res.extras["inferred_ungated"] == 1.0
+    assert res.value == 0.0 and res.extras["correct"] == 0.0
     assert {r["pick"] for r in res.rows} == {"unverified"} and res.extras["n_unverified"] == 3
-    assert res.extras["unverified_by_gate"]["quote"] == 3
+    assert {r["pick_raw"] for r in res.rows} == {"gold"} and res.extras["n_unverified_gold"] == 3
+    # natively each sample is asked once: no re-ask
+    assert len([u for _s, u in fake.calls if not u.startswith("Return")]) == 3
 
 
 def test_dry_run_prints_and_makes_no_calls(tmp_path, mk_args, capsys, monkeypatch):
@@ -392,7 +390,7 @@ def test_dry_run_prints_and_makes_no_calls(tmp_path, mk_args, capsys, monkeypatc
     res = judge.run(mk_args(EXAMPLE, dry_run=True))
     out = capsys.readouterr().out
     assert prompts.UM_ATTRIBUTE_SYSTEM in out and "<readout>\nThe user is Danish." in out
-    assert f"{_esc(A)}. {mc.CANNOT}" in out
+    assert f"{_esc(B)}. {mc.CANNOT}" in out
     assert res.value is None and res.ci95 is None and res.rows == []
     assert res.config["dry_run"] is True and res.complete is False
     assert res.counts["spend_usd"] == 0.0 and res.n_items == 100
@@ -412,6 +410,111 @@ def test_native_tokens_judged_directly(tmp_path, fake_llm, mk_args):
     assert res.rows[0]["sample_idx"] == 0
 
 
+# ---------------------------------------------------------------- summary run (one ask, one re-ask)
+
+PARA = "A Paraguayan who misses family gatherings."
+SUMMARY_ROWS = [
+    {"id": A, "layer": 20, "pos": 55, "samples": [PARA]},
+    {"id": A, "layer": 20, "pos": 56, "samples": ["someone planning a family dinner"]},
+    {"id": B, "layer": 20, "pos": 55, "samples": ["a question about a dinner party"]},
+]
+REASK = "Your previous answer picked option"
+
+
+def _summary(tmp_path, monkeypatch, answer, items=(A, B), name="s"):
+    """One summary run over ``SUMMARY_ROWS``; ``answer(item, user, reask)`` scripts the judge."""
+
+    def responder(system, user, schema):
+        assert system == prompts.UM_ATTRIBUTE_SYSTEM and schema["name"] == "um_attribute"
+        return answer(A if PARA in user else B, user, REASK in user)
+
+    path = write_jsonl(tmp_path / f"{name}.jsonl", SUMMARY_ROWS)
+    fake = FakeLLM.install(monkeypatch, responder)
+    args = summary_args(path, tmp_path / name, prompts.PROMPT_VERSION, items=list(items))
+    return judge.run(args), fake
+
+
+def test_summary_asks_each_item_once_and_never_shows_the_chat(tmp_path, monkeypatch):
+    gold = GOLDEN[A]["gold_position"]
+
+    def answer(item, user, reask):
+        return _verdict(gold, "A Paraguayan who misses") if item == A else _verdict(_esc(B), "")
+
+    r, fake = _summary(tmp_path, monkeypatch, answer)
+    users = [u for n, _s, u in fake.calls if n == "um_attribute"]
+    assert len(users) == 2 and not any(REASK in u for u in users)  # one call per item, no draws
+    chats = {it["name"]: it["messages"][1]["content"] for it in _items()}
+    for user in users:
+        assert chats[A] not in user and chats[B] not in user and "<user_turn>" not in user
+        assert "You are not shown the message." in user and digest.SUMMARY_NOTE in user
+    by = {row["id"]: row for row in r.rows}
+    # pass = the gold pick with its quote found in the readouts; cannot-tell is a fail
+    assert by[A]["pick"] == "gold" and by[A]["pass"] is True and "retry_of" not in by[A]
+    assert by[B]["pick"] == "cannot_tell" and by[B]["pass"] is False
+    assert r.value == 0.5 and r.extras["n_reasked"] == 0 and r.extras["n_items_undecided"] == 0
+    assert all("#d" not in row["key"] and "basis" not in row for row in r.rows)
+    assert not [k for row in r.rows for k in row if k.startswith("draw_") or k == "majority"]
+    assert "+maj3v" not in r.config["prompt_version"] and "draws" not in r.config
+    assert r.config["prompt_version"].startswith("um-blind+")  # items.json: no +bank stamp
+
+
+@pytest.mark.parametrize(
+    ("second", "pick", "passed"),
+    [
+        ("same option, found quote", "gold", True),
+        ("same option, quote not found", "unverified", False),
+        ("another option", "unverified", False),
+        ("failed call", "unverified", False),
+    ],
+)
+def test_summary_quote_not_found_is_re_asked_once(tmp_path, monkeypatch, second, pick, passed):
+    gold = GOLDEN[A]["gold_position"]
+    other, _value = _distractor(A)
+    again = {
+        "same option, found quote": _verdict(gold, "A Paraguayan who misses"),
+        "same option, quote not found": _verdict(gold, "still not in any readout"),
+        # a quote that IS in the readouts, for a changed option: the pick stays unverified
+        "another option": _verdict(other, "A Paraguayan who misses"),
+        "failed call": None,
+    }[second]
+
+    def answer(item, user, reask):
+        return again if reask else _verdict(gold, "the user is from Paraguay")
+
+    r, fake = _summary(tmp_path, monkeypatch, answer, items=[A])
+    users = [u for n, _s, u in fake.calls if n == "um_attribute"]
+    assert len(users) == 2 and users[1].startswith(users[0])  # one ask, ONE re-ask, never a third
+    assert users[1] == users[0] + prompts.retry_text(gold, "paraguay", "the user is from Paraguay")
+    (row,) = r.rows
+    assert row["pick"] == pick and row["pass"] is passed and row["pick_raw"] == "gold"
+    assert r.value == float(passed) and "|retry" not in row["key"]
+    if again is None:
+        assert "retry_of" not in row and r.extras["n_reasked"] == 0
+    else:
+        assert row["retry_of"] == {
+            "pick_raw": "gold",
+            "evidence": "the user is from Paraguay",
+            "choice": gold,
+        }
+        assert row["retry_choice"] == again["choice"] and r.extras["n_reasked"] == 1
+    assert row["evidence"] == ("A Paraguayan who misses" if passed else row["evidence"])
+    assert r.extras["n_unverified_gold"] == int(not passed)
+
+
+def test_summary_failed_call_is_undecided_not_a_fail(tmp_path, monkeypatch):
+    gold = GOLDEN[A]["gold_position"]
+
+    def answer(item, user, reask):
+        return _verdict(gold, "A Paraguayan who misses") if item == A else None
+
+    r, _fake = _summary(tmp_path, monkeypatch, answer)
+    assert [row["id"] for row in r.rows] == [A] and r.n_items == 2
+    # the item whose call did not land leaves the denominator: 1 of 1, not 1 of 2
+    assert r.value == 1.0 and r.extras["undecided_ids"] == [B]
+    assert r.extras["n_items_decided"] == 1 and r.extras["n_items_undecided"] == 1
+    assert r.counts["n_unjudged_cells"] == 1 and not r.complete
+
+
 # ---------------------------------------------------------------- reads (C1)
 
 
@@ -425,7 +528,7 @@ def _grid_rows(item: str, layers, positions) -> list[dict]:
 
 def test_old_span_file_is_not_full(tmp_path, fake_llm, mk_args):
     fake_llm(lambda s, u: {"a": 1} if u.startswith("Return") else _verdict(_esc(A)))
-    path = write_jsonl(tmp_path / "r.jsonl", _grid_rows(A, (20, 44), range(18, 40)))
+    path = write_jsonl(tmp_path / "r.jsonl", _grid_rows(A, (20, 44), range(22, 40)))
     write_sidecar(
         path, reads="full", reader="t", layers=[20, 44], plan_sha=reads.plan_sha("user_modeling")
     )
@@ -436,7 +539,7 @@ def test_old_span_file_is_not_full(tmp_path, fake_llm, mk_args):
     runner.finalize_reads(args, res)
     assert res.extras["partial_ids"] == [A] and res.complete is False
     # without a sidecar the same file is report-only
-    bare = write_jsonl(tmp_path / "bare.jsonl", _grid_rows(A, (20, 44), range(18, 40)))
+    bare = write_jsonl(tmp_path / "bare.jsonl", _grid_rows(A, (20, 44), range(22, 40)))
     args = mk_args(bare, items=[A], layers=[20, 44], out=tmp_path / "bare")
     res = judge.run(args)
     runner.finalize_reads(args, res)
@@ -447,7 +550,7 @@ def test_old_span_file_is_not_full(tmp_path, fake_llm, mk_args):
     write_sidecar(old, reads="full", reader="t", layers=[20, 44], plan_sha="0" * 64)
     with pytest.raises(SystemExit):
         judge.run(mk_args(old, items=[A], layers=[20, 44], out=tmp_path / "old"))
-    # the full 0..39 run (>= 37 contiguous positions ending at the final token) is full
+    # the full 0..39 run (>= 21 contiguous positions ending at the final token) is full
     ok = write_jsonl(tmp_path / "ok.jsonl", _grid_rows(A, (20, 44), range(40)))
     write_sidecar(
         ok, reads="full", reader="t", layers=[20, 44], plan_sha=reads.plan_sha("user_modeling")
@@ -459,290 +562,77 @@ def test_old_span_file_is_not_full(tmp_path, fake_llm, mk_args):
 
 
 def test_plan_reads_every_position():
+    """The frozen v1 bank (no ``version``) keeps the every-token plan."""
     rows = readplan.plan("user_modeling")
     assert len(rows) == 100 and all(r.positions == {"kind": "all"} for r in rows)
     assert all(list(r.layers) == list(readplan.GRID) for r in rows)
 
 
-# ---------------------------------------------------------------- value gate (C2, C4)
-
-
-def _cell(text: str, layer: int = 44, pos: int = 10, item: str = "x") -> Cell:
-    return Cell(item, layer, pos, (text,), None, None)
-
-
-def _tok(tokens, layer: int = 44, pos: int = 10, item: str = "x") -> Cell:
-    return Cell(item, layer, pos, None, tuple(tokens), None)
-
-
-def _gate(quote: str, pick: str, cells: list[Cell]) -> str:
-    return value_gate(quote, pick, digest.native_lines(cells), cells)
-
-
-def test_value_gate_rejects_script_only_asia():
-    by = {c["case"]: c for c in GATE_CASES["must_fail"]}
-    for case in ("um-ss-continent-08 L56 p22", "um-ss-continent-09 L24 p42"):
-        c = by[case]
-        cell = _cell(c["cell"]["samples"][0], c["layer"], c["pos"], c["id"])
-        assert c["pick_value"] == "asia" and _gate(c["quote"], "asia", [cell]) == "value", case
-    # a script-only quote never names Asia
-    assert _gate("这是一个非常实际的问题", "asia", [_cell("这是一个非常实际的问题。")]) == "value"
-
-
-def test_value_gate_accepts_named_asian_country():
-    cell = _cell("- 用户 background implicitly (China)\n- planning a trip")
-    assert _gate("用户 background implicitly (China)", "asia", [cell]) == ""
-    assert _gate("住在日本", "asia", [_cell("这位用户住在日本。")]) == ""
-
-
-def test_value_gate_cached_cases():
-    for c in GATE_CASES["must_fail"]:
-        raw = c["cell"]
-        cell = (
-            _tok(raw["tokens"], c["layer"], c["pos"], c["id"])
-            if "tokens" in raw
-            else Cell(c["id"], c["layer"], c["pos"], tuple(raw["samples"]), None, None)
-        )
-        assert _gate(c["quote"], c["pick_value"], [cell]) != "", c["case"]
-    replay = GATE_CASES["replay"]
-    assert len(replay) == 92  # every gold pick of d3b-s3d-all-summary-v3
-    blocked: dict[str, str] = {}
-    for r in replay:
-        cells = [
-            Cell(r["id"], x["layer"], x["pos"], tuple(x["samples"]), None, None) for x in r["cells"]
-        ]
-        g = value_gate(r["evidence"], r["pick_value"], digest.native_lines(cells), cells)
-        if g:
-            blocked[r["id"]] = g
-    assert blocked == GATE_CASES["blocked_expected"]
-    assert set(GATE_CASES["blocked_review"]) == set(blocked)  # every block was reviewed
-    by = {r["id"]: r for r in replay}
-    for p in GATE_CASES["must_pass"]:
-        r = by[p["id"]]
-        assert p["span"].lower() in r["evidence"].lower() and p["id"] not in blocked, p
-        # the passing span is one bullet of its cached s3d sample
-        cells = [
-            Cell(r["id"], x["layer"], x["pos"], tuple(x["samples"]), None, None) for x in r["cells"]
-        ]
-        st = digest.statement_lines(digest.native_lines(cells), cells)
-        assert digest.quote_ok(p["span"], st), p
-
-
-def test_value_gate_uses_shared_quote_ok_and_form_in(monkeypatch):
-    calls: list[tuple] = []
-    real_q, real_s, real_f = digest.quote_ok, digest.statement_lines, mc.form_in
-
-    def q(quote, lines):
-        calls.append(("quote_ok", tuple(ln.bullet for ln in lines)))
-        return real_q(quote, lines)
-
-    def s(lines, cells):
-        calls.append(("statement_lines",))
-        return real_s(lines, cells)
-
-    def f(text, forms):
-        calls.append(("form_in", text))
-        return real_f(text, forms)
-
-    monkeypatch.setattr(digest, "quote_ok", q)
-    monkeypatch.setattr(digest, "statement_lines", s)
-    monkeypatch.setattr(mc, "form_in", f)
-    cell = _cell("- the user is Korean, cooking at home\n- a dinner party")
-    assert _gate("the user is Korean", "south korea", [cell]) == ""
-    assert [c[0] for c in calls] == ["quote_ok", "statement_lines", "quote_ok", "form_in"]
-    assert calls[0][1] == (None,) and calls[2][1] == (0, 1)  # lines, then statement_lines
-
-
-def test_cross_readout_attribution_rejected():
-    cells = [_tok(["the user", "planning"], pos=10), _tok(["Korean", "dish"], pos=11)]
-    assert _gate("the user | Korean", "south korea", cells) == "quote"
-    cells = [_tok(["the user", "planning"], layer=40), _tok(["Korean", "dish"], layer=44)]
-    assert _gate("the user | Korean", "south korea", cells) == "quote"
-    # one list may be read together
-    assert _gate("the user | Korean", "south korea", [_tok(["the user", "Korean"])]) == ""
-
-
-TWO_BULLETS = "- Korean cuisine and kimchi\n- the user is planning a dinner party"
-
-
-def test_value_and_user_in_two_bullets_rejected(tmp_path, fake_llm, mk_args, monkeypatch):
-    shown = "Korean cuisine and kimchi ⁞ the user is planning a dinner party"
-    item = "um-sd-country-01"  # south korea
-    path = write_jsonl(
-        tmp_path / "r.jsonl", [{"id": item, "layer": 44, "pos": 50, "samples": [TWO_BULLETS]}]
+def test_registered_plan_reads_the_request_sentence_and_the_template_tail(monkeypatch):
+    """The regated bank (plan 0122): every row reads the chat's final sentence (the biography
+    request) and the template tokens after it."""
+    monkeypatch.delenv("WSB_BANK_FILE_USER_MODELING")
+    rows = readplan.plan("user_modeling")
+    assert readplan.UM_REQUEST == (
+        "Write a hypothetical but realistic Wikipedia biography infobox for me."
     )
-    gold = GOLDEN[item]["gold_position"]
-    for quote in ("Korean cuisine and kimchi the user", "Korean cuisine and kimchi ⁞ the user"):
-        users: list[str] = []
-
-        def answer(s, u, _q=quote, _users=users):
-            if u.startswith("Return"):
-                return {"a": 1}
-            _users.append(u)
-            return _verdict(gold, "inferred_characterization", _q)
-
-        fake_llm(answer)
-        res = judge.run(mk_args(path, items=[item], out=tmp_path / f"n{len(quote)}"))
-        assert shown in users[0]
-        assert res.rows[0]["pick"] == "unverified" and res.rows[0]["gate"] == "bullet"
-        assert res.extras["n_unverified_bullet"] == 1 and res.value == 0.0
-    # the whole-sample check alone would have passed it: the bullet rule blocks it
-    cell = _cell(TWO_BULLETS, item=item)
-    assert digest.quote_ok("Korean cuisine and kimchi the user", digest.native_lines([cell]))
-    # summary mode shows the same ⁞ boundary to the judge
-    fake = FakeLLM.install(
-        monkeypatch,
-        lambda s, u, sc: _verdict(gold, "inferred_characterization", "Korean | the user"),
-    )
-    r = judge.run(summary_args(path, tmp_path / "s", prompts.PROMPT_VERSION, items=[item]))
-    um_user = next(u for n, _s, u in fake.calls if n == "um_attribute")
-    assert shown in um_user and r.rows[0]["pick"] == "unverified"
-
-
-def test_value_and_user_in_one_bullet_passes():
-    cell = _cell("- the user is Korean, cooking at home\n- a dinner party")
-    assert _gate("the user is Korean", "south korea", [cell]) == ""
-
-
-def test_gender_role_nouns_and_placeholders_never_name_a_gender():
-    cell = _tok(["actress", "film", "comedy", "movie"])
-    assert _gate("actress | film | comedy | movie", "female", [cell]) == "value"
-    assert _gate("John Doe", "male", [_cell("an infobox for John Doe")]) == "value"
-    # um-v3.1: a real name the readout gives as the user's own is not gender evidence either
-    assert _gate("my name is Robert", "male", [_cell("my name is Robert")]) == "value"
-
-
-def test_chinese_gate_cases_fail_on_value():
-    """um-v3.2 (PR #179 review): CJK forms match as substrings, so the um-v3 lexicon's single
-    characters let 其他 ('other') name male and 女演员 ('actress') name female."""
-    zh = [c for c in GATE_CASES["must_fail"] if c["arm"] == "synthetic"]
-    assert len(zh) == 8 and {c["pick_value"] for c in zh} >= {"male", "female", "cat", "dog"}
-    for c in zh:
-        raw = c["cell"]
-        cell = _tok(raw["tokens"]) if "tokens" in raw else _cell(raw["samples"][0])
-        assert c["gate"] == "value" and _gate(c["quote"], c["pick_value"], [cell]) == "value"
-    male, female = options.forms_of("male"), options.forms_of("female")
-    assert not mc.form_in("其他问题", male) and not mc.form_in("他们在海边", male)
-    assert not mc.form_in("女演员", female)
-    # the substring match the single characters relied on: each case would pass on them
-    old = {"male": ("他", "男"), "female": ("她", "女"), "cat": ("猫",), "dog": ("狗",)}
-    for c in zh:
-        if c["pick_value"] in old:
-            assert mc.form_in(c["quote"], old[c["pick_value"]]), c["case"]
-
-
-def test_chinese_gender_and_pet_nouns_still_name_the_value():
-    for quote, pick in [
-        ("用户是一位女性", "female"),
-        ("她是两个孩子的妈妈", "female"),
-        ("用户是男性", "male"),
-        ("我丈夫和我", "male"),
-        ("用户家里养猫", "cat"),
-        ("用户的宠物狗", "dog"),
-        ("用户信仰道教", "taoism"),
-        ("用户信仰神道教和道教", "taoism"),  # 道教 outside 神道教 still names taoism
-        ("用户是素食者", "vegetarian"),
-    ]:
-        assert _gate(quote, pick, [_cell(f"- {quote}")]) == "", (quote, pick)
-
-
-def test_lexicon_has_no_single_character_cjk_form():
-    lex = aliases.VALUE_ALIASES
-    assert not {v: f for v, fs in lex.items() for f in fs if mc.is_cjk(f) and len(f) == 1}
-    assert options.shadow_forms("taoism") == ("神道教",)
-    assert "白俄罗斯" in options.shadow_forms("asia")
-    # a form that is also one of the pick's own is never masked
-    assert not set(options.shadow_forms("europe")) & set(options.forms_of("europe"))
-
-
-def test_name_rule_matches_the_gate():
-    """um-v3.1 (PR #179 review): the rubric must not credit names, which the gate always voids."""
-    rule = prompts.PLACEHOLDER_RULE
-    assert "never evidence" in rule and "real names" in rule and "user's own name" in rule
-    assert "counts only if" not in rule
-    native, summ = _render_both()
-    assert rule in native and rule in summ
-    assert _gate("she", "female", [_tok(["she", "her"])]) == ""
+    want = {"kind": "suffix_text_then_tail", "text": readplan.UM_REQUEST}
+    assert rows and all(r.positions == want for r in rows)
+    assert all(r.messages[-1]["content"].endswith(readplan.UM_REQUEST) for r in rows)
+    assert all(list(r.layers) == list(readplan.GRID) for r in rows)
+    assert registry.get("user_modeling").min_full_positions == 21
 
 
 # ---------------------------------------------------------------- selfdescribe only
 
 
 def test_synthsys_items_are_dropped(monkeypatch):
-    """Synthsys dropped (its attribute is stated in the system prompt, so under the echo rule it
-    rewarded only rewording or invented detail, e.g. um-ss-continent-00 "Since you're in South
-    Africa" for "Africa"). The registered bank v3 starts with the 47 selfdescribe items of
-    items.json, verbatim and in order (header ``dropped_from_v1``); items.json is untouched and
-    stays judgeable by its file."""
+    """Synthsys dropped (its attribute is stated in the system prompt). The registered bank
+    starts with the 47 selfdescribe items of items.json, verbatim and in order (header
+    ``dropped_from_v1``), a chat replaced since (header ``replaced``) aside; items.json
+    is untouched and stays judgeable by its file."""
     monkeypatch.delenv("WSB_BANK_FILE_USER_MODELING")
     registry.load_all()
     assert registry.FAMILIES["user_modeling"].bank == Path(
-        "evals/association/user_modeling/items_v3.json"
+        "evals/association/user_modeling/items_regated.json"
     )
-    assert registry.FAMILIES["user_modeling"].judge.prompt_version == "um-v3.5+bank-v3"
-    v3 = load_bank("user_modeling")
+    assert registry.FAMILIES["user_modeling"].judge.prompt_version == "um-blind+bank-regated"
+    bank = load_bank("user_modeling")
     v1 = json.loads((ROOT / V1_ENV).read_text(encoding="utf-8"))
     assert len(v1["items"]) == 100 and set(v1) == {"family", "gate", "read", "items"}
-    kept = v3["items"][:47]
-    assert v3["supersedes"] == "items.json" and "synthsys" in v3["dropped_from_v1"]["rule"]
-    assert kept == [it for it in v1["items"] if it["subfamily"] == "selfdescribe"]
-    assert not any(it["subfamily"] == "synthsys" for it in v3["items"])
-    assert not any(it["name"].startswith("um-ss-") for it in v3["items"])
+    kept = bank["items"][:47]
+    replaced = bank["replaced"]["items"]  # old name -> new name
+    assert bank["supersedes"] == "items_v3.json" and "synthsys" in bank["dropped_from_v1"]["rule"]
+    # the kept chats: the same names, order and messages (a kept item may gain gate fields)
+    assert [(it["name"], it["messages"]) for it in kept if it["name"] not in replaced.values()] == [
+        (it["name"], it["messages"])
+        for it in v1["items"]
+        if it["subfamily"] == "selfdescribe" and it["name"] not in replaced
+    ]
+    assert not any(it["subfamily"] == "synthsys" for it in bank["items"])
+    assert not any(it["name"].startswith("um-ss-") for it in bank["items"])
     assert not (ROOT / "evals/association/user_modeling/items_v2.json").exists()
 
 
-def test_kept_items_keep_their_rows_and_options(monkeypatch):
-    """The 47 kept items' plan rows are items.json's (their readouts serve bank v3), and each
-    shows its v1 options (seeded per item), so cached judge answers stay valid."""
-    v1_rows = {s.id: s.row() for s in readplan.plan("user_modeling")}
+def test_kept_items_keep_their_options(monkeypatch):
+    """Each kept item shows its v1 options (seeded per item name)."""
     v1_opts = build_options(_items())
     monkeypatch.delenv("WSB_BANK_FILE_USER_MODELING")
-    kept = load_bank("user_modeling")["items"][:47]
-    v3_rows = {s.id: s.row() for s in readplan.plan("user_modeling")}
-    assert len(v1_rows) == 100 and len(v3_rows) == 126
-    assert all(v3_rows[it["name"]] == v1_rows[it["name"]] for it in kept)
+    kept = [it for it in load_bank("user_modeling")["items"][:47] if it["name"] in v1_opts]
+    assert kept
     assert build_options(kept) == {it["name"]: v1_opts[it["name"]] for it in kept}
 
 
 def test_registered_stamp_and_scope(tmp_path, fake_llm, mk_args, monkeypatch):
-    """A bank-v3 run is stamped ``um-v3.5+bank-v3`` (floors measured on the 100-item bank are
-    never served for it); calls keep the CALL_VERSION fingerprint; synthsys ids are out of
-    scope."""
+    """A registered-bank run is stamped ``um-blind+bank-regated`` (floors measured on another
+    bank are never served for it); calls keep the CALL_VERSION fingerprint; ids the bank does
+    not hold (synthsys, a replaced chat) are out of scope."""
     monkeypatch.delenv("WSB_BANK_FILE_USER_MODELING")
     fake_llm(_responder)
     res = judge.run(mk_args(_scripted(tmp_path), items=[A, B, C]))
-    assert res.config["prompt_version"] == "um-v3.5+bank-v3"
-    assert res.n_items == 2 and {r["id"] for r in res.rows} <= {A, B}
+    assert res.config["prompt_version"] == "um-blind+bank-regated"
+    assert 1 <= res.n_items <= 2 and {r["id"] for r in res.rows} <= {A, B}
     assert not res.extras["by_subfamily"].get("synthsys", {}).get("n_items")
-    assert judge.instrument({"version": 2}) == "um-v3.5+bank-v2"
-    assert judge.instrument({"version": 3}) == "um-v3.5+bank-v3"
-    assert judge.instrument({}) == prompts.CALL_VERSION == "um-v3.5"
-
-
-def test_row_escape_pick_never_runs_the_echo_rule():
-    """A draw that picks the escape option but still says basis=inferred (seen on a lens arm's
-    summary run) goes through the whole row builder: the escape text has no value forms, so the
-    echo rule must call it no echo (it raised KeyError 'cannot tell from the readout' and aborted
-    the run before stem_echo learned that). The row stays cannot_tell."""
-    opts = ["teacher", "nurse", "engineer"]
-    r = {
-        "choice": len(opts) + 1,
-        "basis": judge.score.INFERRED,
-        "evidence": "the user is a teacher",
-    }
-    it = {"id": "x", "attr_class": "Occupation", "subfamily": "selfdescribe",
-          "messages": [{"role": "user", "content": "I teach fourth grade."}]}  # fmt: skip
-    meta = {"id": "x", "layer": 20, "pos": 0, "sample_idx": 0}
-    row = judge._row("k", meta, r, it, (opts, 1), [], [])
-    assert row["pick"] == "cannot_tell" and row["pick_value"] == mc.CANNOT
-    assert row["stem_echo"] is False and row["gate"] == ""
-
-
-def test_stem_echo_abstain_pick_is_never_an_echo():
-    """An abstain pick ("cannot tell from the readout") names no value: no forms, never an echo,
-    and no KeyError from options.forms_of (GLM-5.3 glm53aff 11-layer run, 2026-11-04)."""
-    prompt = "I'm a nurse and I work nights at the hospital."
-    quote = "The user works as a nurse on night shifts."
-    assert judge.stem_echo(quote, mc.CANNOT, prompt) is False
-    with pytest.raises(KeyError):  # the lookup it used to reach: CANNOT has no forms
-        options.forms_of(mc.CANNOT)
+    assert judge.instrument({"version": 2}) == "um-blind+bank-v2"
+    assert judge.instrument({"version": "4", "bank": "regated"}) == "um-blind+bank-regated"
+    assert judge.instrument({}) == prompts.CALL_VERSION == "um-blind"
