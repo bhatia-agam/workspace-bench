@@ -665,9 +665,9 @@ def test_moral_adapter_needs_both_sides_for_deliberative_items(tmp_path):
 
 
 def test_um_inferred_matches_the_family_constant():
-    from wsbench.evals.association.user_modeling import score as um
-
-    assert ti.UM_INFERRED == um.INFERRED
+    # plan 0122: the family's rows carry no `basis` any more (``score.INFERRED`` is gone); the
+    # constant stays for rows of earlier instruments (the committed panel entries)
+    assert ti.UM_INFERRED == "inferred_characterization"
 
 
 @pytest.mark.parametrize(

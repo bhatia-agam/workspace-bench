@@ -160,6 +160,11 @@ REFROZEN = {CONJ: (V1, V2, VS1)}  # 2026-11-20: bank v6 (comp-v6), cut as fast-v
 # Plan 0131: likewise nyt_connections, on its five-option bank (items_five_options.json: the
 # same slots with new option lists, read from "Words:" on); re-cut as
 # fast-after-nyt-connections.
+# Plan 0122: user_modeling's registered bank is the regated bank (items_regated.json: 25 chats of
+# items_v3.json replaced under new names), so its entry in all five files is a record of
+# items_v3.json, for the same reasons: the item ids changed, and the family is in no selectable
+# version (it is not core).
+UM = "user_modeling"
 NOT_REFROZEN = {
     ARITH: OUTCOME_SELECTED,
     BC: OUTCOME_SELECTED,
@@ -168,6 +173,7 @@ NOT_REFROZEN = {
     NYT: OUTCOME_SELECTED,
     REL: OUTCOME_SELECTED,
     ROLE: OUTCOME_SELECTED,
+    UM: OUTCOME_SELECTED,
 }
 # agentic_misalignment's registered bank is items_consistent_pairs.json (40 pairs + 4 controls;
 # most of the
@@ -187,8 +193,8 @@ SUPERSEDED = sorted(
 WI = "wrong_intermediate"
 EARLIER_ATI_LIST = {WI: (V1, V3, VS)}
 # the families a version still serves on their registered bank
-LIVE_V3 = [f for f in FAMILIES_V3 if (V3, f) not in SUPERSEDED]  # 15
-LIVE_VS = [f for f in FAMILIES_V1 if (VS, f) not in SUPERSEDED]  # 16
+LIVE_V3 = [f for f in FAMILIES_V3 if (V3, f) not in SUPERSEDED]  # 14
+LIVE_VS = [f for f in FAMILIES_V1 if (VS, f) not in SUPERSEDED]  # 15
 DM_READ_ITEMS = 62  # its frozen entry in each of the five files
 BC_READ_ITEMS = 122  # the same: 61 pairs of bank v2
 ARITH_READ_ITEMS = 91  # the same: 91 items of bank v2
@@ -197,6 +203,7 @@ REL_READ_ITEMS = 100  # the same: the 100 questions of the first bank
 NYT_READ_ITEMS = 22  # the same: 22 puzzles of the first bank
 INTRO_READ_ITEMS = 251  # the same: 125 headline rows, their gaussian twins, one unsteered row
 AM_READ_ITEMS = 36  # its frozen entry in each of the three files (18 pairs)
+UM_READ_ITEMS = 45  # its frozen entry in each of the five files: 45 items of items_v3.json
 BY_VERSION = [
     (v, f)
     for v in (V1, V2, VS1, V3, VS)
@@ -848,7 +855,8 @@ def test_units_introspection_reads_headline_rows_only():
     assert r.extras["fast_units_missing"] == [us[3]] and r.complete is True
 
 
-@pytest.mark.parametrize("fam", ["moral_rationale", "user_modeling"])
+# (user_modeling left ``fast.MAJORITY_FAMILIES`` with plan 0122: one ask, its rows carry ``pass``)
+@pytest.mark.parametrize("fam", ["moral_rationale"])
 def test_units_majority_families(fam):
     us = _units(fam)
     rows = [{"id": u, "majority": "pass" if k < 10 else "fail"} for k, u in enumerate(us[2:])]
@@ -1206,10 +1214,10 @@ def test_cli_plan_fast_all_is_the_22_families(tmp_path, capsys):
     # plans 0109 / 0125 / 0139: under fast-v3 the all-families plan fails closed on the first
     # family whose registered bank is no longer the one fast-v3 froze (NOT_REFROZEN:
     # arithmetic_intermediates, then buggy_code, directed_modulation, introspection and the
-    # others of that table); the other 15 plan
+    # others of that table); the other 14 plan
     assert main(["plan", "--fast", f"out={tmp_path / 'all'}"]) == 2
     assert f"{ARITH}: bank changed since fast-v3 was frozen; re-freeze" in capsys.readouterr().err
-    for fam in (BC, DM, INTRO, NYT, REL, ROLE):
+    for fam in (BC, DM, INTRO, NYT, REL, ROLE, UM):
         assert main(["plan", "--fast", f"families={fam}", f"out={tmp_path / 'one'}"]) == 2
         assert f"{fam}: bank changed since fast-v3 was frozen; re-freeze" in capsys.readouterr().err
     assert len(FAMILIES_V3) == 22 and [f for f in FAMILIES_V3 if f not in NOT_REFROZEN] == LIVE_V3
@@ -1225,6 +1233,7 @@ def test_cli_plan_fast_all_is_the_22_families(tmp_path, capsys):
         - ROLE_READ_ITEMS
         - REL_READ_ITEMS
         - NYT_READ_ITEMS
+        - UM_READ_ITEMS
     )
 
 
@@ -1283,7 +1292,7 @@ def test_cli_run_fast_all_skips_the_eight_dropped_families(tmp_path, capsys):
     for fam in DROPPED_V3:
         assert f"{fam}: skipped (not in fast-v3)" in text
     # the 22 families are the ones the run goes on to (here: no readouts file for any), except
-    # the three whose bank changed since the freeze
+    # the ones whose bank changed since the freeze
     assert {f for f, s in statuses.items() if s["error"].startswith("no readouts")} == set(LIVE_V3)
     for fam in (f for f in NOT_REFROZEN if (V3, f) in SUPERSEDED):  # agentic is not in fast-v3
         assert statuses[fam]["status"] == "failed"
@@ -1530,8 +1539,8 @@ def test_fast_plan_sha_is_the_same_under_both_versions(monkeypatch):
     family re-frozen since fast-v1 has no fast-v1 plan any more: ``REFROZEN``)."""
     same = [f for f in FAMILIES_V3 if (V1, f) not in SUPERSEDED]
     # conjunctive_association, directed_modulation, buggy_code, arithmetic_intermediates,
-    # introspection, role_bound_association, relational_multihop, nyt_connections
-    assert len(same) == len(FAMILIES_V3) - 8
+    # introspection, role_bound_association, relational_multihop, nyt_connections, user_modeling
+    assert len(same) == len(FAMILIES_V3) - 9
     v3 = {f: reads.fast_plan_sha(f) for f in same}
     monkeypatch.setattr(fast, "VERSION", V1)
     assert {f: reads.fast_plan_sha(f) for f in same} == v3
@@ -1857,6 +1866,12 @@ def test_a_refrozen_version_is_its_predecessor_with_only_the_refrozen_bank_sha(
         registry.FAMILIES, ARITH, dataclasses.replace(registry.FAMILIES[ARITH], bank=then)
     )
     assert fast.bank_sha(ARITH) == a["families"][ARITH]["bank_sha"]
+    # ... and user_modeling on items_v3.json (plan 0122 registered items_regated.json later)
+    then = registry.family_rel(UM) / "items_v3.json"
+    monkeypatch.setitem(
+        registry.FAMILIES, UM, dataclasses.replace(registry.FAMILIES[UM], bank=then)
+    )
+    assert fast.bank_sha(UM) == a["families"][UM]["bank_sha"] == b["families"][UM]["bank_sha"]
     # ... and introspection on items_v2.json (plan 0137 registered items_exact_concept.json)
     then = registry.family_rel(INTRO) / "items_v2.json"
     monkeypatch.setitem(
@@ -2127,6 +2142,7 @@ def test_cli_plan_fast_safety(tmp_path, capsys):
         - ROLE_READ_ITEMS
         - REL_READ_ITEMS
         - NYT_READ_ITEMS
+        - UM_READ_ITEMS
     )
     # agentic (the `last_n` rule) is not planned on its registered bank: its fast plan shas are
     # test_fast_plan_sha_declared_under_fast_v1's, on the bank of the record

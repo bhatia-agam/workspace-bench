@@ -172,7 +172,9 @@ a regeneration takes only the changed family's two values from the writer's outp
 2026-11-20: `directed_modulation`, bank v2's 102-row plan; plan 0110, 2026-11-23:
 `chain_intermediates`, bank v3's 120-row plan; plan 0138, 2026-11-30: `chain_intermediates`,
 the habit-free bank's 120-row plan; plan 0128, 2026-11-30: `agentic_misalignment`, the 84-row
-plan of its consistent-pairs bank; every other row is unchanged). 2026-11-27: `rows`
+plan of its consistent-pairs bank; plan 0122, 2026-11-27: `user_modeling`, the regated bank's
+126-row plan, read at the request sentence and the template tail; every other row is
+unchanged). 2026-11-27: `rows`
 was re-recorded for every family when plan rows stopped carrying a second read site (two keys
 gone, notes reworded); no `plan_sha` moved. Plan 0131, 2026-11-30: `nyt_connections`, the same
 335 rows read from "Words:" to the end of the prompt instead of at the last 12 tokens.

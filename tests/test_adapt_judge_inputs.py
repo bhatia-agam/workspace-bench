@@ -214,8 +214,6 @@ def test_role_bound_unlexiconed_role_and_action_are_reported():
 
 
 def test_user_modeling_unknown_gold_is_reported_and_would_crash():
-    from wsbench.evals.association.user_modeling import options
-
     _h, items, _ = _bank("user_modeling")
     country = next(it for it in items if it["attr_class"] == "Country")
     clone = _clone("user_modeling", country)
@@ -223,8 +221,8 @@ def test_user_modeling_unknown_gold_is_reported_and_would_crash():
     clone["attr"] = "zz_atlantis"
     got = " ".join(ji.check_item("user_modeling", clone))
     assert "VALUE_ALIASES" in got and "COUNTRY_REGIONS" in got
-    with pytest.raises(KeyError):  # the judge's value gate on a verified gold pick
-        options.forms_of("zz atlantis")
+    # (plan 0122: the judge has no value gate over the alias lexicon any more, so nothing raises
+    # on a verified gold pick; the lint above is what reports the unknown gold)
     clone["attr_class"] = "Hobby"
     assert any(p.startswith("exit:") for p in ji.check_item("user_modeling", clone))
 

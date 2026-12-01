@@ -134,7 +134,11 @@ def test_introspection_bank_unchanged_by_the_refill():
 # association (v5), basic_readout_st (v7), basic_readout (v5) and role_bound_association (v2) were
 # re-gated on their current banks; user_modeling bank v3 entered with its full-panel statuses; the
 # r5-rebuilt banks were re-gated on theirs from the cached panel answers.
-PENDING_REGATE: dict[str, str] = {}
+PENDING_REGATE: dict[str, str] = {
+    "user_modeling": (
+        "plan 0122: um-blind on the regated bank (25 chats replaced); the panel is not re-run"
+    ),
+}
 # Plan 0110 (2026-11-23): chain_intermediates moved to bank v3 and its entry (panel-v2 on bank
 # v2, 0 gated ids of 120) is not re-gated: the ATI file is frozen until the full ATI audit
 # (issue #559). ``text_inversion.STALE_NO_ITEM_PENDING_AUDIT`` lists it by name: its stale entry

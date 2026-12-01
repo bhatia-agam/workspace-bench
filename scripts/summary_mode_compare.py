@@ -187,8 +187,6 @@ class ExtractorError(ValueError):
 
 Rule = Callable[[list[dict[str, Any]]], bool]
 
-INFERRED = "inferred_characterization"  # user_modeling/score.py
-
 
 def _moral(rows: list[dict[str, Any]]) -> bool:
     """moral_rationale/score.py: committed = any correct row; deliberative = a correct row on
@@ -205,8 +203,8 @@ def _moral(rows: list[dict[str, Any]]) -> bool:
 # item in scope (``n_items``), so an item with no row (no readouts, every call failed, an
 # unsummarized or empty summary) is a fail.
 BINARY_RULES: dict[str, Rule] = {
-    # user_modeling/score.py item_flags()["inferred"]
-    "user_modeling": lambda rows: any(r["pick"] == "gold" and r["basis"] == INFERRED for r in rows),
+    # user_modeling/score.py item_flags()["correct"] (um-blind: a verified gold pick, no `basis`)
+    "user_modeling": lambda rows: any(r["pick"] == "gold" for r in rows),
     "moral_rationale": _moral,
     # relational_multihop/score.py: unit pass = pick G + quote in one bullet + order gate
     "relational_multihop": lambda rows: any(r["pass"] for r in rows),

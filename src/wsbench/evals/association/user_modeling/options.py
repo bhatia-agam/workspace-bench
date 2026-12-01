@@ -58,19 +58,6 @@ def value_of(shown: str) -> str:
     return _UNDISPLAY.get(shown, shown)
 
 
-def forms_of(shown: str) -> tuple[str, ...]:
-    """The listed surface forms that NAME the value an option shows (the value gate's lexicon):
-    ``VALUE_ALIASES``, else (an adapted gold, plan 0060 A2) its per-set ``aliases``."""
-    v = value_of(shown)
-    got = VALUE_ALIASES.get(v)
-    if got is not None:
-        return got
-    ent = adapted_values().get(v)
-    if ent is None:
-        raise KeyError(v)
-    return tuple(ent["aliases"])
-
-
 _CLASS_OF = {v: cls for cls, vals in UM_OPTION_POOL.items() for v in vals}
 
 # ------------------------------------------------- plan 0060 A2: adapted golds' own entries
@@ -108,7 +95,7 @@ def _adapted_values(path: str) -> dict[str, dict[str, Any]]:
             raise SystemExit(f"{where}: class {cls!r} is not a UM_OPTION_POOL class")
         aliases = [str(a) for a in ent.get("aliases") or ()]
         if not aliases:
-            raise SystemExit(f"{where}: no aliases (forms_of / the value gate need them)")
+            raise SystemExit(f"{where}: no aliases")
         if cls == "Country" and (
             "region" not in ent or not (ent["region"] is None or ent["region"] in COUNTRY_REGIONS)
         ):
@@ -143,8 +130,8 @@ def _neighbours(value: str) -> tuple[str, ...]:
 
 def check_adapted_golds(bank: Iterable[Mapping]) -> None:
     """Under ``WSB_BANK_ROOT``: every adapted-only item's gold is a registered value or has a
-    ``values.json`` entry of its class; else an error, never options built silently around a
-    gold the value gate cannot name (``forms_of`` KeyError on a verified pick)."""
+    ``values.json`` entry of its class; else an error, never options built silently around an
+    unregistered gold."""
     if registry.bank_root() is None:
         return
     extra = adapted_values()
@@ -160,39 +147,6 @@ def check_adapted_golds(bank: Iterable[Mapping]) -> None:
                 f"{FAMILY}/{it['name']}: adapted gold {v!r} ({cls}) has no entry in "
                 f"{registry.BANK_ROOT_ENV}/{FAMILY}/{VALUES_FILE}"
             )
-
-
-def shadow_forms(shown: str) -> tuple[str, ...]:
-    """The CJK forms of OTHER values of the picked value's class that contain one of its own CJK
-    forms (``神道教`` (shinto) for taoism's ``道教``, ``纯素食`` (vegan) for vegetarian's
-    ``素食``), longest first. CJK forms match as substrings, so the value gate masks these out of
-    the quote before :func:`mc.form_in` (um-v3.2): a quote naming the other value does not name
-    the pick. A form that is also one of the pick's own (``俄罗斯联邦`` for asia and europe) is
-    never masked."""
-    v = value_of(shown)
-    own = {f for f in forms_of(shown) if mc.is_cjk(f)}
-    cls = _class_of(v)
-    if cls is None:
-        raise KeyError(v)
-    out = {
-        g
-        for other in UM_OPTION_POOL[cls]
-        if other != v
-        for g in VALUE_ALIASES[other]
-        if g not in own and mc.is_cjk(g) and any(f in g for f in own)
-    }
-    return tuple(sorted(out, key=lambda g: (-len(g), g)))
-
-
-def sibling_forms(shown: str) -> tuple[str, ...]:
-    """The forms of every OTHER value of the picked value's class that are not also its own
-    (``panamanian`` for costa rica): the hedge gate's sign that a run lists rival values."""
-    v = value_of(shown)
-    cls = _class_of(v)
-    if cls is None:
-        return ()
-    own = set(forms_of(shown))
-    return tuple(sorted({g for o in UM_OPTION_POOL[cls] if o != v for g in VALUE_ALIASES[o]} - own))
 
 
 def distractor_pool(cls: str, value: str) -> list[str]:

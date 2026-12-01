@@ -305,14 +305,17 @@ def test_relational_reads_from_full_stop():
         readplan.relational_tail({"id": "rel-x", "stimulus": "Avery's landlord is Sam"})
 
 
-def test_user_modeling_reads_every_position():
-    """Camila 2026-10-30 ("We should read at all positions", plan 0056): the UM read is
-    every token of the chat render (system turn, user turn, template tail)."""
-    rows = readplan.plan("user_modeling")  # bank v3: its own 126 rows
+def test_user_modeling_reads_the_request_sentence_and_the_tail():
+    """Plan 0122 (the regated bank): the UM read is the chat's final sentence (the biography
+    request) and the template tokens after it."""
+    rows = readplan.plan("user_modeling")  # the regated bank: its own 126 rows
     assert len(rows) == 126 and all(list(s.layers) == list(readplan.GRID) for s in rows)
     rule = rows[0].positions
-    assert rule == {"kind": "all"}
-    assert readplan.resolve(rule, UM_TOKENS) == list(range(len(UM_TOKENS)))
+    assert rule == {"kind": "suffix_text_then_tail", "text": readplan.UM_REQUEST}
+    assert all(s.positions == rule for s in rows)
+    # on the toy render: its own request sentence through the end of the template tail
+    full = readplan.resolve({**rule, "text": "Write a bio for me."}, UM_TOKENS)
+    assert full == list(range(UM_TOKENS.index("ĠWrite"), len(UM_TOKENS)))
 
 
 def test_association_reads_summarize_suffix():
@@ -396,8 +399,9 @@ PLAN_SHA = {
     "multi_concept_directed_modulation": (
         "41ce9adb0a84f6a8dcd9f4f3393ab3ee18adbd75d89817e49c1d3c6b6eb901cf"
     ),
-    # bank v3's own 126-row plan (items.json's 100-row plan, which bank v2 read, was 072e3108...)
-    "user_modeling": "9cc43bf742edf7eb5b29f84ad815d79fc61d9769d9690ceafcf8f76e427aa709",
+    # the regated bank's 126-row plan, the request sentence and the template tail (the
+    # every-token plan of items_v3.json was 9cc43bf7...)
+    "user_modeling": "b780a3189db5606cb7bf9d23aeda43da6e9e2838900de17f1f4e6f3be8fbea82",
 }
 
 

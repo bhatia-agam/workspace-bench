@@ -166,24 +166,20 @@ def _md() -> str:
         "two": {
             "n_items": 2,
             "pass_rate": 0.5,
-            "pass_rate_first_ask": 0.0,
             "chance": 0.0215,
             "parts_passed": {"all": 1, "some": 1, "none": 0, "undecided": 0},
         }
     }
     by_type = {"profession": {"n_parts": 2, "n_decided": 2, "pass_rate": 1.0}}
-    first = {"n": 2, "headline": 0.5, "pass_rate": 0.0, "chance": 0.0215}
-    return score.breakdown_md(by_kind, by_type, first)
+    return score.breakdown_md(by_kind, by_type)
 
 
 def test_breakdown_md():
-    # review r3 S2: the first-ask pass rate (no pass that needed a re-ask) beside every rate,
-    # and the `all` row: the headline and the first-ask headline
+    # plan 0122: each part is asked once, so there is no first-ask column and no `all` row
     assert _md().splitlines() == [
-        "| kind | n | pass rate | first-ask pass rate | chance | all parts | some | none |",
-        "|---|---|---|---|---|---|---|---|",
-        "| all | 2 | 0.500 | 0.000 | 0.021 | | | |",
-        "| two | 2 | 0.500 | 0.000 | 0.021 | 1 | 1 | 0 |",
+        "| kind | n | pass rate | chance | all parts | some | none |",
+        "|---|---|---|---|---|---|---|",
+        "| two | 2 | 0.500 | 0.021 | 1 | 1 | 0 |",
         "",
         "| part type | parts | pass rate |",
         "|---|---|---|",
