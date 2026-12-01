@@ -25,10 +25,10 @@
      "k": 10,
      "sampling": "tokens10",
      "model": "Qwen/Qwen3.6-27B",
-     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer of the reproduce commands): all 147 items of knowledge_cutoff (108 frozen + 39 nocot) read in one run on 2026-11-30, source = branch eval/knowledge-cutoff on main d31b7abb",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer of the reproduce commands): all 147 items of knowledge_cutoff (108 frozen + 39 nocot) read in one run on 2026-11-30, source = branch pr/eval-knowledge-cutoff",
      "bench": {
-      "judged": "branch eval/knowledge-cutoff on main d31b7abb (2026-11-30, plan 0134): knowledge_cutoff on its registered bank v2, summary instrument cutoff-judge-2026-10-31+quote-v1+most-stated-v1, layers=63; every digest and judge call new",
-      "note": "partial freeze of one family (the plan-0134 instrument replaces the kcgate-v3 entry)"
+      "judged": "branch pr/eval-knowledge-cutoff (2026-11-30, plan 0134): knowledge_cutoff on its registered bank, summary instrument cutoff-judge-2026-10-31+quote-check+most-stated, layers=63; every digest and judge call new",
+      "note": "partial freeze of one family (the plan-0134 instrument replaces the entry measured under the earlier gates)"
      },
      "verified": "knowledge_cutoff: every plan item has its cell (147 cells, 0 missing, 0 unjudged), complete; 13 of 147 pass (cutoff 12/108, nocot 1/39); ATI subset 5 of 39",
      "measured": "2026-11-30"
@@ -2113,7 +2113,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "cutoff-judge-2026-10-31+quote-v1+most-stated-v1+digest-v5-task-extractive+sj-v10",
+  "instrument": "cutoff-judge-2026-10-31+quote-check+most-stated+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -2286,7 +2286,7 @@
    "knowledge1b_hard:130": false
   },
   "digest_unserved": [],
-  "written": "2026-11-30T23:32:11+00:00",
+  "written": "2026-12-01T02:08:57+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "ebe87a7b87adf718ba5fbea3e6ac0944d61befacc97a661ed62ad3b5d9ef80e9",
   "ati": {
@@ -2298,7 +2298,7 @@
    "n_items": 39,
    "n_items_decided": 39,
    "complete": true,
-   "instrument": "cutoff-judge-2026-10-31+quote-v1+most-stated-v1+digest-v5-task-extractive+sj-v10"
+   "instrument": "cutoff-judge-2026-10-31+quote-check+most-stated+digest-v5-task-extractive+sj-v10"
   }
  },
  "model_specific_directed_modulation": {

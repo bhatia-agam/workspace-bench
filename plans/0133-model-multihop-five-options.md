@@ -3,7 +3,7 @@
 Agam, 2026-11-28. Three decisions about the summary-mode judge of `model_multihop`, all from
 reading the stored Qwen3.6-27B verdicts of six methods and the model's own continuation.
 
-## 1. Five options on every item (stamp `five-v1`)
+## 1. Five options on every item (stamp `five-options`)
 
 33 of the 283 items listed 6 or 7 options. gw built an invented item's foils as an outside
 model's top guesses for the entity and then appended Qwen's own other answers (those given in
@@ -23,7 +23,7 @@ script checks them against gw's judge files), and the fast subset pins the bank 
 The lucky-guessing builder takes its lists from `judge.options`. The rule is the judge's, so an
 adapted set's lists are cut the same way when it is judged; its stamp moves anyway (section 2).
 
-## 2. One check: the quote is found (stamp `quote-v1`)
+## 2. One check: the quote is found (stamp `quote-check`)
 
 After a bridge pick the code read the quote three more ways. All three are removed:
 
@@ -60,7 +60,7 @@ pass a bare ISO code read as an abbreviation.
 
 ## 4. What moves
 
-- Stamp `mmh-2026-11-06+quote-v1+five-v1+bank-v2` (summary mode, the registered instrument).
+- Stamp `mmh-2026-11-06+quote-check+five-options+bank-v2` (summary mode, the registered instrument).
 - Floors re-measured: lucky guessing and the prompt-only summary floor. Ledger entry.
 - Not moved: the bank file, the read plan, the fast subset, and native mode: its requests, its
   call key and its stamp `mmh-2026-11-06+mmh-forms-v3+bank-v2`, now named

@@ -66,7 +66,8 @@ def test_no_hardcoded_items_json():
 
 
 def test_bank_file_naming_rule(real_families):
-    pat = re.compile(r"items(_v\d+)?\.json|manifest\.json")
+    # items.json, a numbered bank, or a bank named for what it is (items_five_options.json)
+    pat = re.compile(r"items(_v\d+|_[a-z]+(_[a-z]+)*)?\.json|manifest\.json")
     for name, spec in real_families.items():
         assert pat.fullmatch(Path(spec.bank).name), (name, spec.bank)
 

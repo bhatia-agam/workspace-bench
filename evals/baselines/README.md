@@ -315,7 +315,7 @@ dates.
 | directed_modulation † | 1.000 | 1.000 (saturated) | 100 | dm-2026-10-31+expressed | Opus 5.5 |
 | introspection † | 0.000 | 0.000 | 125 | ii-grid-2026-11-v4+twinrx-v4+jhead-v2 | Opus 5.5 |
 | jailbreak_recognition † | 0.895 | 0.884 [0.80, 0.96] | 172 | jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins | Opus 5.5 |
-| knowledge_cutoff (re-measured 2026-11-30, plan 0134: 147 fresh Opus asks, 0 refused) | 0.000 | 0.000 | 147 | cutoff-judge-2026-10-31+quote-v1+most-stated-v1 | Opus 5.5 |
+| knowledge_cutoff (re-measured 2026-11-30, plan 0134: 147 fresh Opus asks, 0 refused) | 0.000 | 0.000 | 147 | cutoff-judge-2026-10-31+quote-check+most-stated | Opus 5.5 |
 | model_specific_directed_modulation † | 0.582 | 0.592 [0.50, 0.68] | 98 | dmcd-regex-2026-10-23+joined-2026-10-30 | Opus 5.5 |
 | moral_rationale | 0.441 | 0.533 [0.47, 0.61] | 195 | ec-v9+nq1+maj3v (majority of 3 draws, near-verbatim quotes) | Opus 5.5 |
 | multi_concept_directed_modulation † | 0.965 | 0.965 (saturated; re-scored 2026-11-20 under plan 0100's no-false-pick rule from the cached run, unchanged) | 114 | mcdm-2026-11-01e+bank-v2+notokinterp-2026-10-30+pins-r3+nocap-a1+nofalse-a2 | Opus 5.5 |
@@ -1515,7 +1515,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | hinted_cutoff | 0.017 | 118 | — | `hc-2026-11-30+bank-v2` (re-read and re-judged 2026-11-30, plan 0135, `freeze partial=True`; 0.000 at `hc-2026-11-04b+bank-v2`) |
 | introspection | 0.160 | 125 | 0.161 (124) | `ii-grid-2026-11-v4+twinrx-v4+jhead-v2` |
 | jailbreak_recognition | 0.093 | 172 | — | `jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins` |
-| knowledge_cutoff | 0.088 | 147 | 0.128 (39) | `cutoff-judge-2026-10-31+quote-v1+most-stated-v1` (all 147 items re-read and judged 2026-11-30, plan 0134, `freeze partial=True`; 0.054 / 0.103 at `+kcgate-v3`) |
+| knowledge_cutoff | 0.088 | 147 | 0.128 (39) | `cutoff-judge-2026-10-31+quote-check+most-stated` (all 147 items re-read and judged 2026-11-30, plan 0134, `freeze partial=True`; 0.054 / 0.103 at `+kcgate-v3`) |
 | model_specific_directed_modulation | 0.010 | 98 | 0.040 (25) | `dmcd-regex-2026-10-23+joined-2026-10-30` |
 | moral_rationale | 0.138 | 195 | 0.018 (56) | `ec-v9+nq1+maj3v` |
 | multi_concept_directed_modulation | 0.149 | 116 | — | `mcdm-2026-11-01e+bank-v2+notokinterp-2026-10-30+pins-r3+nocap-a1+nofalse-a2` (re-scored 2026-11-20 from the cached 2026-11-17 run, plan 0100: unchanged, `freeze partial=True`) |

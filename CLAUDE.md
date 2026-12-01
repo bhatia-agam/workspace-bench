@@ -507,7 +507,7 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   prompt text); its `score.py` (the source's per-option span matcher, exclusive longest match)
   feeds the regex diagnostics. Plan 0044: bank `items_v2.json`, 108 frozen + 39
   nocot = 147; cs01301 retired for a null label; Q8 near-alias forms, shown in the menu with
-  `mc.KC_NONE` last. Plan 0134 (`quote-v1+most-stated-v1`): the ONE code check on a pick is
+  `mc.KC_NONE` last. Plan 0134 (`quote-check+most-stated`): the ONE code check on a pick is
   `digest.quote_ok` (plan 0044's G1-G3, boundary, listed-form and number-flood checks are
   deleted); the summary judge has its own short prompt (`prompts.SYSTEM_SUMMARY`, with the
   `MOST_STATED` rule) while the native `SYSTEM` and `CALL_VERSION` (the ATI instrument) are
@@ -799,7 +799,7 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   Opus calls), `carry_forward.py` (both twins of every pair an earlier audit dropped);
   `subject_ccut.py` wraps a tokenizer without `offset_mapping` in `OffsetTok` (fast tokenizers
   pass through unchanged).
-- model_multihop (plans 0076 and 0133, `mmh-2026-11-06+quote-v1+five-v1+bank-v2`, group model_specific, in the macro):
+- model_multihop (plans 0076 and 0133, `mmh-2026-11-06+quote-check+five-options+bank-v2`, group model_specific, in the macro):
   283 headline items of gw `frozen_v2.json` (invented 255 + cutoff 28), id-keyed (NEVER write
   gw's `name` key: `readplan.bank_file` / `judge_inputs.item_id` switch on it). `captured` render
   (`input_ids`), read = gw `post` (every position after the entity). Options frozen in `mc` (`order`, `gold` = the bridge NAME, `forms`, optional

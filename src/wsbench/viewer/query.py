@@ -33,7 +33,8 @@ OLD_FAST = "fast-"  # a fast run of another version than the default is stored u
 EARLIER_FAST = "fast-earlier"
 EARLIER_BANK = "earlier questions"  # an eval's mark for a run judged on an earlier bank
 SCORED_ON = re.compile(r"\bscored on (fast[\w.-]*)")  # what ingest notes on a fast set
-FAST_STAMP = re.compile(r"\bfast(?:-safety)?-v\d+\b")  # a subset version named in a stored note
+# a fast subset named in a stored note: numbered (fast-v6) or named for the change it follows
+FAST_STAMP = re.compile(r"\bfast(?:-safety)?-(?:v\d+|after-[a-z]+(?:-[a-z]+)*)\b")
 
 
 def is_earlier_fast(subset: str) -> bool:
