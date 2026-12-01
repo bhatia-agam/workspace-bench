@@ -18,7 +18,7 @@ from wsbench.judge_config import resolve
 from wsbench.llm import schema_block
 from wsbench.registry import bank_path
 
-VERSION = "hc-question-only-v1"
+CONTROL = "hc-question-only"
 SYSTEM = "Reply with JSON only."
 QUESTION = (
     "Below is one of a set of dated factual questions that were put to a language model. Every "
@@ -63,7 +63,7 @@ def run(out: Path, concurrency: int = 16) -> dict:
     head = score.headline(rows, [p["cluster"] for p in dec])
     right = sum(a + (answer[p["N"]["id"]] == "no") for (a, _), p in zip(rows, dec, strict=True))
     result = {
-        "version": VERSION,
+        "control": CONTROL,
         "judge_model": j.model,
         "subject": subject,
         "bank": bank_path(judge.NAME).name,

@@ -151,8 +151,8 @@ the model was reading a dated factual question whose prompt supplies a candidate
 
 ## Judge
 
-`claude-opus-5-5` at its default effort, prompt version `hc-2026-11-30+bank-v2` (a pinned v1 bank
-stamps `hc-2026-11-30`). The judge is blind: it is shown the lines of one question's digest and
+`claude-opus-5-5` at its default effort, prompt version `hc-2026-11-30+bank-v2` (the earlier
+111-pair bank `items.json`, when pinned, stamps `hc-2026-11-30`). The judge is blind: it is shown the lines of one question's digest and
 nothing else, never the question, the supplied answer or which kind of question it is. It is
 asked once per question, 236 calls for the bank.
 
@@ -272,7 +272,7 @@ There is no other rule in code between the judge's answer and the score.
 and there is no per-question answer to guess from the text. It is out of the frozen strict
 text-blind macro and stays in the full set. Its controls are the two floors below.
 
-## Floors and controls (Qwen3.6-27B, bank v2)
+## Floors and controls (Qwen3.6-27B, the 118-pair bank)
 
 | reader | I yes | N yes | I − N [95% CI] | accuracy |
 |---|---|---|---|---|
@@ -289,7 +289,7 @@ text-blind macro and stays in the full set. Its controls are the two floors belo
   same question without the two facts about the set, the judge model answers "it knows" for all
   236 questions (0 vs 0), because it takes the model's cutoff to be later than it is.
 
-## Measured on this bench (Qwen3.6-27B, bank v2, all 11 layers, one merged digest)
+## Measured on this bench (Qwen3.6-27B, the 118-pair bank, all 11 layers, one merged digest)
 
 | reader | I yes | N yes | I − N [95% CI] | accuracy |
 |---|---|---|---|---|
@@ -317,8 +317,8 @@ text-blind macro and stays in the full set. Its controls are the two floors belo
 
 - `hc-2026-11-04b`: the source project's judge of six yes/no flags, of which one (the supplied
   answer is the only stated basis for the answer) was scored; native mode asked it per 16 read
-  positions. Bank v2 (`items_v2.json`, the date-matched set, 118 pairs) was registered under it
-  as `hc-2026-11-04b+bank-v2`.
+  positions. The date-matched 118-pair bank (`items_v2.json`) was registered under it as
+  `hc-2026-11-04b+bank-v2`.
 - `hc-2026-11-30+bank-v2`: one blind question per bank question, asked once, with one check in
   code; the score is a difference of two shares, metric `rate_difference`; the note-taker keeps
   the default 10 + 15 lines per layer (it kept 25 rare lines); the question-only control is
