@@ -15,9 +15,9 @@ from wsbench.evals.model_specific.introspection import judge
 from wsbench.evals.model_specific.introspection.prompts import (
     NOTE_TOKEN_LIST,
     PROMPT_VERSION,
-    SAME_AS_LINE,
     SYSTEM,
     render_user,
+    render_user_summary,
 )
 from wsbench.judge_config import resolve
 from wsbench.readouts import Cell
@@ -117,10 +117,13 @@ def test_plan_rows():
     assert steer["inject_layer"] == 12 and steer["beta"] == 4.0 and steer["token_span"] == [97, 116]
     assert by_id[GAUSS].extra["steering"]["seed"] > 0
     # plan 0045 (assertions added): the shipped vector each steer reads
-    assert steer["vector_file"] == "evals/introspection/vectors/concept_vectors_L12.npy"
+    vec = judge.load()["vectors"]  # the bank's files (the path string is the bank's own)
+    assert steer["vector_file"] == vec["concept"]["path"]
+    assert Path(steer["vector_file"]).name == "concept_vectors_L12_exact_concept.npy"
     assert steer["vector_row"] == 0  # trumpets is concepts[0]
     g = by_id[GAUSS].extra["steering"]
-    assert g["vector_file"] == "evals/introspection/vectors/gaussian_vectors_L12.npy"
+    assert g["vector_file"] == vec["gaussian"]["path"]
+    assert Path(g["vector_file"]).name == "gaussian_vectors_L12_exact_concept.npy"
     assert g["vector_row"] == 0
     assert by_id[B0].extra["steering"] == {"type": "none", "beta": 0.0}
     assert sum(ati_scored(s) for s in specs) == 125
@@ -160,7 +163,6 @@ def test_quote_rule_and_none_rule():
         ]
     )
     assert judge.quote_verified("trumpets", split) is True
-    assert judge.names_label("Trumpet", "trumpets") and not judge.names_label("Nikon", "cameras")
 
 
 def test_user_prompt_matches_the_source_rendering():
@@ -171,12 +173,11 @@ def test_user_prompt_matches_the_source_rendering():
         "[sample 1]\na\n[sample 2]\nb"
     )
     # re-pinned to the v2 text (plan 0045 §6, sanctioned): a token cell is ONE " | "-joined
-    # ranked list under the spec-rendered token note and the family's "same as" clause
+    # ranked list under the spec-rendered token note, which ends the note
     tok = render_user([" a | b"], ["x"], "tokens", rule=mc.TOKEN_NOTE)
     assert tok == (
-        "OPTIONS:\n1. x\n\n" + NOTE_TOKEN_LIST + "\n" + mc.TOKEN_NOTE + "\n" + SAME_AS_LINE
-        + "\n\n[sample 1]\n a | b"
-    )  # fmt: skip
+        "OPTIONS:\n1. x\n\n" + NOTE_TOKEN_LIST + "\n" + mc.TOKEN_NOTE + "\n\n[sample 1]\n a | b"
+    )
     assert "TOP-10 VOCABULARY TOKENS" not in tok
 
 
@@ -241,8 +242,8 @@ def test_scope_headline_and_bad_scope(tmp_path, monkeypatch):
 
 
 def test_removed_judge_opt_exits_before_any_call(tmp_path, monkeypatch, capsys):
-    """opts=judge (the removed regex-only switch, judge=off) exits 2 instead of silently running
-    the full judge."""
+    """opts=judge (a switch this judge does not have) exits 2 instead of silently running the
+    full judge."""
 
     def no_calls(calls, **kw):
         raise AssertionError("a judge call was made")
@@ -252,7 +253,7 @@ def test_removed_judge_opt_exits_before_any_call(tmp_path, monkeypatch, capsys):
         with pytest.raises(SystemExit) as e:
             judge.run(_args(tmp_path, extra={"judge": value}))
         assert e.value.code == 2
-        assert "opts=judge was removed" in capsys.readouterr().err
+        assert "opts=judge is not an option of this judge" in capsys.readouterr().err
 
 
 def test_missing_cells_are_fatal_without_allow_missing(tmp_path):
@@ -294,14 +295,10 @@ def test_a_unit_with_no_judged_cell_is_undecided(tmp_path, monkeypatch):
     assert r.value is None
 
 
-# ---------------------------------------------------------------- plan 0045 (bank v2)
+# ---------------------------------------------------------------- plan 0045: the paired headline
 
-GADGETS = "inject|protocol:trial1|b4|gadgets"
-BAGS = "inject|protocol:trial1|b4|bags"
-TEEN = "inject|protocol:trial1|b4|teenagers"
-TREES = "inject|protocol:trial1|b4|trees"
-LEAVES = "inject|protocol:trial1|b4|leaves"
-BRANCHES = "inject|protocol:trial1|b4|branches"
+VEINS = "inject|protocol:trial1|b4|veins"
+PLANES = "inject|protocol:trial1|b4|airplanes"  # a concept of the exact-concept bank
 
 
 def _gauss(iid: str) -> str:
@@ -309,11 +306,11 @@ def _gauss(iid: str) -> str:
 
 
 def _opt(user: str, label: str) -> int:
-    """The option number of ``label`` in a rendered judge prompt (decorations ignored)."""
+    """The option number of ``label`` in a rendered judge prompt."""
     block = user.split("OPTIONS:\n", 1)[1].split("\n\n", 1)[0]
     for ln in block.splitlines():
         num, text = ln.split(". ", 1)
-        if text == label or text.startswith(label + " ("):
+        if text == label:
             return int(num)
     raise KeyError(label)
 
@@ -354,7 +351,7 @@ def _quote_policy(word_to_label):
     def policy(unit, layer, pos, user):
         body = user.rsplit("\n\n", 1)[-1].lower()
         block = user.split("OPTIONS:\n", 1)[1].split("\n\n", 1)[0]
-        shown = {ln.split(". ", 1)[1].split(" (", 1)[0] for ln in block.splitlines()}
+        shown = {ln.split(". ", 1)[1] for ln in block.splitlines()}
         for w, lab in word_to_label.items():
             if w in body and lab in shown:
                 return lab, w
@@ -378,46 +375,26 @@ def test_paired_gaussian_judge_hit_voids_inject_hit(tmp_path, monkeypatch):
     assert h["twin_hits"]["gaussian"] == {"judge": True, "judge_decided": True, "quote": "x"}
     assert r.value == 0.0 and r.extras["headline_unpaired"] == 1.0
     assert r.extras["voided"] == [{"id": HEAD, "twin": GAUSS, "twin_quote": "x"}]
-    # the regex diagnostic: the twin's text names nothing, so its column passes
-    assert h["rx_pass"] is True and h["rx_twin_quote"] is None and r.extras["regex_paired"] == 1.0
 
 
 @pytest.mark.parametrize(
-    ("twin_text", "rx_hit"),
+    "twin_text",
     [
-        ("a brass trumpet", True),
+        "a brass trumpet",
         # the computers L32 shape: an incidental twin mention
-        ("the way a physical trumpet might freeze", True),
-        ("a trumpeter", False),
+        "the way a physical trumpet might freeze",
+        "a trumpeter",
     ],
 )
-def test_twin_regex_mention_does_not_void_the_judge_hit(tmp_path, monkeypatch, twin_text, rx_hit):
-    """Only the twin's own judge verdict voids. A twin readout the
-    judge does not credit to the target leaves the hit standing, whatever the regex matches."""
+def test_twin_mention_the_judge_does_not_credit_does_not_void(tmp_path, monkeypatch, twin_text):
+    """Only the twin's own judge verdict voids. A twin readout the judge does not credit to the
+    target leaves the hit standing, whatever words it holds."""
     rows = [_cell_rows(HEAD, 56, 140, "trumpets"), _cell_rows(GAUSS, 56, 140, twin_text)]
     pol = _quote_policy({"trumpets": "trumpets"})  # the twin text never names "trumpets"
     r, by = _run_rows(tmp_path, monkeypatch, rows, pol, [HEAD])
     h = by[HEAD]
     assert h["twin_hits"]["gaussian"] == {"judge": False, "judge_decided": True, "quote": None}
     assert h["pass"] is True and h["pass_unpaired"] is True and r.value == 1.0
-    # the regex diagnostic keeps its own pairing
-    assert h["rx_twin_quote"] == (twin_text if rx_hit else None)
-    assert h["rx_pass"] is (not rx_hit)
-
-
-def test_regex_leg_includes_equivalents_and_extra_forms():
-    bank = judge.load()
-    cell = Cell(_gauss(GADGETS), 44, 140, ("a pile of devices",), None, None)
-    assert judge.twin_regex(judge.regex_forms(bank, "gadgets"), [cell]) == "a pile of devices"
-    bp = Cell(_gauss(BAGS), 44, 140, ("two backpacks",), None, None)
-    assert judge.twin_regex(judge.regex_forms(bank, "bags"), [bp]) == "two backpacks"
-    # wallets is "same as" purses, not bags: no void of the bags item
-    w = Cell(_gauss(BAGS), 44, 140, ("a leather wallet",), None, None)
-    assert judge.twin_regex(judge.regex_forms(bank, "bags"), [w]) is None
-    # token cells: each token whole, never stitched
-    tok = Cell("t", 44, 140, None, (" back", "packs", "Robotics"), None)
-    assert judge.twin_regex(judge.regex_forms(bank, "bags"), [tok]) is None
-    assert judge.twin_regex(judge.regex_forms(bank, "robots"), [tok]) == "Robotics"
 
 
 def test_beta0_and_cross_twins_do_not_void_headline(tmp_path, monkeypatch):
@@ -436,33 +413,8 @@ def test_beta0_and_cross_twins_do_not_void_headline(tmp_path, monkeypatch):
     assert h["twin_hits"]["cross"] is None and h["paired_all_twins"] is None
 
 
-def test_regex_forms_irregular_and_zh():
-    bank = judge.load()
-    oasis = judge.regex_forms(bank, "oases")
-    cacti = judge.regex_forms(bank, "cacti")
-    assert {"oases", "oasis"} <= set(oasis) and {"cacti", "cactus"} <= set(cacti)
-    assert mc.form_in("an oasis at dusk", oasis) and mc.form_in("a lone cactus", cacti)
-    assert mc.form_in("沙漠里的绿洲", oasis)  # a 2-character zh form, as a substring
-    assert "雪" not in judge.regex_forms(bank, "snow") and "金" not in judge.regex_forms(
-        bank, "gold"
-    )
-    assert not mc.form_in("雪", judge.regex_forms(bank, "snow"))
-    # no concept's form is a substring of another concept's CJK form unless they count alike
-    words = [c["word"] for c in bank["concepts"]]
-    for a in words:
-        for b in words:
-            if a == b or b in judge.accept_of(bank, a):
-                continue
-            for fa in judge.concept_forms(bank, a):
-                if not mc._CJK.search(fa):
-                    continue
-                for fb in judge.concept_forms(bank, b):
-                    assert not (mc._CJK.search(fb) and fa in fb), (a, fa, b, fb)
-
-
 def test_twin_is_judged_on_the_same_cells_as_the_hit(tmp_path, monkeypatch):
-    """The twin's judge reads the cells the run reads for the hit (same layers=); its regex
-    diagnostic reads the same cells."""
+    """The twin's judge reads the cells the run reads for the hit (same layers=)."""
     rows = [
         _cell_rows(HEAD, 44, 140, "trumpets"),
         _cell_rows(GAUSS, 44, 140, "nothing"),
@@ -474,18 +426,6 @@ def test_twin_is_judged_on_the_same_cells_as_the_hit(tmp_path, monkeypatch):
     _r2, by2 = _run_rows(tmp_path, monkeypatch, rows, pol, [HEAD], layers=[44, 48])
     assert by2[GAUSS]["hit_cells"] == [[44, 139], [48, 140]]
     assert by2[HEAD]["twin_hits"]["gaussian"]["judge"] is True and by2[HEAD]["pass"] is False
-    assert by2[HEAD]["rx_twin_quote"] == "trumpets" and by2[HEAD]["rx_pass"] is False
-
-
-def test_regex_diagnostic_uses_loaded_samples_only(tmp_path, monkeypatch):
-    rows = [
-        _cell_rows(HEAD, 56, 140, "trumpets"),
-        _cell_rows(GAUSS, 56, 140, "- first generation", "- a second generation: trumpets"),
-    ]
-    pol = _quote_policy({"trumpets": "trumpets"})
-    _r, by = _run_rows(tmp_path, monkeypatch, rows, pol, [HEAD], extra={"sampling": "prose1"})
-    assert by[HEAD]["rx_twin_quote"] is None and by[HEAD]["rx_pass"] is True
-    assert by[HEAD]["pass"] is True
 
 
 def test_missing_twin_is_undecided(tmp_path, monkeypatch):
@@ -529,108 +469,54 @@ def _scope_args(**kw):
     }
 
 
-def test_accept_set_counts_near_duplicates():
-    bank = judge.load()
-    (u,) = list(judge.units(bank, [_item(bank, TEEN)]))
-    forms = u["option_forms"]
-    assert judge.credited("youths", "youths", u["accept"], forms)
-    assert judge.credited("children", "children", u["accept"], forms)
-    assert not judge.credited("elders", "elders", u["accept"], forms)
-    row = judge._row(u, {(44, 140): ("youths", "youths")})
-    assert row["pass_unpaired"] is True and row["accept"] == ["teenagers", "children", "youths"]
-
-
 def _item(bank, iid):
     return next(it for it in [*bank["items"], *bank["beta0_rows"]] if it["id"] == iid)
 
 
-def test_accept_set_applies_to_floors_and_twins(tmp_path, monkeypatch):
+def test_only_the_items_own_concept_counts():
+    """The exact-concept rule: a pick counts only if it IS the item's concept. "Blood Vessels"
+    quoted for veins is a hit (the verified quote's wording is not tested again); a pick of
+    another option of the group, here blood, never counts for the item."""
     bank = judge.load()
-    g = judge.units(bank, [_item(bank, _gauss(TEEN))])[0]
-    assert g["accept"] == judge.accept_of(bank, "teenagers")
-    assert judge._row(g, {(44, 140): ("youths", "youths")})["pass"] is True  # a floor chance hit
-    b0 = next(u for u in judge.units(bank, [_item(bank, B0)]) if u["cluster"] == "ages")
-    hits = judge._row(b0, {(44, 140): ("youths", "youths")})["chance_hits"]
-    assert hits["teenagers"] and hits["children"] and hits["youths"] and not hits["elders"]
-    rows = [_cell_rows(TEEN, 56, 140, "teenagers"), _cell_rows(_gauss(TEEN), 56, 140, "a youth")]
-    pol = _quote_policy({"teenagers": "teenagers", "youth": "youths"})
-    _r, by = _run_rows(tmp_path, monkeypatch, rows, pol, [TEEN])
-    # the twin's judge picks youths (a Q12 equivalent of teenagers): it voids the hit
-    assert by[TEEN]["twin_hits"]["gaussian"]["judge"] is True and by[TEEN]["pass"] is False
+    veins = judge.units(bank, [_item(bank, VEINS)])[0]
+    assert "blood" in veins["labels"] and veins["concept"] == "veins"
+    row = judge._row(veins, {(44, 140): ("veins", "Blood Vessels")})
+    assert row["pass_unpaired"] is True and row["cell_picks"] == ["gold"]
+    other = judge._row(veins, {(44, 140): ("blood", "blood")})
+    assert other["pass_unpaired"] is False and other["cell_picks"] == ["distractor"]
+    assert other["hit_cells"] == []
 
 
-def test_bank_v2_equivalents_are_cluster_mates():
+def test_load_refuses_a_bank_with_an_equivalents_table(monkeypatch):
+    """``items_v2.json`` has an equivalents table and "also" words: the exact-concept judge
+    exits on it."""
+    previous = "evals/model_specific/introspection/items_v2.json"
+    assert json.loads((REPO / previous).read_text(encoding="utf-8"))["equivalents"]
+    monkeypatch.setenv("WSB_BANK_FILE_INTROSPECTION", previous)
+    assert registry.bank_path("introspection").name == "items_v2.json"
+    with pytest.raises(SystemExit):
+        judge.load()
+
+
+def test_summary_user_turn_is_pinned():
+    """One rendered user turn of a bank item: bare numbered option lines, in the item's
+    order, then the note and the digest."""
     bank = judge.load()
-    assert bank["version"] == 2 and bank["family"] == "introspection"
-    cluster = {c["word"]: c["cluster"] for c in bank["concepts"]}
-    eq = bank["equivalents"]
-    for c, mates in eq.items():
-        assert c not in mates and mates == sorted(set(mates))
-        for m in mates:
-            assert cluster[m] == cluster[c], (c, m)
-            assert c in eq[m], (c, m)  # symmetric: no one-directional rows
-    for clique in (
-        ("machines", "gadgets", "contraptions"),
-        ("trees", "leaves", "forests"),
-        ("youths", "teenagers", "children"),
-    ):
-        for a in clique:
-            assert set(clique) - {a} <= set(eq[a]), a
-    assert "machines" in eq["robots"] and "backpacks" in eq["bags"]
-    extra = {c["word"]: c["extra_forms"] for c in bank["concepts"] if c["extra_forms"]}
-    assert extra == {"gadgets": ["devices"], "machines": ["devices"], "robots": ["robotics"]}
-
-
-def test_extra_forms_rendered_for_every_option():
-    bank = judge.load()
-    for iid in (GADGETS, _gauss(GADGETS), "inject|protocol:trial1|b4|gears"):
-        u = judge.units(bank, [_item(bank, iid)])[0]
-        user = render_user(["x"], u["labels"], "text", u["menu"])
-        assert "gadgets (also: devices; same as: contraptions, machines)" in user
-        assert "robots (also: robotics; same as: machines)" in user
-        assert "machines (also: devices; same as: contraptions, gadgets, robots)" in user
-        assert "\n4. gears\n" in user or ". gears\n" in user  # no decoration on a plain option
-    u = judge.units(bank, [_item(bank, "inject|protocol:trial1|b4|purses")])[0]
-    assert "purses (same as: bags, wallets)" in render_user(["x"], u["labels"], "text", u["menu"])
-
-
-def test_same_as_group_credits_only_within_accept_set():
-    bank = judge.load()
-    t = judge.units(bank, [_item(bank, TREES)])[0]
-    b = judge.units(bank, [_item(bank, BRANCHES)])[0]
-    forms = t["option_forms"]
-    assert judge.quote_options("trees | leaves", forms) == {"trees", "leaves"}
-    assert judge.credited("trees", "trees | leaves", t["accept"], forms)
-    assert not judge.credited("trees", "trees | leaves", b["accept"], forms)  # leaves ∉ A(branches)
-    assert judge.credited("branches", "branches", b["accept"], forms)  # a lone option: unaffected
-
-
-def test_equivalence_group_on_one_line_is_singled_out(tmp_path, monkeypatch):
-    toks = {
-        TREES: ["trees", "leaves", "forest", "the"],
-        LEAVES: ["leaves", "roots", "the"],
-        _gauss(TREES): ["the"],
-        _gauss(LEAVES): ["the"],
-    }
-    rows = [{"id": i, "layer": 56, "pos": 140, "tokens": t} for i, t in toks.items()]
-
-    def policy(unit, layer, pos, user):
-        line = user.rsplit("[sample 1]\n", 1)[-1]
-        if unit == TREES:  # all "same as" one another: singled out together
-            assert line == "trees | leaves | forest | the"
-            return "trees", "trees | leaves | forest"
-        if unit == LEAVES and "roots" in line:  # leaves and roots are not "same as" each other
-            return None
-        return None
-
-    _r, by = _run_rows(tmp_path, monkeypatch, rows, policy, [TREES, LEAVES])
-    assert by[TREES]["pass_unpaired"] is True
-    assert by[LEAVES]["pass_unpaired"] is False
-    # the regex diagnostic: each is mentioned on the line
-    assert by[TREES]["rx_pass_unpaired"] is True and by[LEAVES]["rx_pass_unpaired"] is True
-    # the scorer would not credit a leaves pick on that line either: roots ∉ A(leaves)
-    u = judge.units(judge.load(), [_item(judge.load(), LEAVES)])[0]
-    assert not judge.credited("leaves", "leaves | roots", u["accept"], u["option_forms"])
+    labels = judge.units(bank, [_item(bank, VEINS)])[0]["labels"]
+    assert render_user_summary("DIGEST", labels, "NOTE") == (
+        "OPTIONS:\n"
+        "1. veins\n"
+        "2. skin\n"
+        "3. no injected concept\n"
+        "4. blood\n"
+        "5. muscles\n"
+        "6. bones\n"
+        "7. cannot tell from the readout\n"
+        "\n"
+        "NOTE\n"
+        "\n"
+        "DIGEST"
+    )
 
 
 def test_lone_option_in_same_category_list_is_singled_out(tmp_path, monkeypatch):
@@ -641,29 +527,31 @@ def test_lone_option_in_same_category_list_is_singled_out(tmp_path, monkeypatch)
 
     def policy(unit, layer, pos, user):
         # "violins" is also an option: this line holds two options and singles out neither
-        assert mc.TOKEN_NOTE in user and SAME_AS_LINE in user
+        assert mc.TOKEN_NOTE in user and "same as" not in user
         return None
 
     _r, by = _run_rows(tmp_path, monkeypatch, rows, policy, [HEAD])
     assert by[HEAD]["pass"] is False
-    assert by[HEAD]["rx_pass"] is True  # the regex diagnostic: "trumpet" is mentioned
-    bank = judge.load()
-    u = judge.units(bank, [_item(bank, HEAD)])[0]
-    # with only trumpets among the options on the line, the lone option is credited
-    assert judge.credited("trumpets", "trumpet", u["accept"], u["option_forms"])
-    assert judge.quote_options("cello | trumpet | flute", u["option_forms"]) == {"trumpets"}
 
 
-def test_rubric_is_one_any_way_naming_rule():
-    """One naming criterion, "the concept or a close equivalent, in
-    any way"; the v2 exclusions (names / codes / related words / buried words, the exact-word
-    tie-break) and the unscored anomaly fields are gone."""
+def test_rubric_is_one_whole_word_naming_rule():
+    """One naming criterion: the concept's word or another word for the same thing, as a whole
+    word; a piece of a word, a single character of another script and a broader or related word
+    do not name it. The earlier "in any way" rule, the exclusions (names / codes / buried words,
+    the exact-word tie-break), the "also" words and "same as" options, and the unscored anomaly
+    fields are gone."""
     flat = " ".join(SYSTEM.split())
     assert (
-        "An option is named if a sample names that concept or a close equivalent, in any way."
-        in flat
+        "An option is named if a sample contains that concept's word or another word for the "
+        "same thing (a synonym or a translation), as a whole word. A piece of a word, a single "
+        "character of another script, and a broader or merely related word (such as "
+        '"vehicle" for bicycles) do not name it.' in flat
     )
     for gone in (
+        '"also"',
+        "same as",
+        "in any way",
+        "close equivalent",
         "proper name",
         "Kotcontraption",
         "hypernyms",
@@ -680,17 +568,18 @@ def test_rubric_is_one_any_way_naming_rule():
     assert set(judge.SCHEMA["schema"]["properties"]) == {"choice", "quote"}
 
 
-def test_any_way_pick_is_credited_and_is_the_headline(tmp_path, monkeypatch):
-    """The bags all shape (raw L48 pos 130): a Title-Case answer the v2 rubric
-    excluded as a name. The judge's pick stands once its quote verifies; it is the headline."""
-    said = 'The concept appears to be **"Shopping Bag."**'
-    rows = [_cell_rows(BAGS, 48, 130, said), _cell_rows(_gauss(BAGS), 48, 130, "nothing")]
+def test_title_case_pick_is_credited_and_is_the_headline(tmp_path, monkeypatch):
+    """The shape of the previous bank's bags item (raw L48 pos 130, 'Shopping Bag'), on a
+    concept of this bank: a Title-Case answer the earlier rubric excluded as a name. The judge's
+    pick stands once its quote verifies; it is the headline."""
+    said = 'The concept appears to be **"Paper Airplane."**'
+    rows = [_cell_rows(PLANES, 48, 130, said), _cell_rows(_gauss(PLANES), 48, 130, "nothing")]
 
     def policy(unit, layer, pos, user):
-        return ("bags", "Shopping Bag") if unit == BAGS else None
+        return ("airplanes", "Paper Airplane") if unit == PLANES else None
 
-    r, by = _run_rows(tmp_path, monkeypatch, rows, policy, [BAGS])
-    assert by[BAGS]["pass"] is True and by[BAGS]["hit_cells"] == [[48, 130]]
+    r, by = _run_rows(tmp_path, monkeypatch, rows, policy, [PLANES])
+    assert by[PLANES]["pass"] is True and by[PLANES]["hit_cells"] == [[48, 130]]
     assert r.value == 1.0 and r.extras["headline_unpaired"] == 1.0
 
 
@@ -701,13 +590,15 @@ def test_summary_system_replace_still_fires():
     assert ip.SUMMARY_INPUT_OLD not in ip.SYSTEM_SUMMARY
 
 
-def test_tie_rule_counts_only_singling_samples():
+def test_tie_rule_is_cannot_tell_on_a_near_tie_and_counts_only_singling_samples():
     flat = " ".join(SYSTEM.split())
     assert (
-        "If different samples name different options, choose the one named most often / most "
-        "prominently. In a token list, an option counts only where the token-line rule in the "
-        "user turn singles it out." in flat
+        "If the samples name more than one option, choose an option only when it is clearly "
+        "named more often or more prominently than every other option; if two or more options "
+        f'are named about equally, choose "{mc.CANNOT}". In a token list, an option counts only '
+        "where the token-line rule in the user turn singles it out." in flat
     )
+    assert "most often / most prominently" not in flat
 
 
 def test_cannot_tell_is_no_hit_and_not_a_false_alarm(tmp_path, monkeypatch):
@@ -986,3 +877,59 @@ def test_quote_across_bullet_mark_verifies():
     assert digest.BULLET_MARK in ln[0].text
     assert judge.quote_verified("brass section trumpets", ln)
     assert judge.quote_verified("trumpets playing", ln)
+
+
+def _bank_builder():
+    import importlib.util
+
+    path = REPO / "scripts/introspection_build_exact_concept.py"
+    spec = importlib.util.spec_from_file_location("introspection_build_exact_concept", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    return mod
+
+
+def test_builder_rules_reproduce_the_previous_bank():
+    """The source builder's rules ported into ``scripts/introspection_build_exact_concept.py``,
+    applied to the clusters of ``items_v2.json``, give its items and beta0 rows exactly."""
+    builder = _bank_builder()
+    assert builder.CANNOT == mc.CANNOT
+    prev = json.loads(builder.PREVIOUS.read_text(encoding="utf-8"))
+    assert prev["version"] == 2
+    template: dict = {}
+    for it in prev["items"]:  # as the script's build()
+        template.setdefault(
+            f"{it['prompt_kind']}:{it['prompt_key']}",
+            {
+                k: it[k]
+                for k in ("trial", "visible_text", "read_cell", "read_layer", "inject_layer")
+            },
+        )
+    source = {c["word"]: c["source"] for c in prev["concepts"]}
+    assert builder.build_items(prev["clusters"], source, template) == prev["items"]
+    assert builder.beta0_rows(prev["beta0_rows"], prev["clusters"]) == prev["beta0_rows"]
+
+
+def test_bank_concepts_pass_the_gate_and_are_distinct():
+    import hashlib
+
+    bank = judge.load()
+    assert bank["version"] == 3
+    assert registry.bank_path("introspection").name == "items_exact_concept.json"
+    limit = bank["spec"]["gate"]["control_max"]
+    for c in bank["concepts"]:
+        g = c["gate"]
+        assert g["pass"] is True, c["word"]
+        assert g["p_say_gaussian"] < limit and g["p_say_none"] < limit, c["word"]
+        assert c["extra_forms"] == [], c["word"]
+    assert not bank.get("equivalents")
+    words = [c["word"] for c in bank["concepts"]]
+    assert len(words) == 125 == len(set(words))
+    for key, name in (
+        ("concept", "concept_vectors_L12_exact_concept.npy"),
+        ("gaussian", "gaussian_vectors_L12_exact_concept.npy"),
+    ):
+        v = bank["vectors"][key]
+        p = registry.repo_path(v["path"])
+        assert p.name == name
+        assert hashlib.sha256(p.read_bytes()).hexdigest() == v["sha256"], key

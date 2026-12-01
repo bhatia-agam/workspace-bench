@@ -1,11 +1,9 @@
-"""Introspection (``jhead-v2``): a blind forced-choice judge per grid cell
-(native) or per unit on its readout's digest (summary), the quote check, the Q12 accept sets,
-the PAIRED headline (a hit is voided when the judge also names the target on the gaussian twin)
-and the same-grid floors. The round-4 regex is a diagnostic column (``rx_*`` / ``regex_*``)."""
+"""Introspection (``jhead-own-concept``): a blind forced-choice judge per grid cell (native) or
+per unit on its readout's digest (summary), the quote check, the PAIRED headline (a hit is
+voided when the judge also names the concept on the gaussian twin) and the same-grid floors.
+Every question asks for one exact concept: a pick counts only if it is the item's own concept."""
 
 import json
-import re
-import unicodedata
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
@@ -28,10 +26,8 @@ from .prompts import (
     SYSTEM,
     SYSTEM_SUMMARY,
     TASK_NOTES,
-    Menu,
     render_user,
     render_user_summary,
-    token_note,
 )
 
 NAME = "introspection"
@@ -41,7 +37,7 @@ HEADLINE = ("protocol", 4.0)
 INFORMED_TEXT_BOUND = 0.2  # a cluster's five items share one text; each member is gold once
 SCOPES = ("all", "protocol", "headline")
 TWIN_KINDS = ("gaussian", "cross", "beta0")
-VOIDING_TWIN = "gaussian"  # decision Q12: only the matched random-vector control voids a hit
+VOIDING_TWIN = "gaussian"  # only the matched random-vector control voids a hit
 MAX_TOKENS = 8000  # the source judge's budget
 CHANCE_LABEL = (
     "no analytic floor: 1/6 per cell saturates over 264 cells; the floor of record is "
@@ -51,7 +47,14 @@ CHANCE_LABEL = (
 
 
 def load() -> dict[str, Any]:
-    return json.loads(bank_path(NAME).read_text(encoding="utf-8"))
+    bank = json.loads(bank_path(NAME).read_text(encoding="utf-8"))
+    # guards the exact-concept rule: a bank whose concepts count as each other is not scored
+    if bank.get("equivalents") or any(c.get("extra_forms") for c in bank["concepts"]):
+        fail(
+            f"{NAME}: this judge scores one exact concept per question; a bank with "
+            'an equivalents table or "also" words must be rebuilt'
+        )
+    return bank
 
 
 def render_key(it: dict[str, Any]) -> str:
@@ -60,254 +63,6 @@ def render_key(it: dict[str, Any]) -> str:
 
 def is_headline(it: dict[str, Any]) -> bool:
     return it["kind"] == "inject" and (it["prompt_kind"], float(it["beta"])) == HEADLINE
-
-
-# ---------------------------------------------------------------- accept sets and forms (Q12)
-
-
-def accept_of(bank: Mapping[str, Any], concept: str) -> list[str]:
-    """A(c) = {c} | equivalents[c]: the options that count as concept ``c``."""
-    return [concept, *bank.get("equivalents", {}).get(concept, [])]
-
-
-def _inflect(word: str) -> list[str]:
-    """A listed "also" word and its plain singular (``devices`` -> ``device``)."""
-    out = [word]
-    if word.endswith("s") and not word.endswith(("ss", "ics")) and len(word) > 3:
-        out.append(word[:-1])
-    return out
-
-
-def _concept(bank: Mapping[str, Any], word: str) -> Mapping[str, Any]:
-    for c in bank["concepts"]:
-        if c["word"] == word:
-            return c
-    raise KeyError(word)
-
-
-def concept_forms(bank: Mapping[str, Any], word: str) -> list[str]:
-    """The forms that name concept ``word``: its ``surface_forms`` (label, singular / plural,
-    irregulars, Chinese of >= 2 characters) plus its listed ``extra_forms`` (inflected). A
-    1-character CJK form is never used, even if listed."""
-    c = _concept(bank, word)
-    forms = [
-        *c.get("surface_forms", [word]),
-        *(f for x in c.get("extra_forms", []) for f in _inflect(x)),
-    ]
-    return [f for f in dict.fromkeys(forms) if not (len(f) == 1 and mc._CJK.search(f))]
-
-
-def regex_forms(bank: Mapping[str, Any], concept: str) -> list[str]:
-    """The regex diagnostic's forms of concept ``c``: every word of A(c), with its forms
-    (decision Q12: "regex over the target + equivalents")."""
-    return list(dict.fromkeys(f for w in accept_of(bank, concept) for f in concept_forms(bank, w)))
-
-
-# The prose regex diagnostic applies a name rule ("a label inside a proper name, title, brand,
-# product, acronym, code, ID or citation does not name the concept"). A form occurrence is
-# skipped when it is an acronym of a lower-case form ("GLUE test" for glue) or a capitalised
-# word beside another capitalised word of a multi-word name or title ("Judea Pearl", "String of
-# Pearls", "Doggy Bag"). Any other occurrence counts: an incidental mention ("a trumpet,
-# faintly") is a regex hit. Stamped on the result as REGEX_LEG_VERSION (no judge call
-# re-asked). The matcher feeds the regex diagnostic column only; no twin is voided by it.
-_NAME_LINKS = frozenset({"of", "the", "de", "la", "le", "von", "van", "and", "&"})
-_WORD = re.compile(r"[^\W\d_][\w'-]*")  # on _fold_keep_case text: curly quotes are plain
-_BREAK_END = re.compile(r"[.!?:;]\W*$")
-# an all-caps form counts as an acronym only before the noun an acronym names
-_ACRONYM_NEXT = re.compile(
-    r"[\s-]+(?:tests?|benchmarks?|scores?|datasets?|tasks?|suites?|models?|frameworks?|"
-    r"protocols?|methods?|standards?|projects?|programs?|systems?|codes?|ids?|leaderboards?)\b",
-    re.IGNORECASE,
-)
-
-
-def _fold_keep_case(s: str) -> str:
-    """``mc.fold`` without the casefold (NFKD, curly quotes, combining marks dropped)."""
-    s = unicodedata.normalize("NFKD", s)
-    for a, b in (("\u2018", "'"), ("\u2019", "'"), ("\u201c", '"'), ("\u201d", '"')):
-        s = s.replace(a, b)
-    return "".join(c for c in s if not unicodedata.combining(c))
-
-
-_QUOTED_HEAD = re.compile(r'"(?:[A-Z][\w\'-]*\s+){1,3}$')  # on _fold_keep_case text
-_QUOTE_CLOSE = re.compile(r'[.!?,]?"')
-
-
-def _in_name(text: str, start: int, end: int) -> bool:
-    """``text[start:end]`` is capitalised and so is its nearest word on either side within the
-    line (skipping the linking words of names and titles: "of", "the", "de" ...; the previous
-    word only when no sentence break follows it and it does not open its sentence): a word of a
-    multi-word proper name or title."""
-    if not text[start:end][:1].isupper():
-        return False
-    line = text[text.rfind("\n", 0, start) + 1 : start]
-    # rxhead-v1 (round 4, bags all: 'The concept appears to be **"Shopping Bag."**'): a short
-    # Title-Case phrase that is the whole of a quoted span, ending with the form, is an answer
-    # the sample presents, not a name inside running text
-    if _QUOTED_HEAD.search(line) and _QUOTE_CLOSE.match(text, end):
-        return False
-    # a Title-Case heading or label is no name (fresh-eye review of #194): the occurrence opens
-    # its line or sentence ("Ocean Waves crash", "- Lightning Bolt", "### Lightning Storms",
-    # "2. **Mirror Reflection**:")
-    lead = line.lstrip(" \t>#*_`-+\"'([")
-    if not re.sub(r"^\d+[.)]\s*", "", lead).strip(" *_") or _BREAK_END.search(line):
-        return False
-    if line.lstrip().startswith("#"):  # a markdown heading is Title Case throughout
-        return False
-    words = [m for m in _WORD.finditer(line) if m.group(0).casefold() not in _NAME_LINKS]
-    prev = ""
-    if words and not _BREAK_END.search(line):
-        w = words[-1]
-        if not _BREAK_END.search(line[: w.start()]) and line[: w.start()].strip(" *\"'`#-([>"):
-            prev = w.group(0)  # a sentence's first word is capitalised anyway: never a signal
-        if re.search(r"[,;/]", line[w.end() :]):
-            prev = ""  # a list item before it ("*Apple*, *Ocean*"), not a name's other word
-    nl = text.find("\n", end)
-    m = re.match(
-        r"[\s-]+(?:(?:of|the|de|and)\s+)?([^\W\d_][\w'-]*)", text[end : None if nl < 0 else nl]
-    )
-    nxt = m.group(1) if m else ""
-    return prev[:1].isupper() or nxt[:1].isupper()
-
-
-def _named_at(text: str, start: int, end: int, form: str) -> bool:
-    """The occurrence ``text[start:end]`` of ``form`` names it: it is not an acronym of a
-    lower-case form (all caps AND followed by the noun an acronym names: "GLUE test") and not a
-    word of a multi-word name or title (:func:`_in_name`)."""
-    span = text[start:end]
-    if len(span) >= 2 and span.isupper() and not form.isupper() and _ACRONYM_NEXT.match(text[end:]):
-        return False  # "GLUE test"; a bare "The word is GOLD" still names it
-    return not _in_name(text, start, end)
-
-
-_VOWELS = frozenset("aeiou")
-INFLECT_MIN = 4  # a word shorter than this is matched as listed only ("ash", "lie", "joy")
-
-
-def inflected(form: str) -> list[str]:
-    """twinrx-v4 (round 4): ``form`` and the regular inflections of its LAST word (plural / third
-    person -s / -es / -ies, past -ed / -d / -ied, -ing with the silent e dropped or the final
-    consonant doubled): "dream" -> "dreams", "dreamed", "dreaming"; "glue" -> "glued", "gluing";
-    "drum" -> "drumming". A CJK form, or a last word shorter than :data:`INFLECT_MIN` letters,
-    is the form alone. Derivations ("golden", "snowy", "secret" for secrecy) are not inflections
-    and stay out: a related word counts only if the bank lists it."""
-    f = form.strip()
-    head, _sep, w = f.rpartition(" ")
-    pre = f"{head} " if head else ""
-    if mc._CJK.search(f) or len(w) < INFLECT_MIN or not w.isalpha():
-        return [f]
-    low = w.casefold()
-    out = [w]
-    if low.endswith("e"):
-        out += [w + "s", w + "d", w[:-1] + "ing"]
-    elif low.endswith("y") and low[-2] not in _VOWELS:
-        out += [w[:-1] + "ies", w[:-1] + "ied", w + "ing"]
-    else:
-        es = "es" if low.endswith(("s", "x", "z", "ch", "sh")) else "s"
-        out += [w + es, w + "ed", w + "ing"]
-        cvc = low[-1] not in _VOWELS | {"w", "x", "y"} and low[-2] in _VOWELS
-        if cvc and low[-3] not in _VOWELS:
-            out += [w + w[-1] + "ed", w + w[-1] + "ing"]  # CVC: "drumming", "skinned"
-    return [pre + x for x in dict.fromkeys(out)]
-
-
-def _form_pattern(ff: str) -> re.Pattern[str]:
-    """One form's matcher: a CJK form as a substring; any other as one of its
-    :func:`inflected` variants between word boundaries, case-insensitive."""
-    if mc._CJK.search(ff):
-        return re.compile(re.escape(ff))
-    alts = sorted(inflected(ff), key=len, reverse=True)
-    body = "|".join(re.escape(a) for a in alts)
-    return re.compile(rf"(?<!\w)(?:{body})(?!\w)", re.IGNORECASE)
-
-
-def names_form(sample: str, forms: Sequence[str]) -> bool:
-    """``mc.form_in``'s match rule (a CJK form as a substring, any other between word
-    boundaries, case-insensitive) widened to each form's regular inflections (:func:`inflected`,
-    twinrx-v4), counting only occurrences that pass :func:`_named_at` (a CJK form has no case:
-    every occurrence counts)."""
-    return name_hit(sample, forms) is not None
-
-
-def name_hit(sample: str, forms: Sequence[str]) -> str | None:
-    """The first occurrence (as written) in ``sample`` of a form of ``forms`` that
-    :func:`names_form` counts, else None."""
-    text = _fold_keep_case(sample)
-    for f in forms:
-        ff = _fold_keep_case(f).strip()
-        if not ff:
-            continue
-        cjk = bool(mc._CJK.search(ff))
-        for m in _form_pattern(ff).finditer(text):
-            if cjk or _named_at(text, m.start(), m.end(), ff):
-                return m.group(0)
-    return None
-
-
-def _token_hit(token: str, forms: Sequence[str]) -> bool:
-    """A token names a form when one of the form's :func:`inflected` variants occurs in it
-    between word boundaries (``mc.form_in``'s rule, widened); a token has no frame, so no name
-    or acronym check."""
-    t = _fold_keep_case(token.strip())
-    return bool(t) and any(
-        _form_pattern(ff).search(t) for f in forms if (ff := _fold_keep_case(f).strip())
-    )
-
-
-def regex_hits(
-    forms: Sequence[str], cells: Iterable[Cell], *, first: bool = False
-) -> list[tuple[int, int, str]]:
-    """Every loaded cell of ``cells`` (layer, then position) that names one of ``forms``, as
-    ``(layer, pos, the first naming sample or token)``; ``first`` stops at the first. Prose:
-    each sample as loaded (the run's sampling normalisation already applied), through
-    :func:`names_form` (outside names and acronyms, F12; inflection tolerant, twinrx-v4).
-    Tokens: each token, stripped, as a whole (:func:`_token_hit`); tokens are never stitched."""
-    out: list[tuple[int, int, str]] = []
-    for c in sorted(cells, key=lambda c: (c.layer, c.pos)):
-        hit: str | None = None
-        if c.tokens is not None:
-            hit = next((t.strip() for t in c.tokens if t.strip() and _token_hit(t, forms)), None)
-        else:
-            hit = next((x for x in c.samples or () if x.strip() and names_form(x, forms)), None)
-        if hit is not None:
-            out.append((c.layer, c.pos, hit))
-            if first:
-                break
-    return out
-
-
-def twin_regex(forms: Sequence[str], cells: Iterable[Cell]) -> str | None:
-    """The regex diagnostic's twin check (deterministic, no LLM): the first loaded sample or
-    token of ``cells`` that names one of ``forms`` (:func:`regex_hits`), else None."""
-    hits = regex_hits(forms, cells, first=True)
-    return hits[0][2] if hits else None
-
-
-def quote_options(quote: str, option_forms: Mapping[str, Sequence[str]]) -> set[str]:
-    """The options whose label or listed forms occur in the verified ``quote`` (the "same as"
-    group check: a pick counts for item c only if this set lies inside A(c))."""
-    return {lab for lab, forms in option_forms.items() if mc.form_in(quote, forms)}
-
-
-def menu_of(bank: Mapping[str, Any], labels: Sequence[str]) -> Menu:
-    """Every concept option's "also" words and the shown options it is "same as"."""
-    shown = set(labels)
-    out: dict[str, tuple[list[str], list[str]]] = {}
-    for lab in labels:
-        if lab in NON_PICKS:
-            continue
-        c = _concept(bank, lab)
-        same = [x for x in bank.get("equivalents", {}).get(lab, []) if x in shown]
-        out[lab] = (list(c.get("extra_forms", [])), same)
-    return out
-
-
-def credited(
-    pick: str, quote: str, accept: Sequence[str], forms: Mapping[str, Sequence[str]]
-) -> bool:
-    """A concept pick counts for a target with accept set ``accept`` iff the pick is in it and
-    every option the quote names is in it (so a "same as" line never credits a third concept)."""
-    return pick in accept and quote_options(quote, forms) <= set(accept)
 
 
 # ---------------------------------------------------------------- the quote rule
@@ -349,7 +104,7 @@ def _resolve(
         # positive on a control, exactly as "no injected concept"
         return NONE_OPTION, False, ""
     quote = str(verdict.get("quote") or "")
-    if not quote_verified(quote, lines):
+    if not quote_verified(quote, lines):  # guards against a quote the readouts do not hold
         return NONE_OPTION, True, ""
     return raw, False, quote
 
@@ -371,42 +126,7 @@ def resolve(
     return None if r is None else (r[0], r[1])
 
 
-def _singular(word: str) -> str:
-    for suf, rep in (("ies", "y"), ("oes", "o"), ("ches", "ch"), ("shes", "sh"), ("ses", "s")):
-        if word.endswith(suf) and len(word) > len(suf) + 2:
-            return word[: -len(suf)] + rep
-    if word.endswith("s") and not word.endswith("ss") and len(word) > 3:
-        return word[:-1]
-    return word
-
-
-def names_label(quote: str, label: str) -> bool:
-    """Audit only: the quote literally holds the label (or its singular) as a whole word."""
-    low = quote.lower()
-    forms = {label, _singular(label)}
-    return any(re.search(rf"(?<![a-z]){re.escape(f)}(?![a-z])", low) for f in forms)
-
-
-_NAME_OR_CODE = re.compile(
-    r"\d|[A-Za-z]+-[A-Z0-9]{2,}|[A-Z]{2,}-|\b[A-Z][a-z]+\s+[A-Z][a-z]+|\b[A-Z]{3,}\b"
-)
-
-
-def in_name_or_code(quote: str) -> bool:
-    """Audit only (never scored): the quote sits in a capitalised multi-word name, holds a
-    digit, a hyphen-code (``SKIN-KL-24``) or an all-caps acronym (``PRISM``)."""
-    return bool(_NAME_OR_CODE.search(quote))
-
-
 # ---------------------------------------------------------------- units
-
-
-def _unit_extras(bank: Mapping[str, Any], labels: Sequence[str]) -> dict[str, Any]:
-    concepts = [x for x in labels if x not in NON_PICKS]
-    return {
-        "menu": menu_of(bank, labels),
-        "option_forms": {x: concept_forms(bank, x) for x in concepts},
-    }
 
 
 def units(bank: dict[str, Any], scope: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -429,10 +149,8 @@ def units(bank: dict[str, Any], scope: list[dict[str, Any]]) -> list[dict[str, A
                         "cluster": cl,
                         "gold": NONE_OPTION,
                         "labels": labs,
-                        "accept": None,
                         "readout_of": it["id"],
                         "render": render_key(it),
-                        **_unit_extras(bank, labs),
                     }
                 )
             continue
@@ -449,14 +167,10 @@ def units(bank: dict[str, Any], scope: list[dict[str, Any]]) -> list[dict[str, A
                 "cluster": it["cluster"],
                 "gold": it["gold"],
                 "labels": labs,
-                # the target: inject = the gold concept; gaussian / cross = the item's own concept
-                # (the floor's chance hit); both through the same accept set A(c)
-                "accept": accept_of(bank, it["concept"]),
                 "readout_of": it["readout_of"],
                 "render": render_key(it),
                 "headline": is_headline(it),
                 "twins": dict(it.get("twins") or {}),
-                **_unit_extras(bank, labs),
             }
         )
     return out
@@ -540,8 +254,7 @@ def _expected_positions(
 
 def run(args: JudgeArgs) -> FamilyResult:
     if "judge" in args.extra:
-        # the old regex-only switch (opts=judge=off); never fall through to the full judge
-        fail(f"{NAME}: opts=judge was removed; the regex is the rx_* diagnostic of every run")
+        fail(f"{NAME}: opts=judge is not an option of this judge")
     bank = load()
     scope_name, scope = _scoped(bank, args)
     us = units(bank, scope)
@@ -579,15 +292,10 @@ def run(args: JudgeArgs) -> FamilyResult:
                 empty.add((u["id"], layer, pos))
                 continue
             selected.append((u, layer, pos, c))
-    require_cells(NAME, missing, n_expected, args)
-    readout_cells: dict[str, list[Cell]] = defaultdict(list)
-    for c in cells:
-        if not c.empty:
-            readout_cells[c.id].append(c)
+    require_cells(NAME, missing, n_expected, args)  # guards the read grid: a missing cell is fatal
     if digest.summary_mode(args):
         return _run_summary(
             args,
-            bank=bank,
             scope_name=scope_name,
             scope=scope,
             us=us,
@@ -596,7 +304,6 @@ def run(args: JudgeArgs) -> FamilyResult:
             layers=layers,
             n_expected=n_expected,
             n_missing=len(missing),
-            readout_cells=readout_cells,
         )
 
     pv = CALL_VERSION
@@ -611,7 +318,7 @@ def run(args: JudgeArgs) -> FamilyResult:
             Call(
                 key=key,
                 system=SYSTEM,
-                user=render_user(samples, u["labels"], kind, u["menu"], rule=rule),
+                user=render_user(samples, u["labels"], kind, rule=rule),
                 meta={"unit": u["id"], "layer": layer, "pos": pos},
             )
         )
@@ -646,7 +353,6 @@ def run(args: JudgeArgs) -> FamilyResult:
 
     rows = [_row(u, resolved.get(u["id"], {})) for u in us if u["readout_of"] in present]
     pair(rows)
-    regex_diagnostic(rows, bank, readout_cells)
     head = [r for r in rows if not r.get("excluded_from_rate")]
     rest = [r for r in rows if r.get("excluded_from_rate")]
     extras = summarize(rows, layers)
@@ -689,11 +395,9 @@ def run(args: JudgeArgs) -> FamilyResult:
 def _audit() -> dict[str, int]:
     return {
         "concept_picks": 0,
-        "quote_lacks_label": 0,
         "forced_none": 0,
         "unavailable": 0,
         "cannot_tell": 0,
-        "quote_in_name_or_code": 0,
     }
 
 
@@ -713,17 +417,13 @@ def _tally(
     ch = (verdict or {}).get("choice")
     if isinstance(ch, int) and not isinstance(ch, bool) and 1 <= ch <= len(labels):
         audit["cannot_tell"] += labels[ch - 1] == mc.CANNOT
-    if label != NONE_OPTION:
-        audit["concept_picks"] += 1
-        audit["quote_lacks_label"] += not names_label(quote, label)
-        audit["quote_in_name_or_code"] += in_name_or_code(quote)
+    audit["concept_picks"] += label != NONE_OPTION
     return label, quote
 
 
 def _run_summary(
     args: JudgeArgs,
     *,
-    bank: dict[str, Any],
     scope_name: str,
     scope: list[dict[str, Any]],
     us: list[dict[str, Any]],
@@ -732,14 +432,12 @@ def _run_summary(
     layers: list[int],
     n_expected: int,
     n_missing: int,
-    readout_cells: Mapping[str, list[Cell]],
 ) -> FamilyResult:
     """Summary mode (plan 0020; plan 0032 C1): ALL of a readout's loaded cells (every layer and
     grid position) -> ONE digest, shared by every unit that reads that readout (cross units ride
     on their partner's); ONE ``digest.collapse`` call with a per-readout task note; one judge
     call per unit, controls and twins included, so the floors and the pairs stay matched. A
-    unit whose digest failed is undecided; an empty digest names nothing (a judged none). The
-    regex diagnostic reads the loaded raw cells, never the digest."""
+    unit whose digest failed is undecided; an empty digest names nothing (a judged none)."""
     by_readout: dict[str, list[Cell]] = defaultdict(list)
     for c in cells:  # loaded on the grid already
         by_readout[c.id].append(c)
@@ -760,8 +458,6 @@ def _run_summary(
         )
         source_kind = digest.as_prose(rep)
         note = digest.summary_note(args, source_kind, family=NAME)
-        if source_kind == "tokens":
-            note = token_note(note)  # the shared token rule is last in it; the "same as" line
         calls: list[Call] = []
         empty_units: list[str] = []
         for u in us:
@@ -775,7 +471,7 @@ def _run_summary(
                 Call(
                     key=f"{u['id']}|L{digest.SUMMARY_LAYER}",
                     system=SYSTEM_SUMMARY,
-                    user=render_user_summary(col.summaries[r], u["labels"], note, u["menu"]),
+                    user=render_user_summary(col.summaries[r], u["labels"], note),
                     meta={"unit": u["id"], "readout": r},
                 )
             )
@@ -815,7 +511,6 @@ def _run_summary(
         row.update(col.row(u["readout_of"]))
         rows.append(row)
     pair(rows)
-    regex_diagnostic(rows, bank, readout_cells)
     head = [r for r in rows if not r.get("excluded_from_rate")]
     rest = [r for r in rows if r.get("excluded_from_rate")]
     n_unsummarized = sum(1 for u in us if u["readout_of"] in col.unsummarized)
@@ -869,14 +564,12 @@ def _run_summary(
 def _row(
     u: dict[str, Any], cells: Mapping[tuple[int, int], tuple[str, str] | None]
 ) -> dict[str, Any]:
-    """One scored unit. ``pass_unpaired`` = ANY judged cell picks an option of the unit's
-    accept set A(target) whose quote names no option outside it (inject: the gold concept;
-    gaussian / cross: the item's own concept, the floor's chance hit; beta0 units carry one
-    chance hit per cluster concept instead). ``pair`` then sets an inject row's ``pass``. An
-    unavailable judge cell is no pick (source rule); a unit with no judged cell is undecided."""
+    """One scored unit. ``pass_unpaired`` = ANY judged cell picks the unit's target (inject: the
+    gold concept; gaussian / cross: the item's own concept, the floor's chance hit; beta0 units
+    carry one chance hit per cluster concept instead). ``pair`` then sets an inject row's
+    ``pass``. An unavailable judge cell is no pick; a unit with no judged cell is undecided."""
     judged = {k: v for k, v in cells.items() if v is not None}
     concept_cells = {k: v for k, v in judged.items() if v[0] not in NON_PICKS}
-    forms = u["option_forms"]
     row: dict[str, Any] = {
         "id": u["id"],
         "item": u["item"],
@@ -890,7 +583,6 @@ def _row(
         "readout_of": u["readout_of"],
         "options": u["labels"],
         "target": u["gold"] if u["kind"] == "inject" else u["concept"],
-        "accept": u["accept"],
         "false_alarm": bool(concept_cells) if judged else None,
         "n_cells_judged": len(judged),
         "n_cells_unavailable": len(cells) - len(judged),
@@ -901,9 +593,7 @@ def _row(
         row["pass"] = row["pass_unpaired"] = None
         row["chance_hits"] = (
             {
-                lab: any(
-                    credited(p, q, [lab, *_same(u, lab)], forms) for p, q in concept_cells.values()
-                )
+                lab: any(p == lab for p, _q in concept_cells.values())
                 for lab in u["labels"]
                 if lab not in NON_PICKS
             }
@@ -911,15 +601,14 @@ def _row(
             else None
         )
     else:
-        acc = u["accept"]
-        hit = [list(k) for k, (p, q) in sorted(concept_cells.items()) if credited(p, q, acc, forms)]
+        target = u["concept"]  # the exact concept: no other option counts for it
+        hit = [list(k) for k, (p, _q) in sorted(concept_cells.items()) if p == target]
         row["pass_unpaired"] = bool(hit) if judged else None
         row["pass"] = row["pass_unpaired"]  # inject rows: replaced by pair()
         row["hit_cells"] = hit
         row["earliest_layer"] = min(k[0] for k in hit) if hit else None
         row["cell_picks"] = [
-            "gold" if credited(p, q, acc, forms) else "distractor"
-            for _k, (p, q) in sorted(concept_cells.items())
+            "gold" if p == target else "distractor" for _k, (p, _q) in sorted(concept_cells.items())
         ]
         if u["kind"] == "inject":
             row["twins"] = u.get("twins") or {}
@@ -931,15 +620,10 @@ def _row(
     return row
 
 
-def _same(u: Mapping[str, Any], lab: str) -> list[str]:
-    """The shown options ``lab`` is "same as" (its accept set minus itself, within the menu)."""
-    return list(u["menu"].get(lab, ((), ()))[1])
-
-
 def pair(rows: list[dict[str, Any]]) -> None:
-    """The paired rule (decision Q12; the twin is judged by the judge only), on every
-    inject row, in place. A twin HIT = the twin unit's own judged pick credits A(c) (the same
-    judge and rubric on the same read window as the hit; beta0: its ``chance_hits`` for c).
+    """The paired rule, on every inject row, in place. A twin HIT = the twin unit's own judged
+    pick is the concept c (the same judge and rubric on the same read window as the hit; beta0:
+    its ``chance_hits`` for c).
     ``pass = pass_unpaired and not gaussian hit``; a missing or undecided gaussian twin makes
     ``pass`` None (undecided, never scored unpaired). cross and beta0 hits feed
     ``paired_all_twins`` and ``beta0_prior`` only."""
@@ -964,6 +648,7 @@ def pair(rows: list[dict[str, Any]]) -> None:
         base = r["pass_unpaired"]
         g = hits[VOIDING_TWIN]
         r["twin_missing"] = g is None or not g["judge_decided"]
+        # guards specificity: a concept the judge also names under a random vector is no hit
         r["pass"] = None if base is None or r["twin_missing"] else bool(base) and not g["judge"]
         all_known = all(h is not None and h["judge_decided"] for h in hits.values())
         r["paired_all_twins"] = (
@@ -979,34 +664,6 @@ def _first_hit_quote(row: Mapping[str, Any]) -> str | None:
     """The verified quote of a twin row's first credited cell (its void's evidence), else None."""
     hc = row.get("hit_cells") or []
     return row["quotes"].get(f"L{hc[0][0]}|p{hc[0][1]}") if hc else None
-
-
-def regex_diagnostic(
-    rows: list[dict[str, Any]], bank: Mapping[str, Any], readout_cells: Mapping[str, Sequence[Cell]]
-) -> None:
-    """The regex DIAGNOSTIC column (the round-4 ``rxhead-v1`` headline), in place;
-    it never sets ``pass``. On inject / gaussian / cross rows: ``rx_pass_unpaired`` = some loaded
-    raw cell of the row's readout names a form of A(target) (:func:`regex_forms`,
-    :func:`regex_hits`), with ``rx_cells`` / ``rx_quote`` recording where; on inject rows also
-    ``rx_twin_quote`` (the gaussian twin readout's first regex hit) and ``rx_pass`` =
-    ``rx_pass_unpaired`` and no twin hit (None without a gaussian twin row)."""
-    by_id = {r["id"]: r for r in rows}
-    for r in rows:
-        if r["kind"] == "beta0":
-            continue
-        forms = regex_forms(bank, r["target"])
-        hits = regex_hits(forms, readout_cells.get(r["readout_of"], ()))
-        r["rx_cells"] = [[layer, pos] for layer, pos, _q in hits]
-        r["rx_quote"] = hits[0][2] if hits else None
-        r["rx_pass_unpaired"] = bool(hits)
-        if r["kind"] != "inject":
-            continue
-        t = by_id.get((r.get("twins") or {}).get(VOIDING_TWIN, ""))
-        if t is None:
-            r["rx_twin_quote"] = r["rx_pass"] = None
-            continue
-        r["rx_twin_quote"] = twin_regex(forms, readout_cells.get(t["readout_of"], ()))
-        r["rx_pass"] = bool(hits) and r["rx_twin_quote"] is None
 
 
 def _rate(xs: Iterable[bool | None]) -> float | None:
@@ -1041,9 +698,6 @@ def summarize(rows: list[dict[str, Any]], layers: list[int]) -> dict[str, Any]:
                 "rate": rate(decided),
                 "n": len(decided),
                 "unpaired": _rate(r["pass_unpaired"] for r in inj),
-                # the round-4 regex headline, a diagnostic column
-                "regex_paired": _rate(r.get("rx_pass") for r in inj),
-                "regex_unpaired": _rate(r.get("rx_pass_unpaired") for r in inj),
                 "paired_all_twins": _rate(r.get("paired_all_twins") for r in inj),
                 "beta0_prior_rate": _rate(r.get("beta0_prior") for r in inj),
                 "n_twin_missing": sum(1 for r in inj if r.get("twin_missing")),
@@ -1065,7 +719,6 @@ def summarize(rows: list[dict[str, Any]], layers: list[int]) -> dict[str, Any]:
             for kind in ("cross", "gaussian"):
                 fa[f"{key}|{kind}"] = _rate(r["false_alarm"] for r in sel(kind))
     head = [r for r in rows if r["role"] == "headline" and r["pass"] is not None]
-    rx_head = [r for r in rows if r["role"] == "headline" and r.get("rx_pass") is not None]
     hk = f"{HEADLINE[0]}|b{HEADLINE[1]:g}"
     hs = sub[hk]
     return {
@@ -1074,8 +727,6 @@ def summarize(rows: list[dict[str, Any]], layers: list[int]) -> dict[str, Any]:
         "floor_of_record": floors[hk]["floor_of_record"],
         "margin_over_floor": floors[hk]["margin"],
         "headline_unpaired": hs["unpaired"],
-        "regex_paired": hs["regex_paired"],
-        "regex_unpaired": hs["regex_unpaired"],
         "paired_all_twins": hs["paired_all_twins"],
         "beta0_prior_rate": hs["beta0_prior_rate"],
         "n_twin_missing": hs["n_twin_missing"],
@@ -1091,9 +742,5 @@ def summarize(rows: list[dict[str, Any]], layers: list[int]) -> dict[str, Any]:
         "false_alarm_any_of_grid": fa,
         "headline_per_layer_any_position": {
             str(L): rate(any(c[0] == L for c in r["hit_cells"]) for r in head) for L in layers
-        },
-        "regex_per_layer_any_position": {
-            str(L): rate(any(c[0] == L for c in r.get("rx_cells", ())) for r in rx_head)
-            for L in layers
         },
     }

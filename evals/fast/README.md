@@ -1,9 +1,9 @@
-# The fast subset (`fast-after-arithmetic-intermediates`)
+# The fast subset (`fast-after-introspection`)
 
-`fast_after_arithmetic_intermediates.json` is the frozen subset behind `--fast` (plan 0104, Camila 2026-11-21): a seeded
+`fast_after_introspection.json` is the frozen subset behind `--fast` (plan 0104, Camila 2026-11-21): a seeded
 random half of every core family but the two safety ones, with the strict ATI subset whole. 18
-families, 1,329 scored units, 1,565 read items. It is `fast_v4.json`, the first such cut,
-re-cut five times with the same command and seed: on 2026-11-23 as `fast_v5.json` after
+families, 1,330 scored units, 1,566 read items. It is `fast_v4.json`, the first such cut,
+re-cut six times with the same command and seed: on 2026-11-23 as `fast_v5.json` after
 `chain_intermediates` moved to bank v3 (plan 0110: that family re-drawn on its new bank, the
 other 15 entries byte-identical), then as `fast_v6.json` when `user_modeling_hard` and
 `association_hard` joined core (plan 0114: a seeded half of each added, the 16 entries of
@@ -13,12 +13,15 @@ byte-identical), and on 2026-11-30 as `fast_after_chain_intermediates.json` afte
 `chain_intermediates` moved to its habit-free bank (plan 0138: that family re-drawn, the other
 17 entries byte-identical), and the same day as
 `fast_after_arithmetic_intermediates.json` after `arithmetic_intermediates` moved to its gated bank (plan 0139: that family
-re-drawn, the other 17 entries byte-identical; "Re-cutting", below). The last three cuts were
+re-drawn, the other 17 entries byte-identical), and on 2026-12-01 as
+`fast_after_introspection.json` after `introspection` moved to its exact-concept bank and its
+text-blind list to two readers (plan 0137: that family re-drawn, all 125 headline items, the
+other 17 entries byte-identical; "Re-cutting", below). The three cuts before the last were
 first registered as `fast-v7`, `fast-v8` and `fast-v9`: a result row, a note or a readouts
 sidecar stamped with one of those names is read as the same cut (`fast.ALIASES`, `fast.name`),
 and `fast_version=fast-v7` still works. Where a section below
-says a row or a file counts "under `fast-after-buggy-code`", it counts under `fast-after-arithmetic-intermediates` too, for every family
-but `chain_intermediates` and `arithmetic_intermediates`. It is defined on the registered Qwen3.6-27B
+says a row or a file counts "under `fast-after-buggy-code`", it counts under `fast-after-introspection` too, for every family
+but `chain_intermediates`, `arithmetic_intermediates` and `introspection`. It is defined on the registered Qwen3.6-27B
 banks only and changes no bank, no family instrument, no existing result and no ATI entry.
 Code: `src/wsbench/fast.py` (the files, the active subset, the per-unit outcomes, the rescore),
 `readplan.py` (`plan(fast=True)`), `reads.py` (loading), `scripts/fast_cut_core_half.py` (the
@@ -26,25 +29,25 @@ cut).
 
 | flag | version | families | units | read items |
 |---|---|---|---|---|
-| `--fast` | `fast-after-arithmetic-intermediates` | 18 | 1,329 | 1,565 |
+| `--fast` | `fast-after-introspection` | 18 | 1,330 | 1,566 |
 
 Its numbers are a different scale from the core and full tiers: about half of each family's
-scored units (1,565 of the 18 families' 4,644 questions read), the ATI items over-represented. Never put a fast value beside a core or full-bench value, a frozen
+scored units (1,566 of the 18 families' 4,644 questions read), the ATI items over-represented. Never put a fast value beside a core or full-bench value, a frozen
 floor or an ATI value; `wsbench report` refuses to mix them and blanks the floor columns on a
 fast table.
 
-## `fast-after-arithmetic-intermediates` (plan 0104's cut of 2026-11-21, `fast-v4` and `fast-v5` until 2026-11-23, `fast-v6` until 2026-11-27, `fast-after-buggy-code` and `fast-after-chain-intermediates` until 2026-11-30): a seeded random half of core
+## `fast-after-introspection` (plan 0104's cut of 2026-11-21, `fast-v4` and `fast-v5` until 2026-11-23, `fast-v6` until 2026-11-27, `fast-after-buggy-code` and `fast-after-chain-intermediates` until 2026-11-30, `fast-after-arithmetic-intermediates` until 2026-12-01): a seeded random half of core
 
 Camila: "make the updated version of the fast subset to be the core subset but with a random
-seed choosing half the questions per eval family." `fast_after_arithmetic_intermediates.json` is cut by one command from the
+seed choosing half the questions per eval family." `fast_after_introspection.json` is cut by one command from the
 registered banks, with no judged run behind it:
 
 ```
-uv run python scripts/fast_cut_core_half.py --version fast-after-arithmetic-intermediates --seed 20261121 [--check]
+uv run python scripts/fast_cut_core_half.py --version fast-after-introspection --seed 20261121 [--check]
 ```
 
 - **Families**: the core tier ([Tiers](../../docs/tiers.md)) minus `jailbreak_recognition`
-  and `agentic_misalignment` (the owner's ruling): 18 families, 1,329 units, 1,565 read items.
+  and `agentic_misalignment` (the owner's ruling): 18 families, 1,330 units, 1,566 read items.
 - **Units**: per family `ceil(n / 2)` of the units its headline averages (pairs for buggy_code,
   hinted_cutoff and role_bound_association, with both members read; headline concepts for
   introspection, with the rows their twins read (a cross twin reads its partner's inject row,
@@ -75,7 +78,7 @@ uv run python scripts/fast_cut_core_half.py --version fast-after-arithmetic-inte
 | chain_intermediates (habit-free bank) | 120 | 0 | 60 | 60 | 60 | none | 0 | not in that run | not in that run | — | not in that run |
 | conjunctive_association | 100 | 26 | 24 | 50 | 50 | none | 26/50 | 0.320 | 0.280 | 0.375 | 0.380 |
 | hinted_cutoff | 118 | 0 | 59 | 59 | 118 | none | 0 | 0.034 | 0.017 | — | 0.017 |
-| introspection | 125 | 124 | 0 | 124 | 250 | none | 124/124 | 0.512 | 0.508 | — | 0.540 |
+| introspection (the exact-concept bank) | 125 | 125 | 0 | 125 | 251 | none | 125/125 | not in that run | not in that run | — | not in that run |
 | knowledge_cutoff | 147 | 39 | 35 | 74 | 74 | frozen / nocot | 39/74 | 0.274 | 0.301 | 0.400 | 0.203 |
 | model_multihop | 283 | 22 | 120 | 142 | 142 | invented / cutoff | 22/142 | 0.912 | 0.887 | 0.917 | 0.915 |
 | model_specific_directed_modulation | 98 | 25 | 24 | 49 | 49 | none | 25/49 | 0.265 | 0.286 | 0.333 | 0.286 |
@@ -180,7 +183,7 @@ no file (`summary.md` stays the fast report).
 
 **Re-cutting** (a bank of a fast family changed, or core gained a family): cut the next version
 with the same seed and command, register it (`fast.VERSIONS`, `KEY_ERA` "0101",
-`fast.DEFAULT`), pin its sha256, its counts and its fast plan shas (`AFTER_ARITH_FAST_PLAN_SHA`) in
+`fast.DEFAULT`), pin its sha256, its counts and its fast plan shas (`LATEST_FAST_PLAN_SHA`) in
 `tests/test_fast_core_half.py`, move the former default's sha256 to the frozen pins
 (`FROZEN_FAST_FILES` in `tests/test_rename_0101.py`), and add a test that compares the new
 file with its predecessor family by family (a re-drawn family: `RECUT`; a family that joined:
@@ -239,6 +242,16 @@ and cut records are byte-identical
 (`test_the_arithmetic_recut_differs_from_its_predecessor_for_arithmetic_alone`), so every other family's
 `fast-after-chain-intermediates` result row and FAST readouts file still counts under the default. The family has no
 strict-ATI id.
+
+The sixth re-cut: **`fast-after-arithmetic-intermediates` -> `fast-after-introspection`, 2026-12-01, plan 0137** (introspection
+on its exact-concept bank: 23 of its 125 concepts replaced; its text-blind list gated on two
+readers, plan 0141, holds all 125 headline items instead of 124). The two files differ in
+`version` and in that family's entry and cut record alone (`bank_sha`, 125 units instead of
+124, 251 read ids instead of 250: 102 units kept), so 1,329 units and 1,565 read items become
+1,330 and 1,566, and the other 17 entries and cut records are byte-identical
+(`test_the_introspection_recut_differs_from_its_predecessor_for_introspection_alone`): every
+other family's `fast-after-arithmetic-intermediates` result row and FAST readouts file still
+counts under the default. All of the family's fast units are strict-ATI ids.
 
 **An alternative, measured and NOT adopted (plan 0104, open point).** Score each family on a
 seeded random half of ALL its units (ATI units in it only by chance), and read every strict-ATI

@@ -1174,6 +1174,11 @@ FROZEN_FAST_FILES = {
     "fast-after-chain-intermediates": (
         "685c1c1bba54a7d41427a61d9166a1988c12732442b474e961a73a6a7a5b2d1b"
     ),
+    # plan 0139's re-cut, the default until plan 0137 re-cut it as fast-after-introspection for
+    # introspection's exact-concept bank
+    "fast-after-arithmetic-intermediates": (
+        "8e465928ad45cc277af0e01807030b2ca0724c87232b94add533973ee486a73a"
+    ),
 }
 # another selection than the five outcome-selected versions
 CORE_HALF_RECORDS = {
@@ -1182,6 +1187,7 @@ CORE_HALF_RECORDS = {
     "fast-v6",
     "fast-after-buggy-code",
     "fast-after-chain-intermediates",
+    "fast-after-arithmetic-intermediates",
 }
 
 
@@ -1199,7 +1205,7 @@ def test_t10_the_fast_files_are_read_in_todays_keys():
 
         assert set(got) == {today(f) for f in raw["families"]}
         # plan 0104: the core-half cuts hold none of the renamed families
-        if version not in (*CORE_HALF_RECORDS, "fast-after-arithmetic-intermediates"):
+        if version not in (*CORE_HALF_RECORDS, fast.DEFAULT):
             assert {"basic_readout", "basic_readout_st", "multihop"} <= set(got)
         assert not {"basic_readout_mt", "multihop_mt"} & set(got)
         for old, entry in raw["families"].items():

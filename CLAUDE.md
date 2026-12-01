@@ -1306,6 +1306,15 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `tests/test_rename_0101.py` the frozen fast-after-chain-intermediates file. Wherever this
   bullet says fast-after-chain-intermediates is the default, read
   `fast-after-arithmetic-intermediates`.
+  **Plan 0137 (2026-12-01): `fast.DEFAULT = "fast-after-introspection"`, the sixth re-cut**
+  (same command and seed, after introspection's exact-concept bank and its two-reader
+  text-blind list): `fast_after_introspection.json` differs from
+  `fast_after_arithmetic_intermediates.json` in `version` and in that family's entry alone
+  (125 units instead of 124, all text-blind; 102 kept), so every other family's earlier row
+  and FAST file stays valid. `tests/test_fast_core_half.py` names the default `LATEST`
+  (`LATEST_SHA256`, `LATEST_FAST_PLAN_SHA`, `RECUT_INTRO`); a later re-cut changes that block
+  and adds its predecessor. Wherever this bullet says another cut is the default, read
+  `fast-after-introspection`.
   **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
   Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
   note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is

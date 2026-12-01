@@ -150,7 +150,8 @@ def test_job_is_the_subjects_own(tok, bank, subject):
     seeds = [it["vector"]["seed"] for it in bank["items"] if it["kind"] == "gaussian"]
     assert job["gaussian_seeds"] == seeds
     paper = ii.paper_words(bank)
-    assert job["protocol"]["paper_words"] == paper and len(paper) == 50
+    # the bank holds 46 concepts whose source is the paper (items_v2.json held 50)
+    assert job["protocol"]["paper_words"] == paper and len(paper) == 46
     assert set(paper) <= set(job["gaussian_row"])
     # the vector render: lowercase word, the subject's template, read at the last token
     ids = job["concept_ids"]["trumpets"]
@@ -369,7 +370,7 @@ def test_measure_shapes_and_sweep(job, result):
     np.testing.assert_allclose(result["concept"][0], eng.E["trumpets"], rtol=1e-5)
     sw = result["sweep"]
     assert set(sw["betas"]) == {f"{b:g}" for b in ii.BETA_GRID}
-    assert len(sw["beta0"]["rr"]) == 50 and len(sw["beta0"]["top5"]) == 5
+    assert len(sw["beta0"]["rr"]) == 46 and len(sw["beta0"]["top5"]) == 5
     assert all(p < 0.5 for p in sw["beta0"]["p_yes"].values())  # no false alarm at beta 0
     hi = sw["betas"]["8"]
     assert np.median(list(hi["inject"].values())) == 1.0  # the own vector wins at a high dose
@@ -477,7 +478,9 @@ def test_build_bank_replaces_every_subject_field(tmp_path, subject, bank, job, r
         out["vectors"]["gaussian"]["sha256"]
         == hashlib.sha256(paths["gaussian"].read_bytes()).hexdigest()
     )
-    assert out["reference_27b"]["agam_reproduction"] == bank["agam_reproduction"]
+    # the 27B's own measurements move under reference_27b (the bank has no agam_reproduction)
+    assert out["reference_27b"]["vector_space_check"] == bank["vector_space_check"]
+    assert "agam_reproduction" not in bank and "agam_reproduction" not in out
     assert 0 <= out["vector_space_check"]["mean_neighbour_purity"] <= 1
     assert out["calibration"] == cal and out["vector_recipe"]["layer"] == 6
     # the registered bank object is untouched
@@ -525,7 +528,11 @@ def test_stages_end_to_end(adapted, tok, subject, job, monkeypatch):
     assert written["calibration"] == cal and len(written["items"]) == len(out["items"])
     entry = json.loads((adapted / m / "report.json").read_text())["families"]["introspection"]
     assert entry["status"] == "full" and entry["n_items"] == 2250 and entry["target"] == 2250
-    assert "freeze_notes" not in entry  # the fake's grids have >= 9 positions, coherence on
+    # the fake's grids have >= 9 positions and coherence is on: the only notes are calibrate's
+    # own (on the bank's 46 paper words the fake reaches no secondary dose below the headline)
+    notes = entry.get("freeze_notes", [])
+    assert notes == cal["notes"]
+    assert not any("positions" in n or "coherence" in n for n in notes)
 
 
 def test_go_after_no_go_rejoins_the_macro(adapted, tok, subject, job, monkeypatch):

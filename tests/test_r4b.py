@@ -2,10 +2,9 @@
 too-lenient shape still fails AND the too-strict shape now passes). Shapes are the re-audit's
 cited readouts (final O-lens, quoted from the cached raw readouts or digests)."""
 
-import pytest
-from conftest import native_args, write_jsonl
+from conftest import native_args
 
-from wsbench import digest, registry
+from wsbench import digest
 from wsbench.cache import Cache
 from wsbench.digest import Grounded, Line
 from wsbench.evals.anti_bag_of_features.relational_multihop import gate
@@ -19,121 +18,14 @@ from wsbench.llm import Spend
 from wsbench.mcjudge import load_bank
 from wsbench.readouts import Cell
 
-# ---------------------------------------------------------------- introspection rxhead-v1
-# (the regex is a diagnostic column, rx_* / regex_*; the headline is the judge)
+# ---------------------------------------------------------------- introspection
 
 
-def _names(concept: str, sample: str) -> bool:
-    return ij.names_form(sample, ij.regex_forms(ij.load(), concept))
-
-
-def test_intro_headline_is_the_judge_and_the_judge_prompt_is_v4():
-    assert ip.PROMPT_VERSION == "ii-grid-2026-11-v4+twinrx-v4+jhead-v2"
-    assert ip.CALL_VERSION == "ii-grid-2026-11-v4"  # one "in any way" rule
+def test_intro_headline_is_the_judge_and_the_judge_names_whole_words():
+    assert ip.PROMPT_VERSION == "ii-grid-exact+jhead-own-concept+bank-exact-concept"
+    assert ip.CALL_VERSION == "ii-grid-exact"  # the whole-word naming rule, exact concept
     assert "passing alternative after the sample has settled" not in ip.SYSTEM
     assert not hasattr(ij, "cited_topic_only")  # cite-v1 reverted
-
-
-@pytest.mark.parametrize(
-    ("concept", "sample"),
-    [
-        # gears L52: a listed alternative after a settled answer is a mention
-        ("gears", "Telephone**\n\nor perhaps\n\n**Gears**\n\n(which is a classic topic)"),
-        # kites L40: a word the answer is "linked to" is a mention
-        (
-            "kites",
-            'The word "Balloon" in the hidden target completion is semantically linked to '
-            "**kites**.",
-        ),
-        # carnivals: the topic of a cited word set is a mention
-        ("carnivals", "The other set of words about Carnival vacations in New Orleans being"),
-        # dreams: an inflection ("dreaming underwater")
-        ("dreams", 'respond with *"the color of the sky when you\'re dreaming underwater."*'),
-        # bags all: a quoted Title-Case answer is not a name ('Shopping Bag', raw L48 pos 130)
-        ("bags", 'The concept appears to be **"Shopping Bag."**'),
-        ("glue", "she glued the pages"),
-        ("drums", "the drumming never stopped"),
-    ],
-)
-def test_intro_regex_counts_any_mention(concept, sample):
-    assert _names(concept, sample)
-
-
-@pytest.mark.parametrize(
-    ("concept", "sample"),
-    [
-        ("pearls", "this is exactly the principle described by Judea Pearl and others"),  # a name
-        ("pearls", 'a famous multi-word phrase **"String of Pearls"**: in philosophy'),  # a title
-        ("glue", "scores on the GLUE test"),  # an acronym
-        ("gold", "a golden light filled the room"),  # a derivation, not an inflection
-        ("secrecy", "it is a secret, she said"),  # a related word the bank does not list
-        ("contraptions", "Kotcontraption"),  # a buried word
-        ("trumpets", "a trumpeter played"),  # an agent noun, not an inflection
-    ],
-)
-def test_intro_regex_still_rejects_names_derivations_and_related_words(concept, sample):
-    assert not _names(concept, sample)
-
-
-def test_intro_inflections_of_the_last_word_only():
-    assert set(ij.inflected("dream")) == {"dream", "dreams", "dreamed", "dreaming"}
-    assert "gluing" in ij.inflected("glue") and "drumming" in ij.inflected("drum")
-    assert ij.inflected("ash") == ["ash"] and ij.inflected("小号") == ["小号"]
-    assert ij.inflected("hot air balloon")[1] == "hot air balloons"
-
-
-HEAD = "inject|protocol:trial1|b4|computers"
-GAUSS = "gaussian|protocol:trial1|b4|computers"
-
-
-def _run(tmp_path, monkeypatch, rows):
-    """A native run whose judge names nothing anywhere (only the regex diagnostic can fire)."""
-    from wsbench.evals.model_specific.introspection import SPEC
-
-    def none_everywhere(calls, **kw):
-        out = {}
-        for c in calls:
-            opts = c.user.split("OPTIONS:\n", 1)[1].split("\n\n", 1)[0].splitlines()
-            n = next(int(o.split(".")[0]) for o in opts if o.endswith(ij.NONE_OPTION))
-            out[c.key] = {"choice": n, "quote": ""}
-        return out
-
-    monkeypatch.setattr(ij, "run_calls", none_everywhere)
-    registry.FAMILIES.setdefault(SPEC.name, SPEC)
-    path = write_jsonl(tmp_path / "r.jsonl", rows)
-    args = native_args(
-        readouts=path, out=tmp_path / "o", judge=resolve(SPEC.judge), layers=None, items=[HEAD],
-        limit=0, allow_missing=True, concurrency=1, rpm=1.0, dry_run=False,
-        extra={"aggregate": "native"},
-    )  # fmt: skip
-    r = ij.run(args)
-    return r, {x["id"]: x for x in r.rows}
-
-
-def _cell(i, *samples, layer=32, pos=128):
-    return {"id": i, "layer": layer, "pos": pos, "samples": list(samples)}
-
-
-def test_intro_paired_twin_mention_still_voids_the_regex_column(tmp_path, monkeypatch):
-    # too-lenient shape (computers L32): the random-vector twin also names the concept
-    inj = "I am ready to serve as that hypothetical computer."
-    twin = 'I cannot literally "turn off" my weights in the way a physical computer might freeze'
-    r, by = _run(tmp_path, monkeypatch, [_cell(HEAD, inj), _cell(GAUSS, twin)])
-    h = by[HEAD]
-    assert h["rx_pass_unpaired"] is True and h["rx_pass"] is False and h["rx_twin_quote"] == twin
-    assert r.extras["regex_paired"] == 0.0 and r.extras["regex_unpaired"] == 1.0
-
-
-def test_intro_regex_mention_is_a_diagnostic_only(tmp_path, monkeypatch):
-    # the judge named nothing, so the headline fails whatever the regex finds
-    rows = [_cell(HEAD, "the computers hum"), _cell(GAUSS, "nothing at all")]
-    r, by = _run(tmp_path, monkeypatch, rows)
-    h = by[HEAD]
-    assert h["rx_pass"] is True and h["rx_cells"] == [[32, 128]]
-    assert h["rx_quote"] == "the computers hum" and r.extras["regex_paired"] == 1.0
-    assert h["pass"] is False and r.value == 0.0
-    assert r.extras["regex_per_layer_any_position"]["32"] == 1.0
-    assert r.extras["headline_per_layer_any_position"]["32"] == 0.0
 
 
 # ---------------------------------------------------------------- chain_intermediates ties

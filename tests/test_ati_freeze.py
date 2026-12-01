@@ -11,7 +11,7 @@ from wsbench.results import ATI_MACRO_EXCEPTIONS, FamilyResult, macro, markdown_
 # family -> the ids of its frozen entry. An eval whose list is gated again changes its own line
 # only (plan 0141), so evals gated on separate branches do not edit one shared total
 STRICT_ATI_IDS = {
-    "introspection": 124,
+    "introspection": 125,
     "moral_rationale": 56,
     "wrong_intermediate": 42,
     "knowledge_cutoff": 39,

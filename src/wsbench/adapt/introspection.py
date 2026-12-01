@@ -882,7 +882,7 @@ def build_bank(
     paths: dict[str, Path],
     gaussian_shape: Sequence[int],
 ) -> dict[str, Any]:
-    """The adapted bank: the registered v2 bank with every subject-dependent field replaced."""
+    """The adapted bank: the registered bank with every subject-dependent field replaced."""
     s = get_subject(model)
     layer, d = int(job["inject_layer"]), int(concept.shape[1])
     dose = {HEAD_TIER: float(cal["headline_beta"]), SEC_TIER: float(cal["secondary_beta"])}

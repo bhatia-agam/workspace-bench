@@ -71,6 +71,14 @@
   "plan": "0135",
   "note": "one blind question per bank question (do the readouts show that the model does not know the answer itself; yes / no / cannot tell with a quote) replaces the six-flag judge; one ask, one code check (the quote is found in the readouts); metric rate_difference and the default 10 + 15 note-taker lines (the three rows listed in ROW_MOVES); stamp hc-2026-11-04b+bank-v2 -> hc-2026-11-30+bank-v2 (same bank and read plan)"
  },
+ "introspection": {
+  "prompt_version": "ii-grid-exact+jhead-own-concept+bank-exact-concept",
+  "bank_file": "items_exact_concept.json",
+  "bank_sha256": "9b93eb25b9319466adee19c5b473c2197a2798dcaa8bbfd3a27941baee7fa9a1",
+  "rows_sha256": "8aab406f97daf31b1babae36e88ed4a181d5f31d72a9613454262919f5f478a2",
+  "plan": "0137",
+  "note": "the exact-concept bank (items_exact_concept.json): one exact concept per question, control-gated concepts, a stricter judge text; the text-blind list on two readers; the fast subset re-cut as fast-after-introspection"
+ },
  "jlens_concept_pr": {
   "prompt_version": "jlens-pr-v3+fw-v2+sense-v1",
   "bank_file": "manifest.json",
