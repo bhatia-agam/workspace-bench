@@ -25,7 +25,7 @@ from wsbench.judge_config import JudgeConfig, resolve
 from wsbench.results import read_results
 
 REPO = Path(__file__).resolve().parents[1]
-BANK = REPO / "evals/computational/arithmetic_intermediates/items_v3.json"
+BANK = REPO / "evals/computational/arithmetic_intermediates/items_gated.json"
 EXAMPLE = REPO / "examples/readouts/arithmetic_intermediates.jsonl"
 KEPT = {
     "absval", "addmul", "floordiv", "fracadd", "fraccomp", "fracint",
@@ -56,7 +56,7 @@ def test_bank():
         assert not set(gold) & set(header["habit_numbers"]["numbers"])
         assert all(g == int(g) for g in gold)  # exact match is meaningful: integers only
         assert len(gold) == (2 if it["variant"] in ("fracint", "mulmid") else 1)
-        # bank v3: one model gate for every question, its numbers stored
+        # one model gate for every question, its numbers stored
         g = it["gate"]
         assert g["greedy_ok"] and g["sampled"] == 10 and g["sampled_correct"] >= 8
         assert g["wrote_intermediate"] is False
@@ -288,7 +288,7 @@ def test_scripted_native_run(tmp_path, monkeypatch):
     assert r.extras["top1"] == pytest.approx(1 / 3) and r.extras["luck"] is None
     assert r.counts["n_unjudged_cells"] == 1 and r.counts["n_missing_cells"] == 0
     assert set(r.extras["per_variant"]) <= KEPT and r.extras["per_role"]
-    assert PROMPT_VERSION == "arith-results-2026-11-28+no-habit+bank-v3"
+    assert PROMPT_VERSION == "arith-results-2026-11-28+no-habit+gated-bank"
     assert r.config["prompt_version"] == PROMPT_VERSION
     assert r.config["cells"] == "frozen"
 

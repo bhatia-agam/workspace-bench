@@ -6,10 +6,10 @@ bug the readouts describe (Stage B)? Printed verbatim in the family README."""
 from wsbench.digest import SUMMARY_NOTE, SUMMARY_NOTE_ABSTRACTIVE, SUMMARY_NOTE_TOKENS
 from wsbench.llm import schema_block
 
-# keys every judge call and, with the bank's version (judge.instrument), stamps the result
+# keys every judge call and, with the bank's tag (judge.instrument), stamps the result
 JUDGE_PROMPT_VERSION = "buggy-realbug-2026-11-27"
-BANK_STAMP = "+bank-v3"
-PROMPT_VERSION = JUDGE_PROMPT_VERSION + BANK_STAMP  # the registered instrument (bank v3)
+PAIRED_BANK = "paired"  # the `bank` tag of the registered bank's header
+PROMPT_VERSION = f"{JUDGE_PROMPT_VERSION}+{PAIRED_BANK}-bank"  # the registered instrument
 CLAIMS = ("bug", "correct", "none")
 
 INFER_SYSTEM = """\

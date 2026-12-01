@@ -114,9 +114,9 @@ def fast_plan_sha(family: str, declared: str | None = None) -> str:
     if declared is None:
         return plan_sha_rows(rows)
     fam = canonical(family)
-    if declared not in fast.VERSIONS or fam not in fast.subset(declared):
+    if fast.name(declared) not in fast.VERSIONS or fam not in fast.subset(declared):
         raise SystemExit(f"{fam}: not in fast subset {declared}")
-    if declared != fast.VERSION and not fast.same_reads(declared, fam):
+    if fast.name(declared) != fast.VERSION and not fast.same_reads(declared, fam):
         raise SystemExit(
             f"{fam}: fast subset {declared} reads other items or positions than {fast.VERSION}"
         )
@@ -470,7 +470,7 @@ def load(
     fast_file = fast_entry is not None and declared_fast is not None
     # plans 0094 / 0095: a compatible version's file is judged as it is (the identical entry for
     # this family in both subsets; its plan_sha is checked as that version's, below)
-    if fast_file and declared_fast not in fast.VERSIONS:
+    if fast_file and fast.name(declared_fast) not in fast.VERSIONS:
         fail(
             f"{path}: readouts were produced for another fast subset ({declared_fast!r}, not "
             f"{fast.VERSION!r})"
@@ -494,7 +494,7 @@ def load(
     # `plan_sha` has nothing to check, so it is refused.
     if (
         fast_file
-        and declared_fast != fast.VERSION
+        and fast.name(declared_fast) != fast.VERSION
         and not (meta or {}).get("plan_sha")
         and fast.subset(declared_fast)[canonical(family)]["bank_sha"] != fast_entry["bank_sha"]
     ):

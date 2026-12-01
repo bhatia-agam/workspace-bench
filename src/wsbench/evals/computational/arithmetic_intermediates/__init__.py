@@ -17,7 +17,7 @@ SPEC = register(
         title="Arithmetic intermediates",
         group="computational",
         # plan 0139: every question gated on the model by one rule, no habit-number intermediate
-        bank=family_rel("arithmetic_intermediates") / "items_v3.json",
+        bank=family_rel("arithmetic_intermediates") / "items_gated.json",
         judge=JudgeConfig(prompt_version=PROMPT_VERSION),
         metric="pass_rate",
         higher_is_better=True,

@@ -2,7 +2,7 @@
 off, one greedy reply and ten sampled replies each (T=0.7, top_p=1.0, 16 new tokens), from the
 readout producers' pinned snapshot on one Modal B200 with read-only weights.
 
-Requests are written and replies graded by ``scripts/build_arith_v3.py`` (the gate rule lives
+Requests are written and replies graded by ``scripts/build_arith_gated.py`` (the gate rule lives
 there); this script only generates.
 
     modal run -e agam scripts/arith_gate_modal.py --requests gate/requests.jsonl \

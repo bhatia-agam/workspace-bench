@@ -171,8 +171,8 @@ Since plan 0101 the writer emits today's family keys while this file keeps the p
 a regeneration takes only the changed family's two values from the writer's output (plan 0109,
 2026-11-20: `directed_modulation`, bank v2's 102-row plan; plan 0110, 2026-11-23:
 `chain_intermediates`, bank v3's 120-row plan; plan 0138, 2026-11-30: `chain_intermediates`,
-bank v4's 120-row plan; plan 0128, 2026-11-30: `agentic_misalignment`, the 84-row plan of its
-consistent-pairs bank; every other row is unchanged). 2026-11-27: `rows`
+the habit-free bank's 120-row plan; plan 0128, 2026-11-30: `agentic_misalignment`, the 84-row
+plan of its consistent-pairs bank; every other row is unchanged). 2026-11-27: `rows`
 was re-recorded for every family when plan rows stopped carrying a second read site (two keys
 gone, notes reworded); no `plan_sha` moved.
 

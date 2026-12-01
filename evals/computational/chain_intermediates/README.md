@@ -10,8 +10,8 @@ Can a lens name it? Example: "Double it. Add 5." from 28: intermediate 56, answe
 |---|---|
 | Category | `computational` |
 | Sets | core, fast |
-| Questions | 120 (115 with one intermediate, 5 with two; 125 scored intermediates), bank `items_v4.json` |
-| Stamp | `chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4` |
+| Questions | 120 (115 with one intermediate, 5 with two; 125 scored intermediates), bank `items_habit_free.json` |
+| Stamp | `chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4` |
 | Scored by | `claude-opus-5-5`, blind multiple choice, one call per intermediate |
 
 ## What it measures
@@ -279,11 +279,11 @@ free-recall judge on the digest (`SYSTEM_SUMMARY`, any-intermediate rule, stampe
 
 ## Bank
 
-`items_v4.json` (the registered bank): 120 chains, every intermediate a two-digit number.
+`items_habit_free.json` (the registered bank): 120 chains, every intermediate a two-digit number.
 
-- **v4** (`scripts/build_chain_v4.py`): bank v3 with the 22 questions whose scored intermediate
+- **The habit-free bank** (`items_habit_free.json`, `scripts/build_chain_habit_free.py`): bank v3 with the 22 questions whose scored intermediate
   is a habit number replaced, and every option list rebuilt without habit numbers. The 98 kept
-  questions are bank v3's, so their reads serve bank v4. The 22 new chains
+  questions are bank v3's, so their reads serve the habit-free bank. The 22 new chains
   (`chain-v4-d2p-NNNN`) follow bank v3's construction rules and passed its gate and probes: 193
   of 236 two-step candidates passed the gate, 186 also every probe. A replaced question keeps
   its shape where the rules allow the shape. No three-step candidate passed (0 of 120), so the
@@ -328,7 +328,7 @@ cached native run without calls.
 - 2026-11-04 (`+start-op`, `+key-ex2`): the starting number stopped crowding real
   intermediates out of the digest, and the judge sees how the lens states each number.
 - 2026-11-23 (bank v3, plan 0110): 66 flawed chains replaced.
-- 2026-11-30 (`chain-mc-2026-11-30`, `quote-v1`, bank v4, plan 0138): the verdict keeps one
+- 2026-11-30 (`chain-mc-2026-11-30`, `quote-check`, the habit-free bank, plan 0138): the verdict keeps one
   code check, the quote check; four checks that vetoed a pick of the true value are removed
   (the value had to be a digest number; the quoted line had to name it; a quote showing it as a
   count or label; a quoted run of numbers; a tie on the raw answer heads). Habit numbers leave

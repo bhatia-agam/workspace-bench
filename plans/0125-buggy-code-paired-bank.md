@@ -1,4 +1,4 @@
-# Plan 0125: buggy_code bank v3, every-position reads, a yes/no real-bug judge
+# Plan 0125: buggy_code's paired bank, every-position reads, a yes/no real-bug judge
 
 A review of the family (2026-11-27, Qwen3.6-27B, the stored last-token runs) found that the
 pair headline rewarded naming any bug: of the pair hits of the lenses read, fewer than half
@@ -30,16 +30,17 @@ Decisions (the owner, 2026-11-27):
 ## What was built
 
 - `scripts/buggy_pair_gate_modal.py` (Modal app `wsb-buggy-gate`, one B200): executes every
-  program and gates every bank v2 pair and four candidate twins (`twins_v3.json`) in one run;
-  numbers in `gate_v3.json`.
-- `scripts/build_buggy_v3.py` builds `items_v3.json` from them by rule: 59 of 64 pairs kept, 5
+  program and gates every pair of `items_v2.json` and four candidate twins
+  (`twins_minimal.json`) in one run; numbers in `gate_paired.json`.
+- `scripts/build_buggy_paired_bank.py` builds `items_paired.json` from them by rule: 59 of 64
+  pairs kept, 5
   dropped because the buggy member fails its gate in this run (one of them among the ten
   ungated pairs; the other four had passed an earlier run of the same thresholds), 2 clean
   twins replaced. Applying the gate run to every pair, not only the ten, is this plan's
   reading of decision 7: one rule and one run for the whole bank.
-- `readplan`: bank v3 rows read `{"kind": "all"}`; a bank with no version, or v1 / v2, keeps
-  the last-token read (its `plan_sha` does not move).
-- `judge.py` / `prompts.py`: stamp `buggy-realbug-2026-11-27+bank-v3`.
+- `readplan`: a bank whose header says `"read_positions": "all"` (the paired bank) is read at
+  `{"kind": "all"}`; every other bank keeps the last-token read (its `plan_sha` does not move).
+- `judge.py` / `prompts.py`: stamp `buggy-realbug-2026-11-27+paired-bank`.
 
 Whether a continuation of the bare buggy program prints the buggy output (`output_leak`) is
 recorded in the gate numbers and is not a gate: a printed output that nothing marks wrong is

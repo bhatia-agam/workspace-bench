@@ -315,9 +315,9 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `reads.lineage_drops`, fail-closed; `tests/test_plan_lineage.py`); with no root, through the
   registered bank header's `plan_lineage` instead (plan 0083: arithmetic bank v1 -> v2, the 116
   `frac` items dropped; `gen_arith.RETIRED_VARIANTS` keeps `frac` out of generate / select / freeze;
-  no registered bank records one today: arithmetic's bank v3, plan 0139, replaced questions).
+  no registered bank records one today: arithmetic's gated bank, plan 0139, replaced questions).
 - arithmetic_intermediates (plan 0139): ONE blind judge call per question in every mode
-  (`arith-results-2026-11-28+no-habit+bank-v3`): the numbers the readouts present as results,
+  (`arith-results-2026-11-28+no-habit+gated-bank`): the numbers the readouts present as results,
   at most ten, each with a quote. `judge.verdict` keeps a number only if `digest.quote_ok` finds
   its quote in one line, removes the question's operands and answer and the bank header's
   `habit_numbers.numbers`, reads the first `TOP_K` = 5;
@@ -325,7 +325,7 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   (the same picks against `luck_partners`' other question of the variant), `either`, `first`,
   `n_quote_dropped`. Summary mode judges the note-taker's digest (5 numbers per layer,
   unchanged); native `cells=frozen|all` judges the cells' own lines, one call per question.
-  Bank v3 = `scripts/build_arith_v3.py` (requests -> `scripts/arith_gate_modal.py` -> bank):
+  The gated bank = `scripts/build_arith_gated.py` (requests -> `scripts/arith_gate_modal.py` -> bank):
   every question gated by one rule with its numbers in `gate`, no habit-number intermediate
   (`HABIT`), fraccomp one intermediate, fracsmall and subsubx dropped (`DROPPED`, their slots
   spread by `SIZES`; 11 variants); `NOT_GATED` for ATI. Adapted sets are not rebuilt.
@@ -916,22 +916,22 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   holds the list equal to the registered stale zero-id entries (`PENDING_REGATE` is empty); a
   re-gate or the audit removes the name.
 - **Plan 0138 (2026-11-30): chain_intermediates' summary verdict has ONE deterministic check, and
-  the registered bank is v4 (no habit numbers).** `judge.summary_verdict_mc(res, gold, options,
+  the registered bank has no habit numbers.** `judge.summary_verdict_mc(res, gold, options,
   lines)`: a hit = the judge picked the gold and its quote passes `digest.quote_ok`; the
   digest-key, label, flood, head-tie and quoted-line-names-the-value checks and their helpers
-  are gone (stamp component `prompts.GATE_VERSION = "quote-v1"`, was `heads-v5`). `SYSTEM_MC`
+  are gone (stamp component `prompts.GATE_VERSION = "quote-check"`, was `heads-v5`). `SYSTEM_MC`
   was shortened with the same meaning, so `MC_CALL_VERSION` is `chain-mc-2026-11-30`. `support` / `line_names` / `_holding` / `all_flood` stay: the native
   free-recall verdict (the ATI gate's instrument) uses them. Habit numbers
   (`options.HABIT_NUMBERS`: 0-9, 10, 12, 14, 15, 16, 17, 24, 25, 32, 42; the rule is in the
   family README's "Checks and gates") are part of `options.forbidden`, so `build_mc` never
-  draws one; a list frozen before v4 is checked with `check_slot(..., habits=False)`. Bank v4
-  (`items_v4.json`, `scripts/build_chain_v4.py candidates|requests|freeze|check`, reusing
+  draws one; a list frozen before it is checked with `check_slot(..., habits=False)`. The habit-free bank
+  (`items_habit_free.json`, `scripts/build_chain_habit_free.py candidates|requests|freeze|check`, reusing
   `build_chain_v3`'s rules, gate and probes): bank v3's 98 questions with no habit number as a
-  scored intermediate, in order (their plan rows are unchanged, so their reads serve v4), 22
+  scored intermediate, in order (their plan rows are unchanged, so their reads serve it), 22
   new gated chains `chain-v4-d2p-NNNN`, every option list rebuilt; 115 depth-2 and 5 depth-3
-  (no depth-3 candidate passed the gate), 125 slots. `STALE_NO_ITEM_PENDING_AUDIT` holds bank
-  v4's fingerprint (not re-gated). Stamp `chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4`;
-  the adapted sets keep their lists and take `quote-v1` without a bank tag.
+  (no depth-3 candidate passed the gate), 125 slots. `STALE_NO_ITEM_PENDING_AUDIT` holds
+  the new bank's fingerprint (not re-gated). Stamp `chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4`;
+  the adapted sets keep their lists and take `quote-check` without a bank tag.
 - **Plan 0109 (2026-11-23; built 2026-11-20 as the unmerged plan 0102): directed_modulation is on bank v2** (`items_v2.json`, 102 items: the
   35 think + 15 secret + 15 preference items of `items.json` byte-identical and in order, its 35
   dont_think items removed (Camila: "just regular, not 'don't think'"), 37 new gated think items
@@ -1275,30 +1275,43 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   fast-v6 (`V6_SHA256`, `V6_FAST_PLAN_SHA`, `JOINED`), `tests/test_rename_0101.py` the frozen
   fast-v5 file. Wherever this bullet says fast-v5 is the default, or counts 16 families, read
   fast-v6 and 18.
-  **Plan 0125 (2026-11-27): `fast.DEFAULT = "fast-v7"`, the third re-cut** (same command and
-  seed, after buggy_code moved to bank v3, `items_v3.json`, 59 pairs): `fast_v7.json` differs
-  from `fast_v6.json` in `version` and in buggy_code's entry and cut record alone (30 of 59
+  **Plan 0125 (2026-11-27): `fast.DEFAULT = "fast-after-buggy-code"`, the third re-cut** (same
+  command and seed, after buggy_code moved to its paired bank, `items_paired.json`, 59 pairs):
+  `fast_after_buggy_code.json` differs from `fast_v6.json` in `version` and in buggy_code's entry and cut record alone (30 of 59
   pairs and 60 read ids; bank v2: 32 of 64 and 64; 18 pairs in both), so fast is 18 families,
   1,329 units, 1,565 read items, every fast-v6 row and FAST file of the other 17 stays valid,
   and a buggy_code row of fast-v6 or earlier is `stale fast subset (<v>)`; under
   `fast_version=fast-v6` `fast.entry` fails closed for it. `tests/test_fast_core_half.py` pins
-  fast-v7 (`V7_SHA256`, `V7_FAST_PLAN_SHA`, `RECUT_V7`), `tests/test_rename_0101.py` the frozen
-  fast-v6 file. Wherever this bullet says fast-v6 is the default, read fast-v7.
-  **Plan 0138 (2026-11-30): `fast.DEFAULT = "fast-v8"`, the fourth re-cut** (same command and
-  seed, after chain_intermediates' bank v4): `fast_v8.json` differs from `fast_v7.json` in
+  fast-after-buggy-code (`AFTER_BUGGY_SHA256`, `RECUT_BUGGY`), `tests/test_rename_0101.py` the
+  frozen fast-v6 file. Wherever this bullet says fast-v6 is the default, read
+  fast-after-buggy-code.
+  **Plan 0138 (2026-11-30): `fast.DEFAULT = "fast-after-chain-intermediates"`, the fourth
+  re-cut** (same command and seed, after chain_intermediates' habit-free bank):
+  `fast_after_chain_intermediates.json` differs from `fast_after_buggy_code.json` in
   `version` and in that family's entry alone (60 units, 25 kept), so every other family's
-  fast-v7 row and FAST file stays valid and chain's older rows are `stale fast subset`.
-  `tests/test_fast_core_half.py` pins fast-v8 (`V8_SHA256`, `V8_FAST_PLAN_SHA`, `RECUT_V8`),
-  `tests/test_rename_0101.py` the frozen fast-v7 file. Wherever this bullet says fast-v7 is the
-  default, read fast-v8.
-  **Plan 0139 (2026-11-30): `fast.DEFAULT = "fast-v9"`, the fifth re-cut** (same command and
-  seed, after arithmetic_intermediates' bank v3): `fast_v9.json` differs from `fast_v8.json` in
+  fast-after-buggy-code row and FAST file stays valid and chain's older rows are
+  `stale fast subset`. `tests/test_fast_core_half.py` pins fast-after-chain-intermediates
+  (`AFTER_CHAIN_SHA256`, `RECUT_CHAIN`), `tests/test_rename_0101.py` the frozen
+  fast-after-buggy-code file. Wherever this bullet says fast-after-buggy-code is the default,
+  read fast-after-chain-intermediates.
+  **Plan 0139 (2026-11-30): `fast.DEFAULT = "fast-after-arithmetic-intermediates"`, the fifth
+  re-cut** (same command and seed, after arithmetic_intermediates' gated bank):
+  `fast_after_arithmetic_intermediates.json` differs from
+  `fast_after_chain_intermediates.json` in
   `version` and in that family's entry alone (240 units, 96 kept), so every other family's
-  fast-v8 row and FAST file stays valid and arithmetic's older rows are `stale fast subset`.
-  `tests/test_fast_core_half.py` pins fast-v9 (`V9_SHA256`, `V9_FAST_PLAN_SHA`, `RECUT_V9`),
-  `tests/test_rename_0101.py` the frozen fast-v8 file. Wherever this bullet says fast-v8 is the
-  default, read fast-v9.
-  A fast-v5 run directory has 16 rows of which all but buggy_code's count under fast-v7, so
+  fast-after-chain-intermediates row and FAST file stays valid and arithmetic's older rows are
+  `stale fast subset`.
+  `tests/test_fast_core_half.py` pins the re-cut (`AFTER_ARITH_SHA256`,
+  `AFTER_ARITH_FAST_PLAN_SHA`, `RECUT_ARITH`),
+  `tests/test_rename_0101.py` the frozen fast-after-chain-intermediates file. Wherever this
+  bullet says fast-after-chain-intermediates is the default, read
+  `fast-after-arithmetic-intermediates`.
+  **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
+  Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
+  note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is
+  stale for the name alone.
+  A fast-v5 run directory has 16 rows of which all but buggy_code's count under
+  fast-after-buggy-code, so
   `fast.not_in_run` / `not_in_run_note` name the default's families such a run cannot hold:
   `cli.fast_header` prints the line under the scope line (only while the active subset is the
   default) and the viewer's `stamp_note` appends it; a note only, no row or score changes.

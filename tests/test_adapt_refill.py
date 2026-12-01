@@ -65,7 +65,7 @@ def test_policy_covers_the_five_families_with_the_plan_thresholds():
     for fam, (unit, n_min, y_min) in want.items():
         p = rf.POLICY[fam]
         assert (p.unit, p.n_min, p.y_min) == (unit, n_min, y_min), fam
-    # the registered bank v3 (59 gated pairs) is the pool; the adapted target stays
+    # the registered paired bank (59 gated pairs) is the pool; the adapted target stays
     # items.json's 24 pairs (plan 0072 §0 D1)
     assert rf.registered_pairs() == 59
     assert rf.POLICY["buggy_code"].target == rf.target_pairs() == 24
@@ -216,14 +216,14 @@ def test_select_hook_applies_to_new_rows_only(monkeypatch):
 # ============================================================================ freeze (buggy pairs)
 def _registered_buggy_size():
     """(pairs, items) of the freeze's pair target and item cap: items.json's 24 pairs and 63
-    items (plan 0072 §0 D1), while the originals are the registered bank v3's 59 pairs."""
+    items (plan 0072 §0 D1), while the originals are the registered paired bank's 59 pairs."""
     return rf.target_pairs(), len(rf.target_bank())
 
 
 def _registered_buggy_rows(n_orphans_pass, n_pairs_pass=None):
     """Gate rows of the registered bank: every twin pair passes (or only the first
     ``n_pairs_pass`` pairs, in bank order), plus ``n_orphans_pass`` clean singletons (the
-    registered bank v3 holds pairs only, so there is none to pass)."""
+    registered paired bank holds pairs only, so there is none to pass)."""
     _h, items = store.original_bank("buggy_code")
     rows, orphans, paired = [], 0, set()
     for it in items:

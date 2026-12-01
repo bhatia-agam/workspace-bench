@@ -15,7 +15,8 @@ from wsbench.registry import REPO_ROOT
 from wsbench.results import FamilyResult, decided_outcomes, fold_direction_pairs
 
 SCOPE = "fast"  # JudgeArgs.scope / config.scope of a fast run
-DEFAULT = "fast-v9"  # the subset `--fast` means (plan 0104: a seeded random half of core)
+# the subset `--fast` means (plan 0104: a seeded random half of core)
+DEFAULT = "fast-after-arithmetic-intermediates"
 # the active subset of this process: DEFAULT unless `select` changed it; read at call time
 # (tests patch it)
 VERSION = DEFAULT
@@ -36,15 +37,26 @@ VERSIONS = {  # every frozen file, never edited in place
     # plan 0114 (2026-11-23): user_modeling_hard and association_hard joined core; the same cut
     # and seed, so the 16 other families' entries are fast-v5's byte for byte
     "fast-v6": REPO_ROOT / "evals/fast/fast_v6.json",
-    # plan 0125 (2026-11-27): buggy_code's bank moved to v3; the same cut and seed, so the 17
-    # other families' entries are fast-v6's byte for byte
-    "fast-v7": REPO_ROOT / "evals/fast/fast_v7.json",
-    # plan 0138 (2026-11-30): chain_intermediates' bank moved to v4; the same cut and seed, so
-    # the 17 other families' entries are fast-v7's byte for byte
-    "fast-v8": REPO_ROOT / "evals/fast/fast_v8.json",
-    # plan 0139 (2026-11-30): arithmetic_intermediates' bank moved to v3; the same cut and seed,
-    # so the 17 other families' entries are fast-v8's byte for byte
-    "fast-v9": REPO_ROOT / "evals/fast/fast_v9.json",
+    # plan 0125 (2026-11-27): buggy_code moved to its paired bank; the same cut and seed, so the
+    # 17 other families' entries are fast-v6's byte for byte
+    "fast-after-buggy-code": REPO_ROOT / "evals/fast/fast_after_buggy_code.json",
+    # plan 0138 (2026-11-30): chain_intermediates moved to its habit-free bank; the same cut and
+    # seed, so the 17 other families' entries are the cut before it byte for byte
+    "fast-after-chain-intermediates": (
+        REPO_ROOT / "evals/fast/fast_after_chain_intermediates.json"
+    ),
+    # plan 0139 (2026-11-30): arithmetic_intermediates moved to its gated bank; the same cut and
+    # seed, so the 17 other families' entries are the cut before it byte for byte
+    "fast-after-arithmetic-intermediates": (
+        REPO_ROOT / "evals/fast/fast_after_arithmetic_intermediates.json"
+    ),
+}
+# plan 0142: the three cuts above were first registered under a number. A stored result, note
+# or readouts sidecar stamped with that name still resolves to the same file (``name``).
+ALIASES = {
+    "fast-v7": "fast-after-buggy-code",
+    "fast-v8": "fast-after-chain-intermediates",
+    "fast-v9": "fast-after-arithmetic-intermediates",
 }
 # the CLI-selectable subsets by variant name (plan 0095): today `--fast` alone
 VARIANTS = {"": DEFAULT}
@@ -86,16 +98,23 @@ KEY_ERA = {
     "fast-v4": "0101",
     "fast-v5": "0101",
     "fast-v6": "0101",
-    "fast-v7": "0101",
-    "fast-v8": "0101",
-    "fast-v9": "0101",
+    "fast-after-buggy-code": "0101",
+    "fast-after-chain-intermediates": "0101",
+    "fast-after-arithmetic-intermediates": "0101",
 }
 if set(KEY_ERA) != set(VERSIONS) or not set(KEY_ERA.values()) <= set(ERAS):
     raise RuntimeError(f"fast.KEY_ERA must give one of {ERAS} to every version of fast.VERSIONS")
 
 
+def name(version: Any) -> Any:
+    """The registered name of a version: an earlier name of it (``ALIASES``) gives today's, any
+    other value comes back as it is."""
+    return ALIASES.get(version, version) if isinstance(version, str) else version
+
+
 @functools.cache
 def _file(version: str) -> dict[str, Any]:
+    version = name(version)
     path = VERSIONS.get(version)
     if path is None:
         raise SystemExit(f"unknown fast subset {version!r} (known: {', '.join(sorted(VERSIONS))})")
@@ -127,6 +146,7 @@ def use(version: str) -> str:
     predecessor (``report fast_version=``: an old results directory is reported under the
     version that produced it); an unknown version is a ``ValueError``."""
     global VERSION
+    version = name(version)
     if version not in VERSIONS:
         raise ValueError(f"unknown fast subset {version!r} (known: {', '.join(sorted(VERSIONS))})")
     VERSION = version
@@ -149,7 +169,7 @@ def compatible(version: Any, family: str, against: str | None = None) -> bool:
     is compatible with no earlier version, while every family the re-freeze left alone still is:
     the rule the former global ``COMPATIBLE`` set stated for whole files, decided from the frozen
     files themselves, so no version can be declared compatible that is not."""
-    against = VERSION if against is None else against
+    version, against = name(version), name(VERSION if against is None else against)
     if version not in VERSIONS or against not in VERSIONS:
         return False
     fam = registry.canonical(family)
@@ -164,7 +184,7 @@ def same_reads(version: Any, family: str, against: str | None = None) -> bool:
     and ``bank_sha`` are not compared, since a readouts file holds what the model read, which a
     new option list or judge does not change (the caller still checks the file's ``plan_sha``).
     A result row needs ``compatible``."""
-    against = VERSION if against is None else against
+    version, against = name(version), name(VERSION if against is None else against)
     if version not in VERSIONS or against not in VERSIONS:
         return False
     fam = registry.canonical(family)
@@ -183,10 +203,10 @@ def not_in_run(stamps: Mapping[str, Any], against: str | None = None) -> list[st
     family is ``compatible`` (so the row counts under ``against``), the families ``against``
     holds that none of those versions holds and that have no row; else ``[]``. A note only:
     it changes no row's compatibility and no score."""
-    against = VERSION if against is None else against
+    against = name(VERSION if against is None else against)
     if against not in VERSIONS:
         return []
-    older = {v for f, v in stamps.items() if v != against and compatible(v, f, against)}
+    older = {name(v) for f, v in stamps.items() if name(v) != against and compatible(v, f, against)}
     if not older:
         return []
     held = {registry.canonical(f) for f in stamps} | {f for v in older for f in subset(v)}
@@ -195,7 +215,7 @@ def not_in_run(stamps: Mapping[str, Any], against: str | None = None) -> list[st
 
 def not_in_run_note(stamps: Mapping[str, Any], against: str | None = None) -> str:
     """``not_in_run`` as the one sentence the report header and the viewer's set note print:
-    ``2 families of fast-v9 not in this run: a, b``; ``""`` when none is absent."""
+    ``2 families of <default> not in this run: a, b``; ``""`` when none is absent."""
     absent = not_in_run(stamps, against)
     if not absent:
         return ""

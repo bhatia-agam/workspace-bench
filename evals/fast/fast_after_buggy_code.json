@@ -1,5 +1,5 @@
 {
- "version": "fast-v7",
+ "version": "fast-after-buggy-code",
  "subject": "Qwen3.6-27B",
  "seed": 20261121,
  "rule": "core tier minus agentic_misalignment and jailbreak_recognition: per family ceil(n / 2) of its scored units, the strict ATI subset (ati-subset-v2) whole and the rest drawn with random.Random(f'{seed}|{pre-0101 family name}') over the sorted non-ATI units, stratified by largest remainder (scripts/fast_cut_core_half.py)",
@@ -994,7 +994,7 @@
    ]
   },
   "buggy_code": {
-   "bank_sha": "0fd2c0401b973a6a50c0df3075a97d8249d162576e6904a9b0ea7100d68c7250",
+   "bank_sha": "b66961139c7d6c374403efd084762660c221e4ac82c0b013b997bf4762aedfb3",
    "units": {
     "all": [
      "bc-w1-c-customer-invoice-total-clean",

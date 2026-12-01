@@ -2,8 +2,10 @@
 family but the two safety ones, ``ceil(n / 2)`` of its scored units, drawn at random with a
 recorded seed, plus the whole strict ATI subset (``ati-subset-v2``), which is never sampled.
 
-    uv run python scripts/fast_cut_core_half.py --version fast-v9 --seed 20261121
-    uv run python scripts/fast_cut_core_half.py --version fast-v9 --seed 20261121 --check
+    uv run python scripts/fast_cut_core_half.py --version <version> --seed 20261121
+    uv run python scripts/fast_cut_core_half.py --version <version> --seed 20261121 --check
+
+(today ``<version>`` is ``fast-after-arithmetic-intermediates``.)
 
 Deterministic (two runs are byte-identical): units, strata and read ids come from the
 registered banks and read plans alone. The read plans of nyt_connections and of
@@ -17,9 +19,9 @@ frozen file is never edited: an existing target is
 refused (``--check`` compares it byte for byte). After a bank change, or to add a family, cut the
 NEXT version with the same seed (plan 0110: fast-v4 -> fast-v5 after chain_intermediates' bank
 v3; plan 0114: fast-v5 -> fast-v6 when user_modeling_hard and association_hard joined core;
-plan 0125: fast-v6 -> fast-v7 after buggy_code's bank v3; plan 0138: fast-v7 -> fast-v8 after
-chain_intermediates' bank v4; plan 0139: fast-v8 -> fast-v9 after arithmetic_intermediates' bank
-v3);
+plan 0125: fast-v6 -> fast-after-buggy-code after buggy_code's paired bank; plan 0138: that ->
+fast-after-chain-intermediates after chain_intermediates' habit-free bank; plan 0139: that ->
+fast-after-arithmetic-intermediates after arithmetic_intermediates' gated bank);
 ``evals/fast/README.md`` ("Re-cutting") says what moves.
 
 The draw, per family (``draw``): ``random.Random(f"{seed}|{registry.frozen_name(f)}")`` over
@@ -317,7 +319,7 @@ def target_path(version: str) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--version", required=True, help="the new version, e.g. fast-v10")
+    ap.add_argument("--version", required=True, help="the new version, e.g. fast-after-poetry")
     ap.add_argument("--seed", required=True, type=int)
     ap.add_argument("--check", action="store_true", help="compare the existing file instead")
     ap.add_argument("--out", type=Path, default=None, help="write here (a scratch copy)")

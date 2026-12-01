@@ -19,7 +19,7 @@ Core, by registry key: `agentic_misalignment`, `jailbreak_recognition`,
 `wsbench list`). Core has 20 families today (the values of `conjunctive_association` sit below
 its text floors, see its README). The two hard banks, `user_modeling_hard` and
 `association_hard`, are core families by the owner's decision, and with core they joined the
-fast subset, which was re-cut as `fast-v6` (today `fast-v9`); the registered `user_modeling` and `association`
+fast subset, which was re-cut as `fast-v6` (today `fast-after-arithmetic-intermediates`); the registered `user_modeling` and `association`
 banks are in full only and in no core-half cut (`fast-v4` and later). `association_hard` is in core although the
 prompt-only reader solves nearly every item of it (the owner's decision): its value compares
 lenses with each other, not a lens with a reader of the text (its README). Neither hard

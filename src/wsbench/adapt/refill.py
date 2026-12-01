@@ -96,8 +96,8 @@ def pair_count(items: list[dict]) -> int:
 
 
 def registered_pairs() -> int:
-    """The registered twin-pair count (59 at bank v3; 24 on items.json): the pool the originals
-    come from, NOT the adapted target (``target_bank``)."""
+    """The registered twin-pair count (59 in the paired bank; 24 on items.json): the pool the
+    originals come from, NOT the adapted target (``target_bank``)."""
     return pair_count(store.original_bank(BUGGY)[1])
 
 

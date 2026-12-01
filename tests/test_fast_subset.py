@@ -89,10 +89,13 @@ V3 = "fast-v3"  # the default from 2026-11-20 to plan 0104 (conjunctive_associat
 V4 = "fast-v4"  # plan 0104: a seeded random half of core, the default until plan 0110
 V5 = "fast-v5"  # plan 0110: fast-v4 re-cut for chain_intermediates' bank v3
 V6 = "fast-v6"  # plan 0114: fast-v5 plus user_modeling_hard and association_hard
-V7 = "fast-v7"  # plan 0125: fast-v6 re-cut for buggy_code's bank v3
-V8 = "fast-v8"  # plan 0138: fast-v7 re-cut for chain_intermediates' bank v4
-V9 = "fast-v9"  # plan 0139: the default, fast-v8 re-cut for arithmetic_intermediates' bank v3
-CORE_HALF = {V4, V5, V6, V7, V8, V9}  # tests/test_fast_core_half.py
+AFTER_BUGGY = "fast-after-buggy-code"  # plan 0125: fast-v6 re-cut for buggy_code's paired bank
+# plan 0138: fast-after-buggy-code re-cut for chain_intermediates' habit-free bank
+AFTER_CHAIN = "fast-after-chain-intermediates"
+# plan 0139: the default, fast-after-chain-intermediates re-cut for arithmetic_intermediates'
+# gated bank
+AFTER_ARITH = "fast-after-arithmetic-intermediates"
+CORE_HALF = {V4, V5, V6, AFTER_BUGGY, AFTER_CHAIN, AFTER_ARITH}  # tests/test_fast_core_half.py
 VS = "fast-safety-v2"  # plan 0095: `--fast-safety` (retired by plan 0104; the file stays)
 OUTCOME_SELECTED = (V1, V2, VS1, V3, VS)  # the frozen predecessors this file is about
 FAMILIES_V1 = sorted(fast.subset(V1))  # 24
@@ -110,10 +113,11 @@ REFROZEN = {CONJ: (V1, V2, VS1)}  # 2026-11-20: bank v6 (comp-v6), cut as fast-v
 # the 100-item items.json. No successor was cut: the item ids changed (the bank_sha-only script
 # refuses), the selection of these files needs 23 arms' outcomes, which the new items do not
 # have, and the family is in no selectable version (fast-v4 is a half of core; it is not core).
-# Plan 0125: buggy_code's registered bank is v3 (items_v3.json: 59 pairs), so its entry in the
-# same five files is a record of bank v2. The core-half cut was re-cut for it (fast-v7); these
-# files were not, for the same reasons.
-# Plan 0139: likewise arithmetic_intermediates, on bank v3 (items_v3.json); re-cut as fast-v9.
+# Plan 0125: buggy_code's registered bank is the paired bank (items_paired.json: 59 pairs), so
+# its entry in the same five files is a record of bank v2. The core-half cut was re-cut for it
+# (fast-after-buggy-code); these files were not, for the same reasons.
+# Plan 0139: likewise arithmetic_intermediates, on its gated bank (items_gated.json); re-cut as
+# fast-after-arithmetic-intermediates.
 NOT_REFROZEN = {ARITH: OUTCOME_SELECTED, BC: OUTCOME_SELECTED, DM: OUTCOME_SELECTED}
 # agentic_misalignment's registered bank is items_consistent_pairs.json (40 pairs + 4 controls;
 # most of the
@@ -172,7 +176,7 @@ REAL_RUN_CALLS = mcjudge.run_calls  # the `toy` fixture replaces it
 @pytest.fixture(autouse=True)
 def _the_frozen_predecessors(monkeypatch, _default_fast_subset):
     """Plan 0104: this file tests the machinery on the versions it was written for. The default
-    is fast-v9 now (``tests/test_fast_core_half.py``); here every test starts on fast-v3, the
+    is another cut now (``tests/test_fast_core_half.py``); here every test starts on fast-v3, the
     last outcome-selected version, as it did while fast-v3 was the default, so the assertions
     below keep their values. ``--fast`` runs the active subset, whatever made it active.
     Returns the version that was active when the test's setup reached this fixture, after
@@ -1387,9 +1391,9 @@ def test_subset_versions(monkeypatch):
         V4: "0101",
         V5: "0101",
         V6: "0101",
-        V7: "0101",
-        V8: "0101",
-        V9: "0101",
+        AFTER_BUGGY: "0101",
+        AFTER_CHAIN: "0101",
+        AFTER_ARITH: "0101",
     }
     assert not hasattr(fast, "PATH")
     assert fast.subset() is fast.subset(V3) and fast.families() == FAMILIES_V3
@@ -1397,6 +1401,9 @@ def test_subset_versions(monkeypatch):
     assert set(FAMILIES_V1) - set(FAMILIES_V3) == {JB, AM}
     with pytest.raises(SystemExit, match="unknown fast subset 'fast-v99'"):
         fast.subset("fast-v99")
+    assert not set(fast.ALIASES) & set(fast.VERSIONS)  # an earlier name is never a second file
+    for old, new in fast.ALIASES.items():  # plan 0142: fast-v7 / -v8 / -v9 read as today's name
+        assert fast.name(old) == new and fast.subset(old) == fast.subset(new)
     monkeypatch.setattr(fast, "VERSION", V1)  # read at call time; the cache is per version
     assert fast.subset() is fast.subset(V1) and fast.families() == FAMILIES_V1
     assert fast.entry(JB)["positions"] == {"kind": "punct_special"}
@@ -1744,13 +1751,13 @@ def test_a_refrozen_version_is_its_predecessor_with_only_the_refrozen_bank_sha(
             registry.FAMILIES, fam, dataclasses.replace(registry.FAMILIES[fam], bank=then)
         )
     assert fast.bank_sha(DM) == a["families"][DM]["bank_sha"] == b["families"][DM]["bank_sha"]
-    # ... and buggy_code on items_v2.json (plan 0125 registered items_v3.json later)
+    # ... and buggy_code on items_v2.json (plan 0125 registered items_paired.json later)
     then = registry.family_rel(BC) / "items_v2.json"
     monkeypatch.setitem(
         registry.FAMILIES, BC, dataclasses.replace(registry.FAMILIES[BC], bank=then)
     )
     assert fast.bank_sha(BC) == a["families"][BC]["bank_sha"] == b["families"][BC]["bank_sha"]
-    # ... and arithmetic_intermediates on items_v2.json (plan 0139 registered items_v3.json later)
+    # ... and arithmetic_intermediates on items_v2.json (plan 0139 registered items_gated.json)
     then = registry.family_rel(ARITH) / "items_v2.json"
     monkeypatch.setitem(
         registry.FAMILIES, ARITH, dataclasses.replace(registry.FAMILIES[ARITH], bank=then)
@@ -1784,9 +1791,9 @@ def test_a_refrozen_version_is_its_predecessor_with_only_the_refrozen_bank_sha(
     with pytest.raises(SystemExit, match="exists: a frozen file is never edited"):
         mod.main([old, new, CONJ])
     with pytest.raises(SystemExit, match="poetry: its registered bank is the one"):
-        mod.build(old, "fast-v9", [CONJ, "poetry"])
+        mod.build(old, "fast-v99", [CONJ, "poetry"])
     with pytest.raises(SystemExit, match=f"{CONJ}: its registered bank changed since"):
-        mod.build(old, "fast-v9", [])
+        mod.build(old, "fast-v99", [])
 
 
 def test_versions_are_entry_compatible_per_family():
@@ -1948,23 +1955,23 @@ def test_files_of_the_frozen_predecessors_load_under_the_new_defaults(tmp_path, 
 
 
 def test_select_and_use():
-    """Plan 0104 (fast-v9 since plan 0139): the default is the only selectable subset;
+    """Plan 0104 (the arithmetic re-cut since plan 0139): the default is the only selectable subset;
     ``--fast-safety`` (``select("safety")``) is retired with a message; ``use`` activates any
     registered version (``report fast_version=``), which is how the frozen predecessors are
     still read."""
-    assert fast.DEFAULT == V9 and fast.VARIANTS == {"": V9}
+    assert fast.DEFAULT == AFTER_ARITH and fast.VARIANTS == {"": AFTER_ARITH}
     with pytest.raises(ValueError, match=r"--fast-safety is retired \(plan 0104\)"):
         fast.select("safety")
     assert fast.VERSION == V3  # this file's fixture; a refused select changes nothing
     assert fast.use(VS) == VS == fast.VERSION
     assert fast.subset() is fast.subset(VS) and fast.families() == FAMILIES_V1
     assert fast.entry(JB)["positions"] == {"kind": "punct_special"}
-    assert fast.select("") == V9 == fast.VERSION and fast.select() == V9
+    assert fast.select("") == AFTER_ARITH == fast.VERSION and fast.select() == AFTER_ARITH
     with pytest.raises(ValueError, match=r"unknown fast variant 'v1' \(known: ''\)"):
         fast.select("v1")  # fast-v1 is not selectable
     with pytest.raises(ValueError, match="unknown fast subset 'fast-v99'"):
         fast.use("fast-v99")
-    assert fast.VERSION == V9
+    assert fast.VERSION == AFTER_ARITH
     fast.use(VS)  # left active: the next test starts on its own subset all the same
 
 
@@ -1972,7 +1979,7 @@ def test_every_test_starts_on_the_default_subset(_the_frozen_predecessors):
     """The conftest reset: the test before this one leaves ``fast-safety-v2`` active
     (``test_select_and_use``), and this one's setup still found the default. Only then does
     this file's fixture make fast-v3 active."""
-    assert _the_frozen_predecessors == fast.DEFAULT == V9 and fast.VERSION == V3
+    assert _the_frozen_predecessors == fast.DEFAULT == AFTER_ARITH and fast.VERSION == V3
 
 
 def test_cli_plan_fast_safety(tmp_path, capsys):

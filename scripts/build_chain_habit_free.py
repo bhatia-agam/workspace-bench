@@ -1,16 +1,16 @@
-"""Bank v4 of chain_intermediates (plan 0138): bank v3 minus the questions whose scored
+"""The habit-free bank of chain_intermediates (plan 0138): bank v3 minus the questions whose scored
 intermediate is a habit number (``options.HABIT_NUMBERS``), refilled depth for depth with new
 gated chains, and every option list rebuilt so that no habit number is a wrong option.
 ``items_v3.json`` is never touched. The construction rules, the gate and its probes are bank
 v3's (``build_chain_v3``), plus one rule: no intermediate of a new item is a habit number.
 
-    python scripts/build_chain_v4.py candidates --out $D/candidates.json
-    python scripts/build_chain_v4.py requests --candidates $D/candidates.json \
+    python scripts/build_chain_habit_free.py candidates --out $D/candidates.json
+    python scripts/build_chain_habit_free.py requests --candidates $D/candidates.json \
         --out $D/req.jsonl --probes $D/probes.json
     # sample req.jsonl on Qwen3.6-27B (scripts/qwen_sample_modal.py) -> $D/samples.jsonl
-    python scripts/build_chain_v4.py freeze --candidates $D/candidates.json \
+    python scripts/build_chain_habit_free.py freeze --candidates $D/candidates.json \
         --probes $D/probes.json --samples $D/samples.jsonl [--gate-log FILE]
-    python scripts/build_chain_v4.py check
+    python scripts/build_chain_habit_free.py check
 """
 
 import argparse
@@ -30,8 +30,10 @@ import build_chain_v3 as b3  # noqa: E402
 from wsbench.evals.computational.chain_intermediates import options as mcopt  # noqa: E402
 
 V3 = b3.V3
-V4 = b3.FAMILY_DIR / "items_v4.json"
+BANK = b3.FAMILY_DIR / "items_habit_free.json"
 SEED = 20261128
+# the option-list seed and the new items' id prefix say "v4": ids key the reads and another seed
+# draws other lists, so neither is renamed
 MC_SEED = "chain-v4"
 HABIT = mcopt.HABIT_NUMBERS
 # candidates per class shape (A = add / subtract, M = double / triple, H = halve)
@@ -199,26 +201,26 @@ def cmd_freeze(a: argparse.Namespace) -> None:
             "supersedes": "items_v3.json",
             "selection": {
                 **header["selection"],
-                "v4": (
+                "habit_free": (
                     f"v3's {len(kept)} items with no habit number among their scored "
                     f"intermediates, in v3 order and unchanged but for their option lists; the "
                     f"{len(gone)} with one (depth 2: {depth_gone[2]}, depth 3: {depth_gone[3]}) "
                     f"replaced by {len(new)} new seed-last plain chains (depth 2: "
                     f"{depth_new[2]}, depth 3: {depth_new[3]}) built under `construction_v3` "
-                    "plus `habit_v4`, strict-gated and probe-gated on Qwen3.6-27B; a replaced "
+                    "plus `habit_free`, strict-gated and probe-gated on Qwen3.6-27B; a replaced "
                     "question keeps its depth and class shape where rule C1 allows the shape"
                 ),
                 "dropped_v3": gone,
             },
-            "habit_v4": {
+            "habit_free": {
                 "numbers": sorted(HABIT),
                 "rule": "a number is a habit number when, for some method (Qwen3.6-27B, bank "
                 "v3, six methods), it is one of the answers the method's digest states in at "
                 "least 10% of the chains where it is not a true value",
-                "applies": "no new item has one as an intermediate, no bank-v4 question has "
+                "applies": "no new item has one as an intermediate, no question of this bank has "
                 "one as a scored intermediate, and none is a wrong option of any list",
             },
-            "gate_v4": {
+            "gate_habit_free": {
                 **v2gen.GATE,
                 "model": "Qwen/Qwen3.6-27B (vLLM on Modal)",
                 "probes": header["gate_v3"]["probes"],
@@ -230,12 +232,12 @@ def cmd_freeze(a: argparse.Namespace) -> None:
             },
             "mc": {
                 **header["mc"],
-                "v4": "every list rebuilt by options.build_mc over the v4 bank with the habit "
-                f"numbers among the forbidden values, rng seed {MC_SEED}",
+                "habit_free": "every list rebuilt by options.build_mc over this bank with the "
+                f"habit numbers among the forbidden values, rng seed {MC_SEED}",
             },
         }
     )
-    out = Path(a.out) if a.out else V4
+    out = Path(a.out) if a.out else BANK
     if out.exists():
         raise SystemExit(f"{out} exists: a frozen bank is never rewritten (pass --out)")
     out.write_text(dump({**header, "items": items}))
@@ -246,23 +248,23 @@ def cmd_freeze(a: argparse.Namespace) -> None:
     print(check(out) or "check: ok")
 
 
-def check(path: Path = V4) -> str:
-    """Problems of a frozen v4 file, one per line (empty = none)."""
-    v3, v4 = json.loads(V3.read_text()), json.loads(path.read_text())
-    items = v4["items"]
+def check(path: Path = BANK) -> str:
+    """Problems of a frozen bank file, one per line (empty = none)."""
+    v3, bank = json.loads(V3.read_text()), json.loads(path.read_text())
+    items = bank["items"]
     bad: list[str] = []
-    if dump(v4) != path.read_text():
+    if dump(bank) != path.read_text():
         bad.append("not in the writer's canonical form")
     gone = dropped(v3["items"])
     kept = [it for it in v3["items"] if it["name"] not in gone]
     strip = lambda it: {k: v for k, v in it.items() if k != "mc"}  # noqa: E731
     if [strip(it) for it in items[: len(kept)]] != [strip(it) for it in kept]:
         bad.append("the kept items are not v3's, in v3 order")
-    if v4["selection"]["dropped_v3"] != gone or set(gone) & {it["name"] for it in items}:
+    if bank["selection"]["dropped_v3"] != gone or set(gone) & {it["name"] for it in items}:
         bad.append("the drop table and the bank disagree")
     new = items[len(kept) :]
     names = [it["name"] for it in items]
-    if len(new) != len(gone) or len(items) != v4["n"] != len(v3["items"]):
+    if len(new) != len(gone) or len(items) != bank["n"] != len(v3["items"]):
         bad.append("counts")
     if len(set(names)) != len(names) or len({it["prompt"] for it in items}) != len(items):
         bad.append("duplicate id or prompt")

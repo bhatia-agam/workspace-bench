@@ -23,7 +23,7 @@ MC_CALL_VERSION = "chain-mc-2026-11-30"
 # the one deterministic check on the judge's pick (judge.summary_verdict_mc): its quote passes
 # digest.quote_ok on a digest line. In the registered instrument and the result stamp only, so
 # no call is re-asked. (The stamps heads-v1..v5 carried four more checks, removed in plan 0138.)
-GATE_VERSION = "quote-v1"
+GATE_VERSION = "quote-check"
 # the start number never takes a numbers-digest key while another number is left
 # (digest.collapse operands=); stamp only, a call is re-asked only where its digest keys changed.
 # The opt-in free-recall summary path (opts=judge=free) stamps it too: NATIVE_PROMPT_VERSION
@@ -35,13 +35,14 @@ KEY_EXAMPLES_VERSION = "key-ex2"
 INSTRUMENT_V2 = f"{MC_CALL_VERSION}+{GATE_VERSION}+{START_OP_VERSION}+{KEY_EXAMPLES_VERSION}"
 # a bank v<N> >= 3 stamps +bank-v<N> on every result (judge.instrument / judge.bank_tag), so
 # floors and results measured on another bank are never served for it. Bank v3 (plan 0110) is
-# bank v2 with 66 items replaced; bank v4 (plan 0138) is bank v3 with the 22 questions whose
-# scored intermediate is a habit number replaced and no habit number among the wrong options
+# bank v2 with 66 items replaced; the habit-free bank (plan 0138) is bank v3 with the 22
+# questions whose scored intermediate is a habit number replaced and no habit number among the
+# wrong options
 # (options.HABIT_NUMBERS). items_v2.json, items.json and the adapted banks (header version
 # <= 2) keep the stamp without a suffix. The bank tag changes no prompt and no call key
 # (MC_CALL_VERSION, NATIVE_PROMPT_VERSION).
 BANK_STAMP = "+bank-v4"
-PROMPT_VERSION = INSTRUMENT_V2 + BANK_STAMP  # the registered instrument (bank v4)
+PROMPT_VERSION = INSTRUMENT_V2 + BANK_STAMP  # the registered instrument (the habit-free bank)
 KEY_EXAMPLES_NOTE = (
     "Lines marked [another sample] are further readout samples that state the number of the "
     "line above them."

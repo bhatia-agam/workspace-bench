@@ -14,9 +14,9 @@ SPEC = register(
         name="buggy_code",
         title="Buggy code",
         group="computational",
-        # bank v3 (plan 0125): pairs only, every pair gated on the subject model; items.json and
-        # items_v2.json stay frozen and judgeable with WSB_BANK_FILE_BUGGY_CODE
-        bank=family_rel("buggy_code") / "items_v3.json",
+        # the paired bank (plan 0125): pairs only, every pair gated on the subject model;
+        # items.json and items_v2.json stay frozen and judgeable with WSB_BANK_FILE_BUGGY_CODE
+        bank=family_rel("buggy_code") / "items_paired.json",
         judge=JudgeConfig(prompt_version=PROMPT_VERSION),
         metric="pass_rate",
         higher_is_better=True,

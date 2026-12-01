@@ -122,7 +122,7 @@
    "chain-v2-d3p-0436": "not_required",
    "chain-v2-d3p-0545": "not_required"
   },
-  "v4": "v3's 98 items with no habit number among their scored intermediates, in v3 order and unchanged but for their option lists; the 22 with one (depth 2: 20, depth 3: 2) replaced by 22 new seed-last plain chains (depth 2: 22, depth 3: 0) built under `construction_v3` plus `habit_v4`, strict-gated and probe-gated on Qwen3.6-27B; a replaced question keeps its depth and class shape where rule C1 allows the shape",
+  "habit_free": "v3's 98 items with no habit number among their scored intermediates, in v3 order and unchanged but for their option lists; the 22 with one (depth 2: 20, depth 3: 2) replaced by 22 new seed-last plain chains (depth 2: 22, depth 3: 0) built under `construction_v3` plus `habit_free`, strict-gated and probe-gated on Qwen3.6-27B; a replaced question keeps its depth and class shape where rule C1 allows the shape",
   "dropped_v3": {
    "chain-w2-d3p-0848": [
     14
@@ -212,7 +212,7 @@
   "seed": "chain-v2",
   "rules": "wsbench.evals.chain_intermediates.options (never start / answer / literal / other gold; <= 2 error-path values; 2-3 other items' intermediates in band gold//2..2*gold+5; seeded fill; sorted-rank balance <= 20%); cannot-tell is appended LAST at judge time",
   "v3": "kept items keep their v2 lists; the new items' lists are built by the same rules (options._slot_options) against the v3 bank, rank counts continued from the kept slots, rng seed chain-v3",
-  "v4": "every list rebuilt by options.build_mc over the v4 bank with the habit numbers among the forbidden values, rng seed chain-v4"
+  "habit_free": "every list rebuilt by options.build_mc over this bank with the habit numbers among the forbidden values, rng seed chain-v4"
  },
  "construction_v3": {
   "generator": "scripts/build_chain_v3.py (bank v2's generator, start 6..60, seed 20261120)",
@@ -242,7 +242,7 @@
    "depth_3": 4
   }
  },
- "habit_v4": {
+ "habit_free": {
   "numbers": [
    0,
    1,
@@ -266,9 +266,9 @@
    42
   ],
   "rule": "a number is a habit number when, for some method (Qwen3.6-27B, bank v3, six methods), it is one of the answers the method's digest states in at least 10% of the chains where it is not a true value",
-  "applies": "no new item has one as an intermediate, no bank-v4 question has one as a scored intermediate, and none is a wrong option of any list"
+  "applies": "no new item has one as an intermediate, no question of this bank has one as a scored intermediate, and none is a wrong option of any list"
  },
- "gate_v4": {
+ "gate_habit_free": {
   "k": 10,
   "max_new": 16,
   "temperature": 0.8,

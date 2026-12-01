@@ -908,9 +908,9 @@ def _plan(family: str) -> list[ReadSpec]:
         ]
     if family == "buggy_code":
         header, items = _bank(family)
-        # bank v3 (plan 0125) is read at every token of the program; an older or adapted bank
-        # (no version in its header) keeps the read it was built and frozen with, the last token
-        every = int(header.get("version", 1)) >= 3
+        # the paired bank (plan 0125) declares that every token of the program is read; a bank
+        # without that header key keeps the read it was built and frozen with, the last token
+        every = header.get("read_positions") == "all"
         return [
             ReadSpec(
                 family,

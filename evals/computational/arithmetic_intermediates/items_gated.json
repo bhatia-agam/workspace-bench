@@ -2,7 +2,7 @@
  "family": "arithmetic_intermediates",
  "bank_version": 3,
  "supersedes": "items_v2.json (frozen; plan 0139)",
- "source": "evals/workspace-bench/hillclimbing_evals/multi_token/arithmetic_intermediates/<variant>.json (source repo; items unchanged, each carrying its variant's frozen read cell and role); 14 of the 24 variants kept (Agam, 2026-09-16); 13 since plan 0083 removed frac (2026-11-08); v3 (scripts/build_arith_v3.py): v2 questions re-gated, failures and habit-number questions replaced within their variant by gen_arith candidates, fracsmall and subsubx dropped and their slots filled the same way in eight other variants",
+ "source": "evals/workspace-bench/hillclimbing_evals/multi_token/arithmetic_intermediates/<variant>.json (source repo; items unchanged, each carrying its variant's frozen read cell and role); 14 of the 24 variants kept (Agam, 2026-09-16); 13 since plan 0083 removed frac (2026-11-08); gated bank (scripts/build_arith_gated.py): bank v2's questions re-gated, failures and habit-number questions replaced within their variant by gen_arith candidates, fracsmall and subsubx dropped and their slots filled the same way in eight other variants",
  "variants": {
   "absval": {
    "shape": "abs(a - b) * c",

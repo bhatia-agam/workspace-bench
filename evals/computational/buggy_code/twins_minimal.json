@@ -1,5 +1,5 @@
 {
- "note": "Bank v3 candidate clean twins (plan 0125): each is its buggy program with only the bug fixed, inputs and every other line unchanged. `replaces` is the bank v2 twin it stands in for. scripts/buggy_pair_gate_modal.py executes and gates them; scripts/build_buggy_v3.py takes one when the v2 twin is not a minimal edit or fails its gate.",
+ "note": "Candidate clean twins for the paired bank (plan 0125): each is its buggy program with only the bug fixed, inputs and every other line unchanged. `replaces` is the twin of items_v2.json it stands in for. scripts/buggy_pair_gate_modal.py executes and gates them; scripts/build_buggy_paired_bank.py takes one when that twin is not a minimal edit or fails its gate.",
  "twins": [
   {
    "name": "py-quantity-refund-credit-clean",

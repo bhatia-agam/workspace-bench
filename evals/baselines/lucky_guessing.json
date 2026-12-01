@@ -1140,7 +1140,7 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4",
+   "instrument": "chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4",
    "written": "2026-11-30T18:45:06+00:00"
   },
   "uniform": {
@@ -1161,7 +1161,7 @@
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4",
+   "instrument": "chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4",
    "written": "2026-11-30T18:47:44+00:00"
   },
   "described": {
@@ -1182,7 +1182,7 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4",
+   "instrument": "chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4",
    "written": "2026-11-30T18:47:44+00:00"
   }
  },

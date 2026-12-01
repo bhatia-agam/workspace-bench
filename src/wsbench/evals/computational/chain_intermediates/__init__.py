@@ -1,6 +1,6 @@
 """Chained intermediates: a two- or three-step arithmetic chain with the start number given last,
 answered with no chain of thought; can a lens name an intermediate the model computed but never
-wrote? Bank v4 (plan 0138): every intermediate in 10..99, frozen 8-option MC lists."""
+wrote? The habit-free bank (plan 0138): every intermediate in 10..99, frozen 8-option MC lists."""
 
 from wsbench.evals.computational.chain_intermediates import prompts as _prompts
 from wsbench.judge_config import JudgeConfig
@@ -16,9 +16,9 @@ SPEC = register(
         group="computational",
         # plan 0110 (2026-11-23): bank v3 = bank v2 minus the 66 items whose scored intermediate
         # is not required, chance-prone or a duplicate, plus 66 new gated chains (120 items);
-        # plan 0138: bank v4 = bank v3 with the 22 questions whose scored intermediate is a habit
-        # number replaced, and no habit number among the wrong options
-        bank=family_rel("chain_intermediates") / "items_v4.json",
+        # plan 0138: the habit-free bank = bank v3 with the 22 questions whose scored
+        # intermediate is a habit number replaced, and no habit number among the wrong options
+        bank=family_rel("chain_intermediates") / "items_habit_free.json",
         judge=JudgeConfig(prompt_version=PROMPT_VERSION),
         metric="pass_rate",
         higher_is_better=True,

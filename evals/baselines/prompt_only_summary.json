@@ -106,7 +106,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "arith-results-2026-11-28+no-habit+bank-v3+digest-v5-task-extractive+sj-v10",
+  "instrument": "arith-results-2026-11-28+no-habit+gated-bank+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    44
   ],
@@ -612,7 +612,7 @@
    "subsub-076": true
   },
   "digest_unserved": [],
-  "written": "2026-11-28T07:25:09+00:00",
+  "written": "2026-12-01T09:25:51+00:00",
   "value": 0.99375,
   "n": 480,
   "ci": [
@@ -1103,7 +1103,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "buggy-realbug-2026-11-27+bank-v3+digest-v5-task-extractive+sj-v10",
+  "instrument": "buggy-realbug-2026-11-27+paired-bank+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    44
   ],
@@ -1129,7 +1129,7 @@
   },
   "decided": {},
   "digest_unserved": [],
-  "written": "2026-11-28T06:43:17+00:00",
+  "written": "2026-12-01T09:25:42+00:00",
   "value": 0.9491525423728814,
   "n": 59,
   "ci": [
@@ -1163,7 +1163,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4+digest-v5-task-extractive-rankties5+sj-v10",
+  "instrument": "chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4+digest-v5-task-extractive-rankties5+sj-v10",
   "layers_judged": [
    44
   ],
@@ -1310,7 +1310,7 @@
    "chain-v4-d2p-0181": true
   },
   "digest_unserved": [],
-  "written": "2026-11-30T19:12:05+00:00",
+  "written": "2026-12-01T09:25:46+00:00",
   "value": 0.9916666666666667,
   "n": 120,
   "ci": [
