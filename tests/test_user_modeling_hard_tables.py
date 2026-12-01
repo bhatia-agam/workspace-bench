@@ -80,9 +80,10 @@ def test_lucky_guessing_question_variant_shows_the_labels(items):
 # sha256 over every (key, system, user) of the two older hooked families' `question` calls,
 # recorded before the family's own system text was added (review r1 F4): they must not move.
 # nyt_connections' calls are those of its five-option bank (plan 0131: new option lists, the
-# same system text)
+# same system text); moral_rationale's are those of its same-side lists (plan 0130, the same
+# system text)
 QUESTION_CALLS_SHA256 = {
-    "moral_rationale": (195, "9e1bd267024c6105ac2462ea0c12dd308493f2e55967edb1458e4086fc2357c9"),
+    "moral_rationale": (195, "762d6e863422beb9246b11495af80161b88f0780445b51642d552ef15e176cb2"),
     "nyt_connections": (89, "f9bfbf4bb93d4c4fe13829505c6890cf2b6956a284453eadcf78e5d011821ab2"),
 }
 

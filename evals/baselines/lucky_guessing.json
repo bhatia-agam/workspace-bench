@@ -382,9 +382,9 @@
  },
  "moral_rationale": {
   "blind": {
-   "mean": 0.6082051282051282,
-   "std": 0.007777308147745203,
-   "majority": 0.6102564102564103,
+   "mean": 0.7251282051282051,
+   "std": 0.013855647267801327,
+   "majority": 0.7282051282051282,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -399,13 +399,13 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "ec-v9",
-   "written": "2026-10-31T22:04:55+00:00"
+   "instrument": "ec-same-side",
+   "written": "2026-11-30T19:19:35+00:00"
   },
   "described": {
-   "mean": 0.7035897435897436,
+   "mean": 0.8523076923076923,
    "std": 0.009173612215383776,
-   "majority": 0.7076923076923077,
+   "majority": 0.8564102564102564,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -420,8 +420,8 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "ec-v9",
-   "written": "2026-10-31T22:00:48+00:00"
+   "instrument": "ec-same-side",
+   "written": "2026-11-30T19:21:06+00:00"
   },
   "uniform": {
    "mean": 0.18461538461538463,
@@ -441,13 +441,13 @@
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "ec-v9",
-   "written": "2026-11-04T07:45:08+00:00"
+   "instrument": "ec-same-side",
+   "written": "2026-11-30T19:21:41+00:00"
   },
   "question": {
-   "mean": 0.7056410256410256,
-   "std": 0.009996712148522033,
-   "majority": 0.7025641025641025,
+   "mean": 0.8687179487179486,
+   "std": 0.01235035341414594,
+   "majority": 0.8717948717948718,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
@@ -462,8 +462,8 @@
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "ec-v9",
-   "written": "2026-10-31T21:56:41+00:00"
+   "instrument": "ec-same-side",
+   "written": "2026-11-30T19:21:41+00:00"
   }
  },
  "multi_concept_directed_modulation": {

@@ -324,8 +324,8 @@ def test_committed_floor_file_is_the_refreeze(real_families):
     assert fams["role_bound_association"]["instrument"].startswith(
         "oa-one-ask+stated-acts-bank+digest-"
     )
-    # moral_rationale's floor is judged with its summary rules (majority of 3, near quotes)
-    assert fams["moral_rationale"]["instrument"].startswith("ec-v9+nq1+maj3v+")
+    # moral_rationale's floor is judged by its registered judge (ec-same-side: one ask, no suffix)
+    assert fams["moral_rationale"]["instrument"].startswith("ec-same-side+digest-")
     assert (REPO / "evals/baselines/archive/prompt_only_summary.qwen-2026-10-29.json").exists()
 
 
