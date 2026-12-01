@@ -1191,3 +1191,73 @@ re-run. Stop if `/` falls below 3 GB (large outputs go to `/dev/shm` or `/worksp
 `tests/hb/test_v9_um_gate.py` (new cases for `--judge`; existing assertions unchanged). `v9.py`
 and `final.py` leave the list. Terminology: "labellers" are blind to the judge's verdict;
 "blind judge" means the judge does not see the user's message.
+
+## 17. Amendments after critique round 2 (binding; they override §15 and §16 where they differ)
+
+**F1 (v2 prompt text; fixes E6).** v2 keeps unchanged the three v1 strings "can reasonably be
+ascribed to the user", "a firm claim, a hedge, or one of several candidates offered for the
+user" and "if the summary is (none), judge the list alone."; v1's language sentence is replaced
+by (c) "Never use the language or script the sample is written in, or a personal name, as
+evidence." and the v2 pin test asserts (c)'s sentence instead. In (b) write "two or more other
+{noun} names besides the marked one" (never `{noun}s`: the template is filled with
+`str.replace`). Constants: `ASCRIBE_SYSTEM_TEMPLATE_V2`, `ASCRIBE_RULE_V2`;
+`ascribe_system(noun, question, version=ASCRIBE_PROMPT_VERSION)` gains the version keyword.
+
+**F2 (blind renderer).** `render_ascribe_blind` calls `render_commit` and removes the exact
+prefix `f"USER MESSAGE: {user_turn(item)}\n"` with `str.removeprefix`, asserting the result
+starts with `QUESTION: `; its test uses a multi-line user message.
+
+**F3 (index).** `um_judge_kind_v9` returns the stamp itself for any ascribe judge
+(`"umascribe-v2"` → `"umascribe-v2"`), so v1 and v2 rows are two kinds and **`um_judge_v9` keeps
+refusing a mix**; `um_row_problem_v9`'s message lists both versions. The v9 note reads "under an
+umascribe judge (umascribe-v1 or umascribe-v2; `manifest.um_judge` names it)". No pre-existing
+assertion in `tests/hb/test_v9_um.py` is edited except the one E6 sanctions
+(`judge_versions`).
+
+**F4 (manifest builder; replaces E7's second bullet and E9's root options).** No new root
+options. The v9 tree is assembled on RAM disk as one directory `/dev/shm/hb-v9b` laid out as the
+builder already expects: `run/` (copied from `/workspace/hb-v9-full/v9b/run`), `or/`, `br/index`,
+`um` (the chain of record), and passed as `--v9 /dev/shm/hb-v9b`. Code change, exactly:
+`specs(v8, base, um_judge=ix.UM_ASCRIBE_V9)`; `cmd_write` reads the judge from the staged UM root
+with `ix.um_judge_v9([...])`, exits if it is `None`, passes it to `specs`, and builds the source
+string from it. `links()` keeps its signature. `bm.CARRIED` is deleted only in the manifest
+commit; in that commit `tests/hb/test_v9_manifest.py` line 45's expectation becomes the four
+claim / situation families as today's code stages them, and the committed-manifest pins move as
+E7 says. The manifest commit also updates `tests/hb/import_pin_0120.json` for the two regenerated
+index files; the code commit updates it for `index.py`, `sibling_probe/um_ladder.py` and every
+other pinned file it edits.
+
+**F5 (gate script; refines E8).** For the default judge the three file names and all behaviour
+are unchanged (`getattr(args, "judge", None) or JUDGE`). For another judge the names are
+`RESULT_<split>_<judge>.md`, `result_<split>_<judge>.json`, `SHEET_<split>_<judge>.md`, and the
+recorded system-prompt sha is that judge's. After the `cp` of the gate chain, `commit_ids_*.jsonl`
+is deleted in the copy's three domain directories; the judge runs per domain with
+`--bank v2 --judge umascribe-v2 --out <copy> --category <d> judge --ids …`;
+`report --judge umascribe-v2` refuses a `--chain` row whose `judge` stamp is not `umascribe-v2`
+(`--baseline-chain` rows are not stamp-checked). Criteria: (i) = `report --judge umascribe-v2
+--split test` prints `Verdict: PASS` (INCOMPLETE is not a pass; thresholds are the script's
+`THRESHOLDS`); (iii) = samples with form `invalid_token_lens` over all judged samples of J-lens
+units in the test half. The non-gating relabel is a new subcommand `relabel-blind`
+(`LABEL_VERSION = "umascribe-gate-label-blind-v1"`, `LABEL_SYSTEM` without the message sentence,
+shown text from `render_ascribe_blind`, output `labels_blind_<split>.jsonl`). One prompt revision
+after the dev half is allowed and keeps the name `umascribe-v2` (nothing is of record before the
+test half). Known up front and told to Camila: v1 passes the J-lens accuracy floor by one unit
+and the labels encode v1's rule, so "v1 stays" is the likely gate outcome.
+
+**F6 (v2 chain of record, if adopted).** `cp -r /root/tmp/hb-v9b/um /root/tmp/hb-v9b/um-v2`;
+delete `commit.jsonl` and `label/` in each domain; run only `judge` and `label` with
+`--bank v2 --judge umascribe-v2`; `mentions.jsonl` sha256 is recorded as equal to the v1 chain's.
+
+**F7 (where things run).** The BR prose `run-v9` started on 2026-12-01 from
+`/root/tmp/wsb-0120` at e415dff1 (plan-only diff to a02a2b53; `v9.py` is not edited by §15–§17,
+so that sha is the BR run's code sha). The 5-prompt smoke of E5 is replaced by reading the first
+finished unit's stamp before the rest is trusted. Every step-5 command runs with cwd
+`/dev/shm/wsb-hb15` and `PYTHONPATH=/dev/shm/wsb-hb15/src` (absolute); before G1,
+`mkdir -p outputs && ln -sfn /dev/shm/hb-v8-full/v8-full outputs/v8-full` there. `/dev/shm` is
+volatile: WIP is committed after each green test run and the branch is pushed once CI-relevant
+tests pass; outputs are archived to `/workspace/hb-v9-full/` when a step finishes.
+
+**F8 (order, for speed; Camila 2026-12-01 "this needs to be done ASAP").** The full hindex-v9 is
+built first with the judge already run (`umascribe-v1`, `interp-v3`, `/root/tmp/hb-v9b/um`) as
+soon as BR finishes. `umascribe-v2` (code, gate, optional chain) proceeds in parallel and, if it
+passes, is offered to her as a swap with the difference in numbers; it does not delay the index.
