@@ -438,6 +438,6 @@ def test_a_luna_run_without_judge_fallback_makes_no_claude_call(
         assert digests and all("reasoning" not in c["extra_body"] for c in digests)
     assert not res.pinned_instrument
     # the family's literals stay in a Luna row's stamp (R8); config.summarizer is the record
-    if name in ("agentic_misalignment/summary", "jailbreak_recognition/summary"):
+    if name == "agentic_misalignment/summary":
         assert "+sonnet-digest" in res.config["prompt_version"]
         assert "+opus5-fb" in res.config["prompt_version"]

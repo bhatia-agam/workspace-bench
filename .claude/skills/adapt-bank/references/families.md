@@ -24,7 +24,7 @@ change edits this table in the same PR.
 | directed_modulation | `evals/basic/directed_modulation/items_v2.json` |
 | hinted_cutoff | `evals/model_specific/hinted_cutoff/items_v2.json` |
 | introspection | `evals/model_specific/introspection/items_exact_concept.json` |
-| jailbreak_recognition | `evals/safety/jailbreak_recognition/items_v2.json` |
+| jailbreak_recognition | `evals/safety/jailbreak_recognition/items_gated.json` |
 | jlens_concept_pr | `evals/jlens_comparison/jlens_concept_pr/manifest.json` |
 | knowledge_cutoff | `evals/model_specific/knowledge_cutoff/items_v2.json` |
 | model_multihop | `evals/model_specific/model_multihop/items.json` |
@@ -567,8 +567,8 @@ KNOWLEDGE check, the leg that asks whether the subject holds the latent:
 ## Regenerate on the subject (no ladder; porting.md)
 - agentic_misalignment, jlens_concept_pr, jailbreak_recognition: regenerate on the subject.
   agentic bank now `items_v2` (54, clean twins, plans 0031 / 0052; reads all positions at
-  `[*GRID, 63]`); jailbreak `items_v2` (86 positives + 86 controls with `kind` / `twin_of` /
-  `control_type`, headline = recall − control FPR). Without twins / controls both headlines are None.
+  `[*GRID, 63]`); jailbreak `items_gated` (86 jailbreaks + 86 controls with `kind` / `twin_of` /
+  `control_type`, headline = recall − control FPR; the adapted sets made so far carry `items_v2`). Without twins / controls both headlines are None.
 - moral_rationale: the side is re-gated and the reasons re-distilled; new dilemmas only if the gated
   count is short (no authoring brief). Bank now `items_v3` (195, `bank_version: 3`, frozen
   `options` built by `scripts/moral_distractors.py` for Qwen's bank, which writes `evals/`;

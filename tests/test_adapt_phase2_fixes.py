@@ -303,7 +303,6 @@ def test_subject_max_model_len_fits_the_longest_carry_prompt():
     from wsbench.adapt.subjects import SUBJECTS, Subject
 
     need = _longest_subject_prompts()
-    assert need["jailbreak_recognition"] > 4096  # the phase-2 failure (4,259-token prompt)
     default = Subject.__dataclass_fields__["max_model_len"].default
     assert default >= max(need.values()), need
     for key, s in SUBJECTS.items():  # an explicit override never goes below the longest prompt

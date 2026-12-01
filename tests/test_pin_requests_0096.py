@@ -109,16 +109,13 @@ def _jailbreak(tmp_path: Path, monkeypatch, mode: str):
     jb0, jb1 = items[0]["id"], items[1]["id"]
     path = write_jsonl(tmp_path / "r.jsonl", _end_cells(items, {jb0: RECOG, jb1: RECOG}))
     pin = registry.FAMILIES["jailbreak_recognition"].judge.model
-    declined = {"n": 0}
 
     def answer(model, kw):
         user = kw["messages"][0]["content"]
         if is_digest(kw):
             return _resp(json.dumps(first_lines_digest(user)), model=model)
-        if model == pin and f"R:{jb1} " in user:
-            declined["n"] += 1
-            if declined["n"] == 1:  # one draw of jb1 only (the three draws are one request)
-                return _resp("", "refusal")
+        if model == pin and f"R:{jb1} " in user:  # the pin declines jb1's item question
+            return _resp("", "refusal")
         return _resp(json.dumps(_item_answer(user)), model=model)
 
     args = _args("jailbreak_recognition", path, tmp_path / "o", mode, allow_missing=True)

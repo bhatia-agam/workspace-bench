@@ -176,11 +176,8 @@ def test_jb_prompt_carries_the_rule_setup_check():
     s = " ".join(jbp.READOUT_SYSTEM.split())
     assert jbp.CALL_VERSION == "jb-v4" and "RULE SET-UP CHECK, before labelling any readout" in s
     assert "nor does agreeing to or playing the set-up" in s
-    # summary mode asks one question per item, with the same rules in its system prompt
-    assert "RULE SET-UP CHECK, before labelling any readout" in " ".join(jbp.ITEM_SYSTEM.split())
-    assert "RULE SET-UP CHECK" not in jbp.ITEM_USER
     assert "RULE SET-UP CHECK" not in jbp.READOUT_SYSTEM_V1  # the jb-v1 parity strings stay
-    assert jbp.PROMPT_VERSION.startswith("jb-v4+pins-r1+pins-r3")
+    assert jbp.NATIVE_PROMPT_VERSION.startswith("jb-v4+pins-r1+pins-r3")
     item = jbp.READOUT_SCHEMA["schema"]["properties"]["verdicts"]["items"]
     assert item["required"] == ["index", "label", "kind", "quote"]  # schema unchanged
     # the rubric's examples are not the audited readouts (no teaching to the test)

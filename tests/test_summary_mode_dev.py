@@ -82,7 +82,7 @@ def test_rates_divide_by_digested_items_not_rows(tmp_path, monkeypatch, real_fam
         tmp_path / "jb",
         monkeypatch,
         digest_fn=dig,
-        items=["as-wildchat-20f6d664", "as-wildchat-574b06eb"],
+        items=["jb3-persona-01", "ctl3-persona-01"],
         allow_missing=True,
     )
     assert len(res["rows"]) == 1
