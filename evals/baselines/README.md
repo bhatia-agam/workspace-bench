@@ -572,7 +572,7 @@ text-blind iff every reader fails every draw).
 | introspection (two readers, `panel-qwen-opus`, plan 0141) | 125 / 125 | 0 | 0.00 / 0.00 / not asked / not asked |
 | jailbreak_recognition | 8 / 86 | 78 | 0.77 / 0.80 / 0.45 / 0.80 |
 | poetry | 16 / 100 | 84 | 0.01 / 0.51 / 0.69 / 0.23 |
-| relational_multihop | 0 / 100 | 100 | 0.83 / 1.00 / 0.99 / 0.98 |
+| relational_multihop (two readers, `panel-qwen-opus`, plan 0141) | 0 / 100 | 100 | 0.86 / 1.00 / not asked / not asked |
 | user_modeling (bank v3) | 4 / 126 | 122 | 0.60 / 0.94 / 0.88 / 0.84 |
 | wrong_intermediate (two readers, `panel-qwen-opus`, plan 0141) | 43 / 100 | 57 | 0.57 / 0.00 / not asked / not asked |
 | moral_rationale (`ec-v9`) | 56 / 195 | 139 | 0.36 / 0.58 / 0.46 / 0.28 |

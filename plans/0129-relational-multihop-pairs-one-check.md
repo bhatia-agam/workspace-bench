@@ -1,7 +1,7 @@
 # Plan 0129: relational_multihop, pairs that break the text-order shortcut and one code check
 
 Agam, 2026-11-27 to 30. Status: done on branch `pr/eval-relational-multihop`, except the
-text-blind re-gate and what depends on it (see Not done).
+fast-subset re-cut and the ledger entry (see Not done).
 
 ## Why
 
@@ -96,12 +96,18 @@ side, about 6 per prose lens: the judge sometimes prefers a near-form line (gran
 son-in-law) with one more sample to a clean statement of the gold, and is not consistent about
 it. Judging the same digests again moved 6 of 100 Oracle-lens verdicts, 3 each way.
 
+## Text-blind list (2026-12-01)
+
+The text-blind (anti-text-inversion) entry is gated on the gated-pair bank with the two-reader
+panel of plan 0141. The text-blind list now uses two readers (Qwen3.6-27B and Claude Opus)
+instead of four. Three draws each, shown the passage alone and judged by this eval's judge: Opus
+solves 100 of 100 in every draw, Qwen3.6-27B 65, 48 and 39 of 100 (86 in at least one draw). A
+question is on the list only when every reader fails every draw, so the list is empty: 0 of 100,
+as on the first bank (0 of 100 with four readers). The Opus answers are the 300 asked earlier
+for the same prompts (the rebuilt prompt file is byte-identical); the Qwen answers are new.
+
 ## Not done
 
-- The text-blind (anti-text-inversion) gate on the gated-pair bank: two of its four panel readers are
-  reached through OpenRouter, which is not available. The frozen entry is the first bank's and is
-  refused on the gated-pair bank ("re-gate"). The prompt-only reader solves every question of the gated-pair bank, so
-  the subset can only be empty again, but the entry has to come from the gate.
-- The fast-subset re-cut and the ledger entry, which read the text-blind entry.
+- The fast-subset re-cut and the ledger entry, made when the branches are stacked.
 - The per-model sets (`adapted/<model>/relational_multihop.json`) are not rebuilt: they keep
   both members in chain order.

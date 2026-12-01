@@ -9,7 +9,7 @@
   "producer": "wsbench.produce Producer (method logit_lens, layers=[63], store=none, dataset=none) on one Modal B200 (the bundled producer of the reproduce commands): all 100 items of the relational_multihop gated-pair bank read in one run, model revision 6a9e13bd6fc8f0983b9b99948120bc37f49c13e9, source = branch eval/relational-multihop (plan 0129)",
   "bench": {
    "judged": "branch eval/relational-multihop (plan 0129): relational_multihop on its registered gated-pair bank (items_gated_pairs.json, 100 items, 50 pairs), summary instrument rel-quote-check+gated-pairs, layers=63; every digest and judge call new",
-   "note": "partial freeze of one family (the gated-pair bank and the one-ask judge replace the entry frozen under rel-v3+relgate-v6); the entry has no ati part: the family's text-blind entry awaits its re-gate on the new bank"
+   "note": "partial freeze of one family (the gated-pair bank and the one-ask judge replace the entry frozen under rel-v3+relgate-v6); the entry has no ati part: the family's text-blind list, gated with two readers (plan 0141), is empty"
   },
   "verified": "relational_multihop: every plan row has its cells (974 cells at layer 63, 0 missing, 0 unjudged), complete; 0 of 100 items pass (69 one-relation picks, 31 cannot tell)",
   "kept_from": [
@@ -4040,7 +4040,7 @@
    "rel-s1413-b": false
   },
   "digest_unserved": [],
-  "written": "2026-12-01T11:03:49+00:00",
+  "written": "2026-12-01T11:04:22+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "c6cf9dd7756c19369f826b6e00fec9a43f8790421305dbaad0a111684b21edeb"
  },

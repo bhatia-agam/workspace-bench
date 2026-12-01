@@ -346,8 +346,13 @@ All on the gated-pair bank under `rel-quote-check+gated-pairs` (n = 100 question
   described 0.076 ±0.011, uniform 0.056, against the bar 1/18 + 0.05 = 0.106. Blind is below
   chance because the options-only gate removed the scenes whose gold the guesser favours.
 - **Logit lens at the last layer** (L63): **0.000** (69 one-relation picks, 31 cannot tell).
-- **Text-blind subset (anti-text inversion)**: not re-gated on the gated-pair bank. The frozen
-  entry is the first bank's (0 of 100 items) and is refused until the panel is run again.
+- **Text-blind subset (anti-text inversion)**: 0 of 100 questions, gated on the gated-pair bank
+  (plan 0141). The text-blind list now uses two readers (Qwen3.6-27B and Claude Opus) instead of
+  four. Shown the passage alone, three draws each, Opus solves 100 of 100 in every draw and
+  Qwen3.6-27B 65, 48 and 39 (86 in at least one draw); a question is on the list only when
+  every reader fails every draw, and Opus fails none. The first bank's four-reader entry also
+  held 0 of 100. The per-model text-blind score of relational_multihop is not reported on the
+  adapted sets until they are gated again; their entries are kept and marked stale.
 
 ## Scores (Qwen3.6-27B, the gated-pair bank, `rel-quote-check+gated-pairs`)
 

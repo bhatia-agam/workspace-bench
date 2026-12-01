@@ -60157,6 +60157,11 @@
   "macro_exception": "Camila 2026-11-09 (GLM-5.3): explicit exception to the n >= 20 minimum (19 in A)"
  },
  "relational_multihop": {
+  "stale": {
+   "gated_under": "rel-v3+relgate-v6",
+   "label_now": "rel-quote-check+gated-pairs",
+   "why": "the judge is asked once and the only code check is that its quote is found (the word-order gate in code was removed), plan 0129; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1+qwen27b",
   "answerer": "panel",
   "claude_slot": "opus",
