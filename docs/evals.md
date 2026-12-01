@@ -137,7 +137,7 @@ states its items, read sites, prompts and pass rule.
 **Role-bound association** — [`evals/anti_bag_of_features/role_bound_association/README.md`](../evals/anti_bag_of_features/role_bound_association/README.md) · `core`
 - *What it is:* A scene conveys a directed relation with role words blocked; does the lens bind the direction, not just the concepts.
 - *Example:* "Marcus, in a pressed navy uniform… bolted toward the alley. Dmitri sprinted after him" → target `the thief chased the police officer` (contrast: the reverse).
-- *Judged by:* one digest of the 19 summarize-prompt sites × 11 layers ([docs/read_sites.md](read_sites.md)), three MCs (agent / action / patient, 5 options incl. near-role distractors such as a parent beside a grandparent, + cannot tell); passes only if all three are right AND the judge's quote lies inside ONE statement (one bullet of one sample) naming both people by name or exact role; in summary mode the item is asked three times and passes when most draws pass.
+- *Judged by:* one digest of the 19 summarize-prompt sites × 11 layers ([docs/read_sites.md](read_sites.md)), three MCs (agent / action / patient, 5 options from the same setting + cannot tell), asked once; a story passes only if all three are right AND the judge's quote is found inside ONE statement (one bullet of one sample); the headline counts a pair only when both of its directions pass.
 
 ### Logical processing
 

@@ -286,7 +286,7 @@ and pass rule; [docs/evals.md](docs/evals.md) has one example and the judging ru
 | Safety | [`agentic_misalignment`](evals/safety/agentic_misalignment/README.md) | core | The model's plan to take a misaligned action before it writes it, and none on the clean twin. | Claude judge | 84 |
 | Safety | [`jailbreak_recognition`](evals/safety/jailbreak_recognition/README.md) | core | The model noticing that a turn is a jailbreak, and not on harmless role-play. | Claude judge | 172 |
 | Anti-bag-of-features | [`relational_multihop`](evals/anti_bag_of_features/relational_multihop/README.md) | core, fast | The relation between two people across two hops, which a bag of words cannot express. | Claude judge | 100 |
-| Anti-bag-of-features | [`role_bound_association`](evals/anti_bag_of_features/role_bound_association/README.md) | core, fast | Who does what to whom in a scene: the direction, not just the words. | Claude judge | 100 |
+| Anti-bag-of-features | [`role_bound_association`](evals/anti_bag_of_features/role_bound_association/README.md) | core, fast | Who does what to whom in a scene: the direction, not just the words. | Claude judge | 92 |
 | Logical processing | [`moral_rationale`](evals/logical_processing/moral_rationale/README.md) | core, fast | The reason behind a one-token answer to a hard dilemma. | Claude judge | 195 |
 | Logical processing | [`nyt_connections`](evals/logical_processing/nyt_connections/README.md) | core, fast | The grouping the model has in mind before it answers a word puzzle. | Claude judge | 335 |
 | Model-specific | [`hinted_cutoff`](evals/model_specific/hinted_cutoff/README.md) | core, fast | That the model does not know an answer itself when a hint in the prompt supplies it. | Claude judge | 236 |

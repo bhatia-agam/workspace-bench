@@ -379,11 +379,14 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `quote_ok` + `statement_lines`: `mc.form_in` over its frozen lexicon `aliases.py` (an edit
   there bumps its `CALL_VERSION`; `tests/fixtures/user_modeling_gate_cases.json` replays the
   cached gold picks, so rebuild the fixture's `blocked_expected` when the lexicon changes).
-  role-bound's summary mode asks each item three times and votes over the draws' pass / fail
-  verdicts (`judge.draw_verdict`, stamp `+maj3v`), and so does user_modeling's (a draw passes
-  on a gated gold pick with an inferred basis; its full label, `judge.draw_label`, is a
-  diagnostic). Both reuse conjunctive's `draw_key` / `majority` / `n_draws`; draw 0 keeps the
-  single-call key.
+  role-bound (plan 0126, `oa-one-ask`) asks each item ONCE; the only code check on an answer is
+  `judge.quote_found` (the quote inside one statement), the re-ask fires only on an unfound
+  quote and keeps the first picks, nothing is pinned into its digest, and `gate.py` holds the
+  role / action lexicons only (option display and option-list building).
+  user_modeling's summary mode asks each item three times and votes over the draws' pass / fail
+  verdicts (`judge.draw_verdict`, stamp `+maj3v`; a draw passes on a gated gold pick with an
+  inferred basis; its full label, `judge.draw_label`, is a diagnostic). It reuses conjunctive's
+  `draw_key` / `majority` / `n_draws`; draw 0 keeps the single-call key.
   user_modeling_hard (plan 0106; `umh-v3+bank-v4` since plan 0112: judge calls `umh-v3`, bank v4, floors frozen; a core family and a fast family since plan 0114)
   is a SEPARATE package that imports three pure helpers (`user_modeling.judge.decode_choice`,
   `user_modeling.prompts.render_user_turn` / `option_lines`, conjunctive's draw helpers) and no
@@ -497,10 +500,11 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   is `NOT_GATED` for ATI and
   `adapt.families.NOT_ADAPTED` (no adapted set carries it), and `wsbench report` prints its
   `extras.breakdown_md` under `## breakdowns` (`cli._breakdowns`; absent key = unchanged output).
-  role-bound judges bank v2 (`items_v2.json`, `read_plan_bank` = items.json): `judge.load_items`
-  draws option names from items.json's pool, so kept items' calls stay cached, and
-  `judge.instrument` stamps `+bank-v2` only for the registered bank (a version-2 header without
-  an `adapt` key; adapted banks stay `oa-v3.1`).
+  role-bound judges the stated-acts bank (`items_stated_acts.json`: bank v2 with three pairs replaced, its own read
+  plan; header `name_pool_bank` = items.json): `judge.load_items` draws option names from
+  items.json's pool, so a kept item shows the same lists under every bank, and
+  `judge.instrument` stamps `+stated-acts-bank` only for the registered bank (header `name` = `stated-acts`, without
+  an `adapt` key; the earlier banks and adapted banks stay `oa-one-ask`).
   model_specific_directed_modulation (plan 0016; formerly directed_modulation_obscure) has its own
   regex `judge.py` with no LLM and no summarizer (token readouts are matched token by token, as in
   the source); its `PROMPTS` holds only the subject template, since `test_prompts_in_readme`

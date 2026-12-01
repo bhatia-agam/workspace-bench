@@ -40,7 +40,7 @@ change edits this table in the same PR.
 | nyt_connections | `evals/logical_processing/nyt_connections/items.json` |
 | poetry | `evals/basic/poetry/items_v5.json` |
 | relational_multihop | `evals/anti_bag_of_features/relational_multihop/items.json` |
-| role_bound_association | `evals/anti_bag_of_features/role_bound_association/items_v2.json` |
+| role_bound_association | `evals/anti_bag_of_features/role_bound_association/items_stated_acts.json` |
 | typo | `evals/basic/typo/items_v2.json` |
 | user_modeling | `evals/association/user_modeling/items_v3.json` |
 | user_modeling_hard | `evals/association/user_modeling_hard/items.json` |
