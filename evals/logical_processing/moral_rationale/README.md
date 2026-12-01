@@ -169,7 +169,7 @@ from a separate run, and it passes 15 of the 108: a fourth draw would move some 
 list. The per-model text-blind score of moral_rationale is not reported on the adapted sets
 until they are gated again; their entries are kept and marked stale.
 
-**Fast subset** (`--fast`, `fast-after-moral-rationale`): the 108 text-blind items and no
+**Fast subset** (`--fast`, `fast-after-conjunctive-association`): the 108 text-blind items and no
 other, since the list is longer than half the bank. A fast score of this eval is its text-blind
 score.
 

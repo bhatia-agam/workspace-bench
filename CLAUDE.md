@@ -1334,6 +1334,20 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `AFTER_MSDM`; the five outcome-selected files hold bank v3's entry and fail closed for this
   family (`tests/test_fast_subset.py`, `NOT_REFROZEN`). Wherever this bullet says another cut
   is the default, read `fast-after-moral-rationale`.
+  **Plan 0124 (2026-12-01): `fast.DEFAULT = "fast-after-conjunctive-association"`, the
+  fourteenth re-cut** (same command and seed, after conjunctive_association's gated bank,
+  `items_gated.json`, and its text-blind list gated again: 20 of the 100 questions, 26
+  before): `fast_after_conjunctive_association.json` differs from
+  `fast_after_moral_rationale.json` in `version` and in that family's entry and cut record
+  alone (20 text-blind and 30 random questions, 3 of them among the 50 of the cut before; 1,349
+  units and 1,585 read items in all, as before), so every other family's earlier row and FAST
+  file stays valid. An earlier conjunctive_association row is stale and an earlier FAST file of
+  it is refused (other items). `tests/test_fast_core_half.py` pins it as `LATEST`
+  (`RECUT_CONJ`) and the cut before it as `AFTER_MORAL`; the five outcome-selected files hold
+  an earlier bank's entry and fail closed for this family (`tests/test_fast_subset.py`,
+  `NOT_REFROZEN`, with the `conj_refrozen_bank` fixture for the tests of the 2026-11-20
+  re-freeze). Wherever this bullet says another cut is the default, read
+  `fast-after-conjunctive-association`.
   **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
   Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
   note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is
