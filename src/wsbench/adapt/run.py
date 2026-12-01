@@ -710,13 +710,46 @@ def bank_rel(family: str) -> str:
     return path.relative_to(REPO_ROOT).as_posix()
 
 
-def bank_version(family: str) -> int:
-    """The version of the bank an adaptation ports (``bank_rel``): ``items_v<N>.json`` -> N,
-    ``items.json`` -> 1."""
-    import re
+# The number of a bank whose file is a bare list named for what it is: no header and no item
+# field carries one. Keyed by the bank's file name; consulted before anything else.
+BANK_NUMBERS: dict[str, int] = {}
 
-    m = re.search(r"items_v(\d+)\.json$", bank_rel(family))
-    return int(m.group(1)) if m else 1
+
+def _whole(value: object) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def bank_number(path: Path) -> int:
+    """The number an adaptation records for the bank file ``path``. A listed file name
+    (``BANK_NUMBERS``) first; then the two names that have always carried it, ``items_v<N>.json``
+    -> N and ``items.json`` -> 1, whatever the file holds, so no recorded number moves; then, for
+    a bank named for what it is, the header's whole-number ``version``, else the items' own
+    ``bank_version`` when every item has the same whole number, else 1."""
+    import json
+
+    if path.name in BANK_NUMBERS:
+        return BANK_NUMBERS[path.name]
+    if m := re.fullmatch(r"items(?:_v(\d+))?\.json", path.name):
+        return int(m.group(1) or 1)
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return 1
+    if isinstance(doc, dict) and (header := _whole(doc.get("version"))) is not None:
+        return header
+    items = doc if isinstance(doc, list) else doc.get("items") if isinstance(doc, dict) else None
+    if isinstance(items, list) and items and all(isinstance(it, dict) for it in items):
+        own = {_whole(it.get("bank_version")) for it in items}
+        if len(own) == 1 and None not in own:
+            return own.pop()
+    return 1
+
+
+def bank_version(family: str) -> int:
+    """The number of the bank an adaptation ports (``bank_rel``), by ``bank_number``."""
+    from wsbench.registry import REPO_ROOT
+
+    return bank_number(REPO_ROOT / bank_rel(family))
 
 
 def registered_rows(rows: list[dict], reg_ids: set[str]) -> list[dict]:
