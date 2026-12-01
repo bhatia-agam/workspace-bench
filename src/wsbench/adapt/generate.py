@@ -188,7 +188,8 @@ def arithmetic(rng: random.Random, knobs: dict[str, Any]) -> dict[str, Any] | No
 
     header, items = original_bank("arithmetic_intermediates")
     ranges = knobs.get("ranges") or gen_arith.ranges_from_bank(items)
-    variants = [v for v in (knobs.get("only") or sorted(ranges)) if v in ranges]
+    in_bank = header["variants"]  # a tier's ranges may name a variant the bank dropped
+    variants = [v for v in (knobs.get("only") or sorted(ranges)) if v in ranges and v in in_bank]
     if not variants:
         return None
     variant = rng.choice(variants)

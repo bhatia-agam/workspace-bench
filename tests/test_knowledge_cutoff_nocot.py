@@ -174,7 +174,6 @@ def test_judge_reports_by_source(tmp_path, monkeypatch):
     rows = []
     for it in (fz, ob):
         for p in range(-4, 0):
-            # plan 0044 G2: two samples present the answer
             text = f"The answer is {it['gold']}." if p >= -2 else "context"
             rows.append({"id": it["id"], "layer": 60, "pos": p, "samples": [text]})
     path = tmp_path / "r.jsonl"

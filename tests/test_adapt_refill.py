@@ -65,9 +65,9 @@ def test_policy_covers_the_five_families_with_the_plan_thresholds():
     for fam, (unit, n_min, y_min) in want.items():
         p = rf.POLICY[fam]
         assert (p.unit, p.n_min, p.y_min) == (unit, n_min, y_min), fam
-    # the registered bank v2 (items.json's 24 pairs + 40 new gated pairs) is the pool; the
-    # adapted target stays items.json's 24 pairs (plan 0072 §0 D1)
-    assert rf.registered_pairs() == 64
+    # the registered bank v3 (59 gated pairs) is the pool; the adapted target stays
+    # items.json's 24 pairs (plan 0072 §0 D1)
+    assert rf.registered_pairs() == 59
     assert rf.POLICY["buggy_code"].target == rf.target_pairs() == 24
     for fam in set(want) - {"buggy_code"}:
         assert rf.POLICY[fam].target == len(store.original_bank(fam)[1])
@@ -216,13 +216,14 @@ def test_select_hook_applies_to_new_rows_only(monkeypatch):
 # ============================================================================ freeze (buggy pairs)
 def _registered_buggy_size():
     """(pairs, items) of the freeze's pair target and item cap: items.json's 24 pairs and 63
-    items (plan 0072 §0 D1), while the originals are the registered bank v2's 64 pairs."""
+    items (plan 0072 §0 D1), while the originals are the registered bank v3's 59 pairs."""
     return rf.target_pairs(), len(rf.target_bank())
 
 
 def _registered_buggy_rows(n_orphans_pass, n_pairs_pass=None):
     """Gate rows of the registered bank: every twin pair passes (or only the first
-    ``n_pairs_pass`` pairs, in bank order), plus ``n_orphans_pass`` clean singletons."""
+    ``n_pairs_pass`` pairs, in bank order), plus ``n_orphans_pass`` clean singletons (the
+    registered bank v3 holds pairs only, so there is none to pass)."""
     _h, items = store.original_bank("buggy_code")
     rows, orphans, paired = [], 0, set()
     for it in items:
@@ -238,26 +239,26 @@ def _registered_buggy_rows(n_orphans_pass, n_pairs_pass=None):
     return rows
 
 
-def test_freeze_buggy_target_is_24_pairs_not_the_registered_64(mdir):
-    """Plan 0072 §0 D1: with all 64 registered pairs passing, freeze selects within items.json's
-    cap and `src` quota (25 buggy / 38 clean, so 25 pairs + 7 singletons = 57 items) and the set
-    is `full` against 24 pairs with no refill block."""
+def test_freeze_buggy_target_is_24_pairs_not_the_registered_59(mdir):
+    """Plan 0072 §0 D1: with all 59 registered pairs passing, freeze selects within items.json's
+    cap and `src` quota (25 buggy / 38 clean, so 25 pairs = 50 items) and the set is `full`
+    against 24 pairs with no refill block."""
     pairs, size = _registered_buggy_size()
-    assert (pairs, size, rf.registered_pairs()) == (24, 63, 64)
+    assert (pairs, size, rf.registered_pairs()) == (24, 63, 59)
     _gate_log(mdir, "buggy_code", _registered_buggy_rows(7))
     run.freeze(MODEL, ["buggy_code"], strict=True)  # strict: no refill record needed
     rep = json.loads((mdir / "report.json").read_text())["families"]["buggy_code"]
     assert "refill" not in rep
-    assert rep["n_items"] == 2 * 25 + 7 and rep["target"] == size
+    assert rep["n_items"] == 2 * 25 and rep["target"] == size
     assert (rep["n_pairs"], rep["target_pairs"], rep["status"]) == (25, pairs, "full")
 
 
-def test_freeze_buggy_registered_pairs_and_7_singletons_is_full(mdir):
+def test_freeze_buggy_registered_pairs_is_full(mdir):
     pairs, size = _registered_buggy_size()  # 24 pairs, 63 items (items.json; plan 0072 §0 D1)
     _gate_log(mdir, "buggy_code", _registered_buggy_rows(7, n_pairs_pass=pairs))
     run.freeze(MODEL, ["buggy_code"], strict=True)
     rep = json.loads((mdir / "report.json").read_text())["families"]["buggy_code"]
-    assert rep["n_items"] == 2 * pairs + 7 and rep["target"] == size
+    assert rep["n_items"] == 2 * pairs and rep["target"] == size
     assert (rep["n_pairs"], rep["target_pairs"], rep["status"]) == (pairs, pairs, "full")
 
 
@@ -277,7 +278,7 @@ def test_freeze_buggy_clean_without_bugclaim_drops_its_pair(mdir):
     run.freeze(MODEL, ["buggy_code"])  # library default: no guard
     rep = json.loads((mdir / "report.json").read_text())["families"]["buggy_code"]
     pairs, _size = _registered_buggy_size()
-    assert (rep["n_pairs"], rep["n_items"], rep["status"]) == (pairs - 1, 2 * pairs + 5, "untried")
+    assert (rep["n_pairs"], rep["n_items"], rep["status"]) == (pairs - 1, 2 * pairs - 2, "untried")
     bank = json.loads((mdir / "buggy_code.json").read_text())
     assert clean["id"] not in {store.item_id(it) for it in bank["items"]}
     assert clean["item"]["twin"] not in {store.item_id(it) for it in bank["items"]}

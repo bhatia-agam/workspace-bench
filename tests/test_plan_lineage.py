@@ -245,20 +245,22 @@ def noroot(monkeypatch, real_families):
     reads._specs.cache_clear()
 
 
-def test_registered_header_records_the_frac_drop(noroot):
-    """The registered arithmetic bank v2 carries its v1 -> v2 drop-only step (plan 0083)."""
-    raw = json.loads(registry.bank_path(ARITH).read_text(encoding="utf-8"))
-    (step,) = raw["plan_lineage"]
-    assert step["from"] == ARITH_V1_SHA and step["to"] == reads.plan_sha(ARITH)
+def test_frozen_v2_header_records_the_frac_drop_and_v3_records_none(noroot):
+    """The frozen arithmetic bank v2 carries its v1 -> v2 drop-only step (plan 0083). Bank v3
+    (plan 0139) replaced questions, which is no drop-only step: it records no lineage."""
+    v2 = registry.bank_path(ARITH).with_name("items_v2.json")
+    (step,) = json.loads(v2.read_text(encoding="utf-8"))["plan_lineage"]
+    assert step["from"] == ARITH_V1_SHA and step["to"] != reads.plan_sha(ARITH)
     assert len(step["dropped"]) == 116 and all(i.startswith("frac-") for i in step["dropped"])
+    assert "plan_lineage" not in json.loads(registry.bank_path(ARITH).read_text(encoding="utf-8"))
 
 
-def test_v1_readouts_load_on_v2_without_frac_cells(noroot, tmp_path):
+def test_v1_readouts_refuse_on_v3(noroot, tmp_path):
+    """Readouts made for an earlier bank's plan do not load on bank v3 (no lineage reaches it)."""
     path = _arith_readouts(tmp_path, ["absval-052", "frac-000"], ARITH_V1_SHA)
-    cells, rep = reads.load(_args(path, tmp_path), ARITH)
-    assert {c.id for c in cells} == {"absval-052"}
-    assert rep.plan_lineage["from"] == ARITH_V1_SHA and rep.plan_lineage["n_dropped_items"] == 116
-    assert rep.plan_lineage["n_dropped_cells"] > 0
+    with pytest.raises(SystemExit) as e:
+        reads.load(_args(path, tmp_path), ARITH)
+    assert e.value.code == 2
 
 
 def test_unknown_sha_still_refuses_without_root(noroot, tmp_path):
@@ -281,6 +283,6 @@ def test_bank_file_pin_still_refuses_the_registered_lineage(noroot, tmp_path, mo
 def test_a_root_never_reads_the_registered_header(noroot, tmp_path, monkeypatch):
     """Under WSB_BANK_ROOT only the set's report.json counts (a root with no report refuses)."""
     want = reads.plan_sha(ARITH)
-    assert len(reads.lineage_drops(ARITH, ARITH_V1_SHA, want) or []) == 116
+    assert reads.lineage_drops(ARITH, ARITH_V1_SHA, want) is None  # bank v3 records no lineage
     monkeypatch.setenv(registry.BANK_ROOT_ENV, str(tmp_path / "no-such-set"))
     assert reads.lineage_drops(ARITH, ARITH_V1_SHA, want) is None

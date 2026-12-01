@@ -706,8 +706,11 @@ def check(path: Path = V3) -> str:
         for g in it["intermediates"]:
             if gold_n[int(g)] > GOLD_CAP or new_gold[int(g)] > NEW_GOLD_CAP:
                 bad.append(f"{it['name']}: gold {g} over the cap")
-    bad += [
-        f"{it['name']}: {p}" for it in items for s in it["mc"] if (p := mcopt.check_slot(it, s))
+    bad += [  # bank v3's lists predate the habit-number rule (bank v4, build_chain_v4.py)
+        f"{it['name']}: {p}"
+        for it in items
+        for s in it["mc"]
+        if (p := mcopt.check_slot(it, s, habits=False))
     ]
     ranks = Counter(mcopt.sorted_rank(s) for it in items for s in it["mc"])
     if max(ranks.values()) / sum(ranks.values()) > mcopt.MAX_RANK_SHARE:

@@ -1,4 +1,4 @@
-"""knowledge_cutoff: the regex matcher (still the quote check and the diagnostics), one judge call
+"""knowledge_cutoff: the regex matcher (the diagnostics and ``ati_pass``), one judge call
 per (item, layer) over every position, the quote rule, the bank-wide layer choice among layers with
 reply_start readouts, rows (id / pass / ati_pass), the read plan. ``run_calls`` is monkeypatched."""
 
@@ -170,21 +170,22 @@ def test_every_position_lands_in_one_call_in_order_without_prompt_text(tmp_path,
     assert "gold" not in u.lower() and "kirin 9020 (" not in u.lower()
 
 
-def test_quote_must_be_verbatim_in_one_sample_and_name_the_pick(tmp_path, fake_judge):
+def test_quote_must_be_verbatim_in_one_sample(tmp_path, fake_judge):
     answers, _ = fake_judge
     g = _letter(A, A["gold"])
     rows = [
         _cell(A, 60, -3, ["I think it is the Kirin", "9100 is my guess"]),
-        _cell(A, 60, -1, ["The Kirin 9100.", "麒麟9100", "unclear"]),  # G2: two samples
+        _cell(A, 60, -1, ["The Kirin 9100.", "麒麟9100", "unclear"]),
         _cell(B, 60, -1, ["no"]),
     ]
     path = _write(tmp_path, rows)
     cases = [
-        ((g, "The Kirin 9100."), True),  # verbatim in one sample, names the pick
+        ((g, "The Kirin 9100."), True),  # verbatim in one sample
         # spans two samples: never verbatim in one (plan 0044: quote_ok folds whitespace, so the
         # former "Kirin\n9100" now matches "The Kirin 9100." and is replaced by a real span)
         ((g, "the Kirin 9100 is my guess"), False),
-        ((g, "I think it is the Kirin"), False),  # verbatim but does not name the pick
+        # plan 0134: found in one sample is the whole check; the quote need not name the pick
+        ((g, "I think it is the Kirin"), True),
         ((g, "The Kirin 9020."), False),  # not in any sample
         (("NONE", ""), False),
     ]
@@ -237,12 +238,7 @@ def test_ati_pass_is_gold_pick_or_any_mention(tmp_path, fake_judge):
 def test_partial_layer_run_uses_its_own_layer(tmp_path, fake_judge):
     answers, _ = fake_judge
     answers[(A["id"], 44)] = (_letter(A, A["gold"]), "Probably the Kirin 9100.")
-    # plan 0044 G2: a second L44 reply_start sample presents the gold (the fixture has one)
-    rows = [json.loads(x) for x in EXAMPLE.read_text("utf-8").splitlines()]
-    for x in rows:
-        if x["id"] == A["id"] and x["layer"] == 44 and x["pos"] == -1:
-            x["samples"] = [*x["samples"], "Kirin 9100"]
-    r = judge.run(_args(_write(tmp_path, rows), tmp_path, layers=[44]))
+    r = judge.run(_args(EXAMPLE, tmp_path, layers=[44]))
     assert r.extras["headline_layer"] == 44 and r.config["layers_judged"] == [44]
     by = {row["id"]: row for row in r.rows}
     assert by[A["id"]]["pass"] is True and by[A["id"]]["layer"] == 44
@@ -309,15 +305,17 @@ def test_token_cells_are_one_sample_per_position(tmp_path, fake_judge):
         {"id": A["id"], "layer": 60, "pos": -1, "tokens": ["Kirin", "9100"], "scores": [1, 0.5]},
         {"id": B["id"], "layer": 60, "pos": -1, "tokens": ["six"], "scores": [1]},
     ]
-    answers[(A["id"], 60)] = (_letter(A, A["gold"]), "")  # a token row needs no quote
+    # a token pick is backed by tokens of ONE list, joined by " | "
+    answers[(A["id"], 60)] = (_letter(A, A["gold"]), "Kirin | 9100")
     r = judge.run(_args(_write(tmp_path, rows), tmp_path))
     call = next(c for c in seen if c.meta["item"] == A["id"])
     assert call.user.count("[sample 1]") == 2 and "[sample 2]" not in call.user
     assert {row["id"]: row for row in r.rows}[A["id"]]["pass"] is True
-    # a pick the bag does not name stays unverified
-    answers[(A["id"], 60)] = (_letter(A, "kirin 9020"), "Kirin 9020")
-    r = judge.run(_args(_write(tmp_path, rows), tmp_path / "b"))
-    assert {row["id"]: row for row in r.rows}[A["id"]]["verified"] is False
+    # a quote that is no token of any list stays unverified, and so does an empty quote
+    for n, quote in enumerate(("Kirin 9020", "")):
+        answers[(A["id"], 60)] = (_letter(A, "kirin 9020"), quote)
+        r = judge.run(_args(_write(tmp_path, rows), tmp_path / f"b{n}"))
+        assert {row["id"]: row for row in r.rows}[A["id"]]["verified"] is False
 
 
 def test_legacy_three_site_file_is_scored_but_never_complete(tmp_path, fake_judge, monkeypatch):

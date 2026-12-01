@@ -102,7 +102,7 @@ here: the question-only control of `scripts/hinted_cutoff_question_only.py`, +0.
 re-measured too: the 236 questions read anew at the final layer with the bundled producer
 (11,912 cells, 0 missing), digested and judged under the new stamp, and frozen with
 `freeze kind=logit_lens partial=True`: **+0.017** (2 vs 0 of 118 pairs, [0.000, 0.044]; the
-previous entry was 0.000). The raw mean over the 31 entries stays 0.120.
+previous entry was 0.000). The raw mean over the 31 entries stays 0.121.
 
 **chain_intermediates bank v3 (measured 2026-11-23, plan 0110).** The family's registered bank
 moved to `items_v3.json` (120 items: 66 of bank v2's items removed, 66 new gated chains; 113
@@ -129,6 +129,50 @@ frozen until the full ATI audit, issue #559): it is a record of bank v2 (0 of 12
 and for this family only, listed by name and pinned to bank v3 (`text_inversion.STALE_NO_ITEM_PENDING_AUDIT`), an
 entry of another bank with no id still means "no ATI item", so the family is skipped
 under the flag as before (`evals/computational/chain_intermediates/README.md`, plan 0110).
+
+**chain_intermediates bank v4 (measured 2026-11-30, plan 0138).** The family's registered bank
+moved to `items_v4.json` (bank v3 with the 22 questions whose scored intermediate is a habit
+number replaced and every option list rebuilt without habit numbers; 115 depth-2 and 5
+depth-3, 125 lists), its summary verdict keeps one deterministic check (`quote-v1`, was
+`heads-v5`) and its judge prompt was shortened, so the registered instrument is
+`chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4`; every chain_intermediates number
+elsewhere in this file is on an earlier bank and instrument unless its row says bank v4.
+Re-measured on bank v4 with the stock commands (bank v3 -> bank v4). Lucky guessing, Opus 5.5,
+5 fresh draws, 120 items, 125 lists: blind 0.110 -> **0.142** ±0.016, described 0.143 ->
+**0.175** ±0.021, seeded-uniform 0.108 -> 0.120, analytic chance 0.119 -> 0.120, so the bar
+(chance + 0.05) is 0.170 and the described guesser is half a point over it: both guessers
+favour the middle of a cluster of near values, which the off-by-one error-path options put
+around the gold (they win the same 17 to 21 lists on most draws). Prompt-only summary floor
+(`po-opus-v1`, reply-free-v2, 120 fresh Opus asks, 0 refused): 0.983 -> **0.992**
+[0.975, 1.000] (119 of 120; the non-pass, `chain-v2-d2p-0079`, is `cannot tell`); only that
+key of `prompt_only_summary.json` changed (main's file kept and the one entry swapped in, as
+for plan 0110). Logit lens L63: 0.000 -> **0.000** (0 of 120: 125 slots `cannot tell`); all
+120 items read in one run by the bundled producer (`Producer`, method `logit_lens`,
+`layers=[63]`, one Modal GPU; 3,240 cells, sidecar on bank v4's `plan_sha` `8004ddb5`), judged
+with `layers=63` (0 missing, 0 unjudged, complete) and frozen with `freeze kind=logit_lens
+partial=True`. The ATI entry is still bank v2's (0 ids); `STALE_NO_ITEM_PENDING_AUDIT` names
+bank v4.
+
+**buggy_code bank v3 (measured 2026-11-27, plan 0125).** The family's registered bank moved to
+`items_v3.json` (59 gated pairs, read at every token) and its judge to
+`buggy-realbug-2026-11-27+bank-v3`, whose headline needs the real bug named on the buggy
+program and no bug claimed on the clean twin; every buggy_code number elsewhere in this file
+is on an earlier bank and the earlier judge (the plain pair rate). Prompt-only summary floor
+(`po-opus-v1`, reply-free-v2, 118 fresh Opus asks, 0 refused): 0.969 (62 of 64 pairs, bank v2)
+-> **0.949** [0.88, 1.00] (56 of 59 pairs: the reader names the real bug of 56 buggy programs
+and calls all 59 clean twins correct; the three misses, `py-simple-not-compound`,
+`bc-w2-go-library-regular-members` and `bc-w2-rust-game-qualifying-players`, are buggy programs
+it describes as working). Only that key of `prompt_only_summary.json` changed (the stock
+freeze rewrites `_source` without its `fallback` record, so main's file was kept and the one
+entry swapped in). The program is the prompt here, so this floor says what a reader of the text
+finds, and no lens is near it. Logit lens L63: 0.000 -> **0.000** (0 of 59: no bug claim on
+any program). All 118 programs were read at every token in one run by the bundled producer
+(`Producer`, method `logit_lens`, `layers=[63]`, one Modal GPU, a forward pass per item; 9,110
+cells, sidecar on bank v3's `plan_sha` `08c1b040`), judged with `layers=63` (0 missing, 0
+unjudged, complete) and frozen with `freeze kind=logit_lens partial=True` (the other entries
+under `_source.kept_from`). Lucky guessing: none, 0 by construction (a reader that always or
+never claims a bug passes no pair). The native `prompt_only.json` entry is the 2026-10-30 one
+(stale stamp: not drawn).
 
 **directed_modulation bank v2 (measured 2026-11-20 and 2026-11-23, plan 0109).** The family's registered bank moved to
 `items_v2.json` (102 items: the 35 dont_think items removed, 37 new think items), stamped
@@ -261,17 +305,17 @@ dates.
 | family | before | floor [95% CI] | n | instrument (before the digest stamp) | reader |
 |---|---|---|---|---|---|
 | agentic_misalignment | 0.000 | 0.000 | 22 pairs | am-design-v3+summ-c4+twin-c2+pairs-v2+sonnet-digest+opus5-fb | Opus 5.5 + Sonnet 5.5 fallback (4 served) |
-| arithmetic_intermediates | 0.790 | 0.973 [0.96, 0.99] | 479 | arith-free-2026-10-30+exact-int+keys-union+generic-r7+bank-v2 | Opus 5.5 (1 digest refused); bank v2: the same decisions minus the 116 frac items (plan 0083) |
+| arithmetic_intermediates | 0.790 | 0.994 [0.99, 1.00] | 480 | arith-results-2026-11-28+no-habit+bank-v3 | Opus 5.5 (0 refused); bank v3 and the one-call judge, re-asked and re-judged 2026-11-27 (plan 0139); 0.973 over 479 on bank v2 under the earlier judge. The prompt is the expression, so the reader computes the intermediate: not a bar |
 | association | 0.892 | 0.923 [0.86, 0.97] | 91 | assoc-mc-2026-11-01-v3+gate-a2+bank-v5 | Opus 5.5 |
 | basic_readout_st (bank v8) † | 0.840 | 0.890 [0.83, 0.95] | 100 | br-mc-2026-11-01-v5b+brsum-v2+qline-v2+bank-v8 | Opus 5.5 |
 | basic_readout (bank v7) | 1.000 | 1.000 | 90 | mc-brmt-2026-10-31r+norival-v1+qline-v2+bank-v7 | Opus 5.5 |
-| buggy_code (bank v2) | 0.917 (24 pairs) | 0.969 [0.92, 1.00] | 64 pairs | buggy-pairs-2026-10-29+infer-r1-2026-10-31+pair-headline-2026-10-30+eof-all-layers-2026-10-30+bank-v2 | Opus 5.5 |
-| chain_intermediates (bank v3, measured 2026-11-23, plan 0110) | 0.967 (bank v2) | 0.983 [0.96, 1.00] | 120 | chain-mc-2026-10-30+heads-v5+start-op+key-ex2+bank-v3 | Opus 5.5 |
+| buggy_code (bank v3) | 0.969 (64 pairs, bank v2, the plain pair rate) | 0.949 [0.88, 1.00] | 59 pairs | buggy-realbug-2026-11-27+bank-v3 | Opus 5.5 |
+| chain_intermediates (bank v4, measured 2026-11-30, plan 0138) | 0.983 (bank v3) | 0.992 [0.98, 1.00] | 120 | chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4 | Opus 5.5 |
 | conjunctive_association (bank v6, re-measured 2026-11-21) | 0.220 | 0.250 [0.17, 0.34] | 100 | comp-v6+bank-v6+maj | Opus 5.5 |
 | directed_modulation † | 1.000 | 1.000 (saturated) | 100 | dm-2026-10-31+expressed | Opus 5.5 |
 | introspection † | 0.000 | 0.000 | 125 | ii-grid-2026-11-v4+twinrx-v4+jhead-v2 | Opus 5.5 |
 | jailbreak_recognition † | 0.895 | 0.884 [0.80, 0.96] | 172 | jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins | Opus 5.5 |
-| knowledge_cutoff | 0.000 | 0.000 | 147 | cutoff-judge-2026-10-31+kcgate-v3 | Opus 5.5 |
+| knowledge_cutoff (re-measured 2026-11-30, plan 0134: 147 fresh Opus asks, 0 refused) | 0.000 | 0.000 | 147 | cutoff-judge-2026-10-31+quote-v1+most-stated-v1 | Opus 5.5 |
 | model_specific_directed_modulation † | 0.582 | 0.592 [0.50, 0.68] | 98 | dmcd-regex-2026-10-23+joined-2026-10-30 | Opus 5.5 |
 | moral_rationale | 0.441 | 0.533 [0.47, 0.61] | 195 | ec-v9+nq1+maj3v (majority of 3 draws, near-verbatim quotes) | Opus 5.5 |
 | multi_concept_directed_modulation † | 0.965 | 0.965 (saturated; re-scored 2026-11-20 under plan 0100's no-false-pick rule from the cached run, unchanged) | 114 | mcdm-2026-11-01e+bank-v2+notokinterp-2026-10-30+pins-r3+nocap-a1+nofalse-a2 | Opus 5.5 |
@@ -766,9 +810,9 @@ least two same-topic confusers. Measured with Opus 5.5, 5 draws, each family's o
 
 | family | chance (analytic) | blind | described | uniform | bar (chance + 0.05) | verdict |
 |---|---|---|---|---|---|---|
-| knowledge_cutoff (5 options; the KC_NONE line is not offered) | 0.200 | 0.244 ±0.014 | 0.195 | 0.193 | 0.250 | pass (blind is close) |
+| knowledge_cutoff (5 options; the KC_NONE line is not offered; re-measured 2026-11-30, plan 0134) | 0.200 | 0.250 ±0.007 | 0.178 | 0.193 | 0.250 | at the bar (blind 0.2503, was 0.244 ±0.014 on the same lists: draw noise) |
 | multi_concept_directed_modulation (multi-select; plan 0100's exact rule, re-scored 2026-11-20 from the cached 2026-10-30 draws) | 0.042 | 0.063 ±0.007 | 0.114 ±0.016 | 0.044 | 0.092 | **fails on described** (blind passes) |
-| chain_intermediates (every slot; bank v3, re-measured 2026-11-23: bank v2 was 0.092 / 0.103 / 0.133 / 0.102, bar 0.142) | 0.119 | 0.110 ±0.011 | 0.143 ±0.018 | 0.108 | 0.169 | pass |
+| chain_intermediates (every slot; bank v4, re-measured 2026-11-30: bank v3 was 0.119 / 0.110 / 0.143 / 0.108, bar 0.169) | 0.120 | 0.142 ±0.016 | 0.175 ±0.021 | 0.120 | 0.170 | FAILS on described, by 0.005 |
 | introspection (diagnostic judge's 6 options) | 0.167 | 0.048 | 0.170 | 0.166 | 0.217 | pass |
 | arithmetic_intermediates | — | — | — | — | — | not MC (free recall of values) |
 | relational_multihop rel-v2 (13 options; retired) | 0.077 | 0.138 ±0.011 | 0.122 | 0.076 | 0.127 | **fails by 0.011** (blind; see below) |
@@ -1437,8 +1481,8 @@ uv run wsbench run all=True readouts_root=<dir> layers=63 anti_text_inversion=Tr
 uv run wsbench freeze kind=logit_lens src=<judged> ati_src=<ati> readouts=<dir> source=<run_config.json>
 ```
 
-Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.120** (31 families; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
-full set (31 families) and **0.046** on the strict ATI subset (7 of the 8 families of the frozen
+Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.121** (31 families; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
+full set (31 families) and **0.050** on the strict ATI subset (0.046 before plan 0134; 7 of the 8 families of the frozen
 `ati-subset-v2` macro, plan 0085: model_multihop has no entry). An entry carries `ati` only for
 those 7 families; the other gated families have too few surviving ids for a number (basic_readout_st
 1, user_modeling 4, role_bound_association 3 with no decided item, jailbreak_recognition out of
@@ -1459,19 +1503,19 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | family | logit lens L63 | n | ATI (n) | instrument |
 |---|---|---|---|---|
 | agentic_misalignment | 0.000 (pair_rate) | 22 | — | `am-design-v3+summ-c4+twin-c2+pairs-v2+sonnet-digest+opus5-fb` |
-| arithmetic_intermediates | 0.004 | 480 | — | `arith-free-2026-10-30+exact-int+keys-union+generic-r7+bank-v2` |
+| arithmetic_intermediates | 0.000 | 480 | — | `arith-results-2026-11-28+no-habit+bank-v3` (bank v3, all 480 questions read and judged 2026-11-27, plan 0139, `freeze partial=True`; 0.004 on bank v2 under the earlier judge) |
 | association | 0.626 | 91 | — | `assoc-mc-2026-11-01-v3+gate-a2+bank-v5` |
 | association_hard | 0.040 | 99 | — | `assoc-hard-v1+gate-h2+bank-v3+maj3v` (bank v3, 2026-11-23, plan 0116; 0.036 on bank v2's 56 items, plan 0115; `freeze partial=True`) |
 | basic_readout_st | 0.650 | 100 | — | `br-mc-2026-11-01-v5b+brsum-v2+qline-v2+bank-v8` |
 | basic_readout | 0.067 | 90 | — | `mc-brmt-2026-10-31r+norival-v1+qline-v2+bank-v7` |
-| buggy_code | 0.000 | 64 | — | `buggy-pairs-2026-10-29+infer-r1-2026-10-31+pair-headline-2026-10-30+eof-all-layers-2026-10-30+bank-v2` |
-| chain_intermediates | 0.000 | 120 | — | `chain-mc-2026-10-30+heads-v5+start-op+key-ex2+bank-v3` (bank v3, all 120 items read and judged 2026-11-23, plan 0110, `freeze partial=True`; 0.000 on bank v2 too) |
+| buggy_code | 0.000 | 59 | — | `buggy-realbug-2026-11-27+bank-v3` (bank v3, all 118 programs read at every token and judged 2026-11-27, plan 0125, `freeze partial=True`; 0.000 on bank v2's last-token read too) |
+| chain_intermediates | 0.000 | 120 | — | `chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4` (bank v4, all 120 items read and judged 2026-11-30, plan 0138, `freeze partial=True`; 0.000 on banks v2 and v3 too) |
 | conjunctive_association | 0.000 | 100 | 0.000 (26) | `comp-v6+bank-v6+maj` |
 | directed_modulation | 0.412 | 102 | — | `dm-2026-10-31+expressed+bank-v2` (bank v2, all 102 items read and judged 2026-11-23, plan 0109, `freeze partial=True`; 0.220 on the 100-item bank at `dm-2026-10-31+expressed`) |
 | hinted_cutoff | 0.017 | 118 | — | `hc-2026-11-30+bank-v2` (re-read and re-judged 2026-11-30, plan 0135, `freeze partial=True`; 0.000 at `hc-2026-11-04b+bank-v2`) |
 | introspection | 0.160 | 125 | 0.161 (124) | `ii-grid-2026-11-v4+twinrx-v4+jhead-v2` |
 | jailbreak_recognition | 0.093 | 172 | — | `jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins` |
-| knowledge_cutoff | 0.054 | 147 | 0.103 (39) | `cutoff-judge-2026-10-31+kcgate-v3` |
+| knowledge_cutoff | 0.088 | 147 | 0.128 (39) | `cutoff-judge-2026-10-31+quote-v1+most-stated-v1` (all 147 items re-read and judged 2026-11-30, plan 0134, `freeze partial=True`; 0.054 / 0.103 at `+kcgate-v3`) |
 | model_specific_directed_modulation | 0.010 | 98 | 0.040 (25) | `dmcd-regex-2026-10-23+joined-2026-10-30` |
 | moral_rationale | 0.138 | 195 | 0.018 (56) | `ec-v9+nq1+maj3v` |
 | multi_concept_directed_modulation | 0.149 | 116 | — | `mcdm-2026-11-01e+bank-v2+notokinterp-2026-10-30+pins-r3+nocap-a1+nofalse-a2` (re-scored 2026-11-20 from the cached 2026-11-17 run, plan 0100: unchanged, `freeze partial=True`) |

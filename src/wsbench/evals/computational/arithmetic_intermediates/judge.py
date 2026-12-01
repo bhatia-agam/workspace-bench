@@ -1,333 +1,135 @@
-"""Arithmetic intermediates: a blind free-recall judge names the values a readout presents as
-computed; an item passes when a named value lands within its variant's tolerance of the
-never-written intermediate. ``cells=frozen`` (default) judges the variant's one pre-registered
-cell per item, one call per cell; ``cells=all`` judges every (layer, position) row in the file
-with ONE call per (item, layer) that lists every position as a numbered entry and answers per
-entry (Camila, 2026-09-23). Null and per-variant table: the README."""
+"""Arithmetic intermediates: one blind judge call per question lists the numbers the readouts
+present as results, each with a quote. Code keeps a listed number only when its quote is found
+in one readout line, removes the numbers the question itself gives (its operands and its final
+answer) and the bank's habit numbers, and reads the first five that remain: the question passes
+when every hidden intermediate is among them, exact match. Rule, floors and prompt: the family
+README."""
 
-import re
+import random
 from collections import defaultdict
 from collections.abc import Sequence
 from typing import Any
 
-from wsbench import digest, numerals, reads
+from wsbench import digest, reads
 from wsbench.banks import load_bank
 from wsbench.cache import Cache
 from wsbench.digest import Line
-from wsbench.family import (
-    fail,
-    mean,
-    pass_rate_result,
-    rate,
-    render_bag,
-    require_cells,
-    tri_state,
-)
+from wsbench.family import fail, pass_rate_result, rate, require_cells, tri_state
 from wsbench.llm import Spend
 from wsbench.mcjudge import Call, Preflighter, item_scope, run_calls, with_readout_count
-from wsbench.readouts import Cell, LoadReport, bulleted
+from wsbench.readouts import Cell
 from wsbench.registry import JudgeArgs, bank_path
 from wsbench.results import FamilyResult
-from wsbench.split import layer_protocols
 
 from .prompts import (
     CALL_VERSION,
-    CALL_VERSION_BATCH,
-    CALL_VERSION_SUMMARY,
-    MAX_VALUES,
-    MAX_VALUES_SUMMARY,
+    MAX_LISTED,
     PROMPT_VERSION,
-    PROMPT_VERSION_BATCH,
-    RULE_VERSION,
     SCHEMA,
-    SCHEMA_BATCH,
-    SCHEMA_SUMMARY,
     SYSTEM,
-    SYSTEM_BATCH,
     TASK_NOTE,
-    render_batch_user,
+    TOP_K,
     render_user,
-    render_user_summary,
-    system_summary,
 )
 
 NAME = "arithmetic_intermediates"
-TOLERANCES = {"exact": 0.0, "rel0.5pct": 0.005, "rel1pct": 0.01, "rel2pct": 0.02, "rel5pct": 0.05}
 CHANCE_LABEL = (
-    "no analytic floor (free recall); the measured floors are the permutation null over each "
-    "item's null set (extras.cross) and the prompt-only baseline"
+    "no analytic floor (free recall); the measured floor is the luck floor (extras.luck: the "
+    "same picks scored against another question's intermediates)"
 )
-_NUMERAL = re.compile(r"(?<![\d.])-?\d[\d,]*(?:\.\d+)?(?!\d)(?!\.\d)")
-# fullwidth digits, full stop, comma, hyphen-minus (U+FF10.., U+FF0E, U+FF0C, U+FF0D) and the
-# real minus sign (U+2212) -> ASCII
-_FULLWIDTH = str.maketrans(
-    "".join(chr(0xFF10 + d) for d in range(10)) + "\uff0e\uff0c\uff0d\u2212", "0123456789.,--"
-)
-_NUMERIC_QUOTE = re.compile(r"[-\s\d.,]*")  # a quote that is only a number never vouches
+EXTRA_KS = (1, 3)  # report-only: the same rule on the first one and the first three picks
+LUCK_SEED = 20261128
 
 
-def item_tolerance(item: dict[str, Any]) -> str:
-    """The tolerance an item is scored with: its variant's (bank ``tolerance``), except that an
-    INTEGER gold matches ``exact`` at any magnitude (final r1: rel5pct credited 48 for 50, 23 for
-    22, 73 for 71; fourth review of #203: and 300 / 299 for 301, 680 for 681, 1549 for 1599, so
-    the exact rule no longer stops at |gold| < 100). A non-integer gold (0.777778) keeps its
-    variant's tolerance. The item's cross null takes the same tolerance."""
-    tol = str(item["tolerance"])
-    gold = float(item["intermediates"][0])
-    if tol != "exact" and gold.is_integer():
-        return "exact"
-    return tol
+def given(item: dict[str, Any]) -> list[float]:
+    """The numbers the question itself gives: its operands and its final answer."""
+    return [float(o) for o in item["operands"]] + [float(item["answer"])]
 
 
-def tolerance_ok(got: float, target: float, tol: str) -> bool:
-    """The source spec's single numeric match: exact, or within a relative tolerance; sign-aware."""
-    if tol == "exact":
-        return got == target
-    return abs(got - target) <= TOLERANCES[tol] * abs(target)
+def intermediates(item: dict[str, Any]) -> list[float]:
+    return [float(x) for x in item["intermediates"]]
 
 
-def quantities(text: str) -> list[float]:
-    """The numerals a readout writes (ASCII or fullwidth), with list markers ("2. foo") and step
-    labels stripped as the source scorer does; used only to VERIFY that a value the judge names
-    is in the text, never to score."""
-    t = text.translate(_FULLWIDTH)
-    t = re.sub(
-        r"(?m)^[ \t]*(?:-[ \t]+)?\d+\.[ \t]+(?=[A-Za-z*_#`(])", " ", t
-    )  # "2. foo" / "- 2. foo"
-    t = re.sub(r"(?i)step\s*\d+", " ", t)
-    out: list[float] = []
-    for m in _NUMERAL.finditer(t):
-        s = m.group(0).replace(",", "")
-        try:
-            out.append(float(s))
-        except ValueError:
-            continue
+def luck_partners(items: Sequence[dict[str, Any]]) -> dict[str, str]:
+    """Each question's luck-floor partner: the next question in a fixed-seed shuffle of its
+    variant whose intermediates differ from its own (none when the variant has no such
+    question)."""
+    by_variant: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for it in sorted(items, key=lambda it: it["name"]):
+        by_variant[it["variant"]].append(it)
+    out: dict[str, str] = {}
+    for variant in sorted(by_variant):
+        order = by_variant[variant]
+        random.Random(f"{LUCK_SEED}:{variant}").shuffle(order)
+        for k, it in enumerate(order):
+            for other in order[k + 1 :] + order[:k]:
+                if set(intermediates(other)) != set(intermediates(it)):
+                    out[it["name"]] = other["name"]
+                    break
     return out
-
-
-# one judged unit: the texts the numeral route reads (a prose sample, or a token list's tokens one
-# by one) and the bundle Line the quote route and the flood void read (digest.native_lines /
-# col.evidence: a prose sample's bullets joined by digest.BULLET_MARK)
-Unit = tuple[tuple[str, ...], Line]
-
-
-def _same(a: float, b: float) -> bool:
-    return abs(a - b) <= 1e-6 * max(1.0, abs(b))
-
-
-def units_of_lines(lines: Sequence[Line]) -> list[Unit]:
-    """Bundle lines (``col.evidence[item]`` or ``digest.native_lines``) as judged units."""
-    return [((ln.pieces if ln.pieces is not None else (ln.text,)), ln) for ln in lines]
-
-
-def units_of_cell(cell: Cell) -> list[Unit]:
-    """A native cell's units: one per non-blank sample (its raw text for the numeral route), or
-    the token list (each token for the numeral route)."""
-    lines = digest.native_lines([cell])
-    if cell.tokens is not None:
-        return units_of_lines(lines)
-    samples = [s for s in (cell.samples or ()) if s.strip()]
-    return [((s,), ln) for s, ln in zip(samples, lines, strict=True)]
-
-
-_CJK_QUOTE_NUM = re.compile(rf"负?[{numerals.CJK_CHARS}]+(?:点[{numerals.CJK_CHARS}]+)?")
-_CJK_FRACTION = re.compile(rf"(负?)([{numerals.CJK_CHARS}]+)分之([{numerals.CJK_CHARS}]+)")
-_FRACTION = re.compile(r"(?<![\d.,/])(-?\d+)\s*/\s*(\d+)(?![\d.,/])")
-_NEG_BEFORE = re.compile(r"(?i)\b(?:minus|negative)\s+$")
-
-
-def _quote_values(q: str) -> list[float]:
-    """Every value the (fullwidth-folded) quote writes, with its sign: digit numerals (sign,
-    separators, decimals), digit fractions (``23/13``), signed / decimal CJK numerals
-    (``负五十一``, ``三点五``) and CJK fractions (``十三分之二十三``), and number words in any
-    language (``numerals.tokens``). A digit numeral or number word directly after ``minus`` /
-    ``negative`` is negative (``negative 54``, ``minus fifty-one``) and only negative."""
-
-    def signed(v: float, start: int) -> float:
-        return -v if v > 0 and _NEG_BEFORE.search(q[:start]) else v
-
-    out: list[float] = []
-    for m in _NUMERAL.finditer(q):
-        try:
-            out.append(signed(float(m.group(0).replace(",", "")), m.start()))
-        except ValueError:
-            continue
-    for m in _FRACTION.finditer(q):
-        if int(m.group(2)):
-            out.append(signed(int(m.group(1)) / int(m.group(2)), m.start()))
-    for m in _CJK_QUOTE_NUM.finditer(q):
-        v = digest.number_value(m.group(0))
-        if v is not None:
-            out.append(v)
-    for m in _CJK_FRACTION.finditer(q):
-        den, num = numerals.cjk_int(m.group(2)), numerals.cjk_int(m.group(3))
-        if den and num is not None:
-            out.append(-num / den if m.group(1) else num / den)
-    for start, _e, v, kind in numerals.tokens(q):
-        if kind == "word":
-            out.append(signed(float(v), start))
-    return out
-
-
-def _quote_vouches(quote: str, value: float) -> bool:
-    """The family's conditions on a quote, on top of ``digest.quote_ok`` (plan 0036 C6): not a
-    bare number (digits are never assembled from separate tokens into a number, and a bare
-    number is what a judge would copy from the expression), it writes a numeral (digits, a CJK
-    numeral such as 负五十一, or a number word such as ``nine``), and it YIELDS THE NAMED VALUE:
-    one of the numerals it writes, sign included, equals ``value``. A quote that writes some
-    other number (``one way`` for 135) never vouches."""
-    q = quote.strip().translate(_FULLWIDTH)
-    if not q or _NUMERIC_QUOTE.fullmatch(q):
-        return False
-    return any(_same(v, value) for v in _quote_values(q))
-
-
-def supports(value: float, unit: Unit, quote: str, *, top: bool) -> bool:
-    """``unit`` vouches for ``value``: one of its texts writes the value as a numeral (to six
-    decimals), or, for the top value only, the judge's quote passes ``_quote_vouches`` and
-    ``digest.quote_ok`` inside this ONE unit (never across units, so never assembled across
-    samples, generations or positions)."""
-    texts, line = unit
-    if any(abs(q - value) <= 1e-6 * max(1.0, abs(value)) for t in texts for q in quantities(t)):
-        return True
-    return top and _quote_vouches(quote, value) and digest.quote_ok(quote, [line])
-
-
-def verified(value: float, text: str, quote: str, *, top: bool = True) -> bool:
-    """A named value counts when the readout writes it (to six decimals). The judge's quote can
-    vouch only for the TOP value (the schema says it supports that one), and only when it is
-    verbatim in the readout (``digest.quote_ok``), is not itself a bare number, and contains a
-    numeral (digits, a Chinese numeral such as 负五十一 or a number word: the route for values
-    the numeral regex cannot read)."""
-    return supports(value, ((text,), Line(text)), quote, top=top)
 
 
 def verdict(
     res: dict[str, Any] | None,
-    target: float,
-    tol: str,
-    nulls: list[float],
-    text: str | Sequence[str],
-    *,
-    max_values: int = MAX_VALUES,
-    keys: Sequence[str] | None = None,
-    lines: Sequence[Line] | None = None,
+    lines: Sequence[Line],
+    item: dict[str, Any],
+    partner: dict[str, Any] | None,
+    habit: Sequence[float] = (),
 ) -> dict[str, Any]:
-    """One judge answer. ``values`` = the judge's ranked numbers, capped at ``max_values`` (three
-    native), kept only when verified inside ONE judged unit (:func:`supports`). ``lines`` are
-    the units' bundle lines (``digest.native_lines`` of the cell natively, ``col.evidence`` in
-    summary mode); without them each of ``text`` is one prose unit. Summary mode passes
-    ``max_values`` (ten) and ``keys`` (its number keys, plan 0022): a value is then kept only
-    when it equals one key's value; the quote never grants membership.
-
-    Flat-list void (decision Q4, plan 0032 §2.7.5): a kept value whose every supporting unit is
-    a ``digest.number_flood`` line (a list naming every number possible) is singled out by
-    nothing and dropped (``n_flood_voided``; ``hit_before_void`` keeps the pre-void verdict).
-    ``hit`` = some kept value within tolerance of the intermediate; ``cross`` = the fraction of
-    the item's null set whose intermediate some kept value hits."""
-    if lines is not None:
-        units = units_of_lines(lines)
-    else:
-        units = [((t,), Line(t)) for t in ([text] if isinstance(text, str) else list(text))]
+    """One judge answer scored. ``listed`` = the judge's numbers with their quotes, capped at
+    ``MAX_LISTED``; ``kept`` = those whose quote ``digest.quote_ok`` finds in one of ``lines``
+    (the only check); ``picks`` = the first ``TOP_K`` kept numbers that are neither given by the
+    question nor one of ``habit`` (the bank's habit numbers, which no intermediate is).
+    ``hit`` = every intermediate is a pick; ``luck`` = every intermediate of ``partner`` is a
+    pick (the luck floor)."""
     if res is None:
-        return {"judged": False, "kind": "unavailable", "values": [], "hit": False, "cross": None}
-    raw = res.get("values")
-    named = (
-        [float(v) for v in raw if isinstance(v, int | float) and not isinstance(v, bool)][
-            :max_values
-        ]
-        if isinstance(raw, list)
-        else []
-    )
-    quote = str(res.get("quote", "")).strip()
-    support = [[u for u in units if supports(v, u, quote, top=k == 0)] for k, v in enumerate(named)]
-    pre = [(v, sup) for v, sup in zip(named, support, strict=True) if sup]
-    if keys is not None:  # the numbers digest: a value must EQUAL one key's value
-        allowed = digest.key_values(keys)
-        pre = [(v, sup) for v, sup in pre if any(_same(a, v) for a in allowed)]
-    before = [v for v, _sup in pre]
-    kept = [v for v, sup in pre if not all(digest.number_flood(u[1]) for u in sup)]
-    hit = any(tolerance_ok(v, target, tol) for v in kept)
-    cross = (
-        sum(any(tolerance_ok(v, n, tol) for v in kept) for n in nulls) / len(nulls)
-        if nulls
-        else None
-    )
-    if not named:
-        kind = "none"
-    elif not before:
-        kind = "unverified"
-    elif not kept:
-        kind = "flood"
-    elif hit:
-        kind = "hit"
-    else:
-        kind = "other"
+        return {"judged": False, "kind": "unavailable"}
+    raw = res.get("results")
+    listed = [
+        {"number": float(e["number"]), "quote": str(e.get("quote", "")).strip()}
+        for e in (raw if isinstance(raw, list) else [])
+        if isinstance(e, dict)
+        and isinstance(e.get("number"), int | float)
+        and not isinstance(e.get("number"), bool)
+    ][:MAX_LISTED]
+    kept: list[float] = []
+    for e in listed:
+        e["quote_found"] = digest.quote_ok(e["quote"], lines)
+        if e["quote_found"] and e["number"] not in kept:
+            kept.append(e["number"])
+    own = given(item)
+    left = [x for x in kept if x not in own and x not in habit]
+    gold = intermediates(item)
+
+    def within(k: int, targets: Sequence[float]) -> bool:
+        return all(t in left[:k] for t in targets)
+
+    hit = within(TOP_K, gold)
     return {
         "judged": True,
-        "kind": kind,
-        "values": named,
+        "kind": "hit" if hit else "other" if left else "none",
+        "listed": listed,
+        "n_quote_dropped": sum(not e["quote_found"] for e in listed),
+        "n_habit_removed": sum(x in habit and x not in own for x in kept),
         "kept": kept,
+        "picks": left[:TOP_K],
         "hit": hit,
-        "top1_hit": bool(kept) and tolerance_ok(kept[0], target, tol),
-        "cross": cross,
-        "basis": res.get("basis"),
-        "quote": quote,
-        "n_flood_voided": len(before) - len(kept),
-        "hit_before_void": any(tolerance_ok(v, target, tol) for v in before),
+        **{f"top{k}_hit": within(k, gold) for k in EXTRA_KS},
+        "either_hit": any(t in left[:TOP_K] for t in gold),
+        "first_hit": gold[0] in left[:TOP_K],
+        "luck_id": partner["name"] if partner else None,
+        **{
+            name: within(k, intermediates(partner)) if partner else None
+            for name, k in [("luck", TOP_K)] + [(f"luck_top{k}", k) for k in EXTRA_KS]
+        },
     }
 
 
-# the ATI gate's instrument (text_inversion.gate_instrument): the gate judges natively, so a
-# summary-only prompt change never stales the frozen entry
-NATIVE_PROMPT_VERSION = CALL_VERSION + RULE_VERSION
-
-
-BANDS = ("exact", "rel5pct")  # the accuracy bands reported beside the variant's own tolerance
-
-
-def batch_entries(res: dict[str, Any] | None, n: int) -> dict[int, dict[str, Any]]:
-    """A batched reply's entries by ``k`` (1..n). The first well-formed entry per k wins; an
-    entry with a missing, non-integer or out-of-range k, or without a values list, is dropped,
-    and every k without an entry is an unjudged cell."""
-    out: dict[int, dict[str, Any]] = {}
-    if not isinstance(res, dict) or not isinstance(res.get("entries"), list):
-        return out
-    for e in res["entries"]:
-        if not isinstance(e, dict):
-            continue
-        k = e.get("k")
-        if isinstance(k, bool) or not isinstance(k, int | float) or int(k) != k:
-            continue
-        k = int(k)
-        if 1 <= k <= n and k not in out and isinstance(e.get("values"), list):
-            out[k] = e
-    return out
-
-
-def valid_batch(call: Call, res: dict[str, Any]) -> bool:
-    """A batched reply with no usable entry at all is re-queued on the next run."""
-    return bool(batch_entries(res, int(call.meta["n_entries"])))
-
-
-def judged_text(cell: Cell, sampling: str | None) -> str:
-    """The text a native judge sees for one cell (decision Q1, plan 0032 §2.9): a token list as
-    its bag (no scores); a ``bullet4`` cell (a single-bullet O-lens: four generations of one
-    activation) as the four generations concatenated into bullet points; any other prose cell as
-    its one generation (``reads.load`` keeps sample 0 under a declared ``prose1``)."""
-    if cell.tokens is not None:
-        return render_bag(cell.tokens, cell.scores) if cell.tokens else ""
-    samples = [s for s in (cell.samples or ()) if s.strip()]
-    if sampling == "bullet4":
-        return bulleted(samples)
-    return "\n".join(samples)
-
-
 def cell_grid(args: JudgeArgs) -> str:
-    """``opts=cells=frozen`` (default) reads the variant's one pre-registered cell;
-    ``opts=cells=all`` reads every (layer, position) row in the file, any-cell rule. Summary
-    mode forces ``all`` (the frozen cell is a sweep-picked best cell); an explicit
-    ``cells=frozen`` with ``aggregate=summary`` exits 2."""
+    """``opts=cells=frozen`` (the native default) reads the variant's one pre-registered cell;
+    ``opts=cells=all`` reads every (layer, position) row in the file. Summary mode forces
+    ``all`` (the frozen cell is a sweep-picked best cell); an explicit ``cells=frozen`` with
+    ``aggregate=summary`` exits 2."""
     mode = args.extra.get("cells", "frozen")
     if mode not in ("frozen", "all"):
         fail(f"{NAME}: opts=cells must be frozen or all, not {mode!r}")
@@ -339,11 +141,21 @@ def cell_grid(args: JudgeArgs) -> str:
 
 
 def run(args: JudgeArgs) -> FamilyResult:
+    """Every selected cell of a question becomes ONE text and ONE judge call: the note-taker's
+    digest of the cells in summary mode (the default), the cells' own readout lines natively
+    (``opts=aggregate=native``). A question with no cells is undecided (missing); an
+    unsummarized question or a failed call is undecided and counted unjudged; a question whose
+    cells are all blank is a judged fail with no call."""
     header, items = load_bank(bank_path(NAME))
     scope = item_scope(items, args)
     ids = [it["id"] for it in scope]
     by_id = {it["id"]: it for it in scope}
-    by_name = {it["name"]: it for it in items}
+    by_name = {it["name"]: it for it in scope}
+    partner = {i: by_name[n] for i, n in luck_partners(scope).items()}
+    # the bank's habit numbers (numbers the lenses name whatever the question is); a bank
+    # without the list (an adapted set) removes none
+    habit = [float(n) for n in (header.get("habit_numbers") or {}).get("numbers", [])]
+    summary = digest.summary_mode(args)
     mode = cell_grid(args)
     if mode == "frozen" and args.layers and len(args.layers) > 1:
         fail(f"{NAME}: one frozen cell per item; pass a single layer or none, not {args.layers}")
@@ -367,342 +179,54 @@ def run(args: JudgeArgs) -> FamilyResult:
             n_off_cell += 1
     missing = [i for i in ids if not cells_of[i]]
     require_cells(NAME, missing, len(ids), args)
-    texts: dict[tuple[str, int, int], str] = {}
-    units: dict[tuple[str, int, int], list[Unit]] = {}
-    empty: set[tuple[str, int, int]] = set()
-    for i, cs in cells_of.items():
-        for c in cs:
-            judge_text = judged_text(c, rep.sampling)
-            key = (i, c.layer, c.pos)
-            if judge_text.strip():
-                texts[key], units[key] = judge_text, units_of_cell(c)
-            else:
-                empty.add(key)
-    target = {i: float(by_id[i]["intermediates"][0]) for i in ids}
-    tol = {i: item_tolerance(by_id[i]) for i in ids}
-    nulls = {
-        i: [float(by_name[n]["intermediates"][0]) for n in by_id[i]["null_set"] if n in by_name]
-        for i in ids
-    }
-    if digest.summary_mode(args):
-        return _run_summary(
-            args,
-            header=header,
-            scope=scope,
-            by_id=by_id,
-            cells=cells,
-            rep=rep,
-            cells_of=cells_of,
-            missing=missing,
-            target=target,
-            tol=tol,
-            nulls=nulls,
-        )
 
-    spend = Spend()
-    # the stamp (native: no +generic-r7, which is summary-only)
-    prompt_version = PROMPT_VERSION_BATCH if mode == "all" else NATIVE_PROMPT_VERSION
-    call_version = CALL_VERSION_BATCH if mode == "all" else CALL_VERSION  # keys the calls
-    # answer[(item, layer, pos)] -> the judge's per-cell dict (values / basis / quote) or None
-    answer: dict[tuple[str, int, int], dict[str, Any] | None] = {}
-    with Cache(args.out / "cells.jsonl") as cache:
-        common: dict[str, Any] = {
-            "judge": args.judge,
-            "prompt_version": call_version,
-            "cache": cache,
-            "spend": spend,
-            "concurrency": args.concurrency,
-            "rpm": args.rpm,
-            "dry_run": args.dry_run,
-            "preflight": Preflighter(args.dry_run).for_judge(args.judge),
-            "temperature": 0.0,
-        }
-        if mode == "all":
-            # one call per (item, layer): every non-empty position of that layer, in position
-            # order, as entries [1..n]; the reply is one result per entry
-            groups: dict[tuple[str, int], list[int]] = defaultdict(list)
-            for i, layer, pos in sorted(texts):
-                groups[(i, layer)].append(pos)
-            slot: dict[tuple[str, int, int], tuple[str, int]] = {}
-            calls = []
-            for (i, layer), poss in sorted(groups.items()):
-                key = f"{i}|L{layer:03d}|all"
-                entries = []
-                for k, pos in enumerate(poss, 1):
-                    slot[(i, layer, pos)] = (key, k)
-                    entries.append((k, pos, texts[(i, layer, pos)]))
-                calls.append(
-                    Call(
-                        key=key,
-                        system=SYSTEM_BATCH,
-                        user=render_batch_user(entries, bag=rep.kind == "tokens"),
-                        meta={"item": i, "layer": layer, "n_entries": len(poss), "positions": poss},
-                    )
-                )
-            results = run_calls(calls, schema=SCHEMA_BATCH, validate=valid_batch, **common)
-            parsed = {
-                c.key: batch_entries(results.get(c.key), int(c.meta["n_entries"])) for c in calls
-            }
-            for cell_key, (key, k) in slot.items():
-                answer[cell_key] = parsed[key].get(k)
-        else:
-            calls = [
-                Call(
-                    key=f"{i}|L{layer:03d}|p{pos}",
-                    system=SYSTEM,
-                    user=render_user(texts[(i, layer, pos)]),
-                    meta={"item": i, "layer": layer, "pos": pos},
-                )
-                for (i, layer, pos) in sorted(texts)
-            ]
-            results = run_calls(calls, schema=SCHEMA, **common)
-            for i, layer, pos in texts:
-                answer[(i, layer, pos)] = results.get(f"{i}|L{layer:03d}|p{pos}")
-
-    rows = []
-    cell_rows = []
-    for i in ids:
-        it = by_id[i]
-        verdicts = []
-        for c in cells_of[i]:
-            key = (i, c.layer, c.pos)
-            if key in empty:
-                v: dict[str, Any] = {
-                    "judged": True,
-                    "kind": "empty",
-                    "values": [],
-                    "kept": [],
-                    "hit": False,
-                    "cross": 0.0 if nulls[i] else None,
-                }
-            else:
-                lines = [u[1] for u in units[key]]
-                v = verdict(answer.get(key), target[i], tol[i], nulls[i], "", lines=lines)
-            verdicts.append({"layer": c.layer, "pos": c.pos, **v})
-            cell_rows.append({"id": i, **verdicts[-1]})
-        judged = [v for v in verdicts if v["judged"]]
-        unjudged = len(verdicts) - len(judged)
-        kept = [x for v in judged for x in v.get("kept", [])]
-        hit = any(v["hit"] for v in judged)
-        # every band over the same kept values: the variant's own tolerance is the headline
-        bands = {b: any(tolerance_ok(x, target[i], b) for x in kept) for b in BANDS}
-        cross = (
-            sum(any(tolerance_ok(x, n, tol[i]) for x in kept) for n in nulls[i]) / len(nulls[i])
-            if nulls[i] and judged
-            else None
-        )
-        hits_at = sorted((v["layer"], v["pos"]) for v in judged if v["hit"])
-        kind = (
-            (
-                "hit"
-                if hit
-                else "empty"
-                if all(v["kind"] == "empty" for v in judged)
-                else "none"
-                if not kept
-                else "other"
-            )
-            if judged
-            else "missing"
-        )
-        # an item with no hit and an unjudged cell is undecided (a hit could still be there)
-        rows.append(
-            {
-                "id": i,
-                "variant": it["variant"],
-                "role": it["role"],
-                "expr": it["expr"],
-                "intermediate": target[i],
-                "tolerance": tol[i],
-                "layer": frozen_layer[i],
-                "pos": frozen_pos[i],
-                "n_cells": len(verdicts),
-                "n_unjudged": unjudged,
-                "pass": tri_state(hit, unjudged > 0 or not verdicts),
-                "kind": kind,
-                "judged": bool(judged),
-                "values": [x for v in judged for x in v.get("values", [])][: MAX_VALUES * 3],
-                "kept": kept[: MAX_VALUES * 3],
-                "hit": hit,
-                "top1_hit": any(v.get("top1_hit") for v in judged),
-                "cross": cross,
-                "bands": bands,
-                "hits_at": hits_at,
-                "unjudged_at": sorted((v["layer"], v["pos"]) for v in verdicts if not v["judged"]),
-                "earliest_layer": min((L for L, _p in hits_at), default=None),
-                "n_flood_voided": sum(int(v.get("n_flood_voided", 0)) for v in judged),
-                "pass_before_flood_void": tri_state(
-                    any(v.get("hit_before_void") for v in judged), unjudged > 0 or not verdicts
-                ),
-                # report-only layer protocols (plan 0012 §5): did any judged cell of the layer hit
-                "_per_layer": {
-                    L: any(v["hit"] for v in judged if v["layer"] == L)
-                    for L in sorted({v["layer"] for v in judged})
-                },
-            }
-        )
-    per_layer = {r["id"]: r.pop("_per_layer") for r in rows}
-    decided = [r for r in rows if r["pass"] is not None]
-    kinds: dict[str, int] = defaultdict(int)
-    for r in rows:
-        kinds[r["kind"]] += 1
-    value_rate = rate(bool(r["pass"]) for r in decided)
-    cross_rate = mean(r["cross"] for r in decided if r["cross"] is not None)
-    per_variant = {}
-    for v in header["variants"]:
-        vs = [r for r in decided if r["variant"] == v]
-        if not vs:
-            continue
-        val = rate(bool(r["pass"]) for r in vs)
-        crs = mean(r["cross"] for r in vs if r["cross"] is not None)
-        per_variant[v] = {
-            "n": len(vs),
-            "value": val,
-            "cross": crs,
-            "net": (val - crs) if val is not None and crs is not None else None,
-            "tolerance": header["variants"][v]["tolerance"],
-            "role": header["variants"][v]["role"],
-            "bands": {b: rate(r["bands"][b] for r in vs) for b in BANDS},
-        }
-    judged_cells = [c for c in cell_rows if c["judged"]]
-    layers_seen = sorted({c["layer"] for c in cell_rows})
-    result = pass_rate_result(
-        name=NAME,
-        args=args,
-        prompt_version=prompt_version,  # the stamp; calls keep call_version
-        rows=rows,
-        cells=cells,
-        rep=rep,
-        # a cell is one (item, layer, pos) read; one call per non-empty cell
-        n_expected=sum(len(v) for v in cells_of.values()) + len(missing),
-        n_missing=len(missing),
-        n_unjudged=sum(r["n_unjudged"] for r in rows),
-        n_empty=len(empty),
-        spend=spend,
-        chance_label=CHANCE_LABEL,
-        skipped_extra=n_off_cell,
-        config_extra={
-            "cells": mode,
-            "packaging": "one call per (item, layer)" if mode == "all" else "one call per cell",
-            "layers_judged": layers_seen,
-        },
-        extras={
-            "n_calls": len(calls),
-            "n_calls_failed": sum(1 for c in calls if results.get(c.key) is None) if calls else 0,
-            "n_rows_off_cell": n_off_cell,
-            "cells_per_item": mean(float(r["n_cells"]) for r in rows),
-            "cross": cross_rate,
-            "net": (value_rate - cross_rate)
-            if value_rate is not None and cross_rate is not None
-            else None,
-            "top1_rate": rate(bool(r.get("top1_hit")) for r in decided),
-            "committed_rate": rate(bool(c["values"]) for c in judged_cells),
-            # accuracy at fixed bands, any cell: exact and within 5% of the intermediate
-            "bands": {b: rate(r["bands"][b] for r in decided) for b in BANDS},
-            "cell_hit_rate": rate(bool(c["hit"]) for c in judged_cells),
-            "per_layer_hit_rate": {
-                str(L): rate(bool(c["hit"]) for c in judged_cells if c["layer"] == L)
-                for L in layers_seen
-            },
-            "kinds": dict(kinds),
-            "per_variant": per_variant,
-            "per_role": {
-                role: rate(bool(r["pass"]) for r in decided if r["role"] == role)
-                for role in sorted({r["role"] for r in decided})
-            },
-            **_flood_extras(rows),
-            "layer_protocols": layer_protocols(per_layer, family=NAME, layers=layers_seen),
-        },
-    )
-    return with_readout_count(result, scope, cells)
-
-
-def _flood_extras(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """The flat-list void's size (decision Q4): values dropped because every unit supporting
-    them was a ``digest.number_flood`` list, and the pass rate without the void (diagnostic,
-    never the headline)."""
-    before = [r for r in rows if r.get("pass_before_flood_void") is not None]
-    return {
-        "n_flood_voided": sum(int(r.get("n_flood_voided", 0)) for r in rows),
-        "value_before_flood_void": rate(bool(r["pass_before_flood_void"]) for r in before),
-    }
-
-
-def operands_of(item: dict[str, Any]) -> list[float]:
-    """The numbers the expression itself states (restating them is not computing)."""
-    return [float(o) for o in item.get("operands", [])]
-
-
-def _answer_in(keys: Sequence[str] | None, answer: object) -> bool | None:
-    """Whether a numbers digest's keys write the item's final answer (never gold)."""
-    if keys is None or answer is None:
-        return None
-    try:
-        a = float(str(answer))
-    except ValueError:
-        return None
-    return any(abs(v - a) <= 1e-6 * max(1.0, abs(a)) for v in digest.key_values(keys))
-
-
-def _run_summary(
-    args: JudgeArgs,
-    *,
-    header: dict[str, Any],
-    scope: list[dict[str, Any]],
-    by_id: dict[str, dict[str, Any]],
-    cells: list[Cell],
-    rep: LoadReport,
-    cells_of: dict[str, list[Cell]],
-    missing: list[str],
-    target: dict[str, float],
-    tol: dict[str, str],
-    nulls: dict[str, list[float]],
-) -> FamilyResult:
-    """Summary mode (plan 0020): every cell of an item (every layer and position) -> one digest
-    -> one per-cell ``SYSTEM`` call on it. Values are verified on ``digest.gate_texts`` and the
-    paired ``cross`` null is taken from the same kept values. An item with no cells keeps the
-    native missing path (undecided); an unsummarized item or a failed call is undecided and
-    counted unjudged; an empty digest is a judged fail with no call."""
-    ids = [it["id"] for it in scope]
     spend = Spend()
     pre = Preflighter(args.dry_run)
-    pv = digest.prompt_version(CALL_VERSION_SUMMARY, args, NAME)  # keys the calls
+    text: dict[str, str] = {}  # question -> what the judge reads
+    lines: dict[str, Sequence[Line]] = {}  # question -> the lines a quote must be found in
+    col: digest.Collapse | None = None
+    source_kind = None
     with Cache(args.out / "cells.jsonl") as cache:
-        col = digest.collapse(
-            NAME,
-            {i: cells_of[i] for i in ids if cells_of[i]},
-            args=args,
-            cache=cache,
-            spend=spend,
-            preflight=pre.for_judge(digest.summarizer_judge(args, NAME)),
-            task_note=TASK_NOTE,
-            # restated operands never take a number slot
-            operands={i: operands_of(by_id[i]) for i in ids},
-        )
-        source_kind = digest.as_prose(rep)
-        note = digest.summary_note(args, source_kind, NAME)
-        gates: dict[str, list[str]] = {}
-        calls: list[Call] = []
-        for i, c in col.cells.items():
-            if i in col.unsummarized:
-                continue
-            gates[i] = digest.gate_texts(c, col)
-            if i in col.empty or not any(t.strip() for t in gates[i]):
-                continue
-            n_keys = len(digest.number_keys(args, NAME, col, i) or [])
-            calls.append(
-                Call(
-                    key=f"{i}|L{digest.SUMMARY_LAYER}",
-                    system=system_summary(n_keys),
-                    user=render_user_summary(note, (c.samples or ("",))[0]),
-                    meta={"item": i},
-                )
+        if summary:
+            col = digest.collapse(
+                NAME,
+                {i: cells_of[i] for i in ids if cells_of[i]},
+                args=args,
+                cache=cache,
+                spend=spend,
+                preflight=pre.for_judge(digest.summarizer_judge(args, NAME)),
+                task_note=TASK_NOTE,
+                # restated operands never take a number slot
+                operands={i: [float(o) for o in by_id[i]["operands"]] for i in ids},
             )
+            source_kind = digest.as_prose(rep)
+            for i, c in col.cells.items():
+                if i not in col.unsummarized:
+                    text[i] = "" if i in col.empty else (c.samples or ("",))[0]
+                    lines[i] = col.evidence.get(i, ())
+        else:
+            for i in ids:
+                if cells_of[i]:
+                    lines[i] = digest.native_lines(cells_of[i])
+                    text[i] = "\n".join(ln.text for ln in lines[i])
+        calls = [
+            Call(
+                key=f"{i}|L{digest.SUMMARY_LAYER}" if summary else f"{i}|{mode}",
+                system=SYSTEM,
+                user=render_user(t),
+                meta={"item": i},
+            )
+            for i, t in text.items()
+            if t.strip()
+        ]
         results = run_calls(
             calls,
-            schema=SCHEMA_SUMMARY,
+            schema=SCHEMA,
             judge=args.judge,
-            prompt_version=pv,
+            # the calls' key; the result stamp below adds the bank version
+            prompt_version=digest.prompt_version(CALL_VERSION, args, NAME)
+            if summary
+            else CALL_VERSION,
             cache=cache,
             spend=spend,
             concurrency=args.concurrency,
@@ -711,130 +235,100 @@ def _run_summary(
             preflight=pre.for_judge(args.judge),
             temperature=0.0,
         )
-    called = {c.meta["item"] for c in calls}
-    keys_of = {i: digest.number_keys(args, NAME, col, i) for i in ids}
+    key_of = {c.meta["item"]: c.key for c in calls}
     rows = []
     n_empty = n_failed = 0
     for i in ids:
         it = by_id[i]
         v: dict[str, Any]
-        if i not in col.cells or i in col.unsummarized:
-            v = {"judged": False, "kind": "missing" if i not in col.cells else "unsummarized"}
-        elif i not in called:
+        if i not in text:
+            v = {"judged": False, "kind": "unsummarized" if cells_of[i] else "missing"}
+        elif i not in key_of:
             n_empty += 1
-            v = {"judged": True, "kind": "empty", "values": [], "kept": [], "hit": False}
-            v["cross"] = 0.0 if nulls[i] else None
+            v = {**verdict({"results": []}, (), it, partner.get(i), habit), "kind": "empty"}
         else:
-            v = verdict(
-                results.get(f"{i}|L{digest.SUMMARY_LAYER}"),
-                target[i],
-                tol[i],
-                nulls[i],
-                gates[i],
-                max_values=max(MAX_VALUES_SUMMARY, len(keys_of[i] or [])),  # never cut a key
-                keys=keys_of[i],
-                lines=col.evidence.get(i, ()),
-            )
+            v = verdict(results.get(key_of[i]), lines[i], it, partner.get(i), habit)
             n_failed += not v["judged"]
-        judged = bool(v["judged"])
-        kept = list(v.get("kept", [])) if judged else []
         row: dict[str, Any] = {
             "id": i,
             "variant": it["variant"],
             "role": it["role"],
             "expr": it["expr"],
-            "intermediate": target[i],
-            "tolerance": tol[i],
-            "tolerance_bank": str(it["tolerance"]),
+            "intermediates": intermediates(it),
             "n_cells": len(cells_of[i]),
-            "n_unjudged": 0 if judged else 1,
-            "pass": tri_state(bool(v.get("hit")), not judged),
-            "kind": v["kind"],
-            "judged": judged,
-            "values": list(v.get("values", [])),
-            "kept": kept,
-            "hit": bool(v.get("hit")),
-            "top1_hit": bool(v.get("top1_hit")),
-            "cross": v.get("cross") if judged else None,
-            "bands": {b: any(tolerance_ok(x, target[i], b) for x in kept) for b in BANDS},
-            "basis": v.get("basis"),
-            "quote": v.get("quote", ""),
-            # the numbers digest (plan 0022): its keys, and whether the answer took a slot
-            "digest_numbers": keys_of[i],
-            "answer_in_digest": _answer_in(keys_of[i], it.get("answer"))
-            if i in col.summaries
-            else None,
-            "n_flood_voided": int(v.get("n_flood_voided", 0)) if judged else 0,
-            "pass_before_flood_void": tri_state(bool(v.get("hit_before_void")), not judged),
+            "n_unjudged": 0 if v["judged"] or v["kind"] == "missing" else 1,
+            "pass": tri_state(bool(v.get("hit")), not v["judged"]),
+            **v,
         }
-        if i in col.cells:
+        if mode == "frozen":
+            row.update(layer=frozen_layer[i], pos=frozen_pos[i])
+        if col is not None and i in col.cells:
             row.update(col.row(i))
         rows.append(row)
     decided = [r for r in rows if r["pass"] is not None]
     kinds: dict[str, int] = defaultdict(int)
     for r in rows:
         kinds[r["kind"]] += 1
-    value_rate = rate(bool(r["pass"]) for r in decided)
-    cross_rate = mean(r["cross"] for r in decided if r["cross"] is not None)
-    per_variant = {}
-    for var in header["variants"]:
-        vs = [r for r in decided if r["variant"] == var]
-        if not vs:
-            continue
-        val = rate(bool(r["pass"]) for r in vs)
-        crs = mean(r["cross"] for r in vs if r["cross"] is not None)
-        per_variant[var] = {
-            "n": len(vs),
-            "value": val,
-            "cross": crs,
-            "net": (val - crs) if val is not None and crs is not None else None,
-            "tolerance": header["variants"][var]["tolerance"],
-            "role": header["variants"][var]["role"],
-            "bands": {b: rate(r["bands"][b] for r in vs) for b in BANDS},
+
+    def rates(rs: list[dict[str, Any]]) -> dict[str, Any]:
+        with_partner = [r for r in rs if r["luck"] is not None]
+        return {
+            "n": len(rs),
+            "value": rate(r["hit"] for r in rs),
+            "luck": rate(r["luck"] for r in with_partner),
+            **{f"top{k}": rate(r[f"top{k}_hit"] for r in rs) for k in EXTRA_KS},
+            **{f"luck_top{k}": rate(r[f"luck_top{k}"] for r in with_partner) for k in EXTRA_KS},
+            "either": rate(r["either_hit"] for r in rs),
+            "first": rate(r["first_hit"] for r in rs),
         }
-    judged_rows = [r for r in rows if r["judged"] and r["kind"] != "empty"]
+
+    overall = rates(decided)
     result = pass_rate_result(
         name=NAME,
         args=args,
-        # the stamp (final r1 rule); the calls keep pv
-        prompt_version=digest.prompt_version(PROMPT_VERSION, args, NAME),
+        prompt_version=digest.prompt_version(PROMPT_VERSION, args, NAME)
+        if summary
+        else PROMPT_VERSION,
         rows=rows,
         cells=cells,
         rep=rep,
-        # expected / missing in cells exactly as native cells=all; unjudged / empty in items
+        # expected / missing in cells; unjudged / empty in questions (one call per question)
         n_expected=sum(len(v) for v in cells_of.values()) + len(missing),
         n_missing=len(missing),
-        n_unjudged=len(col.unsummarized) + n_failed,
+        n_unjudged=sum(r["n_unjudged"] for r in rows),
         n_empty=n_empty,
         spend=spend,
         chance_label=CHANCE_LABEL,
+        skipped_extra=n_off_cell,
         config_extra={
-            **digest.config(args, source_kind, NAME),
-            "cells": "all",
-            "packaging": "one call per item on its digest",
+            **(digest.config(args, source_kind, NAME) if summary else {}),
+            "cells": mode,
+            "packaging": "one call per item on its digest"
+            if summary
+            else "one call per item on its cells' readouts",
             "layers_judged": sorted({c.layer for c in cells}),
         },
         extras={
             "n_calls": len(calls),
             "n_calls_failed": n_failed,
-            "cells_per_item": mean(float(r["n_cells"]) for r in rows),
-            "cross": cross_rate,
-            "net": (value_rate - cross_rate)
-            if value_rate is not None and cross_rate is not None
-            else None,
-            "top1_rate": rate(bool(r["top1_hit"]) for r in decided),
-            "committed_rate": rate(bool(r["values"]) for r in judged_rows),
-            "bands": {b: rate(r["bands"][b] for r in decided) for b in BANDS},
+            "n_rows_off_cell": n_off_cell,
+            **{k: v for k, v in overall.items() if k not in ("n", "value")},
+            "n_quote_dropped": sum(r.get("n_quote_dropped", 0) for r in decided),
+            "n_items_quote_dropped": sum(bool(r.get("n_quote_dropped")) for r in decided),
+            "n_habit_removed": sum(r.get("n_habit_removed", 0) for r in decided),
             "kinds": dict(kinds),
-            "per_variant": per_variant,
+            "per_variant": {
+                var: {**rates(rs), "role": header["variants"][var]["role"]}
+                for var in header["variants"]
+                if (rs := [r for r in decided if r["variant"] == var])
+            },
             "per_role": {
-                role: rate(bool(r["pass"]) for r in decided if r["role"] == role)
+                role: rate(r["hit"] for r in decided if r["role"] == role)
                 for role in sorted({r["role"] for r in decided})
             },
-            **_flood_extras(rows),
-            "summary": col.extras(),
+            **({"summary": col.extras()} if col is not None else {}),
         },
-        n_items=len(ids),
-        pinned=digest.pinned(args, NAME),
+        n_items=len(ids) if summary else None,
+        pinned=digest.pinned(args, NAME) if summary else None,
     )
     return with_readout_count(result, scope, cells)

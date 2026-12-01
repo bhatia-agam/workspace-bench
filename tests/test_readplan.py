@@ -65,7 +65,7 @@ def test_plans_match_the_bank_specs():
     assert s.positions == {"kind": "all_from_end"} and s.layers == readplan.GRID
     assert s.extra["frozen_cell"] == {"layer": 60, "pos": -8}
     buggy = {s.id: s for s in readplan.plan("buggy_code")}
-    assert buggy["py-quantity-refund-credit"].layers == readplan.GRID
+    assert buggy["py-inclusive-day-count"].layers == readplan.GRID
     mcdm = readplan.plan("multi_concept_directed_modulation")[0]
     assert mcdm.layers == readplan.GRID and mcdm.positions == {"kind": "last_n", "n": 12}
     conj = readplan.plan("conjunctive_association")[0]

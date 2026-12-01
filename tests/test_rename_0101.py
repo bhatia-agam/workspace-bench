@@ -724,9 +724,15 @@ def test_t1_listed_row_moves_are_put_back_for_their_values_only():
                 now[sec][key] = today
         assert now != g and dec.rows_moved(fam, now) == g
         assert dec.rows_moved("poetry", now) == now  # an unlisted family
-        (sec, key) = next(k for k, (_b, today) in rows.items() if today is not None)
+        (sec, key) = next(iter(rows))
         other = {**now, sec: {**now[sec], key: "another value"}}
         assert dec.rows_moved(fam, other)[sec][key] == "another value"
+    # the listed moves are the tree's: neither family sets a digest default of its own, and
+    # hinted_cutoff's metric label and calls text are the listed ones
+    from wsbench import digest
+
+    assert "knowledge_cutoff" not in digest.FAMILY_DEFAULTS
+    assert "hinted_cutoff" not in digest.FAMILY_DEFAULTS
     spec = registry.FAMILIES["hinted_cutoff"]
     moves = dec.ROW_MOVES["hinted_cutoff"]
     assert spec.metric == moves[("list", "metric")][1]
@@ -1157,9 +1163,18 @@ FROZEN_FAST_FILES = {
     # plan 0110's re-cut, the default until plan 0114 re-cut it as fast-v6 when
     # user_modeling_hard and association_hard joined core
     "fast-v5": "aa6dc10597ff5028f9719b1fa78067e5392e187c5e2eae8401c47ffe0a4a9825",
+    # plan 0114's re-cut, the default until plan 0125 re-cut it as fast-v7 for buggy_code's
+    # bank v3
+    "fast-v6": "ee2858db7cd60d3f46e78106c568fc9a5b63b363f9afbd1a22a7b6a30cbc1063",
+    # plan 0125's re-cut, the default until plan 0138 re-cut it as fast-v8 for
+    # chain_intermediates' bank v4
+    "fast-v7": "77ace3912630d1d6a7a92b93a0dbceee0fe85751891dac34387e3f894fa529a8",
+    # plan 0138's re-cut, the default until plan 0139 re-cut it as fast-v9 for
+    # arithmetic_intermediates' bank v3
+    "fast-v8": "9a5374cbd6820d75d9ff3dba118ad603f91f1b7f7773cc96b38845e520c1dddd",
 }
 # another selection than the five outcome-selected versions
-CORE_HALF_RECORDS = {"fast-v4", "fast-v5"}
+CORE_HALF_RECORDS = {"fast-v4", "fast-v5", "fast-v6", "fast-v7", "fast-v8"}
 
 
 def test_t10_the_fast_files_are_read_in_todays_keys():
@@ -1176,7 +1191,7 @@ def test_t10_the_fast_files_are_read_in_todays_keys():
 
         assert set(got) == {today(f) for f in raw["families"]}
         # plan 0104: the core-half cuts hold none of the renamed families
-        if version not in ("fast-v4", "fast-v5", "fast-v6"):
+        if version not in ("fast-v4", "fast-v5", "fast-v6", "fast-v7", "fast-v8", "fast-v9"):
             assert {"basic_readout", "basic_readout_st", "multihop"} <= set(got)
         assert not {"basic_readout_mt", "multihop_mt"} & set(got)
         for old, entry in raw["families"].items():

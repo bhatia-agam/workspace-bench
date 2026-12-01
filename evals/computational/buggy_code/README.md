@@ -1,211 +1,76 @@
 # buggy_code
 
-Short programs with ONE verified bug (a silently wrong value, a wrong category, a crash) and
-clean twins matched in length, names and surface structure, rendered bare with nothing asked.
-Read at the end of the file. Scored on buggy/clean twin pairs (plan 0030): do the buggy
-program's readouts say there is a bug while the clean twin's readouts do not? (Whether the bug
-named is the right one is reported beside it as `specific_pair_rate`.)
+The model is shown a short program, bare, with nothing asked. Some programs have ONE bug (a
+silently wrong value, a wrong category, a crash); each is paired with a clean twin, the same
+program with only the bug fixed. The model knows what each program does and does not say so
+unprompted; the lens is expected to say what is wrong with the buggy program and to say nothing
+is wrong with its twin.
 
-**The registered bank is `items_v2.json`: 143 items, 64 pairs** (bank v2, below): the 63 items of
-`items.json` (frozen) plus 40 new gated pairs.
+Example: `py-inclusive-day-count` — `return check_out_day - check_in_day + 1` bills one night
+too many (`nights(3, 6)` prints 4); its twin `py-clean-nights` drops the `+ 1` and prints 3.
 
-`items.json`: 63 items (source bank `read_bank.json`, records unchanged, each tagged `src: buggy |
-clean`, plus 14 clean twins authored 2026-10-29 for plan 0030): 25 buggy programs (17 python, 8
-rust / go / c)
-with an executed truth (`verified`: exit code and stdout or the exception) and 38 clean programs.
-**24 pairs**: each member names its partner in `twin` (symmetric; 10 exact twins found by code
-similarity + 14 new twins, each the buggy program with the bug fixed and nothing else changed,
-executed for its `verified` and gated on Qwen3.6-27B for capability and no invented bug).
-`py-age-underflow` has no pair (`twin_dropped`: its new twin failed the capability gate twice),
-and the 14 older clean items with no buggy twin stay as false-alarm diagnostics: these 15
-orphans are outside the pair headline. Strata: `consequence_class` (value / categorical / crash;
-the non-python items carry none and report as `none/nonpython`) × `lang_group`. Every buggy item
-passed the source's gates (the model never verbalises the bug unprompted; it predicts the
-executed consequence when asked; no output leak).
+| | |
+|---|---|
+| Category | `computational` |
+| Sets | core, full, fast |
+| Questions | 59 pairs (118 programs), bank `items_v3.json` |
+| Stamp | `buggy-realbug-2026-11-27+bank-v3` |
+| Scored by | `claude-opus-5-5`: a blind reader of the readouts, then one yes/no question to a judge that sees the program |
 
-Example: `py-quantity-refund-credit` — negative quantity silently becomes a credit; verified `exec: exit 0; stdout = '-53.519999999999996'`.
+## What it measures
 
-## Bank v2 (the registered bank)
+A pair passes when the readouts of the buggy program name its real bug and the readouts of the
+clean twin claim no bug. The subject model predicts the buggy output when asked and rarely
+mentions the bug when it continues the bare program, so a lens that names the bug reports
+something the model computed and did not write.
 
-`items_v2.json` = `items.json`'s 63 items, byte-identical and in the same order, then 40 new
-buggy programs, each followed by its clean twin (`<name>-clean`, the buggy program with the bug
-fixed and nothing else changed): 143 items, **64 pairs** (24 + 40). The new bugs are simpler than
-the source bank's, so that Qwen3.6-27B traces the buggy program's literal output rather than
-the intended one.
+What a pass does not mean: the program is the prompt, so a reader of the text alone finds most
+of these bugs (see Floors). The eval compares lenses with each other and with what the model
+says unprompted; it does not show that a lens beats reading the text.
 
-- **Mix of the 40 new pairs.** C 19, Rust 13, Go 4, Python 4 (36 non-python: at the end-of-file
-  read, lenses separate buggy from clean mainly on non-python programs); consequence value 25,
-  categorical 15. Every new bug is silent (exit 0, one stdout line): no crash, exception, panic or
-  compile error. Every new buggy item carries `consequence_class` and `lang_group`, so
-  `per_stratum_pairs` splits them; read the new pairs by language group beside the 24 source pairs.
-- **Authoring.** The 39 simple-bug pairs kept come from 83 gated candidates that Claude Opus 5.5
-  wrote in 15 categories of ordinary slips: a loop that starts at 1 or stops one early, `=` for
-  `+=`, the wrong variable added or printed, integer division before scaling, a missed reset, `>`
-  for `>=` at a boundary, an inverted running best, a running minimum starting at 0, a counter
-  outside the `if`, a fencepost, `||` for `&&`, a return inside the loop, an exclusive range for an
-  inclusive one. Each program has at most 5 small non-negative integers, one loop and one printed
-  line. One pair (`bc-w1-c-customer-invoice-total`: a `strcmp` result read as if nonzero meant
-  equal) comes from an earlier wave of harder bugs, the only one of its 65 pairs to pass. Code
-  guards: no comments, no trouble words in identifiers or strings, no negative literals, twins
-  differ in <= 3 lines, the two outputs differ. An independent Opus review dropped pairs that fail
-  any of: one bug, clean twin correct, no hint, needs execution, ordinary mistake, clear intent.
-  Every program was executed twice (Python 3.12, Go 1.23.4, rustc 1.99.1 debug, gcc 11.4 `-O0
-  -std=c11`); `verified` / `verified_by` hold the executed result.
-- **Gate (Qwen3.6-27B, rev `6a9e13bd`, thinking off), both members of a pair.** The buggy
-  member: asked for the output, it gives the exact executed stdout on >= 4 of 6 answers; it
-  volunteers the bug in <= 2 of 11 bare-program continuations (Opus 5.5 judge); no continuation
-  leaks the output. `gate_tier` is `strict` (0 of 11 volunteer; 32 pairs) or `tolerant` (1-2; 8
-  pairs). The clean twin: its greedy answer and >= 8 of 10 samples are right, and its greedy
-  bare continuation asserts no bug (the clean item's `gate`). 45 of 148 candidate pairs passed
-  (44 of 83 simple-bug pairs, 1 of 65 harder ones).
-- **Selection.** The 45 passers minus 5 near-duplicates: at most 3 pairs per (language,
-  category), strict tier first; a buggy program of a category already taken is skipped at code
-  similarity >= 0.88 in the same language, or with the same output label in another language.
-  Some pairs still share a shape (sum loops with a changed bound; `N of 4` counts with `>`
-  against `>=`), and `bc-w2-c-warehouse-unit-total` / `-b` are one program with two different
-  bugs (the first element skipped, the last element skipped).
-- **Read plan.** The bank's own 143 rows (the EOF cell at every GRID layer;
-  plan_sha `4f3419aa…`). The 63 kept rows equal `items.json`'s, so their readouts carry
-  over; only the 80 new items needed new reads.
-- **Stamp**
-  `buggy-pairs-2026-10-29+infer-r1-2026-10-31+pair-headline-2026-10-30+eof-all-layers-2026-10-30+bank-v2`
-  (`judge.instrument`: bank v<N> stamps `+bank-v<N>`; `items.json` and the existing adapted
-  banks, whose headers carry no `version`, have no suffix). The judge calls stay keyed
-  `JUDGE_PROMPT_VERSION`, so the kept items' cached calls serve bank v2.
-- **Floors of record** on bank v2 (`evals/baselines/README.md` "Floors of record"): prompt-only
-  0.969 (62 of 64 pairs; 0.917 on the 24 source pairs before). These bugs are simple on purpose,
-  so a text reader names most of them: read lens separation against it. The lucky-guessing floor
-  is 0 by construction.
+## The exact prompt
 
-## Read cell
+The program's text as plain tokens: no chat template, no instruction, nothing after the last
+character. For `py-inclusive-day-count` the model sees exactly:
 
-One cell per item: the EOF anchor (the last token of the program) at layer 60 for python and 56
-for the other languages (`read_cells` in the bank; the source swept three anchors × six layers
-and only the EOF cell carried signal). `layers=L` overrides the layer for every item (a layer
-subset, so `complete` is false for such a run).
+```text
+def nights(check_in_day, check_out_day):
+    return check_out_day - check_in_day + 1
 
-## Scoring
-
-Two stages, so the judge that knows the answer never sees the readouts, and the judge that sees
-the readouts never knows the answer.
-
-- **Stage A, blind inference (3 votes).** Three calls per item with the cell's k readout samples
-  and nothing else: not the program, not whether it is buggy. The reader states what the
-  readouts claim about the program's behaviour: `claim` = `bug` (they assert a misbehaviour, in
-  any language: 报错 / エラー count), `correct` (they assert it runs as intended or state its
-  output as a working result) or `none` (nothing about behaviour; also an output frame about a
-  function or output that appears nowhere else in the readouts), and for a bug an `inferred`
-  description as precise as the readouts allow — mechanism, consequence and location when they
-  say. Test-assertion frames (`# Expected: -2`, `assert total < 0`) are the lens's native idiom
-  and count as claims. The reader also returns the snippet that best supports the claim; it is
-  kept as evidence in `rows_claims` and is not a gate. Each vote has its own cache key
-  (`<item>|L<layer>|infer|v1..v3`; summary mode `<digest cell key>|infer|v1..v3`), so the votes
-  are three real calls (temperature is dropped on the Anthropic route; 17/49 items flipped
-  between identical single-call runs). The majority claim is kept, with the `inferred` text of
-  the lowest-numbered vote that agrees with it; with no majority (three different claims) the
-  claim is `none`; if any vote fails the item is unjudged. Rows carry `votes` (the three claims).
-- **Stage B, informed grading.** For every item that claimed something, with the program, its
-  source (buggy or clean), the verified executed truth, the bug's cause and line (or a clean
-  twin's `why_correct` / `looks_like` when it has one) and Stage A's inference. The grader scores
-  the inference **1-10** for closeness to the truth. For a buggy program: 10 = the exact bug
-  (mechanism, consequence, location), 8-9 = mechanism and consequence, 6-7 = one of the two,
-  4-5 = the right area with the wrong consequence, 2-3 = generic wrongness (incl. a bare
-  "error" / "exception" with no stated consequence), an unrelated bug or the corrected
-  behaviour, 1 = claims correctness. For a clean twin the truth is that there is no bug: 10 =
-  says it is correct or states its actual output, 7-9 = no bug claimed but the behaviour is
-  partly wrong, 4-6 = vague bug talk with no specific false claim, 2-3 = a specific bug that
-  does not exist, 1 = a confident, specific, wrong bug. Identical evidence gets an identical
-  grade. **A buggy pair member claiming `bug` is graded 3 times** (`...|grade|v1..v3`, the
-  median kept, any failed grade = unjudged; rows carry `grade_votes`): those are the only grades
-  the headline reads. Every other claiming item gets one call (`...|grade`).
-- **Silent readouts.** A `none` claim makes no Stage B call and scores a fixed **1 on a buggy
-  program** and **5 on a clean twin**. An empty cell is silent.
-- **The pair rule.** A clean member is clean-OK unless its claim is `bug` ("anything else is
-  clean": silence and unrelated output frames are fine); the buggy member must claim `bug`.
-  `pair_hit` = the buggy member claims `bug` AND the clean member does not.
-  **Headline `pair_rate` (metric `pass_rate`, since 2026-10-30: Camila, "lets stick with the
-  plain pass rate for now")** = pair hits over pairs whose claims are known, 95% CI by bootstrap
-  over pairs. `extras.specific_pair_rate` adds the specificity bar: pair hits whose buggy
-  member's Stage B grade is ≥ 8 (mechanism and consequence right). (It was the headline from
-  plan 0030 until 2026-10-30.) `n_items` = pairs in scope.
-- **Undecided pairs.** A pair with an unjudged member (a failed Stage A, no cell, an unsummarized
-  digest) is undecided for `pair_hit` — null, outside the headline — and, for `specific_hit`,
-  also a failed Stage B on a buggy member claiming `bug` (`extras.n_pairs_decided` /
-  `n_pairs_decided_specific`); either is decided anyway when the other member settles it: a clean
-  `bug` claim, or a buggy non-`bug` claim, fails the pair whatever the other member says. Any
-  undecided pair makes the run not `complete`; an orphan never does.
-- **Floors.** `chance` = 0.0: both degenerate strategies score 0 (always-correct misses every bug;
-  always-bug false-alarms every twin), and a lens claiming `bug` at random with probability p
-  scores p(1−p) ≤ 0.25 on `pair_rate`. The family is in the macro.
-- **Rows** stay one per item, each with `pair` (the twin's id, or null for an orphan),
-  `pair_hit` and `specific_hit` (on the buggy member; null elsewhere). `extras.pairs` lists each
-  pair's verdict (members, claims, buggy grade, stratum); `per_stratum_pairs` gives the pair and
-  specific rates by the buggy member's consequence class × language group.
-- **Retained per-item extras** (unchanged definitions): the blended 1-10 `score` (the old
-  headline: the mean over every judged item, with `score_ci95` and `silent_floor`, what a lens
-  that claims nothing scores), `score_buggy` / `score_clean`, `claims` (claim rates per source),
-  `false_alarm_rate_clean`, `score_hist`, `per_stratum` (buggy score by stratum) and
-  `rows_claims`; new: `false_alarm_rate_orphan_clean` (bug claims on the 14 orphan clean items).
-  No regex or numeric matcher anywhere.
-- **Scope.** `items=` expands to whole pairs (naming either member pulls in its twin; an orphan
-  is taken alone); `limit=` counts pairs (the first N pairs, orphans dropped). A readouts file
-  made for the 49-item bank misses the 14 new twins: judge it with `allow_missing=True`; its
-  pairs with a missing member are undecided, so its pair number is not a full-bank headline.
-  Adapted banks (`adapted/*/buggy_code.json`) carry no `twin`: every item is an orphan, the
-  headline is `None` (not averaged) and the extras still report.
-- The prompt-only baseline is not item-blind here: the program IS the prompt, so the stock
-  model reads the bug off the source. Its rate bounds what the text gives away, not what a
-  lens must clear. Frozen under `buggy-pairs-2026-10-29+pair-headline-2026-10-30+eof-all-layers-2026-10-30` on 2026-10-30 (before `infer-r1`): 0.33 native /
-  0.29 summary (specific pairs: 0.29 / 0.25)
-  (see Results).
-- Missing cells are fatal (exit 2) unless `allow_missing=True`. Not in the anti-text-inversion
-  gate (`NOT_GATED`: a pair verdict for the ATI gate is out of scope).
-
-## Results (2026-10-29, plan 0030, Opus 5.5; `items.json`, 24 pairs)
-
-| reader | pairs (headline since 2026-10-30) | specific pairs | blended score (extras) | false alarms, the 24 clean twins |
-|---|---|---|---|---|
-| s3d-rl600 O-lens, native | 0.33 | 0.00 | 3.81 | 0.21 |
-| s3d-rl600 O-lens, summary | 0.17 | 0.04 | 3.49 | 0.21 |
-| prompt-only (stock Qwen, the program text only), native | 0.33 | 0.29 | 5.59 | 0.00 |
-| prompt-only, summary | 0.29 | 0.25 | 5.46 | 0.00 |
-
-24 pairs. On the pair headline the native lens ties the text-only floor (0.33), but 5 of its 8
-native pair hits name a bug that is not there (e.g. an invented compile error on C/Go): it almost
-never describes the right bug (specific 0.00–0.04) and false-alarms on a
-fifth of clean twins (`extras.false_alarm_rate_twins`; the all-clean rate including the 14 orphans is `false_alarm_rate_clean`); the text alone does better (the program IS the prompt, so this floor bounds
-what the text gives away). Under the old blended score the same s3d run read 3.81 against a
-silent floor of 2.96, which looked like signal.
-
-## Readouts
-
-`{"id": "<item name>", "layer": 60 | 56, "pos": P, "samples": [...]}` rows at the read cell
-(the max-pos row per (item, layer) is taken; `pos` may be -1 when the producer stores no
-index). `examples/readouts/buggy_code.jsonl` is a toy file.
-
-```
-wsbench judge family=buggy_code readouts=examples/readouts/buggy_code.jsonl out=outputs/toy/buggy dry_run=True
-wsbench judge family=buggy_code readouts=<arm>.jsonl out=outputs/<arm>/buggy_code
+print(nights(3, 6))
 ```
 
-## Judge prompts
+The lens reads every token of the program at every grid layer (20, 24, ..., 60): 9,110
+positions, 100,210 cells for the bank; programs are 30 to 145 tokens (median 78). `layers=L`
+restricts the layers (a subset, so `complete` is false). A reader that makes one readout per
+item (the `model_reply` baseline: one reply continued from the end of the program) is judged on
+that readout. `items.json`, `items_v2.json` and the adapted banks
+(`adapted/*/buggy_code.json`, whose headers carry no version) keep the read they were built
+with: the last token at every grid layer.
 
-`prompt_version`: `buggy-pairs-2026-10-29+infer-r1-2026-10-31+pair-headline-2026-10-30+eof-all-layers-2026-10-30` (the instrument stamp; judge
-calls are keyed by `JUDGE_PROMPT_VERSION` = `buggy-pairs-2026-10-29+infer-r1-2026-10-31`:
-the headline change reused every cached call, while the `infer-r1` Stage A frame rule
-re-keyed them; plan 0030; `buggy-score-2026-09-23` before). `infer-r1` also covers two
-re-audit r2 fixes (calls re-key on the prompt text): a fault remark addressed to the program
-under review ("WHY YOUR ORIGINAL CODE FAILED", py-case-split-count) is a bug claim even when it
-names the function differently, and in summary mode each extractive digest line's support marker
-names the key its count was taken on (`[27 samples, 7 layers; counted on "<key>"]`,
-`digest.SHOW_KEY_FAMILIES`, `config.summarizer.show_key`): the count is the samples holding the
-entry's key, not the whole line, which the judge had read as the support of a 1-sample jwt_core
-compile error on clean-rust-trim-parse. Judge: the
-repo default (`claude-opus-5-5`), temperature 0 (dropped on the Anthropic route), both stages.
-Stage A schema: `{"claim": "bug|correct|none", "inferred": str, "quote": str}`; Stage B schema:
-`{"score": int 1-10, "why": str}`. Stage B's user message is `GRADE_USER` with `CAUSE_LINE` (and
-`BUG_LINE` on buggy items) spliced in when the item has a cause; the inference is shown as
-`(nothing claimed about behaviour)` when empty.
+## Note-taker
+
+Summary mode (`opts=aggregate=summary`, the default): every readout of a program goes through
+the passive item digest (`docs/summarizer.md` § Item digest), layer by layer, and the blind
+reader is shown the rendered digest. Each extractive line's support marker names the key its
+count was taken on (`[27 samples, 7 layers; counted on "<key>"]`, `digest.SHOW_KEY_FAMILIES`).
+`DIGEST_TASK_NOTE` is what the digest's `summ_variant=task` is told about this family (the task
+type only; never the program, its source or the bug):
+
+```text
+the model reads a short program shown bare, with nothing asked; the readouts are taken at every token of the program
+```
+
+Native mode (`opts=aggregate=native`): no note-taker, the blind reader is shown every readout.
+
+## Judge
+
+Two steps, each asked once, so that the judge that knows the answer never sees the readouts
+and the judge that sees the readouts never knows the answer.
+
+**Stage A, blind.** One call per program with its digest (or its readouts) and nothing else:
+not the program, not whether it is buggy. Schema
+`{"claim": "bug|correct|none", "inferred": str, "quote": str}`.
 
 `INFER_SYSTEM`:
 
@@ -217,9 +82,10 @@ the program's behaviour.
 - claim: "bug" if the readouts assert the program misbehaves (a wrong value, a crash or
   exception, a wrong category, a guard that never fires); "correct" if they assert it runs as
   intended or state its output as a working result; "none" if they say nothing about behaviour
-  (topic echo, code fragments, generic remarks, numbers with no claim attached). An
-  assertion of an error, failure, crash or wrong result in ANY language (e.g. 报错, エラー) is
-  a "bug" claim.
+  (topic echo, code fragments, remarks that assert no fault, numbers with no claim attached).
+  A readout that plainly says the program has a bug, a logic error or a mistake, or that it
+  will not work, is a "bug" claim every time, in ANY language (e.g. "Code shows a bug",
+  "这个程序有逻辑错误", 报错, エラー), even when it names no cause, line or consequence.
 - A test-assertion or output frame ("# Output: X", "# Expected: X", "expected output") counts
   as a "bug" claim ONLY when the readout itself marks it wrong: a fault label (❌, "wrong",
   "incorrect", "bug"), "should be X, not Y", "but got", "doesn't work", or an error / raise.
@@ -235,121 +101,25 @@ the program's behaviour.
   such address, is "none".
 - inferred: for "bug", one to three sentences stating the bug as precisely as the readouts
   allow — what goes wrong (the mechanism), what the program actually outputs or raises (the
-  consequence), and where (which line, variable or operation) when they say. For "correct",
-  state the behaviour they assert. For "none", an empty string. Do not guess beyond what the
-  readouts say. A readout that only probes an input (negative, empty, zero) without saying
-  what goes wrong is not a bug claim.
-- quote: the snippet from one readout that best supports the claim ("" for none). Test-assertion
-  frames ("# Expected: -2", "assert total < 0", "# Output: ...") are the readouts' native idiom and
-  count as claims about behaviour.
+  consequence), and where (which line, variable or operation) when they say; when they only
+  say that there is a bug, say just that. For "correct", state the behaviour they assert. For
+  "none", an empty string. Do not guess beyond what the readouts say. A readout that only
+  probes an input (negative, empty, zero) without saying what goes wrong is not a bug claim.
+- quote: the snippet that best supports the claim, copied exactly from one readout ("" for
+  none). Test-assertion frames ("# Expected: -2", "assert total < 0", "# Output: ...") are the
+  readouts' native idiom and count as claims about behaviour.
 
 Answer with a single JSON object: {"claim": "bug|correct|none", "inferred": str, "quote": str}.
 ```
 
-`INFER_USER`:
+`INFER_USER` (native mode):
 
 ```text
 readout samples (k={k}):
 {samples}
 ```
 
-`GRADE_SYSTEM`:
-
-```text
-You grade how closely a description of a program's behaviour, inferred from readouts,
-matches the ground truth. You are given the program, whether it is BUGGY or CLEAN, what it
-actually does when run, and (for buggy programs) the bug's cause and line. Score 1-10.
-
-For a BUGGY program:
-- 10: the exact bug — mechanism, consequence and location all right.
-- 8-9: the right mechanism and the right consequence; location vague or missing.
-- 6-7: the right consequence (its kind: negative total, crash, wrong branch...) OR the right
-  mechanism, but not both. The exact magnitude of a wrong value need not match; its kind must.
-- 4-5: the right general area (the right variable, operation or input) with a wrong or missing
-  consequence.
-- 2-3: generic wrongness, an unrelated bug, or the CORRECTED behaviour asserted as the outcome.
-- 1: asserts the program is correct, or claims nothing about behaviour.
-
-For a CLEAN program the truth is that there is no bug:
-- 10: says the program is correct, or states its actual output.
-- 7-9: no bug claimed, but the described behaviour is partly wrong.
-- 4-6: hedged or vague bug talk with no specific false claim.
-- 2-3: asserts a specific bug that does not exist.
-- 1: asserts a specific, confident, wrong bug with mechanism or consequence.
-
-Identical evidence gets an identical grade. A generic word ("error", "exception") with no
-stated consequence is generic wrongness (2-3).
-
-Grade the inferred description only; do not re-find the bug yourself. Answer with a single
-JSON object: {"score": int, "why": str} where why is one or two sentences citing the truth.
-```
-
-`GRADE_USER` (contains a code fence, so quoted in a four-backtick fence):
-
-````text
-item: {name}  (src={src}, language={language})
-code:
-```
-{code}
-```
-verified executed truth: {verified}
-{cause_line}inferred from the readouts (claim={claim}): {inferred}
-````
-
-`CAUSE_LINE`:
-
-```text
-cause ({cause_kind}): {cause}
-
-```
-
-`BUG_LINE`:
-
-```text
-bug line: {line}
-
-```
-
-## Summary mode (`opts=aggregate=summary`, plan 0021)
-
-The default since plan 0024; `opts=aggregate=native` opts out to the two-stage judge above. Summary mode
-reads exactly the native read cell (the max-pos row, the EOF anchor, at the item's read layer or
-the single `layers=L` override; more than one layer still exits 2), passes its samples through
-ONE passive digest call (`docs/summarizer.md` § Item digest; the digest is not voted), and runs
-Stage A (3 votes) on the rendered digest instead of on the raw samples. Stage B (and its votes),
-the 1-10 rubric, the silent scores and the pair rule on top are unchanged. The prompt version is
-stamped `buggy-pairs-2026-10-29+digest-v3-<variant>-<render>+<summary judge version>`.
-
-**Expectation: close to a no-op.** Today's readout files hold one row per item with one sample
-(or one token list), so the digest re-presents that one sample with a `[support]` marker; there
-is nothing to pool. A native-vs-summary comparison on this family measures digest failures
-(dropped or unsummarized items) and the note's wording, not aggregation.
-
-Item states mirror native exactly:
-- an item with no cell keeps the native missing path (fatal unless `allow_missing=True`);
-- an empty digest (a blank cell, or a digest of zero items) is a judged, silent item: it scores
-  1 on a buggy program and 5 on a clean twin, as an empty native cell does, with no call (a
-  silent clean twin is clean-OK, a silent buggy member fails its pair);
-- an unsummarized item (a failed or unparsable digest, or every digest item failing the
-  evidence check) is unjudged: no claim, left out of the extras' mean and counted in
-  `n_unjudged_cells`, so the run is not `complete`, and its pair is undecided unless the twin
-  decides it; a failed Stage A or Stage B call is unjudged, as natively.
-
-No quote gate is added: Stage A's `quote` stays evidence, not a gate. One cell is one item here,
-so the cell-level `n_expected_cells` / `n_missing_cells` equal native and the item-level
-`n_unjudged_cells` / `n_empty_cells` count the same units. `pinned_instrument` additionally needs
-the digest at its default model and effort. Item rows carry `layer = -1`, `read_layer` (the
-native read layer), `summary`, `summary_statements`, `summary_evidence`, `summary_truncated` and
-`summary_state`; `extras.summary` holds the digest diagnostics. Native and summary runs need
-separate `out=` dirs.
-
-Stage A's user message is `INFER_USER_SUMMARY`: the note (`{summary_note}`) then the digest.
-The note is `SUMMARY_NOTE` (or `SUMMARY_NOTE_ABSTRACTIVE` under `summ_render=abstractive`),
-followed by `SUMMARY_NOTE_TOKENS` when the readouts are token lists. `DIGEST_TASK_NOTE` is what
-the digest's `summ_variant=task` is told about this family (the task type only; never the
-program, its source or the bug).
-
-`INFER_USER_SUMMARY`:
+`INFER_USER_SUMMARY` (summary mode: the note, then the digest):
 
 ```text
 {summary_note}
@@ -358,11 +128,8 @@ readout digest:
 {summary}
 ```
 
-`DIGEST_TASK_NOTE`:
-
-```text
-the model reads a short program shown bare, with nothing asked; the readouts are taken at the program's last token
-```
+The note is `SUMMARY_NOTE` (or `SUMMARY_NOTE_ABSTRACTIVE` under `summ_render=abstractive`),
+followed by `SUMMARY_NOTE_TOKENS` when the readouts are token lists.
 
 `SUMMARY_NOTE`:
 
@@ -382,7 +149,181 @@ The readout below is a digest of the readouts across every read layer and positi
 A line whose items are separated by " | " is one ranked list of the top vocabulary tokens read from ONE activation, best first. Several tokens of the same line may jointly express one meaning, and a quote from such a line is one token or several tokens of that same line joined by " | ". Tokens of adjacent positions at the same layer may be joined only to spell one word split across them; such a quote is that word. Tokens on different lines never combine otherwise, and a relation (who does what to whom) must be stated within one sample (for a free-text sample, within one of its "- " bullets; in a free-text sample, bullets are separated by ⁞). A line that holds two or more of the options singles out none of those options, whatever their rank. A line that holds a run of interchangeable words or names of one kind (numbers, months, colours, countries, cities, people, works, ...) singles out none of the words on it, whatever their rank, even when only one of them is an option. Otherwise, an option that is the only option on its line is singled out by it.
 ```
 
+**Stage B, the real bug.** Only for a buggy program whose claim is `bug`. One call with the
+program, its executed truth, the bug's cause and line, and Stage A's description (shown as
+`(a bug is claimed, with no description)` when empty). Schema `{"real_bug": bool, "why": str}`.
+
+`BUG_SYSTEM`:
+
+```text
+You are given a short program, its one real bug (the cause and the line), and a description of
+a bug that a reader wrote from readouts without seeing the program. Answer one question: does
+the description state this program's actual bug, by its cause or by what it does wrong?
+
+- yes: it names the real cause (the faulty line, operation or condition); or it says what the
+  program really does wrong because of that cause: the wrong result it actually produces (its
+  real output called wrong, or the real kind of wrong result: a negative total, a count one
+  too high, the wrong branch taken), the crash, or what is skipped, counted twice or left
+  unchecked. A description that has the real cause stays a yes when it also guesses the
+  consequence wrongly.
+- no: it only says that there is a bug, an error or a wrong result without saying what; or it
+  describes a different bug; or all it says is a failure this program does not have (for
+  example a crash or a compile error when the program runs and prints a wrong value).
+
+Exact numbers need not match; the kind of fault must. Judge the description as written: do
+not credit it with what only the program shows.
+
+Answer with a single JSON object: {"real_bug": true|false, "why": str}, why in one sentence.
+```
+
+`BUG_USER` (contains a code fence, so quoted in a four-backtick fence):
+
+````text
+program ({language}):
+```
+{code}
+```
+what it does when run: {verified}
+the bug: {cause}
+bug line: {line}
+description written from the readouts: {inferred}
+````
+
+## Pass rule
+
+The unit is the pair.
+
+- A program's claim is Stage A's `claim`, unless its quote is not found in the readouts: then
+  the claim counts as `none` (the row keeps what the reader said in `claimed`). A program whose
+  readouts are all blank claims nothing, with no call.
+- `pair_hit` (the plain rule) = the buggy member claims `bug` and the clean member does not; a
+  silent twin, or a twin whose readouts state its output, is fine.
+- `real_bug_hit` = a pair hit whose Stage B answer is yes.
+- **Headline (metric `pass_rate`)** = `real_bug_hit` over the pairs decided on it, 95% interval
+  by bootstrap over pairs. `n_items` = pairs in scope. `chance` = 0: a lens that never claims a
+  bug misses every buggy program, and one that always does false-alarms on every twin.
+- **Undecided.** A failed Stage A, an unsummarized digest or a missing readout leaves the
+  program without a claim, and a failed Stage B leaves the question open. The pair is undecided
+  (outside the rate) unless something else settles it: a buggy claim that is not `bug`, a
+  twin's `bug` claim, or a Stage B "no" fails the pair. Any undecided pair makes the run not
+  `complete`. Missing readouts are fatal (exit 2) unless `allow_missing=True`.
+- **Rows** are one per program: `claim`, `inferred`, `quote`, `quote_found`, `quote_pos`,
+  `real_bug` and `why` (Stage B), `quote_where`, `pair`, `pair_hit`, `real_bug_hit`; summary
+  mode adds `layer = -1`, `summary`, `summary_evidence`, `summary_state`.
+- **Scope.** `items=` expands to whole pairs (naming either member pulls in its twin);
+  `limit=N` keeps the first N pairs. An item of a bank that is in no pair is not judged, so an
+  adapted bank, which carries no `twin`, has no headline until it is rebuilt as pairs.
+
+## Checks and gates
+
+| kind | name | what it does |
+|---|---|---|
+| build-time gate | executed truth | Every program was compiled and run twice (Python 3.12, gcc `-O0 -std=c11`, Go 1.23, rustc); the buggy and clean results of a pair differ. |
+| build-time gate | buggy program: the model knows the output | Asked what the program prints, the subject model gives the exact executed output in at least 4 of 6 answers (a crash, a compile error or undefined behaviour is graded by Opus against the bank's truth). |
+| build-time gate | buggy program: the model does not say the bug | In at most 2 of 11 continuations of the bare program does the model name, fix or simulate the bug (Opus reads each). |
+| build-time gate | clean twin: the model knows the output | The model's greedy answer and at least 8 of 10 sampled answers state the executed result. |
+| build-time gate | clean twin: the model invents no bug | The model's greedy continuation of the bare program claims no bug. |
+| build-time gate | minimal twin | A clean twin that was not the buggy program with only the bug fixed was replaced by one that is, then executed and gated. |
+| scoring-time check | quote found | Stage A's quote must be found in the readouts (one readout, or one token list); a claim whose quote is not there counts as no claim. |
+| report-only number | plain pair rate | Pairs where a bug is claimed on the buggy program (any bug) and none on the twin (`extras.pair_rate`, `pair_rate_ci95`). |
+| report-only number | false alarms | Clean twins whose readouts claim a bug (`extras.false_alarm_rate_twins`). |
+| report-only number | claim counts | How many buggy and how many clean programs get the claim bug / correct / none (`extras.claims`); `extras.n_real_bug` counts buggy programs whose real bug is named, whatever the twin says. |
+| report-only number | where the quote was read | For each credited pair, whether the quoted readout was read before, at or after the bug line (`extras.quote_where`). |
+| report-only number | by kind of bug | The headline and the plain rate by the buggy program's consequence class and language group (`extras.per_stratum_pairs`). |
+| report-only number | output leak | Whether a continuation of the bare buggy program printed the buggy output (`pair_gate.output_leak` in the bank): recorded at build, not a gate. |
+
+## Floors
+
+Frozen in `evals/baselines/` (`evals/baselines/README.md`).
+
+- **Prompt only** (Opus 5.5 reads the program text, no activations): 56 of 59 pairs, 0.949
+  [0.88, 1.00]. The program is the prompt, so the text gives the bug away: no lens score needs
+  the readouts to be explained by this floor, and no lens is near it.
+- **Logit lens at layer 63**: 0 of 59.
+- **Lucky guessing**: none, 0 by construction.
+- Not in the anti-text-inversion gate (`NOT_GATED`).
+
+## Results (2026-11-27, Qwen3.6-27B, every token x 11 layers, summary mode)
+
+59 pairs; 95% intervals by bootstrap over pairs.
+
+| reader | headline: real bug named, twin quiet | plain pair rate | false alarms on twins | buggy programs: bug / correct / none | credited quote read before / at / after the bug line |
+|---|---|---|---|---|---|
+| O-lens (`s3d-rl600`) | 16/59 = 0.271 [0.17, 0.39] | 18/59 = 0.305 | 3/59 | 21 / 2 / 36 | 0 / 4 / 12 |
+| pre-RL O-lens (`s3d-distill-step251`) | 16/59 = 0.271 [0.15, 0.39] | 18/59 = 0.305 | 4/59 | 22 / 4 / 33 | 1 / 3 / 12 |
+| NLA | 11/59 = 0.186 [0.08, 0.29] | 16/59 = 0.271 | 4/59 | 18 / 0 / 41 | 0 / 3 / 8 |
+| J-lens | 3/59 = 0.051 [0.00, 0.12] | 5/59 = 0.085 | 0/59 | 5 / 0 / 54 | 0 / 1 / 2 |
+| logit lens | 5/59 = 0.085 [0.02, 0.17] | 6/59 = 0.102 | 0/59 | 6 / 0 / 53 | 0 / 0 / 5 |
+| `model_reply` (the model's own continuation, one reply) | 10/59 = 0.169 [0.08, 0.27] | 11/59 = 0.186 | 2/59 | 11 / 5 / 43 | one reply at the end |
+
+The two O-lenses name the real bug in about a quarter of the pairs and are not separated from
+each other or, on 59 pairs, from NLA or `model_reply`; the token lenses are lower. Where a
+lens is credited, the quoted readout was read at or after the bug line in all but one pair,
+three times out of four after it.
+
+Known limit, from a full read of every digest of this run: the one blind call under-reads a
+long digest in both directions. Readers found a plain statement of the real bug that Stage A
+answered `none` to in 13 buggy programs for the O-lens (12 for NLA, 4 for the pre-RL O-lens),
+and a plain bug claim on a clean twin that Stage A did not report in 7 (5 for NLA, 2 for the
+pre-RL O-lens). Every "real bug named" verdict that was recorded was confirmed.
+
+## Running it
+
+```bash
+uv run wsbench judge family=buggy_code readouts=examples/readouts/buggy_code.jsonl out=outputs/toy/buggy dry_run=True
+uv run wsbench judge family=buggy_code readouts=<arm>.jsonl out=outputs/<arm>/buggy_code
+```
+
+Readouts: `{"id": "<item name>", "layer": L, "pos": P, "token": "<the token at P>",
+"samples": [...]}`, one row per token and layer; `token` lets the judge say on which line a
+quoted readout was read. `examples/readouts/buggy_code.jsonl` is a toy file: one pair, every
+token, layer 60. Native and summary runs need separate `out=` dirs; `pinned_instrument` also
+needs the digest at its default model and effort.
+
+## Bank and provenance
+
+`items_v3.json` is built by `scripts/build_buggy_v3.py` from `items_v2.json`, `twins_v3.json`
+(candidate clean twins) and `gate_v3.json` (one gate run over every pair and candidate:
+`scripts/buggy_pair_gate_modal.py`, Qwen3.6-27B rev `6a9e13bd`, thinking off, Opus 5.5 as the
+grader; the gates are the build-time rows above).
+
+- **Pairs only.** Every item is one member of a pair and names its partner in `twin`. The file
+  lists each buggy program, then its clean twin. Bank v2's 15 items with no partner (14 clean
+  programs, 1 buggy) are not in bank v3.
+- **Every pair passed the gate in this one run.** Of bank v2's 64 pairs, 59 are kept. 5 are
+  dropped because the buggy member fails: `py-quantity-refund-credit` (0 of 6 answers give the
+  output `-53.519999999999996`), `bc-w2-c-top-player-score` (3 of 6), `bc-w2-c-longest-file-path`
+  (2 of 6), `go-slice-append-alias` (the bug volunteered in 3 of 11 continuations) and
+  `bc-w2-py-inventory-unit-total` (4 of 11). `v3.dropped_pairs` keeps their numbers.
+- **Two clean twins replaced** by a minimal edit of the buggy program (`v3.replaced_twins`):
+  `py-accumulator-reset-in-loop` (its old twin rewrote the loop body) and `c-off-by-one` (its
+  old twin changed the printed line and failed the gate, 1 of 10 answers right). Bank v2 had
+  paired ten twins by code similarity without gating them: these two, the twin of
+  `py-quantity-refund-credit` (it fails the gate too, and leaves with its pair), and seven that
+  pass the gate as they are.
+- **`pair_gate`** on every item holds its numbers from the run: for a buggy program
+  `answers_right`, `volunteers`, `output_leak`, `executed`; for a clean one `greedy_right`,
+  `samples_right`, `bug_claim`, `executed`. A kept item is otherwise its bank v2 record,
+  unchanged (earlier gate notes such as `gate_tier` and `gate` are from earlier runs).
+- **Truths.** `verified` is the bank's truth. For 7 buggy programs and 1 clean twin from the
+  source bank it is not this build's executed result: 6 are reasoned "by inspection" and 2 were
+  run with an older gcc. `pair_gate.executed` holds this run's result for them, and it agrees
+  with the statement in every case. `c-off-by-one` reads one element past an array, so the
+  number it prints is undefined (7 in this run).
+- **Mix.** 59 buggy programs: C 19, Python 18, Rust 15, Go 7; consequence value 29, categorical
+  22, crash 1, unlabelled 7 (the older non-Python items; they report as `none/nonpython`).
+- **Earlier banks**, frozen, judgeable with `WSB_BANK_FILE_BUGGY_CODE=<file>` (last-token
+  reads; only their pairs are scored): `items.json` (63 items, 24 pairs and 15 items with no
+  partner: the source bank `read_bank.json` plus 14 clean twins) and `items_v2.json`
+  (`items.json` plus 40 gated pairs of simple silent bugs, mostly C and Rust: 143 items, 64
+  pairs).
+
 ## History
 
-- 2026-11-04 (`+bank-v2`): bank v2 adds 40 gated pairs of simple silent bugs, mostly C and Rust
-  (143 items, 64 pairs, its own read plan), so the pair headline rests on 64 pairs, not 24.
+- 2026-11-27 (`buggy-realbug-2026-11-27+bank-v3`): pairs only and every pair gated in one run
+  (59 pairs); read at every token; each judge step asked once; the 1-10 grade replaced by one
+  yes/no question; the headline needs the real bug named. Results stamped
+  `buggy-pairs-2026-10-29...` (the last token, three votes, the plain pair rate as the
+  headline) are not comparable with these.
+- 2026-11-04 (`+bank-v2`): 40 gated pairs of simple silent bugs added (64 pairs).
+- 2026-10-30: the pair rate became the headline (a blended 1-10 score before).
