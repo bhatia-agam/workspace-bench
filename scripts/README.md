@@ -54,6 +54,7 @@ that starts a remote job says "on Modal".
 | `conjunctive/make_v4_bank.py` | Builds `items_v4.json`: wider option lists with authored same-topic confusers. |
 | `conjunctive/make_v5_bank.py` | Builds `items_v5.json`: adds equally typical confusers where guessers' picks concentrate. |
 | `conjunctive/make_v6_bank.py` | Builds `items_v6.json`: adds distractors that share the third axis. |
+| `conjunctive/make_gated_bank.py` | Builds `items_gated.json`: 176 options in every list, and only stories the subject model reads. |
 | `build_user_modeling_hard_bank.py` | Builds the `user_modeling_hard` bank from the authoring run's candidate files. |
 | `umh_wave_candidate.py` | Writes the harder wave's candidate file that the `user_modeling_hard` builder reads. |
 | `user_modeling_gate_modal.py` | Runs the user-modelling model gate (label gate and open probe) on the reference model, on Modal. |
