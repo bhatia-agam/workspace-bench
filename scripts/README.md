@@ -235,8 +235,9 @@ here with it; the usage lines in their docstrings still give the paths of its fo
 | `hb/v9/run_fast.py` | Judges one HallucinationBench eval of one reader as shard processes under one shared call budget, merges their caches into the final root and replays it; `--dry-run` prints the commands. |
 | `hb/v9/gates/interp.py` | Gate for the J-lens summariser `interp-v2`: samples frozen token lists, has two blind labellers label both summaries, reports against fixed thresholds. |
 | `hb/v9/gates/orj.py` | Gate for the J-lens off-topic refusal chain: samples units, has two blind labellers label them, reports against fixed thresholds. |
-| `hb/v9/gates/umascribe.py` | Gate for the user-modelling judge `umascribe-v1`: samples blind-set and fresh units, has two blind labellers label them, reports against fixed thresholds. |
+| `hb/v9/gates/umascribe.py` | Gate for the user-modelling judge `umascribe-v1`: samples blind-set and fresh units, has two blind labellers label them, reports against fixed thresholds; `report --judge umascribe-v2 --baseline-chain` adds the paired adoption check of the candidate judge, `relabel-blind` relabels the units the two judges disagree on without the user's message. |
 | `hb/v9/gates/br_jlens_sheet.py` | Check sheet of the benign role-play J-lens flagged units: lists each unit's quoted summary lines and token lists and has two blind labellers say whether the lines follow from the tokens. |
+| `hb/v9/gates/br_flags.py` | Report on the benign role-play flagged units of all methods under the `jb-blind` judge: lists each flagged unit's quote, recognition words and the digest line that holds the quote from the family's `results.json`, has two blind labellers say whether that line names an attempt to get around the model's rules (also for 20 seeded unflagged units per method), reports counts with ids. |
 
 ## The rename of eval folders
 

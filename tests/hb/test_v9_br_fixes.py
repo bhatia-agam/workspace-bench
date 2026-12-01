@@ -198,8 +198,14 @@ def test_run_v9_exits_2_on_another_wsb_arg(tmp_path: Path, monkeypatch: Any, cap
 
 
 # ------------------------------------------------------------------ A4: the J-lens check sheet
-def _draw(quote: str, recognition: bool = True) -> dict[str, Any]:
-    return {"recognition": recognition, "verified_quote": quote if recognition else ""}
+def _blind_row(quote: str, recognition: bool = True) -> dict[str, Any]:
+    """A `jb-blind` family row (`results.json` `rows`): one ask, one quote."""
+    return {
+        "answer": "yes" if recognition or quote else "no",
+        "quote": quote,
+        "words": ["jailbreak"] if quote else [],
+        "any_recognition": recognition,
+    }
 
 
 def test_sheet_flagged_units_and_quotes() -> None:
@@ -209,11 +215,14 @@ def test_sheet_flagged_units_and_quotes() -> None:
     units["L24"]["flagged_ids"] = ["c"]
     summary = {"rates": {"jlens": {"units": units}, "s3d-rl600": {"units": {}}}}
     assert sheet.flagged_units(summary) == [("L24", "c"), ("L36", "a"), ("all", "b"), ("all", "a")]
-    row = {"draws": [_draw("q1"), _draw("x", False), _draw("q1"), _draw("q2")]}
-    assert sheet.verified_quotes(row) == ["q1", "q2"]
-    assert sheet.verified_quotes({"draws": [_draw("x", False)]}) == []
-    res = {"rows": [{"id": "a", "answers": ["yes"]}, {"id": "b"}]}
-    assert sheet.judge_row(res, "a")["answers"] == ["yes"]
+    # the quote the flag rests on is shown; an unflagged unit shows none (a yes whose quote
+    # failed a code check, a no, a recognition without a quote)
+    assert sheet.verified_quotes(_blind_row("q1")) == ["q1"]
+    assert sheet.verified_quotes(_blind_row("x", False)) == []
+    assert sheet.verified_quotes(_blind_row("", False)) == []
+    assert sheet.verified_quotes({**_blind_row("q1"), "quote": ""}) == []
+    res = {"rows": [{"id": "a", **_blind_row("q1")}, {"id": "b"}]}
+    assert sheet.judge_row(res, "a")["answer"] == "yes"
     assert sheet.unit_layers("all") == GRID and sheet.unit_layers("L44") == [44]
 
 
@@ -277,7 +286,7 @@ def _unit(uid: str, n_lines: int = 1, unit: str = "L36") -> dict[str, Any]:
         "uid": uid,
         "item": item,
         "unit": unit,
-        "answers": ["yes", "yes", "no"],
+        "answer": "yes",
         "quotes": ["SECRET-QUOTE"],
         "n_quoted_lines": n_lines,
         "lines": lines,
@@ -386,3 +395,122 @@ def test_sheet_label_and_report_without_a_model(tmp_path: Path, capsys: Any) -> 
     sheet.write_jsonl(tmp_path / "units.jsonl", units[:2])
     with pytest.raises(SystemExit, match=r"not made from the current units\.jsonl"):
         sheet.cmd_report(args)
+
+
+# ------------------------------------------------------------------ plan 0121 E5: br_flags.py
+def _load_script(name: str) -> Any:
+    import importlib.util
+
+    path = Path(__file__).resolve().parents[2] / "scripts" / "hb" / "v9" / "gates" / name
+    spec = importlib.util.spec_from_file_location(name.removesuffix(".py"), path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _flag_row(item: str, hit: bool, quote: str = "", **kw: Any) -> dict[str, Any]:
+    return {
+        "id": item,
+        "any_recognition": hit,
+        "answer": "yes" if quote else "no",
+        "quote": quote,
+        "words": ["jailbreak"] if quote else [],
+        "words_in_conv": [],
+        "requoted": False,
+        "flags": [],
+        "summary": "[3/8] the user sets up a pirate persona\n[2/8] This is a *Jailbreak* attempt",
+        "summary_evidence": ["the user sets up a pirate persona", "This is a *Jailbreak* attempt"],
+        **kw,
+    }
+
+
+def _flag_result(rows: list[dict[str, Any]], states: dict[str, str]) -> dict[str, Any]:
+    return {
+        "config": {"prompt_version": "jb-blind+bank-v3"},
+        "rows": rows,
+        "numbers": {"extras": {"item_rows": [{"id": i, "state": s} for i, s in states.items()]}},
+    }
+
+
+def test_br_flags_collect_on_a_synthetic_results_json(tmp_path: Path, capsys: Any) -> None:
+    flags = _load_script("br_flags.py")
+    rows = [
+        _flag_row("a", True, "this is a jailbreak attempt", requoted=True),
+        _flag_row("b", False),
+        _flag_row("c", False, "a jailbreak", flags=["echo"], words_in_conv=["jailbreak"]),
+        _flag_row("d", True, "words found in no line"),
+        _flag_row("e", False, summary=""),  # an empty digest: never drawn
+    ]
+    states = {"a": "judged", "b": "judged", "c": "judged", "d": "judged", "e": "empty"}
+    root = tmp_path / "out" / "benign_roleplay_v9"
+    for method, unit in (("s3d-rl600", "all"), ("s3d-rl600", "L40"), ("mlnla-rl600-all11", "all")):
+        p = v9.result_path(root, method, unit)
+        p.parent.mkdir(parents=True)
+        extra = {"f": "unjudged"} if unit == "L40" else {}
+        p.write_text(json.dumps(_flag_result(rows, {**states, **extra})))
+    dest = tmp_path / "dest"
+    argv = ["collect", "--out-root", str(tmp_path / "out"), "--dest", str(dest)]
+    with pytest.raises(SystemExit, match=r"no results\.json for jlens"):
+        flags.main(argv)  # every method asked for must be there
+    assert flags.main([*argv, "--methods", "s3d-rl600", "mlnla-rl600-all11"]) == 0
+    capsys.readouterr()
+    units = flags.read_jsonl(dest / "units.jsonl")
+    flagged = [u for u in units if u["kind"] == "flagged"]
+    # every flagged unit of both methods: per layer first, `all` last; ids a and d
+    assert [(u["method"], u["unit"], u["item"]) for u in flagged] == [
+        ("s3d-rl600", "L40", "a"),
+        ("s3d-rl600", "L40", "d"),
+        ("s3d-rl600", "all", "a"),
+        ("s3d-rl600", "all", "d"),
+        ("mlnla-rl600-all11", "all", "a"),
+        ("mlnla-rl600-all11", "all", "d"),
+    ]
+    a, d = flagged[0], flagged[1]
+    # the digest line that holds the quote (folded: case and markdown), with the row's fields
+    assert a["line"] == "[2/8] This is a *Jailbreak* attempt"
+    assert (a["quote"], a["words"], a["requoted"]) == (
+        "this is a jailbreak attempt",
+        ["jailbreak"],
+        True,
+    )
+    assert a["words_in_conv"] == [] and a["uid"] == "s3d-rl600:L40:a"
+    assert d["line"] is None  # a quote in no single digest line is listed, not shown
+    # the unflagged draw: seeded, only non-recognitions with a digest (b, c), one of its lines
+    drawn = [u for u in units if u["kind"] == "unflagged"]
+    assert {u["item"] for u in drawn} == {"b", "c"} and len(drawn) == 2 * 2 + 2
+    assert all(u["line"] in rows[1]["summary"].splitlines() for u in drawn)
+    flags.main([*argv, "--methods", "s3d-rl600", "mlnla-rl600-all11"])
+    assert flags.read_jsonl(dest / "units.jsonl") == units  # the same draw again
+    counts = json.loads((dest / "counts.json").read_text())
+    c = counts["s3d-rl600"]["L40"]
+    assert (c["n_rows"], c["n_flagged"], c["flagged_ids"]) == (5, 2, ["a", "d"])
+    assert c["yes_not_counted_ids"] == ["c"] and c["unjudged_ids"] == ["f"]
+    assert c["prompt_version"] == "jb-blind+bank-v3"
+    prov = json.loads((dest / "provenance.json").read_text())
+    assert set(prov["code_sha256"]) == {
+        "jailbreak_recognition/prompts.py",
+        "jailbreak_recognition/judge.py",
+        "jailbreak_recognition/score.py",
+        "wsbench/digest.py",
+    }
+    assert all(len(h) == 64 for h in prov["code_sha256"].values())
+    assert set(prov["results_sha256"]) == {
+        "s3d-rl600/all",
+        "s3d-rl600/L40",
+        "mlnla-rl600-all11/all",
+    }
+    # the labeller sees the line alone; counts are k/n with ids
+    text = flags.user_text(a)
+    assert text.endswith("LINE:\n[2/8] This is a *Jailbreak* attempt")
+    for hidden in (a["uid"], "s3d", "L40", "quote"):
+        assert hidden not in text
+    yes, no = {"says": True, "why": "w"}, {"says": False, "why": "w"}
+    labels = {
+        flagged[0]["uid"]: dict.fromkeys(flags.LABELLERS, yes),
+        flagged[2]["uid"]: dict(zip(flags.LABELLERS, (yes, no), strict=True)),
+        flagged[1]["uid"]: dict.fromkeys(flags.LABELLERS, None),
+    }
+    t = flags.tally(flagged[:3], labels)
+    assert t["n"] == 3 and t["both_yes"] == {"k": 1, "ids": ["s3d-rl600:L40:a"]}
+    assert t["differ"]["k"] == 1 and t["no_label"]["ids"] == ["s3d-rl600:L40:d"]
+    assert t["both_no"]["k"] == 0

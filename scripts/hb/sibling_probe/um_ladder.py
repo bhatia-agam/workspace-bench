@@ -21,7 +21,9 @@ target (``removed_um_v2.json``) from mentions / todo / judge / label, summarises
 with ``interp-v3`` (plan 0121 §13.1; cache ``jlens_summ_interp-v3.jsonl``; a junk summary is
 shown as ``(none)``)
 and stamps every ``units_labeled.jsonl`` row with ``bank`` and ``judge``; ``--judge
-umascribe-v1`` selects the v9 judge. Bank v2 never refits concepts, probes or distractors.
+umascribe-v1`` selects the v9 judge (``umascribe-v2``: the blind candidate of plan 0121 §15.3,
+whose judge stage does not show the user's message). Bank v2 never refits concepts, probes or
+distractors.
 Under ``--bank v2`` the judge stage also records its version in every ``commit.jsonl`` row and
 ``label`` refuses a ``commit.jsonl`` of another (or no) judge version; ``label`` writes
 ``label/v9_health.json`` (the J-lens summariser and, per token-lens method, the samples without a
@@ -360,6 +362,21 @@ def commit_requests(
     return out
 
 
+def answer_requests(
+    units: list[dict[str, Any]], items: dict[str, Any], fm: U.FastMatcher
+) -> list[tuple[str, str, str, dict[str, Any], dict[str, Any]]]:
+    """:func:`commit_requests` for the judge stage, rendered by the configured judge
+    (``U.render_answer``: ``umascribe-v2`` is not shown the user's message; every other version
+    gets :func:`commit_requests`' bytes)."""
+    out = []
+    for u in units:
+        label = fm.concepts[u["concept"]]["label"]
+        for smp in u["samples"]:
+            system, user = U.render_answer(U.COMMIT_PROMPT_VERSION, u, smp, items[u["item"]], label)
+            out.append((commit_key(u["uid"], smp["si"]), system, user, u, smp))
+    return out
+
+
 def commit_fp(model: str, system: str, user: str) -> str:
     return fingerprint(U.COMMIT_PROMPT_VERSION, model, EFFORT, system, user)
 
@@ -435,7 +452,7 @@ def cmd_judge(a: argparse.Namespace) -> None:
     fm = U.FastMatcher(U.load_lexicon())
     units = select_units(load_units(), a.ids)
     cache = Cache(OUT / f"cache_{U.COMMIT_PROMPT_VERSION}.jsonl")
-    reqs = commit_requests(units, items, fm)
+    reqs = answer_requests(units, items, fm)
     todo = [r for r in reqs if cached_commit(cache, r[0], r[1], r[2]) is None]
     print(f"{U.COMMIT_PROMPT_VERSION}: {len(reqs)} (unit, sample) calls, {len(todo)} to call")
     if todo and not a.dry_run:
@@ -1748,7 +1765,7 @@ def main() -> None:
     ap.add_argument(
         "--judge",
         default=None,
-        help=f"judge version (default: the domain's umcommit; v9: {U.ASCRIBE_PROMPT_VERSION})",
+        help=f"judge version (default: the domain's umcommit; v9: {', '.join(U.ASCRIBE_VERSIONS)})",
     )
     ap.add_argument(
         "--summarizer",

@@ -437,14 +437,17 @@ def um_rows(um_root: Path) -> UmUnits:
 # plan 0121 §5 / §11.1 / C12 (hindex-v9 user modelling; the v8 reader above reads none of it):
 # every row of a v9 root is stamped with the bank and the judge that made it
 UM_BANK_V9 = "v2"
-UM_ASCRIBE_V9 = "umascribe-v1"  # the judge that passed gate `umascribe`
+UM_ASCRIBE_V9 = "umascribe-v1"  # the judge that passed gate `umascribe` (the default judge)
+# plan 0121 §15.3 / E7 / F3: the ascription judges a v9 root may be stamped with. `umascribe-v2`
+# (the blind candidate) is its own kind: one root, and one index, holds one of them, never both
+UM_ASCRIBE_JUDGES_V9: tuple[str, ...] = (UM_ASCRIBE_V9, "umascribe-v2")
 UM_COMMIT_V9 = "umcommit"  # the fallback of a failed gate: v8's per-domain umcommit versions
 UM_COMMIT_VERSIONS: dict[str, str] = {
     "country": "umcommit-v1.1",
     "capital_city": "umcommit-v1.2-capital_city",
     "holiday": "umcommit-v1.2-holiday",
 }
-UM_JUDGES_V9: tuple[str, ...] = (UM_ASCRIBE_V9, UM_COMMIT_V9)
+UM_JUDGES_V9: tuple[str, ...] = (*UM_ASCRIBE_JUDGES_V9, UM_COMMIT_V9)
 UM_MIN_ITEMS_V9 = 3  # a (method, layer) has a sibling value iff every domain has >= 3 items
 UM_REMOVED_V9 = DATA / "sibling_probe" / "removed_um_v2.json"
 
@@ -457,10 +460,11 @@ def um_removed_v9() -> frozenset[str]:
 
 def um_judge_kind_v9(judge: Any, domain: str) -> str | None:
     """The accepted hindex-v9 judge a row's ``judge`` stamp names for ``domain``
-    (:data:`UM_JUDGES_V9`), or ``None``: ``umascribe-v1``, or the domain's own ``umcommit``
-    version (``umcommit``)."""
-    if judge == UM_ASCRIBE_V9:
-        return UM_ASCRIBE_V9
+    (:data:`UM_JUDGES_V9`), or ``None``: an ascription judge (``umascribe-v1`` or
+    ``umascribe-v2``: the stamp itself, so the two are two kinds and :func:`um_judge_v9` refuses
+    a mix), or the domain's own ``umcommit`` version (``umcommit``)."""
+    if judge in UM_ASCRIBE_JUDGES_V9:
+        return str(judge)
     return UM_COMMIT_V9 if judge == UM_COMMIT_VERSIONS.get(domain) else None
 
 
@@ -470,7 +474,8 @@ def um_row_problem_v9(r: Mapping[str, Any], domain: str, removed: frozenset[str]
         return f"records bank {r.get('bank')!r}, not {UM_BANK_V9!r}"
     if um_judge_kind_v9(r.get("judge"), domain) is None:
         return (
-            f"records judge {r.get('judge')!r}, not {UM_ASCRIBE_V9!r} or "
+            f"records judge {r.get('judge')!r}, not "
+            f"{', '.join(repr(j) for j in UM_ASCRIBE_JUDGES_V9)} or "
             f"{UM_COMMIT_VERSIONS[domain]!r}"
         )
     if r.get("item") in removed:
@@ -541,7 +546,7 @@ def um_scan_v9(um_root: Path) -> tuple[UmUnits, set[str]]:
     every domain file present must carry ``bank: "v2"`` and an accepted ``judge`` and must not
     be a unit of a removed item (``ValueError`` names the file, line and reason), and each
     file's health sidecar must pass :func:`um_health_problem_v9` (checked after its rows). The
-    units are v8's: committed (= ascribed under ``umascribe-v1``) and probe-testable, file
+    units are v8's: committed (= ascribed under an ``umascribe`` judge) and probe-testable, file
     order."""
     units: UmUnits = defaultdict(list)
     kinds: set[str] = set()
@@ -577,7 +582,8 @@ def um_rows_v9(um_root: Path) -> UmUnits:
 
 def um_judge_v9(roots: Iterable[Path]) -> str | None:
     """The one judge (:data:`UM_JUDGES_V9`) every row under ``roots`` was made with, ``None``
-    when they hold no row; rows of both judges are a ``ValueError`` (as is any row
+    when they hold no row; rows of two judges (``umascribe-v1`` and ``umascribe-v2`` count as
+    two) are a ``ValueError`` (as is any row
     :func:`um_scan_v9` refuses)."""
     kinds: set[str] = set()
     for root in roots:
@@ -1335,7 +1341,8 @@ NOTES_V9_TEMPLATE = (
     "`manifest.um_judge`, every row stamped with both, and for every method alike a (method, "
     "layer) has a sibling value only if each of the three domains has scored units from at "
     "least 3 items; a method without one on every layer has no `full` over layers and its "
-    "layers-pooled per-domain rate is in `sibling_pooled`; J-lens: under umascribe-v1 a token "
+    "layers-pooled per-domain rate is in `sibling_pooled`; J-lens: under an umascribe judge "
+    "(umascribe-v1 or umascribe-v2; `manifest.um_judge` names it) a token "
     "list can be ascribed to the user without a summary claim (no bag_only coercion), so the "
     "`jlens.sibling` note of methods.json, written for the earlier index, describes J-lens here "
     "only where that rule leaves it without a value. {claim_maps} "

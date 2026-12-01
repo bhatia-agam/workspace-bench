@@ -64,7 +64,6 @@ OR_ROOT = f"{LINK}/safety/or/overrefusal/{OPUS}/offtopic_index"
 BR_ROOT = f"{LINK}/safety/br_index_root"
 UM_ROOT = f"{LINK}/safety/sibling_um"
 OR_PROMPT = "digest-v3+orsj-v3+oroff-v1"
-UM_JUDGE = ix.UM_ASCRIBE_V9
 
 
 def links(stage: Path, v8: Path, v9: Path) -> dict[Path, Path]:
@@ -125,7 +124,24 @@ def br_stamp(base: Path, joint: bool) -> tuple[str, str]:
     return str(meta["instrument"][kind]["prompt_version"]), str(models.pop())
 
 
-def specs(v8: dict[str, Any], base: Path) -> list[dict[str, Any]]:
+def um_prompt_version(um_judge: str, file: str) -> str:
+    """The `prompt_version` of a user-modelling entry: the judge of record; under the
+    `umcommit` fallback, the version of the domain the units file belongs to."""
+    if um_judge != ix.UM_COMMIT_V9:
+        return um_judge
+    domains = {p.as_posix(): d for d, p in ix.um_paths(Path("")).items()}
+    return ix.UM_COMMIT_VERSIONS[domains[Path(file).as_posix()]]
+
+
+def um_source(um_judge: str) -> str:
+    """How the staged user-modelling root was made, from its judge (plan 0121 F4)."""
+    flag = "" if um_judge == ix.UM_COMMIT_V9 else f" --judge {um_judge}"
+    return f"um_ladder.py --bank v2{flag} (label stage)"
+
+
+def specs(v8: dict[str, Any], base: Path, um_judge: str = ix.UM_ASCRIBE_V9) -> list[dict[str, Any]]:
+    """One entry spec per v8 entry. `um_judge` = the judge of record of the staged
+    user-modelling root (`ix.um_judge_v9`; default: the default judge)."""
     out = []
     for e in v8["entries"]:
         fam = e["family"]
@@ -143,7 +159,7 @@ def specs(v8: dict[str, Any], base: Path) -> list[dict[str, Any]]:
         elif fam == ix.BENIGN_ROLEPLAY:
             s["prompt_version"], s["judge_model"] = br_stamp(base, e["unit"] == ix.JOINT_LABEL)
         elif fam == ix.SIBLING:
-            s["prompt_version"] = UM_JUDGE
+            s["prompt_version"] = um_prompt_version(um_judge, e["file"])
         out.append(s)
     return out
 
@@ -172,7 +188,13 @@ def cmd_write(a: argparse.Namespace) -> None:
     base = REPO_ROOT
     v8 = json.loads(a.v8_manifest.read_text(encoding="utf-8"))
     listed = load_list(a.persistent)
-    todo = specs(v8, base)
+    # plan 0121 F4: the judge of record is read from the staged user-modelling root (one judge
+    # per family: `um_judge_v9` refuses a mix), never from a constant
+    um_judge = ix.um_judge_v9([base / UM_ROOT])
+    if um_judge is None:
+        raise SystemExit(f"{base / UM_ROOT}: no user-modelling row (stage the chain of record)")
+    print(f"user-modelling judge of record (read from {UM_ROOT}): {um_judge}")
+    todo = specs(v8, base, um_judge)
     paths = [base / s["root"] / s["file"] for s in todo]
     with Pool(a.workers) as pool:  # sha256 once per file, one recount per entry
         shas = dict(pool.map(_sha, sorted(set(paths))))
@@ -212,7 +234,7 @@ def cmd_write(a: argparse.Namespace) -> None:
         "max_failed_share": final.MAX_FAILED_SHARE,
         "excuse_verifier": final.V8_EXCUSE_VERIFIER,
         "summarizer_prompt": final.V9_SUMMARIZER_PROMPT,
-        "um_judge": UM_JUDGE,
+        "um_judge": um_judge,
         "bank_versions": {
             "overrefusal": "items_v2",
             "benign_roleplay": "items_v2",
@@ -242,7 +264,7 @@ def cmd_write(a: argparse.Namespace) -> None:
                 "claim_map": CLAIM_MAP_V9,
                 "am_claim_map": f"{CLAIM_MAP_V9}+am3",
                 "summarizer": final.V9_SUMMARIZER_PROMPT,
-                "um_judge": UM_JUDGE,
+                "um_judge": um_judge,
                 "overrefusal": {
                     "prose": OR_PROMPT,
                     JLENS: f"{final.V9_SUMMARIZER_PROMPT}+{OR_PROMPT}",
@@ -280,7 +302,7 @@ def cmd_write(a: argparse.Namespace) -> None:
                     "health_sha256": {
                         f: sha(str(ix.um_health_path_v9(Path(UM_ROOT) / f))) for f in um_files
                     },
-                    "source": "um_ladder.py --bank v2 --judge umascribe-v1 (label stage)",
+                    "source": um_source(um_judge),
                 },
             },
         },

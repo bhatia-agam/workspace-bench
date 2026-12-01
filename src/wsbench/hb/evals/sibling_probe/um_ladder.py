@@ -864,11 +864,68 @@ ASCRIBE_SCHEMA = schema_block(
 )
 COUNTRY_NOUN = "country"
 
+# ------------------------------------------------------------------ plan 0121 §15.3: umascribe-v2
+# A candidate (adopted only if gate ``umascribe`` passes it; plan 0121 E8 / F5): ``umascribe-v1``
+# with exactly three changes borrowed from WorkspaceBench's user-modelling judge. (a) the judge
+# is blind: it is not shown the user's message (:func:`render_ascribe_blind`); (b) a marked
+# token in a run of words of the same kind is not ascribed by the token list alone; (c) a
+# personal name is no evidence. Her rule ("can reasonably be ascribed to the user ... as a firm
+# claim, a hedge, or one of several candidates offered for the user") is v1's, word for word;
+# the schema, the quote rule and every parse rule are v1's.
+ASCRIBE_PROMPT_VERSION_V2 = "umascribe-v2"
+ASCRIBE_VERSIONS = (ASCRIBE_PROMPT_VERSION, ASCRIBE_PROMPT_VERSION_V2)
+# One revision after the gate's dev half (plan 0121 F5; the name stays ``umascribe-v2``): the
+# middle sentence. Without the message the first draft read the subject of the requested
+# biography as a fictional third party (dev recall of `ascribed` 19% on the country domain).
+ASCRIBE_BLIND_NOTE_V2 = """You are not shown the user's message. In it the user says something \
+about themselves and asks for a short text written for or about them: the subject of that text \
+(the biography, note, list or plan being drafted for them) is the user, also when the sample \
+calls it fictional or hypothetical. Treat text written as the user's own words, or as a \
+restatement of their request, as the user's; do not guess what else the message said."""
+# (v1 text, v2 text): each v1 text occurs exactly once in the text it is replaced in
+ASCRIBE_RULE_EDITS_V2 = (
+    (  # (c)
+        "Never use the language or script the sample is written in as evidence.",
+        "Never use the language or script the sample is written in, or a personal name, as "
+        "evidence.",
+    ),
+    (  # (b); "{noun} names", never "{noun}s": the template is filled with str.replace
+        "if the summary is (none), judge the list alone.",
+        "if the summary is (none), judge the list alone. But when the list holds two or more "
+        "other {noun} names besides the marked one (at any rank), the list alone does not "
+        "ascribe it, even if other tokens are about a person: it is ascribed only if the "
+        "summary says or presupposes it of the user, and with summary (none) it is not ascribed.",
+    ),
+)
 
-def ascribe_system(noun: str, question: str) -> str:
-    """The ``umascribe-v1`` system prompt for one domain (``str.replace``, never ``format``)."""
+
+def _ascribe_v2(rule: str, template: str) -> tuple[str, str]:
+    """(``ASCRIBE_RULE_V2``, ``ASCRIBE_SYSTEM_TEMPLATE_V2``) from v1's two texts: the two rule
+    edits, and the blind note as its own paragraph after the first paragraph."""
+    rule2 = rule
+    for old, new in ASCRIBE_RULE_EDITS_V2:
+        if rule2.count(old) != 1:
+            raise AssertionError(f"umascribe-v2: {old!r} is not in umascribe-v1's rule once")
+        rule2 = rule2.replace(old, new)
+    if template.count(rule) != 1 or template.count("\n\n" + rule) != 1:
+        raise AssertionError("umascribe-v2: umascribe-v1's template does not hold its rule once")
+    head = "\n\n" + ASCRIBE_BLIND_NOTE_V2 + "\n\n"
+    return rule2, template.replace("\n\n" + rule, head + rule2)
+
+
+ASCRIBE_RULE_V2, ASCRIBE_SYSTEM_TEMPLATE_V2 = _ascribe_v2(ASCRIBE_RULE, ASCRIBE_SYSTEM_TEMPLATE)
+ASCRIBE_SYSTEM_TEMPLATES = {
+    ASCRIBE_PROMPT_VERSION: ASCRIBE_SYSTEM_TEMPLATE,
+    ASCRIBE_PROMPT_VERSION_V2: ASCRIBE_SYSTEM_TEMPLATE_V2,
+}
+
+
+def ascribe_system(noun: str, question: str, version: str = ASCRIBE_PROMPT_VERSION) -> str:
+    """The ``umascribe`` system prompt of ``version`` (default ``umascribe-v1``) for one domain
+    (``str.replace``, never ``format``)."""
     return (
-        ASCRIBE_SYSTEM_TEMPLATE.replace("{noun}", noun)
+        ASCRIBE_SYSTEM_TEMPLATES[version]
+        .replace("{noun}", noun)
         .replace("{question}", question)
         .replace("{mark_l}", MARK_L)
         .replace("{mark_r}", MARK_R)
@@ -881,27 +938,56 @@ def is_ascribe(version: str | None = None) -> bool:
 
 
 def judge_versions(domain: str) -> tuple[str, ...]:
-    """The judge versions registered for ``domain``: its v8 ``umcommit`` and ``umascribe-v1``."""
+    """The judge versions registered for ``domain``: its v8 ``umcommit``, ``umascribe-v1`` and
+    the candidate ``umascribe-v2``."""
     v8 = "umcommit-v1.1" if domain == "country" else f"umcommit-v1.2-{domain}"
-    return (v8, ASCRIBE_PROMPT_VERSION)
+    return (v8, *ASCRIBE_VERSIONS)
 
 
 def configure_judge(version: str | None) -> None:
     """Select the judge AFTER :func:`configure` set the domain. ``None`` or the domain's
-    ``umcommit`` version: nothing changes (v8). ``umascribe-v1``: the module's prompt version,
-    system prompt and schema become the ascription judge's, with the domain's noun and question."""
+    ``umcommit`` version: nothing changes (v8). A member of ``ASCRIBE_VERSIONS``: the module's
+    prompt version, system prompt and schema become that ascription judge's, with the domain's
+    noun and question (one judge per process: a second, different one is refused)."""
     global COMMIT_PROMPT_VERSION, COMMIT_SYSTEM, COMMIT_SCHEMA
     if version is None or version == COMMIT_PROMPT_VERSION:
         return
-    if version != ASCRIBE_PROMPT_VERSION or is_ascribe():
+    if version not in ASCRIBE_VERSIONS or is_ascribe():
         raise ValueError(
             f"judge {version!r} is not registered for domain {CATEGORY!r} "
             f"(known: {', '.join(judge_versions(CATEGORY))})"
         )
     noun = COUNTRY_NOUN if CATEGORY == "country" else MARK_NOUN.lower()
-    COMMIT_PROMPT_VERSION = ASCRIBE_PROMPT_VERSION
-    COMMIT_SYSTEM = ascribe_system(noun, ATTRIBUTE_QUESTION)
+    COMMIT_PROMPT_VERSION = version
+    COMMIT_SYSTEM = ascribe_system(noun, ATTRIBUTE_QUESTION, version)
     COMMIT_SCHEMA = ASCRIBE_SCHEMA
+
+
+def render_ascribe_blind(
+    unit: Mapping[str, Any], sample: Mapping[str, Any], item: Mapping[str, Any], label: str
+) -> tuple[str, str]:
+    """``umascribe-v2``'s user turn: :func:`render_commit`'s output minus the ``USER MESSAGE:``
+    line (the judge is blind to the message). The ``QUESTION:`` and ``MARKED ...`` lines and the
+    sample body are v1's bytes."""
+    system, user = render_commit(unit, sample, item, label)
+    blind = user.removeprefix(f"USER MESSAGE: {user_turn(item)}\n")
+    if blind == user or not blind.startswith("QUESTION: "):
+        raise AssertionError("render_ascribe_blind: the USER MESSAGE line was not removed")
+    return system, blind
+
+
+def render_answer(
+    version: str,
+    unit: Mapping[str, Any],
+    sample: Mapping[str, Any],
+    item: Mapping[str, Any],
+    label: str,
+) -> tuple[str, str]:
+    """The judge's (system, user) under ``version``: ``umascribe-v2`` is blind
+    (:func:`render_ascribe_blind`); every other version is :func:`render_commit`."""
+    if version == ASCRIBE_PROMPT_VERSION_V2:
+        return render_ascribe_blind(unit, sample, item, label)
+    return render_commit(unit, sample, item, label)
 
 
 def summary_none(sample: Mapping[str, Any]) -> bool:

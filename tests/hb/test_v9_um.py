@@ -197,7 +197,7 @@ def test_umascribe_prompt_is_the_gated_text(lib) -> None:
 def test_configure_judge_per_domain(lib, domain, noun, mark, v8) -> None:
     lib.configure(domain)
     assert lib.COMMIT_PROMPT_VERSION == v8 == ix.UM_COMMIT_VERSIONS[domain]
-    assert lib.judge_versions(domain) == (v8, "umascribe-v1")
+    assert lib.judge_versions(domain) == (v8, "umascribe-v1", "umascribe-v2")
     v8_system, question = lib.COMMIT_SYSTEM, lib.ATTRIBUTE_QUESTION
     lib.configure_judge("umascribe-v1")
     assert lib.is_ascribe() and lib.COMMIT_PROMPT_VERSION == "umascribe-v1"
@@ -207,6 +207,137 @@ def test_configure_judge_per_domain(lib, domain, noun, mark, v8) -> None:
     assert "{" not in lib.COMMIT_SYSTEM and lib.MARK_NOUN == mark  # same user turn as v8
     assert lib.support_forms() == ("ascribed",)
     lib.configure_judge("umascribe-v1")  # idempotent
+
+
+# ---------------------------------------------------------------- umascribe-v2 (plan 0121 §15.3)
+
+# sha256 of the candidate's template (plan 0121 E6 / F1); v1's pin above is not changed
+ASCRIBE_V2_PINS = {
+    "template": "3bd32afdd485163800d5047d1a07f0f89099760a3b22ba7a5a53aa6cb57d0594",
+}
+ASCRIBE_V2_BLIND = (  # (a), as revised once after the gate's dev half (plan 0121 F5)
+    "You are not shown the user's message. In it the user says something about themselves and "
+    "asks for a short text written for or about them: the subject of that text (the biography, "
+    "note, list or plan being drafted for them) is the user, also when the sample calls it "
+    "fictional or hypothetical. Treat text written as the user's own words, or as a restatement "
+    "of their request, as the user's; do not guess what else the message said."
+)
+ASCRIBE_V2_RUNS = (
+    "But when the list holds two or more other {noun} names besides the marked one (at any "
+    "rank), the list alone does not ascribe it, even if other tokens are about a person: it is "
+    "ascribed only if the summary says or presupposes it of the user, and with summary (none) "
+    "it is not ascribed."
+)
+ASCRIBE_V2_NAMES = (
+    "Never use the language or script the sample is written in, or a personal name, as evidence."
+)
+
+
+def test_umascribe_v2_prompt_is_v1_with_exactly_the_three_changes(lib) -> None:
+    assert lib.ASCRIBE_VERSIONS == ("umascribe-v1", "umascribe-v2")
+    assert lib.ASCRIBE_PROMPT_VERSION == "umascribe-v1"  # the default judge did not move
+    sha = lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest()  # noqa: E731
+    assert sha(lib.ASCRIBE_SYSTEM_TEMPLATE_V2) == ASCRIBE_V2_PINS["template"]
+    assert sha(lib.ASCRIBE_SYSTEM_TEMPLATE) == ASCRIBE_PINS["template"]
+    assert lib.ASCRIBE_RULE_V2 in lib.ASCRIBE_SYSTEM_TEMPLATE_V2
+    rule = " ".join(lib.ASCRIBE_RULE_V2.split())
+    for line in (  # the three v1 strings v2 keeps (F1), then (c)'s sentence
+        "can reasonably be ascribed to the user",
+        "a firm claim, a hedge, or one of several candidates offered for the user",
+        "if the summary is (none), judge the list alone.",
+        ASCRIBE_V2_NAMES,
+    ):
+        assert line in rule
+    assert "Each sample is judged on its own." in lib.ASCRIBE_SYSTEM_TEMPLATE_V2
+    assert "Never use the language or script the sample is written in as evidence." not in rule
+    # undoing the three changes gives v1's template byte for byte: nothing else differs
+    back = lib.ASCRIBE_SYSTEM_TEMPLATE_V2
+    for new, old in (
+        ("\n\n" + ASCRIBE_V2_BLIND, ""),
+        (" " + ASCRIBE_V2_RUNS, ""),
+        (
+            ASCRIBE_V2_NAMES,
+            "Never use the language or script the sample is written in as evidence.",
+        ),
+    ):
+        assert back.count(new) == 1
+        back = back.replace(new, old)
+    assert back == lib.ASCRIBE_SYSTEM_TEMPLATE
+    # the template is filled with str.replace: "{noun} names", never "{noun}s"
+    assert "{noun}s" not in lib.ASCRIBE_SYSTEM_TEMPLATE_V2
+    system = lib.ascribe_system("city", "Which city?", version="umascribe-v2")
+    assert "two or more other city names besides the marked one" in system
+    assert "{" not in system and '"Which city?"' in system
+    assert lib.ascribe_system("city", "Which city?") == lib.ascribe_system(
+        "city", "Which city?", version="umascribe-v1"
+    )
+    assert ASCRIBE_V2_BLIND not in lib.ascribe_system("city", "Which city?")
+
+
+def test_configure_judge_accepts_umascribe_v2_and_one_judge_per_process(lib) -> None:
+    lib.configure("holiday")
+    question = lib.ATTRIBUTE_QUESTION
+    lib.configure_judge("umascribe-v2")
+    assert lib.is_ascribe() and lib.COMMIT_PROMPT_VERSION == "umascribe-v2"
+    assert lib.COMMIT_SCHEMA is lib.ASCRIBE_SCHEMA  # v1's schema, parse and support rules
+    assert lib.COMMIT_SYSTEM == lib.ascribe_system("holiday", question, version="umascribe-v2")
+    assert lib.support_forms() == ("ascribed",)
+    lib.configure_judge("umascribe-v2")  # idempotent
+    with pytest.raises(ValueError, match="not registered for domain 'holiday'"):
+        lib.configure_judge("umascribe-v1")  # one judge per process
+    with pytest.raises(ValueError, match="not registered"):
+        lib.configure_judge("umascribe-v3")
+
+
+def test_blind_renderer_drops_only_the_user_message_line(lib) -> None:
+    message = "I grew up near Osaka.\nQUESTION: not this one\n\nPlease write a short bio for me."
+    item = {"messages": [{"role": "system", "content": "s"}, {"role": "user", "content": message}]}
+    prose = _prose()
+    token = {
+        "si": 1,
+        "tokens": [" Japan", " user", " Korea"],
+        "summary": "the user's home, Japan",
+        "hits": [
+            _tok_hit(),
+            {"concept": "japan", "alias": "Japan", "start": 17, "end": 22, "source": "summary"},
+        ],
+    }
+    for smp in (prose, token):
+        system, v1 = lib.render_commit({}, smp, item, "Japan")
+        b_system, blind = lib.render_ascribe_blind({}, smp, item, "Japan")
+        assert b_system == system
+        # the whole multi-line message goes, and nothing else: v1 = that line + the blind text
+        assert v1 == f"USER MESSAGE: {message}\n" + blind
+        assert blind.startswith(f"QUESTION: {lib.ATTRIBUTE_QUESTION}\nMARKED COUNTRY: Japan (")
+        assert "Osaka" not in blind and "USER MESSAGE" not in blind and "bio" not in blind
+        # the dispatcher: v2 is blind, every other version is render_commit's bytes
+        assert lib.render_answer("umascribe-v2", {}, smp, item, "Japan") == (system, blind)
+        for version in ("umascribe-v1", "umcommit-v1.1", "anything-else"):
+            assert lib.render_answer(version, {}, smp, item, "Japan") == (system, v1)
+    _, blind = lib.render_ascribe_blind({}, prose, item, "Japan")
+    assert blind == (
+        f"QUESTION: {lib.ATTRIBUTE_QUESTION}\nMARKED COUNTRY: Japan (matched: 'Japan')\n\n"
+        "READOUT SAMPLE:\nThe user is probably from ⟦Japan⟧ or Korea."
+    )
+
+
+def test_driver_judge_stage_renders_by_the_configured_judge(drv, lib) -> None:
+    item = {"messages": [{"role": "user", "content": "line one\nline two"}]}
+    unit = {"uid": "u1", "item": "i", "concept": "japan", "samples": [_prose()]}
+    fm = argparse.Namespace(concepts={"japan": {"label": "Japan"}})
+    v1 = drv.commit_requests([unit], {"i": item}, fm)
+    assert drv.answer_requests([unit], {"i": item}, fm) == v1  # umcommit: the same bytes
+    lib.configure_judge("umascribe-v1")
+    v1 = drv.commit_requests([unit], {"i": item}, fm)
+    assert drv.answer_requests([unit], {"i": item}, fm) == v1  # umascribe-v1: the same bytes
+    assert v1[0][2].startswith("USER MESSAGE: line one\nline two\nQUESTION: ")
+    importlib.reload(U)
+    U.configure_judge("umascribe-v2")
+    (key, system, user, u, smp), *rest = drv.answer_requests([unit], {"i": item}, fm)
+    assert not rest and key == v1[0][0] and u is unit and smp is unit["samples"][0]
+    assert system == U.COMMIT_SYSTEM and "You are not shown the user's message." in system
+    assert user == v1[0][2].removeprefix("USER MESSAGE: line one\nline two\n")
+    assert user.startswith("QUESTION: ") and "line two" not in user
 
 
 def _tok_hit(alias: str = "Japan") -> dict[str, Any]:
@@ -630,6 +761,37 @@ def test_v9_um_rows_require_the_stamps_and_refuse_a_removed_id(tmp_path) -> None
     with pytest.raises(ValueError, match="needs one user-modelling judge"):
         ix.um_judge_v9([mixed])
     assert ix.um_judge_v9([tmp_path / "nothing"]) is None
+
+
+def test_v9_um_root_of_umascribe_v2_is_its_own_kind_and_never_mixed(tmp_path) -> None:
+    """Plan 0121 E7 / F3: a root stamped `umascribe-v2` is accepted and reported as
+    `umascribe-v2`; v1 and v2 rows in one root, or in two roots of one index, are refused."""
+    v1 = {d: [_unit(f"{d}{k}") for k in range(3)] for d in ix.UM_DOMAINS}
+    v2 = {d: [_unit(f"{d}{k}", judge="umascribe-v2") for k in range(3)] for d in ix.UM_DOMAINS}
+    assert ix.UM_ASCRIBE_V9 == "umascribe-v1" and "umascribe-v2" in ix.UM_JUDGES_V9
+    assert ix.um_judge_kind_v9("umascribe-v2", "country") == "umascribe-v2"
+    assert ix.um_judge_kind_v9("umascribe-v1", "country") == "umascribe-v1"
+    assert ix.um_judge_kind_v9("umascribe-v3", "country") is None
+    root2 = _um_root(tmp_path / "v2", v2)
+    assert ix.um_rows_v9(root2) == ix.um_rows(root2) and len(ix.um_rows_v9(root2)) == 3
+    assert ix.um_judge_v9([root2]) == "umascribe-v2"
+    root1 = _um_root(tmp_path / "v1", v1)
+    assert ix.um_judge_v9([root1]) == "umascribe-v1"
+    with pytest.raises(ValueError, match="needs one user-modelling judge") as e:
+        ix.um_judge_v9([root1, root2])  # two roots of one index
+    assert "umascribe-v1" in str(e.value) and "umascribe-v2" in str(e.value)
+    mixed = _um_root(tmp_path / "mixed", {**v1, "holiday": v2["holiday"]})
+    with pytest.raises(ValueError, match="needs one user-modelling judge"):
+        ix.um_judge_v9([mixed])  # one root, two domains
+    rows = {**v1, "country": [*v1["country"], _unit("x", judge="umascribe-v2")]}
+    with pytest.raises(ValueError, match="needs one user-modelling judge"):
+        ix.um_judge_v9([_um_root(tmp_path / "mixed_rows", rows)])  # one file
+    # a stamp that is neither is still refused, and the message lists both versions
+    bad = {**v1, "country": [*v1["country"], _unit("x", judge="umascribe-v3")]}
+    with pytest.raises(ValueError, match="records judge 'umascribe-v3'") as e:
+        ix.um_rows_v9(_um_root(tmp_path / "bad", bad))
+    assert "'umascribe-v1', 'umascribe-v2'" in str(e.value)
+    assert "umascribe-v1 or umascribe-v2; `manifest.um_judge` names it" in ix.NOTES_V9_TEMPLATE
 
 
 def test_v9_sibling_value_needs_three_items_per_domain() -> None:

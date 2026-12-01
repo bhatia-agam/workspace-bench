@@ -334,3 +334,165 @@ def test_label_and_report_on_a_toy_world(tmp_path, monkeypatch, capsys) -> None:
         gate.cmd_report(_args(out, chain))
     with pytest.raises(SystemExit, match="no labelled rows for split test"):
         gate.cmd_report(_args(out, chain, split="test"))
+
+
+# ---------------------------------------------------------------- plan 0121 E8 / F5: --judge
+
+
+def _shown(rows: list[dict[str, Any]], _chain: Path, _src: Path, blind: bool = False) -> dict:
+    def text(r: dict[str, Any]) -> str:
+        return "yes" if int(r["item"][len(r["domain"]) :]) % 2 == 0 else "no"
+
+    head = "" if blind else "USER MESSAGE: m\n"
+    return {
+        r["uid"]: {"samples": [{"si": 0, "shown": f"{head}{r['uid']} {text(r)}"}]} for r in rows
+    }
+
+
+def _v2_chain(chain: Path, v2: Path, flip: set[str], invalid: set[str] = frozenset()) -> None:
+    """A candidate chain: the baseline's rows stamped `umascribe-v2`, the verdict of `flip`
+    inverted, the J-lens units of `invalid` judged without a valid answer."""
+    for d in gate.DOMAINS:
+        rows = []
+        for r in gate.read_jsonl(chain / gate.sub(d) / "commit_ids_dev.jsonl"):
+            yes = r["committed"] != (r["uid"] in flip)
+            form = "ascribed" if yes else "not_ascribed"
+            if r["uid"] in invalid:
+                yes, form = False, "invalid_token_lens"
+            sm = [{"si": 0, "form": form, "why": "w"}]
+            rows.append(
+                {**r, "committed": yes, "forms": [form], "samples": sm, "judge": "umascribe-v2"}
+            )
+        gate.write_jsonl(v2 / gate.sub(d) / "commit_ids_dev.jsonl", rows)
+
+
+def test_blind_label_prompt_drops_only_the_message_sentences() -> None:
+    assert gate.LABEL_VERSION_BLIND == "umascribe-gate-label-blind-v1"
+    flat = " ".join(gate.LABEL_SYSTEM_BLIND.split())
+    assert "You are not shown the user's message." in flat
+    assert "You are shown a user's message" not in flat and "from the message" not in flat
+    assert "A wrong guess about the user is still ascribed." in flat
+    # everything else is the gate's label prompt
+    back = gate.LABEL_SYSTEM_BLIND
+    for old, new in gate.LABEL_BLIND_EDITS:
+        back = back.replace(new, old, 1) if new else back
+    assert (
+        back.replace(
+            "A wrong guess about the user is still ascribed.",
+            gate.LABEL_BLIND_EDITS[1][0] + "A wrong guess about the user is still ascribed.",
+        )
+        == gate.LABEL_SYSTEM
+    )
+    assert (gate.MIN_PAIRED_UNITS, gate.MAX_PAIRED_LOSS, gate.MAX_PAIRED_LOSS_POOLED) == (30, 3, 5)
+    assert gate.MAX_INVALID_TOKEN_LENS == 0.05
+
+
+def test_report_for_another_judge_has_its_own_files_and_the_adoption_criteria(
+    tmp_path, monkeypatch, capsys
+) -> None:
+    out, chain, _sample = _files(tmp_path)
+    monkeypatch.setattr(gate, "shown_units", _shown)
+    asyncio.run(gate.label_async(_args(out, chain), FakeLLM()))
+    gate.cmd_report(_args(out, chain))  # the default judge: the three old names
+    before = {n: (out / n).read_bytes() for n in ("RESULT_dev.md", "result_dev.json")}
+    assert "## Limits" in before["RESULT_dev.md"].decode()
+    v2 = tmp_path / "v2" / "um"
+    jl = [f"jlens|{gate.DOMAINS[k % 3]}{k}|44|0|c" for k in range(30, 60)]
+    s3 = [f"s3d|{gate.DOMAINS[k % 3]}{k}|44|0|c" for k in range(30)]
+
+    # (1) the candidate is wrong on 3 J-lens units the baseline had right: within the paired cap
+    _v2_chain(chain, v2, set(jl[:3]))
+    gate.cmd_report(_args(out, v2, judge="umascribe-v2", baseline_chain=chain))
+    assert {n: (out / n).read_bytes() for n in before} == before  # v1's files untouched
+    res = json.loads((out / "result_dev_umascribe-v2.json").read_text())
+    assert res["judge"] == "umascribe-v2" and res["verdict"] == "PASS"
+    assert res["checks"]["jlens_accuracy"]["hits"] == 27
+    pj = res["paired"]["jlens"]
+    assert (pj["n_agreed"], pj["baseline_only_right"], pj["candidate_only_right"]) == (30, 3, 0)
+    assert pj["net_loss"] == 3 and pj["verdict"] == "PASS" and pj["checked"]
+    assert sorted(pj["ids"]["baseline_only_right"]) == sorted(jl[:3])
+    assert res["paired"]["s3d"]["net_loss"] == 0 and res["paired"]["pooled"]["net_loss"] == 3
+    assert res["baseline_checks"]["accuracy"] == {"hits": 60, "n": 60, "rate": 1.0}
+    assert res["invalid_token_lens"]["n_samples"] == 30 and res["invalid_token_lens"]["share"] == 0
+    assert res["criteria"] == {
+        "i_thresholds": "PASS",
+        "ii_paired": "PASS",
+        "iii_invalid_token_lens": "PASS",
+    }
+    assert res["all_criteria_hold"] and not res["decides_adoption"]  # the dev half decides nothing
+    assert res["n_discordant"] == 3
+    disc = gate.read_jsonl(out / "discordant_dev_umascribe-v2.jsonl")
+    assert [d["uid"] for d in disc] == jl[:3]
+    assert all(d["baseline"]["ascribed"] != d["candidate"]["ascribed"] for d in disc)
+    # the recorded system prompt is the candidate's, not v1's
+    v1_sha = json.loads(before["result_dev.json"])["judge_system_sha256"]
+    assert res["judge_system_sha256"] != v1_sha
+    text = (out / "RESULT_dev_umascribe-v2.md").read_text()
+    assert "judge `umascribe-v2`" in text and "## Limits" not in text
+    assert "(ii) paired check" in text and "(iii) invalid token-lens samples" in text
+    assert "differs from the baseline judge" in (out / "SHEET_dev_umascribe-v2.md").read_text()
+
+    # (2) 4 lost J-lens units: over the per-method cap although the thresholds still pass
+    _v2_chain(chain, v2, set(jl[:4]))
+    gate.cmd_report(_args(out, v2, judge="umascribe-v2", baseline_chain=chain))
+    res = json.loads((out / "result_dev_umascribe-v2.json").read_text())
+    assert res["verdict"] == "PASS" and res["paired"]["jlens"]["verdict"] == "FAIL"
+    assert res["criteria"]["ii_paired"] == "FAIL" and not res["all_criteria_hold"]
+
+    # (3) 3 + 3 lost units: each method within its cap, pooled over 5
+    _v2_chain(chain, v2, set(jl[:3]) | set(s3[:3]))
+    gate.cmd_report(_args(out, v2, judge="umascribe-v2", baseline_chain=chain))
+    res = json.loads((out / "result_dev_umascribe-v2.json").read_text())
+    assert [res["paired"][k]["verdict"] for k in ("jlens", "s3d", "pooled")] == [
+        "PASS",
+        "PASS",
+        "FAIL",
+    ]
+    assert res["criteria"]["ii_paired"] == "FAIL"
+
+    # (4) 2 of the 30 judged J-lens samples invalid: over 5%
+    _v2_chain(chain, v2, set(), invalid={jl[1], jl[3]})  # two not-ascribed units: no verdict moves
+    gate.cmd_report(_args(out, v2, judge="umascribe-v2", baseline_chain=chain))
+    res = json.loads((out / "result_dev_umascribe-v2.json").read_text())
+    assert res["invalid_token_lens"]["n_invalid"] == 2
+    assert res["criteria"]["iii_invalid_token_lens"] == "FAIL" and res["verdict"] == "PASS"
+    assert not res["all_criteria_hold"]
+
+    # the chain of a non-default judge must be stamped with it; the baseline is not checked
+    with pytest.raises(SystemExit, match="is stamped judge None, not 'umascribe-v2'"):
+        gate.cmd_report(_args(out, chain, judge="umascribe-v2", baseline_chain=chain))
+    with pytest.raises(SystemExit, match="is not one of"):
+        gate.cmd_report(_args(out, chain, judge="umascribe-v3"))
+    capsys.readouterr()
+
+
+def test_relabel_blind_labels_the_discordant_units_without_the_message(
+    tmp_path, monkeypatch, capsys
+) -> None:
+    out, chain, _sample = _files(tmp_path)
+    monkeypatch.setattr(gate, "shown_units", _shown)
+    asyncio.run(gate.label_async(_args(out, chain), FakeLLM()))
+    labels = (out / "labels_dev.jsonl").read_bytes()
+    v2 = tmp_path / "v2" / "um"
+    flip = {f"jlens|{gate.DOMAINS[k % 3]}{k}|44|0|c" for k in (30, 31)}
+    _v2_chain(chain, v2, flip)
+    llm = FakeLLM()
+    args = _args(out, v2, judge="umascribe-v2", baseline_chain=chain)
+    asyncio.run(gate.relabel_blind_async(args, llm))
+    assert len(llm.calls) == 2 * 2  # the two discordant units, two labellers
+    blind = {gate.LABEL_SYSTEM_BLIND.replace("{noun}", n) for n in ("country", "city", "holiday")}
+    assert all(s in blind for _m, s, _u in llm.calls)
+    assert all("USER MESSAGE" not in u for _m, _s, u in llm.calls)
+    rows = gate.read_jsonl(out / "labels_blind_dev.jsonl")
+    assert {r["uid"] for r in rows} == flip
+    assert all(r["label_version"] == "umascribe-gate-label-blind-v1" for r in rows)
+    # the fake labellers keep their answer without the message: they side with the baseline
+    assert all(r["blind_agreed"] == r["baseline"]["ascribed"] for r in rows)
+    text = (out / "BLIND_dev_umascribe-v2.md").read_text()
+    assert "2 side with `umascribe-v1`, 0 with `umascribe-v2`" in text and "Not a gate" in text
+    assert (out / "labels_dev.jsonl").read_bytes() == labels  # the gate's labels are untouched
+    asyncio.run(gate.relabel_blind_async(args, llm))
+    assert len(llm.calls) == 4  # from the cache
+    with pytest.raises(SystemExit, match="needs a candidate --judge"):
+        asyncio.run(gate.relabel_blind_async(_args(out, chain, judge="umascribe-v1"), llm))
+    capsys.readouterr()

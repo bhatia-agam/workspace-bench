@@ -421,6 +421,17 @@ def test_instrument_pair() -> None:
     )
 
 
+def test_versions_of_a_jb_blind_config_has_no_draws_key() -> None:
+    """Plan 0121 E2: `jb-blind` asks once and its config reports no `draws`; `versions_of` drops
+    an absent key (never `draws: None`), with no change to `v9.py`."""
+    res = _res(dict(IDS), "all", pv="jb-blind+bank-v3")
+    del res["config"]["draws"]
+    v = v9.versions_of(res)
+    assert "draws" not in v and "asks" not in v
+    assert v["prompt_version"] == "jb-blind+bank-v3+layered" and v["aggregate"] == "summary"
+    assert v["summarizer"] == {"version": "digest-v5", "model": "claude-sonnet-5"}
+
+
 # ------------------------------------------------------------------ summary + export (C7)
 
 
