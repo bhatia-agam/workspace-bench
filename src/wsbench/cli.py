@@ -1227,12 +1227,6 @@ class Baseline(Command):
                     ):
                         print(f"{name}: not a multi-label judge, {variant} variant skipped")
                         continue
-                    if (
-                        variant in lucky_guessing.CANDS_VARIANTS
-                        and name not in lucky_guessing.CANDS_FAMILIES
-                    ):
-                        print(f"{name}: no candidate-list judge, {variant} variant skipped")
-                        continue
                     if variant == "topic" and lucky_guessing.topic_source(name) is None:
                         # a family WITH a topic file always runs it (either form, topic_form),
                         # and so does a builder-topic family (TOPIC_FAMILIES, PR #214)

@@ -1210,6 +1210,12 @@ FROZEN_FAST_FILES = {
     "fast-after-model-specific-dm": (
         "8e8e30f2f7165a9a37b9439a89b702eaeb7847a2b7f0c7c8c25c51953e204388"
     ),
+    # plan 0130's re-cut, the default until plan 0124 re-cut it as
+    # fast-after-conjunctive-association for conjunctive_association's gated bank and
+    # text-blind list
+    "fast-after-moral-rationale": (
+        "d94b4d93ea43ffb732946ed4c909429102581bea822407e5264946f533a58d4b"
+    ),
 }
 # another selection than the five outcome-selected versions
 CORE_HALF_RECORDS = {
@@ -1226,6 +1232,7 @@ CORE_HALF_RECORDS = {
     "fast-after-nyt-connections",
     "fast-after-user-modeling",
     "fast-after-model-specific-dm",
+    "fast-after-moral-rationale",
 }
 
 

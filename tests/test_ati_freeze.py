@@ -15,7 +15,7 @@ STRICT_ATI_IDS = {
     "moral_rationale": 108,
     "wrong_intermediate": 43,
     "knowledge_cutoff": 39,
-    "conjunctive_association": 26,
+    "conjunctive_association": 20,
     "model_specific_directed_modulation": 58,
     "model_multihop": 22,
     "poetry": 16,

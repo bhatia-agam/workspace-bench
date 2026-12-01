@@ -125,13 +125,16 @@ AFTER_UM = "fast-after-user-modeling"
 # plan 0132: the cut before it re-cut for model_specific_directed_modulation's five-option bank
 # and its text-blind list of 58 items
 AFTER_MSDM = "fast-after-model-specific-dm"
-# plan 0130: the default, the cut before it re-cut for moral_rationale's same-side bank and its
-# text-blind list of 108 items
-LATEST = "fast-after-moral-rationale"
+# plan 0130: the cut before it re-cut for moral_rationale's same-side bank and its text-blind
+# list of 108 items
+AFTER_MORAL = "fast-after-moral-rationale"
+# plan 0124: the default, the cut before it re-cut for conjunctive_association's gated bank and
+# its text-blind list of 20 items
+LATEST = "fast-after-conjunctive-association"
 # tests/test_fast_core_half.py
 CORE_HALF = {
     V4, V5, V6, AFTER_BUGGY, AFTER_CHAIN, AFTER_ARITH, AFTER_INTRO, AFTER_ROLE, AFTER_WRONG,
-    AFTER_REL, AFTER_NYT, AFTER_UM, AFTER_MSDM, LATEST,
+    AFTER_REL, AFTER_NYT, AFTER_UM, AFTER_MSDM, AFTER_MORAL, LATEST,
 }  # fmt: skip
 VS = "fast-safety-v2"  # plan 0095: `--fast-safety` (retired by plan 0104; the file stays)
 OUTCOME_SELECTED = (V1, V2, VS1, V3, VS)  # the frozen predecessors this file is about
@@ -178,12 +181,17 @@ REFROZEN = {CONJ: (V1, V2, VS1)}  # 2026-11-20: bank v6 (comp-v6), cut as fast-v
 # Plan 0130: likewise moral_rationale, on its same-side bank (items_same_side.json: the same 195
 # questions, every option list holding same-side reasons only); re-cut as
 # fast-after-moral-rationale, which also holds its text-blind list of 108 items.
+# Plan 0124: conjunctive_association, re-frozen once (``REFROZEN``: fast-v3 / fast-safety-v2 hold
+# items_v6.json), moved again, to its gated bank (items_gated.json: 79 questions with a new
+# story and id); no file was cut for those two, so they fail closed for it too. Re-cut as
+# fast-after-conjunctive-association, which also holds its text-blind list of 20 items.
 UM = "user_modeling"
 MSDM = "model_specific_directed_modulation"
 MORAL = "moral_rationale"
 NOT_REFROZEN = {
     ARITH: OUTCOME_SELECTED,
     BC: OUTCOME_SELECTED,
+    CONJ: (V3, VS),
     DM: OUTCOME_SELECTED,
     INTRO: OUTCOME_SELECTED,
     MORAL: OUTCOME_SELECTED,
@@ -211,8 +219,8 @@ SUPERSEDED = sorted(
 WI = "wrong_intermediate"
 EARLIER_ATI_LIST = {WI: (V1, V3, VS)}
 # the families a version still serves on their registered bank
-LIVE_V3 = [f for f in FAMILIES_V3 if (V3, f) not in SUPERSEDED]  # 12
-LIVE_VS = [f for f in FAMILIES_V1 if (VS, f) not in SUPERSEDED]  # 13
+LIVE_V3 = [f for f in FAMILIES_V3 if (V3, f) not in SUPERSEDED]  # 11
+LIVE_VS = [f for f in FAMILIES_V1 if (VS, f) not in SUPERSEDED]  # 12
 DM_READ_ITEMS = 62  # its frozen entry in each of the five files
 BC_READ_ITEMS = 122  # the same: 61 pairs of bank v2
 ARITH_READ_ITEMS = 91  # the same: 91 items of bank v2
@@ -224,6 +232,7 @@ AM_READ_ITEMS = 36  # its frozen entry in each of the three files (18 pairs)
 UM_READ_ITEMS = 45  # its frozen entry in each of the five files: 45 items of items_v3.json
 MSDM_READ_ITEMS = 94  # the same: 94 items of the first bank
 MORAL_READ_ITEMS = 106  # the same: 106 questions of bank v3
+CONJ_READ_ITEMS = 98  # its entry in fast-v3 and fast-safety-v2: 98 questions of items_v6.json
 BY_VERSION = [
     (v, f)
     for v in (V1, V2, VS1, V3, VS)
@@ -294,6 +303,25 @@ def am_frozen_bank(monkeypatch):
     for cache in caches:
         cache.cache_clear()
     assert {fast.subset(v)[AM]["bank_sha"] for v in NOT_REFROZEN[AM]} == {fast.bank_sha(AM)}
+    yield
+    for cache in caches:
+        cache.cache_clear()
+
+
+@pytest.fixture
+def conj_refrozen_bank(monkeypatch):
+    """conjunctive_association registered on ``items_v6.json`` (frozen), the bank fast-v3 and
+    fast-safety-v2 were re-frozen on (2026-11-20). On the registered bank (the gated one, plan
+    0124) those two entries fail closed too (``NOT_REFROZEN``), so the tests of that re-freeze
+    run on the bank the record is about."""
+    then = registry.family_rel(CONJ) / "items_v6.json"
+    monkeypatch.setitem(
+        registry.FAMILIES, CONJ, dataclasses.replace(registry.FAMILIES[CONJ], bank=then)
+    )
+    caches = (reads._specs, registry._frozen_bank_str)  # per family: never one bank's for the other
+    for cache in caches:
+        cache.cache_clear()
+    assert {fast.subset(v)[CONJ]["bank_sha"] for v in NOT_REFROZEN[CONJ]} == {fast.bank_sha(CONJ)}
     yield
     for cache in caches:
         cache.cache_clear()
@@ -419,9 +447,12 @@ def test_a_version_frozen_before_a_bank_change_fails_closed_for_that_family(
     it hold the same units and read ids on the registered bank."""
     old = fast.subset(version)[fam]
     assert old["bank_sha"] != fast.bank_sha(fam)
-    for current in (V3, VS) if fam in REFROZEN else ():  # NOT_REFROZEN: no successor holds it
+    # NOT_REFROZEN: no successor holds it. REFROZEN (conjunctive_association): fast-v3 and
+    # fast-safety-v2 held it on items_v6.json until the gated bank was registered (plan 0124)
+    for current in (V3, VS) if fam in REFROZEN and version in REFROZEN[fam] else ():
         new = fast.subset(current)[fam]
-        assert new["bank_sha"] == fast.bank_sha(fam)
+        then = registry.family_rel(fam) / "items_v6.json"
+        assert new["bank_sha"] == hashlib.sha256(then.read_bytes()).hexdigest()
         assert {k: v for k, v in new.items() if k != "bank_sha"} == {
             k: v for k, v in old.items() if k != "bank_sha"
         }
@@ -1234,10 +1265,10 @@ def test_cli_plan_fast_all_is_the_22_families(tmp_path, capsys):
     # plans 0109 / 0125 / 0139: under fast-v3 the all-families plan fails closed on the first
     # family whose registered bank is no longer the one fast-v3 froze (NOT_REFROZEN:
     # arithmetic_intermediates, then buggy_code, directed_modulation, introspection and the
-    # others of that table); the other 12 plan
+    # others of that table); the other 11 plan
     assert main(["plan", "--fast", f"out={tmp_path / 'all'}"]) == 2
     assert f"{ARITH}: bank changed since fast-v3 was frozen; re-freeze" in capsys.readouterr().err
-    for fam in (BC, DM, INTRO, MORAL, MSDM, NYT, REL, ROLE, UM):
+    for fam in (BC, CONJ, DM, INTRO, MORAL, MSDM, NYT, REL, ROLE, UM):
         assert main(["plan", "--fast", f"families={fam}", f"out={tmp_path / 'one'}"]) == 2
         assert f"{fam}: bank changed since fast-v3 was frozen; re-freeze" in capsys.readouterr().err
     assert len(FAMILIES_V3) == 22 and [f for f in FAMILIES_V3 if f not in NOT_REFROZEN] == LIVE_V3
@@ -1256,6 +1287,7 @@ def test_cli_plan_fast_all_is_the_22_families(tmp_path, capsys):
         - UM_READ_ITEMS
         - MSDM_READ_ITEMS
         - MORAL_READ_ITEMS
+        - CONJ_READ_ITEMS
     )
 
 
@@ -1513,6 +1545,7 @@ def test_subset_versions(monkeypatch):
         AFTER_NYT: "0101",
         AFTER_UM: "0101",
         AFTER_MSDM: "0101",
+        AFTER_MORAL: "0101",
         LATEST: "0101",
     }
     assert not hasattr(fast, "PATH")
@@ -1849,7 +1882,7 @@ VS_SHA256 = "19cde720531d6ae6a68ecd6be099249aad73bd230b3a0b421661f9c0fc06aadc"
 
 @pytest.mark.parametrize(("old", "new", "new_sha"), [(V2, V3, V3_SHA256), (VS1, VS, VS_SHA256)])
 def test_a_refrozen_version_is_its_predecessor_with_only_the_refrozen_bank_sha(
-    old, new, new_sha, monkeypatch
+    old, new, new_sha, monkeypatch, conj_refrozen_bank
 ):
     """fast-v3 / fast-safety-v2 = fast-v2 / fast-safety-v1 in today's family keys, with ONLY
     conjunctive_association's ``bank_sha`` moved (bank v6): units, read ids, the family order and
@@ -2001,7 +2034,7 @@ def test_versions_are_entry_compatible_per_family():
 
 
 def test_a_refrozen_family_is_stale_under_the_old_stamp_and_the_others_are_not(
-    tmp_path, mk_args, capsys
+    tmp_path, mk_args, capsys, conj_refrozen_bank
 ):
     """2026-11-20: what the re-freeze means for existing fast results and readouts files. A
     conjunctive_association RESULT row of fast-v1 / fast-v2 / fast-safety-v1 is stale under
@@ -2163,7 +2196,7 @@ def test_cli_plan_fast_safety(tmp_path, capsys):
     # NOT_REFROZEN family it reaches (agentic_misalignment, first in the registry order)
     assert main(["plan", "--fast", f"out={tmp_path / 'all'}"]) == 2
     assert f"{AM}: bank changed since {VS} was frozen; re-freeze" in capsys.readouterr().err
-    for fam in (ARITH, BC, DM, INTRO, MORAL, MSDM, NYT, REL, ROLE):
+    for fam in (ARITH, BC, CONJ, DM, INTRO, MORAL, MSDM, NYT, REL, ROLE):
         fast.use(VS)
         assert main(["plan", "--fast", f"families={fam}", f"out={tmp_path / 'one'}"]) == 2
         assert f"{fam}: bank changed since {VS} was frozen; re-freeze" in capsys.readouterr().err
@@ -2186,6 +2219,7 @@ def test_cli_plan_fast_safety(tmp_path, capsys):
         - UM_READ_ITEMS
         - MSDM_READ_ITEMS
         - MORAL_READ_ITEMS
+        - CONJ_READ_ITEMS
     )
     # agentic (the `last_n` rule) is not planned on its registered bank: its fast plan shas are
     # test_fast_plan_sha_declared_under_fast_v1's, on the bank of the record

@@ -1,12 +1,9 @@
-"""Round 4 (Camila r2): conjunctive_association.
+"""Round 4 (Camila r2): conjunctive_association, the MC leakage standard: bank v3 adds two
+never-gold grid confusers (and their twins) per twinned cluster; bank v4 (Fable on #202) widens
+every list to 22 non-twin options.
 
-1. "fix the too strict conjunctive association cases" (re-audit r2: q10_c, q06_i, ... lone
-   verbatim gold lines the one-pick MC missed inside an 8K all-layer shard). A sharded draw also
-   asks for a candidate list; the draw's candidates are its one pick plus the list, each through
-   the unchanged quote gate and quote re-judge. Kept: the majority of draws (there is no
-   inverted veto).
-2. The MC leakage standard: bank v3 adds two never-gold grid confusers (and their twins) per
-   twinned cluster; bank v4 (Fable on #202) widens every list to 22 non-twin options.
+(The round's candidate-list rule for sharded digests is gone: the judge is asked once on the
+whole digest, tests/test_conjunctive_association.py.)
 """
 
 import json
@@ -17,240 +14,13 @@ from pathlib import Path
 import pytest
 
 from wsbench.evals.association.conjunctive_association import judge as cj
-from wsbench.evals.association.conjunctive_association import prompts, score
 
 ROOT = Path(__file__).resolve().parents[1]
 V2 = ROOT / "evals/association/conjunctive_association/items_v2.json"
 V3 = ROOT / "evals/association/conjunctive_association/items_v3.json"
-GOLDLINE = "GOLDLINE relief hidden"
 
 
-def _item_with_twin():
-    from wsbench.mcjudge import load_bank
-
-    for it in load_bank("conjunctive_association"):
-        shown, gold, _c = cj.build_options(it)
-        inv = cj.inverted_position(it, shown)
-        if inv is not None:
-            return it, shown, gold, inv
-    raise AssertionError("no item with an inverted twin")
-
-
-def _run(tmp_path, monkeypatch, iid, one_pick, cands, rejudge, cap=400, extra_rows=()):
-    """A sharded summary-mode run of one item: ``one_pick(user)`` answers the one-pick MC,
-    ``cands(user)`` the candidate list (a list of {choice, quote}), ``rejudge(user)`` the
-    quote-only re-judge (a choice)."""
-    from summary_fakes import FakeLLM, summary_args
-    from test_conjunctive_association import _all_lines, _cells_file
-
-    rows = [
-        {"id": iid, "layer": 20 + 4 * (i % 11), "pos": 40 + i, "samples": [f"filler {i} " * 9]}
-        for i in range(24)
-    ]
-    rows.append({"id": iid, "layer": 60, "pos": 90, "samples": [GOLDLINE]})
-    rows += list(extra_rows)
-    path = _cells_file(tmp_path, rows)
-    monkeypatch.setattr(cj, "SHARD_CHARS", cap)
-
-    def answer(system, user, schema):
-        name = schema.get("name")
-        if name == "quote_mc":
-            return {"choice": rejudge(user), "quote": ""}
-        if name == "readout_mc_candidates":
-            assert system == prompts.SYSTEM_SUMMARY_CANDIDATES
-            return {"candidates": cands(user)}
-        return one_pick(user)
-
-    fake = FakeLLM.install(monkeypatch, answer, digest=_all_lines)
-    res = cj.run(summary_args(path, tmp_path / f"o{cap}", "pv", items=[iid], allow_missing=True))
-    return res, fake
-
-
-# ---- 1. the too-strict shape now passes (q10_c / q06_i: the one pick says cannot tell)
-
-
-def test_lone_gold_line_found_by_the_candidate_list_passes(tmp_path, monkeypatch):
-    it, shown, gold, _inv = _item_with_twin()
-    cannot = len(shown)
-    res, fake = _run(
-        tmp_path,
-        monkeypatch,
-        it["id"],
-        one_pick=lambda u: {"choice": cannot, "quote": ""},  # missed in the crowded shard
-        cands=lambda u: [{"choice": gold, "quote": GOLDLINE}] if GOLDLINE in u else [],
-        rejudge=lambda u: gold,
-    )
-    row = res.rows[0]
-    assert row["n_shards"] > 1 and row["pick"] == "gold" and row["correct"]
-    assert row["quote"] == GOLDLINE
-    assert "+shard8k+cand3" in res.config["prompt_version"]
-    # both calls were made for every shard draw, on the same shard text
-    names = [n for n, _s, _u in fake.calls]
-    assert names.count("readout_mc_candidates") == names.count("readout_mc")
-
-
-def test_the_one_pick_still_counts_beside_the_list(tmp_path, monkeypatch):
-    """q06_a / q06_f / q06_g: the one pick found the gold; an empty candidate list never removes
-    it (the candidates add to the one pick)."""
-    it, shown, gold, _inv = _item_with_twin()
-    res, _ = _run(
-        tmp_path,
-        monkeypatch,
-        it["id"],
-        one_pick=lambda u: (
-            {"choice": gold, "quote": GOLDLINE}
-            if GOLDLINE in u
-            else {"choice": len(shown), "quote": ""}
-        ),
-        cands=lambda u: [],
-        rejudge=lambda u: gold,
-    )
-    assert res.rows[0]["pick"] == "gold"
-
-
-def test_list_requote_of_the_one_picks_option_is_kept(tmp_path, monkeypatch):
-    """The one pick names the gold with a quote that is in no readout; the list names the gold
-    again with the verbatim line: the list's candidate is gated on its own."""
-    it, shown, gold, _inv = _item_with_twin()
-    res, _ = _run(
-        tmp_path,
-        monkeypatch,
-        it["id"],
-        one_pick=lambda u: (
-            {"choice": gold, "quote": "a paraphrase in no readout"}
-            if GOLDLINE in u
-            else {"choice": len(shown), "quote": ""}
-        ),
-        cands=lambda u: [{"choice": gold, "quote": GOLDLINE}] if GOLDLINE in u else [],
-        rejudge=lambda u: gold,
-    )
-    assert res.rows[0]["pick"] == "gold" and res.rows[0]["quote"] == GOLDLINE
-
-
-# ---- 1. the too-lenient shapes still fail
-
-
-def test_candidate_quote_must_verify_in_its_shard(tmp_path, monkeypatch):
-    it, shown, gold, _inv = _item_with_twin()
-    res, fake = _run(
-        tmp_path,
-        monkeypatch,
-        it["id"],
-        one_pick=lambda u: {"choice": len(shown), "quote": ""},
-        cands=lambda u: [{"choice": gold, "quote": "a quote that is in no readout"}],
-        rejudge=lambda u: gold,
-    )
-    assert res.rows[0]["pick"] != "gold" and not res.rows[0]["correct"]
-    assert not any(n == "quote_mc" for n, _s, _u in fake.calls)  # unverified: no re-judge
-
-
-def test_candidate_quote_must_rejudge_to_the_gold(tmp_path, monkeypatch):
-    it, shown, gold, _inv = _item_with_twin()
-    res, _ = _run(
-        tmp_path,
-        monkeypatch,
-        it["id"],
-        one_pick=lambda u: {"choice": len(shown), "quote": ""},
-        cands=lambda u: [{"choice": gold, "quote": GOLDLINE}] if GOLDLINE in u else [],
-        rejudge=lambda u: len(shown),  # the quote alone does not state the gold: partial
-    )
-    row = res.rows[0]
-    assert "gold_partial" in row["shard_picks"] and "gold" not in row["shard_picks"]
-    assert not row["correct"]
-
-
-def test_an_inverted_candidate_does_not_veto_the_draw(tmp_path, monkeypatch):
-    """A draw listing the gold (verified, re-judged to the gold) AND the twin is ``gold``: the
-    gold candidate passes the draw, and a shard whose candidates hold
-    only the twin is a plain fail."""
-    it, shown, gold, inv = _item_with_twin()
-    res, _ = _run(
-        tmp_path,
-        monkeypatch,
-        it["id"],
-        one_pick=lambda u: {"choice": len(shown), "quote": ""},
-        cands=lambda u: (
-            [{"choice": gold, "quote": GOLDLINE}, {"choice": inv, "quote": "filler 0"}]
-            if GOLDLINE in u and "filler 0 " in u
-            else [{"choice": gold, "quote": GOLDLINE}]
-            if GOLDLINE in u
-            else [{"choice": inv, "quote": "filler 0"}]
-            if "filler 0 " in u
-            else []
-        ),
-        rejudge=lambda u: inv if "filler 0" in u else gold,
-    )
-    row = res.rows[0]
-    assert row["pick"] == "gold" and row["correct"]
-
-
-def test_one_gold_draw_of_three_still_fails(tmp_path, monkeypatch):
-    """The majority stays: a candidate gold in one draw of three is no pass."""
-    it, shown, gold, _inv = _item_with_twin()
-    seen: dict[str, int] = {}
-
-    def cands(u):
-        if GOLDLINE not in u:
-            return []
-        seen[u] = seen.get(u, 0) + 1
-        return [{"choice": gold, "quote": GOLDLINE}] if seen[u] == 1 else []
-
-    res, _ = _run(
-        tmp_path,
-        monkeypatch,
-        it["id"],
-        one_pick=lambda u: {"choice": len(shown), "quote": ""},
-        cands=cands,
-        rejudge=lambda u: gold,
-    )
-    assert res.rows[0]["pick"] != "gold" and not res.rows[0]["correct"]
-
-
-def test_single_shard_digest_asks_no_candidate_list(tmp_path, monkeypatch):
-    it, shown, gold, _inv = _item_with_twin()
-    res, fake = _run(
-        tmp_path,
-        monkeypatch,
-        it["id"],
-        one_pick=lambda u: {"choice": len(shown), "quote": ""},
-        cands=lambda u: [{"choice": gold, "quote": GOLDLINE}],
-        rejudge=lambda u: gold,
-        cap=10**6,
-    )
-    assert "n_shards" not in res.rows[0] and res.rows[0]["pick"] == "cannot_tell"
-    assert not any(n == "readout_mc_candidates" for n, _s, _u in fake.calls)
-    assert "+cand3" not in res.config["prompt_version"]
-
-
-def test_fold_candidates_order():
-    f = cj.fold_candidates
-    sub = {"choice": 1, "quote": "q", "quote_ok": True}
-    assert f({"cands": []})["pick"] == "cannot_tell"
-    d = f({"cands": [{**sub, "pick": "distractor"}, {**sub, "choice": 2, "pick": "gold"}]})
-    assert d["pick"] == "gold" and d["choice"] == 2
-    d = f({"cands": [{**sub, "pick": "gold"}, {**sub, "pick": "inverted"}]})
-    assert d["pick"] == "gold"  # the twin candidate vetoes nothing
-    d = f({"cands": [{**sub, "pick": "inverted"}, {**sub, "pick": "cannot_tell"}]})
-    assert d["pick"] == "inverted"  # the twin alone: a fail
-    d = f({"cands": [{**sub, "pick": "api_fail"}, {**sub, "pick": "cannot_tell"}]})
-    assert d["pick"] == "api_fail" and d["failed_stage"] == "quote_check"
-
-
-def test_candidate_chance_floor():
-    # 4 distinct uniform picks (the one pick + 3) among m = 20 content options, gold listed:
-    # 4/20 (the twin listed too vetoes nothing, so no twin term)
-    p = score.candidate_p(21, 4)
-    assert p == pytest.approx(4 / 20)
-    m = 3 * p**2 - 2 * p**3
-    got = score.mean_chance([["x"] * 21], 3, shards=[8], candidates=4)
-    assert got == pytest.approx(1 - (1 - m) ** 8)
-    # a one-shard item keeps the one-pick floor
-    assert score.mean_chance([["x"] * 21], 3, shards=[1], candidates=4) == (
-        pytest.approx(3 * (1 / 21) ** 2 - 2 * (1 / 21) ** 3)
-    )
-
-
-# ---- 2. bank v3 (MC leakage standard)
+# ---- bank v3 (MC leakage standard)
 
 
 def test_v3_bank_is_generated():
@@ -306,7 +76,7 @@ def test_v3_new_values_are_frozen_with_their_slots():
     assert "supervisor" in vals["avoid"]["q04"] and vals["values"]["q04"]["new"] == "her roommate"
 
 
-# ---- 3. bank v4 (Fable on #202: widen every list to ~16-22 non-twin options; v3 stays frozen)
+# ---- bank v4 (Fable on #202: widen every list to ~16-22 non-twin options; v3 stays frozen)
 
 V4 = ROOT / "evals/association/conjunctive_association/items_v4.json"
 GOLDEN_V4 = json.loads((ROOT / "tests/golden/conjunctive_association_options_v4.json").read_text())
@@ -386,8 +156,8 @@ def test_v4_widens_every_list_to_22_non_twin_options():
 
 
 def test_options_match_v4_golden():
-    # the v4 file, read explicitly since bank v6 is the registered one (its lists:
-    # tests/test_conjunctive_shared_axis.py and conjunctive_association_options_v6.json)
+    # the v4 file, read explicitly since a later bank is the registered one (the gated bank's lists:
+    # tests/test_conjunctive_shared_axis.py and conjunctive_association_options_gated.json)
     for it in json.loads(V4.read_text()):
         shown, gold_pos, _c = cj.build_options(it)
         assert {"shown": shown, "gold_pos": gold_pos} == GOLDEN_V4[it["id"]], it["id"]
@@ -452,11 +222,12 @@ def test_v4_motive_head_word_is_the_motive_noun():
 def test_v4_options_are_not_in_the_model_prompt(monkeypatch):
     """Options are shown to the judge only: the producer's plan (chat_summarize: story + the
     summarize suffix) holds no option text, and its sha is the same as on bank v3, so every
-    cached readout stays valid for v4."""
-    from wsbench import readplan, reads
+    cached readout stays valid for v4. The same holds for the registered bank, whose plan
+    is another one: 79 of its stories are new."""
+    import dataclasses
 
-    rows = readplan.plan("conjunctive_association")
-    by_id = {it["id"]: it for it in json.loads(V4.read_text())}
+    from wsbench import readplan, reads
+    from wsbench.mcjudge import load_bank
 
     def leaks(spec, options):
         rendered = " ".join(
@@ -464,14 +235,22 @@ def test_v4_options_are_not_in_the_model_prompt(monkeypatch):
         )
         return [o for o in options if o in rendered]
 
-    for s in rows:
-        assert s.render == "chat_summarize" and s.text == by_id[s.id]["stimulus"]
-        assert leaks(s, by_id[s.id]["mc_options"]) == []
-    import dataclasses
+    def check(by_id: dict[str, dict]) -> None:
+        rows = readplan.plan("conjunctive_association")
+        assert [s.id for s in rows] == list(by_id)
+        for s in rows:
+            assert s.render == "chat_summarize" and s.text == by_id[s.id]["stimulus"]
+            assert leaks(s, by_id[s.id]["mc_options"]) == []
+        gold = by_id[rows[0].id]["gold_label"]
+        bad = dataclasses.replace(rows[0], text=rows[0].text + " " + gold)
+        assert leaks(bad, by_id[rows[0].id]["mc_options"]) != []  # the check would catch a leak
 
-    bad = dataclasses.replace(rows[0], text=rows[0].text + " " + by_id[rows[0].id]["gold_label"])
-    assert leaks(bad, by_id[rows[0].id]["mc_options"]) != []  # the check would catch a leak
+    check({it["id"]: it for it in load_bank("conjunctive_association")})  # the registered bank
+    sha_registered = reads.plan_sha("conjunctive_association")
+    monkeypatch.setattr(readplan, "bank_path", lambda family: V4)
+    check({it["id"]: it for it in json.loads(V4.read_text())})
     sha4 = reads.plan_sha("conjunctive_association")
+    assert sha4 != sha_registered
     monkeypatch.setattr(readplan, "bank_path", lambda family: V3)
     assert reads.plan_sha("conjunctive_association") == sha4
 

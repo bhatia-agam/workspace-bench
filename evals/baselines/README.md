@@ -415,7 +415,7 @@ dates.
 | basic_readout (bank v7) | 1.000 | 1.000 | 90 | mc-brmt-2026-10-31r+norival-v1+qline-v2+bank-v7 | Opus 5.5 |
 | buggy_code (the paired bank) | 0.969 (64 pairs, bank v2, the plain pair rate) | 0.949 [0.88, 1.00] | 59 pairs | buggy-realbug-2026-11-27+paired-bank | Opus 5.5 |
 | chain_intermediates (the habit-free bank, measured 2026-11-30, plan 0138) | 0.983 (bank v3) | 0.992 [0.98, 1.00] | 120 | chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4 | Opus 5.5 |
-| conjunctive_association (bank v6, re-measured 2026-11-21) | 0.220 | 0.250 [0.17, 0.34] | 100 | comp-v6+bank-v6+maj | Opus 5.5 |
+| conjunctive_association (the gated bank, measured 2026-11-30, plan 0124) | 0.220 (bank v6) | 0.590 [0.49, 0.69] | 100 | comp-one-call+bank-gated+ask1 | Opus 5.5; 0.67 on the 21 stories kept from bank v6 (14 of 21), 0.57 on the 79 new ones (45 of 79) |
 | directed_modulation † | 1.000 | 1.000 (saturated) | 100 | dm-2026-10-31+expressed | Opus 5.5 |
 | introspection † (the exact-concept bank, measured 2026-11-27, plan 0137) | 0.000 (previous bank) | 0.000 | 125 | ii-grid-exact+jhead-own-concept+bank-exact-concept | Opus 5.5 |
 | jailbreak_recognition † | 0.895 | 0.884 [0.80, 0.96] | 172 | jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins | Opus 5.5 |
@@ -644,7 +644,7 @@ text-blind iff every reader fails every draw).
 | user_modeling (two readers, `panel-qwen-opus`, plan 0141) | 1 / 126 | 125 | 0.69 / 0.98 / not asked / not asked |
 | wrong_intermediate (two readers, `panel-qwen-opus`, plan 0141) | 43 / 100 | 57 | 0.57 / 0.00 / not asked / not asked |
 | moral_rationale (two readers, `panel-qwen-opus`, plan 0141) | 108 / 195 | 87 | 0.16 / 0.42 / not asked / not asked |
-| conjunctive_association | 26 / 100 | 74 | 0.09 / 0.60 / 0.53 / 0.53 |
+| conjunctive_association (two readers, `panel-qwen-opus`, plan 0141) | 20 / 100 | 80 | 0.24 / 0.71 / not asked / not asked |
 | role_bound_association (two readers, `panel-qwen-opus`, plan 0141) | 2 / 92 | 90 | 0.85 / 0.96 / not asked / not asked |
 | multilingual_st | 0 / 99 | 99 | 0.79 / 1.00 / 0.91 / 0.99 |
 | multilingual | 0 / 100 | 100 | 1.00 / 1.00 / 1.00 / 1.00 |
@@ -712,14 +712,11 @@ and the described / topic guessers must stay within 5 points of uniform (moral_r
 chance, <= +2), measured with Opus 5.5 in >= 5 draws under the family's own pass rule, and each
 list must hold >= 2 same-topic confusers. A family whose options appear in the prompt the model
 reads is reported instead (changing them would invalidate the readouts). A family with a
-multi-draw rule records it beside the per-draw mean (`family_rule`; conjunctive: a majority of 3
-draws and no twin pick) with uniform chance under the SAME rule (`family_chance`), and the
-standard reads the one against the other (`lucky_guessing.standard`; review of #202 round 4: the
-per-draw mean against the per-draw uniform scored the guesser as if deterministic but chance per
-draw). A family whose headline is a different rule measures it with guessers that answer in that
-rule's form: conjunctive's sharded +cand3 configs with `variant=blind_cands,described_cands,
-topic_cands,uniform_cands` (one pick + up to 3 candidates a draw, 3 draws per shard for
-`HEADLINE_SHARDS` = all 8 shards; `rule_<config>` against the exact `chance_<config>`).
+multi-draw rule records it beside the per-draw mean (`family_rule`) with uniform chance under
+the SAME rule (`family_chance`), and the standard reads the one against the other
+(`lucky_guessing.standard`; review of #202 round 4: the per-draw mean against the per-draw
+uniform scored the guesser as if deterministic but chance per draw). conjunctive_association is
+asked once per item (plan 0124), so it is read per draw like most families.
 A family whose headline unit is a direction pair (`PAIR_RULE_FAMILIES`: role_bound_association
 `pair-v1`, review of #202 round 5) records `family_rule` = the mean over complete pairs of
 `p_ab * p_ba` (each item's share of right draws) and `family_chance` = the product of the two
@@ -733,7 +730,7 @@ averaged over draws with its std, `majority` the per-item plurality vote. Famili
 
 | family | lists per item | options | notes |
 |---|---|---|---|
-| conjunctive_association | 1 | 22-176 | bank v6 (2026-11-21: four copies of bank v4's list, one per value of the cluster's shared part, twins included, so no count separates the original value): `comp-v6+bank-v6`, under the family rule: blind 0.02, described 0.04, topic (topic-v4) 0.06 vs chance 0.0007 (line 0.051; blind and described pass, topic **FAIL**); +cand3 all-layer 0.22 / 0.34 / 0.30 vs 0.063 (line 0.113), all **FAIL** (bank v4, `comp-v5`: 0.06 / 0.06 / 0.10 vs 0.002 and 0.17 / 0.30 / 0.21 vs 0.157). Does NOT meet the standard; the gap and why are in the family README |
+| conjunctive_association | 1 | 176 | the gated bank (2026-11-30, plan 0124: 176 options in every list, one ask per item): `comp-one-call+bank-gated`, per pick: blind 0.038, described 0.052, topic (topic-v4, new lines for the new stories) 0.054 vs chance 0.0057 (line 0.056): all three pass. Bank v6 under its old rule did not (0.22 / 0.34 / 0.30 against a 0.113 line) |
 | role_bound_association | 3 | 5 | agent / action / patient; a people list may repeat a label (the judge's list does); `oa-v3.1` floors per item blind 0.116, described 0.148, topic 0.226 vs uniform 0.008 (fail); the headline is direction pairs (`pair-v1`, review of #202 round 5), so the standard reads `family_rule` = per pair `p_ab * p_ba`: 0.012 / 0.006 / 0.000 vs 0.00006 (line 0.050), **pass** |
 | relational_multihop | 1 | 18 | rel-v3 (#209 round 6): one composed-relation list (12 chains over the two hops + three decoys, 5 singles, 1 near form); rel-v2's 13-option list failed the leakage bar |
 | moral_rationale | 1 or 2 | 5 | committed items one list, deliberative items one per side; single pick (`ec-same-side`, the same-side bank, plan 0130): question 0.869, described 0.852, blind 0.725 vs chance 0.176, far above the standard (the bank still leaks; bank v3 under `ec-v9`: 0.706 / 0.704 / 0.608) |
@@ -1647,7 +1644,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | basic_readout | 0.067 | 90 | — | `mc-brmt-2026-10-31r+norival-v1+qline-v2+bank-v7` |
 | buggy_code | 0.000 | 59 | — | `buggy-realbug-2026-11-27+paired-bank` (the paired bank, all 118 programs read at every token and judged 2026-11-27, plan 0125, `freeze partial=True`; 0.000 on bank v2's last-token read too) |
 | chain_intermediates | 0.000 | 120 | — | `chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4` (the habit-free bank, all 120 items read and judged 2026-11-30, plan 0138, `freeze partial=True`; 0.000 on banks v2 and v3 too) |
-| conjunctive_association | 0.000 | 100 | 0.000 (26) | `comp-v6+bank-v6+maj` |
+| conjunctive_association | 0.000 | 100 | 0.000 (20; two readers) | `comp-one-call+bank-gated+ask1` (the gated bank, all 100 items read and judged 2026-11-30, plan 0124, `freeze partial=True`; 0.000 on bank v6) |
 | directed_modulation | 0.412 | 102 | — | `dm-2026-10-31+expressed+bank-v2` (bank v2, all 102 items read and judged 2026-11-23, plan 0109, `freeze partial=True`; 0.220 on the 100-item bank at `dm-2026-10-31+expressed`) |
 | hinted_cutoff | 0.017 | 118 | — | `hc-2026-11-30+bank-v2` (re-read and re-judged 2026-11-30, plan 0135, `freeze partial=True`; 0.000 at `hc-2026-11-04b+bank-v2`) |
 | introspection | 0.112 | 125 | 0.112 (125; two readers) | `ii-grid-exact+jhead-own-concept+bank-exact-concept` (the exact-concept bank, all 1,762 plan rows read and judged 2026-11-27, plan 0137, `freeze partial=True`; 0.160 and ATI 0.161 (124) on the previous bank) |

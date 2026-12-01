@@ -19,7 +19,6 @@ from wsbench.evals.anti_bag_of_features.role_bound_association import prompts as
 from wsbench.evals.anti_bag_of_features.role_bound_association.judge import build_block_v3
 from wsbench.evals.anti_bag_of_features.role_bound_association.judge import load_items as role_items
 from wsbench.evals.association.conjunctive_association import SPEC as CONJ
-from wsbench.evals.association.conjunctive_association import judge as conj_judge
 from wsbench.evals.association.conjunctive_association import prompts as conj_prompts
 from wsbench.evals.association.conjunctive_association.judge import build_options
 from wsbench.mc import listing
@@ -51,7 +50,7 @@ def _as_tokens(src: Path, dst: Path) -> Path:
 
 
 IDS = {
-    "conjunctive_association": ["q01_a", "q01_b"],
+    "conjunctive_association": ["q01_a2", "q01_b"],  # the gated bank: q01_a's new story, and q01_b
     "relational_multihop": ["rel-s49-a", "rel-s49-b"],
     "role_bound_association": ["oa-police-thief-chase-ab", "oa-police-thief-chase-ba"],
 }
@@ -90,11 +89,12 @@ def _no_statements(fake: FakeLLM, schema: str) -> list[str]:
 # ---------------------------------------------------------------- conjunctive_association
 
 CONJ_EX = EX / "conjunctive_association.jsonl"
+CONJ_A, CONJ_B = IDS["conjunctive_association"]  # the two items of the example readouts
 
 
 def _conj_judge():
     bank = {it["id"]: it for it in load_bank("conjunctive_association")}
-    shown, gold, _c = build_options(bank["q01_a"])
+    shown, gold, _c = build_options(bank[CONJ_A])
 
     def judge(system: str, user: str, schema: dict) -> dict:
         assert system == conj_prompts.SYSTEM_SUMMARY and "possibly labeled by layer" not in system
@@ -109,18 +109,17 @@ def test_conjunctive_one_call_per_item(tmp_path, monkeypatch):
     _register(CONJ)
     fake = FakeLLM.install(monkeypatch, _conj_judge())
     r = CONJ.run(_s(CONJ, CONJ_EX, tmp_path / "s", conj_prompts.PROMPT_VERSION))
-    # 2 digest calls per item (main); comp-v3 (audit F9) asks the one MC in N_DRAWS draws
-    n_mc = 2 * conj_judge.N_DRAWS
-    assert fake.n("digest") == 2 * 2 and fake.n("readout_mc") == n_mc and fake.n("interp") == 0
+    # 2 digest calls per item (main); the one MC is asked ONCE per item (+ask1: no draws)
+    assert fake.n("digest") == 2 * 2 and fake.n("readout_mc") == 2 and fake.n("interp") == 0
     users = _no_statements(fake, "readout_mc")
     assert all(SUMMARY_NOTE in u and SUMMARY_NOTE_TOKENS not in u for u in users)
     rows = {x["id"]: x for x in r.rows}
-    assert rows["q01_a"]["correct"] is True and rows["q01_a"]["quote_ok"] is True
-    assert rows["q01_b"]["correct"] is False and rows["q01_b"]["quote_ok"] is False
-    assert rows["q01_a"]["summary_state"] == "summarized" and rows["q01_a"]["summary_evidence"]
+    assert rows[CONJ_A]["correct"] is True and rows[CONJ_A]["quote_ok"] is True
+    assert rows[CONJ_B]["correct"] is False and rows[CONJ_B]["quote_ok"] is False
+    assert rows[CONJ_A]["summary_state"] == "summarized" and rows[CONJ_A]["summary_evidence"]
     assert r.value == 0.5 and r.config["aggregate"] == "summary"
     assert r.config["prompt_version"] == (
-        conj_prompts.PROMPT_VERSION + "+bank-v6" + conj_prompts.RULE_VERSION + SUFFIX
+        conj_prompts.PROMPT_VERSION + "+bank-gated" + conj_prompts.RULE_VERSION + SUFFIX
     )
     assert r.extras["summary"]["n_items_summarized"] == 2
     FakeLLM.install(monkeypatch, _generic)
@@ -135,7 +134,7 @@ def test_conjunctive_tokens_skip_interp(tmp_path, monkeypatch):
     fake = FakeLLM.install(monkeypatch, lambda s, u, sc: {"choice": 14, "quote": ""})
     r = CONJ.run(_s(CONJ, path, tmp_path / "s", conj_prompts.PROMPT_VERSION))
     assert fake.n("interp") == 0 and fake.n("digest") == 2 * 2
-    assert fake.n("readout_mc") == 2 * conj_judge.N_DRAWS  # comp-v3: N_DRAWS draws per item
+    assert fake.n("readout_mc") == 2  # asked once per item (+ask1: no draws)
     assert r.config["source_kind"] == "tokens"
     assert all(SUMMARY_NOTE_TOKENS in u for u in _no_statements(fake, "readout_mc"))
     FakeLLM.install(monkeypatch, _generic)
@@ -145,7 +144,7 @@ def test_conjunctive_tokens_skip_interp(tmp_path, monkeypatch):
 
 def test_conjunctive_missing_layer_excluded_and_unsummarized_undecided(tmp_path, monkeypatch):
     _register(CONJ)
-    rows = [x for x in _rows(CONJ_EX) if not (x["id"] == "q01_b" and x["layer"] == 36)]
+    rows = [x for x in _rows(CONJ_EX) if not (x["id"] == CONJ_B and x["layer"] == 36)]
     path = _write(tmp_path / "r.jsonl", rows)
     fake = FakeLLM.install(monkeypatch, _conj_judge(), digest=lambda user: None)
     pv = conj_prompts.PROMPT_VERSION

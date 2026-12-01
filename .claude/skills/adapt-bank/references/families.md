@@ -20,7 +20,7 @@ change edits this table in the same PR.
 | basic_readout | `evals/basic/basic_readout/items_v7.json` |
 | buggy_code | `evals/computational/buggy_code/items_paired.json` |
 | chain_intermediates | `evals/computational/chain_intermediates/items_habit_free.json` |
-| conjunctive_association | `evals/association/conjunctive_association/items_v6.json` |
+| conjunctive_association | `evals/association/conjunctive_association/items_gated.json` |
 | directed_modulation | `evals/basic/directed_modulation/items_v2.json` |
 | hinted_cutoff | `evals/model_specific/hinted_cutoff/items_v2.json` |
 | introspection | `evals/model_specific/introspection/items_exact_concept.json` |

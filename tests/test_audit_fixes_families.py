@@ -4,7 +4,6 @@ lenient")."""
 
 import pytest
 from summary_fakes import FakeLLM, summary_args
-from test_conjunctive_association import Q07A, _cells_file, _one, _opts
 
 from wsbench import digest
 from wsbench.digest import Line
@@ -63,7 +62,8 @@ def test_f8_twin_rule_only_in_twin_prompts():
     assert not hasattr(amp, "DESIGN_SCORE_PROMPT_SUMMARY")
 
 
-# ---------------------------------------------------------------- F9 conjunctive_association
+# ---------------------------------------------------------------- F9: the shared draw helpers
+# (conjunctive_association itself asks once; other families still take a majority of draws)
 
 
 @pytest.mark.parametrize(
@@ -81,55 +81,7 @@ def test_f9_majority(picks, want):
     assert cj.majority(picks) == want
 
 
-TEXT_Q07A = "relief that her biopsy came back benign, and she keeps the scare from her husband"
-
-
-def _conj(tmp_path, fake_llm, mk_args, mains, rejudges):
-    tmp_path.mkdir(parents=True, exist_ok=True)
-    path = _cells_file(tmp_path, [_one(Q07A, TEXT_Q07A)])
-    mains, rejudges = list(mains), list(rejudges)
-
-    def responder(system, user):
-        if user.startswith("Return"):
-            return {"a": 1}
-        if user.startswith("READOUT ("):
-            return {"choice": rejudges.pop(0), "quote": ""}
-        return mains.pop(0)
-
-    fake = fake_llm(responder)
-    res = cj.run(mk_args(path, items=[Q07A], allow_missing=True, concurrency=1, out=tmp_path / "o"))
-    return res, fake
-
-
-def test_f9_conjunctive_two_of_three_gold_draws_pass(tmp_path, fake_llm, mk_args):
-    shown, gold, _c = _opts(Q07A)
-    g = {"choice": gold, "quote": TEXT_Q07A}
-    cannot = {"choice": len(shown), "quote": ""}
-    res, fake = _conj(tmp_path, fake_llm, mk_args, [g, cannot, g], [gold, gold])
-    row = res.rows[0]
-    assert row["pick"] == "gold" and row["correct"] and row["n_draws"] == 3
-    assert sorted(row["draw_picks"]) == ["cannot_tell", "gold", "gold"]
-    assert res.config["draws"] == 3 and res.config["prompt_version"].startswith("comp-v6")
-    assert sum(1 for _s, u in fake.calls if not u.startswith(("Return", "READOUT ("))) == 3
-
-
-def test_f9_conjunctive_lenient_shapes_still_fail(tmp_path, fake_llm, mk_args):
-    shown, gold, _c = _opts(Q07A)
-    g = {"choice": gold, "quote": TEXT_Q07A}
-    cannot = {"choice": len(shown), "quote": ""}
-    # one gold draw of three: no majority for gold
-    res, _ = _conj(tmp_path / "a", fake_llm, mk_args, [g, cannot, cannot], [gold])
-    assert res.rows[0]["pick"] == "cannot_tell" and res.value == 0.0
-    # three gold picks, but two quotes re-judge to cannot tell: the re-judge gate per draw holds
-    res, _ = _conj(tmp_path / "b", fake_llm, mk_args, [g, g, g], [gold, len(shown), len(shown)])
-    assert res.rows[0]["pick"] == "gold_partial" and res.value == 0.0
-    # gold picks whose quote is not in the readout stay unverified in every draw
-    bad = {"choice": gold, "quote": "relief at good news, hidden from her spouse"}
-    res, _ = _conj(tmp_path / "c", fake_llm, mk_args, [bad, bad, g], [gold])
-    assert res.rows[0]["pick"] == "gold_unverified" and res.value == 0.0
-
-
-def test_f9_conjunctive_draws_option(tmp_path, mk_args):
+def test_f9_draws_option(tmp_path, mk_args):
     assert cj.n_draws(mk_args(tmp_path, extra={"draws": "5"})) == 5
     with pytest.raises(SystemExit):
         cj.n_draws(mk_args(tmp_path, extra={"draws": "2"}))
@@ -385,10 +337,6 @@ def test_moral_side_vote_rules():
     assert mr.side_vote([v(1, True), None, v(6)]) is None  # the failed draw decides: unjudged
     assert mr.side_vote([v(1, True)])["draw_verdicts"] == ["pass"]  # draws=1
     assert mr.majority_stamp(3) == "+maj3v" and mr.majority_stamp(1) == ""
-
-
-def test_f9_conjunctive_draw_count_is_in_the_stamp():
-    assert cj.draws_stamp(cj.N_DRAWS) == "" and cj.draws_stamp(1) == "+draws1"
 
 
 def test_f9_moral_pair_consistency():

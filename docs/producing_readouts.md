@@ -189,7 +189,7 @@ uv run wsbench run --fast all=True readouts_root=outputs/readouts/mylens-fast ou
 
 ## Fast subset (`--fast`)
 
-`--fast` judges the frozen subset `fast-after-moral-rationale` (`evals/fast/README.md`): 18 families
+`--fast` judges the frozen subset `fast-after-conjunctive-association` (`evals/fast/README.md`): 18 families
 (the core tier without `jailbreak_recognition` and `agentic_misalignment`), a seeded random
 half of each family's units plus the whole strict ATI subset, 1,585 read items. **A full
 readouts file is always judgeable with `--fast`**: the judge keeps the fast items itself, so
@@ -201,17 +201,21 @@ uv run wsbench run --fast all=True readouts_root=outputs/readouts/mylens-fast ou
 ```
 
 - The fast plan is the full plan's rows of the fast read items: same render, layers and
-  positions rule for every family (no `fast-after-moral-rationale` row carries a reduced-position rule), so a
+  positions rule for every family (no `fast-after-conjunctive-association` row carries a reduced-position rule), so a
   producer of the full plan needs nothing new. A pair, a headline unit or a slot is read with
   every row it needs (both members of a pair, the rows an introspection item's twins read, a
   slot's puzzle), which is why a family's read items can outnumber its units.
-- Declare the file in its sidecar: `"fast": "fast-after-moral-rationale"` and `"plan_sha"` = the FAST plan's sha
+- Declare the file in its sidecar: `"fast": "fast-after-conjunctive-association"` and `"plan_sha"` = the FAST plan's sha
   (`wsbench.reads.fast_plan_sha(family)`, i.e. `plan_sha_rows` over the rows
   `wsbench plan --fast` wrote), with `"reads": "full"`. A file that declares `fast` is judged only with
   `--fast`. `wsbench produce family=F --fast` does all of this.
 - A FAST file declaring another version is judged only when that version reads the family's
   same items at the same positions (`fast.same_reads`; with a `plan_sha`, or the same bank).
-  `fast-after-model-specific-dm` does for every family but `moral_rationale`
+  `fast-after-moral-rationale` does for every family but `conjunctive_association`
+  (`fast-after-conjunctive-association` is that cut re-cut for that family's bank
+  `items_gated.json` and its text-blind list of 20 questions: it reads 50 questions of the
+  family, 47 of them other questions than the cut before read),
+  `fast-after-model-specific-dm` does for those but `moral_rationale`
   (`fast-after-moral-rationale` is that cut re-cut for that family's bank
   `items_same_side.json` and its text-blind list of 108 questions: it reads 108 questions of
   the family where the cut before read 98),
@@ -252,8 +256,8 @@ uv run wsbench run --fast all=True readouts_root=outputs/readouts/mylens-fast ou
   bank `items_v3.json`), so a `fast-v6`, `fast-v5` or `fast-v4` FAST file of a family that was
   not re-cut since is judged as it is.
   The older versions (`fast-v1` .. `fast-v3`, `fast-safety-v1` / `-v2`) read other items than
-  `fast-after-moral-rationale`, so their FAST files are refused under `--fast`: judge from a full file, or produce
-  the `fast-after-moral-rationale` plan. (Their reduced-position rows, `fast_of` with `last_n` / `punct_special`,
+  `fast-after-conjunctive-association`, so their FAST files are refused under `--fast`: judge from a full file, or produce
+  the `fast-after-conjunctive-association` plan. (Their reduced-position rows, `fast_of` with `last_n` / `punct_special`,
   exist only in those frozen files: `wsbench.readplan.resolve(rule, tokens)` still resolves
   them, on DECODED token strings.) `--fast-safety` is retired.
 - `--fast` runs on the registered Qwen3.6-27B banks only.

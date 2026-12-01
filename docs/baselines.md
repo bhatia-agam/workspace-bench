@@ -41,7 +41,7 @@ The strict-ATI macro for Qwen3.6-27B is frozen (subset version
 - moral_rationale (108 items; two readers)
 - wrong_intermediate (43 items; two readers)
 - knowledge_cutoff (39)
-- conjunctive_association (26)
+- conjunctive_association (20 items; two readers)
 - model_specific_directed_modulation (58 items; two readers)
 - model_multihop (22): always in; its entry is pinned from a family-specific panel run.
 - poetry (16): an explicit exception to the 20-item minimum.
