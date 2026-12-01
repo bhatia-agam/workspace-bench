@@ -2399,7 +2399,8 @@ class TextInversion(Command):
     ``evals/baselines/anti_text_inversion.json``; ``families=`` merges, ``roots=`` unions
     verdicts across output roots, ``candidates=True`` writes per-item verdicts of a candidate
     pool to ``dst=``, ``supersede=<root>:<ids file>,...``; ``frontier=astra|argon|none`` with
-    ``panel_label=`` gates the named ``families=`` with a reduced, provisional panel),
+    ``panel_label=`` gates the named ``families=`` with a reduced, provisional panel;
+    ``frontier=none`` alone gates them on the two-reader panel, Qwen and the Claude slot),
     ``gate_adapted`` (under ``WSB_BANK_ROOT``: the set's own subset, plan 0079). Judge
     each answerer's draws with ``wsbench run`` in between. A model id as ``answerer`` (no panel
     key) runs the plan-0014 single-answerer flow on the flat layout."""
@@ -2420,7 +2421,9 @@ class TextInversion(Command):
         self.candidates = False
         self.supersede = None
         self.frontier = None  # gate: non-Claude frontier readers (default astra,argon; "none")
-        self.panel_label = ""  # gate: the label of a reduced panel (required with frontier=)
+        # gate: the label of a reduced panel (required with frontier=, except frontier=none alone:
+        # the two-reader panel)
+        self.panel_label = ""
 
     def finalize(self) -> None:
         self.stage = str(self.stage)

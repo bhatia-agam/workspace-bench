@@ -96,6 +96,9 @@ PANEL: dict[str, str] = {
 CLAUDE_SLOTS: dict[str, str] = {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5"}
 OPENROUTER_ANSWERERS = frozenset({"astra", "argon"})
 FRONTIER_OTHERS = ("astra", "argon")  # the frontier group = the Claude slot + these
+# plan 0141: the panel of Qwen3.6-27B and the Claude slot only (the hosted readers cannot be
+# reached). An entry gated on it carries this name as its ``panel`` and lists its ``readers``
+TWO_READER_PANEL = "panel-qwen-opus"
 ANSWERERS = frozenset({"qwen", SUBJECT, "astra", "argon", *CLAUDE_SLOTS})
 SLOT_FILE = "claude_slot.json"
 # The four crafted ATI families: a refusal or unverified share that would drop one of them out
@@ -1488,7 +1491,9 @@ def _gate_panel(
     ``MAX_REFUSED_SHARE`` of the items unverified -> not gated. Either rule on a ``CRAFTED``
     family is a stop-and-report. ``frontier`` = the non-Claude frontier readers used (default
     both); a reduced panel (``panel_label`` required, see ``gate``) writes a provisional entry
-    whose ``panel`` is that label and whose ``status`` follows its own ``status_order``."""
+    whose ``panel`` is that label and whose ``status`` follows its own ``status_order``. The
+    two-reader panel (``TWO_READER_PANEL``) writes the same fields without ``provisional``: its
+    reader set is final, not waiting for a missing reader."""
 
     override = None
     if slot_override:
@@ -1575,7 +1580,8 @@ def _gate_panel(
             # a reduced panel (decision R1-ATI) is labelled with the readers it used and why the
             # others are missing; the full panel keeps the reader map
             "panel": panel_label if reduced else readers,
-            **({"readers": readers, "status_order": panel, "provisional": True} if reduced else {}),
+            **({"readers": readers, "status_order": panel} if reduced else {}),
+            **({"provisional": True} if reduced and panel_label != TWO_READER_PANEL else {}),
             "instrument": gate_instrument(fam),
             "judge_model": cfg.get("judge_model"),
             "layers_judged": cfg.get("layers_judged") or cfg.get("layers"),
@@ -1643,6 +1649,9 @@ def panel_source(draws: int, variants: list[str] | None = None) -> dict[str, Any
         "at least one undecided: not in the subset). Policy refusals are undecided, never "
         "retried",
         "status_order": "status[id] = [qwen, claude slot, astra, argon]",
+        "two_reader_panel": f"an entry whose panel is {TWO_READER_PANEL!r} was gated on Qwen and "
+        "the Claude slot only (plan 0141: the hosted readers cannot be reached); the same rule "
+        "over those two readers, its status in its own status_order",
         "scope": "the frozen Qwen3.6-27B banks; bank_sha guards each panel entry",
         "buggy_pass_score": BUGGY_PASS_SCORE,
         "max_refused_share": MAX_REFUSED_SHARE,
@@ -1743,6 +1752,27 @@ def legacy_source(answerer: str, draws: int) -> dict[str, Any]:
     }
 
 
+def _keep_current_full_panel(dst: Path, fams: Iterable[str]) -> None:
+    """Refuse a two-reader gate of a family whose entry in ``dst`` was gated on the full panel
+    and still matches the family's instrument and bank: fewer readers can only lengthen the
+    list, so the stricter entry stays."""
+    prior = json.loads(dst.read_text(encoding="utf-8")) if dst.exists() else {}
+    for fam in fams:
+        entry = _by_family(prior, fam)
+        if (
+            isinstance(entry, dict)
+            and entry.get("gate") == GATE_VERSION
+            and isinstance(entry.get("panel"), dict)
+            and all(a in entry["panel"] for a in FRONTIER_OTHERS)
+            and entry.get("instrument") == gate_instrument(fam)
+            and entry.get("bank_sha") == bank_fingerprint(fam)
+        ):
+            raise ValueError(
+                f"gate: {fam} has a current four-reader entry in {dst.name}; "
+                f"{TWO_READER_PANEL} never replaces it"
+            )
+
+
 def gate(
     out: Path = OUT,
     draws: int = DRAWS,
@@ -1772,7 +1802,10 @@ def gate(
     name ``families`` and give a ``panel_label`` that says which readers were used and why; the
     entries are marked ``provisional``, and a later full gate that skips such a family carries
     its reduced-panel entry over (provisional, or cleared because ``decisive_items`` is empty:
-    ``scripts/ati_argon_decisive.py``)."""
+    ``scripts/ati_argon_decisive.py``). ``frontier=[]`` with no ``panel_label`` is the two-reader
+    panel (``TWO_READER_PANEL``, plan 0141): Qwen and the Claude slot, the same all-fail rule, an
+    entry that names the panel and its readers and is not provisional. It never replaces a
+    four-reader entry that is still current for the family's instrument and bank."""
     from wsbench import registry
 
     registry.load_all()
@@ -1801,6 +1834,12 @@ def gate(
     if len(set(front)) != len(front):
         raise ValueError(f"gate: frontier= {list(front)} repeats a reader")
     front = tuple(a for a in FRONTIER_OTHERS if a in front)  # canonical order
+    if panel_label == TWO_READER_PANEL and front:
+        raise ValueError(f"gate: {TWO_READER_PANEL} has no hosted reader (frontier= must be empty)")
+    if not front and fams and not panel_label:
+        panel_label = TWO_READER_PANEL
+    if panel_label == TWO_READER_PANEL and dst is not None and not candidates:
+        _keep_current_full_panel(dst, fams or [])
     if front != FRONTIER_OTHERS and not (fams and panel_label):
         raise ValueError(
             "gate: a reduced frontier needs families= and panel_label= (which readers were used "
@@ -1846,6 +1885,10 @@ def gate(
     if dst is not None and fams:
         merged = json.loads(dst.read_text(encoding="utf-8")) if dst.exists() else {}
         old = merged.get("_not_gated", {})
+        # a two-reader gate changes nothing but its families' entries, in place: the file's
+        # ``_source`` and key order stay, so several evals gated on separate branches merge
+        two = panel_label == TWO_READER_PANEL
+        order = list(merged)
         # only families this call decided are replaced; a skipped (unjudged) one keeps its
         # existing entry or reason. A family refused again keeps the earlier answerer's reason.
         for fam in set(frozen) | set(not_gated):
@@ -1857,10 +1900,12 @@ def gate(
                 merged.pop(legacy, None)
             if fam in not_gated and prior and prior != not_gated[fam]:
                 not_gated[fam] = f"{prior}; {not_gated[fam]}"
-        merged["_not_gated"] = {**NOT_GATED, **old, **not_gated}
-        if panel:  # the file now holds panel entries: describe the panel, not plan 0014
+        merged["_not_gated"] = {**old, **not_gated} if two else {**NOT_GATED, **old, **not_gated}
+        if panel and not two:  # the file now holds panel entries: describe the panel
             merged["_source"] = source
         merged.update(frozen)
+        if two:
+            merged = {**{k: merged[k] for k in order if k in merged}, **merged}
         dst.write_text(json.dumps(merged, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     elif dst is not None:
         # a superseded family is not re-gated: its last frozen entry is carried over unchanged
