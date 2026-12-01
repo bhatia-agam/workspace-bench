@@ -50,7 +50,7 @@ def test_lucky_guessing_builds_one_list_per_part(items):
     assert floor == pytest.approx(bk.uniform_chance(items[0]))
     assert round(floor, 4) == items[1]["uniform_chance"] == 0.1011
     assert lg.family_chance(FAMILY, list(built.values())) == pytest.approx(floor)
-    for name in ("FAMILY_RULES", "STANDARD_POINTS_BY_FAMILY", "CANDS_FAMILIES"):
+    for name in ("FAMILY_RULES", "STANDARD_POINTS_BY_FAMILY"):
         assert FAMILY not in getattr(lg, name)
 
 

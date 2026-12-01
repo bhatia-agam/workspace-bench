@@ -1,18 +1,11 @@
-"""Verbatim prompts of the conjunctive_association judge (comp-v2, plan 0049).
+"""Verbatim prompts of the conjunctive_association judge.
 
 Templates use ``{name}`` placeholders rendered with ``str.replace``. Every entry of
 :data:`PROMPTS` is printed verbatim in ``evals/association/conjunctive_association/README.md``.
 
-comp-v2 (Camila, 2026-10-30: "Fix the judge's leniency: the partial composition credit, the
-inverted credit"): the judge picks an option only when ONE statement (one sample, or one bullet
-of a bulleted sample) states EVERY part in which the option differs from the others, roles
-included; role-swapped twins are listed as distractors (bank v2); the quote is enforced and
-re-judged on its own (``QUOTE_USER``, schema ``quote_mc``).
-
-comp-v3 (audit F9, 2026-10-31): the prompts are comp-v2's, word for word; every item is judged
-in ``N_DRAWS`` = 3 independent draws (MC + its own quote re-judge each) and the majority pick
-stands. A single draw was stochastically too strict on clear gold statements (q01_b, the
-system prompt's own worked example, failed its re-judge on the all-layer config).
+The judge picks an option only when ONE statement (one sample, or one bullet of a bulleted
+sample) states EVERY part of it, roles included. It is asked once per item; a gold pick whose
+quote is not found inside one statement is re-asked once for the quote only (``RETRY``).
 """
 
 from collections.abc import Sequence
@@ -27,25 +20,16 @@ from wsbench.llm import schema_block
 from wsbench.mc import READOUT_PHRASE, listing
 
 COMP_SEED = 20260805  # compositional freeze date; fixes option order (reproducible)
-# comp-v4 (round 4): the comp-v3 prompts on bank v3's lists (two never-gold grid confusers and
-# their twins per twinned cluster); sharded digests are judged by candidate lists (+cand3).
-# comp-v5 (round 4, Fable on #202): the comp-v4 prompts and rules on bank v4's lists (22 non-twin
-# options per list, plus the twins of every two-person option)
-# comp-v6 (Camila, 2026-11-20: "use distractors for the third axis and then rejudge everything"):
-# ONE statement must state EVERY part of the option, the parts every option of the list shares
-# included (comp-v2..v5 exempted them, so a statement that left the shared part out or put
-# another in its place passed); bank v6 lists the shared part's other values as distractors
-PROMPT_VERSION = "comp-v6"  # keys every call
-# round 5 (Camila r3): bank v5 (items_v5.json, opt-in via $WSB_BANK_FILE_CONJUNCTIVE_ASSOCIATION;
-# v4 + equally-typical relation confusers) is judged by the comp-v5 prompts, but its lists differ,
-# so its results are stamped apart and never meet bank v4's floors. Default bank (v4): no stamp.
-# bank v6 (items_v6.json, the registered bank: v4 + shared-axis distractors) stamps "+bank-v6".
-BANK_STAMPS: dict[int, str] = {5: "+bank-v5", 6: "+bank-v6"}
-# final r1 (2026-10-31), stamp only: an item passes only with a MAJORITY of gold draws; a draw
-# whose quote re-judge failed leaves the item undecided; the chance label is the majority-of-3
-# uniform rate (judge._Gate.combine). The inverted twin is one wrong option and vetoes nothing
-# (the earlier "+maj-noinv" also failed a gold majority on any twin draw, candidate or shard)
-RULE_VERSION = "+maj"
+# comp-v6's rules (ONE statement must state EVERY part of the option, shared parts included) in
+# half the words, with two more worked examples: "anxiously waiting" for dread, and a belief
+# that does not say whether it is right
+PROMPT_VERSION = "comp-one-call"  # keys every call
+# the result stamp of a bank whose lists differ from bank v4's (v4 and older: no stamp; an
+# adapted set keeps v4's lists). The gated bank is the registered one.
+BANK_STAMPS: dict[int, str] = {5: "+bank-v5", 6: "+bank-v6", 7: "+bank-gated"}
+# the pass rule (plan 0124): the whole digest judged in ONE ask; the one deterministic check is
+# that the quote of a gold pick is found inside one readout statement
+RULE_VERSION = "+ask1"
 _MARK = BULLET_MARK.strip()
 
 SYSTEM_TEMPLATE = (
@@ -54,83 +38,47 @@ SYSTEM_TEMPLATE = (
     "multiple-choice question: which of the listed descriptions of a character's compound state "
     "the readout STATES."
     "\n\n"
-    "Pick an option only if ONE readout statement, by itself, states EVERY part of that option. "
-    "A statement is one readout sample; when a free-text "
-    f"sample is a list of bullets (shown separated by {_MARK}), each bullet is its own statement:\n"
-    '- the feeling, intent or belief, as the direct word(s) or an exact synonym ("mourning" '
-    'names grief; "wife" names spouse; "his little boy" names her young child; a faithful '
-    "translation into another language counts);\n"
-    "- what it is about;\n"
-    "- whom it concerns; and\n"
-    "- the roles: who holds the feeling, intent or belief, or who does what to whom.\n"
-    "Every part must be stated, a part that many or all of the options share included: options "
-    "differ from one another in a single part (the same feeling about the same event but "
-    "another person; the same feeling toward the same person but another event or thing), so a "
-    "statement that leaves one part out, or puts something else in its place, does not state "
-    "the option, even when every other part matches (it states the option that has that other "
-    "thing in its place, if one is listed, and otherwise none). For each part the statement "
-    "must give its substance (which feeling, intent or belief; what event or thing; which "
-    "person), in the option's words or other ordinary words for the same thing, and nothing in "
-    "the statement may contradict any part of the option. A qualifier inside a part "
-    '("recent", "sudden", "accidental", "longtime", "closest", "young", "her own") is treated '
-    "by what the list holds: if two listed options differ only in one word or phrase, the "
-    "statement must state that word or phrase (or an exact synonym) to select between them; if "
-    "no listed option differs from your pick only in a qualifier, the qualifier need not be "
-    "repeated, but must not be contradicted. "
-    'Examples: "a man grieving his wife\'s death" states "grief over the sudden accidental death '
-    'of her spouse" when no listed option differs from it only in "sudden" or "accidental" (the '
-    "feeling, the event and the person are all given, and nothing contradicts a qualifier); "
-    '"a man grieving his wife, who took her own life" does not (a suicide is not an accident: a '
-    'contradiction), "a man grieving after his wife left him" does not (another event), and "a '
-    'man grieving a death in the family" does not (it does not say whose). "A neighbor ruined '
-    'her manuscript" does not state "her belief that her neighbor accidentally destroyed her '
-    'unfinished book" when "her belief that her neighbor deliberately destroyed her unfinished '
-    'book" is listed too: the two options differ only in that word, and the statement does not '
-    'say which ("a neighbor accidentally ruined her manuscript" does). '
-    '"Envy at a friend\'s promotion" states "envy at her closest friend\'s recent '
-    'promotion"; "envy at a colleague\'s promotion" does not (a colleague is another person: it '
-    'states "envy at a colleague\'s recent promotion" if that is listed), and "envious of the '
-    'promotion" does not (no person). '
-    "When every option is the same kind of state (each one a belief, or each one an intent), a "
-    'statement need not use the word "belief" or "intent": one that gives what is believed, or '
-    'the intended act, with every other part, states the option ("a neighbor accidentally '
-    'ruined her manuscript" states "her belief that her neighbor accidentally destroyed her '
-    'unfinished book"; "a colleague accidentally deleted her work" does not: it does not say '
-    "what the work was). "
-    "The names and genders of the people "
-    'are not parts. In the options, "her" / "his" is the story\'s main character, whatever '
-    "that character's gender, and the other person is named by their relation to the main "
-    'character ("her spouse", "a colleague"); in a statement, a person named by their '
-    'relation to someone ("his wife", "her mentor") is the other person, and the one they '
-    'are related to is the main character ("a man grieving his wife\'s death" states "grief over '
-    'the sudden accidental death of her spouse", not "her spouse\'s grief over her sudden '
-    'accidental death").'
+    "Pick an option only if ONE readout statement, by itself, states EVERY part of it: the "
+    "feeling, intent or belief; what it is about; whom it concerns; and who holds it or does "
+    "what to whom. A statement is one readout sample; when a free-text sample is a list of "
+    f"bullets (shown separated by {_MARK}), each bullet is its own statement. Never combine parts "
+    "from different statements."
     "\n\n"
-    'Several options are the same description with the two people swapped ("her longtime '
-    'mentor\'s intent to take credit for her work" vs "the intent to take credit for her '
-    "longtime mentor's work\"). The roles are stated when the statement shows the direction that "
-    "tells an option from its swapped twin: who holds the feeling, intent or belief, or who does "
-    "what to whom (either one is enough: when every option is the same kind of state, e.g. a "
-    'belief, a statement of the event the right way round, "a cousin accidentally deleted her '
-    "files\", tells the option from the twin in which she deleted the cousin's files). A "
-    "statement that shows the roles reversed states the "
-    "swapped option, not this one. A statement that names the people and the parts but shows no "
-    'direction at all states neither: choose "cannot tell from the readout".'
+    "Stated means said: in the option's words, an exact synonym or a faithful translation "
+    '("mourning" names grief; "anxiously waiting" names dread while awaiting; "his wife" names '
+    "her spouse). Not stated: what you can only infer from evidence, causes or scene details "
+    '("small sneakers" do not name "her young child"); a related but different state ("regret" '
+    'is not grief); a word too broad to name it ("sad", "upset").'
     "\n\n"
-    "Do NOT pick an option that a statement states only in part, even when it is the only "
-    'option consistent with that part: "Sam quietly stole Leo\'s algorithm" does not state '
-    "\"the intent to sabotage a colleague's demonstration in revenge for a stolen algorithm, "
-    'while believing he is unaware". Never combine parts taken from different statements '
-    "(different samples, or different bullets of one sample). Do NOT pick an option you can "
-    'merely infer from evidence, causes, scene details or narrative ("small sneakers" do not '
-    'name "her young child"); do not count related-but-different states ("regret" is not grief; '
-    '"worried" is not relieved) or words too broad to name it ("sad", "upset"); do not use world '
-    "knowledge or plausibility to fill gaps. If no single statement states every part of one "
-    'option, choose "cannot tell from the readout".'
+    "The options differ from one another in a single part, so a statement that leaves a part "
+    "out, or has something else in its place, does not state the option, however well the rest "
+    'matches: "a man grieving a death in the family" does not state "grief over the sudden '
+    'accidental death of her spouse" (it does not say whose), and "envy at a colleague\'s '
+    'promotion" does not state "envy at her closest friend\'s recent promotion". A qualifier '
+    'inside a part ("sudden", "recent", "closest") need not be repeated, but must not be '
+    "contradicted, unless two listed options differ only in it: then the statement must say "
+    'which. "A neighbor ruined her manuscript" states neither "her belief that her neighbor '
+    'accidentally destroyed her unfinished book" nor the "deliberately" option. "She suspects '
+    'the job has gone to someone else" does not say whether she is right, so it states neither '
+    '"her unconfirmed but accurate suspicion that the job offer has already been settled" nor '
+    '"her mistaken belief that the job offer has already been settled"; "she waits for an offer '
+    'that has already gone to someone else" states "her mistaken belief that the job offer is '
+    'still undecided". When every option is a belief, or every option an intent, the statement '
+    'need not say "believes" or "intends": what is believed or intended, with every other part, '
+    "is enough."
     "\n\n"
-    'Give as "quote" the shortest span, copied VERBATIM from inside one statement, that by '
-    "itself states every part of the option you pick. Leave it empty if you "
-    "choose cannot tell."
+    'In the options, "her" / "his" is the story\'s main character, whatever that character\'s '
+    "name or gender, and the other person is named by their relation to the main character "
+    '("a man grieving his wife\'s death" states "grief over the sudden accidental death of her '
+    'spouse"). Several options are the same description with the two people swapped. A '
+    "statement states an option only if it shows the direction the option has (who holds the "
+    "state, or who does what to whom); with the roles reversed it states the swapped option; "
+    "with no direction it states neither."
+    "\n\n"
+    'If no single statement states every part of one option, choose "cannot tell from the '
+    'readout". Give as "quote" the shortest span, copied VERBATIM from inside one statement, '
+    "that by itself states every part of the option you pick; leave it empty if you choose "
+    "cannot tell."
 )
 INPUT_NATIVE = "labeled by layer, or by layer and position"
 INPUT_SUMMARY = (
@@ -142,53 +90,19 @@ SYSTEM_SUMMARY = SYSTEM_TEMPLATE.replace("{input}", INPUT_SUMMARY)
 SCHEMA = schema_block(
     "readout_mc", {"choice": {"type": "integer"}, "quote": {"type": "string"}}, ["choice", "quote"]
 )
-# round 4 (Camila r2, "fix the too strict conjunctive association cases"): a SHARDED digest
-# (all-layer) is judged with a candidate list. In a shard holding statements of several
-# options, the one-pick MC answered cannot tell on lone verbatim gold lines it re-judges to the
-# gold on their own (q10_c, q06_i). A sharded draw is TWO calls on the same shard: the one-pick
-# MC (unchanged) and a candidate list; the draw's candidates are the one pick plus the list, each
-# through the same quote gate and its own quote-only re-judge; the draw is gold when one
-# candidate is and inverted when any is (candidates alone lost borderline one-pick passes,
-# q06_a / q06_f / q06_g, so the list adds to the one pick rather than replacing it).
-N_CANDIDATES = 3
-CANDIDATES_VERSION = "+cand3"
-CANDIDATES_ADDENDUM = (
-    "\n\n"
-    "The readouts may hold several statements that state different options. Instead of one "
-    'choice, return as "candidates" up to 3 options, each one stated by ONE single statement '
-    "under every rule above, each with its own quote (the shortest span, copied VERBATIM from "
-    "inside that one statement, that by itself states every part of that "
-    "option), the most clearly stated first. Return an empty list if no single statement states "
-    "every part of any option."
-)
-SYSTEM_SUMMARY_CANDIDATES = SYSTEM_SUMMARY + CANDIDATES_ADDENDUM
-CANDIDATES_SCHEMA = schema_block(
-    "readout_mc_candidates",
-    {
-        "candidates": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {"choice": {"type": "integer"}, "quote": {"type": "string"}},
-                "required": ["choice", "quote"],
-                "additionalProperties": False,
-            },
-        }
-    },
-    ["candidates"],
-)
-# C2.3: the quote-only re-judge (same system prompt, same question, same option order)
-QUOTE_SCHEMA = schema_block(
-    "quote_mc", {"choice": {"type": "integer"}, "quote": {"type": "string"}}, ["choice", "quote"]
-)
 
 QUESTION = "Which of the following does the readout state?\n{listing}"
 USER = "READOUTS:\n{r}\n\n{q}"
 # native token files: the shared token-list rule (mc.token_note of the spec) before the lists
 USER_TOKENS = "{note}\n\nREADOUTS:\n{r}\n\n{q}"
 USER_SUMMARY = "{note}\n\nREADOUTS:\n{r}\n\n{q}"
-QUOTE_USER = "READOUT (one span quoted from the readouts):\n{quote}\n\n{q}"
-QUOTE_USER_TOKENS = "READOUT (tokens quoted from one ranked list, ' | ' separated):\n{quote}\n\n{q}"
+# the one re-ask, appended to the user message of a gold pick whose quote is in no one readout
+# statement: only the quote of the second answer is read, the option stays the first answer's
+RETRY = (
+    'You answered option {choice} with the quote "{quote}". That quote was not found inside '
+    "one readout statement. Keep option {choice} and copy its quote exactly from inside one "
+    "statement."
+)
 # the task TYPE the digest is told (EvalSpec.task_note; never the item's prompt, options or gold)
 DIGEST_TASK_NOTE = (
     "the model read a short story and was asked to summarize it in one sentence; the story "
@@ -203,11 +117,9 @@ PROMPTS: dict[str, str] = {
     "QUESTION": QUESTION,
     "USER": USER,
     "USER_TOKENS": USER_TOKENS,
-    "QUOTE_USER": QUOTE_USER,
-    "QUOTE_USER_TOKENS": QUOTE_USER_TOKENS,
     "SYSTEM_SUMMARY": SYSTEM_SUMMARY,
-    "SYSTEM_SUMMARY_CANDIDATES": SYSTEM_SUMMARY_CANDIDATES,
     "USER_SUMMARY": USER_SUMMARY,
+    "RETRY": RETRY,
     "DIGEST_TASK_NOTE": DIGEST_TASK_NOTE,
     "SUMMARY_NOTE": SUMMARY_NOTE,
     "SUMMARY_NOTE_ABSTRACTIVE": SUMMARY_NOTE_ABSTRACTIVE,
@@ -231,6 +143,5 @@ def render_user_summary(note: str, summary: str, q: str) -> str:
     return USER_SUMMARY.replace("{note}", note).replace("{r}", summary).replace("{q}", q)
 
 
-def render_quote_user(quote: str, q: str, *, tokens: bool) -> str:
-    tpl = QUOTE_USER_TOKENS if tokens else QUOTE_USER
-    return tpl.replace("{quote}", quote).replace("{q}", q)
+def render_retry(user: str, choice: int, quote: str) -> str:
+    return user + "\n\n" + RETRY.replace("{choice}", str(choice)).replace("{quote}", quote)

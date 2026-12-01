@@ -210,7 +210,7 @@ def test_live_instrument_is_the_judges_full_stamp(real_families):
     """The live stamp comes from the family's own judge (a dry run, no call), so it carries the
     segments no prefix rule knows: the registered base alone is not the instrument."""
     live = ll.live_instrument("conjunctive_association")
-    assert live == "comp-v6+bank-v6+maj+digest-v5-task-extractive+sj-v10"
+    assert live == "comp-one-call+bank-gated+ask1+digest-v5-task-extractive+sj-v10"
     cfg = ll.live_config("conjunctive_association")
     assert cfg["aggregate"] == "summary" and cfg["layers_judged"] == [63]
     assert cfg["sampling"] == "tokens10" and cfg["dry_run"] is True
@@ -219,15 +219,16 @@ def test_live_instrument_is_the_judges_full_stamp(real_families):
 @pytest.mark.parametrize(
     "stale",
     [
-        "comp-v6+bank-v6+maj-noinv+digest-v5-task-extractive+sj-v10",  # the retired rule
-        "comp-v6+bank-v6+digest-v5-task-extractive+sj-v10",  # the base, no rule segment
-        "comp-v6+bank-v6+maj+digest-v5-task-extractive-layered-v1x4+sj-v10",  # another digest tail
+        "comp-one-call+bank-gated+maj+digest-v5-task-extractive+sj-v10",  # the retired rule
+        "comp-one-call+bank-gated+digest-v5-task-extractive+sj-v10",  # the base, no rule segment
+        "comp-one-call+bank-gated+ask1+digest-v5-task-extractive-layered-v1x4+sj-v10",  # other tail
     ],
 )
 def test_freeze_refuses_a_stale_middle_segment(tmp_path, real_families, stale):
     """Regression (review of the 2026-11-17 port): the guard compared only the stamp's base
-    prefix and digest tail, so a run on conjunctive_association's retired ``+maj-noinv`` rule
-    froze. The FULL live stamp is compared; the same run on the live stamp freezes."""
+    prefix and digest tail, so a run on a retired rule of conjunctive_association (then
+    ``+maj-noinv``; today ``+maj``, replaced by ``+ask1``) froze. The FULL live stamp is
+    compared; the same run on the live stamp freezes."""
     fam = "conjunctive_association"
     assert stale.startswith(f"{po.instrument_versions()[fam]}+")  # the old rule let it through
     bad = _run(tmp_path, "bad", _result(fam, stale))

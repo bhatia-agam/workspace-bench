@@ -462,12 +462,12 @@ def _p_moral_version(it, _h, _reg):
 
 
 def _p_conj_version(it, _h, _reg):
-    # 4 = the bank an adaptation ports (store.ADAPT_SOURCE_BANKS: bank v4's lists); 6 = the
-    # registered bank (v4 + shared-axis distractors, 2026-11-20). One bank holds one of them
-    if it.get("bank_version") not in (4, 6):
+    # 4 = the bank an adaptation ports (store.ADAPT_SOURCE_BANKS: bank v4's lists); 7 = the
+    # registered bank (176 options in every list). One bank holds one of them
+    if it.get("bank_version") not in (4, 7):
         return (
             f"hazard: bank_version {it.get('bank_version')!r} is neither 4 (the bank adapted "
-            "sets port) nor 6 (the registered bank); absent counts as v1, a mixed bank exits "
+            "sets port) nor 7 (the registered bank); absent counts as v1, a mixed bank exits "
             "(judge.bank_stamp)"
         )
     return None

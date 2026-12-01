@@ -497,7 +497,7 @@ def test_lucky_guessing_association_builder():
 
 def test_cli_topic_runs_where_a_topic_file_is_and_skips_loudly_elsewhere(tmp_path, capsys):
     """``variant=topic`` over several families: a family without a topic file is skipped with a
-    message (as the question / marks / cands variants are), instead of aborting the whole run;
+    message (as the question / marks variants are), instead of aborting the whole run;
     a family with a topic file of either form still runs its topic guesser."""
     out = tmp_path / "lg"
     argv = [

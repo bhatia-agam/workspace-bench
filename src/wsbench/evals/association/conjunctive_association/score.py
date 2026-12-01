@@ -1,6 +1,5 @@
-"""conjunctive_association scoring: item pass = in a majority of the draws (comp-v3: 3) the judge
-picks the gold description, its quote verifies inside one statement, and the quote alone
-re-judges to the gold."""
+"""conjunctive_association scoring: item pass = the judge, asked once, picks the gold
+description and its quote is found inside one readout statement."""
 
 from collections.abc import Iterable, Sequence
 
@@ -9,25 +8,9 @@ from wsbench.registry import JudgeArgs
 from wsbench.results import FamilyResult, bootstrap_ci, completeness
 
 CHANCE_LABEL = (
-    "uniform guessing under the item rule: mean over items of P(a majority of the {n} independent "
-    "draws pick the gold), p = 1/n options (23-111 incl. cannot tell on bank v6); 3 draws: "
-    "3p^2 - 2p^3"
+    "uniform guessing: mean over items of 1 / n options shown, cannot tell included (177 on the "
+    "registered bank); the item is asked once"
 )
-
-
-def chance_label(draws: int, sharded: bool = False) -> str:
-    """The chance label of the rule actually used (final r1; ``sharded``: round 3)."""
-    if draws == 1:
-        out = "mean 1/n options per item (23-111 incl. cannot tell on bank v6; single draw)"
-    else:
-        out = CHANCE_LABEL.replace("{n}", str(draws))
-    if sharded:
-        out += (
-            "; an item whose digest is judged in S shards passes on any shard: 1 - (1 - m)^S, "
-            "each shard draw a list of up to 3 candidates (p = P(gold listed))"
-        )
-    return out
-
 
 PICKS = (
     "gold",
@@ -36,51 +19,16 @@ PICKS = (
     "cannot_tell",
     "invalid",
     "api_fail",
-    "gold_unverified",  # gold pick whose quote fails digest.quote_ok or the one-statement rule
-    "gold_partial",  # gold pick whose quote alone does not re-judge to the gold (C2.3)
-    "inverted",  # the gold's role-swapped twin (bank v2), or a quote that re-judges to it
-    "shared_axis",  # the gold with another value of the cluster's shared part (bank v6)
-    "split",  # no pick shared by a majority of the draws (F9)
+    "gold_unverified",  # gold pick whose quote is found inside no one readout statement
+    "inverted",  # the gold's role-swapped twin
+    "shared_axis",  # the gold with another value of the cluster's shared part
 )
 SUMMARY_PICKS = ("empty", "unsummarized")  # summary-mode rows that were never judged
 
 
-def candidate_p(n_shown: int, k: int) -> float:
-    """Per-draw uniform floor of a candidate-list draw (round 4): ``k`` distinct real options
-    (cannot tell excluded) drawn uniformly; the draw is gold when the gold is among them (the
-    twin among them vetoes nothing)."""
-    m = n_shown - 1
-    return min(k, m) / m
-
-
-def mean_chance(
-    shown_lists: Iterable[Sequence[str]],
-    draws: int = 3,
-    shards: Sequence[int] | None = None,
-    *,
-    candidates: int = 0,
-) -> float:
-    """Uniform guessing under the item rule (final r1: the label matches the rule): the mean
-    over items of P(a majority of ``draws`` independent uniform picks is the gold), p = 1/n_shown
-    (``draws=1``: the old per-call 1/n). ``shards`` (an item judged in S digest shards passes on
-    ANY shard): 1 - (1 - m)^S per item."""
-    from math import comb
-
-    def maj(p: float) -> float:
-        need = draws // 2 + 1
-        return sum(comb(draws, k) * p**k * (1 - p) ** (draws - k) for k in range(need, draws + 1))
-
-    ns = [len(s) for s in shown_lists]
-    ss = list(shards) if shards is not None else [1] * len(ns)
-
-    def per_draw(n: int, k: int) -> float:
-        # round 4: a sharded digest's draws are candidate lists
-        return candidate_p(n, candidates) if candidates and k > 1 else 1 / n
-
-    vals = [
-        maj(per_draw(n, k)) if k == 1 else 1 - (1 - maj(per_draw(n, k))) ** k
-        for n, k in zip(ns, ss, strict=True)
-    ]
+def mean_chance(shown_lists: Iterable[Sequence[str]]) -> float:
+    """Uniform guessing under the item rule (one ask): the mean over items of 1 / n_shown."""
+    vals = [1 / len(s) for s in shown_lists]
     return sum(vals) / len(vals) if vals else 0.0
 
 
@@ -100,11 +48,11 @@ def score(
 ) -> FamilyResult:
     """``summary`` (the digest's extras) marks a summary-mode run (plan 0020): ``n_empty`` /
     ``n_unjudged`` then count items, and ``pinned`` covers the digest too. ``gate`` carries
-    ``n_gold_raw``, ``n_unverified_bullet`` and ``quote_checks`` (the C2 gate's diagnostics)."""
+    ``n_gold_raw`` and ``n_reasked`` (``judge.gate_extras``)."""
     pinned = args.judge.pinned if pinned is None else pinned
     by_id = {v["id"]: v for v in rows}
-    # final r1 (review of #200): an item whose failed draws could change its verdict
-    # (pick api_fail) is undecided and leaves the denominator, as an unserved digest does
+    # an item whose call failed (pick api_fail) is undecided and leaves the denominator, as an
+    # unserved digest does
     undecided = {
         it["id"]
         for it in items
@@ -139,9 +87,7 @@ def score(
         n_items=n_items,
         higher_is_better=True,
         chance=chance,
-        chance_label=chance_label(
-            int(config.get("draws") or 1), int(config.get("n_shards_max") or 1) > 1
-        ),
+        chance_label=CHANCE_LABEL,
         complete=completeness(
             pinned=pinned,
             subset=is_subset(args),
