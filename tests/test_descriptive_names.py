@@ -108,13 +108,18 @@ def test_bank_number_of_the_two_names_that_carry_it(tmp_path):
     assert run.bank_number(tmp_path / "items_v12.json") == 12
 
 
-def test_no_registered_bank_changes_its_recorded_number(real_families):
-    assert run.BANK_NUMBERS == {}  # shipped empty: an eval adds the row of its own bank
+def test_a_registered_bank_keeps_the_number_its_file_name_carries(real_families):
+    """The two names that carry the number give it, as before any bank was named for what it
+    is. A bank with another name records a whole number from its own file or the table; which
+    one is the eval's to state, not this test's."""
     for name in real_families:
         try:
             rel = run.bank_rel(name)
         except (SystemExit, KeyError, ValueError):
             continue
-        m = re.search(r"items_v(\d+)\.json$", rel)
-        assert run.bank_version(name) == (int(m.group(1)) if m else 1), name
         assert (registry.REPO_ROOT / rel).exists(), name
+        got = run.bank_version(name)
+        if m := re.fullmatch(r"items(?:_v(\d+))?\.json", Path(rel).name):
+            assert got == int(m.group(1) or 1), name
+        else:
+            assert isinstance(got, int) and not isinstance(got, bool) and got >= 1, name
