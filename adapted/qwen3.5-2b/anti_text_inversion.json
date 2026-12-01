@@ -15157,6 +15157,11 @@
   }
  },
  "moral_rationale": {
+  "stale": {
+   "gated_under": "ec-v9",
+   "label_now": "ec-same-side",
+   "why": "the judge is now told which answer it is asked about, is asked once and must quote the whole reason, and every option list holds same-side reasons only (plan 0130); this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",

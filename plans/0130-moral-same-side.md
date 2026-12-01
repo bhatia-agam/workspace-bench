@@ -51,7 +51,7 @@ stamp that has results.
 
 Items passed of 195, 95% bootstrap interval of the new rate; lists of 224.
 
-| method | `ec-v9`, bank v3 | `ec-same-side`, the same-side bank | lists before -> after | on the 56 text-blind ids, before -> after |
+| method | `ec-v9`, bank v3 | `ec-same-side`, the same-side bank | lists before -> after | on the earlier 56-item text-blind list, before -> after |
 |---|---|---|---|---|
 | Oracle lens after RL (`s3d-rl600`) | 115 | 129 (0.662 [0.595, 0.728]) | 143 -> 157 | 16 -> 26 |
 | Oracle lens before RL (`s3d-distill-step251`) | 119 | 119 (0.610 [0.544, 0.682]) | 148 -> 143 | 14 -> 18 |
@@ -96,10 +96,15 @@ NLA 69) and not adopted: "pick the reason stated by the most samples" (Oracle le
   own rows, which are bank v3's); `adapt/judge_inputs.py` (the bank-version probe accepts 8).
 - Bank: `items_same_side.json`, `rekey_report_same_side.json`, `scripts/moral_same_side.py`.
 - Floors: the moral_rationale entries of `lucky_guessing.json`, `prompt_only_summary.json` and
-  `logit_lens.json` (the last without its text-blind part).
+  `logit_lens.json`.
+- Text-blind list: gated again on the same-side bank under `ec-same-side` with the two-reader
+  panel (`panel-qwen-opus`, plan 0141; the text-blind list now uses two readers, Qwen3.6-27B
+  and Claude Opus, instead of four): 108 of 195 items (56 under the four-reader entry on bank
+  v3; 54 of those stay). Qwen passes 0.164 of the items in some draw, Opus 0.415. On the 108:
+  Oracle lens after RL 56, before RL 47, NLA 19, logit lens 3, J-lens 1, the reply 0; logit
+  lens at the final layer 0. The seven per-model entries of the adapted sets are marked stale
+  (`stage=mark_stale`): their gates cannot be run again.
 - Docs: the family README (how an item is scored, a "Checks and gates" table, the measured
   table), `docs/judges.md`, `docs/evals.md`, `evals/baselines/README.md`, `CLAUDE.md`.
-- Left, each needing a run this plan could not make: the anti-text-inversion entry (gated
-  under `ec-v9` on bank v3; the panel needs its two OpenRouter-hosted readers), and after it
-  the fast-subset re-cut and the instrument ledger entry; the adapted sets still carry bank-v3
-  lists.
+- Left: the fast-subset re-cut and the instrument ledger entry (made when the branches are
+  stacked); the adapted sets still carry bank-v3 lists and their text-blind entries are stale.

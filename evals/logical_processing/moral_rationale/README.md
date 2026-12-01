@@ -38,7 +38,7 @@ reason shares with the question or the topic (`privacy`, `encourage`).
 | scoring time | quote check | The judge's quoted span must be found in one line of the digest it was shown (`judge.quote_found`): exactly, or, for a quote of five or more words on a prose line, with one word changed, missing or extra, punctuation ignored. A token-list quote must match exactly. A gold pick whose quote is not found is asked once more for the quote; the option cannot change. This is the only code check on the judge's answer. |
 | report only | lucky-guessing floors | The score of a guesser that sees the option lists (and, in one variant, the question) and no readout. |
 | report only | prompt-only floor | The score of the same judge on a reader that saw only the prompt. |
-| report only | text-blind subset | The items that no prompt reader of a four-model panel solved; reported beside the headline. |
+| report only | text-blind list | The items that neither of two prompt readers (Qwen3.6-27B, Claude Opus) solved in three guesses each; scores on it are reported beside the headline. |
 
 No other rule decides a verdict: no repeated asks, no majority, no check that the quote lies
 inside one bullet of a readout, no count of how many samples support an option.
@@ -156,11 +156,18 @@ digest that states two listed reasons can fail on the other one (6 of the Oracle
 and the judge is uneven at the margin (asking the identical question again changes 13 to 28 of
 a method's 224 list verdicts while its total moves by at most 3 items).
 
-**Text-blind subset.** The frozen anti-text-inversion entry (56 items) was gated under `ec-v9`
-on bank v3 and is stale for the same-side bank; `anti_text_inversion=True` exits "re-gate" until the panel
-is run again. On those 56 ids the scores above are: Oracle lens (RL) 26, before RL 18, NLA 8,
-J-lens 0, logit lens 0; the prompt-only reader solves 7 of them under `ec-same-side`, so the subset
-itself will change.
+**Text-blind list.** The text-blind list now uses two readers (Qwen3.6-27B and Claude Opus)
+instead of four. Each reader guesses from the prompt alone what the model has in mind, three
+times; its guesses are judged like readouts by `ec-same-side`; an item is on the list when
+neither reader passes it in any draw. 108 of the 195 items are on it (79 committed, all 29
+deliberative; the earlier four-reader list under `ec-v9` on bank v3 held 56, of which 54 are
+still on it). Qwen passes 0.164 of the items in some draw, Opus 0.415. On the 108 items the
+methods above score: Oracle lens (RL) 56 (0.519 [0.426, 0.602]), before RL 47 (0.435
+[0.343, 0.537]), NLA 19 (0.176), logit lens 3, J-lens 1, the model's own reply 0; the logit
+lens at the final layer 0. The frozen prompt-only floor is one further Opus guess per item
+from a separate run, and it passes 15 of the 108: a fourth draw would move some items off the
+list. The per-model text-blind score of moral_rationale is not reported on the adapted sets
+until they are gated again; their entries are kept and marked stale.
 
 ## Before the same-side bank: the default bank for the freeze (2026-11-01) was bank v3, and no bank meets the standard
 
@@ -975,7 +982,8 @@ retries only failures.
 - 2026-11-30 (`ec-same-side`, the same-side bank; plan 0130): every list holds reasons for one answer and the
   judge is told which; one ask per item and side; the quote must hold the whole reason; the one
   code check is that the quote is found in a readout line (one word of tolerance on prose), with
-  one re-ask for the quote. Floors re-measured; the text-blind subset awaits a re-gate.
+  one re-ask for the quote. Floors re-measured; the text-blind list gated again with two
+  readers (108 of 195).
 - 2026-11-04 (`ec-v9`): one pick per item and side, the reason the readouts mainly give, with
   code verifying only the quote; it replaces the multi-label marks, the support locator and the
   1.5x opposite-beats-gold rule, which overruled the judge when the readouts also argued the

@@ -9,7 +9,7 @@
   "producer": "wsbench.produce Producer (method logit_lens, layers=[63], store=none) on one Modal GPU (the bundled producer of the reproduce commands): all 195 items of the moral_rationale same-side bank read in one run on 2026-11-30, source snapshot = branch eval/moral-rationale (on main d31b7abb)",
   "bench": {
    "judged": "branch eval/moral-rationale (2026-11-30, plan 0130): moral_rationale on its registered same-side bank (items_same_side.json, 195 items), summary instrument ec-same-side, layers=63; every digest and judge call new",
-   "note": "partial re-freeze of one family (the same-side bank and judge ec-same-side replace the ec-v9 entry); the readouts sidecar carries the plan_sha this bank shares with bank v3; the ati part is added by the text-blind commit"
+   "note": "partial re-freeze of one family (the same-side bank and judge ec-same-side replace the ec-v9 entry); the readouts sidecar carries the plan_sha this bank shares with bank v3; the ati part is the same readouts judged on the two-reader text-blind list (108 ids, panel-qwen-opus)"
   },
   "verified": "moral_rationale: every plan item has its cells (7548 cells, 0 missing, 0 unjudged), complete; 0 of 195 pass (224 lists cannot tell); the ec-v9 entry was 0.138 (27/195)",
   "measured": "2026-11-30",
@@ -2653,9 +2653,20 @@
   },
   "decided": {},
   "digest_unserved": [],
-  "written": "2026-12-01T13:39:30+00:00",
+  "written": "2026-12-01T13:41:51+00:00",
   "protocol": "logit-lens-L63-v1",
-  "plan_sha": "7df27116f24692577db9b6fae3ab6ba8fbfeba398fc0c15d49b729ce40b1502f"
+  "plan_sha": "7df27116f24692577db9b6fae3ab6ba8fbfeba398fc0c15d49b729ce40b1502f",
+  "ati": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n_items": 108,
+   "n_items_decided": 108,
+   "complete": true,
+   "instrument": "ec-same-side+digest-v5-task-extractive+sj-v10"
+  }
  },
  "multi_concept_directed_modulation": {
   "rate": 0.14912280701754385,
