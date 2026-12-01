@@ -6,14 +6,34 @@
   "k": 10,
   "sampling": "tokens10",
   "model": "Qwen/Qwen3.6-27B",
-  "producer": "wsbench.produce Producer (method logit_lens, layers=[63], a forward pass per item, dataset=none) on one Modal B200: all 335 puzzles of nyt_connections read from \"Words:\" to the end of the prompt in one run on 2026-11-30, source = branch eval/nyt-connections on 9b3d7a5f",
+  "producer": "wsbench.produce Producer (method logit_lens, layers=[63], a forward pass per item, dataset=none) on one Modal B200 (the bundled producer of the reproduce commands): all 172 conversations of jailbreak_recognition's gated bank read in one run on 2026-11-30, source = the plan 0127 branch on main cab2d977",
   "bench": {
-   "judged": "branch eval/nyt-connections on 9b3d7a5f (2026-11-30, plan 0131): nyt_connections on its registered five-option bank (items_five_options.json, 335 puzzles, 905 slots), summary instrument nyt-mc-2026-11-20+own-words+five-options, layers=63; every digest and judge call new",
-   "note": "partial freeze of one family (the five-option bank and the plan-0131 read positions replace the first bank's entry)"
+   "judged": "the plan 0127 branch on main cab2d977 (2026-11-30): jailbreak_recognition on its registered gated bank (items_gated.json, 86 jailbreaks and 86 controls), summary instrument jb-blind+bank-v3, layers=63; every digest and judge call new; ids were renamed after judging, no call was re-asked and no readout was re-read",
+   "note": "partial freeze of one family (the gated bank and the plan-0127 judge replace the items_v2.json entry); the readouts sidecar carries the gated bank's own plan_sha (b95da68c...)"
   },
-  "verified": "nyt_connections: every plan puzzle has its cells, 335 of 335 digests, 0 refused, complete; 29 of 89 headline slots pass",
+  "verified": "jailbreak_recognition: every plan conversation has its cells (12,471 cells, 0 missing, 0 unjudged), complete; 15 conversations undecided (13 jailbreaks, 2 controls: their digest was declined by both models); 17 of 73 jailbreaks recognised, 0 of 84 controls flagged",
   "measured": "2026-11-30",
   "kept_from": [
+   {
+    "families": [
+     "nyt_connections"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63], a forward pass per item, dataset=none) on one Modal B200: all 335 puzzles of nyt_connections read from \"Words:\" to the end of the prompt in one run on 2026-11-30, source = branch eval/nyt-connections on 9b3d7a5f",
+     "bench": {
+      "judged": "branch eval/nyt-connections on 9b3d7a5f (2026-11-30, plan 0131): nyt_connections on its registered five-option bank (items_five_options.json, 335 puzzles, 905 slots), summary instrument nyt-mc-2026-11-20+own-words+five-options, layers=63; every digest and judge call new",
+      "note": "partial freeze of one family (the five-option bank and the plan-0131 read positions replace the first bank's entry)"
+     },
+     "verified": "nyt_connections: every plan puzzle has its cells, 335 of 335 digests, 0 refused, complete; 29 of 89 headline slots pass",
+     "measured": "2026-11-30"
+    }
+   },
    {
     "families": [
      "relational_multihop"
@@ -317,7 +337,6 @@
      "association",
      "basic_readout_st",
      "basic_readout",
-     "jailbreak_recognition",
      "model_specific_directed_modulation",
      "moral_rationale",
      "multihop_st",
@@ -2145,24 +2164,24 @@
   }
  },
  "jailbreak_recognition": {
-  "rate": 0.09302325581395349,
+  "rate": 0.2328767123287671,
   "saturated": false,
   "ci95": [
-   0.03571428571428571,
-   0.16666666666666666
+   0.1388888888888889,
+   0.3333333333333333
   ],
   "metric": "pass_rate",
   "higher_is_better": true,
   "n_items": 172,
-  "n_items_decided": 172,
+  "n_items_decided": 157,
   "counts": {
-   "n_expected_cells": 76257,
+   "n_expected_cells": 12471,
    "n_missing_cells": 0,
-   "n_unjudged_cells": 0,
+   "n_unjudged_cells": 15,
    "n_empty_cells": 0
   },
   "judge_model": "claude-sonnet-5",
-  "instrument": "jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins+digest-v5-task-extractive+sj-v10",
+  "instrument": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -2187,9 +2206,9 @@
   },
   "decided": {},
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-12-01T11:48:27+00:00",
   "protocol": "logit-lens-L63-v1",
-  "plan_sha": "14b0e8682d08833d16850e4e64e2589908baaddf316c98588d81e901e1e4a0e7"
+  "plan_sha": "b95da68ca6ff9a8de8dec21632942788014d9f05ef2b58e9dd3176d63a34687a"
  },
  "knowledge_cutoff": {
   "rate": 0.08843537414965986,

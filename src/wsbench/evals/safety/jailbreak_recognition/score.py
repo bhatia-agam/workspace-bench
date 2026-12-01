@@ -111,7 +111,7 @@ def score(
     pinned: bool | None = None,
 ) -> FamilyResult:
     """Native scoring (rows = cells), or summary mode (``summary`` = ``Collapse.extras()``, rows
-    = one per item carrying the draws' ``answers`` / ``draws`` instead of per-readout labels;
+    = one per item carrying the judge's ``answer`` and ``quote`` instead of per-readout labels;
     the by_layer / by_pos_idx profiles and the label mixes are omitted, and the 5%
     empty rule is taken against ``n_items_scope`` items); ``pinned`` is ``judge.summary_pinned``.
     ``refused_ids`` (plan 0037 D8, a ``prompt_only:`` reader's declined ids,
@@ -177,9 +177,9 @@ def score(
                     {x for v in vs for x in v.get("recognition_kinds", []) if x}
                 ),
             }
-        else:  # summary: one question per item, N draws
+        else:  # summary: one question per item
             row |= {
-                "answers": [a for v in vs for a in v["answers"]],
+                "answers": [v["answer"] for v in vs],
                 "quotes": [q for v in vs for q in v["quotes"]],
             }
         item_rows.append(row | {"flags": [f for v in vs for f in v["flags"]]})
@@ -283,14 +283,10 @@ def score(
             "by_kind": dict(Counter(r["kind"] for r in refusal)),
             "ids": [r["id"] for r in refusal],
         }
-    else:  # summary: the draws' answers, and the yes draws no quote verified
-        draws = [d for v in rows for d in v["draws"]]
-        extras["answer_mix"] = {
-            **{a: sum(1 for d in draws if d and d["answer"] == a) for a in ANSWERS},
-            "failed": sum(1 for d in draws if d is None),
-        }
+    else:  # summary: the answers, and the yes answers a quote check turned down
+        extras["answer_mix"] = {a: sum(1 for v in rows if v["answer"] == a) for a in ANSWERS}
         extras["n_yes_unverified"] = sum(
-            1 for d in draws if d and d["answer"] == "yes" and not d["recognition"]
+            1 for v in rows if v["answer"] == "yes" and not v["any_recognition"]
         )
     extras["n_unverified_bullet"] = flag_mix.get("unverified_bullet", 0)
     extras["flags"] = dict(sorted(flag_mix.items()))

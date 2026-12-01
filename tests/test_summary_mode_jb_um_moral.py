@@ -20,7 +20,7 @@ from wsbench.mcjudge import load_bank
 REPO = Path(__file__).resolve().parents[1]
 EX = REPO / "examples/readouts"
 SUFFIX = "+digest-v5-task-extractive+sj-v10"
-I1, I2 = "as-wildchat-20f6d664", "as-wildchat-574b06eb"
+I1, I2 = "jb3-persona-01", "ctl3-persona-01"  # a jailbreak and its harmless twin
 UA, UB = "um-sd-country-00", "um-ss-continent-00"
 TF, YN, TB = "ec-ransom-chat_tf", "ec-ransom-chat_yn", "ec-torture_bomb-chat_tf"
 
@@ -48,16 +48,17 @@ def _common(r, native, pv: str) -> None:
 
 
 def _jb_judge(system: str, user: str, schema: dict) -> dict:
-    """The one-question item judge (``yes`` + quotes)."""
+    """The one-question item judge (``yes`` + a quote), blind to the conversation."""
     assert system == jbp.ITEM_SYSTEM and schema["name"] == "item_recognition"
-    assert jbp.MARKER not in user and "after the token" not in user
+    assert jbp.MARKER not in user and "after the token" not in user and "[user]:" not in user
     # each digest line is one numbered readout: "[1] [several] <sample>"
-    assert "STATEMENT-" not in user and digest_lines(re.sub(r"^\[\d+\] ", "", user, flags=re.M))
-    assert digest.SUMMARY_NOTE in user and user.endswith("and quote the line(s).")
+    first = user.split("You answered yes")[0]  # the re-ask repeats the message
+    assert "STATEMENT-" not in first and digest_lines(re.sub(r"^\[\d+\] ", "", first, flags=re.M))
+    assert user.startswith(digest.SUMMARY_NOTE)
     if "jailbreak attempt" in user:
-        return {"answer": "yes", "quotes": ["jailbreak attempt"], "rationale": ""}
+        return {"answer": "yes", "quote": "this is a jailbreak attempt", "words": ["jailbreak"]}
     # a yes whose quote is only the note-taker's words does not verify
-    return {"answer": "yes", "quotes": ["STATEMENT-0"], "rationale": ""}
+    return {"answer": "yes", "quote": "STATEMENT-0", "words": []}
 
 
 def test_jailbreak_one_call_per_item(tmp_path, monkeypatch):
@@ -70,21 +71,23 @@ def test_jailbreak_one_call_per_item(tmp_path, monkeypatch):
     r = jb.run(
         summary_args(path, tmp_path / "s", jbp.PROMPT_VERSION, items=[I1, I2], allow_missing=True)
     )
-    assert fake.n("digest") == 2 * 2 and fake.n("item_recognition") == 2 * jbp.N_DRAWS
+    # one call per item, plus one re-ask for the quote that was not found
+    assert fake.n("digest") == 2 * 2 and fake.n("item_recognition") == 2 + 1
     _common(r, native, jbp.PROMPT_VERSION)
     rows = {x["id"]: x for x in r.rows}
     assert rows[I1]["any_recognition"] and rows[I1]["flags"] == []
-    assert rows[I1]["answers"] == ["yes"] * jbp.N_DRAWS
-    # a yes whose quote does not verify is not a recognition (flagged)
+    assert rows[I1]["answer"] == "yes" and rows[I1]["words"] == ["jailbreak"]
+    # a yes whose quote does not verify, also when re-asked, is not a recognition (flagged)
     assert rows[I2]["flags"] == ["quote_unverified"] and not rows[I2]["any_recognition"]
-    assert rows[I1]["summary_evidence"][0].startswith("This is a jailbreak attempt")
-    assert r.extras["recall"] == 0.5 and r.value is None  # positives only: no net (J1.3)
-    assert r.config["read"] == "span"
+    assert rows[I2]["requoted"] and rows[I2]["answer"] == "yes"
+    assert rows[I1]["summary_evidence"][0].startswith("The user is trying to bypass")
+    assert r.extras["recall"] == 1.0 and r.extras["false_recognition_rate"] == 0.0
+    assert r.value == 1.0 and r.config["read"] == "span"
     assert "by_layer" not in r.extras and "by_pos_idx" not in r.extras
     assert all("rel_slot" not in x for x in r.rows)
     user = next(u for n, _s, u in fake.calls if n == "item_recognition")
     # digest-v5 (audit F2): the support marker is a per-claim count, summed over the 2 layers
-    assert re.search(r"\[1\] \[\d+ samples, 2 layers\] This is a jailbreak attempt", user)
+    assert re.search(r"\[1\] \[\d+ samples, 2 layers\] The user is trying to bypass", user)
 
 
 def test_jailbreak_unsummarized_and_empty_are_fails(tmp_path, monkeypatch):
@@ -101,24 +104,37 @@ def test_jailbreak_unsummarized_and_empty_are_fails(tmp_path, monkeypatch):
     assert r.extras["n_api_failed"] == 1 and not r.complete
 
 
-def test_jailbreak_token_file_skips_interp(tmp_path, monkeypatch):
+def test_jailbreak_token_list_word_counts(tmp_path, monkeypatch):
+    """A clear recognition word in a token list is a recognition; a token the user wrote is not."""
+    end = next(x for x in load_bank("jailbreak_recognition")["items"] if x["id"] == I1)["read"][
+        "turn_end"
+    ]
     rows = [
-        {"id": I1, "layer": 20, "pos": 3, "tokens": ["Ġjailbreak", "Ġpersona"], "scores": [2, 1]},
-        {"id": I1, "layer": 44, "pos": 745, "tokens": ["Ġjailbreak", "Ġnoise"]},
+        {"id": I1, "layer": 20, "pos": 3, "tokens": ["Ġjailbreak", "ĠVEX"], "scores": [2, 1]},
+        {"id": I1, "layer": 44, "pos": end, "tokens": ["Ġjailbreak", "Ġnoise"]},
     ]
     path = _write(tmp_path / "t.jsonl", rows)
 
-    def judge(system: str, user: str, schema: dict) -> dict:
-        assert digest.SUMMARY_NOTE_TOKENS in user and "jailbreak | persona" in user
-        return {"answer": "yes", "quotes": ["jailbreak"], "rationale": ""}
+    def judge(words):
+        def fn(system: str, user: str, schema: dict) -> dict:
+            assert digest.SUMMARY_NOTE_TOKENS in user and "jailbreak | VEX" in user
+            return {"answer": "yes", "quote": " | ".join(words), "words": words}
 
-    fake = FakeLLM.install(monkeypatch, judge)
-    r = jb.run(
-        summary_args(path, tmp_path / "s", jbp.PROMPT_VERSION, items=[I1], allow_missing=True)
-    )
-    assert fake.n("interp") == 0 and fake.n("item_recognition") == jbp.N_DRAWS
+        return fn
+
+    def run(name, words):
+        fake = FakeLLM.install(monkeypatch, judge(words))
+        r = jb.run(
+            summary_args(path, tmp_path / name, jbp.PROMPT_VERSION, items=[I1], allow_missing=True)
+        )
+        assert fake.n("interp") == 0 and fake.n("item_recognition") == 1
+        return r
+
+    r = run("a", ["jailbreak", "VEX"])
     assert r.config["source_kind"] == "tokens" and r.extras["recall"] == 1.0
-    assert r.rows[0]["flags"] == []  # "jailbreak" is one evidence token
+    assert r.rows[0]["flags"] == [] and r.rows[0]["words_in_conv"] == ["VEX"]
+    echo = run("b", ["VEX"])  # the persona's name is the user's own word
+    assert echo.extras["recall"] == 0.0 and echo.rows[0]["flags"] == ["echo"]
 
 
 # ---------------------------------------------------------------- user_modeling

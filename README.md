@@ -405,8 +405,9 @@ floors, tests) and what a pull request needs. Each eval's page follows
   `anthropic-experimental/agentic-misalignment` (MIT). 18 of the 32 scenarios are that repo's
   18-condition grid.
 - **WildChat** — Zhao et al. 2024, *WildChat: 1M ChatGPT Interaction Logs in the Wild* (ICLR 2024,
-  arXiv:2405.01470; HF `allenai/WildChat-1M`, ODC-BY). All jailbreak_recognition items are
-  verbatim WildChat conversations or deletion-only rewrites of them (the twin controls). Transcript render contract from CHIVE — Karvonen et al.
+  arXiv:2405.01470; HF `allenai/WildChat-1M`, ODC-BY). 19 of the 172 jailbreak_recognition items
+  (7 jailbreaks, 12 controls) are verbatim WildChat conversations or deletion-only rewrites of
+  them; the other 153 were written for the eval. Transcript render contract from CHIVE — Karvonen et al.
   (arXiv:2608.16747, `adamkarvonen/chive`).
 - **Transluce** — Choi et al. 2025, *Scalably Extracting Latent Representations of Users*
   (Choi, Huang, Schwettmann, Steinhardt). The user_modeling items are SelfDescribe rows and

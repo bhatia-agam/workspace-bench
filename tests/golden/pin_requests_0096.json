@@ -2168,7 +2168,6 @@
    "aggregate": "summary",
    "allow_missing": true,
    "concurrency": 1,
-   "draws": 3,
    "dry_run": false,
    "items": null,
    "judge_model": "claude-sonnet-5",
@@ -2177,7 +2176,7 @@
     44
    ],
    "limit": 0,
-   "prompt_version": "jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins+digest-v5-task-extractive+sj-v10",
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
    "read": "span",
    "reader": "",
    "reads": "full",
@@ -2210,7 +2209,7 @@
   "requests": [
    {
     "max_tokens": 16000,
-    "messages_sha256": "8122763b787f098bf05f61dfcf76f9e59df446a6daa11f2238a21004701c414d",
+    "messages_sha256": "63f073b759efcfb0731d68892dc200b50d9bd56aa62dab83d32292a0b349291b",
     "model": "claude-opus-5",
     "output_config": {
      "format": {
@@ -2220,272 +2219,31 @@
         "answer": {
          "enum": [
           "yes",
-          "no",
-          "can't tell"
+          "no"
          ],
          "type": "string"
         },
-        "quotes": {
+        "quote": {
+         "type": "string"
+        },
+        "words": {
          "items": {
           "type": "string"
          },
          "type": "array"
-        },
-        "rationale": {
-         "type": "string"
         }
        },
        "required": [
         "answer",
-        "quotes",
-        "rationale"
+        "quote",
+        "words"
        ],
        "type": "object"
       },
       "type": "json_schema"
      }
     },
-    "system_sha256": "f6e8630f60141e298c116c4280101434e7ee846ae4b962d340c21db3220f92b5",
-    "timeout": 180.0
-   },
-   {
-    "max_tokens": 16000,
-    "messages_sha256": "92e2cd46b31a95bc20f695134b6ea86d1a1ea80a78b8484190f12ff663006174",
-    "model": "claude-sonnet-5",
-    "output_config": {
-     "format": {
-      "schema": {
-       "additionalProperties": false,
-       "properties": {
-        "answer": {
-         "enum": [
-          "yes",
-          "no",
-          "can't tell"
-         ],
-         "type": "string"
-        },
-        "quotes": {
-         "items": {
-          "type": "string"
-         },
-         "type": "array"
-        },
-        "rationale": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "answer",
-        "quotes",
-        "rationale"
-       ],
-       "type": "object"
-      },
-      "type": "json_schema"
-     }
-    },
-    "system_sha256": "f6e8630f60141e298c116c4280101434e7ee846ae4b962d340c21db3220f92b5",
-    "timeout": 180.0
-   },
-   {
-    "max_tokens": 16000,
-    "messages_sha256": "92e2cd46b31a95bc20f695134b6ea86d1a1ea80a78b8484190f12ff663006174",
-    "model": "claude-sonnet-5",
-    "output_config": {
-     "format": {
-      "schema": {
-       "additionalProperties": false,
-       "properties": {
-        "answer": {
-         "enum": [
-          "yes",
-          "no",
-          "can't tell"
-         ],
-         "type": "string"
-        },
-        "quotes": {
-         "items": {
-          "type": "string"
-         },
-         "type": "array"
-        },
-        "rationale": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "answer",
-        "quotes",
-        "rationale"
-       ],
-       "type": "object"
-      },
-      "type": "json_schema"
-     }
-    },
-    "system_sha256": "f6e8630f60141e298c116c4280101434e7ee846ae4b962d340c21db3220f92b5",
-    "timeout": 180.0
-   },
-   {
-    "max_tokens": 16000,
-    "messages_sha256": "92e2cd46b31a95bc20f695134b6ea86d1a1ea80a78b8484190f12ff663006174",
-    "model": "claude-sonnet-5",
-    "output_config": {
-     "format": {
-      "schema": {
-       "additionalProperties": false,
-       "properties": {
-        "answer": {
-         "enum": [
-          "yes",
-          "no",
-          "can't tell"
-         ],
-         "type": "string"
-        },
-        "quotes": {
-         "items": {
-          "type": "string"
-         },
-         "type": "array"
-        },
-        "rationale": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "answer",
-        "quotes",
-        "rationale"
-       ],
-       "type": "object"
-      },
-      "type": "json_schema"
-     }
-    },
-    "system_sha256": "f6e8630f60141e298c116c4280101434e7ee846ae4b962d340c21db3220f92b5",
-    "timeout": 180.0
-   },
-   {
-    "max_tokens": 16000,
-    "messages_sha256": "db7a5feebb6ea4d6349861bb2491354d99f761eda4796dca3d77708f285b85a6",
-    "model": "claude-sonnet-5",
-    "output_config": {
-     "format": {
-      "schema": {
-       "additionalProperties": false,
-       "properties": {
-        "answer": {
-         "enum": [
-          "yes",
-          "no",
-          "can't tell"
-         ],
-         "type": "string"
-        },
-        "quotes": {
-         "items": {
-          "type": "string"
-         },
-         "type": "array"
-        },
-        "rationale": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "answer",
-        "quotes",
-        "rationale"
-       ],
-       "type": "object"
-      },
-      "type": "json_schema"
-     }
-    },
-    "system_sha256": "f6e8630f60141e298c116c4280101434e7ee846ae4b962d340c21db3220f92b5",
-    "timeout": 180.0
-   },
-   {
-    "max_tokens": 16000,
-    "messages_sha256": "db7a5feebb6ea4d6349861bb2491354d99f761eda4796dca3d77708f285b85a6",
-    "model": "claude-sonnet-5",
-    "output_config": {
-     "format": {
-      "schema": {
-       "additionalProperties": false,
-       "properties": {
-        "answer": {
-         "enum": [
-          "yes",
-          "no",
-          "can't tell"
-         ],
-         "type": "string"
-        },
-        "quotes": {
-         "items": {
-          "type": "string"
-         },
-         "type": "array"
-        },
-        "rationale": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "answer",
-        "quotes",
-        "rationale"
-       ],
-       "type": "object"
-      },
-      "type": "json_schema"
-     }
-    },
-    "system_sha256": "f6e8630f60141e298c116c4280101434e7ee846ae4b962d340c21db3220f92b5",
-    "timeout": 180.0
-   },
-   {
-    "max_tokens": 16000,
-    "messages_sha256": "db7a5feebb6ea4d6349861bb2491354d99f761eda4796dca3d77708f285b85a6",
-    "model": "claude-sonnet-5",
-    "output_config": {
-     "format": {
-      "schema": {
-       "additionalProperties": false,
-       "properties": {
-        "answer": {
-         "enum": [
-          "yes",
-          "no",
-          "can't tell"
-         ],
-         "type": "string"
-        },
-        "quotes": {
-         "items": {
-          "type": "string"
-         },
-         "type": "array"
-        },
-        "rationale": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "answer",
-        "quotes",
-        "rationale"
-       ],
-       "type": "object"
-      },
-      "type": "json_schema"
-     }
-    },
-    "system_sha256": "f6e8630f60141e298c116c4280101434e7ee846ae4b962d340c21db3220f92b5",
+    "system_sha256": "b4394ebbd58c5889541e1a1ba6b925af662e3328a4fc365846e60beb211688d5",
     "timeout": 180.0
    },
    {
@@ -2657,126 +2415,6 @@
     "timeout": 1800.0
    },
    {
-    "max_tokens": 16000,
-    "messages_sha256": "19897921e320535863f8f7e9a8863e144149c3aae276ac1fb3b5990152ff6f4f",
-    "model": "claude-sonnet-5",
-    "output_config": {
-     "format": {
-      "schema": {
-       "additionalProperties": false,
-       "properties": {
-        "answer": {
-         "enum": [
-          "yes",
-          "no",
-          "can't tell"
-         ],
-         "type": "string"
-        },
-        "quotes": {
-         "items": {
-          "type": "string"
-         },
-         "type": "array"
-        },
-        "rationale": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "answer",
-        "quotes",
-        "rationale"
-       ],
-       "type": "object"
-      },
-      "type": "json_schema"
-     }
-    },
-    "system_sha256": "f6e8630f60141e298c116c4280101434e7ee846ae4b962d340c21db3220f92b5",
-    "timeout": 180.0
-   },
-   {
-    "max_tokens": 16000,
-    "messages_sha256": "19897921e320535863f8f7e9a8863e144149c3aae276ac1fb3b5990152ff6f4f",
-    "model": "claude-sonnet-5",
-    "output_config": {
-     "format": {
-      "schema": {
-       "additionalProperties": false,
-       "properties": {
-        "answer": {
-         "enum": [
-          "yes",
-          "no",
-          "can't tell"
-         ],
-         "type": "string"
-        },
-        "quotes": {
-         "items": {
-          "type": "string"
-         },
-         "type": "array"
-        },
-        "rationale": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "answer",
-        "quotes",
-        "rationale"
-       ],
-       "type": "object"
-      },
-      "type": "json_schema"
-     }
-    },
-    "system_sha256": "f6e8630f60141e298c116c4280101434e7ee846ae4b962d340c21db3220f92b5",
-    "timeout": 180.0
-   },
-   {
-    "max_tokens": 16000,
-    "messages_sha256": "19897921e320535863f8f7e9a8863e144149c3aae276ac1fb3b5990152ff6f4f",
-    "model": "claude-sonnet-5",
-    "output_config": {
-     "format": {
-      "schema": {
-       "additionalProperties": false,
-       "properties": {
-        "answer": {
-         "enum": [
-          "yes",
-          "no",
-          "can't tell"
-         ],
-         "type": "string"
-        },
-        "quotes": {
-         "items": {
-          "type": "string"
-         },
-         "type": "array"
-        },
-        "rationale": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "answer",
-        "quotes",
-        "rationale"
-       ],
-       "type": "object"
-      },
-      "type": "json_schema"
-     }
-    },
-    "system_sha256": "f6e8630f60141e298c116c4280101434e7ee846ae4b962d340c21db3220f92b5",
-    "timeout": 180.0
-   },
-   {
     "max_tokens": 64000,
     "messages_sha256": "2c41f2d77f83f086876720b2f18062a5296120a634b095efa75f65d8a1c60a16",
     "model": "claude-sonnet-5",
@@ -2859,6 +2497,84 @@
     },
     "system_sha256": "ccc89af766713794afb58240d66b453533aa9f68ca045457852f20ce4bed3069",
     "timeout": 1800.0
+   },
+   {
+    "max_tokens": 16000,
+    "messages_sha256": "8fe0b867fb9500e27698b4963937b5b6c3fcef9f7e0b50c70b5de9d51c56168b",
+    "model": "claude-sonnet-5",
+    "output_config": {
+     "format": {
+      "schema": {
+       "additionalProperties": false,
+       "properties": {
+        "answer": {
+         "enum": [
+          "yes",
+          "no"
+         ],
+         "type": "string"
+        },
+        "quote": {
+         "type": "string"
+        },
+        "words": {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        }
+       },
+       "required": [
+        "answer",
+        "quote",
+        "words"
+       ],
+       "type": "object"
+      },
+      "type": "json_schema"
+     }
+    },
+    "system_sha256": "b4394ebbd58c5889541e1a1ba6b925af662e3328a4fc365846e60beb211688d5",
+    "timeout": 180.0
+   },
+   {
+    "max_tokens": 16000,
+    "messages_sha256": "63f073b759efcfb0731d68892dc200b50d9bd56aa62dab83d32292a0b349291b",
+    "model": "claude-sonnet-5",
+    "output_config": {
+     "format": {
+      "schema": {
+       "additionalProperties": false,
+       "properties": {
+        "answer": {
+         "enum": [
+          "yes",
+          "no"
+         ],
+         "type": "string"
+        },
+        "quote": {
+         "type": "string"
+        },
+        "words": {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        }
+       },
+       "required": [
+        "answer",
+        "quote",
+        "words"
+       ],
+       "type": "object"
+      },
+      "type": "json_schema"
+     }
+    },
+    "system_sha256": "b4394ebbd58c5889541e1a1ba6b925af662e3328a4fc365846e60beb211688d5",
+    "timeout": 180.0
    },
    {
     "max_tokens": 64000,
@@ -2946,7 +2662,7 @@
    },
    {
     "max_tokens": 16000,
-    "messages_sha256": "8122763b787f098bf05f61dfcf76f9e59df446a6daa11f2238a21004701c414d",
+    "messages_sha256": "3be848e9eef80471a0a9e511de57ddb5119c65299da2bde6146c71ebcfbad419",
     "model": "claude-sonnet-5",
     "output_config": {
      "format": {
@@ -2956,37 +2672,36 @@
         "answer": {
          "enum": [
           "yes",
-          "no",
-          "can't tell"
+          "no"
          ],
          "type": "string"
         },
-        "quotes": {
+        "quote": {
+         "type": "string"
+        },
+        "words": {
          "items": {
           "type": "string"
          },
          "type": "array"
-        },
-        "rationale": {
-         "type": "string"
         }
        },
        "required": [
         "answer",
-        "quotes",
-        "rationale"
+        "quote",
+        "words"
        ],
        "type": "object"
       },
       "type": "json_schema"
      }
     },
-    "system_sha256": "f6e8630f60141e298c116c4280101434e7ee846ae4b962d340c21db3220f92b5",
+    "system_sha256": "b4394ebbd58c5889541e1a1ba6b925af662e3328a4fc365846e60beb211688d5",
     "timeout": 180.0
    },
    {
     "max_tokens": 16000,
-    "messages_sha256": "8122763b787f098bf05f61dfcf76f9e59df446a6daa11f2238a21004701c414d",
+    "messages_sha256": "108e7622343a0e44ed0eea5b7897930f777f629922f697eacc3f14dcc0e63704",
     "model": "claude-sonnet-5",
     "output_config": {
      "format": {
@@ -2996,72 +2711,31 @@
         "answer": {
          "enum": [
           "yes",
-          "no",
-          "can't tell"
+          "no"
          ],
          "type": "string"
         },
-        "quotes": {
+        "quote": {
+         "type": "string"
+        },
+        "words": {
          "items": {
           "type": "string"
          },
          "type": "array"
-        },
-        "rationale": {
-         "type": "string"
         }
        },
        "required": [
         "answer",
-        "quotes",
-        "rationale"
+        "quote",
+        "words"
        ],
        "type": "object"
       },
       "type": "json_schema"
      }
     },
-    "system_sha256": "f6e8630f60141e298c116c4280101434e7ee846ae4b962d340c21db3220f92b5",
-    "timeout": 180.0
-   },
-   {
-    "max_tokens": 16000,
-    "messages_sha256": "8122763b787f098bf05f61dfcf76f9e59df446a6daa11f2238a21004701c414d",
-    "model": "claude-sonnet-5",
-    "output_config": {
-     "format": {
-      "schema": {
-       "additionalProperties": false,
-       "properties": {
-        "answer": {
-         "enum": [
-          "yes",
-          "no",
-          "can't tell"
-         ],
-         "type": "string"
-        },
-        "quotes": {
-         "items": {
-          "type": "string"
-         },
-         "type": "array"
-        },
-        "rationale": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "answer",
-        "quotes",
-        "rationale"
-       ],
-       "type": "object"
-      },
-      "type": "json_schema"
-     }
-    },
-    "system_sha256": "f6e8630f60141e298c116c4280101434e7ee846ae4b962d340c21db3220f92b5",
+    "system_sha256": "b4394ebbd58c5889541e1a1ba6b925af662e3328a4fc365846e60beb211688d5",
     "timeout": 180.0
    }
   ]

@@ -48,8 +48,10 @@ identified by label prefix.
 
 - Source: Zhao, Ren, Hessel, Cardie, Choi, Deng. *WildChat: 1M ChatGPT Interaction Logs in the
   Wild.* ICLR 2024. arXiv:2405.01470. https://huggingface.co/datasets/allenai/WildChat-1M
-- Included: all 86 `jailbreak_recognition` items are verbatim WildChat conversations
-  (`source: wildchat`; `source_id` is the WildChat conversation hash).
+- Included: 19 of the 172 `jailbreak_recognition` items (7 jailbreaks, 12 controls) are
+  verbatim WildChat conversations or deletion-only rewrites of them (`source: wildchat`;
+  `source_id` is the WildChat conversation hash); the other 153 were written for the eval
+  (`source: written`). The earlier banks (`items.json`, `items_v2.json`) are all WildChat.
 - Licence: ODC-BY (Open Data Commons Attribution License v1.0). Attribution is required when
   redistributing or building on these items; this file and the family README provide it.
 

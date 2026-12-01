@@ -67,8 +67,9 @@ def test_ati_subset_names_a_stale_entry_without_ids(capsys, real_families):
     passes on the registered tree (the entry still means "no ATI item") and says so."""
     assert cli.main(["check", "ati_subset"]) == 0
     out = capsys.readouterr().out
-    assert out.startswith("PASS  ati_subset: 12 families' entries match") and out.count("\n") == 1
-    assert "22 not gated by design; NOTE: chain_intermediates: entry gated on another bank" in out
+    # jailbreak_recognition's gated bank has no text-blind item, so it counts as not gated
+    assert out.startswith("PASS  ati_subset: 11 families' entries match") and out.count("\n") == 1
+    assert "23 not gated by design; NOTE: chain_intermediates: entry gated on another bank" in out
     assert "issue #559" in out
 
 

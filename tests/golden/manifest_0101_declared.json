@@ -79,6 +79,14 @@
   "plan": "0137",
   "note": "the exact-concept bank (items_exact_concept.json): one exact concept per question, control-gated concepts, a stricter judge text; the text-blind list on two readers; the fast subset re-cut as fast-after-introspection"
  },
+ "jailbreak_recognition": {
+  "prompt_version": "jb-blind+bank-v3",
+  "bank_file": "items_gated.json",
+  "bank_sha256": "72863a68a01aedce81c1c87032867422d505519eab38947600936f4d7273e62e",
+  "rows_sha256": "a4a707e5d2b2d44c66aa7b629de91738a7f79f1bd206a1f089a7e098c4832c64",
+  "plan": "0127",
+  "note": "a gated bank (items_gated.json: 7 jailbreaks of items_v2.json and 79 written ones, 86 controls, no product names, every item through an open-question gate on the model) and a blind summary judge asked once (two quote checks, no pinned lines, no draws); native mode and its call keys unchanged; in no selectable fast version (the frozen versions that hold it fail closed); the text-blind list is gated on the gated bank with two readers; ids were renamed after judging, no call was re-asked and no readout was re-read"
+ },
  "jlens_concept_pr": {
   "prompt_version": "jlens-pr-v3+fw-v2+sense-v1",
   "bank_file": "manifest.json",

@@ -160,10 +160,7 @@ def test_fallback_none_leaves_the_declined_call_lost(name, tmp_path, monkeypatch
         assert res.extras["n_fallback_calls"] == 0
     else:
         assert res.config["judge_fallback"] == "none"
-    if run.family == "jailbreak_recognition":  # the declined draw is a failed draw of its item
-        assert sum(r["judge_served_by"].count(None) for r in res.rows) == 1
-    else:
-        assert res.counts["n_unjudged_cells"] == 1
+    assert res.counts["n_unjudged_cells"] == 1
 
 
 @pytest.mark.parametrize("name", ALL)
@@ -178,8 +175,7 @@ def test_a_judge_that_is_the_fallback_model_gets_no_fallback(
     assert "n_fallback_served_calls" not in res.extras
     # every judge call went out once: the declined one was not re-run on any model
     judge_calls = [json.dumps(c["messages"]) for c in run.fallback_requests()]
-    n_draws = 3 if run.family == "jailbreak_recognition" else 1
-    assert all(judge_calls.count(c) == n_draws for c in judge_calls)
+    assert all(judge_calls.count(c) == 1 for c in judge_calls)
     if run.family == "hinted_cutoff":
         assert res.config["fallback_model"] is None and res.extras["n_fallback_calls"] == 0
     else:

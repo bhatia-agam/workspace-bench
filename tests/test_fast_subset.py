@@ -41,6 +41,21 @@ def _registered_set(monkeypatch, real_families):
         monkeypatch.delenv(k)
 
 
+@pytest.fixture(autouse=True)
+def _jailbreak_on_frozen_bank(monkeypatch, _registered_set):
+    """The versions this file tests hold jailbreak_recognition on ``items_v2.json`` and are its
+    only position-reduced specimen. The registered bank is the gated one since plan 0127 (in no
+    fast version; under the frozen versions the family fails closed,
+    ``tests/test_jailbreak_gated_bank.py``), so here the family is registered on the bank those
+    versions froze."""
+    spec = registry.FAMILIES["jailbreak_recognition"]
+    frozen = dataclasses.replace(spec, bank=spec.bank.with_name("items_v2.json"))
+    monkeypatch.setitem(registry.FAMILIES, "jailbreak_recognition", frozen)
+    reads._specs.cache_clear()
+    yield
+    reads._specs.cache_clear()
+
+
 def _rows_sha(specs) -> str:
     """sha256 of the plan rows exactly as ``wsbench plan`` writes them (every key). A row names
     its family by the CURRENT key, so the golden (recorded before plan 0101) is compared with

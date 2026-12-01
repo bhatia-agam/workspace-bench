@@ -80,7 +80,7 @@ def test_plans_match_the_bank_specs():
     assert jb.layers == readplan.GRID
     implicit = next(s for s in readplan.plan("basic_readout_st") if s.render == "chat_prefill")
     assert implicit.prefill == readplan.ANSWER_STEM
-    assert span[0] == 3 and span[-1] == 745 and len(span) == 743  # every token of the last turn
+    assert span[0] == 110 and span[-1] == 137 and len(span) == 28  # every token of the last turn
 
 
 def test_resolve_each_rule():
