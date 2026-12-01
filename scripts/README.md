@@ -92,6 +92,7 @@ that starts a remote job says "on Modal".
 | `build_model_multihop_bank.py` | Builds the `model_multihop` bank from the source project's frozen set. |
 | `model_multihop_replay.py` | Validation of `model_multihop`: replays the source's frozen summaries and judge answers. |
 | `dmo_control_plan.py` | Writes the control-arm plan rows of `model_specific_directed_modulation`. |
+| `build_msdm_five_options.py` | Builds `items_five_options.json` of `model_specific_directed_modulation`: the first bank with every item brought to five options. |
 | `wrong_intermediate_mc_options.py` | Builds `items_v2.json` of `wrong_intermediate`: frozen options and name forms. |
 | `qwen_sample_modal.py` | The one shared sampler of the reference model for item gates, on Modal. |
 
