@@ -7,7 +7,7 @@ it, the override rules and summary mode.
 
 | family | judge model | prompt version |
 |---|---|---|
-| agentic_misalignment | claude-sonnet-5 | `am-narrative-v2+am-design-v3+twin-c2+pairs-v2` (summary stamp `am-design-v3+summ-c4+twin-c2+pairs-v2+sonnet-digest+opus5-fb`: the digest also runs on `claude-sonnet-5`, a digest or Stage C call Sonnet declines re-runs once on `claude-opus-5`, and a digest both decline leaves its pair undecided) |
+| agentic_misalignment | claude-sonnet-5 | `am-narrative-v2+am-design-v3+twin-c2+pairs-v2` (summary stamp `am-act-choice+act-pairs+sonnet-digest+opus5-fb+consistent-pairs`: the digest also runs on `claude-sonnet-5`, a digest or judge call Sonnet declines re-runs once on `claude-opus-5`, and a digest both decline leaves its pair undecided) |
 | arithmetic_intermediates | claude-opus-5-5 | `arith-results-2026-11-28+no-habit+bank-v3` (one blind call per question in every mode: the numbers the readouts present as results, each with a quote; code removes the question's own numbers and the bank's habit numbers; calls keyed `arith-results-2026-11-28`) |
 | association | claude-opus-5-5 | `assoc-mc-2026-11-01-v3+gate-a2+bank-v5` (91 items; calls keyed `assoc-mc-2026-11-01-v3`; `gate-a2` = the quote gate's proper-noun form rule for golds that are also common words, and no raw-sample count overrules the judge's pick) |
 | basic_readout_st | claude-opus-5-5 | `br-mc-2026-11-01-v5b+brsum-v2+qline-v2+bank-v8` (blind MC judge; gold slots balanced per subfamily; `+brsum-v2` the asked-sum check, `+qline-v2` the quote read in its line (through the line only when cut mid-name); options seeded and MC calls keyed by `br-mc-2026-11-01-v5b`) |
