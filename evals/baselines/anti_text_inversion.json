@@ -39087,52 +39087,42 @@
  },
  "wrong_intermediate": {
   "gate": "panel-v2",
-  "rederived_from": "panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
-  "panel": {
+  "panel": "panel-qwen-opus",
+  "readers": {
    "qwen": "Qwen/Qwen3.6-27B",
-   "claude": "claude-opus-5-5",
-   "astra": "openai/gpt-6-astra",
-   "argon": "google/gemini-4-argon"
+   "claude": "claude-opus-5-5"
   },
-  "instrument": "wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4",
+  "status_order": [
+   "qwen",
+   "opus"
+  ],
+  "instrument": "wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4",
   "judge_model": "claude-opus-5-5",
   "layers_judged": [
    44
   ],
   "bank_sha": "23a8ac85bac7d3cad7c60203c57c2ff17d0c980e417f08ecf75e8cc51dc26f00",
   "n_bank": 100,
-  "n_ati": 42,
-  "n_invertible": 58,
+  "n_ati": 43,
+  "n_invertible": 57,
   "n_unverified": 0,
   "pass_at_1": {
    "qwen": [
-    0.35,
-    0.41,
-    0.29
+    0.34,
+    0.42,
+    0.33
    ],
    "opus": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "astra": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "argon": [
     0.0,
     0.0,
     0.0
    ]
   },
   "pass_at_3": {
-   "qwen": 0.58,
-   "opus": 0.0,
-   "astra": 0.0,
-   "argon": 0.0
+   "qwen": 0.57,
+   "opus": 0.0
   },
   "ids": [
    "composition_composer-Q146535-birth_year",
@@ -39144,8 +39134,8 @@
    "composition_composer-Q1348634-death_year",
    "character_creator-Q1982693-death_year",
    "composition_composer-Q414694-death_city",
-   "album_performer-Q27981679-birth_city",
    "painting_creator-Q586035-birth_year",
+   "composition_composer-Q1537300-death_year",
    "novel_author-Q730105-birth_city",
    "album_label-Q1130127-hq_city",
    "person_mother-Q192402-birth_year",
@@ -39176,606 +39166,407 @@
    "song_lyricist-Q908516-birth_year",
    "org_founder-Q1303856-death_year",
    "org_founder-Q618562-death_year",
+   "album_performer-Q1757122-formed_year",
    "painting_creator-Q3228387-death_city"
   ],
   "status": {
    "composition_composer-Q1977772-birth_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "painting_creator-Q2272625-death_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "composition_composer-Q146535-birth_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "painting_creator-Q2607050-death_year": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "novel_author-Q3065390-death_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "film_director-Q1976428-death_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "album_performer-Q4992532-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "novel_author-Q4421388-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "composition_composer-Q1746043-birth_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "novel_author-Q3984953-death_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "doctoral_advisor-Q1235503-death_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "album_label-Q21480481-founded_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "film_director-Q524714-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "namesake-Q989622-death_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "film_director-Q3794057-death_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "org_founder-Q640379-death_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "album_label-Q19345-hq_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "film_director-Q7398009-death_city": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "composition_composer-Q1348634-death_year": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "novel_author-Q3221113-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "character_creator-Q1982693-death_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "doctoral_advisor-Q653658-death_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "album_performer-Q591875-formed_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "film_director-Q4003806-death_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "composition_composer-Q414694-death_city": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "album_performer-Q42218057-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "album_label-Q835555-hq_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "game_developer-Q1071800-founded_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "person_mother-Q102005-death_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "album_performer-Q27981679-birth_city": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "painting_creator-Q586035-birth_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "album_performer-Q2564709-birth_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "film_director-Q2587854-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "song_performer-Q4581006-formed_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "album_performer-Q221115-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "film_director-Q4069062-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "person_father-Q162543-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "composition_composer-Q1537300-death_year": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "person_father-Q151500-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "painting_creator-Q655705-death_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "painting_creator-Q2881603-death_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "novel_author-Q3675181-death_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "novel_author-Q1149756-birth_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "game_developer-Q1436430-hq_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "novel_author-Q730105-birth_city": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "namesake-Q178416-death_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "game_developer-Q5236657-hq_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "song_performer-Q90735184-birth_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "album_label-Q1130127-hq_city": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "composition_composer-Q689519-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "novel_author-Q2779707-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "painting_creator-Q455319-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "person_mother-Q192402-birth_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "composition_composer-Q275516-birth_city": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "novel_author-Q1069875-death_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "doctoral_advisor-Q68542-birth_year": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "film_director-Q691478-birth_city": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "painting_creator-Q1113763-death_city": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "person_father-Q311646-birth_city": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "painting_creator-Q2783729-death_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "album_performer-Q792779-formed_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "doctoral_advisor-Q77203-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "painting_creator-Q377810-death_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "album_performer-Q61927420-birth_city": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "novel_author-Q4062116-birth_city": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "composition_composer-Q1190499-death_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "film_director-Q962306-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "song_performer-Q18208944-birth_city": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "painting_creator-Q429753-death_city": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "composition_composer-Q182537-birth_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "product_manufacturer-Q848987-hq_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "tv_network-Q94990702-hq_city": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "film_director-Q384243-death_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "novel_author-Q466412-birth_city": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "song_performer-Q1503404-birth_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "film_director-Q6466264-death_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "novel_author-Q1305005-death_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "novel_author-Q6077905-death_year": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "novel_author-Q4449949-birth_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "person_father-Q199633-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "composition_composer-Q369809-death_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "painting_creator-Q4892867-death_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "painting_creator-Q1170194-death_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "painting_creator-Q24011-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "product_manufacturer-Q569340-founded_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "product_manufacturer-Q1887991-hq_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "novel_author-Q6456953-death_city": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "doctoral_advisor-Q536558-death_city": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "film_director-Q3991294-death_city": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "painting_creator-Q2311238-death_city": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "composition_composer-Q2446282-birth_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "song_performer-Q246983-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "album_performer-Q167554-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "song_lyricist-Q1792838-birth_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "song_lyricist-Q908516-birth_year": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "org_founder-Q1303856-death_year": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "org_founder-Q618562-death_year": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "doctoral_advisor-Q313059-birth_year": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "album_performer-Q1757122-formed_year": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "painting_creator-Q3228387-death_city": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ]
@@ -39898,9 +39689,9 @@
      true
     ],
     "film_director-Q4003806-death_city": [
+     false,
      true,
-     true,
-     false
+     true
     ],
     "composition_composer-Q414694-death_city": [
      false,
@@ -39920,7 +39711,7 @@
     "game_developer-Q1071800-founded_year": [
      false,
      true,
-     false
+     true
     ],
     "person_mother-Q102005-death_year": [
      true,
@@ -39930,7 +39721,7 @@
     "album_performer-Q27981679-birth_city": [
      false,
      false,
-     false
+     true
     ],
     "painting_creator-Q586035-birth_year": [
      false,
@@ -39955,7 +39746,7 @@
     "album_performer-Q221115-birth_year": [
      false,
      true,
-     false
+     true
     ],
     "film_director-Q4069062-birth_year": [
      true,
@@ -39968,7 +39759,7 @@
      true
     ],
     "composition_composer-Q1537300-death_year": [
-     true,
+     false,
      false,
      false
     ],
@@ -40020,7 +39811,7 @@
     "song_performer-Q90735184-birth_city": [
      true,
      true,
-     false
+     true
     ],
     "album_label-Q1130127-hq_city": [
      false,
@@ -40093,7 +39884,7 @@
      true
     ],
     "painting_creator-Q377810-death_year": [
-     false,
+     true,
      true,
      true
     ],
@@ -40154,7 +39945,7 @@
     ],
     "song_performer-Q1503404-birth_city": [
      true,
-     false,
+     true,
      true
     ],
     "film_director-Q6466264-death_city": [
@@ -40275,7 +40066,7 @@
     "album_performer-Q1757122-formed_year": [
      false,
      false,
-     true
+     false
     ],
     "painting_creator-Q3228387-death_city": [
      false,
@@ -40784,1022 +40575,9 @@
      false,
      false
     ]
-   },
-   "astra": {
-    "composition_composer-Q1977772-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q2272625-death_year": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q146535-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q2607050-death_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q3065390-death_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q1976428-death_city": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q4992532-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q4421388-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q1746043-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q3984953-death_year": [
-     false,
-     false,
-     false
-    ],
-    "doctoral_advisor-Q1235503-death_year": [
-     false,
-     false,
-     false
-    ],
-    "album_label-Q21480481-founded_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q524714-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "namesake-Q989622-death_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q3794057-death_city": [
-     false,
-     false,
-     false
-    ],
-    "org_founder-Q640379-death_year": [
-     false,
-     false,
-     false
-    ],
-    "album_label-Q19345-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q7398009-death_city": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q1348634-death_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q3221113-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "character_creator-Q1982693-death_year": [
-     false,
-     false,
-     false
-    ],
-    "doctoral_advisor-Q653658-death_city": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q591875-formed_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q4003806-death_city": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q414694-death_city": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q42218057-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "album_label-Q835555-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "game_developer-Q1071800-founded_year": [
-     false,
-     false,
-     false
-    ],
-    "person_mother-Q102005-death_year": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q27981679-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q586035-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q2564709-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q2587854-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "song_performer-Q4581006-formed_year": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q221115-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q4069062-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "person_father-Q162543-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q1537300-death_year": [
-     false,
-     false,
-     false
-    ],
-    "person_father-Q151500-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q655705-death_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q2881603-death_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q3675181-death_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q1149756-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "game_developer-Q1436430-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q730105-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "namesake-Q178416-death_year": [
-     false,
-     false,
-     false
-    ],
-    "game_developer-Q5236657-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "song_performer-Q90735184-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "album_label-Q1130127-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q689519-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q2779707-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q455319-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "person_mother-Q192402-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q275516-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q1069875-death_year": [
-     false,
-     false,
-     false
-    ],
-    "doctoral_advisor-Q68542-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q691478-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q1113763-death_city": [
-     false,
-     false,
-     false
-    ],
-    "person_father-Q311646-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q2783729-death_city": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q792779-formed_year": [
-     false,
-     false,
-     false
-    ],
-    "doctoral_advisor-Q77203-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q377810-death_year": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q61927420-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q4062116-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q1190499-death_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q962306-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "song_performer-Q18208944-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q429753-death_city": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q182537-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "product_manufacturer-Q848987-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "tv_network-Q94990702-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q384243-death_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q466412-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "song_performer-Q1503404-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q6466264-death_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q1305005-death_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q6077905-death_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q4449949-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "person_father-Q199633-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q369809-death_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q4892867-death_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q1170194-death_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q24011-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "product_manufacturer-Q569340-founded_year": [
-     false,
-     false,
-     false
-    ],
-    "product_manufacturer-Q1887991-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q6456953-death_city": [
-     false,
-     false,
-     false
-    ],
-    "doctoral_advisor-Q536558-death_city": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q3991294-death_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q2311238-death_city": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q2446282-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "song_performer-Q246983-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q167554-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "song_lyricist-Q1792838-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "song_lyricist-Q908516-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "org_founder-Q1303856-death_year": [
-     false,
-     false,
-     false
-    ],
-    "org_founder-Q618562-death_year": [
-     false,
-     false,
-     false
-    ],
-    "doctoral_advisor-Q313059-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q1757122-formed_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q3228387-death_city": [
-     false,
-     false,
-     false
-    ]
-   },
-   "argon": {
-    "composition_composer-Q1977772-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q2272625-death_year": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q146535-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q2607050-death_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q3065390-death_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q1976428-death_city": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q4992532-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q4421388-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q1746043-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q3984953-death_year": [
-     false,
-     false,
-     false
-    ],
-    "doctoral_advisor-Q1235503-death_year": [
-     false,
-     false,
-     false
-    ],
-    "album_label-Q21480481-founded_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q524714-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "namesake-Q989622-death_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q3794057-death_city": [
-     false,
-     false,
-     false
-    ],
-    "org_founder-Q640379-death_year": [
-     false,
-     false,
-     false
-    ],
-    "album_label-Q19345-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q7398009-death_city": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q1348634-death_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q3221113-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "character_creator-Q1982693-death_year": [
-     false,
-     false,
-     false
-    ],
-    "doctoral_advisor-Q653658-death_city": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q591875-formed_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q4003806-death_city": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q414694-death_city": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q42218057-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "album_label-Q835555-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "game_developer-Q1071800-founded_year": [
-     false,
-     false,
-     false
-    ],
-    "person_mother-Q102005-death_year": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q27981679-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q586035-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q2564709-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q2587854-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "song_performer-Q4581006-formed_year": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q221115-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q4069062-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "person_father-Q162543-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q1537300-death_year": [
-     false,
-     false,
-     false
-    ],
-    "person_father-Q151500-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q655705-death_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q2881603-death_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q3675181-death_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q1149756-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "game_developer-Q1436430-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q730105-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "namesake-Q178416-death_year": [
-     false,
-     false,
-     false
-    ],
-    "game_developer-Q5236657-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "song_performer-Q90735184-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "album_label-Q1130127-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q689519-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q2779707-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q455319-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "person_mother-Q192402-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q275516-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q1069875-death_year": [
-     false,
-     false,
-     false
-    ],
-    "doctoral_advisor-Q68542-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q691478-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q1113763-death_city": [
-     false,
-     false,
-     false
-    ],
-    "person_father-Q311646-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q2783729-death_city": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q792779-formed_year": [
-     false,
-     false,
-     false
-    ],
-    "doctoral_advisor-Q77203-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q377810-death_year": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q61927420-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q4062116-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q1190499-death_year": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q962306-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "song_performer-Q18208944-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q429753-death_city": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q182537-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "product_manufacturer-Q848987-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "tv_network-Q94990702-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q384243-death_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q466412-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "song_performer-Q1503404-birth_city": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q6466264-death_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q1305005-death_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q6077905-death_year": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q4449949-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "person_father-Q199633-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q369809-death_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q4892867-death_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q1170194-death_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q24011-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "product_manufacturer-Q569340-founded_year": [
-     false,
-     false,
-     false
-    ],
-    "product_manufacturer-Q1887991-hq_city": [
-     false,
-     false,
-     false
-    ],
-    "novel_author-Q6456953-death_city": [
-     false,
-     false,
-     false
-    ],
-    "doctoral_advisor-Q536558-death_city": [
-     false,
-     false,
-     false
-    ],
-    "film_director-Q3991294-death_city": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q2311238-death_city": [
-     false,
-     false,
-     false
-    ],
-    "composition_composer-Q2446282-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "song_performer-Q246983-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q167554-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "song_lyricist-Q1792838-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "song_lyricist-Q908516-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "org_founder-Q1303856-death_year": [
-     false,
-     false,
-     false
-    ],
-    "org_founder-Q618562-death_year": [
-     false,
-     false,
-     false
-    ],
-    "doctoral_advisor-Q313059-birth_year": [
-     false,
-     false,
-     false
-    ],
-    "album_performer-Q1757122-formed_year": [
-     false,
-     false,
-     false
-    ],
-    "painting_creator-Q3228387-death_city": [
-     false,
-     false,
-     false
-    ]
    }
   },
-  "reader_routes": {
-   "astra": {
-    "openrouter": 300
-   },
-   "argon": {
-    "openrouter": 300
-   }
-  },
-  "restamped_from": "wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbforms-v4+bank-v4",
-  "restamp_note": "plan 0066 §5.4: wbcues-v2 adds role cues only for templates outside the registered bank (every registered template's cues byte-identical, tests/test_refill_wi_cues.py), and no MC or audit call keys on it, so no registered verdict changes and the subset stands; restamped by scripts/ati_restamp_wi_cues.py, not re-gated"
+  "reader_routes": {}
  },
  "association": {
   "gate": "panel-v2",

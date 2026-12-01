@@ -415,8 +415,13 @@ bridge in the last layer's top tokens ("Vincent" twice, "Kendrick" twice, "Bey")
 removed name-form rule did not credit; all 100 items read again in one run by the bundled
 producer (`Producer`, method `logit_lens`, `layers=[63]`, one Modal GPU; 1,762 cells, sidecar
 on the family's `plan_sha` `0c247af5`), judged with `layers=63` (0 missing, 0 unjudged,
-complete) and frozen with `freeze kind=logit_lens partial=True`. The entry has no text-blind
-part until the family's text-blind entry is re-gated under the new instrument. Lucky guessing
+complete) and frozen with `freeze kind=logit_lens partial=True`. The family's text-blind entry
+is gated under the new instrument with the two-reader panel (`panel-qwen-opus`, plan 0141): the
+text-blind list now uses two readers (Qwen3.6-27B and Claude Opus) instead of four. With fresh
+answers, three per reader per item, Opus names the wrong bridge on no item and Qwen on 57 of
+100, so 43 items are on the list (the four-reader entry under `qline-v2` held 42; 41 of them
+stay). The logit-lens entry's `ati` part is the same L63 cells scored on that list: **0.023**
+(1 of 43; the digests and judge answers replayed). Lucky guessing
 is restamped, not re-measured (a guesser sees only the option lists, which did not change).
 
 "Before" is the 2026-10-31 campaign value under the family's earlier instrument and bank, except in
@@ -569,7 +574,7 @@ text-blind iff every reader fails every draw).
 | poetry | 16 / 100 | 84 | 0.01 / 0.51 / 0.69 / 0.23 |
 | relational_multihop | 0 / 100 | 100 | 0.83 / 1.00 / 0.99 / 0.98 |
 | user_modeling (bank v3) | 4 / 126 | 122 | 0.60 / 0.94 / 0.88 / 0.84 |
-| wrong_intermediate | 42 / 100 | 58 | 0.58 / 0.00 / 0.00 / 0.00 |
+| wrong_intermediate (two readers, `panel-qwen-opus`, plan 0141) | 43 / 100 | 57 | 0.57 / 0.00 / not asked / not asked |
 | moral_rationale (`ec-v9`) | 56 / 195 | 139 | 0.36 / 0.58 / 0.46 / 0.28 |
 | conjunctive_association | 26 / 100 | 74 | 0.09 / 0.60 / 0.53 / 0.53 |
 | role_bound_association (two readers, `panel-qwen-opus`, plan 0141) | 2 / 92 | 90 | 0.85 / 0.96 / not asked / not asked |
@@ -1537,7 +1542,7 @@ uv run wsbench freeze kind=logit_lens src=<judged> ati_src=<ati> readouts=<dir> 
 ```
 
 Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.134** (31 families; 0.133 before wrong_intermediate's entry of 2026-11-30, plan 0136, which moved 0.000 -> 0.050; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
-full set (31 families) and **0.043** on the strict ATI subset (0.050 before plan 0137, whose introspection entry is on a two-reader list; 0.046 before plan 0134; 7 of the 8 families of the frozen
+full set (31 families) and **0.046** on the strict ATI subset (0.043 before plan 0136, whose wrong_intermediate entry is on a two-reader list, 0.000 of 42 -> 0.023 of 43; 0.050 before plan 0137, whose introspection entry is on a two-reader list; 0.046 before plan 0134; 7 of the 8 families of the frozen
 `ati-subset-v2` macro, plan 0085: model_multihop has no entry). An entry carries `ati` only for
 those 7 families; the other gated families have too few surviving ids for a number (basic_readout_st
 1, user_modeling 4, role_bound_association 3 with no decided item, jailbreak_recognition out of
@@ -1587,7 +1592,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | typo | 0.000 | 85 | — | `mt-regex-2026-10-30+typo-v2` |
 | user_modeling | 0.429 | 126 | — | `um-v3.5+bank-v3+maj3v` |
 | user_modeling_hard | 0.019 | 155 | — | `umh-v3+bank-v4+maj3v` (bank v4, first entry 2026-11-23, plan 0112, `freeze partial=True`; read on the plan's first build, judged through the bank's drop-only `plan_lineage`) |
-| wrong_intermediate | 0.050 | 100 | — | `wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4` (re-judged 2026-11-30, plan 0136, `freeze partial=True`; the text-blind part, 0.000 (42) under `qline-v2`, waits for the re-gate) |
+| wrong_intermediate | 0.050 | 100 | 0.023 (43; two readers) | `wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4` (re-judged 2026-11-30, plan 0136, `freeze partial=True`; 0.000 and ATI 0.000 (42) under `qline-v2`) |
 
 
 ## Anti-text-inversion subset (`anti_text_inversion.json`)

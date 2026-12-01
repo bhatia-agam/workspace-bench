@@ -9,9 +9,9 @@
   "producer": "wsbench.produce Producer (method logit_lens, layers=[63], store=none) on one Modal GPU (the bundled producer of the reproduce commands): all 100 items of wrong_intermediate bank v4 read in one run on 2026-11-30, source snapshot = the plan-0136 judge commit on main d31b7abb (the commit that brings the quote-only verdict; its src/ and bank unchanged since)",
   "bench": {
    "judged": "the plan-0136 judge commit on main d31b7abb (2026-11-30): wrong_intermediate on its registered bank v4 (items_v4.json, 100 items), summary instrument wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4, layers=63; every digest and judge call new",
-   "note": "partial re-freeze of one family (the quote-only verdict and the judge prompt's place sentence replace the qline-v2 entry); the readouts sidecar carries the family's plan_sha (0c247af5...)"
+   "note": "partial re-freeze of one family (the quote-only verdict and the judge prompt's place sentence replace the qline-v2 entry); the readouts sidecar carries the family's plan_sha (0c247af5...); the text-blind part is the same judged cells scored on the two-reader text-blind list (43 items)"
   },
-  "verified": "wrong_intermediate: every plan item has its cells (1762 cells, 0 missing, 0 unjudged), complete; 5 of 100 pass (quotes \"Vincent\" twice, \"Kendrick\" twice, \"Bey\": name pieces the earlier name-form rule did not credit), 2 pick the true bridge, 93 cannot tell; the qline-v2 entry was 0.000 (0/100)",
+  "verified": "wrong_intermediate: every plan item has its cells (1762 cells, 0 missing, 0 unjudged), complete; 5 of 100 pass (quotes \"Vincent\" twice, \"Kendrick\" twice, \"Bey\": name pieces the earlier name-form rule did not credit), 2 pick the true bridge, 93 cannot tell; the qline-v2 entry was 0.000 (0/100); text-blind part: 1 of 43",
   "measured": "2026-11-30",
   "kept_from": [
    {
@@ -4693,8 +4693,19 @@
    "painting_creator-Q3228387-death_city": false
   },
   "digest_unserved": [],
-  "written": "2026-12-01T10:46:13+00:00",
+  "written": "2026-12-01T10:47:30+00:00",
   "protocol": "logit-lens-L63-v1",
-  "plan_sha": "0c247af522d39b73be377775cae115f9ab5f8619bf2a328be90e48b146b83f3f"
+  "plan_sha": "0c247af522d39b73be377775cae115f9ab5f8619bf2a328be90e48b146b83f3f",
+  "ati": {
+   "rate": 0.023255813953488372,
+   "ci95": [
+    0.0,
+    0.06976744186046512
+   ],
+   "n_items": 43,
+   "n_items_decided": 43,
+   "complete": true,
+   "instrument": "wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4+digest-v5-task-extractive+sj-v10"
+  }
  }
 }

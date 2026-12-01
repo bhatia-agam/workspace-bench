@@ -64,6 +64,11 @@ after judging (it had a version suffix); no call was re-asked and no readout was
 - Floors under the new instrument: prompt-only and logit lens L63 re-judged; lucky guessing
   restamped (a guesser sees only the option lists, which did not change).
 - Manifest ledger entry (`scripts/manifest_0101_declare.py wrong_intermediate --plan 0136`).
+- Text-blind list. Native mode uses the same prompt and the same verdict, so the entry was gated
+  again under the new instrument, with fresh answers. The text-blind list now uses two readers
+  (Qwen3.6-27B and Claude Opus) instead of four (plan 0141): three answers per reader per item.
+  Opus names the wrong bridge on no item, Qwen on 57 of 100; 43 items are on the list (42
+  before; 41 of them stay). The logit-lens L63 entry's text-blind part is 1 of 43.
 
 ## 5. Done when
 

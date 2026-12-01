@@ -49013,6 +49013,11 @@
   }
  },
  "wrong_intermediate": {
+  "stale": {
+   "gated_under": "wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4",
+   "label_now": "wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4",
+   "why": "the judge keeps one code check (the quote is found in a readout line) and its prompt gained one sentence about places inside a candidate's name, plan 0136; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
