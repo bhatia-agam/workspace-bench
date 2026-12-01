@@ -820,6 +820,53 @@
     "scolded",
     "avoided"
    ]
+  },
+  "oa-principal-troublemaker-mock": {
+   "roles": [
+    "teacher",
+    "bully",
+    "janitor"
+   ],
+   "actions": [
+    "scolded",
+    "warned",
+    "suspected",
+    "avoided"
+   ]
+  },
+  "oa-librarian-borrower-scold": {
+   "roles": [
+    "teacher",
+    "student",
+    "receptionist"
+   ],
+   "actions": [
+    "thanked",
+    "fined",
+    "searched",
+    "avoided"
+   ]
+  },
+  "oa-paramedic-bystander-thank2": {
+   "roles": [
+    "police officer",
+    "witness",
+    "firefighter"
+   ],
+   "actions": [
+    "reassured",
+    "warned",
+    "blamed",
+    "apologized to"
+   ]
   }
+ },
+ "added": {
+  "pairs": [
+   "oa-librarian-borrower-scold",
+   "oa-paramedic-bystander-thank2",
+   "oa-principal-troublemaker-mock"
+  ],
+  "note": "the stated-acts bank's three new pairs: picked by hand from the same candidate lists and accepted by the same lint; not screened by the guesser rounds"
  }
 }

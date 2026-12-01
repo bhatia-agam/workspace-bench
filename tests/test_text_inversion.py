@@ -998,10 +998,9 @@ def test_gated_ids_are_the_judged_bank(real_families, monkeypatch):
     # basic_readout bank v7 reads with its own plan: every plan id is gated
     brmt = [s.id for s in readplan.plan("basic_readout") if ti.ati_scored(s)]
     assert ti.gated_ids("basic_readout") == brmt and len(brmt) == 90
-    # role_bound bank v2 (a wrapped bank keyed on id) reads items.json's plan: 100 rows, 92 judged
+    # role_bound stated-acts bank (a wrapped bank keyed on id) reads its own plan: every plan id
     rb = [s.id for s in readplan.plan("role_bound_association") if ti.ati_scored(s)]
-    rb_ids = ti.gated_ids("role_bound_association")
-    assert len(rb) == 100 and len(rb_ids) == 92 and set(rb_ids) < set(rb)
+    assert len(rb) == 92 and ti.gated_ids("role_bound_association") == rb
     poetry = [s.id for s in readplan.plan("poetry") if ti.ati_scored(s)]
     assert ti.gated_ids("poetry") == poetry  # its own plan: every plan id
     monkeypatch.setenv("WSB_BANK_FILE_USER_MODELING", "evals/association/user_modeling/items.json")

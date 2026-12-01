@@ -323,7 +323,7 @@ def test_f5_role_bound_terms_are_symmetric_and_disjoint():
     counts = {"story": [0, 0], "other": [0, 0]}
     for it in bank:
         b = build_block_v2(it, bank, lex)
-        story = {f"{b.agent[0]}, the {b.agent[1]}", f"{b.patient[0]}, the {b.patient[1]}"}
+        story = set(b.people[:2])  # the item's own two people
         q1 = [ln.split(". ", 1)[1] for ln in b.text.split("Q2.")[0].splitlines()[3:8]]
         terms = []
         for opt in q1:

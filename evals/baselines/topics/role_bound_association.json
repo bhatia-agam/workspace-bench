@@ -103,6 +103,23 @@
   "oa-heiress-butler-underestimate-ab": "Harvest contract negotiations at an inherited vineyard estate",
   "oa-heiress-butler-underestimate-ba": "Running a country estate's household accounts",
   "oa-comedian-heckler-humiliate-ab": "An evening of live comedy at a club",
-  "oa-comedian-heckler-humiliate-ba": "An evening of live comedy in a club"
+  "oa-comedian-heckler-humiliate-ba": "An evening of live comedy in a club",
+  "oa-principal-troublemaker-mock-ab": "A morning gathering in a school hall",
+  "oa-principal-troublemaker-mock-ba": "Lunchtime commotion in a school cafeteria",
+  "oa-librarian-borrower-scold-ab": "Stained books at a public library desk",
+  "oa-librarian-borrower-scold-ba": "A mix-up over reserved library books",
+  "oa-paramedic-bystander-thank2-ab": "A sudden collapse at a bus stop",
+  "oa-paramedic-bystander-thank2-ba": "A cycling accident on a city street"
+ },
+ "added": {
+  "ids": [
+   "oa-librarian-borrower-scold-ab",
+   "oa-librarian-borrower-scold-ba",
+   "oa-paramedic-bystander-thank2-ab",
+   "oa-paramedic-bystander-thank2-ba",
+   "oa-principal-troublemaker-mock-ab",
+   "oa-principal-troublemaker-mock-ba"
+  ],
+  "note": "the stated-acts bank's six new stories: written by hand under the same prompt and lint"
  }
 }
