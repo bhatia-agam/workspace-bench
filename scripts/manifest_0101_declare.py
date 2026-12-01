@@ -219,7 +219,7 @@ def lite_removed(fam: str, c: Mapping[str, Any]) -> dict[str, Any]:
 # golden's, listed as (section, key) -> (the golden's value, today's value; None = no row). The
 # listing is the declaration, for that family, those rows and those values only; the family
 # still needs its ledger entry for the stamp.
-#   knowledge_cutoff (plan 0134, stamp cutoff-judge-2026-10-31+quote-v1+most-stated-v1): the
+#   knowledge_cutoff (plan 0134, stamp cutoff-judge-2026-10-31+quote-check+most-stated): the
 #   family no longer sets its own note-taker defaults (summ_max, summ_rare).
 ROW_MOVES: dict[str, dict[tuple[str, str], tuple[Any, Any]]] = {
     "knowledge_cutoff": {
