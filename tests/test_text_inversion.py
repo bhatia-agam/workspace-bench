@@ -901,20 +901,14 @@ def _not_in_scope(family: str, entry: dict, tmp_path) -> BaseException:
     return e.value
 
 
-def test_arith_ati_entry_has_no_survivors(real_families):
-    """Plan 0083: all 105 survivors were frac items (q cancels, so no reader ever names p/q);
-    with frac dropped the entry, re-derived from the kept items' stored verdicts, keeps none,
-    and the family is out of scope (skipped, not failed) under ``anti_text_inversion``."""
-    from wsbench.banks import load_bank
-
-    entry = json.loads(ti.FROZEN.read_text(encoding="utf-8"))["arithmetic_intermediates"]
-    _h, items = load_bank(registry.bank_path("arithmetic_intermediates"))
-    bank = {it["id"] for it in items}
-    assert entry["gate"] == ti.GATE_VERSION and entry["ids"] == [] and entry["n_ati"] == 0
-    assert set(entry["status"]) == bank and entry["n_bank"] == len(bank) == 480
-    assert entry["n_invertible"] + entry["n_unverified"] == 480
-    assert entry["instrument"] == ti.gate_instrument("arithmetic_intermediates")  # native gate
-    assert entry["bank_sha"] == ti.bank_fingerprint("arithmetic_intermediates")
+def test_arith_not_gated(real_families):
+    """Plan 0139: the prompt is the expression, so a reader of the text computes the
+    intermediate (bank v2: 0 of 480 survived the panel). The family is excluded through
+    NOT_GATED, its frozen entry is dropped, and it is skipped (not failed) under
+    ``anti_text_inversion``."""
+    assert "arithmetic_intermediates" in ti.NOT_GATED
+    assert "arithmetic_intermediates" not in ti.gated_families()
+    assert "arithmetic_intermediates" not in json.loads(ti.FROZEN.read_text(encoding="utf-8"))
     with pytest.raises(ti.NotInScope):
         ti.subset_entry("arithmetic_intermediates")
 
@@ -943,9 +937,7 @@ def test_arith_frozen_panel_readouts_load_under_guards(tmp_path, monkeypatch, re
 
     def fake(cs, **kw):
         calls.extend(cs)
-        return {
-            c.key: {"states_value": False, "values": [], "basis": "none", "quote": ""} for c in cs
-        }
+        return {c.key: {"results": []} for c in cs}
 
     monkeypatch.setattr(arith, "run_calls", fake)
     spec = registry.get("arithmetic_intermediates")

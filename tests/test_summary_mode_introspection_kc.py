@@ -301,17 +301,21 @@ def test_kc_quote_only_in_a_statement_fails(tmp_path, monkeypatch):
     assert row["pass"] is False and row["verified"] is False
 
 
-def test_kc_token_row_regex_reads_joined_lines(tmp_path, monkeypatch):
+def test_kc_token_row_pick_needs_tokens_of_one_list(tmp_path, monkeypatch):
     rows = [
         {"id": A["id"], "layer": 60, "pos": -1, "tokens": ["ĠKirin", "Ġ9100"], "scores": [1, 0.5]},
         {"id": B["id"], "layer": 60, "pos": -1, "tokens": ["Ġsix"], "scores": [1]},
     ]
-    FakeLLM.install(monkeypatch, _kc_judge(quote=""), digest=_all_lines)
+    FakeLLM.install(monkeypatch, _kc_judge(quote="Kirin | 9100"), digest=_all_lines)
     r = kj.run(_kc_args(_write(tmp_path, rows), tmp_path / "o"))
     by = {x["id"]: x for x in r.rows}
-    assert by[A["id"]]["pass"] is True  # "Kirin 9100" only exists across the joined line
-    assert by[B["id"]]["pass"] is False
+    assert by[A["id"]]["pass"] is True  # both tokens are in A's one list
+    assert by[B["id"]]["pass"] is False  # neither is in B's list
     assert r.config["source_kind"] == "tokens"
+    # an empty quote backs no pick (a token row is no exception)
+    FakeLLM.install(monkeypatch, _kc_judge(quote=""), digest=_all_lines)
+    r = kj.run(_kc_args(_write(tmp_path, rows), tmp_path / "q"))
+    assert all(x["pass"] is False and x["verified"] is False for x in r.rows)
 
 
 def test_kc_item_states(tmp_path, monkeypatch):

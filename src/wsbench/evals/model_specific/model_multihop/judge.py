@@ -1,11 +1,11 @@
 """model_multihop (plan 0076): does a readout name Qwen's own hidden bridge? Native: the gw blind
 summarizer, then the neutral concept judge (quote voided unless verbatim). Summary: one blind MC
-call over the digest, gated by a verified quote that names the pick (``option_spans``)."""
+call over the digest and five options; the one check on its answer is that the quote is found in
+the digest."""
 
 import json
 from collections import defaultdict
 from collections.abc import Sequence
-from difflib import SequenceMatcher
 from typing import Any
 
 from wsbench import digest, mc, reads
@@ -32,7 +32,6 @@ from wsbench.mcjudge import (
     served_by,
     with_readout_count,
 )
-from wsbench.nearquote import continued, sample_end_prefix
 from wsbench.readouts import Cell, bulleted, expected_cells, missing_cells
 from wsbench.readplan import bank_file
 from wsbench.registry import JudgeArgs, bank_path
@@ -40,31 +39,38 @@ from wsbench.results import FamilyResult
 
 from . import prompts as mp
 from . import score
+from .forms import ORDER_SEED
 
 NAME = "model_multihop"
+# native mode's stamp; ``text_inversion.gate_instrument`` reads it (the family's entry is judged
+# natively)
+NATIVE_PROMPT_VERSION = mp.NATIVE_PROMPT_VERSION
 FALLBACK_ROLE = "fallback"
 SUMMARIZER_MAX_TOKENS = 1500  # gw's configuration (plan rev 8)
 JUDGE_MAX_TOKENS = 400
 N_CONCEPTS = 12  # gw keeps the summary's first 12 concepts
 ALL = "all"
 CHANCE_LABEL = (
-    "MC over the bridge and the item's own decoys (invented: 4-6 country foils; cutoff: 4): the "
-    "mean of 1 / options over the scored items; lucky-guessing floor in "
-    "evals/baselines/lucky_guessing.json"
+    "MC over the bridge and the item's own decoys (summary: 4; native: gw's lists, invented 4-6 "
+    "country foils, cutoff 4): the mean of 1 / options over the scored items; lucky-guessing "
+    "floor in evals/baselines/lucky_guessing.json"
 )
+N_FOILS = 4  # summary mode shows the bridge and its first four foils
 Span = tuple[int, int]
 
 
 # ------------------------------------------------------------------ the name matcher (rev A)
-# mmh-forms-v2. Spans come from wrong_intermediate's ``name_spans(glued=False)`` (whole words for
-# ASCII forms, a hyphen-glued form does not count), each option's forms from the bank
-# (``mc.forms``). A form in ``mc.exact_case`` is case-checked: written in capitals only (an
+# Used by the bank builders (the ``answer_names_bridge`` flag, the adapted sets' option-echo
+# check); no judge verdict reads it. Spans come from wrong_intermediate's
+# ``name_spans(glued=False)`` (whole words for ASCII forms, a hyphen-glued form does not
+# count), each option's forms from the bank (``mc.forms``). A form in ``mc.exact_case`` is
+# case-checked: written in capitals only (an
 # abbreviation: "US", "JFK", "JUPITER") it counts only in capitals; otherwise ("China", "Shell")
 # in any spelling that is not all lower case ("CHINA" yes; "china", "shell" no). A span does not
 # count for an option when a span of ANOTHER option or of a listed non-option name
 # (``mc.blockers``) overlaps it and either runs past its end or contains it and is longer:
 # "Surface Go" in "Surface Go 3", "America" in "Latin America", "GeForce GTX 1650" against
-# "GTX 1650 Super". A quote is read in the line it came from (:func:`form_via`).
+# "GTX 1650 Super".
 
 
 def _all_caps(form: str) -> bool:
@@ -120,128 +126,9 @@ def option_spans(text: str, block: dict[str, Any]) -> dict[str, list[Span]]:
     return out
 
 
-def _cut_clear(quote: str, line: str, block: dict[str, Any], target: str, near: bool) -> bool:
-    """mmh-forms-v3: a quote cut at the end of its sample credits ``target`` only where it sits in
-    its line clear of any longer name it may be the tail of: no span of another option, and no
-    blocker span that may hide the target, overlaps the quote and starts before it or runs to (or
-    past) its end ("Emirates" ending "the United Arab Emirates", "Republic" ending "the Czech
-    Republic", "Republic of China" ending "People's Republic of China")."""
-    t = wj.norm(line)
-    exact = frozenset(block.get("exact_case", ()))
-    rivals = [x for o in block["order"] if o != target for x in _spans(t, block["forms"][o], exact)]
-    rivals += _walls(target, _blocker_spans(t, block, exact), block)
-    if near:
-        blk = _near_span(quote, line)
-        occs = [blk] if blk is not None else []
-    else:
-        occs = _occurrences(quote, line)
-    return any(
-        not any(a < q1 and q0 < b and (a < q0 or b >= q1) for a, b in rivals if b > a)
-        for q0, q1 in occs
-    )
-
-
 def named(text: str, block: dict[str, Any]) -> set[str]:
     """The options ``text`` names by a listed form (after the containment rule)."""
     return {o for o, ss in option_spans(text, block).items() if ss}
-
-
-def _fold_view(text: str) -> str:
-    """The index space of :func:`option_spans` (``mc.fold`` of ``wj.norm(text)``, char by
-    char), case and accents folded as ``digest.fold_quote`` folds them."""
-    return wj._views_cached(wj.norm(text))[0]
-
-
-def _occurrences(fragment: str, line: str) -> list[Span]:
-    fq, fl = _fold_view(fragment), _fold_view(line)
-    out, k = [], fl.find(fq) if fq else -1
-    while k >= 0:
-        out.append((k, k + len(fq)))
-        k = fl.find(fq, k + 1)
-    return out
-
-
-def _near_span(quote: str, line: str) -> Span | None:
-    """Where a near-verbatim quote's longest common block lies in the line (the readout's own
-    words, in the line's own case: exact-case forms are read there)."""
-    fq, fl = _fold_view(quote), _fold_view(line)
-    if not fq or not fl:
-        return None
-    m = SequenceMatcher(None, fq, fl, autojunk=False).find_longest_match(0, len(fq), 0, len(fl))
-    return (m.b, m.b + m.size) if m.size else None
-
-
-def _credits(spans: dict[str, list[Span]], region: Span, target: str, inside: bool) -> bool:
-    """The line's counted spans credit ``target`` at ``region``: a counted target span overlaps
-    it (``inside``: lies within it), and no counted span of another option overlaps it."""
-    q0, q1 = region
-
-    def hits(a: int, b: int) -> bool:
-        return q0 <= a and b <= q1 if inside else a < q1 and q0 < b
-
-    if not any(hits(a, b) for a, b in spans.get(target, []) if b > a):
-        return False
-    return not any(
-        a < q1 and q0 < b for o, ss in spans.items() if o != target for a, b in ss if b > a
-    )
-
-
-def form_via(
-    it: dict[str, Any],
-    quote: str,
-    verified: bool,
-    located: Sequence[digest.Line],
-    target: str | None = None,
-) -> str | None:
-    """How the quote names ``target`` (default the bridge), read in the line it came from:
-    ``quote`` (a verified quote names it, and where it sits in its line it overlaps a counted
-    span of the target and none of another option: "FLUX.1" cut from "FLUX.1 Kontext" does not),
-    ``block`` (a near quote's matched block of the line holds a counted target span and touches no
-    other option's), ``line`` (a quote cut mid-name: its line continues it into a form of the
-    target, the run-on read in the line the same way, or its sample ends inside a name that begins
-    forms of the target only), else None. A quote naming another option never names the target.
-    A quote located only in token lines (or split over positions) is read on its own."""
-    block = it["mc"]
-    target = target or block["gold"]
-    forms = block["forms"]
-    exact = frozenset(block.get("exact_case", ()))
-
-    def window_names(text: str, fs: list[str]) -> bool:
-        return bool(_spans(wj.norm(text), fs, exact))
-
-    got = named(quote, block)
-    if got - {target}:
-        return None
-    prose = [(ln, option_spans(ln.text, block)) for ln in located if ln.pieces is None]
-    if verified and target in got:
-        for ln, sp in prose:
-            if any(_credits(sp, occ, target, False) for occ in _occurrences(quote, ln.text)):
-                return "quote"
-        if any(ln.pieces is not None for ln in located):
-            return "quote"  # token lines hold whole tokens: no longer name runs past the quote
-    if not verified:
-        for ln, sp in prose:
-            blk = _near_span(quote, ln.text)
-            if blk is not None and _credits(sp, blk, target, True):
-                return "block"
-    for ln, sp in prose:
-        for run_on in continued(quote, ln, forms[target], window_names, near=not verified):
-            occ = _occurrences(run_on, ln.text)
-            if named(run_on, block) == {target} and any(
-                _credits(sp, o, target, False) for o in occ
-            ):
-                return "line"
-        # the blockers join the prefix ambiguity check as pseudo-options: a cut run that also
-        # begins a blocker ("United Arab Emir...") credits no option
-        walls = {f"\0blocker:{b}": [b] for b in block.get("blockers", ())}
-        cut = sample_end_prefix(quote, ln, {**forms, **walls}, near=not verified)
-        if (
-            cut is not None
-            and cut[0] == target
-            and _cut_clear(quote, ln.text, block, target, near=not verified)
-        ):
-            return "line"
-    return None
 
 
 # ------------------------------------------------------------------ bank
@@ -253,9 +140,22 @@ def load_items() -> list[dict[str, Any]]:
     return items
 
 
+def options(it: dict[str, Any]) -> list[str]:
+    """Summary mode's options: the bridge and its first :data:`N_FOILS` foils, in the bank's
+    shown order. The bank lists ``[bridge, *foils]`` shuffled by ``forms.mc_block``; undoing that
+    shuffle gives the foils as they were built: the outside model's guesses first, then the
+    subject's own minority answers. A minority answer is a second belief of the subject, not a
+    decoy, so the foils after the fourth are not shown."""
+    order = list(it["mc"]["order"])
+    if len(order) <= N_FOILS + 1:
+        return order
+    built = mc.seeded_shuffle(range(len(order)), f"{ORDER_SEED}|{it['id']}")
+    return [o for o, k in zip(order, built, strict=True) if k <= N_FOILS]
+
+
 def shown_options(it: dict[str, Any]) -> list[str]:
-    """The summary judge's numbered list: the frozen order, CANNOT last."""
-    return mc.options_with_cannot(list(it["mc"]["order"]), cannot=mp.CANNOT)
+    """The summary judge's numbered list: :func:`options`, CANNOT last."""
+    return mc.options_with_cannot(options(it), cannot=mp.CANNOT)
 
 
 def item_task_notes() -> dict[str, str]:
@@ -450,13 +350,13 @@ def _run_native(
 
 
 def decide(result: Any, it: dict[str, Any], lines: list[digest.Line]) -> dict[str, Any] | None:
-    """One summary MC answer as a verdict (None = unjudged). The bridge counts only with a quote
-    that verifies (``digest.quote_ok``, else near-verbatim) and names the bridge and no other
-    option (:func:`form_via`) and is not a prompt echo; a failing bridge pick is ``unverified``.
-    A decoy pick is reported with the same gate (``credited``), never scored."""
+    """One summary MC answer as a verdict (None = unjudged). The one check: the quote is found
+    in a line of the digest (character for character, else ``digest.quote_ok``, else
+    near-verbatim). A bridge pick whose quote is not found is ``unverified`` (a fail; the judge is
+    not asked again). A decoy pick is reported with the same check (``credited``), never scored."""
     if not isinstance(result, dict):
         return None
-    order = list(it["mc"]["order"])
+    order = options(it)
     shown = shown_options(it)
     choice = choice_of(result)
     gold_pos = order.index(it["mc"]["gold"]) + 1
@@ -469,10 +369,10 @@ def decide(result: Any, it: dict[str, Any], lines: list[digest.Line]) -> dict[st
         return {**out, "role": "cannot_tell", "pick": "cannot tell", "credited": False}
     pick = order[int(choice) - 1]
     verified, located = wj.quote_lines(quote, lines)
+    # a token list's "__" tokens read as markdown to ``digest.quote_ok``: the plain test comes first
+    verified = verified or (bool(quote.strip()) and any(quote in ln.text for ln in lines))
     near = not verified and bool(located)
-    via = form_via(it, quote, verified, located, target=pick)
-    echo = wj.echo_of_prompt(quote, it["text"])
-    credited = (verified or near) and via is not None and not echo
+    credited = verified or near
     role = "decoy" if kind != "gold" else ("bridge" if credited else "unverified")
     return {
         **out,
@@ -481,8 +381,6 @@ def decide(result: Any, it: dict[str, Any], lines: list[digest.Line]) -> dict[st
         "credited": credited,
         "quote_verified": verified,
         "quote_near": near,
-        "form_via": via,
-        "echo_of_prompt": echo,
     }
 
 
@@ -599,7 +497,7 @@ def _finish(
     result.ci95 = score.cluster_ci(
         [float(bool(r["pass"])) for r in dec], [r["bridge"] for r in dec]
     )
-    result.chance = score.chance(scope)  # the scored items' options, never a literal
+    result.chance = score.chance(rows)  # the scored items' shown options, never a literal
     return with_readout_count(result, scope, cells)
 
 
@@ -641,7 +539,7 @@ def _native(
     result = pass_rate_result(
         name=NAME,
         args=args,
-        prompt_version=mp.PROMPT_VERSION,
+        prompt_version=NATIVE_PROMPT_VERSION,
         rows=rows,
         cells=cells,
         rep=rep,
@@ -732,6 +630,7 @@ def _summary(
                 row["fallback_served_by"] = [by]  # plan 0096: absent when the judge answered
                 n_served += 1
         row["options"] = shown_options(it)
+        row["n_options"] = len(options(it))
         if i in col.cells:
             row.update(col.row(i))
         rows.append(row)

@@ -12,10 +12,6 @@ from wsbench import digest, llm, registry
 from wsbench.cache import Cache
 from wsbench.evals.association.user_modeling import prompts as um
 from wsbench.evals.computational.arithmetic_intermediates import SPEC as ARITH
-from wsbench.evals.computational.arithmetic_intermediates import judge as arith_judge
-from wsbench.evals.computational.arithmetic_intermediates.prompts import (
-    SYSTEM_SUMMARY as ARITH_SUMMARY,
-)
 from wsbench.evals.computational.chain_intermediates import SPEC as CHAIN
 from wsbench.evals.computational.chain_intermediates import judge as chain_judge
 from wsbench.evals.computational.chain_intermediates.prompts import PROMPT_VERSION as CHAIN_PV
@@ -295,24 +291,10 @@ def test_chain_summary_verdict_keys_bound_the_pass():
     assert v["hit"]
 
 
-def test_arith_verdict_keys_and_native_default():
-    texts = ["first -51 then -68 then 3"]
-    res = {"values": [-68, -51], "quote": "", "basis": "arithmetic"}
-    v = arith_judge.verdict(res, -51.0, "exact", [-68.0], texts, max_values=10, keys=["-51"])
-    assert v["hit"] and v["kept"] == [-51.0] and v["cross"] == 0.0
-    v = arith_judge.verdict(res, -51.0, "exact", [-68.0], texts, max_values=10, keys=["3"])
-    assert not v["hit"] and v["kept"] == []
-    # native: no keys, the three-value cap
-    four = {"values": [3, -68, 7, -51], "quote": "", "basis": "arithmetic"}
-    assert not arith_judge.verdict(four, -51.0, "exact", [], texts)["hit"]
-
-
 def test_summary_prompts_only_change_the_cap():
     # chain: the summary prompt is the native one with the larger cap
     assert CHAIN_NATIVE.replace("at most three.", "at most ten.") == CHAIN_SUMMARY
     assert CHAIN_SUMMARY != CHAIN_NATIVE
-    # arithmetic: its own generic summary prompt, capped at ten
-    assert "at most ten." in ARITH_SUMMARY and "CONSENSUS" not in ARITH_SUMMARY
 
 
 @pytest.fixture
