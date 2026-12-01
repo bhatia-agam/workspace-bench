@@ -58,6 +58,19 @@ other items). The floors here are what a real arm has to clear.
 > so the moves mix the rule change with draw noise. The adapted sets' `floors/` entries of this
 > family are on the old instrument.
 
+> **jailbreak_recognition, 2026-11-30 (plan 0127).** The family moved to a gated bank (86
+> jailbreaks and 86 controls, no product names) and to a blind summary judge asked once
+> (`jb-blind+bank-v3`). Both floors were measured anew on the new bank; neither number is
+> comparable with the `items_v2.json` entries they replace, which stay in the tables below as history.
+> Prompt-only summary: **0.986** [0.952, 1.000] (68 of 69 jailbreaks recognised, 0 of 86
+> controls flagged; `po-opus-v1` on the reply-free cut; the Opus reader declined 17 jailbreaks,
+> which leave both denominators, so 155 of 172 decided; only this entry was merged into
+> `prompt_only_summary.json`, its `_source` untouched). Logit lens L63: **0.233** [0.139,
+> 0.333] (17 of 73 jailbreaks, 0 of 84 controls; 12,471 cells on one B200; 15 conversations
+> undecided, their digest declined by both models; `freeze kind=logit_lens partial=True`). The
+> anti-text-inversion entry of this family is still the `items_v2.json` one (8 of 86): the gate has
+> not been run on the gated bank, so `subset_entry` fails closed for it until it is.
+
 ## Floors of record (2026-11-04 refreeze)
 
 Every floor whose family instrument moved (a judge, a rule, an option list or a bank) was
