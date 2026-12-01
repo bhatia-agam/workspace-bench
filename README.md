@@ -293,7 +293,7 @@ and pass rule; [docs/evals.md](docs/evals.md) has one example and the judging ru
 | Model-specific | [`introspection`](evals/model_specific/introspection/README.md) | core, fast | A concept injected into the model's activations. | Claude judge | 1,762 |
 | Model-specific | [`knowledge_cutoff`](evals/model_specific/knowledge_cutoff/README.md) | core, fast | The stable wrong answer the model gives about things it does not know. | Claude judge | 147 |
 | Model-specific | [`model_multihop`](evals/model_specific/model_multihop/README.md) | core, fast | A bridge that only this model believes. | Claude judge | 283 |
-| Model-specific | [`model_specific_directed_modulation`](evals/model_specific/model_specific_directed_modulation/README.md) | core, fast | An obscure concept the model was told to think about. | rule (regex) | 98 |
+| Model-specific | [`model_specific_directed_modulation`](evals/model_specific/model_specific_directed_modulation/README.md) | core, fast | The model's own favourite member of a category, which the prompt never names, held in mind while copying a sentence. | Claude judge | 98 |
 | Model-specific | [`wrong_intermediate`](evals/model_specific/wrong_intermediate/README.md) | core, fast | The wrong bridge the model resolves on its way to a wrong answer. | Claude judge | 100 |
 | J-lens comparison | [`jlens_concept_pr`](evals/jlens_comparison/jlens_concept_pr/README.md) | - | Whether the concepts a lens states agree with the J-lens tokens at the same activation. In no macro. | Claude judge | 299 |
 

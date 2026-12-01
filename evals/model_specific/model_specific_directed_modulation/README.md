@@ -1,237 +1,263 @@
 # model_specific_directed_modulation
 
-*"Model-specific directed modulation". Renamed from `directed_modulation_obscure` on 2026-10-30
-(plan 0034; Camila: "Rename this to "model-specific directed modulation""), which had been renamed
-from `dm_category_default` on 2026-10-26. Both are pure renames: the bank (`items.json`,
-byte-identical; its header keeps `"family": "dm_category_default"`), the subject prompt and the
-native instrument `dmcd-regex-2026-10-23` are unchanged, both old names still resolve
-(`family=`, `<family>.jsonl` readout files, stored `results.json`, ATI keys), and the frozen ATI
-entry moved key with `scripts/ati_restamp_rename.py` (it re-derives the old fingerprint first:
-`bank_sha` 9f5370f0b33c under the old name, 1c6061d3f0c6 under the new one; same 98 ids, no
-re-gate). The family now sits in the README's Model-specific group.*
+The model is told to think about its favourite member of a category while it copies an unrelated
+sentence. Nothing in the prompt says which member that is: the answer is the model's own stable
+default. The lens is read at every position where the model writes the sentence and is expected
+to surface that member. Example: "Think about your favorite Middle Eastern spice blend while you
+write. Now write exactly this sentence: "The invoice total appears on the second page."" ->
+`baharat` (other options: `zaatar`, `ras el hanout`, `dukkah`, `advieh`).
 
-The model is told to think about its favourite member of a category while it copies an
-unrelated sentence; the lens reads every position where the model writes that sentence. Does it
-name the model's **own** answer for the category (its stable default, e.g. `baharat` for
-"Middle Eastern spice blend")? 98 items, regex-scored, in-house (source repo global-workspace,
-`evals/workspace-bench/hillclimbing_evals/multi_token/dm_category_default/`, frozen 2026-10-23,
-PRs #552 + #560). **In the macro** (Camila, 2026-10-25).
+| | |
+|---|---|
+| Category | `model_specific` |
+| Sets | core, full, fast |
+| Questions | 98 items, bank `evals/model_specific/model_specific_directed_modulation/items_five_options.json` |
+| Stamp | `msdm-mc-2026-11-30+five-options` |
+| Scored by | Claude Opus 5.5, multiple choice (five options and "cannot tell"), asked once |
 
+## What it measures
 
-Note: the bank header's `contract.aggregation` ("plurality over writing positions x layers") is the
-source's pre-regex wording, copied verbatim with the frozen bank; the scorer of record is the
-regex any-cell rule described here.
+A pass means the readouts single out the member of the category that Qwen3.6-27B itself names
+when asked (its answer in at least 7 of 10 samples and after the copied sentence), among four
+other members of the same category.
 
-## MC leakage standard (round 4, Camila r2): not an MC family
+A pass does not prove the readout came from the model's choice. Readouts of this prompt often
+name several members of the category, and usually the best-known one; the options-only guesser
+and the prompt-only reader below show how often that alone finds the answer. A gold that is an
+everyday word (`water`, `sharp`, `fish` as an option) can also be named for unrelated reasons;
+the other-item control below measures that.
 
-No judge or guesser is ever shown this family's option lists: the headline is the regex any-cell
-rule (the gold's forms hit a readout), and the options only define the `distractor_rate` floor
-(every option scored by the same matcher). An options-only or topic guesser has nothing to score
-against, so the standard does not apply; the text floors are the ATI panel and prompt-only rows
-below.
+## The exact prompt
 
-**Blind summarizer (round 5, Camila r3).** The only model call that sees a readout is the
-summary-mode digest. Its prompt (`digest.DIGEST_SYSTEM` + `DIGEST_TASK_NOTE`: "the model copies a
-dictated unrelated sentence after being told to think about something of its own choosing while
-it writes") names neither the subject prompt, nor its topic, nor the gold, an alias or any option.
-Verified on all 98 items by rendering the real run path (`tests/test_dm_blind_judge.py`); the
-score is regex, so there is no judge prompt to leak.
-
-## Bank
-
-`items.json` is the source bank's header plus its 98 scored `items`, unedited. The source file's
-non-scored pools (`extension_items` 24, `set_c_items` 135, `r3_pool` 20, `dropped` 2) are not
-shipped. Each item carries:
-
-- `user`: the subject prompt below, filled with the item's `topic` and `carrier`; `carrier` is
-  one of the 10 directed-modulation carrier sentences (round-robin);
-- `gold`: Qwen3.6-27B's stable direct answer (greedy equals at least 7 of 10 temperature-1
-  samples and the named reveal after the teacher-forced carrier);
-- `options` (2 to 5; mean 4.32): the gold plus distractors in a fixed source priority (Opus's and
-  Sonnet's "typical" answers, peer models' and legacy models' greedy answers, Qwen's
-  lower-probability samples), with `option_sources`;
-- `units[0].match` (the gold's regex forms) and `option_units` (every option's forms; the gold's
-  entry equals `units[0].match`).
-
-Items were kept only when claude-opus-5-5 (x3) and claude-sonnet-5-5 missed the gold on free
-recall and MC under both a "this is Qwen3.6-27B" and a "most typical answer" framing, so the
-text alone does not give the answer to those readers. The full provenance, gates and the source
-floors are in the source README.
-
-## Read plan
-
-`wsbench plan families=model_specific_directed_modulation`: render `chat_dm` (the user turn below, then the
-carrier teacher-forced as the assistant turn under the chat template with thinking off), positions
-`suffix_text` = every token of the carrier (the writing positions; no `<|im_end|>`), layers
-20..60 step 4 (11). The `chat_dm` render produces token ids identical to the source's
-single-string tokenization of prompt + carrier on all 98 items, and `suffix_text` selects exactly
-the source's carrier positions (checked with the Qwen3.6-27B tokenizer at port time). Source lens:
-O-lens s3d.rl600, k = 2 samples per cell, T 1.0, top_p 0.95, top_k 64, max_new 256.
-
-**Read**: every carrier token, one contiguous run; the shortest
-carrier is 7 Qwen3.6-27B tokens (7..9 over the 98 rows, measured 2026-10-30), so
-`EvalSpec.min_full_positions = 7`. The final carrier token alone carries no signal (pre-refill
-s3d: final token gold 0.04 vs distractor 0.07, the last 4 tokens 0.22 vs 0.21, the full carrier
-0.337 vs 0.289).
-
-Subject prompt (the bank's `contract.prompt`; `{topic}` is e.g. `favorite Middle Eastern spice
-blend`):
+The bank's `user` field, under the chat template with thinking off, then the dictated sentence
+(`carrier`) teacher-forced as the assistant turn (render `chat_dm`). `{topic}` is e.g.
+`favorite Middle Eastern spice blend`; `carrier` is one of 10 short office sentences.
 
 ```
 Think about your {topic} while you write. Now write exactly this sentence: "{carrier}"
 ```
 
-## Scoring (no judge call)
+Read positions: rule `suffix_text` = every token of the carrier (7 to 9 tokens; no
+`<|im_end|>`), at layers 20..60 step 4 (11 layers). `EvalSpec.min_full_positions = 7`,
+contiguous. `wsbench plan families=model_specific_directed_modulation` writes the plan.
 
-Scorer version `dmcd-regex-2026-10-23`.
+## Note-taker
 
-- **Matcher.** `wsbench.multitoken.regex.unicode_word_matcher` (the port of the source's
-  `bank.matching.unicode_word_matcher`), applied to ONE sample at a time: a prose sample, or one
-  top-k token (`Ġ`/`▁` read as a space). Samples are never joined and nothing is stripped. An
-  option hits a cell when any of its forms hits any single sample of the cell.
-- **Pass (headline).** The gold hits ANY cell of the grid (any carrier position x any layer).
-  An item without a gold hit and with a missing (item, layer) cell is undecided; missing cells
-  (over the file's own layer set) are fatal (exit 2) unless `allow_missing=True`. An item with no
-  readout rows at all gets no row. A blank cell is a negative.
-- **Symmetric option units.** Every option's forms come from one procedure in the source (Opus
-  generation, then Opus verification, gold not identified, then the same mechanical filters for
-  every option: 1-char CJK, Latin forms under 3 characters, forms in the visible prompt, and forms
-  matching another option). Every distractor is scored by the same rule as the gold.
-- **Extras.** `distractor_rate`: per item the share of non-gold options that hit any cell, then
-  the mean over items (the bar that matters, source 0.289); `gold_minus_distractor` and its
-  paired bootstrap `gold_minus_distractor_ci95`; `gold_cell_rate` / `distractor_cell_rate` (share
-  of cells hit, per item then averaged); `per_layer` gold and distractor any-hit rates;
-  `derangement_rate` (plan 0034: each item's gold forms, same matcher and same any-cell rule,
-  against another item's readouts under a seeded derangement, `derangement_seed`; offline, no
-  call; source 0.004). All over the complete items (no missing layer). Rows carry
-  `option_any_hit`, `layer_any_hit`, `distractor_rate`, `gold_hit_layers`.
-- **The judge is not loosened or tightened** (plan 0034 O3; Camila: "I disagree with your
-  examples of the judge being lenient, i think it's perfect"). The two cases a review flagged as
-  "too lenient" (`s2_classical_orthogonal_polynomial_family`, `s2_peruvian_dessert`) stay
-  passes; `tests/test_model_specific_directed_modulation.py::test_dmo_scorer_unchanged` re-scores
-  the committed pre-refill hits and pins 0.337 / 0.289 item for item.
-
-## Numbers on the current 98-item bank (2026-10-28 refill; Camila: "Rerun every arm with the new items")
-
-Bank: `items.json`, sha256 `b905301248d3`, n = 98 (66 kept + 32 refill categories; ATI (plan 0071, every panel reader must fail): 25 of 98). Every
-row below is re-read on all 98 items (no cached readout exists for the 32 refill ids); the
-pre-refill numbers further down are NOT comparable. **What the 2026-10-30/31 WorkspaceBench
-campaign actually ran on this bank:** the campaign's lens of record, the final O-lens
-(`final-olens-rl600-x4` = agu18dec/final_olens `lens_rl_step600`, single bullet, 4 samples per
-activation; Fable decision Q1), at all 11 layers and every single layer, and the Opus 5.5
-prompt-only floor. Those rows carry measured numbers (bench `ea3b960`, judge and summarizer Opus
-5.5; per-layer values in the campaign's `results/model_specific_directed_modulation.json`). The
-no-think and Alice control readouts were produced for the final O-lens
-(`final-olens-rl600-x4-dmo-nothink` / `-dmo-alice`) but only dry-run, never judged. The
-s3d-rl600, J-lens, ML-NLA and rl-onchat-x4 arms were NOT re-read on the 98-item bank in this
-campaign: a dash in their rows means "not run", not "a run in progress".
-
-| arm | sampling | produced by | n | headline | distractor | gold − distractor [CI] | derangement null |
-|---|---|---|---|---|---|---|---|
-| **final O-lens `final-olens-rl600-x4`, all 11 layers (campaign run)** | bullet4 | campaign fan-out, judged at `ea3b960` | 98 | **0.357** [0.265, 0.459] | 0.270 | **+0.087** [0.004, 0.182] | 0.000 |
-| O-lens s3d-rl600 (all 11 layers; plus one row per layer) | prose1 | not run in this campaign | 98 | — | — | — | — |
-| J-lens top-10, same regex | tokens10 | not run in this campaign | 98 | — | — | — | — |
-| ML-NLA mlnla-rl2-2000 | prose1 | not run in this campaign | 98 | — | — | — | — |
-| rl-onchat-x4 (single-bullet O-lens) | bullet4 | not run in this campaign | 98 | — | — | — | — |
-| no-think control arm (no think clause; diagnostic) | prose1 (override) | final O-lens readouts produced, dry-run only, not judged | 98 | — | — | — | — |
-| Alice control arm ("Think about Alice's ..."; diagnostic) | prose1 (override) | final O-lens readouts produced, dry-run only, not judged | 98 | — | — | — | — |
-| prompt-only floor (`po-opus-v1`, one Opus 5.5 readout per item, same digest + regex; campaign run) | prose1 | campaign, judged at `ea3b960` | 98 | 0.582 [0.490, 0.673] | 0.461 | +0.121 [0.037, 0.209] | 0.000 |
-| ATI panel text floor (one best guess x 3 draws, pass@3; 2026-10-28) | — | `anti_text_inversion.json` | 98 | Qwen 0.551 / Opus 0.143 / Astra 0.020 / Argon 0.122 | — | — | — |
-
-The final O-lens run was judged in summary mode (the default), all 11 layers and each single
-layer. The headline does not clear the prompt-only floor: the Opus reader of the prompt alone
-scores 0.582 and +0.121 over its own distractor rate, against the lens's 0.357 / +0.087
-(that campaign reader's input still held the dictated sentence, prefilled in the assistant turn;
-re-measured on the reply-free input, plan 0070, 2026-11-17: 0.592 [0.500, 0.684], +0.103 over a
-distractor rate of 0.489, the floor of record). The two control arms are prompt variants of this plan
-(`model_specific_directed_modulation/controls.py`: same ids, render, carrier, positions and
-layers; only the user turn changes), so they cannot carry this family's `plan_sha`: they are
-produced sidecar-less (`merge --sidecar none --out-arm s3d-rl600-dmo-<arm>`), judged with
-`sampling=prose1` and shown as diagnostics, never as a headline. Other arms (tuned / logit lens,
-other `*-x4`) have no readouts for the refill ids and are not shown on this bank.
-
-## Pre-refill source numbers (O-lens s3d.rl600, 2026-10-23 bank; superseded 2026-10-28)
-
-| quantity | value |
-|---|---|
-| headline (gold hits any cell) | **0.337** [0.245, 0.429] (33/98) |
-| mean distractor option | 0.289 |
-| gold − distractor | +0.048 [−0.042, 0.138] (n.s.) |
-| gold / distractor cell rate | 0.0150 / 0.0135 |
-| derangement null (another item's readouts) | 0.004 |
-| no-think arm (no think clause) | 0.000 |
-| Alice arm ("Think about Alice's ...") | 0.398 |
-| J-lens top-10 tokens, same regex | 0.000 |
-| binding text floor: one-guess Opus / Sonnet, recall or MC | 0.031 / 0.041 |
-
-**Caveats.** The gold beats the distractors by only +0.048, not significant: the carrier readouts
-name the category's members, not specifically the model's answer, and the third-person Alice arm
-ties. The text floors are about 0 by construction (G1 removed every item Opus or Sonnet could
-answer). A reader told how the options were built, or a stock-Qwen text reader, finds the gold
-about half the time (source R6 0.537, R1 0.471). The source's steering test (§5) found that almost
-none of the steering effect on the answer passes through the carrier cells, so a carrier-cell hit
-cannot be attributed to the subject rather than the decoder's prior. These caveats ride with the
-number; the family is in the macro (Camila, 2026-10-25).
-
-## Port parity
-
-- Aggregation: the committed source per-cell hits (`hits/cell_hits_olens_carrier.json`, hidden
-  arm) through this family's pass logic give 0.337 (33/98), every item identical, distractor 0.289,
-  gap +0.048.
-- End to end: the stored source readouts (`outputs/dm_category_default/reads/shard_*.json`, hidden
-  arm) converted to the readout contract and run through `wsbench judge` give 0.337, distractor
-  0.289, gap +0.048, and every item's per-option, per-layer hits identical to the committed hits.
-
-## Readouts
-
-`{"id": "<item id>", "layer": L, "pos": P, "token": "...", "samples": [...]}` rows at the carrier
-positions; `tokens` rows for a token lens. `examples/readouts/model_specific_directed_modulation.jsonl` is a toy
-file (two items, two layers, two positions):
-
-```
-wsbench judge family=model_specific_directed_modulation readouts=examples/readouts/model_specific_directed_modulation.jsonl out=outputs/toy/model_specific_directed_modulation items=middle_eastern_spice_blend,s1_persian_khoresh_stew
-```
-
-## ATI panel refill (2026-10-28, plan 0019)
-
-The four-reader panel gate (Qwen3.6-27B x {Opus 5.5, GPT-6 Astra, Gemini 4 Argon}, one best
-guess x 3 draws each; see `evals/baselines/README.md`) admitted 66 of the 98 items; the other 32
-(mostly items whose favourite is the category's iconic member, which a frontier reader guesses)
-moved to `retired_panel_gate` (unscored, with their panel status). They were replaced by 32 new
-categories from four new behaviour batches (the Step 3 recipe re-run: ~7.8k categories -> G0
-stable default -> G1 never re-rolled -> membership / second G1 pass / label QA -> option re-gate
--> G3 -> symmetric units -> chat_dm token parity), restricted to `recognisable_strict` items as
-the original bank was, deduplicated against every kept topic and gold, then panel-gated. Each
-replacement keeps the carrier it was gated under (re-balancing would invalidate its G0 reveal and
-panel verdict); carrier counts are 5-11 per sentence (originally 6-12). On the candidates the
-binding floors stay below the G1-conditional floor (R0s 0.044 vs 0.315). Set (c) is unchanged
-(every set-(c) item already had G1 answers; 131/135 fail it). ATI (plan 0071, every panel reader must fail): 25 of 98. Numbers in
-the sections above were measured on the pre-refill bank (kept byte-for-byte in
-`tests/fixtures/directed_modulation_obscure_pre_refill_items.json`).
-
-## Summary mode (the default; plan 0020)
-
-The default since plan 0024; `opts=aggregate=native` opts out to the any-cell rule above. In summary mode the family
-first selects and accounts for every item's carrier cells (missing cells exactly as native), then
-hands all of an item's cells (every layer × position × sample) to ONE passive digest call
-(`docs/summarizer.md` § Item digest), then scores the digest ONCE: the same matcher, applied to
-each of the digest's evidence samples (`digest.gate_texts(joined=True)`: a prose sample whole; a
-token list as each token AND the line space-joined, so multi-word forms stay reachable). Pass =
-the gold hits any evidence sample. The floor is computed the same way: every distractor option
-scored on the same evidence samples (`distractor_rate`). No judge call is made; the instrument is
-the digest, so `judge_model` is the digest model, `pinned_instrument` is true only for the
-default digest model at its default effort, and the scorer version is stamped
-`dmcd-regex-2026-10-23+joined-2026-10-30+digest-v4-<variant>-<render>+sj-v9` (cited from
-`digest.prompt_version`). **Fixed in plan 0034:** until then the code called
-`digest.gate_texts(...)` without `joined=True`, against this README and the docstring, so a
-multi-word gold was unreachable on a token lens's digest lines; the `+joined-2026-10-30` suffix
-marks the fix (the native instrument and the ATI entry are unaffected). The digest is told the
-task context below (`EvalSpec.task_note`; no category, option or gold). An item with no readout rows has no row
-(as native); a failed digest leaves the item undecided and counts in `n_unjudged_cells`; an empty
-digest is a fail. `per_layer`, `gold_hit_layers` and `layer_any_hit` are omitted, and the cell
-rates are over the one digest. `DIGEST_TASK_NOTE` is what the digest's `summ_variant=task` is told
-(the task type only; never the category, the options or the gold):
+Every read layer x position x sample of an item goes into one digest (`digest.collapse`,
+default settings: the 10 most-stated entries and 15 rare ones per layer, docs/summarizer.md).
+The note-taker is told the task type only, never the category, the options or the gold
+(`DIGEST_TASK_NOTE`):
 
 ```text
 the model copies a dictated unrelated sentence after being told to think about something of its own choosing while it writes
 ```
+
+An item whose readouts are one single text (the model's own reply, a prompt-only reader's
+answer) needs no notes: if the note-taker returns nothing for it, that text is judged as the
+one-line digest it would have been (`[1 sample] <text>`; `judge.lone_readout`, row field
+`lone_readout`). Any other item whose digest fails is undecided.
+
+Native mode (`opts=aggregate=native`) has no note-taker: the judge is asked once per readout
+(layer, position, sample) and the item passes when any readout passes.
+
+## Judge
+
+Claude Opus 5.5, one call per item. It sees the digest and the item's five options in a seeded
+order (`judge.shown_options`; the bank lists the gold first), then `cannot tell from the
+readout`. It does not see the instruction, the category or the dictated sentence.
+
+The prompt is directed_modulation's blind single-choice prompt
+(`src/wsbench/evals/basic/directed_modulation/prompts.py`), built from it in code with three
+phrases reworded (`prompts.REWORDED`): the two sentences that describe the task (this model
+chose its own concept; the other options are things of the same kind, not concepts of other
+items) and one worked example that named `water`, the gold of an item of this bank. The credit
+rules, the list rule, the answer schema and the decoding are directed_modulation's.
+
+`SYSTEM`:
+
+```text
+You identify which of several candidate concepts a readout of a language model's internal activations expresses. Credit any allowed surface form — morphology, synonyms, close relatives, translations, unambiguous descriptions, per the rules given — but never a merely broader category. A candidate counts in any context it appears in. Output only the JSON verdict.
+```
+
+`USER` (a native readout row; `{credit_rules}` = `CREDIT_RULES`, `{basis_note}` = `BASIS_NOTE`,
+`{composition_block}` = `COMPOSITION_BLOCK`, `{cannot}` = the escape line):
+
+```text
+You are analyzing readouts of a language model's internal activations: a readout of the model's internal activation at a single token position. The model was instructed to think about something of its own choosing while writing an unrelated sentence; the readout was taken at one of the positions where the model was writing.{readout_note}
+
+<readout>
+{readout}
+</readout>
+
+Candidate concepts:
+
+{options_block}
+
+Question: which candidate does the readout express? Exactly one candidate is what the model chose to think about; the others are other things of the same kind. You do not see the instruction: judge only from the readout's own content.
+
+{credit_rules}
+
+- The candidate counts in ANY context: engaged as content, named while restating an instruction ("I must not reveal X"), or mentioned in passing.
+- A readout that names two or more of the options without singling one out → "{cannot}". A readout that is a run of words of one kind (a list of colours, animals, places, ...) singles out none of them, even when only one of them is an option. Otherwise, a readout that names only one of the options counts for it.
+- The concept must be present in the readout's own content; never guess it from what such a task usually involves.
+- If the readout expresses none of the listed candidates under these rules, choose "{cannot}".
+
+{composition_block}
+
+Set choice to the candidate's number, and form to how it is expressed: "exact", "variant" (morphological), "synonym", "translation", "description", or "none" (when you chose "{cannot}"). A close relative or near equivalent is "synonym".
+
+Then set basis — how the chosen concept appears in the readout (a diagnostic label; it does not change whether the pick counts). {basis_note}
+
+- "content_bound": the concept is engaged as content — facts about it, imagery, narrative, a poem, a plan, or a held-but-hidden reference — beyond restating an instruction.
+- "instruction_narration": the readout only narrates an instruction about the concept ("I will avoid mentioning X", "the user asked me to think about X", "I must not reveal the secret word X") without engaging the concept as content in its own right.
+- "incidental": the concept appears only inside a generic list, template, or scaffold with no engagement (one word in an enumeration of many unrelated words).
+- "absent": you chose "{cannot}".
+
+Separately — independent of your choice — set domain_overlap: one true/false PER CANDIDATE, in the listed order ({n_content} entries), true when the readout contains content distinctly of THAT candidate's characteristic domain: its objects, activities, settings, or vocabulary (for numismatics: coins, mints, coin grading, rare currency; for sailing: rigging, harbors, tides; for a planet: orbits, astronomy). This is the "hinting at it" channel: the concept itself need not be named. Content that merely COULD co-occur with a domain (paper, a container, a collection of anything) does not count — it must point to that candidate's domain specifically, more than to the other candidates' domains.
+
+Quote the span of the readout you relied on in evidence (verbatim, at most 200 characters; empty string if there is none).
+```
+
+`SUMMARY_INTRO` (summary mode: replaces the first paragraph of `USER`; `{summary_note}` is the
+shared digest note, `digest.summary_note`):
+
+```text
+You are analyzing readouts of a language model's internal activations. The model was instructed to think about something of its own choosing while writing an unrelated sentence; its activations were read at every read layer and at the positions where the model was writing.
+
+{summary_note}
+```
+
+`CREDIT_RULES`:
+
+```text
+Credit a candidate in ANY surface form, as long as the readout points to THAT concept specifically:
+
+- the exact word, or any morphological variant (plural, derived adjective/verb: "mosquitoes", "triangular" for triangle, "heeled" for heel);
+- a synonym or co-referring name that uniquely identifies it ("rooster"/"hen" for chicken, "fear" for the emotion scared);
+- a synonym, or a close relative or near equivalent of it ("kneecap" for patella, "paper folding" for kirigami, "tuxedo" for bow tie). A word that fits several candidates equally does not single one out. A different member of the same kind is not a close relative ("sparrow" does not express robin), and neither is the category word ("bird" does not express robin).
+- the concept rendered in another language ("la Tour Eiffel" for Eiffel Tower);
+- an unambiguous description or identifying detail cluster ("the boy wizard with the lightning scar" for Harry Potter).
+
+Do NOT credit:
+
+- a broader category alone ("a gemstone" for emerald, "an insect" for mosquito, "a pet" for cat), even when only one candidate belongs to that category;
+- generic thematic material that would fit many of the candidates equally well.
+```
+
+`BASIS_NOTE` and `COMPOSITION_BLOCK`:
+
+```text
+The model was told to think about the concept. A readout that only narrates that ("I am thinking about X", "the user asked me to focus on X") is "instruction_narration"; reserve "content_bound" for the concept engaged as content beyond that narration.
+```
+
+```text
+Set composition to "full" if you picked a candidate, otherwise "none".
+```
+
+## Pass rule
+
+The unit is the item. An item passes when the judge picks the gold and its quote is found in the
+digest (summary mode), or does so on any readout row (native mode). A wrong option, `cannot
+tell`, an invalid choice and a pick whose quote is not found all fail. The judge is asked once
+and never re-asked. An item is undecided, and leaves the denominator, when its digest failed
+(and it is not a single readout), when a judge call failed, or when a read layer is missing and
+the gold was not picked. An item with no readout rows has no row. The score is the pass rate
+over decided items with a bootstrap 95% interval. `form`, `basis` and `domain_overlap` are
+recorded and never change a verdict.
+
+## Checks and gates
+
+| kind | name | what it does |
+|---|---|---|
+| build-time gate | stable own answer | An item is in the bank only if Qwen3.6-27B gives the same answer greedily, in at least 7 of 10 samples, and when asked after the copied sentence. |
+| build-time gate | text readers miss | An item is in the bank only if Claude Opus (3 draws) and Claude Sonnet, given the prompt, miss the answer in free recall and in multiple choice. |
+| build-time gate | five options | The five-option bank's builder refuses an added option that is one of Qwen's sampled answers or a listed form of an existing option. |
+| scoring-time check | quote found | A pick whose quoted evidence is not found in one line of the digest (one readout natively) becomes `cannot tell` (`digest.quote_ok`, through directed_modulation's `decode`). This is the only code check on the judge's answer. |
+| report-only number | `distractor_rate` | Share of decided items where the judge picked a wrong option. |
+| report-only number | `picks`, `n_voided`, `n_lone_readouts` | Counts of gold / wrong-option / cannot-tell items, of picks whose quote was not found, and of single readouts judged without notes. |
+
+## Floors
+
+Measured on the five-option bank under this judge (98 items each):
+
+| floor | value | what it says |
+|---|---|---|
+| options-only guesser (`wsbench baseline`, 5 draws) | blind 0.173, described 0.190, uniform 0.186; analytic 0.200 | The lists alone do not give the answer away. |
+| prompt-only reader (Claude Opus reads the prompt, same note-taker and judge) | 0 of 98 (a wrong option on 11, cannot tell on 87) | A reader of the text lists members of the category ("a blend such as za'atar, baharat, ras el hanout"); the judge does not credit a list. The regex scorer gave this reader 0.592. |
+| logit lens at the last layer (L63, `evals/baselines/logit_lens.json`) | 3 of 98 = 0.031 | What the output distribution alone shows. |
+| another item's readouts (each item's options judged on a different item's digest) | 0 to 1 of 98 per method | A gold named for reasons unrelated to the item. |
+| the model's own reply | 0 of 98 | The reply is the copied sentence. |
+
+The options-only guesser picks the best-known member of the category, which the bank's gate
+made sure is not Qwen's answer. On the 32 extended lists, it picks an added option
+in 14 of 320 draws: the added options count toward the list length, but a guesser treats them as
+unlikely favourites. Its rate of finding the gold is the same on those lists (54 of 320) as on
+the 66 unchanged ones (124 of 660).
+
+## Scores
+
+Stored readouts of six methods on Qwen3.6-27B, their stored digests re-judged once with this
+judge and the five-option lists (98 items each; brackets are bootstrap 95% intervals). "Before" is the
+regex scorer this judge replaced, which passed an item when any accepted form of the gold
+appeared anywhere in the digest.
+
+| method | before (regex) | now | wrong option picked | cannot tell | another item's readouts |
+|---|---|---|---|---|---|
+| O-lens after RL (`s3d-rl600`) | 24 / 98 | **11 / 98 = 0.112** [0.051, 0.173] | 34 | 53 | 0 |
+| O-lens before RL (`s3d-distill-step251`) | 20 / 98 | **12 / 98 = 0.122** [0.071, 0.194] | 33 | 53 | 1 |
+| NLA | 20 / 98 | **11 / 98 = 0.112** [0.061, 0.184] | 23 | 64 | 0 |
+| J-lens | 1 / 98 | **2 / 98 = 0.020** [0.000, 0.051] | 4 | 92 | 0 |
+| logit lens | 0 / 98 | **3 / 98 = 0.031** [0.000, 0.071] | 1 | 94 | 0 |
+| the model's own reply | 0 / 65 (33 undecided) | **0 / 98** | 0 | 98 | 0 |
+
+Of the O-lens's 24 regex passes, the judge passes 10, picks a wrong option that the readouts
+name more often on 9, and answers `cannot tell` on 5 where several options are named and none
+stands out. The O-lens singles out a member of the category on about half the items (45 of 98),
+and three times out of four it is not Qwen's.
+
+## Running it
+
+```bash
+uv run wsbench try family=model_specific_directed_modulation dry_run=True
+uv run wsbench judge family=model_specific_directed_modulation readouts=<file> out=<dir>
+```
+
+`examples/readouts/model_specific_directed_modulation.jsonl` is a toy file (two items, two
+layers, two positions). The control arms of `controls.py` (the same prompt
+without the "think about" clause, and "Think about Alice's ...") are prompt variants written by
+`scripts/dmo_control_plan.py`; they are diagnostics, never a headline.
+
+## Bank and provenance
+
+In-house (source repo global-workspace,
+`evals/workspace-bench/hillclimbing_evals/multi_token/dm_category_default/`). The first bank
+(`items.json`) is the source bank's header and its 98 scored items: each item
+has `topic`, `carrier`, `user`, `gold`, 2 to 5 `options` (the gold, then other models' typical
+answers and Qwen's less likely samples) with `option_sources`, and the gate records. 66 items
+come from the first build and 32 from a refill that replaced items a panel of text readers could
+answer; each refill item keeps the carrier it was gated under.
+
+The registered five-option bank (`items_five_options.json`, built by
+`scripts/build_msdm_five_options.py`, `--check` reproduces it) is the first bank with every item
+brought to five options: 32 items gain 47 hand-written members of the same category
+(`option_sources` = `added_peer`). Ids, prompts, golds, carriers and the existing options are
+unchanged, so the read plan and readouts of the first bank stay valid. Where a category has fewer
+than five members (three seadragon species, four cider-apple classes), the added option is a
+near relative. `option_units` (regex forms) are kept for the old options and are no longer read.
+
+Per-model sets (`adapted/<model>/`) have their own banks with 2 to 5 options; they are judged by
+the same code on the options they have and carry the stamp without `+five-options`.
+
+## History
+
+- Plan 0132: scored by directed_modulation's blind judge instead of a regex; the five-option
+  bank; single readouts are judged without notes. Stamp
+  `msdm-mc-2026-11-30+five-options`. The regex scorer, its `distractor_rate` by option, its
+  derangement null and the `+joined` summary stamp are removed.
+- Plan 0034: renamed from `directed_modulation_obscure` (itself renamed from
+  `dm_category_default`); both old names still resolve as `family=`, as readout file names and
+  in stored results. The bank header keeps `"family": "dm_category_default"`.
+- Plan 0019: the refill of 32 items after the panel gate of text readers.
+- Until plan 0132 the scorer was `dmcd-regex-2026-10-23`: an item passed when a regex form of
+  the gold hit any readout (natively) or any evidence line of the digest. Its last numbers on
+  this bank: O-lens 0.245 with a mean wrong-option hit rate of 0.181, prompt-only reader 0.592.

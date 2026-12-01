@@ -437,10 +437,12 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   items.json's pool, so a kept item shows the same lists under every bank, and
   `judge.instrument` stamps `+stated-acts-bank` only for the registered bank (header `name` = `stated-acts`, without
   an `adapt` key; the earlier banks and adapted banks stay `oa-one-ask`).
-  model_specific_directed_modulation (plan 0016; formerly directed_modulation_obscure) has its own
-  regex `judge.py` with no LLM and no summarizer (token readouts are matched token by token, as in
-  the source); its `PROMPTS` holds only the subject template, since `test_prompts_in_readme`
-  requires every family to export one. knowledge_cutoff (plan 0017) is judged: ONE call per
+  model_specific_directed_modulation (plan 0016; formerly directed_modulation_obscure) is judged
+  since plan 0132: its `judge.py` runs directed_modulation's blind single-choice judge (prompt
+  with `prompts.REWORDED` applied, `directed_modulation.judge.decode`, quote check only, no
+  re-ask) on the item's own options in a seeded order (`shown_options`; the registered bank is
+  `items_five_options.json`, five options per item, stamp suffix `+five-options`); a single-readout item whose digest fails is judged as a one-line
+  digest (`lone_readout`). knowledge_cutoff (plan 0017) is judged: ONE call per
   (item, layer) carries every position's samples (rule `all_from_end`, offset-only headers, no
   prompt text); its `score.py` (the source's per-option span matcher, exclusive longest match)
   feeds the regex diagnostics. Plan 0044: bank `items_v2.json`, 108 frozen + 39
