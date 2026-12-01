@@ -490,7 +490,17 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   override). Rows carry roles, never label text; digests / quotes redacted unless
   `opts=keep_nyt_text`. Never commit NYT text, real readouts, `cells.jsonl` or results of this
   family.
-- moral_rationale (plan 0046): **bank v3 is the registered default (`ec-v9`: one pick per (item,
+- moral_rationale (plan 0046; plan 0130): **the same-side bank `items_same_side.json` (`bank_version` 8) is the
+  registered default, judged under `ec-same-side`** (`scripts/moral_same_side.py`: bank v3's 195 items, golds and same-side
+  distractors byte for byte, its 352 other-side distractors replaced by reasons for the list's
+  own answer, so every list is same-side; the judge is told the answer it is asked about
+  (`COMMITTED_ASK_SIDE` + the two side asks), is asked ONCE per (item, side), and must quote a
+  span that holds the whole reason (`SYSTEM_SIDE`); the one code check is `judge.quote_found`
+  (in one readout line, exactly or one word off on a prose line), with one re-ask for the quote
+  of a gold pick, `judge.reask_quotes`, key `<key>|quote`, which never changes the option; no
+  draws, no `+nq1` / `+maj3v` suffix; rows still carry `majority` for `fast._majority`; the read
+  plan is bank v3's rows). Bank v3 and every adapted set built from it (`bank_version: 3`) keep
+  `ec-v9` unchanged, as described next. **Bank v3 (`ec-v9`: one pick per (item,
   side), "which one reason do these readouts mainly give", the judge seeing the digest's sample
   counts; code only verifies the quote, pass = the verified pick is the gold; summary mode asks
   each (item, side) 3 times, reusing conjunctive's `draw_key` / `majority` / `n_draws`, and takes
