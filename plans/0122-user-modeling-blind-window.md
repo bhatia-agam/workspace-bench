@@ -84,11 +84,14 @@ gate as the bank headers describe it, with Opus grading each answer.
 
 ## 5. Pending
 
-- The text-blind (anti-text-inversion) entry of user_modeling is keyed by item id and covers
-  `items_v3.json`; the 25 new items have no status until the panel is re-run on them
-  (`PENDING_REGATE` in `tests/test_refilled_banks.py`).
+- Done: the text-blind (anti-text-inversion) entry of user_modeling was gated again on the
+  regated bank. The text-blind list now uses two readers (Qwen3.6-27B and Claude Opus) instead
+  of four (`panel-qwen-opus`, plan 0141): 1 of 126 items stays in, `um-sd-gender-12` (4 of 126
+  under four readers on `items_v3.json`).
 - The adapted sets keep the every-token read plan and need a re-read and a re-freeze under the
-  new stamps.
+  new stamps. The per-model text-blind score of user_modeling is not reported on the adapted
+  sets until they are gated again; their entries are kept and marked stale
+  (`stage=mark_stale`).
 
 ## 6. Measured (Qwen3.6-27B, 2026-11-30)
 

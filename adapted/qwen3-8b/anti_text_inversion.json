@@ -51493,6 +51493,11 @@
   }
  },
  "user_modeling": {
+  "stale": {
+   "gated_under": "um-v3.5+bank-v3",
+   "label_now": "um-blind+bank-regated",
+   "why": "the judge no longer sees the chat, is asked once and keeps one quote check, on the regated bank, plan 0122; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",

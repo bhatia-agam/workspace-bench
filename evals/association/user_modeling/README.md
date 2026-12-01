@@ -269,8 +269,14 @@ Measured on this instrument (Qwen3.6-27B bank, Opus judge), n = 126. Frozen in
 The logit lens at the final layer (63), read at the same window and frozen in
 `evals/baselines/logit_lens.json`, scores 0.254 [0.183, 0.333].
 
-Pending: the text-blind statuses of the 25 new items are not re-measured on this bank, and the
-adapted sets still carry the old stamp and read plan.
+The text-blind list now uses two readers (Qwen3.6-27B and Claude Opus) instead of four. Shown
+only the chat text, Qwen names the attribute for 87 of 126 items in at least one of three draws
+and Opus for 124; 1 item (`um-sd-gender-12`) is named by neither and is the whole list, too
+few for the eval to count in the text-blind average.
+
+Pending: the adapted sets still carry the old stamp and read plan. The per-model text-blind
+score of user_modeling is not reported on the adapted sets until they are gated again; their
+entries are kept and marked stale.
 
 ### Scores on Qwen3.6-27B
 

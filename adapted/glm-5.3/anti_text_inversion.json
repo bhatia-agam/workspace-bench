@@ -54065,6 +54065,11 @@
   "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)"
  },
  "user_modeling": {
+  "stale": {
+   "gated_under": "um-v3.5+bank-v3",
+   "label_now": "um-blind+bank-regated",
+   "why": "the judge no longer sees the chat, is asked once and keeps one quote check, on the regated bank, plan 0122; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
