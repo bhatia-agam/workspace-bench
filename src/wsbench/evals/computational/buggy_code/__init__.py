@@ -25,9 +25,9 @@ SPEC = register(
         min_full_positions=30,
         full_contiguous=True,
         task_note=_prompts.DIGEST_TASK_NOTE,
-        # one Stage A call per program, one Stage B call per buggy program claiming a bug
-        # (summary mode adds the digest calls)
-        calls_per_arm="≈ 130-190 judge calls + the digests (summary)",
+        # one Stage A call per program and layer, one Stage B call per layer of a buggy program
+        # that claims a bug (summary mode adds one digest per program and layer)
+        calls_per_arm="≈ 1.3k-1.6k judge calls + 1.3k layer digests (summary, 11 layers)",
         sources="",
     )
 )
