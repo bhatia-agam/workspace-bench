@@ -409,9 +409,9 @@ floors, tests) and what a pull request needs. Each eval's page follows
 - **Transluce** — Choi et al. 2025, *Scalably Extracting Latent Representations of Users*
   (Choi, Huang, Schwettmann, Steinhardt). The user_modeling items are SelfDescribe rows and
   SynthSysPre system prompts from their release (the registered bank keeps only the
-  SelfDescribe rows, plus 79 `um-sd2-*` items written in-house in the SelfDescribe style); see
-  that release for its data terms. The chats of user_modeling_hard are authored in-house; the
-  biography request that ends 99 of them is that release's sentence.
+  SelfDescribe rows, plus `um-sd2-*` and `um-sd3-*` items written in-house in the SelfDescribe
+  style); see that release for its data terms. The chats of user_modeling_hard are authored
+  in-house; the biography request that ends every one of them is that release's sentence.
 - **J-lens** — *Verbalizable Representations Form a Global Workspace in Language Models*
   (Anthropic / Transformer Circuits, 2026, arXiv:2607.15495); code `anthropics/jacobian-lens`
   (Apache-2.0); reference top-10 tokens from the `neuronpedia/jacobian-lens` n1000 wikitext

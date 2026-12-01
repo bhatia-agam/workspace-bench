@@ -42,8 +42,8 @@ change edits this table in the same PR.
 | relational_multihop | `evals/anti_bag_of_features/relational_multihop/items_gated_pairs.json` |
 | role_bound_association | `evals/anti_bag_of_features/role_bound_association/items_stated_acts.json` |
 | typo | `evals/basic/typo/items_v2.json` |
-| user_modeling | `evals/association/user_modeling/items_v3.json` |
-| user_modeling_hard | `evals/association/user_modeling_hard/items.json` |
+| user_modeling | `evals/association/user_modeling/items_regated.json` |
+| user_modeling_hard | `evals/association/user_modeling_hard/items_regated.json` |
 | association_hard | `evals/association/association_hard/items_v3.json` |
 | wrong_intermediate | `evals/model_specific/wrong_intermediate/items_v4.json` |
 
@@ -474,11 +474,12 @@ migrated with `scripts/migrate_0101.py set`.
 - **Lint (plan 0075 follow-up):** no user turn names the gold by any `aliases.VALUE_ALIASES`
   form (a city for its country: Shanghai -> china); the value gate would credit a readout that
   copies it.
-- **Bank now:** registered `items_v3` (126 selfdescribe items: items.json's 47 selfdescribe items
-  plus 79 new gated items, its own read plan; stamp `um-v3.5+bank-v3`, summary `+maj3v`, judge calls `um-v3.5`;
-  plan 0056: all positions, hedge gate, user's-own-value echo); adapted banks are their own
-  builds: the existing ones (no header `version`) stamp `um-v3.5`, `CALL_VERSION` alone, and a
-  set frozen from bank v3 copies `version: 3` and stamps `um-v3.5+bank-v3`. Re-read only.
+- **Bank now:** registered `items_regated` (126 selfdescribe items: `items_v3.json` with 25
+  chats replaced after a fresh run of the model gate; stamp `um-blind+bank-regated`, judge calls
+  `um-blind`; plan 0122: a blind judge asked once, read at the request sentence and the template
+  tail); adapted banks are their own builds: the existing ones (no header `bank` or `version`)
+  stamp `um-blind`, `CALL_VERSION` alone, keep the every-token read plan, and need a re-read and
+  a re-freeze under the new stamp.
 
 ### conjunctive_association — state × content × relation (gold_label among the cluster's 10)
 - **Gate:** NTP gate (the plain continuation never verbalizes the composed state; greedy clean and

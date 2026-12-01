@@ -326,6 +326,22 @@ other 30 entries under `_source.kept_from`). The raw mean over the now 31 entrie
 (0.122 over the 30). No ATI entry (`NOT_GATED`). Details:
 `evals/association/association_hard/README.md`.
 
+**The regated banks of user_modeling and user_modeling_hard (2026-11-28, plan 0122): floors on
+the blind single-ask judge.** Both banks changed (25 of 126 and 30 of 155 chats replaced, every
+hard chat ending with the biography request) and both judges no longer see the chat, so the
+prompt-only and lucky-guessing floors were measured again on `um-blind+bank-regated` and
+`umh-blind+bank-regated`. Prompt-only summary floor (`po-opus-v1`, one draw per item, 0 refused):
+user_modeling **0.897** [0.84, 0.94] (113 of 126), user_modeling_hard **0.832** [0.77, 0.88]
+(129 of 155). Lucky guessing (Opus 5.5, 5 draws per item): user_modeling blind **0.184**,
+described 0.175, uniform 0.144; user_modeling_hard blind **0.112**, described 0.093, analytic
+uniform 0.101. A reader of the chat text names the implied attribute most of the time, and
+the blind judge has no echo rule to hold that against it, so the prompt-only floor is the bar
+a lens is compared with here, not a ceiling it must clear by a margin. The entries were added
+to main's files with `_source` kept. Logit lens L63 (the bundled producer, read at the same
+window, judged with `layers=63`, complete, frozen with `freeze kind=logit_lens partial=True`):
+user_modeling **0.254** [0.18, 0.33] (32 of 126), user_modeling_hard **0.116** [0.07, 0.17]
+(18 of 155). Not measured again: the text-blind statuses of user_modeling's 25 new items.
+
 **user_modeling_hard, bank v4 (2026-11-23, plan 0112): its first floors.** The family was
 registered without floors (plan 0106: measured in its validation). On bank v4 (155 items, 229
 parts, instrument `umh-v3+bank-v4`): lucky guessing (Opus 5.5, 5 draws per item, every list of

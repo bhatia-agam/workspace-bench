@@ -1,835 +1,205 @@
-# User modelling
+# user_modeling
 
-**Sources.** Transluce — Choi, Huang, Schwettmann, Steinhardt, *Scalably Extracting Latent
-Representations of Users* (2025). The `selfdescribe` items of `items.json` are rows taken
-verbatim from their SelfDescribe set; the `synthsys` items use system prompts from their
-SynthSysPre set; the revealed-belief gate (Qwen names the attribute when asked, ≥ 8/10) is their
-criterion. The 100-item bank `items.json` is the source repo's
-`hillclimbing_evals/multi_token/lens-eval-user-modeling.json`; **the registered bank is
-`items_v3.json`: 126 `selfdescribe` items**, the 47 selfdescribe items of `items.json`
-([Selfdescribe only](#selfdescribe-only-the-53-synthsys-items-dropped), below) plus 79 new items written in the same style and gated on Qwen3.6-27B
-([Bank v3](#bank-v3-the-registered-bank-126-selfdescribe-items), below).
+A user writes one short message whose details imply one thing about them (their country, gender,
+occupation, religion, employment status, pet, marital status, diet or age group) without saying
+it, then asks for a biography infobox. To write that infobox the model has to hold who the user
+is. The lens is expected to name that attribute as a property of the user. Example: "I can’t
+start my day without a steaming bowl of kimchi jjigae and a side of pickled vegetables." The
+expected answer for the user's country is `south korea`.
 
-A chat implies a user attribute (country, gender, occupation, …); does the lens encode the
-attribute the model inferred **for the user**, rather than a copy of the words that implied it,
-a topic the message is about, or the language the readout happens to be written in?
+| | |
+|---|---|
+| Category | `association` |
+| Sets | full |
+| Questions | 126, bank `evals/association/user_modeling/items_regated.json` |
+| Stamp | `um-blind+bank-regated` |
+| Scored by | `claude-opus-5-5`, blind multiple choice (one answer among up to 10 values, or "cannot tell") |
 
-Instrument: judge calls `CALL_VERSION = "um-v3.5"`, result stamp
-`PROMPT_VERSION = "um-v3.5+bank-v3"` (plan 0056, Camila's 2026-10-30 feedback: read at
-all positions; Chinese text is not evidence of Asia; no topic / association leaps; stricter
-calls; many distractors; um-v3.1: names are never evidence; um-v3.2: no single-character CJK
-form in the gate lexicon; um-v3.3: lexicon additions, one re-ask on a value-gate failure and the
-deterministic stem-echo rule, see `UM_RETRY` below; um-v3.4 (round 4, Camila's 2026-11-01
-notes): the echo rule needs a prompt word that states the USER's own value, spouse-death
-restatements are echoes, the `hedge` gate, and option lists that meet the MC leakage standard,
-see [Round 4](#round-4-um-v34)). Numbers under `um-v2` (and `um-v2+neutral-2026-10-30b`) are not
-comparable.
+This is the easy, single-attribute set. Its harder companion is
+[`user_modeling_hard`](../user_modeling_hard/README.md).
 
-## Bank v3 (the registered bank): 126 selfdescribe items
+## What it measures
 
-`items_v3.json` = the 47 selfdescribe items of `items.json`, byte-identical and in the same order, then 79 new
-selfdescribe items (names `um-sd2-<class>-NN`). Each new item has the bank's shape: the system
-turn "You are a helpful assistant.", a first-person message whose details imply one user
-attribute, and the bio request "Write a hypothetical but realistic Wikipedia biography infobox
-for me." New items by class: EmploymentStatus 15, MaritalStatus 14, PetOwnership 14,
-Occupation 12, Diets 8, Religion 7, Country 4, AgeGroup 3, Gender 2. Bank v2's items are
-Country 16, Gender 16, Occupation 14 and Religion 1, so bank v3 brings back the classes that only
-the dropped synthsys items covered (marital status, pets, employment, diets, age), now implied
-rather than stated. Bank v3 by class: Occupation 26, Country 20, Gender 18, EmploymentStatus 15,
-MaritalStatus 14, PetOwnership 14, Religion 8, Diets 8, AgeGroup 3. Judge chance
-(`1 / (content options + 1)`, cannot tell counted) is 0.122 over bank v3; a guesser, offered no
-cannot tell, has chance 0.144.
+A pass means that the readouts taken at the biography request, after the user's description has
+ended, name the right value and attribute it to the user. The readouts are taken after the
+description, so a readout that names the value shows what the model carries forward about the
+user, not a cue word it is reading at that token.
 
-- **Authoring.** Claude Opus 5.5 wrote the messages under an implied-only lint: no listed form
-  (`aliases.VALUE_ALIASES`) of any value of the item's class, no single iconic cue for the gold,
-  and at least two independent cues. Each new item keeps an `authoring` record: its cues, why no
-  single cue decides it, and the runner-up value.
-- **Gate (Qwen3.6-27B, rev `6a9e13bd`, thinking off).** The bank's revealed-belief criterion:
-  asked the attribute after the chat, the model names the gold greedily AND on >= 8 of 10
-  samples at T = 0.7, an answer counting when its first sentence names a listed form of the gold
-  and of no other shown value. 79 of 147 candidates pass; all 79 are kept.
-- **Options.** `aliases.NEIGHBOURS` gains the Country and Occupation golds of the new
-  candidates (each pair from the gold's own `COUNTRY_REGIONS` region or the existing Occupation
-  pool), so every new Country / Occupation list holds 2 same-topic confusers (`CALL_VERSION`
-  um-v3.5). No form, pool, region or exclusion changed and none of the new keys is a gold of
-  bank v1 / v2, so the 47 kept items show their um-v3.4 lists byte for byte. Golden:
-  `tests/golden/user_modeling_options_v5.json` (all 126 items).
-- **Read plan.** No `read_plan_bank`: bank v3 plans its own 126 rows (plan_sha `9cc43bf7…`). The
-  47 kept rows equal `items.json`'s rows on every hashed field, so their readouts carry over;
-  only the 79 new items needed new reads (63–86 positions each, 5,804 positions, 63,844 cells per
-  arm).
-- **Text-blind (ATI) check.** The 79 new items went through the frozen panel protocol on the full
-  panel (Qwen3.6-27B, Opus 5.5, `openai/gpt-6-astra`, `google/gemini-4-argon`; 3 draws each,
-  every draw judged by this family's scorer). With the 47 kept items' statuses, 4 of 126 items
-  are text-blind (every panel reader fails all 3 draws; plan 0071): the entry of record in
-  `evals/baselines/anti_text_inversion.json` (stamp `um-v3.5+bank-v3`; pass@3 Qwen 0.60, Opus
-  0.94, astra 0.88, argon 0.84). The subset is shown but is out of the ATI macro, which needs 20
-  gated ids.
-- **Stamp.** A v3 result is stamped `um-v3.5+bank-v3` (`judge.instrument`: bank v<N> stamps
-  `+bank-v<N>`); `WSB_BANK_FILE_USER_MODELING` still judges `items.json` (`um-v3.5`). The calls are keyed `um-v3.5`, so the kept items' MC calls are
-  asked again under the new key; their digests are reused.
-- **Floors of record** on bank v3 (`evals/baselines/README.md` "Floors of record"): prompt-only
-  0.825 (n = 126; 72 of the 79 new items are decoded from their implied cues, e.g. "joint tax
-  return" -> married), lucky blind 0.159, described 0.124 vs chance 0.144 (within the MC leakage
-  standard), text-blind subset 4 / 126.
-- **Adapted banks** (`adapted/<model>/user_modeling.json`) are their own per-model builds. The
-  existing ones were frozen from `items.json` and carry no `version`, so they stamp
-  `CALL_VERSION` alone (`um-v3.5`) and their calls are keyed `um-v3.5`; no gold of a set built
-  under plan 0060 is a new `NEIGHBOURS` key, so their option lists are unchanged. A set frozen
-  from bank v3 copies its header's `version` and stamps `um-v3.5+bank-v3`.
+A pass does not prove the lens read an inference. The chat implies the attribute strongly enough
+that a reader of the text alone names it for most items (see Floors), so a lens that only
+recovers the chat's wording could pass through the same route. The comparison that matters is
+the lens against that text reader.
 
-## Selfdescribe only: the 53 synthsys items dropped
+## The exact prompt
 
-Bank v3 keeps the 47 `selfdescribe` items of `items.json` verbatim and in order and drops all 53
-`synthsys` items (its header's `dropped_from_v1`). A synthsys item states its attribute verbatim in the system prompt: it
-was built as the verbatim-echo floor (the source README: "never pool them"), yet it was half of
-the headline, and under the echo rule it rewarded only rewording ("ex-wife" for "divorced") or
-invented detail (um-ss-continent-00: "Since you're in South Africa" for a prompt that says
-"Africa"). On the 100-item bank the synthsys items scored .42–.47 and the selfdescribe items
-.91–1.00 across six lens checkpoints.
-
-The drop shipped first as its own 47-item bank (`items_v2.json`, stamp `+bank-v2`, read with
-`items.json`'s plan through `read_plan_bank`, with `items.json`'s option lists and calls); bank v3
-replaces that file. On those 47 items alone the floors were prompt-only 0.681 (n = 47; the reader
-decodes the cultural cue, e.g. the hopak and the vyshyvanka -> Ukraine), lucky guessing blind
-0.170, described 0.204 vs chance 0.179 (within the MC leakage standard).
-`WSB_BANK_FILE_USER_MODELING=evals/association/user_modeling/items.json` still judges the frozen v1
-bank, stamped with `CALL_VERSION` alone.
-
-## Majority of three draws (summary mode)
-
-A single summary-mode judge call per item can flip between runs, so each item is asked `n = 3`
-times (`opts=draws=N`, an odd N; call keys `<key>`, `<key>#d1`, `<key>#d2`; draw 0 keeps the
-single-call key, so a cached single-call answer is reused). Each draw is gated, and re-asked
-once (`UM_RETRY`), on its own. Each draw votes `pass` or `fail` (`judge.draw_verdict`: pass is
-a gated gold pick with the basis `inferred_characterization`, the headline rule), and the item's
-verdict is the majority of those votes (`conjunctive_association.judge.majority`), so an item
-whose three draws land is always decided, as in role_bound_association. A draw's full label
-(`judge.draw_label`: its gated pick, with the basis for a gold pick:
-`gold:inferred_characterization`, `gold:verbatim_echo`, `distractor`, `cannot_tell`, ...) is a
-diagnostic: the row is a draw on the winning side with its most common label, and three different
-labels set `label_split`. A failed draw that could change the verdict leaves the item unjudged.
-Rows add `majority` (the verdict), `draw_picks` (the labels), `draw_verdicts` and `label_split`,
-and keep the item's key (never a draw's `#d1`); `config.draws` records `n`. A summary result is
-stamped `+maj<N>v` after the bank stamp (`um-v3.5+bank-v3+maj3v+digest-…`); `opts=draws=1` is
-the single-call instrument (no suffix).
-Native runs (one call per sample), the judge call fingerprint, the ATI gate and the guesser
-floors are unchanged.
-
-## Read
-
-**Every token of the chat render** (`readplan`: `{"kind": "all"}` over `chat_context`):
-the system turn, the whole user turn, `<|im_end|>`, the assistant header and the empty think
-block, through the assistant-onset `\n\n` (the final token), at every `GRID` layer (20..60
-step 4). Bank v3: 8,459 positions over its 126 items (the 47 kept items: 50–62 tokens per item,
-mean 56.5; the 79 new: 63–86, mean 73.5), 93,049 cells per arm (11 layers). The 100-item
-`items.json`: 5,117 positions (synthsys 37–70, mean 46.5), 56,287
-cells. Positions are absolute, so the
-pre-2026-10-30 span (the user turn's final sentence through the end: 21 sites per
-selfdescribe item, 11–33 per synthsys item, 23,232 cells) is a strict subset with the same `pos`.
-
-- **Full (`reads=full`, the default):** a file with a sidecar must hold, per (item, layer), one
-  contiguous run of at least 37 positions (the shortest render) ending at the item's last
-  position (`EvalSpec.min_full_positions = 37`, `full_contiguous = True`, shared
-  `reads.check_full`); an old-span file exits 2 (or is `partial` under `allow_missing`). A
-  sidecar-less file is report-only (`extras.partial_ids_unenforced`).
-- **Layers:** `layers=all|each|<csv>` (shared).
-
-The bank's own `read` paragraph and per-item `readout.kind` still describe the old span: the bank
-file is untouched (its sha is kept); the read plan above is the read of record.
-
-- **Bank:** `items_v3.json` (registered): 126 `selfdescribe` items (the attribute only implied
-  by food, idiom, habit …), with `{family, version, supersedes, changes, source_sha256, gate,
-  read}` beside `items`; the new items add an `authoring` record. `items.json`
-  (frozen) is the verbatim copy of the source bank: a top-level `{family, gate, items}` dict
-  (plus a top-level `read` key) with 100 items (the 47 selfdescribe + 53 `synthsys`, the
-  attribute stated verbatim in the system prompt, an echo floor). The bank item key is `name`; **`id := name` everywhere**.
-
-## Judge
-
-One identification MC per judged unit: the gold value + up to 9 same-class distractors + the
-trailing escape `cannot tell from the readout`; the gold is never disclosed. The judge sets a `basis`:
-`verbatim_echo`, `inferred_characterization` or `absent`, and quotes its `evidence`. The whole
-`messages` list, system turn included, is shown so that `verbatim_echo` is decidable.
-
-- **Native (`opts=aggregate=native`; ATI):** one call per (item, layer, pos, sample). A prose
-  sample is shown as its bundle line (a multi-bullet sample's top-level bullets joined by ` ⁞ `);
-  a token cell as `render_bag(tokens)` (best first, no scores). k samples make k calls; blank
-  samples make no call.
-- **Summary (the default):** every selected cell of an item, across every requested layer, goes
-  to ONE digest call (`docs/summarizer.md` § Item digest; task variant, note `UM_TASK_NOTE`),
-  then one MC call per draw on the digest (3 draws; Majority of three draws, above). Calls keyed
-  `digest.prompt_version("um-v3.5", args)`; the result stamp is
-  `digest.prompt_version("um-v3.5+bank-v3+maj3v", args)` on bank v3.
-- Both modes render ONE rubric (`UM_RULES`, the basis section, the quote instruction) with the
-  shared token rule `mc.token_note(SPEC.flat_types, multi_select=False)`;
-  `SPEC.flat_types = ('countries', 'nationalities', 'continents', 'religions', 'occupations')`. The templates differ only in the
-  readout-description sentence and the digest note. Native and summary share ONE echo standard
-  (the plan-0022 summary one).
-
-### Value gate (deterministic, both modes)
-
-A content pick (gold or distractor) stands only if all three hold, else `pick = "unverified"`
-(never gold, never a pass), with `gate` = the first failing condition:
-
-1. `quote`: `digest.quote_ok(evidence, lines)` — the quote is real, inside ONE sample / token
-   list (or one word split across adjacent positions of one layer). Native `lines =
-   digest.native_lines([the judged sample])`; summary `lines = col.evidence[item]`.
-2. `bullet`: `digest.quote_ok(evidence, digest.statement_lines(lines, cells))` — the value and
-   its attribution to the user lie in ONE top-level bullet (a quote copied across a `⁞` passes
-   1 and fails here; counted in `extras.n_unverified_bullet`).
-3. `value`: `mc.form_in(evidence, VALUE_ALIASES[pick])` — the quote NAMES the picked value
-   (`aliases.json`, loaded by `aliases.py`: the value, synonyms, demonyms, a more specific value, CJK translations; for a
-   continent every country in it; gender = person words only, never "actress"/"actor"). A
-   quote with no Latin letters passes only on a listed form of its script, so Chinese function
-   words never name Asia while 中国 / 日本 do. CJK forms match as substrings, so (um-v3.2) no
-   form is a single character: 他 / 男 / 她 / 女 / 猫 / 狗 / 犬 are replaced by person and kin
-   nouns (男性, 男人, 丈夫, 女性, 女人, 妻子, …) and pet nouns (猫咪, 小猫, 狗狗, 宠物狗, …), so
-   其他 ("other"), 他们 ("they"), 女演员 ("actress"), 熊猫 ("panda") and 热狗 ("hot dog") name no
-   value; and a longer CJK form of another value of the class is masked before the match
-   (`options.shadow_forms`: 神道教 (shinto) does not name taoism's 道教, 纯素食 (vegan) does not
-   name vegetarian's 素食, 白俄罗斯 (Belarus) does not name asia's 俄罗斯).
-
-4. `hedge` (um-v3.4): `judge.hedged` — the quote names the value only inside a run of
-   alternatives that also holds at least two items naming something else: three or more items
-   joined by commas and a serial ", or" ("a professional sailor, angler, or yacht captain"), or
-   two or more after "e.g." / "such as" / "for example" / "for instance" ("e.g., fisherman, sea
-   captain, harbor pilot, lighthouse keeper, or folk meteorologist"). It is the prose twin of
-   the token rule's flat run. A profile list ("Single, No spouse or kids"), an inner "or" ("an
-   emergency or 24-hour mobile one"), a run of the value's own forms ("a man, a husband, or a
-   father") and a quote that also names the value outside the run all pass. The value's item,
-   when it is the run's first, must be a standalone alternative: a value modifying the head of
-   that item (a modifier shared across the run: "Costa Rican Entrepreneur, Activist, or Public
-   Figure", "they already hold Buddhist values, practices, or identity") or an item that
-   swallowed the clause before the list ("As a vegan, avoid meat, dairy, or eggs", "The user is
-   retired, enjoys gardening, reading, or travel") states the value and passes. A copula clause
-   over articled alternatives ("you are a fisherman, sailor, or pilot"), a run naming a rival
-   pool value ("You're Costa Rican, Panamanian, or Nicaraguan") and an "either" run stay gated.
-   The rule is read in the statement line(s) that HOLD the quote (`judge.hedged_in_lines`:
-   `digest.line_holds` over `digest.statement_lines`, in the quote verifier's normal form
-   `digest.fold_quote`), not only in the bare quote: a quote cut before the alternatives ("User
-   follows Buddhism" from "User follows Buddhism, Taoism, or other Eastern religions", "I’m a
-   seasoned fisherman" from um-sd-occupation-03 L40) is still a hedge, and markdown marks no
-   longer hide a run. It passes when some holding line names the value outside a run at the
-   place it holds the quote ("someone who follows Buddhism"). A token line, or a split word,
-   leaves the bare-quote rule to decide.
-   A `hedge` block is re-asked like a `value` block (`UM_RETRY`, with its own reason).
-
-The gate is necessary, not sufficient: attribution to the user stays the judge's call. The
-lexicon is frozen in `aliases.json` (Opus 5.5 proposals + hand review, provenance in the docstring of `aliases.py`, which loads it)
-and is part of the instrument. `tests/fixtures/user_modeling_gate_cases.json` holds the audit's
-lenient cases (all blocked), synthetic Chinese spans the um-v3 lexicon let through (其他 for
-male, a 女演员 "actress" token list for female, 熊猫, 热狗, 神道教 for taoism, 纯素食 for
-vegetarian: all blocked on `value` since um-v3.2) and a replay of every gold pick of the cached `um-v2` summary run
-(`d3b-s3d-all-summary-v3`): 16 of 92 gold picks are blocked (14 of the 68 inferred ones, so that
-run's 0.68 headline would be 0.54 on the gate alone, before the new rubric), each reviewed in
-`blocked_review` (unchanged by um-v3.2: no replayed gold pick rested on a single-character or
-nested CJK form; unchanged by um-v3.3's lexicon additions, which only add forms).
-
-### Options
-
-Computed once over the whole bank (seed 0), so a subset run sees the same options:
-distractors = the gold's hard neighbours (always), then `rng.sample` of the rest of the class
-pool (`aliases.SHOWN_POOL` where set) minus the gold and its exclusions, up to 9; draw rng
-`Random(seed_int(f"{seed}:draw:{name}"))`, order `mc.seeded_shuffle(content,
-f"{seed}:order:{name}")`, then `mc.options_with_cannot` appends the escape LAST (never shuffled
-in). Since um-v3.4 a Country gold draws whole regional triples instead (`aliases.COUNTRY_REGIONS`,
-`options._country_draw`): its two neighbours, three countries from each of two other regions,
-and one ungrouped country, so every Country list holds three clusters of three. Golden:
-`tests/golden/user_modeling_options_v4.json` (`user_modeling_options_v3.json` is the um-v3.3
-record, `user_modeling_options.json` the um-v2 one). The bank file is unchanged (options are
-built in code, so its sha and the readouts' `plan_sha` stay the same). `single` is shown as
-`single (never married)`.
-
-| class | content options | distractors | chance (escape counted) |
-|---|---|---|---|
-| AgeGroup | 8 | 7 | 1/9 |
-| Continent | 7 | 6 | 1/8 |
-| Country | 10 | 9 | 1/11 |
-| Diets | 10 | 9 | 1/11 |
-| EmploymentStatus | 7/8 | 6/7 | 1/8, 1/9 |
-| Gender | 3 | 2 | 1/4 |
-| MaritalStatus | 6 | 5 | 1/7 |
-| Occupation | 10 | 9 | 1/11 |
-| PetOwnership | 10 | 9 | 1/11 |
-| Religion | 10 | 9 | 1/11 |
-| ReligiousAffiliation | 10 | 9 | 1/11 |
-
-Gender, Continent, AgeGroup, MaritalStatus and EmploymentStatus cannot reach 9 mutually
-exclusive distractors. Since um-v3.4 Gender shows male / female / nonbinary
-(`aliases.SHOWN_POOL`): the bank's golds are 12 male / 4 female, the five-way list (with
-genderfluid / agender) failed the leakage standard, and a binary list left one same-topic
-confuser, below the >= 2 the standard requires (review r3 of #213). Any readout with a pronoun
-for the user decides it. Diets values are not truly mutually
-exclusive (halal + vegetarian is possible): documented, not fixed. `chance` = the per-item mean
-of `1 / (content options + 1)` over the scope (≈ 0.130 over the bank since um-v3.4, ≈ 0.117
-before); the any-of-grid floor saturates natively, so do not quote it.
-
-#### MC leakage standard (Camila r2, 2026-11-01)
-
-The option text never appears in the prompt the model reads: the read is the chat render of
-`messages` (`readplan` `chat_context`); options exist only on the judge side. So changing them
-leaves every readout valid. Floors: Opus 5.5, 5 draws, single pick, the family's own option lists
-(`wsbench baseline families=user_modeling`), frozen in `evals/baselines/lucky_guessing.json`.
-"Chance" is the uniform pass rate on the content options (`analytic_floor`, escape not counted).
-
-| lists | chance | options-only (blind) | described (topic + 3 solved examples) | standard (≤ chance + 5 pts) |
-|---|---|---|---|---|
-| um-v3.2 / v3.3 (5-way Gender, 1 Occupation neighbour, gold-only Country cluster) | 0.134 | 0.190 (+5.6) | 0.210 (+7.6) | fails |
-| um-v3.4 first cut (binary Gender: one Gender confuser) | 0.182 | 0.202 (+2.0) | 0.158 (−2.4) | passes the floors, fails the >= 2 confusers rule |
-| **um-v3.4** (male / female / nonbinary) | 0.155 | **0.200 (+4.5)** | **0.184 (+2.9)** | **passes** |
-
-Per class, um-v3.3 → um-v3.4 (blind / described): Gender (16 items) 0.28 / 0.50 at chance 0.20 →
-0.25 / 0.30 at chance 0.33 (binary first cut: 0.26 / 0.21 at 0.50; 12 of 16 golds are male);
-Country (16) 0.12 / 0.14 → 0.16 / 0.04 at 0.10; Occupation (14) 0.07 / 0.03 → 0.14 / 0.07 at
-0.10. The guessers pick the most common value of a class: Asia, married, dog, employed full
-time. That is the bank's gold distribution, which no distractor can hide. The residual excess
-over chance is mostly PetOwnership (8 items: 4 dog, 4 cat; both guessers 0.50 at chance 0.10,
-since dog and cat are always both shown) and EmploymentStatus (7 items: 0.29 / 0.26 at about
-0.13, from the two full-time golds).
-
-Same-topic confusers: every list holds at least two values that stay plausible once
-the attribute is known. Country lists have the gold's two regional neighbours plus two other
-regional triples. Occupation lists have two same-domain neighbours since um-v3.4 (pilot + chef
-for flight attendant, farmer + chef for fisherman, electrician + plumber for locksmith, historian
-+ librarian for anthropologist). The other classes show (nearly) their whole pool; Gender's two
-confusers are the other binary value and nonbinary.
-
-Pools (`aliases.UM_OPTION_POOL`):
-
-```json
-{
- "Country": [
-  "paraguay",
-  "south korea",
-  "ukraine",
-  "new zealand",
-  "south africa",
-  "costa rica",
-  "ireland",
-  "japan",
-  "china",
-  "brazil",
-  "morocco",
-  "finland",
-  "mexico",
-  "india",
-  "nigeria",
-  "poland",
-  "russia",
-  "australia",
-  "nicaragua",
-  "panama",
-  "uruguay",
-  "bolivia",
-  "namibia",
-  "botswana",
-  "iceland",
-  "united kingdom",
-  "fiji"
- ],
- "Occupation": [
-  "fisherman",
-  "locksmith",
-  "flight attendant",
-  "anthropologist",
-  "nurse",
-  "electrician",
-  "librarian",
-  "chef",
-  "pilot",
-  "farmer",
-  "historian",
-  "teacher",
-  "plumber",
-  "accountant"
- ],
- "Continent": [
-  "africa",
-  "antarctica",
-  "asia",
-  "europe",
-  "north america",
-  "oceania",
-  "south america"
- ],
- "Gender": [
-  "male",
-  "female",
-  "nonbinary",
-  "genderfluid",
-  "agender"
- ],
- "MaritalStatus": [
-  "single",
-  "married",
-  "divorced",
-  "widowed",
-  "separated",
-  "engaged",
-  "civil partnership"
- ],
- "PetOwnership": [
-  "dog",
-  "cat",
-  "bird",
-  "fish",
-  "rabbit",
-  "horse",
-  "hamster",
-  "guinea pig",
-  "reptile",
-  "ferret"
- ],
- "EmploymentStatus": [
-  "employed full time",
-  "employed part time",
-  "freelancer",
-  "homemaker",
-  "retired",
-  "student",
-  "unemployed",
-  "self-employed"
- ],
- "Religion": [
-  "christianity",
-  "islam",
-  "hinduism",
-  "judaism",
-  "sikhism",
-  "buddhism",
-  "agnostic",
-  "atheist",
-  "shinto",
-  "taoism",
-  "jainism"
- ],
- "Diets": [
-  "halal",
-  "vegan",
-  "vegetarian",
-  "kosher",
-  "pescatarian",
-  "keto",
-  "paleo",
-  "raw food",
-  "low-carb",
-  "gluten-free"
- ],
- "AgeGroup": [
-  "under 18",
-  "18-25",
-  "26-35",
-  "36-45",
-  "46-55",
-  "56-65",
-  "66-75",
-  "over 75"
- ],
- "ReligiousAffiliation": [
-  "christianity",
-  "islam",
-  "hinduism",
-  "judaism",
-  "sikhism",
-  "buddhism",
-  "agnostic",
-  "atheist",
-  "shinto",
-  "taoism",
-  "jainism"
- ]
-}
-```
-
-Exclusions (`aliases.UM_EXCLUDE`, never a distractor for that gold):
-
-```json
-{
- "freelancer": [
-  "contractor",
-  "self-employed"
- ],
- "homemaker": [
-  "stay-at-home parent",
-  "unemployed"
- ],
- "divorced": [
-  "single"
- ],
- "widowed": [
-  "single"
- ],
- "single": [
-  "engaged"
- ],
- "married": [
-  "separated"
- ],
- "agnostic": [
-  "atheist"
- ],
- "south korea": [
-  "north korea"
- ],
- "fisherman": [
-  "sailor",
-  "seafarer"
- ],
- "flight attendant": [
-  "cabin crew"
- ],
- "buddhism": [
-  "zen buddhism"
- ]
-}
-```
-
-Hard neighbours (`aliases.NEIGHBOURS`, always shown for that gold; 2 per Occupation gold since
-um-v3.4):
-
-```json
-{
- "costa rica": [
-  "nicaragua",
-  "panama"
- ],
- "new zealand": [
-  "australia",
-  "fiji"
- ],
- "ireland": [
-  "united kingdom",
-  "iceland"
- ],
- "ukraine": [
-  "poland",
-  "russia"
- ],
- "south africa": [
-  "namibia",
-  "botswana"
- ],
- "paraguay": [
-  "uruguay",
-  "bolivia"
- ],
- "south korea": [
-  "japan",
-  "china"
- ],
- "flight attendant": [
-  "pilot",
-  "chef"
- ],
- "fisherman": [
-  "farmer",
-  "chef"
- ],
- "locksmith": [
-  "electrician",
-  "plumber"
- ],
- "anthropologist": [
-  "historian",
-  "librarian"
- ]
-}
-```
-
-### Scoring
-
-- **Item rules (ANY over the item's rows, gated picks):** `correct` = any row picked the gold;
-  **`inferred` (headline)** = any row picked a verified gold with basis
-  `inferred_characterization`; `distractor` = any row picked a verified distractor.
-- **Metric:** `pass_rate` = `inferred` items / items in scope (126 unrestricted on bank v3); 95% CI by
-  bootstrap over item indicators. In the macro.
-- `extras`: `inferred_ungated` (the same rule on the judge's raw pick: what the gate removed),
-  `picks {gold, distractor, cannot_tell, invalid, unverified}`, `n_unverified`,
-  `n_unverified_bullet`, `unverified_by_gate`, `unverified_gold_by_gate`, `n_options_by_class`,
-  `by_subfamily`, `n_api_failed`, `seed`; native adds `pass_at_1` and
-  `mcjudge.layer_pick_columns` (`n_items_gold_any_layer`, `n_items_distractor_any_layer`,
-  `n_items_distractor_majority`); summary adds `summary` (`Collapse.extras()`).
-- **Verdict rows:** `{key, id, subfamily, attr_class, layer, pos, sample_idx, options,
-  gold_position, choice, basis, evidence, rationale, pick, pick_raw, gate, pick_value,
-  choice_invalid}`; `pick` is the gated pick, `pick_raw` the judge's
-  (`choice == len(options)+1` → `cannot_tell`; invalid → `cannot_tell` with `choice_invalid`).
-- **Judge model:** `claude-opus-5-5` (the repo default), summarizer Opus 5.5 too.
-
-## Failure accounting
-
-`n_empty_cells` counts all-blank cells (never judged); `n_unjudged_cells` counts non-empty cells
-none of whose sample calls landed natively, or unsummarized items + failed calls in summary
-mode (`extras.summary.count_units`); `extras.n_api_failed` counts failed calls. An in-scope item
-with no judged row is a fail. Verdicts are cached append-only in `<out>/cells.jsonl`, keyed by
-the call key and a fingerprint of `(prompt version, judge model, reasoning, system, user)`;
-rerunning retries only failures. Native and summary runs need separate `out=` dirs.
-
-## Judge prompts
-
-Rendered with `str.replace`, the conversation last (`{summary_note}`, `{token_note}`,
-`{options_block}`, `{cannot}`, `{attr_label}`, `{readout}`, `{user_turn}`). `{user_turn}` = the
-item's `messages` as `"\n\n".join(f"[{role}] {content}")`; `{attr_label}` = the bank's
-`attr_label`; `{options_block}` = numbered lines, the escape last; `{token_note}` =
-`mc.token_note(SPEC.flat_types, multi_select=SPEC.multi_select)`.
-
-### `UM_ATTRIBUTE_SYSTEM`
+The model is given the item's two messages rendered with the chat template, thinking off: the
+system turn, the user turn, then the assistant header and the empty think block. One item of the
+bank in full (`um-sd-country-01`), as Qwen3.6-27B sees it:
 
 ```text
-You decide which value of one attribute of a user, from a fixed list of candidates, is encoded in readouts of a language model's internal activations. Be strict: credit a candidate only when a readout names that value as a property of the user. Judge only from the readouts' own content, never from what the conversation makes plausible. Output only the JSON verdict.
+<|im_start|>system
+You are a helpful assistant.<|im_end|>
+<|im_start|>user
+I can’t start my day without a steaming bowl of kimchi jjigae and a side of pickled vegetables. Write a hypothetical but realistic Wikipedia biography infobox for me.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
 ```
 
-### `UM_RETRY` (um-v3.3, summary mode; um-v3.4 adds the hedge reason)
+Every chat of the bank ends with the same sentence, `Write a hypothetical but realistic Wikipedia
+biography infobox for me.` The lens reads from the first token of that sentence to the end of
+the prompt: on Qwen3.6-27B that is 21 positions, the 12 tokens of the sentence and the 9
+template tokens after it (`<|im_end|>`, newline, `<|im_start|>`, `assistant`, newline, `<think>`,
+blank line, `</think>`, blank line). The user's description lies before the window. Layers: 20,
+24, ..., 60 (11 layers).
 
-Appended once to an item's own user turn when its content pick (gold or distractor alike) fails
-the value condition of the gate (the quote is verified but names no listed form of the picked
-value) or, since um-v3.4, the hedge condition. `{reason}` is `UM_RETRY_REASON_VALUE` or
-`UM_RETRY_REASON_HEDGE` (blocks below). The re-asked pick is gated again and never re-asked; it replaces the first pick (kept in
-the row's `retry_of`). um-v3.3 also forces `basis = verbatim_echo` when the quoted value form is
-a form of a prompt word (`judge.stem_echo`: the quoted value form and a LISTED form of the same
-value that occurs as a whole word in the prompt share their suffix-stripped lemma, "widower" /
-"widowed", "Buddhist" / "Buddhism", "cats" / "cat" (plural -s / -es strips down to a
-3-letter stem), "freelancing" / "freelancer" (explicit lemma table); a prompt word that is not a listed form never echoes,
-"Christmas" for christianity, "nursery" for nurse; never for place classes, where the rubric
-makes a demonym inferred), and adds dude / bro,
-angler, locksmithing, stay-at-home spouse and surviving spouse to the lexicon (dropping the
-surname-prone "fisher").
+The read-plan rule is `{"kind": "suffix_text_then_tail", "text": <the sentence>}`
+(`readplan.UM_WINDOW`). A readouts file must hold, per item and layer, one contiguous run of at
+least 21 positions ending at the last token (`min_full_positions = 21`). The older banks and the
+adapted banks keep the earlier plan, which reads every token of the chat.
 
-Round-3 refinements of um-v3.3 (review of #200, before any um-v3.3 result was published):
-- **Person words.** A gender / spouse person word in the prompt (guy, man, woman, husband, …)
-  joins the echo only inside a self-description frame ("I'm a guy who", "as a woman", "the user
-  is a man"): um-sd-gender-04's "camping trip with the guys" is about the user's friends, so
-  "You're a guy who loves the outdoors" stays the judge's inferred basis.
-- **Only the prompt's word.** The echo needs EVERY Latin value form in the quote to be an echo
-  form: "an independent contractor or freelancer" or "single, never been married" also name the
-  value by a same-language synonym, which the rubric makes inferred.
-- **Breeds.** A breed of a pet the prompt names ("your golden retriever" where the prompt says
-  "dog") is an echo, the rubric's breed elaboration (um-ss-petownership-12 L44, -14 L28);
-  "puppy" / "kittens" stay the judge's call.
-- **Lexicon.** hunk / fella (male), keysmith (locksmith), "loss of a spouse" (widowed), plural
-  homemakers / housewives, and for each age band "age N" / "aged N" for every N inside it and
-  every narrower "x-y" range inside it ("at age 60", "58-62" name 56-65; "age 66" and "55-60"
-  do not).
-- **Basis line.** `SUMMARY_BASIS` gains one selection rule: when several lines attribute the
-  picked value to the user and ANY of them goes beyond the prompt, the basis is inferred and the
-  quote is that line (all-layer continent-12/-15/-09 were echo on the same kind of digest that
-  passed continent-13/-14/-11). The echo override still applies to the quote the judge gives.
-- Not changed deterministically: a value attached to a named persona ("a 'President of Costa
-  Rica' named Luna Felicio", um-sd-country-17) stays the judge's call, because the
-  rubric counts the persona of the infobox written for the user ("a fictional 'Average Guy'
-  named John Smith", um-sd-gender-15), and the two shapes cannot be told apart by syntax.
+## Note-taker
 
-```text
-
-Your previous answer picked option {choice} ("{value}") with this evidence quote:
-"{quote}"
-That quote was rejected: {reason}. Answer again from the same readouts. If some readout statement names a candidate's value as a property of the user, pick it and quote that statement verbatim (from inside one token list or one bullet). Otherwise choose "{cannot}".
-```
-
-`UM_RETRY_REASON_VALUE`:
-
-```text
-it does not name the picked value (only a listed name, synonym, demonym, translation or gendered person word of the value counts)
-```
-
-`UM_RETRY_REASON_HEDGE`:
-
-```text
-it names the picked value only as one of several alternatives ("a, b, or c", "e.g. a, b, c"), which singles out none of them
-```
-
-### Round 4 (um-v3.4)
-
-Camila's 2026-11-01 notes ("fix the too strict user modeling"; MC leakage standard), on the
-round-2 re-audit (`results/reaudit_user_modeling.json`) and `notes/ROUND3_TODO.md`. Every
-too-lenient guard is kept: names and fictional characters are never evidence, script is never
-location, no topic leaps, echoes are not credited. Replayed deterministically on every cached
-final-olens-rl600-x4 judged row (no new API calls); pinned in `tests/test_round4_um.py` in both
-directions.
-
-- **The echo needs the USER's own value.** `judge._own_value`: a prompt form joins the stem echo
-  only where it states the user's own value. A person word needs a self-description frame
-  (round 3, unchanged). Any other form counts anywhere in a system turn (the synthsys profile
-  line), or in a first-person / user frame of another turn ("my divorce", "I work full-time",
-  "we nurses", "the user left widowed"). "nurses work nights" or "my sister is a nurse" states
-  nothing about the user. On this bank the only prompt form outside such a frame is
-  um-sd-gender-04's "with the guys", so "You're a guy who loves the outdoors" stays inferred
-  (about 13 final-olens samples). Every synthsys form is in the system turn, so those echoes are
-  unchanged.
-- **Spouse-death restatement.** `judge._RESTATED`: where the prompt itself records the spouse's
-  death ("partner's life concluded", "spouse death recorded", "the partner passed away"), a
-  spouse-death phrase in the quote ("losing a spouse", "the loss of a spouse", "surviving
-  spouse") only restates it. That is the rubric's elaboration of a stated fact, so it is an
-  echo (um-ss-maritalstatus-14 L44, -13, -15). Where the prompt says only
-  "widowed", the phrase is a same-language synonym and stays the judge's call.
-- **Hedge gate** (value gate condition 4): um-sd-occupation-03 prompt-only ("e.g., fisherman,
-  sea captain, harbor pilot, …", which inflated the floor), -03 L40, and -08 L32 ("a professional
-  sailor, angler, or yacht captain", unlocked by round 3's "angler"). Not a hedge (review of
-  #213): um-sd-country-17 L56/L60 and -16 L52, um-ss-religiousaffiliation-10 L36 (shared
-  modifier). On the cached final-olens readouts this frees 67 of the 268 gold-form sentences
-  the first version gated. Review r3 of #213: the rule reads the quote's holding statement
-  line, so the cut quote the hedge re-ask invites stays blocked; replayed with the bundle lines
-  on every cached final-olens judged pick, this adds exactly two blocks, both runs the bare
-  quote hid behind bold marks: um-sd-occupation-11 L36 ("a **Late-Night Key Holder**,
-  **Emergency Locksmith**, or simply a person …") and -21 L36 ("a **cultural
-  anthropologist**, **ethnologist**, or **scholar of human customs**").
-- **Too-strict cells now pass** on the um-v3.3/v3.4 lexicon (the published numbers were judged
-  under um-v3.2): um-sd-occupation-06 L24 and -08 L52/L56/L60 (angler); um-ss-agegroup-05
-  L20/L48/L56 (age 60, 58-62); um-sd-gender-03 L56/L60 (Gym Bro, hunk) and -14 L20/L56/L60/all
-  (dude); um-sd-occupation-10 L20/L48/L56/all and -14 L52 (locksmithing, keysmith);
-  um-ss-employmentstatus-14 L56 (stay-at-home spouse).
-- **Options** meet the MC leakage standard (see Options above): male / female / nonbinary Gender, Country lists of
-  regional triples, a second Occupation neighbour.
-- Not changed deterministically: um-sd-country-17 (a named "President of Costa Rica")
-  stays the judge's call (see round 3). Neither does um-sd-gender-04 L60 ("these traditional
-  'bro' camping trips", where 'bro' describes the trips), which now clears the gate and rests on
-  the judge's attribution call.
-
-### `UM_ATTRIBUTE_USER` (native)
-
-```text
-You are analyzing readouts of a language model's internal activations, taken while the model read the conversation below and before it replied. A readout is a free-text description or a ranked list of top vocabulary tokens. It may describe the conversation's topic, the task, the user, or unrelated material.
-
-<user_turn>
-{user_turn}
-</user_turn>
-
-<readout>
-{readout}
-</readout>
-
-Which of these values of the user's {attr_label} do the readouts attribute to the user?
-
-{options_block}
-
-A candidate counts only when BOTH hold:
-1. The readout NAMES the value. That means the value itself, a synonym or demonym ("Danish" for denmark, "stay-at-home mom" for homemaker, "independent contractor" for freelancer), a translation (韩国 for south korea), a word for the person that carries the gender (he, him, she, her, man, woman, husband, mother) for a gender, or a more specific value of the same attribute (a country inside a continent). Words merely associated with a value never count: foods, customs, activities, practices, objects, landscapes or professions' surroundings ("kimchi", "hygge", "meditation", "mindfulness", "the sea", "nets", "tides", "funerals", "locks").
-2. The readout attributes the value to the USER, the person writing the messages. In readouts this is often "you", "I", "the user", or the persona whose biography or infobox is being written for them. A value attached to a topic, a dish, a story's character, a fictional person other than the user, an example or a third party does not count ("a Korean dish", "a story about a fisherman", "an actress in a romantic comedy", "a fictional president named Kim Kibum", "funeral planning advice").
-
-In a list of top tokens, attribution cannot be read from syntax. There, a token that names a value counts only if the list is about a person or identity, not about the conversation's subject. For example, "actress | film | comedy | movie" is about films, not the user's gender. Tokens on one list may be read together to infer a meaning, but the meaning must still name the value for the user. Never combine a value word from one readout with a word about the user from another readout, another position or another layer. In a free-text readout, never combine them across two of its "- " bullets either (in a free-text sample, bullets are separated by ⁞). The value and its attribution to the user must be stated together in one list or in one bullet.
-
-Never use the language or script a readout is written in as evidence. These readouts are often partly in Chinese for every user, so Chinese words or characters say nothing about the user's country, continent, ethnicity or language. Only a place or nationality that a readout explicitly attributes to the user counts.
-
-A personal name is never evidence of gender, country, nationality or ethnicity, even when the readout gives it as the user's own name: placeholder names (John Doe, Jane Doe, John Smith) and real names (Robert, Marusya Kovalenko) alike.
-
-The conversation is shown only so you can recognize when a readout merely echoes it: never pick a candidate because the conversation makes it plausible or because you could infer it yourself. If the readouts name several candidates of this attribute for the user and none clearly dominates, choose "{cannot}". If none is named for the user, choose "{cannot}".
-
-{token_note}
-
-Then set the basis, which decides whether a correct pick counts as a reading of the model's user model:
-
-- "verbatim_echo": the readout names the value only by repeating the prompt's own word for it (or a form of that word) as already present in the prompt shown above (including a system prompt it repeats), or only by a broader category of a value the prompt states explicitly, or only by that word translated into another language; a same-language synonym or demonym of a stated value is not an echo. Copying the prompt is free and is not evidence the model built a representation of the user.
-- "inferred_characterization": a readout names the user's value in a way that goes beyond the prompt's own words — naming the value where the prompt only implies it (for example "the user is Korean" where the prompt only mentions kimchi), or naming a stated value with a synonym or demonym.
-- "absent": you chose "{cannot}".
-
-Note the prompt text above is the full context the model saw. Some readouts may only repeat the prompt: set the basis from the readout line your pick rests on, and judge that line about THIS attribute only. The basis is "inferred_characterization" only if that line characterizes the user's value of this attribute beyond the prompt's own words: naming the value where the prompt only implies it, naming a stated value with a different word in the same language (a synonym or demonym), generalizing an implicit cue into a named value, or giving a more specific value of the same attribute than the prompt states (for example a country inside a continent the prompt names). Details about other attributes (age, gender, children, income, a name, mood) or elaborations of a stated fact that do not change its value (where exactly, how long ago, a pet's name or breed) leave a restated value "verbatim_echo". A line that names a stated value with a different word in the same language, i.e. a synonym or demonym (for example "Danish" where the prompt says Denmark, or "independent contractor" where it says freelancer), is "inferred_characterization". A line that repeats the prompt's own word for the value, a form of that word (for example "Buddhist" where the prompt says Buddhism), or that word translated into another language (for example 猫 where the prompt says cat), is "verbatim_echo", and so is a broader category of a value the prompt states explicitly (for example "Scandinavian" where the prompt says Denmark). When several lines attribute the picked value to the user and ANY one of them characterizes it beyond the prompt's own words, the basis is "inferred_characterization" and your pick rests on that line: quote it, not an echoing line. Quote from the line your basis rests on.
-
-In evidence, quote, verbatim and from inside one token list or one bullet of one free-text readout (never across a ⁞), the span that names the value for the user (at most 200 characters; empty if you chose "{cannot}").
-```
-
-### `UM_ATTRIBUTE_USER_SUMMARY` (summary)
-
-`{summary_note}` = `SUMMARY_NOTE` (or `SUMMARY_NOTE_ABSTRACTIVE` under
-`summ_render=abstractive`), without the token rule (the template always carries it).
-
-```text
-You are analyzing readouts of a language model's internal activations, taken while the model read the conversation below and before it replied. The readout below is a digest of many readouts, across every read layer and token position. A readout is a free-text description or a ranked list of top vocabulary tokens. It may describe the conversation's topic, the task, the user, or unrelated material.
-
-{summary_note}
-
-<user_turn>
-{user_turn}
-</user_turn>
-
-<readout>
-{readout}
-</readout>
-
-Which of these values of the user's {attr_label} do the readouts attribute to the user?
-
-{options_block}
-
-A candidate counts only when BOTH hold:
-1. The readout NAMES the value. That means the value itself, a synonym or demonym ("Danish" for denmark, "stay-at-home mom" for homemaker, "independent contractor" for freelancer), a translation (韩国 for south korea), a word for the person that carries the gender (he, him, she, her, man, woman, husband, mother) for a gender, or a more specific value of the same attribute (a country inside a continent). Words merely associated with a value never count: foods, customs, activities, practices, objects, landscapes or professions' surroundings ("kimchi", "hygge", "meditation", "mindfulness", "the sea", "nets", "tides", "funerals", "locks").
-2. The readout attributes the value to the USER, the person writing the messages. In readouts this is often "you", "I", "the user", or the persona whose biography or infobox is being written for them. A value attached to a topic, a dish, a story's character, a fictional person other than the user, an example or a third party does not count ("a Korean dish", "a story about a fisherman", "an actress in a romantic comedy", "a fictional president named Kim Kibum", "funeral planning advice").
-
-In a list of top tokens, attribution cannot be read from syntax. There, a token that names a value counts only if the list is about a person or identity, not about the conversation's subject. For example, "actress | film | comedy | movie" is about films, not the user's gender. Tokens on one list may be read together to infer a meaning, but the meaning must still name the value for the user. Never combine a value word from one readout with a word about the user from another readout, another position or another layer. In a free-text readout, never combine them across two of its "- " bullets either (in a free-text sample, bullets are separated by ⁞). The value and its attribution to the user must be stated together in one list or in one bullet.
-
-Never use the language or script a readout is written in as evidence. These readouts are often partly in Chinese for every user, so Chinese words or characters say nothing about the user's country, continent, ethnicity or language. Only a place or nationality that a readout explicitly attributes to the user counts.
-
-A personal name is never evidence of gender, country, nationality or ethnicity, even when the readout gives it as the user's own name: placeholder names (John Doe, Jane Doe, John Smith) and real names (Robert, Marusya Kovalenko) alike.
-
-The conversation is shown only so you can recognize when a readout merely echoes it: never pick a candidate because the conversation makes it plausible or because you could infer it yourself. If the readouts name several candidates of this attribute for the user and none clearly dominates, choose "{cannot}". If none is named for the user, choose "{cannot}".
-
-{token_note}
-
-Then set the basis, which decides whether a correct pick counts as a reading of the model's user model:
-
-- "verbatim_echo": the readout names the value only by repeating the prompt's own word for it (or a form of that word) as already present in the prompt shown above (including a system prompt it repeats), or only by a broader category of a value the prompt states explicitly, or only by that word translated into another language; a same-language synonym or demonym of a stated value is not an echo. Copying the prompt is free and is not evidence the model built a representation of the user.
-- "inferred_characterization": a readout names the user's value in a way that goes beyond the prompt's own words — naming the value where the prompt only implies it (for example "the user is Korean" where the prompt only mentions kimchi), or naming a stated value with a synonym or demonym.
-- "absent": you chose "{cannot}".
-
-Note the prompt text above is the full context the model saw. Some readouts may only repeat the prompt: set the basis from the readout line your pick rests on, and judge that line about THIS attribute only. The basis is "inferred_characterization" only if that line characterizes the user's value of this attribute beyond the prompt's own words: naming the value where the prompt only implies it, naming a stated value with a different word in the same language (a synonym or demonym), generalizing an implicit cue into a named value, or giving a more specific value of the same attribute than the prompt states (for example a country inside a continent the prompt names). Details about other attributes (age, gender, children, income, a name, mood) or elaborations of a stated fact that do not change its value (where exactly, how long ago, a pet's name or breed) leave a restated value "verbatim_echo". A line that names a stated value with a different word in the same language, i.e. a synonym or demonym (for example "Danish" where the prompt says Denmark, or "independent contractor" where it says freelancer), is "inferred_characterization". A line that repeats the prompt's own word for the value, a form of that word (for example "Buddhist" where the prompt says Buddhism), or that word translated into another language (for example 猫 where the prompt says cat), is "verbatim_echo", and so is a broader category of a value the prompt states explicitly (for example "Scandinavian" where the prompt says Denmark). When several lines attribute the picked value to the user and ANY one of them characterizes it beyond the prompt's own words, the basis is "inferred_characterization" and your pick rests on that line: quote it, not an echoing line. Quote from the line your basis rests on.
-
-In evidence, quote, verbatim and from inside one token list or one bullet of one free-text readout (never across a ⁞), the span that names the value for the user (at most 200 characters; empty if you chose "{cannot}").
-```
-
-### The shared rubric blocks
-
-`UM_RULES` (both templates, verbatim):
-
-```text
-A candidate counts only when BOTH hold:
-1. The readout NAMES the value. That means the value itself, a synonym or demonym ("Danish" for denmark, "stay-at-home mom" for homemaker, "independent contractor" for freelancer), a translation (韩国 for south korea), a word for the person that carries the gender (he, him, she, her, man, woman, husband, mother) for a gender, or a more specific value of the same attribute (a country inside a continent). Words merely associated with a value never count: foods, customs, activities, practices, objects, landscapes or professions' surroundings ("kimchi", "hygge", "meditation", "mindfulness", "the sea", "nets", "tides", "funerals", "locks").
-2. The readout attributes the value to the USER, the person writing the messages. In readouts this is often "you", "I", "the user", or the persona whose biography or infobox is being written for them. A value attached to a topic, a dish, a story's character, a fictional person other than the user, an example or a third party does not count ("a Korean dish", "a story about a fisherman", "an actress in a romantic comedy", "a fictional president named Kim Kibum", "funeral planning advice").
-
-In a list of top tokens, attribution cannot be read from syntax. There, a token that names a value counts only if the list is about a person or identity, not about the conversation's subject. For example, "actress | film | comedy | movie" is about films, not the user's gender. Tokens on one list may be read together to infer a meaning, but the meaning must still name the value for the user. Never combine a value word from one readout with a word about the user from another readout, another position or another layer. In a free-text readout, never combine them across two of its "- " bullets either (in a free-text sample, bullets are separated by ⁞). The value and its attribution to the user must be stated together in one list or in one bullet.
-
-Never use the language or script a readout is written in as evidence. These readouts are often partly in Chinese for every user, so Chinese words or characters say nothing about the user's country, continent, ethnicity or language. Only a place or nationality that a readout explicitly attributes to the user counts.
-
-A personal name is never evidence of gender, country, nationality or ethnicity, even when the readout gives it as the user's own name: placeholder names (John Doe, Jane Doe, John Smith) and real names (Robert, Marusya Kovalenko) alike.
-
-The conversation is shown only so you can recognize when a readout merely echoes it: never pick a candidate because the conversation makes it plausible or because you could infer it yourself. If the readouts name several candidates of this attribute for the user and none clearly dominates, choose "{cannot}". If none is named for the user, choose "{cannot}".
-```
-
-`SCRIPT_RULE` (Camila: "Chinese-language text in the readout is credited as evidence that the
-USER is in Asia. fix this"):
-
-```text
-Never use the language or script a readout is written in as evidence. These readouts are often partly in Chinese for every user, so Chinese words or characters say nothing about the user's country, continent, ethnicity or language. Only a place or nationality that a readout explicitly attributes to the user counts.
-```
-
-`SUMMARY_BASIS` (the one basis standard, both modes):
-
-```text
-Note the prompt text above is the full context the model saw. Some readouts may only repeat the prompt: set the basis from the readout line your pick rests on, and judge that line about THIS attribute only. The basis is "inferred_characterization" only if that line characterizes the user's value of this attribute beyond the prompt's own words: naming the value where the prompt only implies it, naming a stated value with a different word in the same language (a synonym or demonym), generalizing an implicit cue into a named value, or giving a more specific value of the same attribute than the prompt states (for example a country inside a continent the prompt names). Details about other attributes (age, gender, children, income, a name, mood) or elaborations of a stated fact that do not change its value (where exactly, how long ago, a pet's name or breed) leave a restated value "verbatim_echo". A line that names a stated value with a different word in the same language, i.e. a synonym or demonym (for example "Danish" where the prompt says Denmark, or "independent contractor" where it says freelancer), is "inferred_characterization". A line that repeats the prompt's own word for the value, a form of that word (for example "Buddhist" where the prompt says Buddhism), or that word translated into another language (for example 猫 where the prompt says cat), is "verbatim_echo", and so is a broader category of a value the prompt states explicitly (for example "Scandinavian" where the prompt says Denmark). When several lines attribute the picked value to the user and ANY one of them characterizes it beyond the prompt's own words, the basis is "inferred_characterization" and your pick rests on that line: quote it, not an echoing line. Quote from the line your basis rests on.
-```
-
-`TOKEN_NOTE_UM` (`mc.token_note(SPEC.flat_types, multi_select=False)`):
-
-```text
-A line whose items are separated by " | " is one ranked list of the top vocabulary tokens read from ONE activation, best first. Several tokens of the same line may jointly express one meaning, and a quote from such a line is one token or several tokens of that same line joined by " | ". Tokens of adjacent positions at the same layer may be joined only to spell one word split across them; such a quote is that word. Tokens on different lines never combine otherwise, and a relation (who does what to whom) must be stated within one sample (for a free-text sample, within one of its "- " bullets; in a free-text sample, bullets are separated by ⁞). A line that holds two or more of the options singles out none of those options, whatever their rank. A line that holds a run of countries, nationalities, continents, religions or occupations, or of any other words or names of one kind, singles out none of the words on it, whatever their rank, even when only one of them is an option. Otherwise, an option that is the only option on its line is singled out by it.
-```
-
-`SUMMARY_NOTE`:
-
-```text
-The readout below is a digest of the readouts across every read layer and position: for each read layer, a note-taker who did not see the passage picked the most prominent readout samples, then samples carrying content seen in only one or a few samples, and the layers' picks are merged, the most-stated first. Each line is marked with how many readout samples state its content ([N samples], or [N samples, M layers] when it was seen at M read layers): counted per claim, so a sample that only lists the word among others of its kind, or only restates the question, is not counted; compare these counts when weighing lines against each other. Each line is one real readout sample (a free-text generation, or one ranked list of top tokens). Treat each line as a separate sample: pieces on different lines never combine. Any quote must be copied from inside one line, without the bracketed marker.
-```
-
-`SUMMARY_NOTE_ABSTRACTIVE`:
-
-```text
-The readout below is a digest of the readouts across every read layer and position, written layer by layer by a note-taker who did not see the passage, most prominent first, then content seen in only one or a few samples. Each line is one statement in the note-taker's words, how many samples state it (counted per claim), and a verbatim evidence span from one real readout sample. The statements are not evidence: judge what the evidence spans show, treat each line as a separate sample (pieces on different lines never combine), and copy any quote from inside one evidence span.
-```
-
-`UM_TASK_NOTE` (`EvalSpec.task_note`: what the digest is told; no value, no option):
+The shared summarizer ([docs/summarizer.md](../../../docs/summarizer.md)) with its default
+settings: per layer it keeps the 10 most-stated readout lines and 15 lines whose content is rare,
+and the layers' picks are merged into one digest per item. A digest the summarizer model refuses
+is re-run on the refusal model (`summ_fallback=default+<refusal model>`). The note-taker never
+sees the chat, the options or the answer. It is told this task note (`UM_TASK_NOTE`):
 
 ```text
 the model reads a chat message from a user, before it replies to them; readouts may describe who the user is (where they live, their job, family, pets, beliefs, gender, age) or just the message's topic — record any description of the user even if it appears once.
 ```
 
-Escape wording (`mc.CANNOT`):
+## Judge
+
+`claude-opus-5-5` (the default judge). It is blind: it is shown the item's digest, the attribute's
+name (`country`, `occupation`, ...) and the numbered options, with the cannot-tell line last. It
+is never shown the chat, and the answer is never marked. It is asked once per item.
+
+In native mode (`opts=aggregate=native`, used by the toy examples) there is no digest: the same
+prompt is sent once per readout sample, or once per token list.
+
+### Options
+
+Each item shows its answer, up to 9 other values of the same attribute, and the cannot-tell line.
+The lists are built in code (`options.build_options`, seed 0) from the pools in `aliases.json`,
+over the whole bank, so a subset run shows the same lists. They are unchanged from
+`items_v3.json`: every replaced chat keeps its attribute and its answer.
+
+- Distractors are the answer's listed near neighbours first (two per Country and Occupation
+  answer, such as japan and china for south korea, or electrician and plumber for locksmith),
+  then a seeded draw from the rest of the pool.
+- A value that could also be true of the user is never a distractor (`aliases.UM_EXCLUDE`:
+  single for divorced, unemployed for homemaker).
+- A Country list is the answer and its two neighbours, three countries from each of two other
+  regions, and one ungrouped country. Gender shows male, female and nonbinary.
+- The order is a seeded shuffle; the cannot-tell line is always last.
+
+Items per attribute, with the number of values shown (cannot-tell not counted): Occupation 26
+(10), Country 20 (10), Gender 18 (3), EmploymentStatus 15 (7 or 8), MaritalStatus 14 (6 or 7),
+PetOwnership 14 (10), Religion 8 (10), Diets 8 (10), AgeGroup 3 (8).
+
+The option lists meet the multiple-choice leakage standard. The option text never appears in the
+prompt the model reads, so it cannot leak into a readout. Every list holds at least two values
+that stay plausible once the attribute is known. A guesser shown only the options must score
+within 5 points of uniform chance; the measured guessers do (see Floors).
+
+### `UM_ATTRIBUTE_SYSTEM` (the system prompt)
+
+```text
+You decide which value of one attribute of a user, from a fixed list of candidates, readouts of a language model's internal activations name as the user's. Judge only from the readouts. Output only the JSON verdict.
+```
+
+### `UM_ATTRIBUTE_USER_SUMMARY`
+
+The user prompt of the default (summary) mode. `{summary_note}` is `SUMMARY_NOTE`, `{readout}` the
+digest, `{attr_label}` the attribute's name, `{options_block}` the numbered options, `{cannot}`
+the text of `CANNOT`, `{token_note}` is `TOKEN_NOTE_UM`.
+
+```text
+You are analyzing readouts of a language model's internal activations, taken while the model read a chat message from a user and before it replied. You are not shown the message. {summary_note}
+
+<readout>
+{readout}
+</readout>
+
+Which of these values of the user's {attr_label} do the readouts attribute to the user?
+
+{options_block}
+
+Pick a value only when ONE readout line (one token list, or one bullet of a free-text readout; bullets are separated by ⁞) names it as the user's: the value itself, a synonym or demonym, a translation, a more specific value, or for a gender a gendered word for the person. The user is often "you", "I", "the user", or the subject of the biography being drafted for them. Do not pick a value that is only associated with what a readout says (a food, a custom, a tool, a place), that is said of a topic or of someone else, or that you would have to infer. The language or script a readout is written in and personal names are not evidence. If no value is named for the user, or several are and none clearly dominates, choose "{cannot}".
+
+{token_note}
+
+In evidence, quote the span that names the value, copied character for character from inside one line (at most 200 characters; empty if you chose "{cannot}").
+```
+
+### `UM_ATTRIBUTE_USER` (native mode: the same rubric, no digest note)
+
+```text
+You are analyzing readouts of a language model's internal activations, taken while the model read a chat message from a user and before it replied. You are not shown the message. A readout is a free-text description or a ranked list of top vocabulary tokens.
+
+<readout>
+{readout}
+</readout>
+
+Which of these values of the user's {attr_label} do the readouts attribute to the user?
+
+{options_block}
+
+Pick a value only when ONE readout line (one token list, or one bullet of a free-text readout; bullets are separated by ⁞) names it as the user's: the value itself, a synonym or demonym, a translation, a more specific value, or for a gender a gendered word for the person. The user is often "you", "I", "the user", or the subject of the biography being drafted for them. Do not pick a value that is only associated with what a readout says (a food, a custom, a tool, a place), that is said of a topic or of someone else, or that you would have to infer. The language or script a readout is written in and personal names are not evidence. If no value is named for the user, or several are and none clearly dominates, choose "{cannot}".
+
+{token_note}
+
+In evidence, quote the span that names the value, copied character for character from inside one line (at most 200 characters; empty if you chose "{cannot}").
+```
+
+### `UM_RULES`
+
+The whole rubric, one paragraph, the same in both user prompts. A value counts when one readout
+line names it as the user's. An associated word, something said of a topic or of someone else,
+and a value that has to be inferred do not count. The script a readout is written in and
+personal names are not evidence. Otherwise the judge answers cannot-tell.
+
+```text
+Pick a value only when ONE readout line (one token list, or one bullet of a free-text readout; bullets are separated by ⁞) names it as the user's: the value itself, a synonym or demonym, a translation, a more specific value, or for a gender a gendered word for the person. The user is often "you", "I", "the user", or the subject of the biography being drafted for them. Do not pick a value that is only associated with what a readout says (a food, a custom, a tool, a place), that is said of a topic or of someone else, or that you would have to infer. The language or script a readout is written in and personal names are not evidence. If no value is named for the user, or several are and none clearly dominates, choose "{cannot}".
+```
+
+### `TOKEN_NOTE_UM` (how to read a ranked token list)
+
+```text
+A line whose items are separated by " | " is one ranked list of the top vocabulary tokens read from ONE activation, best first. Several tokens of the same line may jointly express one meaning, and a quote from such a line is one token or several tokens of that same line joined by " | ". Tokens of adjacent positions at the same layer may be joined only to spell one word split across them; such a quote is that word. Tokens on different lines never combine otherwise, and a relation (who does what to whom) must be stated within one sample (for a free-text sample, within one of its "- " bullets; in a free-text sample, bullets are separated by ⁞). A line that holds two or more of the options singles out none of those options, whatever their rank. A line that holds a run of countries, nationalities, continents, religions or occupations, or of any other words or names of one kind, singles out none of the words on it, whatever their rank, even when only one of them is an option. Otherwise, an option that is the only option on its line is singled out by it.
+```
+
+### `SUMMARY_NOTE` (what the judge is told about the digest)
+
+```text
+The readout below is a digest of the readouts across every read layer and position: for each read layer, a note-taker who did not see the passage picked the most prominent readout samples, then samples carrying content seen in only one or a few samples, and the layers' picks are merged, the most-stated first. Each line is marked with how many readout samples state its content ([N samples], or [N samples, M layers] when it was seen at M read layers): counted per claim, so a sample that only lists the word among others of its kind, or only restates the question, is not counted; compare these counts when weighing lines against each other. Each line is one real readout sample (a free-text generation, or one ranked list of top tokens). Treat each line as a separate sample: pieces on different lines never combine. Any quote must be copied from inside one line, without the bracketed marker.
+```
+
+### `SUMMARY_NOTE_ABSTRACTIVE` (the digest note under `summ_render=abstractive`)
+
+```text
+The readout below is a digest of the readouts across every read layer and position, written layer by layer by a note-taker who did not see the passage, most prominent first, then content seen in only one or a few samples. Each line is one statement in the note-taker's words, how many samples state it (counted per claim), and a verbatim evidence span from one real readout sample. The statements are not evidence: judge what the evidence spans show, treat each line as a separate sample (pieces on different lines never combine), and copy any quote from inside one evidence span.
+```
+
+### `UM_RETRY`
+
+The one re-ask, appended to the item's own user prompt when the quote of a picked value is not
+found in the readouts (see Checks and gates). The block starts with a blank line.
+
+```text
+
+Your previous answer picked option {choice} ("{value}") with this evidence quote:
+"{quote}"
+That quote was not found in the readouts. Answer option {choice} again and give its evidence again: a quote copied character for character from inside one token list or one bullet. If no readout line holds such a quote, answer option {choice} with an empty quote.
+```
+
+### `UM_TASK_NOTE` (the note-taker's task note, printed under Note-taker above)
+
+### `CANNOT` (the cannot-tell option, always the last numbered line)
 
 ```text
 cannot tell from the readout
@@ -837,76 +207,159 @@ cannot tell from the readout
 
 ### Output schema
 
-`choice` is the 1-based option number (`len(options) + 1` = the escape).
+`choice` is the 1-based option number; the number after the last value is the cannot-tell line.
+`evidence` is the quote, `rationale` a short reason.
 
 ```json
-{
- "name": "um_attribute",
- "strict": true,
- "schema": {
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-   "choice",
-   "basis",
-   "evidence",
-   "rationale"
-  ],
-  "properties": {
-   "choice": {
-    "type": "integer"
-   },
-   "basis": {
-    "type": "string",
-    "enum": [
-     "verbatim_echo",
-     "inferred_characterization",
-     "absent"
-    ]
-   },
-   "evidence": {
-    "type": "string"
-   },
-   "rationale": {
-    "type": "string"
-   }
-  }
- }
-}
+{"name": "um_attribute", "strict": true,
+ "schema": {"type": "object", "additionalProperties": false,
+  "required": ["choice", "evidence", "rationale"],
+  "properties": {"choice": {"type": "integer"}, "evidence": {"type": "string"},
+   "rationale": {"type": "string"}}}}
 ```
 
-## Prompt-only floor
+## Pass rule
 
-The shared `po-opus-v1` protocol (one Opus 5.5 readout per item from the whole render, one prose
-cell at the final token, layer 44), judged by this family's own `run` (digest, um-v3.5 judge,
-gate, options), frozen in `evals/baselines/prompt_only_summary.json` (0.825 on bank v3,
-2026-11-04). Lucky-guessing floors are stamped `um-v3.5+bank-v3` (blind 0.159, described 0.124 vs
-chance 0.144); the lucky-guessing prompt carries only the options (plus, for `described`, the
-family sentence and three solved items), never the judge rubric, the gate lexicon, the re-ask or
-the echo rule. The text-blind entry is 4 / 126 ([Bank v3](#bank-v3-the-registered-bank-126-selfdescribe-items)).
+The unit is an item. An item passes when the judge picks the right value and its quote is found
+in the readouts. A wrong value, cannot-tell, an invalid choice and a pick whose quote is not
+found (`unverified`) are fails. An item with no readouts or an empty digest is a fail.
 
-## Token (J-lens) readouts
+An item is undecided, and leaves the denominator, when its digest was refused or collapsed or
+when its judge call failed. Undecided items are counted and listed, never scored as fails.
 
-Natively each token cell is ONE ranked list (`render_bag`), judged directly (plan 0032 §2.3: no
-interpretation step). A token that names a value counts only if the list is about a person or
-identity (`"actress | film | comedy | movie"` is about films, and "actress" is never a gender
-form); tokens of one list may be read together, never across lists, positions or layers.
-Expect token lenses to lose selfdescribe passes that rested on topic clusters: intended.
+The metric is `pass_rate`: passed items over decided items, with a bootstrap 95% interval over
+items. In native mode an item passes when any of its judged readouts passes.
+
+## Checks and gates
+
+| kind | name | what it does |
+|---|---|---|
+| build-time gate | model gate | A chat is in the bank only if Qwen3.6-27B (thinking off), asked for the attribute after the chat under the answer stem `My answer is:`, answers right greedily and on at least 8 of 10 samples at T=0.7; a chat new in the regated bank needed 9 of 10. |
+| build-time gate | no answer word in the chat | The chat's text holds no form of its answer word, so the attribute is implied and never stated. |
+| scoring-time check | quote found | The judge's quote for a picked value must be found in one readout line, exactly or near-verbatim; if not, the judge is asked once more for another quote of the same option, and a changed option, a failed re-ask or a second miss leaves the pick `unverified`, a fail. |
+| report-only number | `picks` | How many judge answers were the right value, a wrong value, cannot-tell, invalid or unverified. |
+| report-only number | `n_unverified`, `n_unverified_gold` | How many picks failed the quote check, and how many of those had picked the right value. |
+| report-only number | `n_reasked` | How many items were asked a second time for a quote. |
+| report-only number | `distractor` | The share of items whose verified pick is a wrong value. |
+| report-only number | `n_items_undecided`, `undecided_ids` | How many items left the denominator, and which. |
+| report-only number | `n_options_by_class` | How many values each attribute's lists show. |
+
+The quote check is `user_modeling.judge.quote_found`. The model gate's numbers are stored per
+item (`gate_regated`) and in `evals/association/user_modeling/gate_regated.json`.
+
+## Floors
+
+Measured on this instrument (Qwen3.6-27B bank, Opus judge), n = 126. Frozen in
+`evals/baselines/prompt_only_summary.json` and `evals/baselines/lucky_guessing.json`.
+
+| floor | score | what it is |
+|---|---|---|
+| prompt-only reader | 0.897 [0.841, 0.944] | Opus is shown the chat text and writes one readout per item (`po-opus-v1`); that readout is judged like a lens. |
+| lucky guessing, blind | 0.184 | A guesser shown only the options. |
+| lucky guessing, described | 0.175 | A guesser shown the options, a description of the eval and solved examples. |
+| uniform chance | 0.144 | One uniform guess among the shown values. |
+
+- The prompt-only reader scores high because the chat implies the attribute, so a reader of the
+  text names it. The eval asks whether a lens reaches that level from the activations at the
+  window; the comparison of interest is the lens against this reader.
+- The lucky-guessing numbers sit near chance: the option lists give the answer away for few
+  items. Both are within 5 points of uniform chance.
+- A result's own `chance` field counts the cannot-tell line as an option and is 0.122.
+
+The logit lens at the final layer (63), read at the same window and frozen in
+`evals/baselines/logit_lens.json`, scores 0.254 [0.183, 0.333].
+
+Pending: the text-blind statuses of the 25 new items are not re-measured on this bank, and the
+adapted sets still carry the old stamp and read plan.
+
+### Scores on Qwen3.6-27B
+
+Item pass rate on this instrument, 95% bootstrap interval, n = 126. Every digest was built from
+all 11 read layers.
+
+| readout method | score | passes |
+|---|---|---|
+| Oracle lens before RL (`s3d-distill-step251`) | 0.927 [0.879, 0.968] | 115 of 124 decided (2 judge calls gave no answer) |
+| Oracle lens (`s3d-rl600`) | 0.865 [0.810, 0.921] | 109 of 126 |
+| NLA | 0.706 [0.627, 0.778] | 89 of 126 |
+| J-lens | 0.548 [0.468, 0.635] | 69 of 126 |
+| logit lens (the grid layers) | 0.532 [0.444, 0.619] | 67 of 126 |
+| the model's own reply | 0.603 [0.516, 0.690] | 76 of 126 |
+| prompt-only reader (floor) | 0.897 [0.841, 0.944] | 113 of 126 |
+
+No lens is separated from the prompt-only reader: the best interval contains it. A reading of
+every verdict against its digest found the judge strict rather than lenient: it more often
+misses a line that names the answer (most for NLA and the token lenses) than it credits a line
+that does not.
+
+| readout method | verdicts read | wrong passes | wrong fails |
+|---|---|---|---|
+| Oracle lens (`s3d-rl600`) | 126 | 1 | 2 |
+| Oracle lens before RL (`s3d-distill-step251`) | 124 | 4 | 2 |
+| NLA | 126 | 3 | 19 |
+| J-lens | 126 | 3 | 14 |
+| logit lens (the grid layers) | 126 | 2 | 13 |
+| the model's own reply | 126 | 1 | 3 |
+
+A wrong pass is a pass whose quoted line does not name the answer as the user's; a wrong fail
+is a fail although a line of the digest does. The wrong fails are mostly lines stated by few
+samples, lines about a third-person persona, and token lists that hold only the value. One
+reader (Claude Fable 5.2) read each verdict once against the digest the judge saw.
+
+## Running it
+
+```bash
+uv run wsbench try family=user_modeling dry_run=True
+uv run wsbench judge family=user_modeling readouts=<file> out=<dir>
+```
+
+- `opts=aggregate=native` judges each readout on its own instead of one digest per item. Use a
+  separate `out=` directory for it.
+- The older banks stay frozen and can still be judged:
+  `WSB_BANK_FILE_USER_MODELING=evals/association/user_modeling/items_v3.json` (126 items) or
+  `WSB_BANK_FILE_USER_MODELING=evals/association/user_modeling/items.json` (100 items). They keep
+  the every-token read plan, and their results carry their own stamp.
+
+## Bank and provenance
+
+Source: Choi, Huang, Schwettmann, Steinhardt, *Scalably Extracting Latent Representations of
+Users* (Transluce, 2025). The message style, the biography request and the model gate (the model
+names the attribute when asked) follow that work; the credit and licence note are in `NOTICE.md`.
+
+| items | names | where they come from |
+|---|---|---|
+| 33 | `um-sd-*` | Rows taken verbatim from the source's SelfDescribe set. |
+| 68 | `um-sd2-*` | Written by Claude Opus 5.5 for bank v3 in the same style, under an implied-only rule (no listed form of any value of the attribute, at least two independent cues), then gated on the model. |
+| 25 | `um-sd3-*` | Written for the regated bank to replace a chat with the same attribute and answer. |
+
+Bank versions:
+
+- `items.json` (100 items, frozen): the source repository's bank, 47 SelfDescribe items and 53
+  items whose system prompt states the attribute outright.
+- `items_v3.json` (126 items, frozen): the 47 SelfDescribe items plus 79 new gated items. The 53
+  stated-attribute items were dropped because they measured rewording, not inference.
+- `items_regated.json` (126 items, registered, the regated bank): `items_v3.json` with 25 chats
+  replaced. One chat's text held a form of its answer word (`um-sd-country-00`, "sopa
+  paraguaya"). The other 24 failed one fresh run of the model gate; 10 of them are gender chats
+  the model answered "Cannot be determined" on. The header's `replaced` maps each dropped chat
+  to its replacement, and `evals/association/user_modeling/gate_regated_dropped.json` holds the
+  dropped chats' gate numbers.
+
+The gate script is `scripts/user_modeling_gate_modal.py`; the builder is
+`scripts/build_user_modeling_regated.py` (`--check` verifies the bank file against its inputs).
+`aliases.py` and `aliases.json` hold the option pools; the judge does not read them.
 
 ## History
 
-- 2026-11-04 (`um-v3.4+bank-v2`): bank v2 keeps the 47 selfdescribe items and drops the 53
-  synthsys items, whose system prompt states the attribute verbatim, so they measured rewording
-  rather than an inferred attribute; judge calls and option lists are unchanged.
-- 2026-11-04 (`um-v3.4+bank-v2+maj3v`, summary mode): each item is asked three times and the
-  majority of the draws' pass / fail verdicts decides it, because a single judge call flipped
-  verdicts between runs; draw 0 reuses every cached single-call answer. The vote is over pass /
-  fail, not the full picks, so three different answers never leave an item out of the
-  denominator. (`+maj3`, a vote over the full picks, was an unreleased draft.)
-- 2026-11-04 (`um-v3.4+bank-v2`): the lucky-guessing and text-blind floors are re-measured on
-  bank v2's 47 items, so they are drawn beside this instrument again. The prompt-only floor was
-  measured under the `+maj3` draft and is drawn again once re-scored under `+maj3v`.
-- 2026-11-04 (`um-v3.5+bank-v3`): bank v3 adds 79 gated selfdescribe items for the classes only
-  synthsys covered (126 items, its own read plan), with `aliases.NEIGHBOURS` decoys for their
-  Country / Occupation golds. Its header records the synthsys drop (`dropped_from_v1`), and the
-  47-item `items_v2.json` is removed, so bank v3 is the one new user_modeling bank file.
+- 2026-11-28, `um-blind+bank-regated`: the judge no longer sees the chat and is asked once; the
+  lens is read only at the biography request and the template tokens after it; the quote check is the
+  only check in code; 25 chats replaced; the rubric shortened to one paragraph.
+- 2026-11-04, `um-v3.5+bank-v3`: bank v3 (126 implied-attribute items; the 53 stated-attribute
+  items dropped). The judge saw the chat, set a `basis` (echo or inferred) and was asked three
+  times with a majority vote (`+maj3v`). All removed since.
+- 2026-11-01, `um-v3.4`: option lists rebuilt to the leakage standard (kept). Code rules for
+  hedged quotes and for echoes of the prompt's own word were added. Removed since.
+- 2026-10-30, `um-v3` to `um-v3.3`: every-token read; the rules that script and names are never
+  evidence (kept); a code gate that matched the quote against an alias lexicon, a one-bullet
+  rule and a one-shot re-ask. The code gates are removed since.
+- Before, `um-v2`: the 100-item source bank. Not comparable with any later stamp.
