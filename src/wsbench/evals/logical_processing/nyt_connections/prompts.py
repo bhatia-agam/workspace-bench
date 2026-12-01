@@ -12,7 +12,10 @@ member words as the only evidence). ``NATIVE_MC`` / ``USER_NATIVE``: the native 
 from wsbench import mc
 from wsbench.llm import schema_block
 
-PROMPT_VERSION = "nyt-mc-2026-11-20"
+# the judge prompts are those of nyt-mc-2026-11-20; +own-words: the quote must be more than
+# the puzzle's own words, a punctuation difference does not fail a quote, one re-ask for the
+# quote only; +five-options: five options about the puzzle's own words, read from "Words:" on
+PROMPT_VERSION = "nyt-mc-2026-11-20+own-words+five-options"
 FLAT_TYPES: tuple[str, ...] = ()
 MULTI_SELECT = False
 TOKEN_NOTE = mc.token_note(FLAT_TYPES, multi_select=MULTI_SELECT)
@@ -86,7 +89,15 @@ DIGEST_TASK_NOTE = (
     "state"
 )
 
+# a Qwen pick whose quote is in no readout line is asked once more, with this line appended;
+# only the quote of the second answer is read
+RETRY_LINE = (
+    "Your quote was not found inside one readout line. Keep your option and copy the quote "
+    "exactly from inside one line."
+)
+
 PROMPTS: dict[str, str] = {
+    "RETRY_LINE": RETRY_LINE,
     "SYSTEM_MC": SYSTEM_MC,
     "NATIVE_MC": NATIVE_MC,
     "USER_MC": USER_MC,
@@ -121,6 +132,11 @@ def render_user_mc(note: str, readout: str, listing: str) -> str:
 
 def render_user_native(readout: str, listing: str) -> str:
     return USER_NATIVE.replace("{listing}", listing).replace("{readout}", readout.strip())
+
+
+def render_retry(user: str) -> str:
+    """The re-ask: the first user turn with ``RETRY_LINE`` appended."""
+    return user + "\n\n" + RETRY_LINE
 
 
 def render_user_cont(words: str, listing: str) -> str:
