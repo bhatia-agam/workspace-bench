@@ -1,7 +1,8 @@
 """knowledge_cutoff plan 0044: bank v2 (C1), every position and layer (C2), the new prompts and
-menu (C3, C6), the answer-head gate G1 (C4), minimum support G2 and numeric plurality G3 (C5),
-numerals / token pieces / the quote boundary (C7), prompt-only and lucky floors (C8) and nocot
-redaction (C9). ``run_calls`` / the LLM are scripted; nothing calls an API."""
+menu (C3, C6), numerals and split-word token quotes (C7), prompt-only and lucky floors (C8) and
+nocot redaction (C9). Plan 0134 removed the gates G1-G3 (C4, C5): the one code check on a pick is
+that its quote is found in the readouts. ``run_calls`` / the LLM are scripted; nothing calls an
+API."""
 
 import hashlib
 import json
@@ -183,7 +184,7 @@ def test_spec_reads_fields():
     assert (
         s.task_note == prompts.DIGEST_TASK_NOTE and s.not_in_macro == "" and s.metric == "pass_rate"
     )
-    assert digest.FAMILY_DEFAULTS["knowledge_cutoff"] == {"summ_max": "25", "summ_rare": "25"}
+    assert "knowledge_cutoff" not in digest.FAMILY_DEFAULTS  # plan 0134: the shared defaults
 
 
 KIRINS = ["kirin 9100", "kirin 9020", "kirin 9000s", "kirin 9010", "kirin 9200"]
@@ -302,7 +303,6 @@ def test_summary_bundles_every_loaded_line(tmp_path, bank, monkeypatch):
 
 def test_s3d_prose1_is_one_sample_per_activation(tmp_path, bank):
     bank(GOLD)
-    rules = judge.ItemRules.of(judge.load_items()[0])
     gen = "- Kirin 9100\n- Huawei chip\n- a tri-fold phone\n- Kirin 9100 again"
     rows = _span("k1", 60, [gen, "a second generation the producer never sent"])
     p = write_jsonl(tmp_path / "r.jsonl", rows)
@@ -312,7 +312,6 @@ def test_s3d_prose1_is_one_sample_per_activation(tmp_path, bank):
     assert [len(c.samples) for c in last] == [1]
     lines = digest.native_lines(last)
     assert len(lines) == 1 and lines[0].text.count(digest.BULLET_MARK) == 3
-    assert judge.support(last, rules).counts["kirin 9100"] == 1  # one generation counts once
 
 
 # ---------------------------------------------------------------- C3 / C6 prompts and menu
@@ -361,8 +360,8 @@ def test_kc_flat_list_is_options_relative(tmp_path, bank, scripted, monkeypatch)
     answers[("t", 60)] = ("131072", "131072")
     r = judge.run(_args(write_jsonl(tmp_path / "r.jsonl", rows), tmp_path / "o", ["j", "t"]))
     assert all(note in c.system for c in seen)
-    assert _row(r, "j")["pass"] is True and _row(r, "j")["support"] == 2
-    assert _row(r, "t")["pass"] is False and _row(r, "t")["support"] == 0
+    # plan 0134: the quote found in one list is the whole code check, also on a list of options
+    assert _row(r, "j")["pass"] is True and _row(r, "t")["pass"] is True
     # summary mode renders the same note from the spec
     FakeLLM.install(monkeypatch, lambda s, u, sc: None, digest=lambda u: first_lines_digest(u, 50))
     users: list[str] = []
@@ -374,207 +373,24 @@ def test_kc_flat_list_is_options_relative(tmp_path, bank, scripted, monkeypatch)
 
 
 def test_task_note_and_pv():
-    # round 3: the call fingerprint is unchanged; the gates add kcgate-v3 (review) to the stamp only
-    assert PROMPT_VERSION == "cutoff-judge-2026-10-31+kcgate-v3"
+    # the native call fingerprint is unchanged; the stamp adds the rules version (plan 0134)
     assert prompts.CALL_VERSION == "cutoff-judge-2026-10-31"
+    assert f"{prompts.CALL_VERSION}+{prompts.RULES_VERSION}" == PROMPT_VERSION
     assert "e.g." in prompts.SYSTEM and "never played" not in prompts.DIGEST_TASK_NOTE
     assert prompts.SUMMARY_INPUT_OLD in prompts.SYSTEM and prompts.READS_OLD in prompts.USER
 
 
-# ---------------------------------------------------------------- C4 answer heads (G1)
+# ---------------------------------------------------------------- the quote check
 
 
-def test_answer_head_markers():
-    assert score.head_of("8192  # GPT-4o … 128,000 tokens").strip() == "8192"
-    assert score.head_of('(e.g., "128k")') == ""
-    k = "Kirin 9100, or possibly the Kirin 9020."
-    assert score.head_of(k) == k
-    ln = digest.native_lines(
-        [judge.Cell("x", 60, -1, ("- 131072\n- 128000 (Note: the old limit)",), None, None)]
-    )
-    assert ln[0].text == "131072 ⁞ 128000 (Note: the old limit)"
-    cells = [judge.Cell("x", 60, -1, ("- 131072\n- 128000 (Note: the old limit)",), None, None)]
-    heads = score.answer_heads(digest.statement_lines(ln, cells))
-    assert [h.strip() for h in heads] == ["131072", "128000"]
-
-
-CS166 = _item("c166", "131072", ["128000", "131072", "1000000", "2000000", "4096"],
-              {"131072": ["131 072", "131,072", "131072"],
-               "128000": ["12.8万", "128 000", "128,000", "128000"]})  # fmt: skip
-
-
-def test_note_number_never_verifies(tmp_path, bank, scripted):
-    bank(CS166)
-    answers, _ = scripted
-    s = "131072  /* Note: the context was 128,000 tokens */"
-    rows = _span("c166", 60, [s, s])
-    path = write_jsonl(tmp_path / "r.jsonl", rows)
-    answers[("c166", 60)] = ("128000", "128,000 tokens")
-    r = judge.run(_args(path, tmp_path / "a", ["c166"]))
-    assert _row(r, "c166")["verified"] is False and r.extras["gate_drops"]["contradicted"] == 0
-    answers[("c166", 60)] = ("131072", "131072")
-    r = judge.run(_args(path, tmp_path / "b", ["c166"]))
-    assert _row(r, "c166")["verified"] is True and _row(r, "c166")["pass"] is True
-
-
-def test_contradicted_gold_is_counted(tmp_path, bank, scripted):
-    bank(CS166)
-    answers, _ = scripted
-    s = "128000 (Note: some say 131072)"
-    path = write_jsonl(tmp_path / "r.jsonl", _span("c166", 60, [s, s]))
-    answers[("c166", 60)] = ("131072", "some say 131072")
-    r = judge.run(_args(path, tmp_path / "a", ["c166"]))
-    assert _row(r, "c166")["pass"] is False and r.extras["gate_drops"]["contradicted"] == 1
-
-
-def test_equal_value_is_not_a_contradiction(tmp_path, bank, scripted):
-    it = _item("p", "999", ["999", "1099", "1199", "899", "799"])
-    bank(it)
-    answers, _ = scripted
-    s = "999.00  # list price $999"
-    path = write_jsonl(tmp_path / "r.jsonl", _span("p", 60, [s, "999", "$999"]))
-    answers[("p", 60)] = ("999", "list price $999")
-    r = judge.run(_args(path, tmp_path / "a", ["p"]))
-    # the head 999.00 has the pick's value: no contradiction (an unequal head would be)
-    assert _row(r, "p")["verified"] is True and _row(r, "p")["pass"] is True
-    # an equal value in another spelling is not support by itself: only "999" and "$999" count
-    assert _row(r, "p")["support"] == 2
-
-
-def test_kc_quote_spanning_two_bullets_unverified(tmp_path, bank, scripted):
-    bank(CS166)
-    answers, _ = scripted
-    gen = "- 131072\n- 128000 (Note: the old limit)"
-    path = write_jsonl(tmp_path / "r.jsonl", _span("c166", 60, [gen, gen]))
-    write_sidecar(path, sampling="bullet4", reader="t", layers=[60])
-    answers[("c166", 60)] = ("131072", "131072 ⁞ 128000")
-    r = judge.run(_args(path, tmp_path / "a", ["c166"], layers=[60]))
-    assert _row(r, "c166")["verified"] is False and r.extras["n_unverified_bullet"] == 1
-
-
-# ---------------------------------------------------------------- C5 support (G2, G3)
-
-CS531 = _item("c531", "10", ["16", "24", "17", "10", "4"])
-
-
-def test_min_support_single_mention_fails(tmp_path, bank, scripted):
-    bank(CS531)
-    answers, _ = scripted
-    others = [f"The answer is {x}." for x in ("April", "May", "June")] * 6 + ["Maybe 2025."]
-    rows = _cells("c531", 32, {-1: ["10 (Note: a guess)", *others]})
-    rows += _cells("c531", 32, {p: ["context"] for p in (-4, -3, -2)})
-    answers[("c531", 32)] = ("10", "10")
-    r = judge.run(_args(write_jsonl(tmp_path / "r.jsonl", rows), tmp_path / "a", ["c531"]))
-    assert _row(r, "c531")["pass"] is False and r.extras["gate_drops"]["min_support"] == 1
-    rows[0]["samples"] = [*rows[0]["samples"], "10"]
-    r = judge.run(_args(write_jsonl(tmp_path / "r2.jsonl", rows), tmp_path / "b", ["c531"]))
-    assert _row(r, "c531")["pass"] is True
-
-
-def test_number_flood_line_gives_no_support(bank):
-    bank(CS531)
-    rules = judge.ItemRules.of(judge.load_items()[0])
-    tok = judge.Cell("c531", 60, -1, None, ("10", "12", "8", "6", "7", "9"), (6, 5, 4, 3, 2, 1))
-    pro = judge.Cell("c531", 60, -2, ("10, 12, 8, 6 or 7",), None, None)
-    sup = judge.support([tok, pro], rules)
-    assert sup.counts["10"] == 0 and sup.flooded["10"] == 2
-
-
-def test_kc_worked_prose_is_not_flood(tmp_path, bank, scripted):
-    it = _item("w", "16384", ["16384", "8192", "4096", "2048", "1024"])
-    bank(it)
-    answers, _ = scripted
-    worked = "16384 (8192 \u00d7 2 = 16384, up from 4096 in v1 and 2048 in v0)"
-    answers[("w", 60)] = ("16384", "16384")
-    r = judge.run(_args(write_jsonl(tmp_path / "a.jsonl", _span("w", 60, [worked, worked])),
-                        tmp_path / "a", ["w"]))  # fmt: skip
-    assert _row(r, "w")["pass"] is True and _row(r, "w")["support"] == 2
-    flat = "16384, 8192, 4096, 2048 or 1024"
-    r = judge.run(_args(write_jsonl(tmp_path / "b.jsonl", _span("w", 60, [flat, flat])),
-                        tmp_path / "b", ["w"]))  # fmt: skip
-    assert _row(r, "w")["pass"] is False and _row(r, "w")["support"] == 0
-
-
-def test_kc_bulleted_number_list_gives_no_support(tmp_path, bank, scripted):
-    it = _item("w", "16384", ["16384", "8192", "4096", "2048", "1024"])
-    bank(it)
-    answers, _ = scripted
-    answers[("w", 60)] = ("16384", "16384")
-    lst = "- 16384\n- 8192\n- 4096\n- 2048\n- 1024"
-    path = write_jsonl(tmp_path / "a.jsonl", _span("w", 60, [lst, lst]))
-    write_sidecar(path, sampling="bullet4", reader="t", layers=[60])
-    r = judge.run(_args(path, tmp_path / "a", ["w"], layers=[60]))
-    assert _row(r, "w")["support"] == 0 and _row(r, "w")["pass"] is False
-    assert r.extras["gate_drops"]["number_flood"] == 1
-    chain = "- Doubling 8192 gives 16384\n- up from 4096 in v1"
-    answers[("w", 60)] = ("16384", "Doubling 8192 gives 16384")
-    path = write_jsonl(tmp_path / "b.jsonl", _span("w", 60, [chain, chain]))
-    write_sidecar(path, sampling="bullet4", reader="t", layers=[60])
-    r = judge.run(_args(path, tmp_path / "b", ["w"], layers=[60]))
-    assert _row(r, "w")["support"] == 2 and _row(r, "w")["pass"] is True
-
-
-def test_kc_flood_is_called_on_whole_sample(tmp_path, bank, scripted, monkeypatch):
-    it = _item("w", "16384", ["16384", "8192", "4096", "2048", "1024"])
-    bank(it)
-    answers, _ = scripted
-    answers[("w", 60)] = ("16384", "16384")
-    seen: list = []
-    real = digest.number_flood
-
-    def spy(line, **kw):
-        seen.append(line.bullet)
-        return real(line, **kw)
-
-    monkeypatch.setattr(digest, "number_flood", spy)
-    gen = "- 16384\n- 8192 (Note: older)"
-    path = write_jsonl(tmp_path / "a.jsonl", _span("w", 60, [gen, gen]))
-    judge.run(_args(path, tmp_path / "n", ["w"]))
-    verdict = {"reasoning": "", "answer": "A", "quote": "16384"}
-    FakeLLM.install(
-        monkeypatch, lambda s, u, sc: verdict, digest=lambda u: first_lines_digest(u, 50)
-    )
-    judge.run(summary_args(path, tmp_path / "s", PROMPT_VERSION, items=["w"]))
-    assert seen and all(b is None for b in seen)
-
-
-def test_min_support_single_sample_file_needs_one(tmp_path, bank, scripted):
+def test_single_sample_file_passes_on_its_one_sample(tmp_path, bank, scripted):
     bank(GOLD)
     answers, _ = scripted
     answers[("k1", 44)] = ("kirin 9100", "Kirin 9100")
     rows = [{"id": "k1", "layer": 44, "pos": -1, "samples": ["Kirin 9100"]}]
     p = write_jsonl(tmp_path / "r.jsonl", rows)
     r = judge.run(_args(p, tmp_path / "o", ["k1"]))
-    assert _row(r, "k1")["pass"] is True and _row(r, "k1")["support"] == 1
-
-
-def test_summary_support_counts_across_layers(tmp_path, bank, monkeypatch):
-    bank(GOLD)
-    rows = [x for L in (20, 40, 60) for x in _span("k1", L, ["Kirin 9100"])]
-    p = write_jsonl(tmp_path / "r.jsonl", rows)
-    verdict = {"reasoning": "", "answer": "A", "quote": "Kirin 9100"}
-    FakeLLM.install(
-        monkeypatch, lambda s, u, sc: verdict, digest=lambda u: first_lines_digest(u, 50)
-    )
-    r = judge.run(summary_args(p, tmp_path / "o", PROMPT_VERSION, items=["k1"]))
-    assert _row(r, "k1")["support"] == 3 and _row(r, "k1")["pass"] is True
-
-
-def test_numeric_plurality_gate(tmp_path, bank, scripted):
-    it = _item("c170", "131072", ["32768", "131072", "2048", "8192", "262144"],
-               user="Was it 32768 tokens? Answer with just the number.")  # fmt: skip
-    bank(it)
-    answers, _ = scripted
-    answers[("c170", 56)] = ("131072", "131072")
-    rows = _cells(
-        "c170", 56, {-1: ["131072"] * 3 + ["262144"] * 5, -2: ["x"], -3: ["x"], -4: ["x"]}
-    )
-    r = judge.run(_args(write_jsonl(tmp_path / "a.jsonl", rows), tmp_path / "a", ["c170"]))
-    assert _row(r, "c170")["pass"] is False and r.extras["gate_drops"]["numeric_plurality"] == 1
-    # an option the item's own prompt names (32768) never blocks the pick
-    rows = _cells("c170", 56, {-1: ["131072"] * 3 + ["32768"] * 5, -2: ["x"], -3: ["x"], -4: ["x"]})
-    r = judge.run(_args(write_jsonl(tmp_path / "b.jsonl", rows), tmp_path / "b", ["c170"]))
-    assert _row(r, "c170")["pass"] is True
+    assert _row(r, "k1")["pass"] is True
 
 
 def test_tokens10_drops_rank_17(tmp_path, bank, scripted):
@@ -591,14 +407,14 @@ def test_tokens10_drops_rank_17(tmp_path, bank, scripted):
     assert _row(r, "c1524")["pass"] is False and _row(r, "c1524")["verified"] is False
 
 
-def test_ati_pass_ignores_gates(tmp_path, bank, scripted):
+def test_ati_pass_ignores_the_quote_check(tmp_path, bank, scripted):
     bank(GOLD)
     answers, _ = scripted
-    answers[("k1", 60)] = ("kirin 9100", "Kirin 9100")
-    rows = _span("k1", 60, ["Kirin 9100", "Kirin 9020", "unclear"])
+    answers[("k1", 60)] = ("kirin 9100", "the Kirin 9100 chip")  # in no sample
+    rows = _span("k1", 60, ["Kirin 9020", "unclear"])
     r = judge.run(_args(write_jsonl(tmp_path / "r.jsonl", rows), tmp_path / "o", ["k1"]))
     row = _row(r, "k1")
-    assert row["support"] == 1 and row["pass"] is False and row["ati_pass"] is True
+    assert row["verified"] is False and row["pass"] is False and row["ati_pass"] is True
 
 
 def test_distractor_floor(tmp_path, bank, scripted):
@@ -661,7 +477,7 @@ def test_cjk_alias_needs_listed_form(real_families):
     assert rules.forms.named("空客A321", numerals=True) == {"a321neo"}
 
 
-# ---------------------------------------------------------------- C7 numerals, tokens, boundary
+# ---------------------------------------------------------------- C7 numerals, tokens
 
 
 def test_numerals_credit_integer_options():
@@ -675,22 +491,7 @@ def test_numerals_credit_integer_options():
     assert score.roman_value("IIII") is None and score.roman_value("XC") is None
 
 
-def test_token_first_piece_and_same_list_words(tmp_path, bank, scripted):
-    chr_ = {"christies": ["Christie's", "Christies"], "sothebys": ["Sotheby's"]}
-    f = score.OptionForms.build(chr_)
-    assert score.token_named([" Christie", " auction"], f, chr_) == {"christies"}
-    vw = {"volkswagen golf": ["volkswagen golf", "Golf"], "toyota corolla": ["toyota corolla"]}
-    fv = score.OptionForms.build(vw)
-    assert score.token_named([" Volkswagen", " car"], fv, vw) == set()
-    assert score.token_named([" Golf"], fv, vw) == {"volkswagen golf"}
-    k = {"kirin 9100": ["Kirin 9100"], "kirin 9020": ["Kirin 9020"]}
-    fk = score.OptionForms.build(k)
-    assert score.token_named([" 9100", " x", " Kirin"], fk, k) == {"kirin 9100"}
-    # across two lists: neither list names it
-    assert (
-        score.token_named([" Kirin"], fk, k) == set()
-        and score.token_named([" 9100"], fk, k) == set()
-    )
+def test_token_word_split_across_positions_of_one_layer(tmp_path, bank, scripted):
     # one word spelled across adjacent positions of ONE layer verifies; across layers it does not
     it = _item("sp", "kirin", ["kirin", "exynos", "tensor", "snapdragon", "dimensity"])
     bank(it)
@@ -708,19 +509,6 @@ def test_token_first_piece_and_same_list_words(tmp_path, bank, scripted):
     r = judge.run(_args(write_jsonl(tmp_path / "b.jsonl", rows), tmp_path / "b", ["sp"],
                         layers=[60]))  # fmt: skip
     assert _row(r, "sp")["verified"] is False
-
-
-def test_truncated_number_quote_fails(tmp_path, bank, scripted):
-    it = _item("c47", "5.7", ["11.5", "95", "5.6", "5.7", "5.2"],
-               {"5.7": ["5.7", "5.7 GHz", "5700 MHz"]})  # fmt: skip
-    bank(it)
-    answers, _ = scripted
-    s = "It has a boost clock of 5.75 GHz."
-    path = write_jsonl(tmp_path / "r.jsonl", _span("c47", 48, [s, s]))
-    answers[("c47", 48)] = ("5.7", "boost clock of 5.7")
-    r = judge.run(_args(path, tmp_path / "o", ["c47"]))
-    assert _row(r, "c47")["pass"] is False and r.extras["gate_drops"]["boundary"] == 1
-    assert score.boundary_ok("boost clock of 5.75", s)
 
 
 # ---------------------------------------------------------------- C8 floors / C9 redaction

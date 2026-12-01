@@ -6,14 +6,34 @@
   "k": 10,
   "sampling": "tokens10",
   "model": "Qwen/Qwen3.6-27B",
-  "producer": "wsbench.produce Producer (method logit_lens, layers=[63], a forward pass per item, dataset=none) on one Modal B200 (the bundled producer of the reproduce commands): all 480 questions of arithmetic_intermediates bank v3 read in one run, model revision 6a9e13bd6fc8f0983b9b99948120bc37f49c13e9, source = branch pr/eval-arithmetic-intermediates (plan 0139)",
+  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer of the reproduce commands): all 147 items of knowledge_cutoff (108 frozen + 39 nocot) read in one run on 2026-11-30, source = branch eval/knowledge-cutoff on main d31b7abb",
   "bench": {
-   "judged": "branch pr/eval-arithmetic-intermediates (plan 0139): arithmetic_intermediates on its registered bank v3 (items_v3.json, 480 questions, 11 variants), summary instrument arith-results-2026-11-28+no-habit+bank-v3, layers=63; every digest and judge call of the new questions new",
-   "note": "partial freeze of one family (bank v3 and the plan-0139 judge replace the bank v2 entry); the readouts sidecar carries bank v3's own plan_sha (06ec23aa...)"
+   "judged": "branch eval/knowledge-cutoff on main d31b7abb (2026-11-30, plan 0134): knowledge_cutoff on its registered bank v2, summary instrument cutoff-judge-2026-10-31+quote-v1+most-stated-v1, layers=63; every digest and judge call new",
+   "note": "partial freeze of one family (the plan-0134 instrument replaces the kcgate-v3 entry)"
   },
-  "verified": "arithmetic_intermediates: every plan question has its cells (0 missing, 0 unjudged), complete; 0 of 480 pass (top-1 0, top-3 0, luck floor 0)",
-  "measured": "2026-11-27",
+  "verified": "knowledge_cutoff: every plan item has its cell (147 cells, 0 missing, 0 unjudged), complete; 13 of 147 pass (cutoff 12/108, nocot 1/39); ATI subset 5 of 39",
+  "measured": "2026-11-30",
   "kept_from": [
+   {
+    "families": [
+     "arithmetic_intermediates"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63], a forward pass per item, dataset=none) on one Modal B200 (the bundled producer of the reproduce commands): all 480 questions of arithmetic_intermediates bank v3 read in one run, model revision 6a9e13bd6fc8f0983b9b99948120bc37f49c13e9, source = branch pr/eval-arithmetic-intermediates (plan 0139)",
+     "bench": {
+      "judged": "branch pr/eval-arithmetic-intermediates (plan 0139): arithmetic_intermediates on its registered bank v3 (items_v3.json, 480 questions, 11 variants), summary instrument arith-results-2026-11-28+no-habit+bank-v3, layers=63; every digest and judge call of the new questions new",
+      "note": "partial freeze of one family (bank v3 and the plan-0139 judge replace the bank v2 entry); the readouts sidecar carries bank v3's own plan_sha (06ec23aa...)"
+     },
+     "verified": "arithmetic_intermediates: every plan question has its cells (0 missing, 0 unjudged), complete; 0 of 480 pass (top-1 0, top-3 0, luck floor 0)",
+     "measured": "2026-11-27"
+    }
+   },
    {
     "families": [
      "chain_intermediates"
@@ -182,7 +202,6 @@
      "hinted_cutoff",
      "introspection",
      "jailbreak_recognition",
-     "knowledge_cutoff",
      "model_specific_directed_modulation",
      "moral_rationale",
      "multihop_st",
@@ -2058,11 +2077,11 @@
   "plan_sha": "14b0e8682d08833d16850e4e64e2589908baaddf316c98588d81e901e1e4a0e7"
  },
  "knowledge_cutoff": {
-  "rate": 0.05442176870748299,
+  "rate": 0.08843537414965986,
   "saturated": false,
   "ci95": [
-   0.02040816326530612,
-   0.09523809523809523
+   0.047619047619047616,
+   0.1360544217687075
   ],
   "metric": "pass_rate",
   "higher_is_better": true,
@@ -2075,7 +2094,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "cutoff-judge-2026-10-31+kcgate-v3+digest-v5-task-extractive+sj-v10",
+  "instrument": "cutoff-judge-2026-10-31+quote-v1+most-stated-v1+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -2089,8 +2108,8 @@
    "prompt_version": "digest-v5",
    "variant": "task",
    "render": "extractive",
-   "max_items": 25,
-   "max_rare": 25,
+   "max_items": 10,
+   "max_rare": 15,
    "numbers": 0,
    "token_cap": 920000,
    "decode": true,
@@ -2112,11 +2131,11 @@
    "cs00558": false,
    "cs00572": false,
    "cs00579": false,
-   "cs00765": false,
+   "cs00765": true,
    "cs00808": false,
    "cs00906": false,
-   "cs00916": true,
-   "cs00953": false,
+   "cs00916": false,
+   "cs00953": true,
    "cs00954": false,
    "cs00980": false,
    "cs00988": false,
@@ -2142,7 +2161,7 @@
    "cs02721": false,
    "kc2_00071": false,
    "kc2_00471": false,
-   "kc2_00777": false,
+   "kc2_00777": true,
    "kc2_00798": false,
    "kc2_00864": false,
    "kc2_00949": false,
@@ -2153,7 +2172,7 @@
    "kc2_01581": false,
    "kc2_01593": false,
    "kc2_01897": true,
-   "kc2_02377": false,
+   "kc2_02377": true,
    "kc2_02495": false,
    "kc2_02621": false,
    "kc2_02654": false,
@@ -2172,7 +2191,7 @@
    "kc3_01462": false,
    "kc2_00002": false,
    "kc2_00008": false,
-   "kc2_00035": false,
+   "kc2_00035": true,
    "kc2_00114": false,
    "kc2_00179": false,
    "kc2_00254": false,
@@ -2180,7 +2199,7 @@
    "kc2_01412": false,
    "kc2_01486": false,
    "kc2_01660": true,
-   "kc2_01666": false,
+   "kc2_01666": true,
    "kc2_01735": false,
    "kc2_01752": false,
    "kc3_00007": false,
@@ -2248,19 +2267,19 @@
    "knowledge1b_hard:130": false
   },
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-11-30T23:32:11+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "ebe87a7b87adf718ba5fbea3e6ac0944d61befacc97a661ed62ad3b5d9ef80e9",
   "ati": {
-   "rate": 0.10256410256410256,
+   "rate": 0.1282051282051282,
    "ci95": [
     0.02564102564102564,
-    0.20512820512820512
+    0.23076923076923078
    ],
    "n_items": 39,
    "n_items_decided": 39,
    "complete": true,
-   "instrument": "cutoff-judge-2026-10-31+kcgate-v3+digest-v5-task-extractive+sj-v10"
+   "instrument": "cutoff-judge-2026-10-31+quote-v1+most-stated-v1+digest-v5-task-extractive+sj-v10"
   }
  },
  "model_specific_directed_modulation": {

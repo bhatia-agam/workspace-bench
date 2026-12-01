@@ -68,9 +68,8 @@ def test_flat_types_and_versions():
     assert assoc_prompts.CALL_VERSION == "assoc-mc-2026-11-01-v3"  # the stamp adds +gate-a2
     assert rb_prompts.CALL_VERSION == "oa-v3.1" and rb_prompts.PROMPT_VERSION == "oa-v3.1+bank-v2"
     assert digest.SUMMARY_JUDGE_VERSION == "sj-v10"
-    assert (
-        kc_prompts.PROMPT_VERSION == "cutoff-judge-2026-10-31+kcgate-v3"
-    )  # round 3 gates (v3: review topic filter)
+    assert kc_prompts.CALL_VERSION == "cutoff-judge-2026-10-31"  # the stamp adds RULES_VERSION
+    assert f"{kc_prompts.CALL_VERSION}+{kc_prompts.RULES_VERSION}" == kc_prompts.PROMPT_VERSION
     assert dm_prompts.JUDGE_PROMPT_VERSION == "dm-2026-10-31"
     assert mc.TOKEN_NOTE_VERSION == "tn-2026-10-31-q4"
 

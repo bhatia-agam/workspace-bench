@@ -43,6 +43,10 @@ other family's tier rows are compared like any other row.
 The removal of the ``reads=lite`` mode is declared the same way (``LITE_TABLES``, ``LITE_FILES``,
 ``LITE_CALLS``, ``lite_removed``): the rows that only recorded the mode are listed with the
 value each had and are read as they were, for the listed families only.
+
+A declared stamp change on an unchanged bank covers ``stamps`` and ``run`` only. The few other
+rows such a change moves are listed in ``ROW_MOVES`` (``rows_moved``, plan 0134): row -> (value
+of the golden, value today), read as the golden's while they hold exactly today's value.
 """
 
 import argparse
@@ -209,6 +213,39 @@ def lite_removed(fam: str, c: Mapping[str, Any]) -> dict[str, Any]:
     if calls is not None and isinstance(lst, Mapping) and lst.get("calls_per_arm") == calls[1]:
         out["list"] = {**lst, "calls_per_arm": calls[0]}
     return out
+
+
+# Rows outside `stamps` / `run` that a declared stamp change moved while the bank stayed the
+# golden's, listed as (section, key) -> (the golden's value, today's value; None = no row). The
+# listing is the declaration, for that family, those rows and those values only; the family
+# still needs its ledger entry for the stamp.
+#   knowledge_cutoff (plan 0134, stamp cutoff-judge-2026-10-31+quote-v1+most-stated-v1): the
+#   family no longer sets its own note-taker defaults (summ_max, summ_rare).
+ROW_MOVES: dict[str, dict[tuple[str, str], tuple[Any, Any]]] = {
+    "knowledge_cutoff": {
+        ("tables", "digest.FAMILY_DEFAULTS"): (
+            {"sha256": "c6611fe4fb651ce775fcb88dbbafc8434b1b16ccdb376074a974262e865b21d9"},
+            None,
+        ),
+    },
+}
+
+
+def rows_moved(fam: str, c: Mapping[str, Any]) -> dict[str, Any]:
+    """The family's rows ``c`` with each LISTED row (``ROW_MOVES``) that holds exactly today's
+    listed value put back to the golden's; any other value, and an unlisted family, come back
+    unchanged. What this returns is what ``verdict`` compares and ``rows_sha256`` hashes."""
+    out = dict(c)
+    for (sec, key), (before, today) in ROW_MOVES.get(fam, {}).items():
+        rows = out.get(sec)
+        if isinstance(rows, Mapping) and rows.get(key) == today:
+            out[sec] = dict(sorted({**rows, key: before}.items()))
+    return out
+
+
+def listed(fam: str, c: Mapping[str, Any]) -> dict[str, Any]:
+    """``c`` with every listed non-tier declaration put back (lite rows, moved rows)."""
+    return rows_moved(fam, lite_removed(fam, c))
 
 
 def triple(rows: Mapping[str, Any]) -> dict[str, Any]:
@@ -404,8 +441,8 @@ def verdict(
             failures.append(f"/families/{fam}: in the golden, not in this tree")
             continue
         g = gf.get(fam)
-        c = tier_moved(fam, lite_removed(fam, cf[fam]))
-        tiered = c != lite_removed(fam, cf[fam])  # its listed tier move was put back
+        c = tier_moved(fam, listed(fam, cf[fam]))
+        tiered = c != listed(fam, cf[fam])  # its listed tier move was put back
         if g is None:  # a new family: a fast version cut later must not stale its entry
             c = without_fast(c)
         if g is not None and c == g:
@@ -501,7 +538,7 @@ def declare(
     if family not in current["families"]:
         raise Refused(f"{family}: not a family of this tree's manifest")
     g, prev = golden["families"].get(family), ledger.get(family)
-    c = tier_moved(family, lite_removed(family, current["families"][family]))
+    c = tier_moved(family, listed(family, current["families"][family]))
     if g is None:  # as `verdict`: a new family's fast rows are outside its entry
         c = without_fast(c)
     if g is not None:  # the basis `verdict` compares and hashes (acceptable new fast rows aside)
