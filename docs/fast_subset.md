@@ -1,6 +1,6 @@
 # Fast subset (`--fast`)
 
-`--fast` is the fast tier of [Tiers](tiers.md): **`fast-after-wrong-intermediate`**, a frozen, seeded random half of
+`--fast` is the fast tier of [Tiers](tiers.md): **`fast-after-relational-multihop`**, a frozen, seeded random half of
 the core tier. For every core family but `jailbreak_recognition` and `agentic_misalignment` it
 holds `ceil(n / 2)` of the family's scored units, drawn at random with a recorded seed, plus
 the whole strict ATI subset, which is never sampled: 18 families, 1,330 units, 1,566 read items
@@ -8,7 +8,7 @@ the whole strict ATI subset, which is never sampled: 18 families, 1,330 units, 1
 
 | flag | version | families | units | read items |
 |---|---|---|---|---|
-| `--fast` | `fast-after-wrong-intermediate` | 18 | 1,330 | 1,566 |
+| `--fast` | `fast-after-relational-multihop` | 18 | 1,330 | 1,566 |
 
 ```bash
 uv run wsbench plan --fast out=outputs/plan-fast                         # the fast read plan
@@ -19,7 +19,7 @@ uv run wsbench report dir=outputs/judged/mylens-fast --fast
 - **Readouts.** `--fast` judges the fast items of each family's readouts file. A **full**
   file is always judgeable with `--fast` (the judge keeps the fast items itself), so existing
   full readouts need no re-read; a producer that wants the smaller read follows
-  `wsbench plan --fast` (`docs/producing_readouts.md` § Fast subset). Every `fast-after-wrong-intermediate` family is read at its
+  `wsbench plan --fast` (`docs/producing_readouts.md` § Fast subset). Every `fast-after-relational-multihop` family is read at its
   full positions. `--fast` is `fast=True` on `plan`, `produce`, `judge`, `run` and `report`.
 - **What a fast value is.** Each family is rescored on its fast units by its own rule (pairs,
   slots, class differences as in the full family); the fast macro is the mean over the 18
@@ -47,6 +47,13 @@ uv run wsbench report dir=outputs/judged/mylens-fast --fast
   `fast-after-arithmetic-intermediates` were first registered as `fast-v7`, `fast-v8` and
   `fast-v9`. A result row, note or readouts sidecar stamped with one of those names is read as
   the same cut (`fast.ALIASES`), and `fast_version=fast-v7` still works.
+- **`fast-after-wrong-intermediate`** is the same cut as it stood until `relational_multihop`
+  moved to its bank `items_gated_pairs.json` (45 of its 50 scenes are new; its text-blind list,
+  gated with two readers, is still empty): `fast-after-relational-multihop` re-drew that one
+  family (50 of its 100 questions) and holds the other 17 entries byte for byte, so their
+  `fast-after-wrong-intermediate` result rows and FAST readouts files are valid under `--fast`;
+  a `relational_multihop` row of `fast-after-wrong-intermediate` or of an earlier version is
+  `stale fast subset (<v>)`, whatever a bullet below says of the other families.
 - **`fast-after-role-bound`** is the same cut as it stood until `wrong_intermediate`'s
   text-blind list was gated again under its quote-only judge, with two readers (43 ids; its bank
   is the same): `fast-after-wrong-intermediate` re-drew that one family (the 43 ids and 7 of the
@@ -98,8 +105,8 @@ uv run wsbench report dir=outputs/judged/mylens-fast --fast
   `stale fast subset (fast-v4)`.
 - **Older versions.** `fast-v1` .. `fast-v3` (selected on 23 arms' outcomes) and
   `fast-safety-v1` / `-v2` stay frozen in the repo. Their result rows are
-  `stale fast subset (<v>)` under `fast-after-wrong-intermediate`; an old fast results directory is reported as it
-  was with `wsbench report dir=<dir> fast_version=<v>`. Their FAST readouts files hold other items than `fast-after-wrong-intermediate`
+  `stale fast subset (<v>)` under `fast-after-relational-multihop`; an old fast results directory is reported as it
+  was with `wsbench report dir=<dir> fast_version=<v>`. Their FAST readouts files hold other items than `fast-after-relational-multihop`
   reads and are refused; full readouts files are valid inputs as ever. **`--fast-safety` is
   retired** (a usage error that says so): the two safety families are core families, run with
   `wsbench run families=jailbreak_recognition,agentic_misalignment`.

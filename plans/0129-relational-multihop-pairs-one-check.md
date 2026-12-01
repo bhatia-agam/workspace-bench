@@ -1,7 +1,7 @@
 # Plan 0129: relational_multihop, pairs that break the text-order shortcut and one code check
 
-Agam, 2026-11-27 to 30. Status: done on branch `pr/eval-relational-multihop`, except the
-fast-subset re-cut and the ledger entry (see Not done).
+Agam, 2026-11-27 to 12-01. Status: done on branch `pr/eval-relational-multihop` (see Not done
+for what it leaves to others).
 
 ## Why
 
@@ -106,8 +106,18 @@ question is on the list only when every reader fails every draw, so the list is 
 as on the first bank (0 of 100 with four readers). The Opus answers are the 300 asked earlier
 for the same prompts (the rebuilt prompt file is byte-identical); the Qwen answers are new.
 
+## Fast subset and ledger (2026-12-01)
+
+The fast subset is re-cut as `fast-after-relational-multihop` (same command and seed): this
+eval's 50 of 100 questions are drawn on the gated-pair bank, with no text-blind question to take
+first; the other 17 families' entries are the cut before it byte for byte, and the totals stay
+1,330 units and 1,566 read items. The draw takes single questions: 17 scenes have both members
+in the subset and 16 have one, so the pair number of a fast run is not comparable with the full
+bank's. The five outcome-selected fast files hold the first bank's entry and are not re-frozen.
+The manifest ledger entry is declared (`tests/golden/manifest_0101_declared.json`). The bank's
+number in an adaptation record stays 2 (`adapt.run.BANK_NUMBERS`).
+
 ## Not done
 
-- The fast-subset re-cut and the ledger entry, made when the branches are stacked.
 - The per-model sets (`adapted/<model>/relational_multihop.json`) are not rebuilt: they keep
   both members in chain order.

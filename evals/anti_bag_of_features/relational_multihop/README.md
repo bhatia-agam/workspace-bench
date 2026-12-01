@@ -353,6 +353,10 @@ All on the gated-pair bank under `rel-quote-check+gated-pairs` (n = 100 question
   every reader fails every draw, and Opus fails none. The first bank's four-reader entry also
   held 0 of 100. The per-model text-blind score of relational_multihop is not reported on the
   adapted sets until they are gated again; their entries are kept and marked stale.
+- **Fast subset** (`fast-after-relational-multihop`): 50 of the 100 questions, drawn at random
+  with the bench's seed. The draw takes single questions, so 17 scenes have both members in it
+  and 16 have one: the pair number of a `--fast` run counts only those 17 scenes and is not
+  comparable with the full bank's 50.
 
 ## Scores (Qwen3.6-27B, the gated-pair bank, `rel-quote-check+gated-pairs`)
 

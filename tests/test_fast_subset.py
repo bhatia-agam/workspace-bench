@@ -98,11 +98,15 @@ AFTER_ARITH = "fast-after-arithmetic-intermediates"
 AFTER_INTRO = "fast-after-introspection"
 # plan 0126: the cut before it re-cut for role_bound_association's stated-acts bank
 AFTER_ROLE = "fast-after-role-bound"
-# plan 0136: the default, the cut before it re-cut after wrong_intermediate's text-blind list
-# was gated again (the same bank)
-LATEST = "fast-after-wrong-intermediate"
+# plan 0136: the cut before it re-cut after wrong_intermediate's text-blind list was gated again
+# (the same bank)
+AFTER_WRONG = "fast-after-wrong-intermediate"
+# plan 0129: the default, the cut before it re-cut for relational_multihop's gated-pair bank
+LATEST = "fast-after-relational-multihop"
 # tests/test_fast_core_half.py
-CORE_HALF = {V4, V5, V6, AFTER_BUGGY, AFTER_CHAIN, AFTER_ARITH, AFTER_INTRO, AFTER_ROLE, LATEST}
+CORE_HALF = {
+    V4, V5, V6, AFTER_BUGGY, AFTER_CHAIN, AFTER_ARITH, AFTER_INTRO, AFTER_ROLE, AFTER_WRONG, LATEST
+}  # fmt: skip
 VS = "fast-safety-v2"  # plan 0095: `--fast-safety` (retired by plan 0104; the file stays)
 OUTCOME_SELECTED = (V1, V2, VS1, V3, VS)  # the frozen predecessors this file is about
 FAMILIES_V1 = sorted(fast.subset(V1))  # 24
@@ -113,6 +117,7 @@ BC = "buggy_code"
 ARITH = "arithmetic_intermediates"
 INTRO = "introspection"
 ROLE = "role_bound_association"
+REL = "relational_multihop"
 # The families whose REGISTERED bank changed after a version was frozen, with those versions:
 # their entry there is a record (``fast.entry`` fails closed, "bank changed ... re-freeze") and
 # is entry-compatible with no later version. A re-freeze adds its family and versions here.
@@ -131,11 +136,14 @@ REFROZEN = {CONJ: (V1, V2, VS1)}  # 2026-11-20: bank v6 (comp-v6), cut as fast-v
 # the 125 concepts replaced); re-cut as fast-after-introspection.
 # Plan 0126: likewise role_bound_association, on its stated-acts bank (items_stated_acts.json: 3
 # of the 46 pairs replaced); re-cut as fast-after-role-bound.
+# Plan 0129: likewise relational_multihop, on its gated-pair bank (items_gated_pairs.json: 45 of
+# the 50 scenes new); re-cut as fast-after-relational-multihop.
 NOT_REFROZEN = {
     ARITH: OUTCOME_SELECTED,
     BC: OUTCOME_SELECTED,
     DM: OUTCOME_SELECTED,
     INTRO: OUTCOME_SELECTED,
+    REL: OUTCOME_SELECTED,
     ROLE: OUTCOME_SELECTED,
 }
 # agentic_misalignment's registered bank is items_consistent_pairs.json (40 pairs + 4 controls;
@@ -156,12 +164,13 @@ SUPERSEDED = sorted(
 WI = "wrong_intermediate"
 EARLIER_ATI_LIST = {WI: (V1, V3, VS)}
 # the families a version still serves on their registered bank
-LIVE_V3 = [f for f in FAMILIES_V3 if (V3, f) not in SUPERSEDED]  # 17
-LIVE_VS = [f for f in FAMILIES_V1 if (VS, f) not in SUPERSEDED]  # 18
+LIVE_V3 = [f for f in FAMILIES_V3 if (V3, f) not in SUPERSEDED]  # 16
+LIVE_VS = [f for f in FAMILIES_V1 if (VS, f) not in SUPERSEDED]  # 17
 DM_READ_ITEMS = 62  # its frozen entry in each of the five files
 BC_READ_ITEMS = 122  # the same: 61 pairs of bank v2
 ARITH_READ_ITEMS = 91  # the same: 91 items of bank v2
 ROLE_READ_ITEMS = 90  # the same: 45 pairs of bank v2, both stories read
+REL_READ_ITEMS = 100  # the same: the 100 questions of the first bank
 INTRO_READ_ITEMS = 251  # the same: 125 headline rows, their gaussian twins, one unsteered row
 AM_READ_ITEMS = 36  # its frozen entry in each of the three files (18 pairs)
 BY_VERSION = [
@@ -1176,7 +1185,7 @@ def test_cli_plan_fast_all_is_the_22_families(tmp_path, capsys):
     # other 18 plan
     assert main(["plan", "--fast", f"out={tmp_path / 'all'}"]) == 2
     assert f"{ARITH}: bank changed since fast-v3 was frozen; re-freeze" in capsys.readouterr().err
-    for fam in (BC, DM, INTRO, ROLE):
+    for fam in (BC, DM, INTRO, REL, ROLE):
         assert main(["plan", "--fast", f"families={fam}", f"out={tmp_path / 'one'}"]) == 2
         assert f"{fam}: bank changed since fast-v3 was frozen; re-freeze" in capsys.readouterr().err
     assert len(FAMILIES_V3) == 22 and [f for f in FAMILIES_V3 if f not in NOT_REFROZEN] == LIVE_V3
@@ -1184,7 +1193,13 @@ def test_cli_plan_fast_all_is_the_22_families(tmp_path, capsys):
     assert sorted(p.stem for p in tmp_path.glob("*.jsonl")) == LIVE_V3
     n = sum(len(p.read_text().splitlines()) for p in tmp_path.glob("*.jsonl"))
     assert n == (
-        2160 - DM_READ_ITEMS - BC_READ_ITEMS - ARITH_READ_ITEMS - INTRO_READ_ITEMS - ROLE_READ_ITEMS
+        2160
+        - DM_READ_ITEMS
+        - BC_READ_ITEMS
+        - ARITH_READ_ITEMS
+        - INTRO_READ_ITEMS
+        - ROLE_READ_ITEMS
+        - REL_READ_ITEMS
     )
 
 
@@ -1298,14 +1313,21 @@ def test_cli_report_refuses_a_mix_unless_told(tmp_path, capsys):
 
 def test_fast_judge_of_a_real_family_end_to_end(tmp_path, monkeypatch):
     """relational_multihop under --fast, its judge scripted (as the family's own tests do): the
-    run is complete, stamped, and carries the rescored value."""
+    run is complete, stamped, and carries the rescored value. fast-v3 holds the family's first
+    bank (plan 0129 registered items_gated_pairs.json later, NOT_REFROZEN), so the test puts
+    the family back on it."""
     from summary_fakes import FakeLLM
 
-    from wsbench.evals.anti_bag_of_features.relational_multihop import SPEC, prompts
+    from wsbench.evals.anti_bag_of_features.relational_multihop import prompts
+    from wsbench.evals.anti_bag_of_features.relational_multihop.judge import build_options
 
-    golden = json.loads((GOLDEN.parent / "relational_multihop_options_v3.json").read_text())
+    then = registry.family_rel(REL) / "items.json"
+    spec = dataclasses.replace(registry.FAMILIES[REL], bank=then)
+    monkeypatch.setitem(registry.FAMILIES, REL, spec)
     ids = fast.subset()["relational_multihop"]["read_ids"]
     won = "rel-s00-a"
+    options = build_options(won, "landlord", "sibling")
+    golden = {won: {"gold_pos": options.gold, "shown": options.shown}}
     gold_s = "Riley is Avery's landlord's sibling."
     rows = [
         {"id": i, "layer": 36, "pos": 20, "token": "'s", "samples": [gold_s if i == won else "hm"]}
@@ -1325,9 +1347,9 @@ def test_fast_judge_of_a_real_family_end_to_end(tmp_path, monkeypatch):
         return {"items": [{"statement": "s", "key": key, "where": "", "evidence": text}]}
 
     fake = FakeLLM.install(monkeypatch, judge_, digest=dig)
-    judge = resolve(SPEC.judge, flag=None, env={})
+    judge = resolve(spec.judge, flag=None, env={})
     opts = runner.parse_opts([])
-    r = runner.judge_family(SPEC, _opts(), path, tmp_path / "out", judge=judge, opts=opts)
+    r = runner.judge_family(spec, _opts(), path, tmp_path / "out", judge=judge, opts=opts)
     assert fake.n("digest") == 100 and r.config["aggregate"] == "summary"
     assert r.complete is True and r.pinned_instrument is True
     assert r.config["scope"] == "fast" and r.config["fast_subset"] == "fast-v3"
@@ -1430,6 +1452,7 @@ def test_subset_versions(monkeypatch):
         AFTER_ARITH: "0101",
         AFTER_INTRO: "0101",
         AFTER_ROLE: "0101",
+        AFTER_WRONG: "0101",
         LATEST: "0101",
     }
     assert not hasattr(fast, "PATH")
@@ -1481,8 +1504,8 @@ def test_fast_plan_sha_is_the_same_under_both_versions(monkeypatch):
     family re-frozen since fast-v1 has no fast-v1 plan any more: ``REFROZEN``)."""
     same = [f for f in FAMILIES_V3 if (V1, f) not in SUPERSEDED]
     # conjunctive_association, directed_modulation, buggy_code, arithmetic_intermediates,
-    # introspection, role_bound_association
-    assert len(same) == len(FAMILIES_V3) - 6
+    # introspection, role_bound_association, relational_multihop
+    assert len(same) == len(FAMILIES_V3) - 7
     v3 = {f: reads.fast_plan_sha(f) for f in same}
     monkeypatch.setattr(fast, "VERSION", V1)
     assert {f: reads.fast_plan_sha(f) for f in same} == v3
@@ -1821,6 +1844,12 @@ def test_a_refrozen_version_is_its_predecessor_with_only_the_refrozen_bank_sha(
         registry.FAMILIES, ROLE, dataclasses.replace(registry.FAMILIES[ROLE], bank=then)
     )
     assert fast.bank_sha(ROLE) == a["families"][ROLE]["bank_sha"]
+    # ... and relational_multihop on items.json (plan 0129 registered items_gated_pairs.json)
+    then = registry.family_rel(REL) / "items.json"
+    monkeypatch.setitem(
+        registry.FAMILIES, REL, dataclasses.replace(registry.FAMILIES[REL], bank=then)
+    )
+    assert fast.bank_sha(REL) == a["families"][REL]["bank_sha"]
     assert (AM in b["families"]) == (new == VS) == (new in NOT_REFROZEN[AM])
     if AM in b["families"]:
         assert fast.bank_sha(AM) == a["families"][AM]["bank_sha"] == b["families"][AM]["bank_sha"]
@@ -2046,7 +2075,7 @@ def test_cli_plan_fast_safety(tmp_path, capsys):
     # NOT_REFROZEN family it reaches (agentic_misalignment, first in the registry order)
     assert main(["plan", "--fast", f"out={tmp_path / 'all'}"]) == 2
     assert f"{AM}: bank changed since {VS} was frozen; re-freeze" in capsys.readouterr().err
-    for fam in (ARITH, BC, DM, INTRO, ROLE):
+    for fam in (ARITH, BC, DM, INTRO, REL, ROLE):
         fast.use(VS)
         assert main(["plan", "--fast", f"families={fam}", f"out={tmp_path / 'one'}"]) == 2
         assert f"{fam}: bank changed since {VS} was frozen; re-freeze" in capsys.readouterr().err
@@ -2064,6 +2093,7 @@ def test_cli_plan_fast_safety(tmp_path, capsys):
         - AM_READ_ITEMS
         - INTRO_READ_ITEMS
         - ROLE_READ_ITEMS
+        - REL_READ_ITEMS
     )
     # agentic (the `last_n` rule) is not planned on its registered bank: its fast plan shas are
     # test_fast_plan_sha_declared_under_fast_v1's, on the bank of the record
