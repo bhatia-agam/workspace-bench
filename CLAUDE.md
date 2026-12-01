@@ -618,13 +618,11 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   re-gated under ec-v9 in the 2026-11-04 refreeze (all-fail rule, plan 0071: 56/195). Opt-in bank v4 (`items_v4.json`, 53 gate-passing items, `ec-v9-b4`, `scripts/moral_adversarial.py`).
 - association (plan 0039) left the bank judge: bank v2 `evals/association/association/items_v2.json` (93
   items; v1 `items.json` byte-identical, read only by `tests/test_basic_association.py`'s
-  test-only `bank_family` registration), its own `judge.py` (8-way MC + cannot tell; gate:
-  `digest.quote_ok` -> one retry of a quote miss -> token-line flat-list void -> listed form
-  (`mc.aliases`, any case; a `HOMOGRAPH_GOLDS` gold such as pentagon only with its capital, never
-  hyphen-glued) -> the quote's own line or another evidence sentence (3b / 3c) -> a homograph
-  gold held only as the common word fails (`gold_common_word`) -> quote-only re-judge; no
-  raw-sample count overrules the pick; row `credit`; stamp
-  `assoc-mc-2026-11-01-v3+gate-a2+bank-v5`, calls keyed `CALL_VERSION`), read at the 19
+  test-only `bank_family` registration), its own `judge.py` (8-way MC + cannot tell, asked once;
+  plan 0123: the one deterministic check on a gold pick is `digest.quote_ok`, and a gold pick
+  whose quote is not found is re-asked once for the quote only, never the option; the prompt
+  says an option must be named, and a line that only describes the scene names nothing; stamp
+  `assoc-named+quote-check+bank-v5`, calls keyed `CALL_VERSION`), read at the 19
   summarize-suffix sites like conjunctive / role-bound. The registered bank is v5
   (`items_v5.json` = bank v3 minus `winter` and `pentagon`, 91 items, v3's read plan via
   `read_plan_bank`; an adaptation plans its own items, so `adapt.store.original_bank` drops that
@@ -632,35 +630,26 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `scripts/association_distractors.py` (Opus proposer from the gold alone, lint + entailment
   check, 5-draw scene screen). Its ATI entry (full panel, argon via Gemini WIF, 2026-11-01) keeps
   no item under the all-fail rule (plan 0071), so the family is skipped under the flag.
-- association_hard (plan 0108; bank v3 since plan 0116: `assoc-hard-v1+gate-h2+bank-v3`,
+- association_hard (plan 0108; bank v3 since plan 0116: `assoc-hard-named+quote-check+bank-v3`,
   `items_v3.json`, 99 items = 52 of bank v2 + 47 new; a core family and a fast family since
   plan 0114, 50 fast items, cut on bank v3) is a SEPARATE package beside `association`, whose files, stamps, cached
   calls, floors and manifest rows must not move: never thread a family or bank parameter
-  through `association/judge.py`. It imports pure helpers only (`association.judge.holding_lines`
-  / `flat_list_void` / `FLAT_RUN_MIN`, conjunctive's `draw_key` / `majority` / `n_draws`) and no
-  prompt. Items are `obscure` (an uncommon thing) or `complex_qualified` / `complex_unnatural`
+  through `association/judge.py`. It imports nothing from `association` and no prompt. Items are `obscure` (an uncommon thing) or `complex_qualified` / `complex_unnatural`
   (a thing with a qualifier, material or place); options are frozen IN THE BANK in bank order
   (`mc.options`, `mc.gold_position`; never shuffled at run time), and a complex list is the
   symmetric grid of 3 qualifiers x 2 heads plus the two bare heads (`mc.grid`; the bare head
-  is a distractor on purpose). Summary mode asks ONE 8-way MC + cannot tell in three draws
-  (keys `<id>|L-1`, `#d1`, `#d2`; `|retry1` and `|quote` hang off the draw's key) and takes the
-  majority of the draws' pass / fail verdicts (`+maj3v`; `opts=draws=1` has no suffix). The
-  system prompt carries the compound rule (one line must state every part; a line for a
-  compound is not a line for its bare head). `gate.py` (`GATE_VERSION = "gate-h2"`) is
-  association's gate with these changes: 3b / 3c and the quote's own other-option test read
-  the text with the gold's matched forms blanked out (`gate.names_other`); the gold's own bare
-  head in the QUOTE does not keep 3b / 3c from running (h2); a non-Latin quote without a
-  listed form goes to the quote-only re-judge like any other (h2; no `gold_unlisted_script`);
-  no homograph rule. A listed form in the quote passes whatever else the quote holds, as in
-  `association` (a test documents it). The gate is code, in no call fingerprint: any change
-  bumps `GATE_VERSION` (`tests/test_association_hard.py` pins the file's sha256 beside it); a
-  prompt or option change bumps `CALL_VERSION`; a bank change after any result is a new bank
-  version (`BANK_TAG`; v1 was the 74-item first build, judged and never merged). The judge's
-  concept pool (pins, other-option forms, the token-list void) is FROZEN in the bank header
-  (`concepts`, V13), so a successor bank that only drops items and carries the list replays
-  kept items' calls. Pins are plural-tolerant (`mc.form_hits(..., suffix=2)`); the listed-form
-  credit stays exact. Every row carries `pass_first_ask`; extras `by_kind`,
-  `picked_bare_head`, `picked_sibling`, `pass_rate_first_ask`, `breakdown_md`.
+  is a distractor on purpose). Summary mode asks ONE 8-way MC + cannot tell, once (key
+  `<id>|L-1`; `|retry1` is the one re-ask of a quote that is not found, for the quote only). The
+  system prompt carries the naming rule (the thing's word, a synonym or a translation; a scene
+  description states nothing) and the compound rule (one line must name every part; a line for
+  a compound is not a line for its bare head). The one deterministic check on a gold pick is
+  `digest.quote_ok` (plan 0123; `GATE_VERSION = "quote-check"` in `prompts.py`). A prompt or
+  option change bumps `CALL_VERSION`; a bank change after any result is a new bank
+  version (`BANK_TAG`; v1 was the 74-item first build, judged and never merged). The
+  judge reads the note-taker's digest as it is: no line is pinned or added with knowledge of
+  the options (neither here nor in `association`). The concept pool stays frozen in the bank
+  header (`concepts`, V13) as a bank check; the judge does not read it. Extras `by_kind`,
+  `picked_bare_head`, `picked_sibling`, `breakdown_md`.
   Bank: `scripts/build_association_hard_bank.py --src <bank_final_B.json> --guess
   <floors_B.json> <guess_confirm.json> [--check]` from the authoring candidate (out of the
   repo: it holds Qwen's replies, per-arm outcomes and the dropped items) and the frozen inputs

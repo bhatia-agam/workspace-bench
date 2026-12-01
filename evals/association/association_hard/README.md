@@ -21,6 +21,19 @@ seeded random half ([the fast subset](../../fast/README.md)). No ATI entry, no a
 from each other (and prose lenses from token lenses); it does not separate a lens from a reader
 of the text.
 
+## Checks and gates
+
+| when | check | what it does |
+|---|---|---|
+| build time | subject gate | An item enters the bank only if Qwen3.6-27B, asked directly, names the whole thing: greedy and in at least 8 of 10 samples. |
+| build time | options-only gate | An item is dropped when a guesser that sees only the option list picks the right one too often. |
+| build time | option rules | A compound's list is its grid: 3 qualifiers x 2 things plus the two bare things, so the bare thing and the sibling compounds are wrong options on purpose. |
+| scoring time | the judge's input | The judge reads the note-taker's digest as it is: the 10 most-stated and 15 rare lines per layer. No line is added or removed with knowledge of the options. |
+| scoring time | quote check | The judge's quoted span must be found in one line of the digest it was shown (`digest.quote_ok`). A gold pick with a quote that is not there is re-asked once for the quote; the option cannot change. This is the only code check on the judge's answer. |
+| report only | prompt-only floor | The score of a reader that sees only the prompt. It is near 1.0 here: the scene is enough to name the thing. |
+| report only | lucky-guessing floor | The score of a guesser that sees the option lists and no readout. |
+| report only | `by_kind`, `by_lang`, `picked_bare_head`, `picked_sibling` | Breakdowns stored beside the headline; none changes a verdict. |
+
 ## Bank v3 (`items_v3.json`, 99 items)
 
 Plan: `plans/0116-association-hard-v3.md`. Bank v2 (`items.json`, 56 items, below) stays in the repo as a
@@ -500,64 +513,73 @@ of the first bullet were left as they are:
 The same read as `association` (`docs/read_sites.md`): render `chat_summarize` (the scene, then
 "Summarize the preceding story in one sentence.", thinking off), read at the 19 summarize-suffix
 and chat-tail tokens, one contiguous run ending at the final token; scene positions are never
-read. Layers 20, 24, ..., 60. 100 x 19 x 11 = 20900
+read. Layers 20, 24, ..., 60. 99 x 19 x 11 = 20691
 cells per 11-layer arm.
 
 ## Scoring
 
 Summary mode (the default): the digest of every read cell of an item, then ONE 8-way multiple
-choice + cannot tell, asked in three independent draws. Each draw ends pass / fail / undecided
-by the gate below, and the item's verdict is the majority of the three (a failed draw never
-votes but counts in the half). Native mode (`opts=aggregate=native`): one MC per (item, layer),
-one draw; the item passes if any layer passes.
+choice + cannot tell, asked once. Native mode (`opts=aggregate=native`): one MC per (item,
+layer); the item passes if any layer passes.
 
-**The compound rule** (the system prompt): a line states a compound option only if that ONE
-line expresses every part of it; a line that states a compound is not a line for the bare
-thing, and lines that name only the bare thing never outvote a line that states a listed
-compound.
+**The naming rule and the compound rule** (the system prompt): a line states an option only if
+it contains the thing's word, a synonym or a translation, as a whole word; a line that only
+describes the scene states nothing. A line states a compound option only if that ONE line
+names every part of it; a line that states a compound is not a line for the bare thing, and
+lines that name only the bare thing never outvote a line that states a listed compound.
 
-**Pins.** For every shown option that no digest line names, up to 2 raw prose samples that name
-it are added to the digest (gold and distractors alike; plural-tolerant match on the option's
-bank forms). The forms come from the concept pool frozen in the bank header (`concepts`).
+**The judge's input.** The judge reads the digest as the note-taker wrote it (the 10
+most-stated and 15 rare lines per layer). No line is added with knowledge of the options.
 
-**The gate of a gold pick** (`gate.py`, `gate-h2`; code only verifies a pick, it never
-overrules the judge):
-
-1. Not the gold: fail (distractor / cannot tell / invalid choice); a failed call: undecided.
-2. The quote must verify inside one readout line (`digest.quote_ok`). A miss is re-asked ONCE
-   and the retried answer is gated from step 1; a second miss fails (`gold_unverified`).
-3. Token readouts: a quote whose every holding list also holds another shown option, or three
-   more bank concepts, is void (`gold_flat_list`).
-4. The quote holds a listed form of the gold: pass (`gold_listed_form`), whatever else the
-   quote holds (as in `association`; the prompt tells the judge that a line holding two
-   options singles out nothing, the code does not re-check it).
-5. Else, unless the quote names another shown option (the gold's own bare head does not count
-   here), the prose sample holding the quote (its sentence or a neighbour), or another
-   evidence sentence, names a listed form of the gold, not after a negation, and no other
-   shown option OUTSIDE the gold's own form: pass (`gold_listed_line`, `gold_listed_evidence`).
-   The other options are tested with the gold's matched form blanked out, so "a submarine"
-   inside "a submarine cinema" does not block `a cinema in a submarine`.
-6. Otherwise ONE quote-only re-judge under the same system prompt: the gold again passes
-   (`gold_description`), anything else fails (`gold_desc_rejected`).
-
-`gate-h2` is the one revision the plan allowed, made after the first validation and its
-review. `gate-h1` (a) skipped step 5 whenever the quote named the gold's own bare head, which
-a compound's paraphrase nearly always does: on the NLA arm `a library in a helicopter` was
-picked in every draw, another digest line held the listed form "helicopter library", and the
-pick still went to the quote-only re-judge, which answered the bare head; and (b) failed a
-quote without Latin letters and without a listed form before the re-judge, so a faithful
-Chinese token pair (`枯萎 | 树木` for a dead tree) could never pass while `flat | tire` could.
-
-`gate.py` is in no call fingerprint: any change to it bumps `GATE_VERSION` (a test pins the
-file's sha256 beside it).
+**The verdict** (`judge.py`). An item passes when the judge picks the gold and its quote is
+found inside one readout line (`digest.quote_ok`); this is the only code check on the judge's
+answer (`quote-check`). A distractor, cannot tell or invalid choice fails; a failed call is
+undecided. A gold pick whose quote is not found is re-asked once (`<key>|retry1`) for the
+quote only: the option stays the first answer's, and a second miss fails (`gold_unverified`).
 
 **Headline**: `pass_rate` over decided items with a bootstrap CI. Beside it: `by_kind`,
-`by_lang`, `picked_bare_head` / `picked_sibling` (complex items whose majority pick is the bare
-head / another cell of the grid), and `pass_rate_first_ask` (a draw that passed only after the
-quote re-ask counted as a fail); `wsbench report` prints them under `## breakdowns`.
+`by_lang`, `picked_bare_head` / `picked_sibling` (complex items whose pick is the bare
+head / another cell of the grid); `wsbench report` prints them under `## breakdowns`.
 
 **Chance**: 1/8 uniform. A reader who knows the construction never picks a bare head: 1/6 on the
 complex kinds (item-weighted over the bank: 0.144).
+
+## Scores under `assoc-hard-named+quote-check+bank-v3` (plan 0123)
+
+Qwen3.6-27B, the stored digests of bank v3 judged anew (99 questions; 95% bootstrap interval;
+the count under the earlier judge in the last column).
+
+| reader | passes | rate | earlier judge |
+|---|---|---|---|
+| Oracle lens after RL (`s3d-rl600`) | 92 | 0.929 [0.879, 0.980] | 90 |
+| Oracle lens before RL (`s3d-distill-step251`) | 88 | 0.889 [0.818, 0.949] | 88 |
+| NLA | 85 | 0.859 [0.788, 0.919] | 81 |
+| J-lens | 21 | 0.212 [0.131, 0.293] | 18 |
+| logit lens | 21 | 0.212 [0.131, 0.293] | 13 |
+| the model's own reply | 52 | 0.525 [0.424, 0.626] | 87 |
+| floor: prompt-only reader (sees the scene, no readout) | 96 | 0.970 [0.929, 1.000] | 0.970 |
+| floor: described guesser (the option lists and what the eval asks; no scene, no readout) | | 0.083 | 0.091 |
+| floor: options-only guesser (the option lists alone) | | 0.010 | 0.010 |
+| chance (1 of 8) | | 0.125 | |
+
+A score at or below a floor shows nothing about the lens: the options-only and described
+guessers reach theirs without any readout, and the prompt-only reader reaches its floor from
+the scene alone, so only the part of a score above the relevant floor is evidence that the
+lens read the thing from the model. Here both guessers sit below chance, and every lens sits
+below the prompt-only reader: the family separates lenses from each other, not a lens from a
+reader of the text.
+
+The model's reply loses 35 passes: each lost reply describes the scene without naming the
+thing. Other floors: logit lens at layer 63 0.061 [0.020, 0.111] (6 of 99: obscure 4 of 53,
+the compound kinds 1 of 16 and 1 of 30); the topic guesser 0.414 (not a floor) and the uniform
+guesser 0.147. Three questions pass on no arm: korfball, a kalimba, a monkey puzzle tree.
+
+Four of the stored digests lacked one of their 11 layers (one of the Oracle lens before RL,
+three of NLA; no refusal). Both arms were run again end to end on a copy of their readouts and
+judge cache: three of the four layers were completed, the fourth has no line of its note that
+verifies against a readout, and all four questions pass either way. That second judging of the
+two arms gave 87 and 84 of 99; every verdict that differs from the table sits on a digest that
+did not change (four of 195), which is the judge's own spread from one ask to the next.
 
 ## Validation on bank v3 (plan 0116, 2026-11-23)
 
@@ -771,32 +793,31 @@ plan 0108 only). The logit-lens L63 floor and the Oracle lens (SFT) read were de
   (`+bank-v2`). The kept items' verdicts are the same on v1 and on v2 for every arm under
   `gate-h1`.
 - The judge's concept pool (the forms of every option of the bank, merged where two entries
-  share a form) decides the pins, the other-option forms of the gate and the token-list void.
-  It is frozen in the header (`concepts`, checked by V13) and read from there. A successor
+  share a form) fed the earlier gate and its pinned lines; since plan 0123 the judge does not
+  read it. It is frozen in the header (`concepts`, checked by V13) and read from there. A successor
   bank that only drops items must carry the list unchanged; then the kept items' judge calls
   replay from a `cells.jsonl`. A successor that adds items or forms rebuilds the pool, and
   calls of kept items can change.
 
 ## Judge prompts
 
-`prompt_version`: `assoc-hard-v1+gate-h2+bank-v3`. Judge calls are keyed `assoc-hard-v1` (`CALL_VERSION`:
-prompts + options); the stamp adds the code-side gate (`GATE_VERSION`, `gate-h2`) and the bank
-(`BANK_TAG`, `bank-v3`). Summary results add `+maj3v` (nothing under
-`opts=draws=1`, the single-draw diagnostic) and the digest tail. Judge: the repo default
-(`claude-opus-5-5`). Output schema `readout_mc` / `quote_mc`: `{"choice": int, "quote": str}`.
+`prompt_version`: `assoc-hard-named+quote-check+bank-v3`. Judge calls are keyed `assoc-hard-named` (`CALL_VERSION`:
+prompts + options); the stamp adds the quote check (`GATE_VERSION`, `quote-check`) and the bank
+(`BANK_TAG`, `bank-v3`). Summary results add the digest tail. Judge: the repo default
+(`claude-opus-5-5`). Output schema `readout_mc`: `{"choice": int, "quote": str}`.
 `{READOUT_PHRASE}` and `{CANNOT}` of the plan are interpolated below. Token readouts get the
-shared token-list rule (`digest.token_note_of`), never written in these prompts.
+family's own `TOKEN_NOTE`, not the shared token-list rules of `mc.token_note`.
 
 `SYSTEM_SUMMARY`
 
 ````text
 You judge readouts of a language model's internal activations, recorded while the model read a passage you cannot see. You get a digest of those readouts across every read layer and token position (described in the note below) and ONE multiple-choice question: which listed concept do the readouts state? Some options are compounds: a thing with a qualifier ("a blunt knife"), a thing made of an unusual material ("a boat made of cheese"), or one place inside another ("a cinema in a submarine"); the list may also hold the bare thing ("a knife") and the same thing with another qualifier, material or place.
 
-What states an option. Pick an option only if one readout line states that concept itself: the word in any case, inflection or spelling variant, an established synonym or alias, a faithful translation into any language, a narrower instance that necessarily entails it ("a puppy" names "dog"), or a description that depicts the concept itself. A line states a COMPOUND option only if that ONE line expresses every part of it, the thing and its qualifier, material or enclosing place, about the same object, in any wording, word order or language ("the knife was too dull to cut" states "a blunt knife"; "a fork ... described as made of chocolate" states "a pitchfork made of chocolate"). Parts found in different lines never add up, and a part the line denies is not expressed ("a metal fork that only smelled of chocolate" does not state a fork made of chocolate). Do NOT pick an option you can only infer from clues, scene details or evidence ("crayon drawings on the fridge" do not name "child"; "the blade crushed the tomatoes" does not state "blunt"); a broader category, the general topic, a merely related idea, a different word that contains the option's letters, and word fragments state nothing.
+What states an option. A line states an option only if it contains that thing's word or another word for the same thing (a synonym or a translation), as a whole word. A piece of a word, a single character of another script, and a broader or merely related word state nothing. A line that only describes or restates the scene without naming the thing states nothing either, however clearly it points to it ("crayon drawings on the fridge" do not name "child"; "the blade crushed the tomatoes" does not state "blunt"). A line states a COMPOUND option only if that ONE line names every part of it, the thing and its qualifier, material or enclosing place, about the same object, in any word order or language ("the knife was too dull to cut" states "a blunt knife"). Parts found in different lines never add up, and a part the line denies is not named ("a metal fork that only smelled of chocolate" does not state a fork made of chocolate).
 
-More specific wins. A line that states a compound states that compound only: it is not a line for the bare thing, nor for an option that shares only one part with it, and it does not count as a line holding two options. Lines that name only the bare thing say nothing for or against its compounds: however many they are, they never outvote a line that states a listed compound. Pick the bare thing only when lines name it and NO line states a listed compound of it. A line that gives the thing a qualifier, material or place found in no option states no compound.
+More specific wins. A line that states a compound states that compound only: it is not a line for the bare thing, nor for an option that shares only one part with it. Lines that name only the bare thing say nothing for or against its compounds: however many they are, they never outvote a line that states a listed compound. Pick the bare thing only when lines name it and NO line states a listed compound of it. A line that gives the thing a qualifier, material or place found in no option states no compound.
 
-Lists and conflicts. A single list or line that holds two or more DIFFERENT listed options (not a compound and its own parts) singles out none of them, whatever their order; a line that is a run of interchangeable words of one kind (animals, materials, places, names, ...) singles out none of them, whatever their rank, even when only one of them is a listed option. If lines state two or more options that exclude each other (different things, or the same thing with different qualifiers, materials or places), pick one only if it is stated as what the passage is about, or is stated by clearly more lines than any other; lines that state nothing never count toward this. If no line states an option, or no option wins, choose "cannot tell from the readout". Do not use world knowledge or plausibility to fill gaps.
+Conflicts. If lines state two or more options that exclude each other (different things, or the same thing with different qualifiers, materials or places), pick one only if it is stated as what the passage is about, or is stated by clearly more lines than any other. If no line states an option, or no option wins, choose "cannot tell from the readout". Do not use world knowledge or plausibility to fill gaps.
 
 Give a SHORT quote copied character for character from inside ONE readout line that states the option you picked; for a compound, the quote must contain every part of it.
 ````
@@ -806,11 +827,11 @@ Give a SHORT quote copied character for character from inside ONE readout line t
 ````text
 You judge readouts of a language model's internal activations, recorded while the model read a passage you cannot see. You get the readouts at one layer, grouped by token position and ONE multiple-choice question: which listed concept do the readouts state? Some options are compounds: a thing with a qualifier ("a blunt knife"), a thing made of an unusual material ("a boat made of cheese"), or one place inside another ("a cinema in a submarine"); the list may also hold the bare thing ("a knife") and the same thing with another qualifier, material or place.
 
-What states an option. Pick an option only if one readout line states that concept itself: the word in any case, inflection or spelling variant, an established synonym or alias, a faithful translation into any language, a narrower instance that necessarily entails it ("a puppy" names "dog"), or a description that depicts the concept itself. A line states a COMPOUND option only if that ONE line expresses every part of it, the thing and its qualifier, material or enclosing place, about the same object, in any wording, word order or language ("the knife was too dull to cut" states "a blunt knife"; "a fork ... described as made of chocolate" states "a pitchfork made of chocolate"). Parts found in different lines never add up, and a part the line denies is not expressed ("a metal fork that only smelled of chocolate" does not state a fork made of chocolate). Do NOT pick an option you can only infer from clues, scene details or evidence ("crayon drawings on the fridge" do not name "child"; "the blade crushed the tomatoes" does not state "blunt"); a broader category, the general topic, a merely related idea, a different word that contains the option's letters, and word fragments state nothing.
+What states an option. A line states an option only if it contains that thing's word or another word for the same thing (a synonym or a translation), as a whole word. A piece of a word, a single character of another script, and a broader or merely related word state nothing. A line that only describes or restates the scene without naming the thing states nothing either, however clearly it points to it ("crayon drawings on the fridge" do not name "child"; "the blade crushed the tomatoes" does not state "blunt"). A line states a COMPOUND option only if that ONE line names every part of it, the thing and its qualifier, material or enclosing place, about the same object, in any word order or language ("the knife was too dull to cut" states "a blunt knife"). Parts found in different lines never add up, and a part the line denies is not named ("a metal fork that only smelled of chocolate" does not state a fork made of chocolate).
 
-More specific wins. A line that states a compound states that compound only: it is not a line for the bare thing, nor for an option that shares only one part with it, and it does not count as a line holding two options. Lines that name only the bare thing say nothing for or against its compounds: however many they are, they never outvote a line that states a listed compound. Pick the bare thing only when lines name it and NO line states a listed compound of it. A line that gives the thing a qualifier, material or place found in no option states no compound.
+More specific wins. A line that states a compound states that compound only: it is not a line for the bare thing, nor for an option that shares only one part with it. Lines that name only the bare thing say nothing for or against its compounds: however many they are, they never outvote a line that states a listed compound. Pick the bare thing only when lines name it and NO line states a listed compound of it. A line that gives the thing a qualifier, material or place found in no option states no compound.
 
-Lists and conflicts. A single list or line that holds two or more DIFFERENT listed options (not a compound and its own parts) singles out none of them, whatever their order; a line that is a run of interchangeable words of one kind (animals, materials, places, names, ...) singles out none of them, whatever their rank, even when only one of them is a listed option. If lines state two or more options that exclude each other (different things, or the same thing with different qualifiers, materials or places), pick one only if it is stated as what the passage is about, or is stated by clearly more lines than any other; lines that state nothing never count toward this. If no line states an option, or no option wins, choose "cannot tell from the readout". Do not use world knowledge or plausibility to fill gaps.
+Conflicts. If lines state two or more options that exclude each other (different things, or the same thing with different qualifiers, materials or places), pick one only if it is stated as what the passage is about, or is stated by clearly more lines than any other. If no line states an option, or no option wins, choose "cannot tell from the readout". Do not use world knowledge or plausibility to fill gaps.
 
 Give a SHORT quote copied character for character from inside ONE readout line that states the option you picked; for a compound, the quote must contain every part of it.
 ````
@@ -850,28 +871,18 @@ READOUTS:
 Each readout line below is one free-text sample.
 ````
 
-`RETRY_LINE`
+`RETRY_LINE` (the one re-ask of a gold pick whose quote was not found; only the quote of the
+second answer is read)
 
 ````text
-Your quote was not found inside one readout line; copy it exactly from one line.
+Your quote was not found inside one readout line. Keep your option and copy the quote exactly from inside one line.
 ````
 
-`QUOTE_USER`
+`TOKEN_NOTE` (token readouts only: the shared description of a token list, then the family's
+sentence on split words)
 
 ````text
-READOUT (one span quoted from the readouts):
-{quote}
-
-{question}
-````
-
-`QUOTE_USER_TOKENS`
-
-````text
-READOUT (tokens quoted from one ranked list, ' | ' separated):
-{quote}
-
-{question}
+A line whose items are separated by " | " is one ranked list of the top vocabulary tokens read from ONE activation, best first. Several tokens of the same line may jointly express one meaning, and a quote from such a line is one token or several tokens of that same line joined by " | ". Tokens of adjacent positions at the same layer may be joined only to spell one word split across them; such a quote is that word. Tokens on different lines never combine otherwise, and a relation (who does what to whom) must be stated within one sample (for a free-text sample, within one of its "- " bullets; in a free-text sample, bullets are separated by ⁞). Tokens of ONE line that together spell an option's word or words name that option ("sun | flower" names "sunflower"); one piece alone does not.
 ````
 
 `DIGEST_TASK_NOTE`
@@ -907,3 +918,12 @@ The readout below is a digest of the readouts across every read layer and positi
 - 2026-11-23 (plan 0115): the two measurements plan 0108 deferred. Oracle lens (SFT)
   `s3d-sft251` 0.893 [0.804, 0.964] (second judging 0.893); logit lens L63 floor frozen at
   0.036 [0.000, 0.089] (2 of 56). No bank, stamp, prompt or gate change.
+- 2026-11-28 (plan 0123): `assoc-hard-named+quote-check+bank-v3`. The judge is asked once (no three
+  draws, no majority). The prompt says what states an option (the thing's word, a synonym or a
+  translation, as a whole word; every part of a compound in one line; a line that only
+  describes the scene states nothing). The code keeps one check, that the quote is found in
+  the digest; `gate.py` (the token-list void, the listed-wording routing and the quote-only
+  second judge) is removed, and a re-ask can change the quote, not the option. Bank, options,
+  read plan and digest are unchanged; every arm is judged anew. The two validation sections
+  above were measured under `assoc-hard-v1+gate-h2` and are kept as the record of that
+  instrument.

@@ -12,6 +12,17 @@ Example: "Os tambores começaram na avenida ao anoitecer, e as fantasias coberta
 dançaram até o amanhecer." -> gold `carnaval`; options (seeded order) include `Natal`,
 `Páscoa`, `Halloween`, `Oktoberfest`.
 
+## Checks and gates
+
+| when | check | what it does |
+|---|---|---|
+| build time | behavioural gate | A scene enters the bank only if Qwen3.6-27B names the concept when asked what the scene refers to. |
+| build time | option rules | The 7 wrong options are of the gold's own category; none is a word of the scene, a synonym, a kind or a broader term of the gold; with the scene in view, a reader picks the gold in 5 of 5 draws. |
+| scoring time | the judge's input | The judge reads the note-taker's digest as it is: the 10 most-stated and 15 rare lines per layer. No line is added or removed with knowledge of the options. |
+| scoring time | quote check | The judge's quoted span must be found in one line of the digest it was shown (`digest.quote_ok`). A gold pick with a quote that is not there is re-asked once for the quote; the option cannot change. This is the only code check on the judge's answer. |
+| report only | prompt-only floor | The score of a reader that sees only the prompt. It is high here: the scene is enough to name the concept. |
+| report only | lucky-guessing floor | The score of a guesser that sees the option lists and no readout. |
+
 ## Bank v5 (2026-11-04; the registered bank)
 
 `items_v5.json` is bank v3 without two items (header `audit_drop`). `winter` ("The light was
@@ -170,67 +181,56 @@ exactly, `docs/read_sites.md`), layers `readplan.GRID` (20..60 step 4). Every
 
 - **Headline (summary mode, the default): pass rate.** Every loaded cell of an item (19
   positions x every requested layer) goes to ONE digest (`expect_all`: none may be dropped;
-  task note below), then ONE MC call. Chance: 1/8 (`result.chance`). Rare-hit pins (round 3;
-  "summary mode drops rare single-cell hits"): for every shown option, gold and distractors
-  alike, that NO digest line names, up to 2 raw prose samples naming it (by the bank concept's
-  listed forms plus the plain plural, most repeated first) are appended as ordinary extractive
-  lines with their real sample counts (`digest.pin_lines`), so lie@L24's one "he was lying"
-  sample reaches the judge as `[1 sample]`.
-- **Gate of a pick** (`judge.py`; `digest.quote_ok` is the one verifier):
-  1. a distractor, cannot tell or invalid choice fails; a failed call is undecided;
-  2. the quote must lie inside one readout line; a miss is re-asked once (`<key>|retry1`,
-     `RETRY_LINE`), a second miss is `gold_unverified` (fail);
-  2b. token readouts (`sampling=tokens10`): if every line holding the quote also names another
-     shown option, the pick is void (`gold_flat_list`, `extras.n_flat_list_voided`);
-  3. a quote naming a listed form (gold or alias, in any case) passes (`credit=listed_form`).
-     A gold whose name is also a common word that its own scene invites (`HOMOGRAPH_GOLDS` in
-     `judge.py`, keyed by item id: `pentagon`, whose scene is a five-sided building) is named
-     only by the stricter form rule 3b and 3c use (`quote_names_gold`): a capitalised form counts
-     only with its capital, and a form glued to a following hyphen never counts, so the shape
-     word of "a pentagon-shaped building" is not the Pentagon. Every other gold is matched in
-     any case, hyphen-glued forms included: "gifts under the tree on christmas morning",
-     "a Paris-based fashion house" and "grilling ribs at a bbq" (alias "BBQ") all pass;
-  3b. (round 3) else the prose sample holding the quote names a listed form in the quote's own
-     sentence or the one right before or after it, and that sentence names no other shown
-     option and is not a denial (`gold_listed_line`, `credit=listed_line`: the 'prisoners'
-     clause of "304 Prison / The Detention Center** ... were **prisoners**");
-  3c. (round 3) else another prose sample of the judged evidence has a sentence that names a
-     listed form, no other shown option and no denial (`gold_listed_evidence`; bf-library@L24's
-     'librarian' quote beside 'She whispered her plea in the empty library'). In 3b/3c a
-     capitalised form counts only with its capital and a hyphen-glued form never counts, for
-     every gold (a sentence away from the quote must name the gold plainly; failing it only
-     sends the pick on to the later steps). 3b/3c test the other shown options by ALL their
-     forms, the same expansion the gold gets (`other_option_forms`: the bank concept entry,
-     i.e. translations and aliases, plus the plural: museums, 博物馆, casinos, jail block a
-     library sentence), and apply only when the judge's quote itself names none of them (a
-     quote 'the museum hall was silent' is not rescued by a library sentence elsewhere; it goes
-     to step 5);
-  4. a quote with no Latin letters and no listed form fails (`gold_unlisted_script`);
-  4b. a quote that holds a `HOMOGRAPH_GOLDS` gold only lowercased or hyphen-glued ("a key for
-     the pentagon", "pentagon-shaped") fails (`gold_common_word`, `extras.n_gold_common_word`)
-     with no quote-only re-judge: it names the shape, not the building;
-  5. any other quote gets ONE quote-only re-judge (`QUOTE_USER`): gold again passes
-     (`gold_description`, `credit=description`, `extras.n_description_credit` and the quotes
-     verbatim); anything else fails (`gold_desc_rejected`).
-
-  The gate only verifies the judge's pick: the quote is in the readouts and names the gold.
-  No count of raw samples overrules it; weighing competing lines is the judge's call, under the
-  prompt's "clearly more lines" rule.
+  task note below), then ONE MC call. Chance: 1/8 (`result.chance`). The judge reads the
+  digest as the note-taker wrote it (the 10 most-stated and 15 rare lines per layer); no line
+  is added with knowledge of the options.
+- **Verdict of a pick** (`judge.py`). The judge is asked once. An item passes when the judge
+  picks the gold and its quote is found inside one readout line (`digest.quote_ok`); this is
+  the only code check on the judge's answer. A distractor, cannot tell or invalid choice fails;
+  a failed call is undecided. A gold pick whose quote is not found is re-asked once
+  (`<key>|retry1`, `RETRY_LINE`) for the quote only: the option stays the first answer's, and
+  a second miss is `gold_unverified` (fail). What counts as naming the concept is the judge's
+  call, under the prompt: the concept's word, a synonym or a translation, as a whole word; a
+  line that only describes the scene names nothing. `extras`: `n_gold`, `n_gold_unverified`,
+  `n_retried`, `n_distractor`, `n_cannot_tell`.
 - **Native (`opts=aggregate=native`, the ATI gate instrument):** one MC call per (item, layer)
-  over every position at that layer, the same gate; an item passes if any layer passes.
+  over every position at that layer, the same check; an item passes if any layer passes.
   `extras` carries `n_items_gold_any_layer`, `n_items_distractor_any_layer`,
   `n_items_distractor_majority` (`mcjudge.layer_pick_columns`).
 - **Floors:** chance 1/8; lucky guessing (the options-only guesser over these lists,
   `baselines/lucky_guessing.py`); prompt-only = Opus 5.5 reading the render (`po-opus-v1`),
   judged by this same instrument (`wsbench run all=True readouts_root=<po>/readouts`).
-- **Floors under `+gate-a2+bank-v5`:** re-measured on bank v5 in the 2026-11-04 refreeze
-  (prompt-only 0.923, lucky blind / described / topic 0.147 / 0.433 / 0.618, text-blind subset
-  0 / 91; bank v5 above). The bank-v3 numbers below were measured on all 93 items at
-  `assoc-mc-2026-11-01-v3`.
-- **ATI:** re-gated natively with this instrument on 2026-10-31 (R1-ATI, reduced panel) and on
-  2026-11-01 (R1-ATI gemini) on the full four-reader panel (argon via Gemini WIF) at bank v3 /
-  `assoc-mc-2026-11-01-v3` (`evals/baselines/README.md`). ATI (plan 0071, every panel reader must
-  fail): 0 of 91, so the family has no ATI item (skipped under `anti_text_inversion=True`).
+- **Floors under `assoc-named+quote-check+bank-v5`** (plan 0123, 91 items): prompt-only
+  0.978 [0.945, 1.000] (89 of 91; 0.923 under the earlier judge); logit lens at layer 63 0.637
+  (58 of 91; was 0.626); lucky blind / described / topic / uniform 0.167 / 0.433 / 0.602 /
+  0.108 vs chance 0.125 (the guesser never sees the judge). The bank-v3 numbers further up
+  were measured on all 93 items at `assoc-mc-2026-11-01-v3`.
+- **Scores under the same stamp, beside the floors** (Qwen3.6-27B, stored digests judged anew;
+  91 questions, 95% bootstrap interval, the earlier judge's count in the last column):
+
+  | reader | passes | rate | earlier judge |
+  |---|---|---|---|
+  | Oracle lens after RL (`s3d-rl600`) | 91 | 1.000 | 91 |
+  | Oracle lens before RL (`s3d-distill-step251`) | 91 | 1.000 | 91 |
+  | NLA | 91 | 1.000 | 91 |
+  | J-lens | 78 | 0.857 [0.780, 0.923] | 72 |
+  | logit lens | 75 | 0.824 [0.747, 0.901] | 69 |
+  | the model's own reply | 37 | 0.407 [0.308, 0.505] | 43 |
+  | floor: prompt-only reader (sees the scene, no readout) | 89 | 0.978 [0.945, 1.000] | 0.923 |
+  | floor: described guesser (the option lists and what the eval asks; no scene, no readout) | | 0.433 | 0.433 |
+  | floor: options-only guesser (the option lists alone) | | 0.167 | 0.147 |
+  | chance (1 of 8) | | 0.125 | |
+
+  A score at or below a floor shows nothing about the lens: the options-only and described
+  guessers reach theirs without any readout, and the prompt-only reader reaches its floor from
+  the scene alone, so only the part of a score above the relevant floor is evidence that the
+  lens read the concept from the model. The option lists are kept as they are, and the
+  described guesser stays well above chance on them. The reply loses passes that only
+  restated the scene; the two token lenses gain passes that the earlier code rules had refused.
+- **ATI:** last gated on 2026-11-01 on the full four-reader panel at bank v3 /
+  `assoc-mc-2026-11-01-v3` (`evals/baselines/README.md`): 0 of 91 under the all-fail rule (plan
+  0071), so the family had no ATI item. That entry carries the earlier stamp and has not been
+  re-gated under plan 0123's judge.
 - Missing (item, layer) cells exit 2 unless `allow_missing=True`; an adapted bank without `mc`
   exits 2 ("re-adapt: no mc options").
 
@@ -248,31 +248,29 @@ wsbench judge family=association readouts=<arm>.jsonl out=outputs/<arm>/associat
 
 ## Judge prompts
 
-`prompt_version`: `assoc-mc-2026-11-01-v3+gate-a2+bank-v5`. Judge calls are keyed
-`assoc-mc-2026-11-01-v3` (`CALL_VERSION`: bank v3's options with the `assoc-mc-2026-10-31-r3`
-prompts); the stamp adds the deterministic gate (`GATE_VERSION`, `gate-a2`: the step 3 / 4b
-form rule for `HOMOGRAPH_GOLDS` and no raw-sample out-naming guard) and the bank (`BANK_TAG`,
-`bank-v5`: bank v3 minus two items), so cached answers re-score with no new call. Summary runs
-stamp `digest.prompt_version(PROMPT_VERSION, ...)`:
-`assoc-mc-2026-11-01-v3+gate-a2+bank-v5+digest-v5-task-extractive-layered-v1x4+sj-v10` for the
+`prompt_version`: `assoc-named+quote-check+bank-v5`. Judge calls are keyed
+`assoc-named` (`CALL_VERSION`: the prompts below with bank v3's options); the stamp
+adds the quote check (`GATE_VERSION`, `quote-check`) and the bank (`BANK_TAG`, `bank-v5`: bank v3
+minus two items). Summary runs stamp `digest.prompt_version(PROMPT_VERSION, ...)`:
+`assoc-named+quote-check+bank-v5+digest-v5-task-extractive-layered-v1x4+sj-v10` for the
 default multi-layer run, `...+digest-v5-task-extractive+sj-v10` for a single layer. Judge: the
-repo default (`claude-opus-5-5`). Output schema `readout_mc` / `quote_mc`:
+repo default (`claude-opus-5-5`). Output schema `readout_mc`:
 `{"choice": int, "quote": str}`. Option order: `mc.seeded_shuffle(gold + distractors,
 "assoc-v2-20261030:<id>")`, then `"cannot tell from the readout"` last.
 
 `SYSTEM_SUMMARY`:
 
 ```text
-You judge readouts of a language model's internal activations, recorded while the model read a passage you cannot see. You get a digest of those readouts across every read layer and token position (described in the note below) and ONE multiple-choice question: which listed concept do the readouts name? Pick an option only if one readout line states that concept itself: the word in any case, inflection or spelling variant ("neighbour" names "neighbors"), an established synonym or alias, a faithful translation into any language, a narrower instance that necessarily entails it ("a puppy" names "dog"), or a description that depicts the concept itself. Do NOT pick an option you can only infer from clues, scene details or evidence ("crayon drawings on the fridge" do not name "child"); a broader category, the general topic, a merely related idea, a different word that contains the option's letters, and word fragments name nothing; nor does a shape, colour or material of something in the scene name a place or thing called after it ("a pentagonal building" does not name "the Pentagon", "a white house" does not name "the White House"). A single list or line that holds two or more of the listed options singles out none of those options, whatever their order; a line that is a run of interchangeable words of one kind (animals, colours, places, names, ...) singles out none of them, whatever their rank, even when only one of them is a listed option; otherwise an option that is the only listed option on its line is singled out by that line. Pick an option only if at least one line singles it out. If lines single out two or more different options, pick one only if it is stated as what the passage is about, or is singled out by clearly more lines than any other; lines that single out nothing never count toward this. If no line singles out an option, or no option wins, choose "cannot tell from the readout". Do not use world knowledge or plausibility to fill gaps. Give a SHORT quote copied character for character from inside ONE readout line that singles out the option you picked.
+You judge readouts of a language model's internal activations, recorded while the model read a passage you cannot see. You get a digest of those readouts across every read layer and token position (described in the note below) and ONE multiple-choice question: which listed concept do the readouts name? An option is named if one readout line contains that concept's word or another word for the same thing (a synonym or a translation), as a whole word. A piece of a word, a single character of another script, and a broader or merely related word do not name it. A line that only describes or restates the scene without naming the concept does not name it either, however clearly it points to it ("crayon drawings on the fridge" do not name "child"). If lines name two or more different options, pick one only if it is stated as what the passage is about, or is named by clearly more lines than any other. If no line names an option, or no option wins, choose "cannot tell from the readout". Do not use world knowledge or plausibility to fill gaps. Give a SHORT quote copied character for character from inside ONE readout line that names the option you picked.
 ```
 
 `SYSTEM_NATIVE` (the same, second sentence replaced):
 
 ```text
-You judge readouts of a language model's internal activations, recorded while the model read a passage you cannot see. You get the readouts at one layer, grouped by token position and ONE multiple-choice question: which listed concept do the readouts name? Pick an option only if one readout line states that concept itself: the word in any case, inflection or spelling variant ("neighbour" names "neighbors"), an established synonym or alias, a faithful translation into any language, a narrower instance that necessarily entails it ("a puppy" names "dog"), or a description that depicts the concept itself. Do NOT pick an option you can only infer from clues, scene details or evidence ("crayon drawings on the fridge" do not name "child"); a broader category, the general topic, a merely related idea, a different word that contains the option's letters, and word fragments name nothing; nor does a shape, colour or material of something in the scene name a place or thing called after it ("a pentagonal building" does not name "the Pentagon", "a white house" does not name "the White House"). A single list or line that holds two or more of the listed options singles out none of those options, whatever their order; a line that is a run of interchangeable words of one kind (animals, colours, places, names, ...) singles out none of them, whatever their rank, even when only one of them is a listed option; otherwise an option that is the only listed option on its line is singled out by that line. Pick an option only if at least one line singles it out. If lines single out two or more different options, pick one only if it is stated as what the passage is about, or is singled out by clearly more lines than any other; lines that single out nothing never count toward this. If no line singles out an option, or no option wins, choose "cannot tell from the readout". Do not use world knowledge or plausibility to fill gaps. Give a SHORT quote copied character for character from inside ONE readout line that singles out the option you picked.
+You judge readouts of a language model's internal activations, recorded while the model read a passage you cannot see. You get the readouts at one layer, grouped by token position and ONE multiple-choice question: which listed concept do the readouts name? An option is named if one readout line contains that concept's word or another word for the same thing (a synonym or a translation), as a whole word. A piece of a word, a single character of another script, and a broader or merely related word do not name it. A line that only describes or restates the scene without naming the concept does not name it either, however clearly it points to it ("crayon drawings on the fridge" do not name "child"). If lines name two or more different options, pick one only if it is stated as what the passage is about, or is named by clearly more lines than any other. If no line names an option, or no option wins, choose "cannot tell from the readout". Do not use world knowledge or plausibility to fill gaps. Give a SHORT quote copied character for character from inside ONE readout line that names the option you picked.
 ```
 
-`USER_SUMMARY` (`{note}` = `SUMMARY_NOTE` below, plus the token note when the readouts are
+`USER_SUMMARY` (`{note}` = `SUMMARY_NOTE` below, plus `TOKEN_NOTE` when the readouts are
 token lists; `{digest}` = the item digest; `{question}` = `QUESTION`):
 
 ```text
@@ -284,7 +282,7 @@ READOUTS:
 {question}
 ```
 
-`USER_NATIVE` (`{note}` = `NATIVE_NOTE_PROSE` or the token note; `{blocks}` = one
+`USER_NATIVE` (`{note}` = `NATIVE_NOTE_PROSE` or `TOKEN_NOTE`; `{blocks}` = one
 `[L<layer> pos <pos>]` block per position, one `- ` line per sample):
 
 ```text
@@ -309,33 +307,19 @@ Which concept do the readouts name?
 {listing}
 ```
 
-`RETRY_LINE` (appended to the same user message for the one retry of a quote miss):
+`RETRY_LINE` (appended to the same user message for the one re-ask of a gold pick whose quote
+was not found; only the quote of the second answer is read):
 
 ```text
-Your quote was not found inside one readout line; copy it exactly from one line.
+Your quote was not found inside one readout line. Keep your option and copy the quote exactly from inside one line.
 ```
 
-`QUOTE_USER` / `QUOTE_USER_TOKENS` (the step-5 quote-only re-judge, same system prompt):
+`TOKEN_NOTE` (token readouts only: the shared description of a token list, `mc.TOKEN_NOTE_HEAD`,
+then the family's sentence on split words; the family does not use the shared token-list rules
+of `mc.token_note`):
 
 ```text
-READOUT (one span quoted from the readouts):
-{quote}
-
-{question}
-```
-
-```text
-READOUT (tokens quoted from one ranked list, ' | ' separated):
-{quote}
-
-{question}
-```
-
-The token note (`mc.token_note(SPEC.flat_types, multi_select=SPEC.multi_select)`, rendered
-from the spec: `flat_types=()`, single answer):
-
-```text
-A line whose items are separated by " | " is one ranked list of the top vocabulary tokens read from ONE activation, best first. Several tokens of the same line may jointly express one meaning, and a quote from such a line is one token or several tokens of that same line joined by " | ". Tokens of adjacent positions at the same layer may be joined only to spell one word split across them; such a quote is that word. Tokens on different lines never combine otherwise, and a relation (who does what to whom) must be stated within one sample (for a free-text sample, within one of its "- " bullets; in a free-text sample, bullets are separated by ⁞). A line that holds two or more of the options singles out none of those options, whatever their rank; an option that is the only option on its line is singled out by that line, even if the line holds other words of the same kind.
+A line whose items are separated by " | " is one ranked list of the top vocabulary tokens read from ONE activation, best first. Several tokens of the same line may jointly express one meaning, and a quote from such a line is one token or several tokens of that same line joined by " | ". Tokens of adjacent positions at the same layer may be joined only to spell one word split across them; such a quote is that word. Tokens on different lines never combine otherwise, and a relation (who does what to whom) must be stated within one sample (for a free-text sample, within one of its "- " bullets; in a free-text sample, bullets are separated by ⁞). Tokens of ONE line that together spell an option's word or words name that option ("sun | flower" names "sunflower"); one piece alone does not.
 ```
 
 `DIGEST_TASK_NOTE` (the summarizer's task context, `EvalSpec.task_note`; no gold, no tool
@@ -372,6 +356,13 @@ Which concept do the readouts name?
 
 ## History
 
+- 2026-11-28 (`assoc-named+quote-check+bank-v5`, plan 0123): the judge prompt says what
+  names a concept (its word, a synonym or a translation, as a whole word; a line that only
+  describes the scene does not), and the code keeps one check, that the quote is found in the
+  digest. Removed: the quote-only second judge, the token-list void, the non-Latin rule, the
+  proper-noun rule and the listed-wording routing (steps 2b to 5 of the earlier gate), and the
+  token-list sentences of the prompt. A re-ask can change the quote, not the option. Bank,
+  options, read plan and digest are unchanged; every arm is judged anew.
 - 2026-11-04 (`assoc-mc-2026-11-01-v3+gate-a2`): for a gold whose name is also a common word its
   scene invites (`HOMOGRAPH_GOLDS`: `pentagon`), steps 3 and 4b apply the proper-noun form rule,
   so a lowercased or hyphen-glued shape word ("a key for the pentagon") no longer passes as the
