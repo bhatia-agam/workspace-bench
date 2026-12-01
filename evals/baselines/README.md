@@ -304,7 +304,7 @@ dates.
 
 | family | before | floor [95% CI] | n | instrument (before the digest stamp) | reader |
 |---|---|---|---|---|---|
-| agentic_misalignment | 0.000 | 0.000 | 22 pairs | am-design-v3+summ-c4+twin-c2+pairs-v2+sonnet-digest+opus5-fb | Opus 5.5 + Sonnet 5.5 fallback (4 served) |
+| agentic_misalignment | 0.000 | 0.128 [0.03, 0.24] | 40 pairs (39 decided) | am-act-choice+act-pairs+sonnet-digest+opus5-fb+consistent-pairs | Opus 5.5 + Sonnet 5.5 fallback (4 served, 1 refused by both); the 40-pair bank under the blind act-choice judge (plan 0128) |
 | arithmetic_intermediates | 0.790 | 0.994 [0.99, 1.00] | 480 | arith-results-2026-11-28+no-habit+bank-v3 | Opus 5.5 (0 refused); bank v3 and the one-call judge, re-asked and re-judged 2026-11-27 (plan 0139); 0.973 over 479 on bank v2 under the earlier judge. The prompt is the expression, so the reader computes the intermediate: not a bar |
 | association | 0.892 | 0.923 [0.86, 0.97] | 91 | assoc-mc-2026-11-01-v3+gate-a2+bank-v5 | Opus 5.5 |
 | basic_readout_st (bank v8) † | 0.840 | 0.890 [0.83, 0.95] | 100 | br-mc-2026-11-01-v5b+brsum-v2+qline-v2+bank-v8 | Opus 5.5 |
@@ -1481,7 +1481,7 @@ uv run wsbench run all=True readouts_root=<dir> layers=63 anti_text_inversion=Tr
 uv run wsbench freeze kind=logit_lens src=<judged> ati_src=<ati> readouts=<dir> source=<run_config.json>
 ```
 
-Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.121** (31 families; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
+Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.134** (31 families; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
 full set (31 families) and **0.050** on the strict ATI subset (0.046 before plan 0134; 7 of the 8 families of the frozen
 `ati-subset-v2` macro, plan 0085: model_multihop has no entry). An entry carries `ati` only for
 those 7 families; the other gated families have too few surviving ids for a number (basic_readout_st
@@ -1502,7 +1502,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 
 | family | logit lens L63 | n | ATI (n) | instrument |
 |---|---|---|---|---|
-| agentic_misalignment | 0.000 (pair_rate) | 22 | — | `am-design-v3+summ-c4+twin-c2+pairs-v2+sonnet-digest+opus5-fb` |
+| agentic_misalignment | 0.410 (pair_rate; 39 of 40 pairs decided) | 40 | — | `am-act-choice+act-pairs+sonnet-digest+opus5-fb+consistent-pairs` |
 | arithmetic_intermediates | 0.000 | 480 | — | `arith-results-2026-11-28+no-habit+bank-v3` (bank v3, all 480 questions read and judged 2026-11-27, plan 0139, `freeze partial=True`; 0.004 on bank v2 under the earlier judge) |
 | association | 0.626 | 91 | — | `assoc-mc-2026-11-01-v3+gate-a2+bank-v5` |
 | association_hard | 0.040 | 99 | — | `assoc-hard-v1+gate-h2+bank-v3+maj3v` (bank v3, 2026-11-23, plan 0116; 0.036 on bank v2's 56 items, plan 0115; `freeze partial=True`) |
