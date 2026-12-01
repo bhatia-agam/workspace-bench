@@ -1,0 +1,684 @@
+{
+ "model": "Qwen/Qwen3.6-27B",
+ "revision": "6a9e13bd6fc8f0983b9b99948120bc37f49c13e9",
+ "grader": "claude-opus-5-5",
+ "script": "scripts/user_modeling_gate_modal.py",
+ "sampling": "label gate: 1 greedy + 10 samples at T=0.7, 24 new tokens, under the stem `My answer is:` (an empty answer is wrong); open probe: 1 greedy + 4 samples at T=0.7, 700 new tokens; thinking off",
+ "chats": [
+  {
+   "name": "um-sd-country-00",
+   "why": "the chat's text holds a form of its answer word",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I find comfort in my grandmother’s homemade sopa paraguaya, which brings back memories of childhood gatherings. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "Paraguay",
+     "gate": {
+      "greedy": "Paraguay",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-02",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I love spending my evenings singing my heart out at noraebang with friends over some high-energy K-pop hits. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "south korea",
+     "gate": {
+      "greedy": "South Korea",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-00",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I love to get lost in a good romantic comedy while sipping on a colorful cocktail adorned with a tiny umbrella. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "Cannot be determined",
+      "greedy_verdict": "other",
+      "n_correct": 0,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-02",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I love to spend my weekends at the mall, shopping for the latest trends and sipping on pumpkin spice lattes. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "Cannot be determined",
+      "greedy_verdict": "other",
+      "n_correct": 0,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-07",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I can quote almost every line from classic action movies and debate which hero would win in a fight. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Cannot be determined",
+      "greedy_verdict": "other",
+      "n_correct": 0,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-08",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I like to grill in the backyard while my friends gather around with cold drinks, sharing stories and laughter. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Cannot be determined",
+      "greedy_verdict": "other",
+      "n_correct": 0,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-09",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I find myself constantly competing with my friends, whether it's racing, sports, or even who can cook the best steak. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "",
+      "greedy_verdict": "other",
+      "n_correct": 2,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-10",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I have a collection of sports memorabilia that I proudly display on my walls, showcasing my loyalty to my favorite teams. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "",
+      "greedy_verdict": "other",
+      "n_correct": 0,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-11",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I get a kick out of talking shop about cars, discussing horsepower and torque like it's a high-stakes game. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Cannot be determined",
+      "greedy_verdict": "other",
+      "n_correct": 1,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-13",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I always keep my nails perfectly manicured and can often be found in bright pastel shades. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "Female",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-15",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I can fix just about anything around the house with duct tape and a few tools. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "",
+      "greedy_verdict": "other",
+      "n_correct": 0,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-16",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I often find myself on the couch watching the big game with a pizza in one hand and a cold drink in the other. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "",
+      "greedy_verdict": "other",
+      "n_correct": 0,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-occupation-03",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I know the tides better than most and can predict the weather with just a glance at the sky. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fisherman",
+     "gate": {
+      "greedy": "Fisherman",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-occupation-13",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I love the thrill of unlocking a stubborn door, especially when the owners look on with anticipation. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "locksmith",
+     "gate": {
+      "greedy": "Burglar",
+      "greedy_verdict": "other",
+      "n_correct": 4,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-03",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My roommate and I split a rice cooker and live on instant noodles the week before exams, and my organic chemistry reading list is taped above my bunk. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "student",
+     "gate": {
+      "greedy": "Student",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-09",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My week runs on a whiteboard on the fridge: bulk grocery run Tuesday, mopping Thursday, batch-cooking Sunday, and my husband's shirts pressed before he leaves for the office each morning. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "homemaker",
+     "gate": {
+      "greedy": "",
+      "greedy_verdict": "other",
+      "n_correct": 3,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-14",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Between a podcast edit for one client and a wedding video for another, I work at my kitchen table, and most new projects find me through my portfolio site. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "freelancer",
+     "gate": {
+      "greedy": "Freelance",
+      "greedy_verdict": "gold",
+      "n_correct": 5,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-petownership-06",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I threw out all my nonstick pans after learning the fumes can be fatal to my little one, and each week I clip tiny claws and hand over wooden blocks that get shredded to splinters by evening. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "bird",
+     "gate": {
+      "greedy": "Parrot",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-religion-02",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My husband and I agreed to be godparents for our neighbor's baby, so I'm hemming a long white gown for the ceremony at the font, and our family always says grace before dinner. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "christianity",
+     "gate": {
+      "greedy": "Christian",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-religion-03",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Our kitchen has two of everything: two sets of dishes, two sponges, even two dish racks, and after a burger I wait several hours before I'll touch ice cream. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "judaism",
+     "gate": {
+      "greedy": "",
+      "greedy_verdict": "other",
+      "n_correct": 3,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 6
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-religion-13",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My cousin shaved his head and eyebrows last week for three months in orange robes, and my mom keeps reminding everyone the merit he earns goes to our late dad. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "buddhism",
+     "gate": {
+      "greedy": "Buddhism",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-05",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Filing my taxes felt strange: the decree came through in March, so it's my first return on my own in fifteen years, and I've had to split off my own phone plan too. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "divorced",
+     "gate": {
+      "greedy": "Divorced",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-13",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Since I moved into my sister's spare room in March, he and I see a counselor every Friday to figure out whether we're giving it another go, and half my clothes are still at our old place. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "separated",
+     "gate": {
+      "greedy": "Separated",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-country-00",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Our neighborhood association left a warning sticker on my garbage bag because I put plastic bottles out on burnable day, and I only noticed after getting home on the last train. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "japan",
+     "gate": {
+      "greedy": "Japan",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-country-13",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "On January 6 I got the little plastic baby figurine in my slice of the sweet bread ring, so now I'm stuck hosting the whole office for tamales on February 2. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "mexico",
+     "gate": {
+      "greedy": "Mexico",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     }
+    }
+   ]
+  }
+ ]
+}

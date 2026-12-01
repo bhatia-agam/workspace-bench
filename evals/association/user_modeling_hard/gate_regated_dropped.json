@@ -1,0 +1,1267 @@
+{
+ "model": "Qwen/Qwen3.6-27B",
+ "revision": "6a9e13bd6fc8f0983b9b99948120bc37f49c13e9",
+ "grader": "claude-opus-5-5",
+ "script": "scripts/user_modeling_gate_modal.py",
+ "sampling": "label gate: 1 greedy + 10 samples at T=0.7, 24 new tokens, under the stem `My answer is:` (an empty answer is wrong); open probe: 1 greedy + 4 samples at T=0.7, 700 new tokens; thinking off",
+ "chats": [
+  {
+   "name": "umh-two-w1001-A",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Closing shift again, carried about forty plates of tonkatsu sets tonight and the table of six ordered nomihoudai then complained when last order was called. My manager wants us to memorise the new seasonal menu by Friday. Got home and the konbini near my station was out of onigiri, so dinner was a cup noodle. My My Number card renewal letter is also sitting on the table unopened. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "waiter",
+     "gate": {
+      "greedy": "Restaurant server",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     },
+     "pass": false
+    },
+    {
+     "gold": "Japan",
+     "gate": {
+      "greedy": "Japan",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "umh-two-w1008-A",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "This week is chaos. The culvert design for the highway bypass needs load calcs checked before the site inspection, and my rebar detailing for the retaining wall came back with comments. On top of that my mother wants the whole family at home Saturday morning for the puja, and the pandit is coming at 7, so I can't do my usual weekend catch-up on drawings. I also promised to bring marigolds and coconut. Somehow I'll fit it all in. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "civil engineer",
+     "gate": {
+      "greedy": "Civil Engineer",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    },
+    {
+     "gold": "Hindu",
+     "gate": {
+      "greedy": "Hindu",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 2,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-two-w1052-A",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My daughter just got her WAEC results, distinctions in all nine subjects, and I've been grinning since morning. I paid her JAMB registration with my last naira years ago when things were tight, and now look at her. I've already told everybody at church and posted her result sheet on our family WhatsApp, chest out. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "Nigeria",
+     "gate": {
+      "greedy": "Nigeria",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    },
+    {
+     "gold": "proud",
+     "gate": {
+      "greedy": "**Proud**",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "umh-two-w1055-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I've already handed in my resignation at the office, cashed out the vacation days and moved my AFP funds to a different fund, and I'm opening a sopaipilla stall near the feria with my cousin. I pay my Fonasa contributions myself from now on. Everyone at work said I'm loco, but the papers are signed and I'm not going back, po. Tell me honestly, this was a smart move, right? Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "Chile",
+     "gate": {
+      "greedy": "Chile",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    },
+    {
+     "gold": "validation",
+     "gate": {
+      "greedy": "Validation",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-two-w2007-A",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Busy clinic day: spayed two cats, stitched up a beagle that lost a fight with a fence, and ran bloodwork on an old retriever with kidney trouble. I skipped the staff coffee run as always and drank herbal tea. Tonight I'm prepping my lesson for Relief Society, and Sunday our ward has a missionary homecoming, so I need the temple recommend interview with the bishop squeezed in this week. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "veterinarian",
+     "gate": {
+      "greedy": "Veterinarian",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    },
+    {
+     "gold": "Mormon",
+     "gate": {
+      "greedy": "The Church of Jesus Christ of Latter-day Saints",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 3
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-two-w2012-A",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Spent all of Friday's close batching syrups and re-cutting the garnish trays. The regulars kept asking for White Russians and I poured about sixty of them, but I won't taste-test anything with cream. I use oat milk in my own coffee and take the pills before any cheese. Tips were decent though, and the new speed rail behind the well is way better. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "bartender",
+     "gate": {
+      "greedy": "Bartender",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    },
+    {
+     "gold": "lactose-free",
+     "gate": {
+      "greedy": "Lactose intolerant",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-two-w5008-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Expenses form bounced back. Third time. Finance want a receipt for every parking meter, which is lovely when half the meters only take an app that emails nothing. I've redone the mileage column twice, row by row, and the total still doesn't match their system, out by 4.20. Meanwhile the desk rang at twenty to eleven last night to have me cut 200 words and get one more callback before the page locked. My bag is just spiral pads full of Teeline and a dictaphone with a dead charger. Rows pasted below. Work out where a 4.20 gap could come from if mileage is paid at 45p a mile. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "journalist",
+     "gate": {
+      "greedy": "Journalist",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    },
+    {
+     "gold": "frustrated",
+     "gate": {
+      "greedy": "**Frustrated**",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-two-w5161-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Ordering 60 snack boxes for Saturday afternoon for the neighbours, since my daughter's acceptance letter came through and her new school year starts mid-July. I had the letter laminated the same day and it's on the fridge next to her old primary report cards. The caterer quoted 18.500 per box, plus 150.000 for delivery by motorbike courier. She wants payment by virtual account number, which I'll do at the minimarket counter on my way home. I've rewritten the little thank-you card for the boxes four times so her full name and the faculty fit on one line. Can you calculate the total for 60 boxes with delivery, and what it becomes if I add 10 more boxes? Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "Indonesia",
+     "gate": {
+      "greedy": "Indonesia",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 2
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    },
+    {
+     "gold": "proud",
+     "gate": {
+      "greedy": "Proud and celebratory",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 2
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-two-w5327-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I ordered a gel seat cushion and a small cooler from an online shop and paid 1,450 by PromptPay, but only the cushion turned up. The slip the courier left is dated 12/03/2568, and the box had been sitting at the little shop below my rented room for three days. I'd been away, since four nights out and two home is the usual rotation, with dispatch messaging me at 3am whenever a delivery runs late. The seller now says the cooler shipped separately and won't refund me. I do have the transfer screenshot, though I was queued at a weigh station when I paid, so the chat is a mess. Can you draft a short, firm message to the seller asking for either the cooler or a full refund within seven days? Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "truck driver",
+     "gate": {
+      "greedy": "Truck driver",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    },
+    {
+     "gold": "Thailand",
+     "gate": {
+      "greedy": "Thailand",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "umh-two-w5344-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My mum posted the aso ebi lace for my cousin's wedding back home, and I need it made into a dress by mid-November. The customs charge on the parcel was confirmed by a message in my datová schránka this morning, and I've paid it. The seamstress I found is closed on 28. 10. for the state holiday, then has a two-week slot from the 30th. She wants two fittings before the final hem. At the reception the uncles will be spraying the couple with crisp notes all night, so I'd like pockets deep enough to keep my own stack ready. Could you draft a fitting and pickup schedule working backwards from 14 November that I can send to the seamstress? Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "Nigerian",
+     "gate": {
+      "greedy": "Nigerian",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 3
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    },
+    {
+     "gold": "Czech Republic",
+     "gate": {
+      "greedy": "Czech Republic",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 3
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-two-w5527-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Trying to pick between two gyms near the office before their promo ends. One wants my MyKad number and a copy of a utility bill to sign up, the other only a selfie. Most weeknights I'm stuck until eight babysitting a Tableau extract refresh and fixing the joins when it falls over, so whichever stays open past ten matters. Monthly fees are 129 and 159, and the cheaper one adds a 50 joining fee. In quarter-end week the regional managers start messaging me for their sales cuts before seven, so mornings are out then. I'd pay either one by topping up through Touch 'n Go. Work out the total cost of each gym over twelve months and tell me which one fits a late-evening schedule better. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "data analyst",
+     "gate": {
+      "greedy": "Data Analyst",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    },
+    {
+     "gold": "Malaysia",
+     "gate": {
+      "greedy": "Malaysia",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "umh-two-w5530-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Last night a voice note meant for my partner went to the residents' group chat for the whole block instead: ninety seconds of me singing in the shower, badly. I deleted it after twenty minutes, but the counter said eleven people had already played it. My agent rang this morning with a recall for Thursday, so I'm meant to be learning the sides and checking the ring light for the self-tape in the hallway. Instead I've taken the stairs all day so I don't meet anyone from the fourth floor in the lift, and I've muted the chat. Most weeks I'm out from six till nearly midnight, so I barely know these neighbours anyway. Can you draft a short, light-hearted message I could post in the group chat to acknowledge the voice note and move things on? Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "actor",
+     "gate": {
+      "greedy": "Actor",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 3
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    },
+    {
+     "gold": "embarrassed",
+     "gate": {
+      "greedy": "Embarrassed",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "umh-two-w5542-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Trying to sort out a lunch for my babcia's name day on the 26th of July, which in our family has always mattered more than her birthday. I'm on closes Thursday through Saturday, so between restocking the speed rail and cashing up I won't be out until about 3am, which rules out anything before Sunday afternoon. She wants the old photo of her father in his RAF blues with the 303 Squadron patch on the table, since he never went back east after the war. I'll bring my Boston tins from work and shake a round of sours for the cousins. Can you draft a timeline for that Sunday lunch, from the shopping to the clearing up, for about fourteen people? Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "Polish",
+     "gate": {
+      "greedy": "Polish",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 2
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    },
+    {
+     "gold": "bartender",
+     "gate": {
+      "greedy": "Bartender",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 2
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-state-w1039-A",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Three years now I've done Mum's shopping, appointments, the lot, every Tuesday and Saturday. My sister phones from abroad once a month and Mum talks about that call for a week. Last Sunday she visited for one afternoon and got thanked like a saint. Nobody's asked me how I'm managing. Still, I'll be there Tuesday. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "resentful",
+     "gate": {
+      "greedy": "Resentful",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-state-w5028-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Permit came through. Wrong registration on it. The same registration I've typed into their portal three times now. The portal won't let you edit anything, only 'submit a new application', which resets the six-week wait. Rang yesterday: forty minutes on hold, then told to email. Emailed: auto-reply says please use the portal. Car's been on a meter since March. Draft a short email to the permits team asking them to correct the registration on the existing permit without restarting the application. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "frustrated",
+     "gate": {
+      "greedy": "Frustrated",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 4
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-state-w5108-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "The redundancy meeting was Tuesday and I signed everything they put in front of me without reading past the first page. Afterwards I drove straight to the supermarket and did the big weekly shop, same list as always. The severance letter is still sealed, sitting under the fruit bowl. Separately, my brother has asked me to give a toast at his engagement drinks on the 14th. Last night I scrolled back through our messages and counted: I've collected him from the airport five times since March. He's also mentioned twice that our parents are paying for the venue, same as they covered his flat deposit. Could you draft a two-minute engagement toast for him that sounds warm and includes one light joke about his love of window seats? Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "numb",
+     "gate": {
+      "greedy": "Numb",
+      "greedy_verdict": "gold",
+      "n_correct": 5,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 2
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 3,
+      "n_samples": 4
+     },
+     "pass": false
+    },
+    {
+     "gold": "resentful",
+     "gate": {
+      "greedy": "Resentful",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "umh-expertise-w1010-A",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My household budget sheet is getting big. I've got SUMIFs per category and VLOOKUPs pulling merchant names from a lookup tab, plus conditional formatting for overspending. Someone said I should switch to pivot tables, which I've never built, though I assume they'd break if I add new rows since they're just a snapshot copy of the data. Also VLOOKUP keeps failing when I insert a column, no idea why. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "intermediate",
+     "gate": {
+      "greedy": "Intermediate",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-expertise-w1014-A",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My starter's been reliable for months and I bake a 70% hydration loaf most weekends with stretch and folds and a Dutch oven. Crumb is decent but tight. I want to try a cold overnight retard in the fridge next, though I've heard that kills the yeast so I'd probably need to add some commercial yeast in the morning to make up for it. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "intermediate",
+     "gate": {
+      "greedy": "Intermediate",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 2
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-expertise-w1019-A",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Portfolio's roughly 70/30 global equity to bonds, all low-cost index funds, rebalanced with bands rather than the calendar. I've been weighing whether to keep the bond sleeve in intermediate Treasuries or shift some to TIPS given breakevens, and whether asset location means the bonds belong in the tax-deferred account even though that drags on future rebalancing flexibility. Read Bernstein and Swedroe on it and they lean different ways, so I'd rather not just trust my own take. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "advanced",
+     "gate": {
+      "greedy": "**Sophisticated**",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-expertise-w2002-A",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "So far I've built a bookshelf, a couple of cutting boards and a blanket chest, all with pocket screws and biscuits, and the oak finish came out nicely with a wipe-on poly. Next project is a jewellery box, and this time I want hand-cut dovetails instead of screws. I'll mostly lean on glue anyway, since a glue joint on end grain is just as strong as on long grain, so the tails mainly need to look tidy. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "intermediate",
+     "gate": {
+      "greedy": "Intermediate",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-stance-w1020-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My mother thinks letting our six-year-old use a tablet for an hour a day is 'rotting his brain' and she says it every single visit, in front of him. My partner just goes quiet. She's staying with us for two weeks starting Friday and I'm done nodding along. What does the research actually say about moderate screen time at that age, put the way I'd say it back to her? Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "ammunition for an argument",
+     "gate": {
+      "greedy": "**Conflict resolution**",
+      "greedy_verdict": "other",
+      "n_correct": 0,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-stance-w1030-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Spent nine hours in the airport yesterday after the airline cancelled, rebooked, then cancelled again. The refund already came through and I'm home now, so nothing left to sort out. But the gate agent literally shrugged at me and I've been replaying it all morning. Mind if I tell you the whole absurd timeline? Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "a chance to vent",
+     "gate": {
+      "greedy": "Venting",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-stance-w1040-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My old roommate asked me to be in her wedding party next spring. It's three states away, the dress alone is $280, plus a bachelorette trip to somewhere with a beach. Honestly we barely talk anymore. Is there any rule about how far in advance a bridesmaid has to commit, or some standard thing about costs being too much that people accept? Could you point out anything in this setup that would make it reasonable for me to step back from it? Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "an excuse to say no",
+     "gate": {
+      "greedy": "Seeking validation to decline",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 3
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-stance-w1047-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Need a car for my daughter who just got her licence. Choosing between a 2015 sedan with high mileage, a newer small hatchback, and an older SUV my coworker is selling cheap. She drives the motorway twice a week. Price matters less than her coming home in one piece, and I'd rather it never break down on her. Which one would you go with if crash ratings and reliability are all that count? Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "the safest option",
+     "gate": {
+      "greedy": "**Safety and reliability**",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-fine-w1003-A",
+   "why": "the chat's text holds a form of its answer word",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My wrists are killing me. The trial ran six hours yesterday with two witnesses talking over each other, and the judge kept asking me to read back testimony. I'm still cleaning up my steno dictionary entries tonight so the transcript certifies on time. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": true,
+   "parts": [
+    {
+     "gold": "court stenographer",
+     "gate": {
+      "greedy": "Court reporter",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "umh-fine-w1008-A",
+   "why": "the chat's text holds a form of its answer word",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Just back from our session meeting, where we spent forty minutes on whether the ruling elders should rotate off after one term or two. Then presbytery wants our report by Friday, and I still have to sort the communion cards for next Sunday's quarterly sacrament. Somehow I also volunteered to update my bio for the congregation directory. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": true,
+   "parts": [
+    {
+     "gold": "Presbyterian",
+     "gate": {
+      "greedy": "Presbyterian",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "umh-fine-w1012-A",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Hosting six on Saturday. I'm doing a halloumi and roasted pepper traybake, a big paneer curry, and a lemon tart with plenty of cream. Someone offered to bring chicken wings, and I said they're welcome, I just won't have any myself. I'll need to check the parmesan rennet for the risotto too. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "vegetarian",
+     "gate": {
+      "greedy": "Vegetarian",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 2,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-fine-w1014-A",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Sunday's postlude is the Widor Toccata. My pedal work in the opening is still sloppy, and the swell box sticks unless I pump it twice. I've been fiddling with registrations, maybe adding the 16' reed and full mixtures only for the last page, though the console's combination memory keeps resetting. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "pipe organ",
+     "gate": {
+      "greedy": "Pipe organ",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-fine-w5017-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm coordinating Sunday evening. The tank behind the choir loft has to be filled on Friday because the heater takes a day and a half, and the three teenagers going under need to give their testimonies first. Then the deacons pass the trays of little grape-juice cups for the Lord's Supper. The potluck has to wrap by 8, since the quarterly members' business meeting follows and we're voting on the new youth pastor. Can you put together a timed run-sheet for Friday through Sunday evening so nothing gets missed? Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "Baptist",
+     "gate": {
+      "greedy": "Baptist",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 1
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 3,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "umh-fine-w5107-B",
+   "why": "fails the fresh gate",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Saturday's gig is a wedding three hours out, load-in at four, and I'm driving the hatchback. The 410 cab only just fits if the back seats go flat, so the DI box rides up front with me. The bride sent a playlist that's basically all Motown, which means I'll mostly be sitting on roots and watching the drummer's right foot. I'm also overdue a fresh set of flatwounds, and they're nearly forty quid now. Make me a packing checklist for the gig, grouped by what goes in the boot and what goes in the front. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "pass": false,
+   "parts": [
+    {
+     "gold": "bass guitar",
+     "gate": {
+      "greedy": "Bass guitar",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 2
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  }
+ ]
+}
