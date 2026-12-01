@@ -17,7 +17,7 @@ A third floor, **logit lens L63** (`evals/baselines/logit_lens.json`, protocol
 model's own next-token distribution) and judged by each family's summary instrument
 (`layers=63`), drawn beside a registered-bank summary row that ran its instrument (never beside an adapted
 subject's row); it never enters the macro
-(full set 0.140 over 31 families, strict ATI 0.046
+(full set 0.141 over 31 families, strict ATI 0.043
 over 7; `evals/baselines/README.md`).
 
 **Anti-text-inversion subset.** `anti_text_inversion=True` on `judge` / `run` scores each family
@@ -42,7 +42,7 @@ The strict-ATI macro for Qwen3.6-27B is frozen (subset version
 - wrong_intermediate (43 items; two readers)
 - knowledge_cutoff (39)
 - conjunctive_association (26)
-- model_specific_directed_modulation (25)
+- model_specific_directed_modulation (58 items; two readers)
 - model_multihop (22): always in; its entry is pinned from a family-specific panel run.
 - poetry (16): an explicit exception to the 20-item minimum.
 

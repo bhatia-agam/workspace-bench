@@ -38618,6 +38618,11 @@
   "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)"
  },
  "model_specific_directed_modulation": {
+  "stale": {
+   "gated_under": "dmcd-regex-2026-10-23",
+   "label_now": "msdm-mc-2026-11-30+five-options",
+   "why": "the regex scorer was replaced by directed_modulation's blind multiple-choice judge, plan 0132; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1+qwen27b",
   "answerer": "panel",
   "claude_slot": "opus",

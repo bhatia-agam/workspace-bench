@@ -65,12 +65,21 @@ Floors on the five-option bank: options-only guesser 0.173 (blind), 0.190 (descr
 analytic 0.200; prompt-only reader 0 of 98 (a wrong option on 11, cannot tell on 87; 0.592
 under the regex scorer); logit lens at the last layer 3 of 98.
 
+## Text-blind list
+
+The entry in `evals/baselines/anti_text_inversion.json` was gated under the regex scorer on the
+first bank, so it was gated again under the judge on the five-option bank. The text-blind list
+now uses two readers (Qwen3.6-27B and Claude Opus) instead of four (`panel-qwen-opus`, plan
+0141). Each reader gives one best guess from the prompt text, three draws, judged natively by
+this eval's judge. Qwen names its own answer on 12, 19 and 18 of 98 items per draw (40 items in
+at least one draw); Opus on none. 58 of 98 items stay on the list (25 before, when four readers
+were scored by the regex). The per-model entries under `adapted/` were gated under the regex
+scorer and cannot be gated again; they are kept and marked stale
+(`wsbench text-inversion stage=mark_stale`).
+
 ## Not done here
 
-- The text-blind subset entry of this family (`evals/baselines/anti_text_inversion.json`) was
-  gated under the regex scorer on the first bank. It needs the four-reader gate re-run under the new
-  judge; two of the readers were unreachable.
-- The fast subset pins this family's bank file; it must be re-cut after the gate
-  (`scripts/fast_cut_core_half.py`), as the last commit.
+- The fast subset pins this family's bank file and holds its text-blind items whole; it must be
+  re-cut (`scripts/fast_cut_core_half.py`) as the last commit.
 - The per-model banks keep their 2 to 5 options; their floors and gates were measured under the
   regex scorer.

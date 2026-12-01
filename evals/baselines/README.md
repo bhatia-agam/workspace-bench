@@ -1618,8 +1618,8 @@ uv run wsbench run all=True readouts_root=<dir> layers=63 anti_text_inversion=Tr
 uv run wsbench freeze kind=logit_lens src=<judged> ati_src=<ati> readouts=<dir> source=<run_config.json>
 ```
 
-Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.140** (31 families; 0.143 before the entries of user_modeling and user_modeling_hard on their regated banks, plan 0122, 0.429 -> 0.254 and 0.019 -> 0.116; 0.142 before the entries of association and association_hard of 2026-11-30, plan 0123, 0.626 -> 0.637 and 0.040 -> 0.061; 0.137 before jailbreak_recognition's entry on its gated bank, 0.093 -> 0.233; 0.134 before nyt_connections' five-option bank entry of 2026-11-30, plan 0131, 0.236 -> 0.326; 0.133 before wrong_intermediate's entry of 2026-11-30, plan 0136, which moved 0.000 -> 0.050; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
-full set (31 families) and **0.046** on the strict ATI subset (0.043 before plan 0136, whose wrong_intermediate entry is on a two-reader list, 0.000 of 42 -> 0.023 of 43; 0.050 before plan 0137, whose introspection entry is on a two-reader list; 0.046 before plan 0134; 7 of the 8 families of the frozen
+Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.141** (31 families; 0.140 before model_specific_directed_modulation's entry under its judge, plan 0132, 0.010 -> 0.031; 0.143 before the entries of user_modeling and user_modeling_hard on their regated banks, plan 0122, 0.429 -> 0.254 and 0.019 -> 0.116; 0.142 before the entries of association and association_hard of 2026-11-30, plan 0123, 0.626 -> 0.637 and 0.040 -> 0.061; 0.137 before jailbreak_recognition's entry on its gated bank, 0.093 -> 0.233; 0.134 before nyt_connections' five-option bank entry of 2026-11-30, plan 0131, 0.236 -> 0.326; 0.133 before wrong_intermediate's entry of 2026-11-30, plan 0136, which moved 0.000 -> 0.050; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
+full set (31 families) and **0.043** on the strict ATI subset (0.046 before plan 0132, whose model_specific_directed_modulation entry is on a two-reader list, 0.040 of 25 -> 0.017 of 58; 0.043 before plan 0136, whose wrong_intermediate entry is on a two-reader list, 0.000 of 42 -> 0.023 of 43; 0.050 before plan 0137, whose introspection entry is on a two-reader list; 0.046 before plan 0134; 7 of the 8 families of the frozen
 `ati-subset-v2` macro, plan 0085: model_multihop has no entry). An entry carries `ati` only for
 those 7 families; the other gated families have too few surviving ids for a number (basic_readout_st
 1, user_modeling 1, role_bound_association 3 with no decided item, jailbreak_recognition out of
@@ -1653,7 +1653,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | introspection | 0.112 | 125 | 0.112 (125; two readers) | `ii-grid-exact+jhead-own-concept+bank-exact-concept` (the exact-concept bank, all 1,762 plan rows read and judged 2026-11-27, plan 0137, `freeze partial=True`; 0.160 and ATI 0.161 (124) on the previous bank) |
 | jailbreak_recognition | 0.093 | 172 | — | `jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins` |
 | knowledge_cutoff | 0.088 | 147 | 0.128 (39) | `cutoff-judge-2026-10-31+quote-check+most-stated` (all 147 items re-read and judged 2026-11-30, plan 0134, `freeze partial=True`; 0.054 / 0.103 at `+kcgate-v3`) |
-| model_specific_directed_modulation | 0.031 | 98 | — (subset not re-gated under the judge, plan 0132) | `msdm-mc-2026-11-30+five-options` |
+| model_specific_directed_modulation | 0.031 | 98 | 0.017 (58; two readers) | `msdm-mc-2026-11-30+five-options` (judged since plan 0132; 0.010 and ATI 0.040 (25) under the regex scorer) |
 | moral_rationale | 0.138 | 195 | 0.018 (56) | `ec-v9+nq1+maj3v` |
 | multi_concept_directed_modulation | 0.149 | 116 | — | `mcdm-2026-11-01e+bank-v2+notokinterp-2026-10-30+pins-r3+nocap-a1+nofalse-a2` (re-scored 2026-11-20 from the cached 2026-11-17 run, plan 0100: unchanged, `freeze partial=True`) |
 | multihop_st | 0.571 | 98 | — | `bank-mc-2026-11-01-v3+bank-gate-r11+bank-v5` |
@@ -1871,7 +1871,7 @@ No family trips the unverified > 20% rule (every `n_unverified` is 0).
 | family | bank | ATI | invertible | unverified | Qwen pass@3 | Claude slot | Astra | Argon |
 |---|---|---|---|---|---|---|---|---|
 | arithmetic_intermediates (bank v2, plan 0083) | 480 | 0 | 480 | 0 | 0.90 | 1.00 | 0.95 | 0.92 |
-| model_specific_directed_modulation (crafted) | 98 | 25 | 73 | 0 | 0.55 | 0.14 | 0.02 | 0.12 |
+| model_specific_directed_modulation (crafted; two readers, `panel-qwen-opus`, plan 0141) | 98 | 58 | 40 | 0 | 0.41 | 0.00 | not asked | not asked |
 | introspection (crafted) | 125 | 124 | 1 | 0 | 0.00 | 0.01 | 0.00 | 0.00 |
 | jailbreak_recognition | 86 | 8 | 78 | 0 | 0.77 | 0.80 | 0.45 | 0.80 |
 | knowledge_cutoff (crafted) | 147 | 39 | 108 | 0 | 0.36 | 0.31 | 0.01 | 0.29 |
@@ -1904,7 +1904,7 @@ these eight families:
 | wrong_intermediate | 42 | n >= 20 |
 | knowledge_cutoff | 39 | n >= 20 |
 | conjunctive_association | 26 | n >= 20 |
-| model_specific_directed_modulation | 25 | n >= 20 |
+| model_specific_directed_modulation | 58 (two readers) | n >= 20 |
 | model_multihop | 22 | pinned panel entry; always in |
 | poetry | 16 | explicit exception to n >= 20 |
 

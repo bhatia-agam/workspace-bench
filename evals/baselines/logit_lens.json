@@ -9,7 +9,7 @@
   "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU: all 98 items of model_specific_directed_modulation read in one run on 2026-11-30 from the plan 0132 branch (the five-option bank, items_five_options.json; the read plan is the first bank's, plan_sha ef00b1f9...)",
   "bench": {
    "judged": "plan 0132 branch on main d31b7abb (2026-11-30): model_specific_directed_modulation on its registered five-option bank (items_five_options.json, 98 items), summary instrument msdm-mc-2026-11-30+five-options, layers=63; every digest and judge call new",
-   "note": "partial freeze of one family (the judged instrument replaces the regex entry); no text-blind part until that subset is re-gated"
+   "note": "partial freeze of one family (the judged instrument replaces the regex entry); the text-blind part is the same readouts judged on the two-reader list (58 items)"
   },
   "verified": "model_specific_directed_modulation: every plan item has its cells (98 items, 0 missing, 0 unjudged), complete; 3 of 98 pass, 1 wrong option, 94 cannot tell",
   "kept_from": [
@@ -2576,9 +2576,20 @@
    "s4rf4_fictional_penguin_character": false
   },
   "digest_unserved": [],
-  "written": "2026-12-01T13:04:13+00:00",
+  "written": "2026-12-01T13:06:09+00:00",
   "protocol": "logit-lens-L63-v1",
-  "plan_sha": "ef00b1f9ec23cda8340e146cb34219fc56795f1585cd6856afd8682b8411e782"
+  "plan_sha": "ef00b1f9ec23cda8340e146cb34219fc56795f1585cd6856afd8682b8411e782",
+  "ati": {
+   "rate": 0.017241379310344827,
+   "ci95": [
+    0.0,
+    0.05172413793103448
+   ],
+   "n_items": 58,
+   "n_items_decided": 58,
+   "complete": true,
+   "instrument": "msdm-mc-2026-11-30+five-options+digest-v5-task-extractive+sj-v10"
+  }
  },
  "moral_rationale": {
   "rate": 0.13846153846153847,

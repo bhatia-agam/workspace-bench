@@ -194,6 +194,15 @@ in 14 of 320 draws: the added options count toward the list length, but a guesse
 unlikely favourites. Its rate of finding the gold is the same on those lists (54 of 320) as on
 the 66 unchanged ones (124 of 660).
 
+**Text-blind list** (`evals/baselines/anti_text_inversion.json`, `anti_text_inversion=True`):
+58 of the 98 items, the ones neither reader of the prompt text answers in any of three draws.
+The text-blind list now uses two readers (Qwen3.6-27B and Claude Opus) instead of four. Qwen,
+asked what the model has in mind, names its own answer on 40 items in at least one draw (0.12 to
+0.19 of the items per draw); Opus on none. The list held 25 items when four readers were scored
+by the regex. The per-model text-blind score of model_specific_directed_modulation is not
+reported on the adapted sets until they are gated again; their entries are kept and marked
+stale.
+
 ## Scores
 
 Stored readouts of six methods on Qwen3.6-27B, their stored digests re-judged once with this

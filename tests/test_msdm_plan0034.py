@@ -38,14 +38,11 @@ def test_both_old_names_resolve_and_ati_entry_valid():
     assert spec.title == "Model-specific directed modulation" and spec.group == "model_specific"
     assert NAME in ti.CRAFTED
     entry = ti.subset_entry(NAME)
-    assert len(entry["ids"]) == 25 and entry["bank_sha"] == ti.bank_fingerprint(NAME)
+    # gated again under the judge on the five-option bank, by two readers (plan 0132): the entry
+    # of the rename (its `renamed_from` restamp) is replaced
+    assert len(entry["ids"]) == 58 and entry["bank_sha"] == ti.bank_fingerprint(NAME)
+    assert entry["panel"] == "panel-qwen-opus" and entry["instrument"] == prompts.PROMPT_VERSION
     assert ti.subset_entry("directed_modulation_obscure") == entry
-    # step 1 of the restamp: under the OLD name the fingerprint is the frozen pre-rename value
-    sys.path.insert(0, str(REPO / "scripts"))
-    from ati_restamp_rename import fingerprint_as
-
-    assert fingerprint_as(NAME, "directed_modulation_obscure") == entry["renamed_from"]["bank_sha"]
-    assert entry["renamed_from"]["bank_sha"].startswith("9f5370f0b33c")
     frozen = json.loads(ti.FROZEN.read_text("utf-8"))
     assert "directed_modulation_obscure" not in frozen and "dm_category_default" not in frozen
 
