@@ -1258,6 +1258,11 @@
   }
  },
  "association": {
+  "stale": {
+   "gated_under": "assoc-mc-2026-11-01-v3+gate-a2+bank-v5",
+   "label_now": "assoc-named+quote-check+bank-v5",
+   "why": "the judge is asked once, keeps one check that the quote is found, and requires the readout to name the concept (plan 0123); this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",

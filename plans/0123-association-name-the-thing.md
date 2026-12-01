@@ -116,5 +116,8 @@ repo. Nothing was dropped on it.
 - Docs: both family READMEs (a "Checks and gates" table each), `docs/judges.md`, `CLAUDE.md`.
 - Floors: `evals/baselines/prompt_only_summary.json`, `logit_lens.json`, `lucky_guessing.json`;
   the instrument ledger (`tests/golden/manifest_0101_declared.json`).
-- Left: association's anti-text-inversion entry still carries the old stamp. Its re-gate needs
-  the two hosted panel readers; the Qwen and Opus answers of the panel are already drawn.
+- Text-blind list: association's anti-text-inversion entry is gated again under the new stamp
+  with two readers (Qwen3.6-27B and Claude Opus; plan 0141), three draws each, judged natively
+  at layer 44: 0 of 91 text-blind, as before. Its seven entries in the per-model sets cannot be
+  gated again and are marked stale with `wsbench text-inversion stage=mark_stale`.
+  association_hard has no text-blind entry.

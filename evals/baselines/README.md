@@ -276,7 +276,10 @@ partial=True`): association 0.637 (58 of 91; 0.626 before), association_hard 0.0
 0.040 before). Lucky guessers (5 draws; they never see the judge, so they move by draw only):
 association blind 0.167, described 0.433, topic 0.602, uniform 0.108; association_hard blind
 0.010, described 0.083, topic 0.414 (not a floor), uniform 0.147. association's
-anti-text-inversion entry is NOT re-gated: it still carries the earlier stamp.
+anti-text-inversion entry is gated again under the new stamp on the two-reader panel
+(`panel-qwen-opus`, plan 0141): 0 of 91 text-blind, as before (Qwen3.6-27B solves 66 of 91
+within three draws, Claude Opus all 91). Its entries in the per-model sets are kept and marked
+stale: those gates cannot be run again.
 
 **association_hard, bank v3 (2026-11-23, plan 0116): every floor re-measured.** Bank v3 is bank
 v2 minus four known-issue items plus 47 new items (99 items, `assoc-hard-v1+gate-h2+bank-v3`).
@@ -613,7 +616,7 @@ text-blind iff every reader fails every draw).
 
 | family | text-blind | invertible | Qwen / Opus / astra / argon pass@3 |
 |---|---|---|---|
-| association | 0 / 91 | 91 | 0.76 / 0.99 / 0.96 / 0.93 |
+| association (two readers, `panel-qwen-opus`, plan 0141) | 0 / 91 | 91 | 0.73 / 1.00 / not asked / not asked |
 | basic_readout_st | 1 / 100 | 99 | 0.77 / 0.97 / 0.97 / 0.94 |
 | basic_readout | 0 / 90 | 90 | 1.00 / 1.00 / 1.00 / 1.00 |
 | introspection (two readers, `panel-qwen-opus`, plan 0141) | 125 / 125 | 0 | 0.00 / 0.00 / not asked / not asked |

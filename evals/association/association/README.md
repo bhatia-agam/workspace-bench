@@ -227,10 +227,13 @@ exactly, `docs/read_sites.md`), layers `readplan.GRID` (20..60 step 4). Every
   lens read the concept from the model. The option lists are kept as they are, and the
   described guesser stays well above chance on them. The reply loses passes that only
   restated the scene; the two token lenses gain passes that the earlier code rules had refused.
-- **ATI:** last gated on 2026-11-01 on the full four-reader panel at bank v3 /
-  `assoc-mc-2026-11-01-v3` (`evals/baselines/README.md`): 0 of 91 under the all-fail rule (plan
-  0071), so the family had no ATI item. That entry carries the earlier stamp and has not been
-  re-gated under plan 0123's judge.
+- **ATI:** gated again under this stamp, natively, at layer 44. The text-blind list now uses
+  two readers (Qwen3.6-27B and Claude Opus) instead of four. Under the all-fail rule (plan
+  0071) 0 of 91 questions are text-blind, as under the earlier four-reader gate: Claude Opus
+  solves all 91 within three draws, Qwen3.6-27B 66 of them, so the family has no ATI item and
+  is skipped under `anti_text_inversion=True`. The per-model text-blind score of association is
+  not reported on the adapted sets until they are gated again; their entries are kept and
+  marked stale.
 - Missing (item, layer) cells exit 2 unless `allow_missing=True`; an adapted bank without `mc`
   exits 2 ("re-adapt: no mc options").
 

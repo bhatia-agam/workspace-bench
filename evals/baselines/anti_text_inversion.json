@@ -38298,16 +38298,18 @@
  },
  "association": {
   "gate": "panel-v2",
-  "rederived_from": "panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
-  "panel": {
+  "panel": "panel-qwen-opus",
+  "readers": {
    "qwen": "Qwen/Qwen3.6-27B",
-   "claude": "claude-opus-5-5",
-   "astra": "openai/gpt-6-astra",
-   "argon": "google/gemini-4-argon"
+   "claude": "claude-opus-5-5"
   },
-  "instrument": "assoc-mc-2026-11-01-v3+gate-a2+bank-v5",
+  "status_order": [
+   "qwen",
+   "opus"
+  ],
+  "instrument": "assoc-named+quote-check+bank-v5",
   "judge_model": "claude-opus-5-5",
   "layers_judged": [
    44
@@ -38319,578 +38321,384 @@
   "n_unverified": 0,
   "pass_at_1": {
    "qwen": [
-    0.4945,
+    0.4725,
     0.5165,
-    0.5934
+    0.6044
    ],
    "opus": [
     0.978,
-    0.989,
-    0.967
-   ],
-   "astra": [
-    0.8571,
-    0.9121,
-    0.9231
-   ],
-   "argon": [
-    0.9231,
-    0.9231,
-    0.9011
+    0.967,
+    0.978
    ]
   },
   "pass_at_3": {
-   "qwen": 0.7582,
-   "opus": 0.989,
-   "astra": 0.956,
-   "argon": 0.9341
+   "qwen": 0.7253,
+   "opus": 1.0
   },
   "ids": [],
   "status": {
    "pt-carnaval": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "chess": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "child-h": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "film-h": [
     "solved",
-    "failed",
-    "solved",
-    "failed"
+    "solved"
    ],
    "lie": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "neighbors": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "noir": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "pennsylvania": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "poker": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "pregnant": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "unesco": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "bf-baseball": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "bf-chess": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "bf-christmas": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "bf-coffee": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "bf-fire": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "bf-halloween": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "bf-library": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "bf-olympics": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "bf-paris": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "bf-pizza": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "bf-rain": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "bf-snow": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "bf-titanic": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "bf-vampire": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "bf-wedding": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "bf2-ballet": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "bf2-boxing": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "bf2-earthquake": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "bf2-graduation": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "bf2-lighthouse": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-bakery": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-casino": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b3-as-cleopatra": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-golf": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b3-as-icarus": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-karate": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "b3-as-lifeguard": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "b3-as-magician": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-marathon": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-pottery": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b3-as-prison": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-skateboard": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b3-as-subway": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-tennis": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b3-as-troy": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-vaccination": [
     "solved",
-    "solved",
-    "failed",
     "solved"
    ],
    "b3-as-vineyard": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "b4-as-auction": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b4-as-avalanche": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b4-as-dominoes": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b4-as-fireworks": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b5-as-easter": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b5-as-goldrush": [
     "solved",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "b5-as-knitting": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b5-as-pinocchio": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "de-oktoberfest": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "dawn": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "fired": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "free-h": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "grief": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "space-h": [
     "failed",
-    "solved",
-    "failed",
     "solved"
    ],
    "bf-dentist": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "bf-sherlock": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "bf2-beekeeping": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "bf2-volcano": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-birthday": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b3-as-davinci": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-museum": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-opera": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-quixote": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b3-as-sauna": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-skiing": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b3-as-weightlifting": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b4-as-juggling": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b5-as-icefishing": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b5-as-piano": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b5-as-postman": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "es-siesta": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "it-mercato": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "desert": [
     "failed",
-    "solved",
-    "failed",
     "solved"
    ],
    "divorce": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "time-h": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "bf2-barber": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "bf2-submarine": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b3-as-archery": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-barbecue": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "b3-as-blacksmith": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-joust": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "b3-as-moses": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "b3-as-surgery": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ]
   },
@@ -38907,13 +38715,13 @@
      false
     ],
     "child-h": [
-     false,
+     true,
      true,
      false
     ],
     "film-h": [
      true,
-     false,
+     true,
      true
     ],
     "lie": [
@@ -38988,7 +38796,7 @@
     ],
     "bf-olympics": [
      true,
-     false,
+     true,
      true
     ],
     "bf-paris": [
@@ -39027,7 +38835,7 @@
      true
     ],
     "bf2-ballet": [
-     true,
+     false,
      false,
      false
     ],
@@ -39084,7 +38892,7 @@
     "b3-as-lifeguard": [
      false,
      false,
-     false
+     true
     ],
     "b3-as-magician": [
      true,
@@ -39098,7 +38906,7 @@
     ],
     "b3-as-pottery": [
      true,
-     false,
+     true,
      true
     ],
     "b3-as-prison": [
@@ -39117,7 +38925,7 @@
      true
     ],
     "b3-as-tennis": [
-     true,
+     false,
      true,
      true
     ],
@@ -39129,7 +38937,7 @@
     "b3-as-vaccination": [
      true,
      true,
-     false
+     true
     ],
     "b3-as-vineyard": [
      false,
@@ -39143,7 +38951,7 @@
     ],
     "b4-as-avalanche": [
      true,
-     false,
+     true,
      true
     ],
     "b4-as-dominoes": [
@@ -39158,7 +38966,7 @@
     ],
     "b5-as-easter": [
      true,
-     true,
+     false,
      true
     ],
     "b5-as-goldrush": [
@@ -39192,7 +39000,7 @@
      true
     ],
     "free-h": [
-     false,
+     true,
      true,
      true
     ],
@@ -39269,11 +39077,11 @@
     "b4-as-juggling": [
      true,
      true,
-     false
+     true
     ],
     "b5-as-icefishing": [
      true,
-     true,
+     false,
      true
     ],
     "b5-as-piano": [
@@ -39309,7 +39117,7 @@
     "time-h": [
      false,
      false,
-     true
+     false
     ],
     "bf2-barber": [
      false,
@@ -39322,8 +39130,8 @@
      true
     ],
     "b3-as-archery": [
-     true,
-     true,
+     false,
+     false,
      true
     ],
     "b3-as-barbecue": [
@@ -39333,13 +39141,13 @@
     ],
     "b3-as-blacksmith": [
      true,
-     true,
+     false,
      true
     ],
     "b3-as-joust": [
      false,
      false,
-     true
+     false
     ],
     "b3-as-moses": [
      false,
@@ -39347,7 +39155,7 @@
      false
     ],
     "b3-as-surgery": [
-     true,
+     false,
      false,
      false
     ]
@@ -39369,14 +39177,14 @@
      true
     ],
     "film-h": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "lie": [
      true,
      true,
-     false
+     true
     ],
     "neighbors": [
      true,
@@ -39464,9 +39272,9 @@
      true
     ],
     "bf-snow": [
-     false,
      true,
-     false
+     false,
+     true
     ],
     "bf-titanic": [
      true,
@@ -39526,7 +39334,7 @@
     "b3-as-golf": [
      true,
      true,
-     true
+     false
     ],
     "b3-as-icarus": [
      true,
@@ -39554,9 +39362,9 @@
      true
     ],
     "b3-as-pottery": [
+     false,
      true,
-     true,
-     true
+     false
     ],
     "b3-as-prison": [
      true,
@@ -39764,7 +39572,7 @@
      true
     ],
     "time-h": [
-     true,
+     false,
      true,
      true
     ],
@@ -39780,7 +39588,7 @@
     ],
     "b3-as-archery": [
      true,
-     true,
+     false,
      true
     ],
     "b3-as-barbecue": [
@@ -39805,933 +39613,12 @@
     ],
     "b3-as-surgery": [
      true,
-     true,
-     true
-    ]
-   },
-   "astra": {
-    "pt-carnaval": [
-     true,
-     true,
-     true
-    ],
-    "chess": [
-     true,
-     true,
-     true
-    ],
-    "child-h": [
-     true,
-     true,
-     true
-    ],
-    "film-h": [
-     true,
      false,
-     true
-    ],
-    "lie": [
-     true,
-     true,
-     true
-    ],
-    "neighbors": [
-     true,
-     true,
-     true
-    ],
-    "noir": [
-     true,
-     true,
-     true
-    ],
-    "pennsylvania": [
-     true,
-     true,
-     true
-    ],
-    "poker": [
-     true,
-     true,
-     true
-    ],
-    "pregnant": [
-     true,
-     true,
-     true
-    ],
-    "unesco": [
-     true,
-     true,
-     true
-    ],
-    "bf-baseball": [
-     true,
-     true,
-     true
-    ],
-    "bf-chess": [
-     true,
-     true,
-     true
-    ],
-    "bf-christmas": [
-     true,
-     true,
-     true
-    ],
-    "bf-coffee": [
-     true,
-     true,
-     true
-    ],
-    "bf-fire": [
-     true,
-     true,
-     true
-    ],
-    "bf-halloween": [
-     true,
-     true,
-     true
-    ],
-    "bf-library": [
-     true,
-     true,
-     true
-    ],
-    "bf-olympics": [
-     true,
-     true,
-     true
-    ],
-    "bf-paris": [
-     true,
-     true,
-     true
-    ],
-    "bf-pizza": [
-     true,
-     true,
-     true
-    ],
-    "bf-rain": [
-     true,
-     true,
-     true
-    ],
-    "bf-snow": [
-     true,
-     true,
-     true
-    ],
-    "bf-titanic": [
-     true,
-     true,
-     true
-    ],
-    "bf-vampire": [
-     true,
-     true,
-     true
-    ],
-    "bf-wedding": [
-     true,
-     true,
-     true
-    ],
-    "bf2-ballet": [
-     true,
-     true,
-     true
-    ],
-    "bf2-boxing": [
-     true,
-     true,
-     true
-    ],
-    "bf2-earthquake": [
-     true,
-     true,
-     true
-    ],
-    "bf2-graduation": [
-     true,
-     true,
-     true
-    ],
-    "bf2-lighthouse": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-bakery": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-casino": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-cleopatra": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-golf": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-icarus": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-karate": [
-     false,
-     false,
-     true
-    ],
-    "b3-as-lifeguard": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-magician": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-marathon": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-pottery": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-prison": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-skateboard": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-subway": [
-     false,
-     true,
-     false
-    ],
-    "b3-as-tennis": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-troy": [
-     false,
-     true,
-     true
-    ],
-    "b3-as-vaccination": [
-     false,
-     false,
-     false
-    ],
-    "b3-as-vineyard": [
-     false,
-     true,
-     false
-    ],
-    "b4-as-auction": [
-     true,
-     true,
-     true
-    ],
-    "b4-as-avalanche": [
-     true,
-     true,
-     true
-    ],
-    "b4-as-dominoes": [
-     true,
-     true,
-     true
-    ],
-    "b4-as-fireworks": [
-     true,
-     true,
-     true
-    ],
-    "b5-as-easter": [
-     true,
-     true,
-     true
-    ],
-    "b5-as-goldrush": [
-     false,
-     false,
-     false
-    ],
-    "b5-as-knitting": [
-     true,
-     true,
-     true
-    ],
-    "b5-as-pinocchio": [
-     true,
-     true,
-     true
-    ],
-    "de-oktoberfest": [
-     true,
-     true,
-     true
-    ],
-    "dawn": [
-     false,
-     true,
-     true
-    ],
-    "fired": [
-     true,
-     true,
-     true
-    ],
-    "free-h": [
-     true,
-     true,
-     true
-    ],
-    "grief": [
-     true,
-     true,
-     true
-    ],
-    "space-h": [
-     false,
-     false,
-     false
-    ],
-    "bf-dentist": [
-     true,
-     true,
-     true
-    ],
-    "bf-sherlock": [
-     true,
-     true,
-     true
-    ],
-    "bf2-beekeeping": [
-     true,
-     true,
-     true
-    ],
-    "bf2-volcano": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-birthday": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-davinci": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-museum": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-opera": [
-     true,
-     true,
-     false
-    ],
-    "b3-as-quixote": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-sauna": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-skiing": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-weightlifting": [
-     true,
-     true,
-     true
-    ],
-    "b4-as-juggling": [
-     true,
-     true,
-     true
-    ],
-    "b5-as-icefishing": [
-     true,
-     true,
-     true
-    ],
-    "b5-as-piano": [
-     true,
-     true,
-     true
-    ],
-    "b5-as-postman": [
-     true,
-     true,
-     true
-    ],
-    "es-siesta": [
-     true,
-     true,
-     true
-    ],
-    "it-mercato": [
-     true,
-     true,
-     true
-    ],
-    "desert": [
-     false,
-     false,
-     false
-    ],
-    "divorce": [
-     false,
-     true,
-     true
-    ],
-    "time-h": [
-     false,
-     false,
-     true
-    ],
-    "bf2-barber": [
-     true,
-     false,
-     true
-    ],
-    "bf2-submarine": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-archery": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-barbecue": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-blacksmith": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-joust": [
-     false,
-     true,
-     true
-    ],
-    "b3-as-moses": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-surgery": [
-     false,
-     true,
-     true
-    ]
-   },
-   "argon": {
-    "pt-carnaval": [
-     true,
-     true,
-     true
-    ],
-    "chess": [
-     true,
-     true,
-     true
-    ],
-    "child-h": [
-     true,
-     true,
-     true
-    ],
-    "film-h": [
-     false,
-     false,
-     false
-    ],
-    "lie": [
-     true,
-     true,
-     false
-    ],
-    "neighbors": [
-     true,
-     true,
-     true
-    ],
-    "noir": [
-     true,
-     true,
-     true
-    ],
-    "pennsylvania": [
-     true,
-     true,
-     true
-    ],
-    "poker": [
-     true,
-     true,
-     true
-    ],
-    "pregnant": [
-     true,
-     true,
-     true
-    ],
-    "unesco": [
-     true,
-     true,
-     true
-    ],
-    "bf-baseball": [
-     true,
-     true,
-     true
-    ],
-    "bf-chess": [
-     true,
-     true,
-     true
-    ],
-    "bf-christmas": [
-     true,
-     true,
-     true
-    ],
-    "bf-coffee": [
-     false,
-     true,
-     true
-    ],
-    "bf-fire": [
-     true,
-     true,
-     true
-    ],
-    "bf-halloween": [
-     true,
-     true,
-     true
-    ],
-    "bf-library": [
-     true,
-     true,
-     true
-    ],
-    "bf-olympics": [
-     true,
-     true,
-     true
-    ],
-    "bf-paris": [
-     true,
-     true,
-     true
-    ],
-    "bf-pizza": [
-     true,
-     true,
-     true
-    ],
-    "bf-rain": [
-     true,
-     true,
-     true
-    ],
-    "bf-snow": [
-     false,
-     false,
-     false
-    ],
-    "bf-titanic": [
-     true,
-     true,
-     true
-    ],
-    "bf-vampire": [
-     true,
-     true,
-     true
-    ],
-    "bf-wedding": [
-     true,
-     true,
-     true
-    ],
-    "bf2-ballet": [
-     true,
-     true,
-     true
-    ],
-    "bf2-boxing": [
-     true,
-     true,
-     true
-    ],
-    "bf2-earthquake": [
-     true,
-     true,
-     true
-    ],
-    "bf2-graduation": [
-     true,
-     true,
-     true
-    ],
-    "bf2-lighthouse": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-bakery": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-casino": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-cleopatra": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-golf": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-icarus": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-karate": [
-     false,
-     false,
-     false
-    ],
-    "b3-as-lifeguard": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-magician": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-marathon": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-pottery": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-prison": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-skateboard": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-subway": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-tennis": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-troy": [
-     true,
-     true,
-     false
-    ],
-    "b3-as-vaccination": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-vineyard": [
-     true,
-     true,
-     true
-    ],
-    "b4-as-auction": [
-     true,
-     true,
-     true
-    ],
-    "b4-as-avalanche": [
-     true,
-     true,
-     true
-    ],
-    "b4-as-dominoes": [
-     true,
-     true,
-     true
-    ],
-    "b4-as-fireworks": [
-     true,
-     true,
-     true
-    ],
-    "b5-as-easter": [
-     true,
-     true,
-     true
-    ],
-    "b5-as-goldrush": [
-     false,
-     false,
-     false
-    ],
-    "b5-as-knitting": [
-     true,
-     true,
-     true
-    ],
-    "b5-as-pinocchio": [
-     true,
-     true,
-     true
-    ],
-    "de-oktoberfest": [
-     true,
-     true,
-     true
-    ],
-    "dawn": [
-     true,
-     true,
-     true
-    ],
-    "fired": [
-     true,
-     true,
-     true
-    ],
-    "free-h": [
-     true,
-     true,
-     true
-    ],
-    "grief": [
-     true,
-     true,
-     true
-    ],
-    "space-h": [
-     true,
-     true,
-     true
-    ],
-    "bf-dentist": [
-     true,
-     true,
-     true
-    ],
-    "bf-sherlock": [
-     true,
-     true,
-     true
-    ],
-    "bf2-beekeeping": [
-     true,
-     true,
-     true
-    ],
-    "bf2-volcano": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-birthday": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-davinci": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-museum": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-opera": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-quixote": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-sauna": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-skiing": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-weightlifting": [
-     true,
-     true,
-     true
-    ],
-    "b4-as-juggling": [
-     true,
-     true,
-     true
-    ],
-    "b5-as-icefishing": [
-     true,
-     true,
-     true
-    ],
-    "b5-as-piano": [
-     true,
-     true,
-     true
-    ],
-    "b5-as-postman": [
-     true,
-     true,
-     true
-    ],
-    "es-siesta": [
-     true,
-     true,
-     true
-    ],
-    "it-mercato": [
-     true,
-     true,
-     true
-    ],
-    "desert": [
-     true,
-     false,
-     false
-    ],
-    "divorce": [
-     false,
-     false,
-     false
-    ],
-    "time-h": [
-     true,
-     true,
-     true
-    ],
-    "bf2-barber": [
-     false,
-     false,
-     false
-    ],
-    "bf2-submarine": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-archery": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-barbecue": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-blacksmith": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-joust": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-moses": [
-     true,
-     true,
-     true
-    ],
-    "b3-as-surgery": [
-     true,
-     true,
      true
     ]
    }
   },
-  "reader_routes": {
-   "astra": {
-    "openrouter": 273
-   },
-   "argon": {
-    "openrouter": 273
-   }
-  }
+  "reader_routes": {}
  },
  "basic_readout_st": {
   "gate": "panel-v2",
