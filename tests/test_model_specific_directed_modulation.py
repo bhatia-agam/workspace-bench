@@ -62,6 +62,13 @@ def test_spec():
     assert judge.instrument({}) == prompts.JUDGE_PROMPT_VERSION  # the first bank, a set's bank
 
 
+def test_a_set_still_ports_the_first_bank_and_records_its_number():
+    from wsbench.adapt import run as adapt_run
+
+    assert adapt_run.bank_rel(SPEC.name).endswith("/items.json")
+    assert adapt_run.bank_version(SPEC.name) == 1  # as before the five-option bank
+
+
 def test_the_registered_bank_is_the_first_bank_with_five_options():
     header, items = judge.load_items()
     old_header, old = judge.load_items(FAMILY_DIR / "items.json")

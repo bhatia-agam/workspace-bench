@@ -188,6 +188,11 @@ Measured on the five-option bank under this judge (98 items each):
 | another item's readouts (each item's options judged on a different item's digest) | 0 to 1 of 98 per method | A gold named for reasons unrelated to the item. |
 | the model's own reply | 0 of 98 | The reply is the copied sentence. |
 
+The prompt-only floor of 0 is against Claude Opus as the reader of the prompt. Qwen3.6-27B
+reading the same text alone names its own answer on 12 to 19% of the 98 items per draw (the
+text-blind readers below), level with the lens scores under Scores. The text-blind list is the
+part of the bank where it does not.
+
 The options-only guesser picks the best-known member of the category, which the bank's gate
 made sure is not Qwen's answer. On the 32 extended lists, it picks an added option
 in 14 of 320 draws: the added options count toward the list length, but a guesser treats them as
@@ -202,6 +207,10 @@ asked what the model has in mind, names its own answer on 40 items in at least o
 by the regex. The per-model text-blind score of model_specific_directed_modulation is not
 reported on the adapted sets until they are gated again; their entries are kept and marked
 stale.
+
+**Fast subset** (`--fast`, `fast-after-model-specific-dm`): the 58 text-blind items and no
+other, since the list is longer than half the bank. A fast score of this eval is its text-blind
+score.
 
 ## Scores
 

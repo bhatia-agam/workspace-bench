@@ -101,7 +101,7 @@ score):
 |---|---|
 | nothing, or `--core` | The 20 core evals, the set a method is reported on. |
 | `--full` | Every eval: 33. |
-| `--fast` (the same as `fast=True`) | The fast subset, for quick iteration: 18 core evals (every core eval but the two safety ones), 1,566 of their 4,636 questions read. Each eval that has a strict ATI subset contributes all of it (the questions no text-only reader solved) plus a random draw that brings it up to half of the units it scores; where the ATI subset is already more than half, all of it and nothing else. A scored unit can span several questions (a pair, an injected concept with its controls), so the questions read are not half of each eval's count. Not a random sample, then: a fast score leans toward the ATI questions ([docs/fast_subset.md](docs/fast_subset.md)). Also on `judge` and `report`. |
+| `--fast` (the same as `fast=True`) | The fast subset, for quick iteration: 18 core evals (every core eval but the two safety ones), 1,575 of their 4,636 questions read. Each eval that has a strict ATI subset contributes all of it (the questions no text-only reader solved) plus a random draw that brings it up to half of the units it scores; where the ATI subset is already more than half, all of it and nothing else. A scored unit can span several questions (a pair, an injected concept with its controls), so the questions read are not half of each eval's count. Not a random sample, then: a fast score leans toward the ATI questions ([docs/fast_subset.md](docs/fast_subset.md)). Also on `judge` and `report`. |
 | `group=<category>` | The evals of one category from [the table below](#the-evals), for example `group=safety`. `group=association` also takes `role_bound_association`; `--show` prints what a group resolves to. |
 | `families=a,b` | The evals you name. |
 | `items=id1,id2` | Only these questions (on `judge` and `run`). |
@@ -353,7 +353,7 @@ Four rows describe an earlier state of the bench and were not measured again:
   first is a read with `wsbench read` of the 16 evals the subset had until
   `user_modeling_hard` and `association_hard` joined it ([The fast path](#the-fast-path));
   judging it was not timed. The second was measured on the selection before that: 2,160
-  questions in 22 evals. The fast subset is now 1,566 questions in 18 evals
+  questions in 22 evals. The fast subset is now 1,575 questions in 18 evals
   ([docs/fast_subset.md](docs/fast_subset.md)) and has not been timed as a whole.
   On the earlier selection, capturing activations took 0.3 GPU-hours, and with the full run
   judged its score took 9 more minutes.

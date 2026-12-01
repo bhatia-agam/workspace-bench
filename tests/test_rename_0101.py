@@ -1202,6 +1202,9 @@ FROZEN_FAST_FILES = {
     "fast-after-nyt-connections": (
         "7a2f6269a704c44d8e1a827a8d0826bc5d266c92fca38ebc22b76b1a75bf3e35"
     ),
+    # plan 0122's re-cut, the default until plan 0132 re-cut it as fast-after-model-specific-dm
+    # for model_specific_directed_modulation's five-option bank and text-blind list
+    "fast-after-user-modeling": "7c22aecb6b004751b80a6f22c16c18285bafc8f6264a97ec714d48c4c3901e06",
 }
 # another selection than the five outcome-selected versions
 CORE_HALF_RECORDS = {
@@ -1216,6 +1219,7 @@ CORE_HALF_RECORDS = {
     "fast-after-wrong-intermediate",
     "fast-after-relational-multihop",
     "fast-after-nyt-connections",
+    "fast-after-user-modeling",
 }
 
 

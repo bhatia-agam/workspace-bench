@@ -77,9 +77,16 @@ were scored by the regex). The per-model entries under `adapted/` were gated und
 scorer and cannot be gated again; they are kept and marked stale
 (`wsbench text-inversion stage=mark_stale`).
 
+## The fast subset
+
+The fast subset pins this family's bank file and holds its text-blind items whole, so it was
+re-cut with the same command and seed as `fast-after-model-specific-dm`
+(`scripts/fast_cut_core_half.py`). This family's entry is now the 58 text-blind items and no
+random one (25 text-blind and 24 random before; 30 items are in both draws); the other 17
+entries are byte-identical. The totals are 1,339 units and 1,575 read items (1,330 and 1,566
+before).
+
 ## Not done here
 
-- The fast subset pins this family's bank file and holds its text-blind items whole; it must be
-  re-cut (`scripts/fast_cut_core_half.py`) as the last commit.
 - The per-model banks keep their 2 to 5 options; their floors and gates were measured under the
   regex scorer.

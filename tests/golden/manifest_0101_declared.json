@@ -111,6 +111,14 @@
   "plan": "0133",
   "note": "summary mode: five options per item, the bridge and its first four foils (judge.options; 37 later foils of 33 items, the subject's own minority answers, are not shown; items.json unchanged); the one check on the judge's answer is that its quote is found in a digest line (the name-form rule with its cut-short-name path and the prompt-echo rule removed); one bullet in SYSTEM_SUMMARY (the model's answer, a code, a domain, a currency's name, is not the candidate). Native mode is unchanged and keeps its own stamp (judge.NATIVE_PROMPT_VERSION, the ATI gate's instrument)"
  },
+ "model_specific_directed_modulation": {
+  "prompt_version": "msdm-mc-2026-11-30+five-options",
+  "bank_file": "items_five_options.json",
+  "bank_sha256": "93fa6a50258099ee1d67abc50840c28e7544869c01b824bfc1b2dcad5e56d880",
+  "rows_sha256": "27f61e25110260830f8b69f1867d5fee30f995e9832eaed76e7631ae23309a50",
+  "plan": "0132",
+  "note": "judged by directed_modulation's blind single-choice judge (three phrases reworded; one ask, quote check only) instead of the regex scorer; stamp dmcd-regex-2026-10-23 -> msdm-mc-2026-11-30+five-options; the five-option bank (items_five_options.json: items.json with every item brought to five options, same ids, prompts and read plan); lucky-guessing, prompt-only and logit-lens floors re-measured; the text-blind list gated again with two readers (58 items); the fast subset re-cut as fast-after-model-specific-dm"
+ },
  "nyt_connections": {
   "prompt_version": "nyt-mc-2026-11-20+own-words+five-options",
   "bank_file": "items_five_options.json",
