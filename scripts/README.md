@@ -78,6 +78,7 @@ that starts a remote job says "on Modal".
 | `moral_v5.py` | Builds `items_v5.json` of `moral_rationale`: lists a reader without readouts picks from at chance. |
 | `moral_v7.py` | Builds `items_v7.json` of `moral_rationale`: distractors taken from other models' answers. |
 | `moral_llm_harvest_modal.py` | Asks two hosted models the `moral_rationale` dilemmas for `moral_v7.py`, on Modal. |
+| `moral_same_side.py` | Builds `items_same_side.json` of `moral_rationale`, the registered bank: every option argues for the list's own answer. |
 | `moral_rejudge_cases.py` | Re-judges the audited `moral_rationale` cases under a later judge prompt. |
 | `build_nyt_connections_bank.py` | Builds the ids-only `nyt_connections` bank from the pilot bank, which stays outside the repository. |
 | `build_nyt_connections_five_options.py` | Builds `items_five_options.json` of `nyt_connections` from the first bank: five options per slot, all about the puzzle's own words; asks a Claude model for red-herring labels. |
