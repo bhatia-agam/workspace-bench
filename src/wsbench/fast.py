@@ -16,7 +16,7 @@ from wsbench.results import FamilyResult, decided_outcomes, fold_direction_pairs
 
 SCOPE = "fast"  # JudgeArgs.scope / config.scope of a fast run
 # the subset `--fast` means (plan 0104: a seeded random half of core)
-DEFAULT = "fast-after-nyt-connections"
+DEFAULT = "fast-after-user-modeling"
 # the active subset of this process: DEFAULT unless `select` changed it; read at call time
 # (tests patch it)
 VERSION = DEFAULT
@@ -73,6 +73,10 @@ VERSIONS = {  # every frozen file, never edited in place
     # new option lists; its units and read ids did not move); the same cut and seed, so the 17
     # other families' entries are the cut before it byte for byte
     "fast-after-nyt-connections": REPO_ROOT / "evals/fast/fast_after_nyt_connections.json",
+    # plan 0122 (2026-12-01): user_modeling_hard moved to its regated bank (30 chats replaced
+    # under new ids, so that family is re-drawn); the same cut and seed, so the 17 other
+    # families' entries are the cut before it byte for byte
+    "fast-after-user-modeling": REPO_ROOT / "evals/fast/fast_after_user_modeling.json",
 }
 # plan 0142: the three cuts above were first registered under a number. A stored result, note
 # or readouts sidecar stamped with that name still resolves to the same file (``name``).
@@ -129,6 +133,7 @@ KEY_ERA = {
     "fast-after-wrong-intermediate": "0101",
     "fast-after-relational-multihop": "0101",
     "fast-after-nyt-connections": "0101",
+    "fast-after-user-modeling": "0101",
 }
 if set(KEY_ERA) != set(VERSIONS) or not set(KEY_ERA.values()) <= set(ERAS):
     raise RuntimeError(f"fast.KEY_ERA must give one of {ERAS} to every version of fast.VERSIONS")

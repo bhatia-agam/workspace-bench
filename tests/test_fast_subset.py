@@ -118,12 +118,14 @@ AFTER_ROLE = "fast-after-role-bound"
 AFTER_WRONG = "fast-after-wrong-intermediate"
 # plan 0129: the cut before it re-cut for relational_multihop's gated-pair bank
 AFTER_REL = "fast-after-relational-multihop"
-# plan 0131: the default, the cut before it re-cut for nyt_connections' five-option bank
-LATEST = "fast-after-nyt-connections"
+# plan 0131: the cut before it re-cut for nyt_connections' five-option bank
+AFTER_NYT = "fast-after-nyt-connections"
+# plan 0122: the default, the cut before it re-cut for user_modeling_hard's regated bank
+LATEST = "fast-after-user-modeling"
 # tests/test_fast_core_half.py
 CORE_HALF = {
     V4, V5, V6, AFTER_BUGGY, AFTER_CHAIN, AFTER_ARITH, AFTER_INTRO, AFTER_ROLE, AFTER_WRONG,
-    AFTER_REL, LATEST,
+    AFTER_REL, AFTER_NYT, LATEST,
 }  # fmt: skip
 VS = "fast-safety-v2"  # plan 0095: `--fast-safety` (retired by plan 0104; the file stays)
 OUTCOME_SELECTED = (V1, V2, VS1, V3, VS)  # the frozen predecessors this file is about
@@ -1488,6 +1490,7 @@ def test_subset_versions(monkeypatch):
         AFTER_ROLE: "0101",
         AFTER_WRONG: "0101",
         AFTER_REL: "0101",
+        AFTER_NYT: "0101",
         LATEST: "0101",
     }
     assert not hasattr(fast, "PATH")

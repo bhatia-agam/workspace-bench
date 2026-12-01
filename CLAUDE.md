@@ -1287,6 +1287,17 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   before it as `AFTER_REL`; the five outcome-selected files hold the first bank's entry and
   fail closed for this family (`tests/test_fast_subset.py`, `NOT_REFROZEN`). Wherever this
   bullet says another cut is the default, read `fast-after-nyt-connections`.
+  **Plan 0122 (2026-12-01): `fast.DEFAULT = "fast-after-user-modeling"`, the eleventh re-cut**
+  (same command and seed, after user_modeling_hard's regated bank, `items_regated.json`: 30
+  chats replaced under new ids, read at 21 positions per chat):
+  `fast_after_user_modeling.json` differs from `fast_after_nyt_connections.json` in `version`
+  and in that family's entry alone (78 of its 155 items in both, 32 of them the same items),
+  so every other family's earlier row and FAST file stays valid. An earlier
+  user_modeling_hard row is stale and an earlier FAST file of it is refused (other items).
+  `tests/test_fast_core_half.py` pins it as `LATEST` (`RECUT_UM`) and the cut before it as
+  `AFTER_NYT`; the five outcome-selected files never held this family (their stale
+  `user_modeling` entry is the easy eval's: `tests/test_fast_subset.py`, `NOT_REFROZEN`).
+  Wherever this bullet says another cut is the default, read `fast-after-user-modeling`.
   **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
   Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
   note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is

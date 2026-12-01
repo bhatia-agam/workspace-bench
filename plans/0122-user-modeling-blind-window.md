@@ -80,7 +80,8 @@ gate as the bank headers describe it, with Opus grading each answer.
 - Both registered bank files, with their gate files and builders.
 - Ledger entries for both families; the floors of both (prompt-only, lucky guessing, logit
   lens L63).
-- The fast subset is re-cut because user_modeling_hard's registered bank file changed.
+- The fast subset is re-cut as `fast-after-user-modeling` because user_modeling_hard's
+  registered bank file changed (the same command and seed; every other entry is unchanged).
 
 ## 5. Pending
 

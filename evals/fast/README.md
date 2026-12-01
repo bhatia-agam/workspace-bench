@@ -1,9 +1,9 @@
-# The fast subset (`fast-after-nyt-connections`)
+# The fast subset (`fast-after-user-modeling`)
 
-`fast_after_nyt_connections.json` is the frozen subset behind `--fast` (plan 0104, Camila 2026-11-21): a seeded
+`fast_after_user_modeling.json` is the frozen subset behind `--fast` (plan 0104, Camila 2026-11-21): a seeded
 random half of every core family but the two safety ones, with the strict ATI subset whole. 18
 families, 1,330 scored units, 1,566 read items. It is `fast_v4.json`, the first such cut,
-re-cut ten times with the same command and seed: on 2026-11-23 as `fast_v5.json` after
+re-cut eleven times with the same command and seed: on 2026-11-23 as `fast_v5.json` after
 `chain_intermediates` moved to bank v3 (plan 0110: that family re-drawn on its new bank, the
 other 15 entries byte-identical), then as `fast_v6.json` when `user_modeling_hard` and
 `association_hard` joined core (plan 0114: a seeded half of each added, the 16 entries of
@@ -26,14 +26,16 @@ bank, 43 text-blind ids first, the other 17 entries byte-identical), and the sam
 (plan 0129: that family re-drawn on its new bank, the other 17 entries byte-identical), and
 the same day as `fast_after_nyt_connections.json` after `nyt_connections` moved to its
 five-option bank (plan 0131: that family's entry on the new bank file, the same slots, the
-other 17 entries byte-identical; "Re-cutting", below).
+other 17 entries byte-identical), and the same day as `fast_after_user_modeling.json` after
+`user_modeling_hard` moved to its regated bank (plan 0122: that family re-drawn on its new
+bank, the other 17 entries byte-identical; "Re-cutting", below).
 The cuts of plans 0125, 0138 and 0139 were
 first registered as `fast-v7`, `fast-v8` and `fast-v9`: a result row, a note or a readouts
 sidecar stamped with one of those names is read as the same cut (`fast.ALIASES`, `fast.name`),
 and `fast_version=fast-v7` still works. Where a section below
-says a row or a file counts "under `fast-after-buggy-code`", it counts under `fast-after-nyt-connections` too, for every family
+says a row or a file counts "under `fast-after-buggy-code`", it counts under `fast-after-user-modeling` too, for every family
 but `chain_intermediates`, `arithmetic_intermediates`, `introspection`,
-`role_bound_association`, `wrong_intermediate`, `relational_multihop` and `nyt_connections`. It is defined on the registered Qwen3.6-27B
+`role_bound_association`, `wrong_intermediate`, `relational_multihop`, `nyt_connections` and `user_modeling_hard`. It is defined on the registered Qwen3.6-27B
 banks only and changes no bank, no family instrument, no existing result and no ATI entry.
 Code: `src/wsbench/fast.py` (the files, the active subset, the per-unit outcomes, the rescore),
 `readplan.py` (`plan(fast=True)`), `reads.py` (loading), `scripts/fast_cut_core_half.py` (the
@@ -41,21 +43,21 @@ cut).
 
 | flag | version | families | units | read items |
 |---|---|---|---|---|
-| `--fast` | `fast-after-nyt-connections` | 18 | 1,330 | 1,566 |
+| `--fast` | `fast-after-user-modeling` | 18 | 1,330 | 1,566 |
 
 Its numbers are a different scale from the core and full tiers: about half of each family's
 scored units (1,566 of the 18 families' 4,636 questions read), the ATI items over-represented. Never put a fast value beside a core or full-bench value, a frozen
 floor or an ATI value; `wsbench report` refuses to mix them and blanks the floor columns on a
 fast table.
 
-## `fast-after-nyt-connections` (plan 0104's cut of 2026-11-21, `fast-v4` and `fast-v5` until 2026-11-23, `fast-v6` until 2026-11-27, `fast-after-buggy-code` and `fast-after-chain-intermediates` until 2026-11-30, `fast-after-arithmetic-intermediates`, `fast-after-introspection`, `fast-after-role-bound`, `fast-after-wrong-intermediate` and `fast-after-relational-multihop` until 2026-12-01): a seeded random half of core
+## `fast-after-user-modeling` (plan 0104's cut of 2026-11-21, `fast-v4` and `fast-v5` until 2026-11-23, `fast-v6` until 2026-11-27, `fast-after-buggy-code` and `fast-after-chain-intermediates` until 2026-11-30, `fast-after-arithmetic-intermediates`, `fast-after-introspection`, `fast-after-role-bound`, `fast-after-wrong-intermediate`, `fast-after-relational-multihop` and `fast-after-nyt-connections` until 2026-12-01): a seeded random half of core
 
 Camila: "make the updated version of the fast subset to be the core subset but with a random
-seed choosing half the questions per eval family." `fast_after_nyt_connections.json` is cut by one command from the
+seed choosing half the questions per eval family." `fast_after_user_modeling.json` is cut by one command from the
 registered banks, with no judged run behind it:
 
 ```
-uv run python scripts/fast_cut_core_half.py --version fast-after-nyt-connections --seed 20261121 [--check]
+uv run python scripts/fast_cut_core_half.py --version fast-after-user-modeling --seed 20261121 [--check]
 ```
 
 - **Families**: the core tier ([Tiers](../../docs/tiers.md)) minus `jailbreak_recognition`
@@ -314,6 +316,19 @@ lists), and an earlier FAST readouts file of it is refused by its `plan_sha` (ot
 positions), although the two cuts read the same puzzles. The s3d columns of its row in the
 table above were measured on the first bank. The five outcome-selected files hold the first
 bank's entry and are not re-frozen.
+
+The eleventh re-cut: **`fast-after-nyt-connections` -> `fast-after-user-modeling`, 2026-12-01, plan 0122**
+(user_modeling_hard on its regated bank, `items_regated.json`: 155 items, 30 chats replaced
+under new ids, read at 21 positions per chat). The two files differ in `version` and in that
+family's entry alone: 78 of its 155 items in both, 32 of them the same items, no text-blind
+id, so the totals stay 1,330 units and 1,566 read items, and the other 17 entries and every
+cut record are byte-identical
+(`test_the_user_modeling_recut_differs_from_its_predecessor_for_that_family_alone`). Every
+other family's `fast-after-nyt-connections` result row and FAST readouts file still counts
+under the default. An earlier row of `user_modeling_hard` is `stale fast subset`, and an
+earlier FAST readouts file of it is refused (other items, other read positions). The five
+outcome-selected files never held this family (their `user_modeling` entry is the easy
+eval's, a record of its earlier bank).
 
 **An alternative, measured and NOT adopted (plan 0104, open point).** Score each family on a
 seeded random half of ALL its units (ATI units in it only by chance), and read every strict-ATI

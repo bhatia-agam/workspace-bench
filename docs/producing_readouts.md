@@ -189,7 +189,7 @@ uv run wsbench run --fast all=True readouts_root=outputs/readouts/mylens-fast ou
 
 ## Fast subset (`--fast`)
 
-`--fast` judges the frozen subset `fast-after-nyt-connections` (`evals/fast/README.md`): 18 families
+`--fast` judges the frozen subset `fast-after-user-modeling` (`evals/fast/README.md`): 18 families
 (the core tier without `jailbreak_recognition` and `agentic_misalignment`), a seeded random
 half of each family's units plus the whole strict ATI subset, 1,566 read items. **A full
 readouts file is always judgeable with `--fast`**: the judge keeps the fast items itself, so
@@ -201,17 +201,20 @@ uv run wsbench run --fast all=True readouts_root=outputs/readouts/mylens-fast ou
 ```
 
 - The fast plan is the full plan's rows of the fast read items: same render, layers and
-  positions rule for every family (no `fast-after-nyt-connections` row carries a reduced-position rule), so a
+  positions rule for every family (no `fast-after-user-modeling` row carries a reduced-position rule), so a
   producer of the full plan needs nothing new. A pair, a headline unit or a slot is read with
   every row it needs (both members of a pair, the rows an introspection item's twins read, a
   slot's puzzle), which is why a family's read items can outnumber its units.
-- Declare the file in its sidecar: `"fast": "fast-after-nyt-connections"` and `"plan_sha"` = the FAST plan's sha
+- Declare the file in its sidecar: `"fast": "fast-after-user-modeling"` and `"plan_sha"` = the FAST plan's sha
   (`wsbench.reads.fast_plan_sha(family)`, i.e. `plan_sha_rows` over the rows
   `wsbench plan --fast` wrote), with `"reads": "full"`. A file that declares `fast` is judged only with
   `--fast`. `wsbench produce family=F --fast` does all of this.
 - A FAST file declaring another version is judged only when that version reads the family's
   same items at the same positions (`fast.same_reads`; with a `plan_sha`, or the same bank).
-  `fast-after-relational-multihop` does for every family (`fast-after-nyt-connections` is
+  `fast-after-nyt-connections` does for every family but `user_modeling_hard`
+  (`fast-after-user-modeling` is that cut re-cut for that family's regated bank
+  `items_regated.json`),
+  `fast-after-relational-multihop` does for those too (`fast-after-nyt-connections` is
   that cut re-cut for `nyt_connections`' bank `items_five_options.json`: the same puzzles, but
   that bank is read at other positions, so an older FAST file of `nyt_connections` declares
   another `plan_sha` and is refused by it),
@@ -241,8 +244,8 @@ uv run wsbench run --fast all=True readouts_root=outputs/readouts/mylens-fast ou
   bank `items_v3.json`), so a `fast-v6`, `fast-v5` or `fast-v4` FAST file of a family that was
   not re-cut since is judged as it is.
   The older versions (`fast-v1` .. `fast-v3`, `fast-safety-v1` / `-v2`) read other items than
-  `fast-after-nyt-connections`, so their FAST files are refused under `--fast`: judge from a full file, or produce
-  the `fast-after-nyt-connections` plan. (Their reduced-position rows, `fast_of` with `last_n` / `punct_special`,
+  `fast-after-user-modeling`, so their FAST files are refused under `--fast`: judge from a full file, or produce
+  the `fast-after-user-modeling` plan. (Their reduced-position rows, `fast_of` with `last_n` / `punct_special`,
   exist only in those frozen files: `wsbench.readplan.resolve(rule, tokens)` still resolves
   them, on DECODED token strings.) `--fast-safety` is retired.
 - `--fast` runs on the registered Qwen3.6-27B banks only.
