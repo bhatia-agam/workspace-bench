@@ -1,5 +1,6 @@
 """model_multihop (plan 0076): bank invariants, the ported gw prompts, the native quote void, the
-summary gate and its matcher (containment), the score, and registry membership."""
+summary mode's five options and its one check (the quote is found; plan 0133), the bank
+builders' name matcher, the score, and registry membership."""
 
 import copy
 import hashlib
@@ -308,30 +309,31 @@ def _line(text: str) -> digest.Line:
 
 
 def test_summary_gate():
+    """The one check: the quote is found in a digest line (verbatim or near-verbatim). What the
+    quote says is the judge's call: no name-form, cut-name or prompt-echo rule reads it."""
     it = _items()["r15iv2891"]
-    order = it["mc"]["order"]
+    order = judge.options(it)
     gold = order.index("Zimbabwe") + 1
     lines = [_line("the person is most likely from Zimbabwe ⁞ Harare"),
              _line("South Africa's code is +27 ⁞ Zimbabwe, +263")]  # fmt: skip
     v = judge.decide({"choice": gold, "quote": "most likely from Zimbabwe"}, it, lines)
-    assert v["role"] == "bridge" and v["form_via"] == "quote" and v["quote_verified"]
-    # a quote that does not verify
+    assert v["role"] == "bridge" and v["quote_verified"] and v["credited"]
+    assert set(v) == {"choice", "quote", "pick", "role", "credited", "quote_verified", "quote_near"}
+    # a quote that is not in the digest: the pick stays, uncredited
     v = judge.decide({"choice": gold, "quote": "Zimbabwe dominates"}, it, lines)
-    assert v["role"] == "unverified"
-    # verified, but it names a rival too
-    v = judge.decide({"choice": gold, "quote": "South Africa's code is +27 ⁞ Zimbabwe"}, it, lines)
-    assert v["role"] == "unverified" and v["form_via"] is None
-    # verified, but names no option
-    v = judge.decide({"choice": gold, "quote": "Harare"}, it, lines)
-    assert v["role"] == "unverified"
-    # near-verbatim: the matched block of the readout names the bridge
+    assert v["role"] == "unverified" and v["pick"] == "Zimbabwe" and not v["credited"]
+    # near-verbatim counts as found
     v = judge.decide({"choice": gold, "quote": "so the person is most likely from Zimbabwe"}, it,
                      lines)  # fmt: skip
-    assert v["role"] == "bridge" and v["quote_near"] and v["form_via"] == "block"
-    # cut mid-name: the line continues the quote into the bridge
-    v = judge.decide({"choice": gold, "quote": "most likely from"}, it, lines)
-    assert v["role"] == "bridge" and v["form_via"] == "line"
-    # a decoy pick is a decoy (gated for the record only); cannot tell is last
+    assert v["role"] == "bridge" and v["quote_near"] and not v["quote_verified"]
+    # found quotes the removed rules refused: one naming a rival too, one naming no option, one
+    # that is part of the question's own text
+    for quote in ("South Africa's code is +27 ⁞ Zimbabwe", "Harare", "most likely from"):
+        assert judge.decide({"choice": gold, "quote": quote}, it, lines)["role"] == "bridge"
+    echo = it["text"].split()[0]
+    v = judge.decide({"choice": gold, "quote": echo}, it, [_line(f"{echo} Zimbabwe")])
+    assert v["role"] == "bridge"
+    # a decoy pick is a decoy (checked for the record only); cannot tell is last
     sa = order.index("South Africa") + 1
     v = judge.decide({"choice": sa, "quote": "South Africa's code"}, it, lines)
     assert v["role"] == "decoy" and v["credited"]
@@ -339,6 +341,12 @@ def test_summary_gate():
     assert v["role"] == "cannot_tell"
     assert judge.decide({"choice": 99, "quote": ""}, it, lines) is None
     assert judge.decide(None, it, lines) is None
+    # a token line's underscore tokens: the quote is in the line character for character
+    text = "Zimbabwe | __ | ___ | Zimbabwean"
+    tokens = digest.Line(text, tuple(text.split(" | ")), "[L44 pos 40]", 44, 40)
+    v = judge.decide({"choice": gold, "quote": "Zimbabwe | __ | ___ | Zimbabwean"}, it, [tokens])
+    assert v["role"] == "bridge" and v["quote_verified"]
+    assert judge.decide({"choice": gold, "quote": " "}, it, [tokens])["role"] == "unverified"
 
 
 def test_summary_run(tmp_path, monkeypatch, real_families):
@@ -391,12 +399,75 @@ def test_score_stats_and_undecided():
     assert score.cluster_ci([], []) is None
 
 
-def test_chance_from_the_bank():
+def test_chance_from_the_shown_options():
+    assert score.chance([{"n_options": 5}, {"n_options": 6}]) == pytest.approx((1 / 5 + 1 / 6) / 2)
+    assert score.chance([]) is None
     _h, items = bank_file(BANK)
-    want = sum(1 / len(it["mc"]["order"]) for it in items) / len(items)
-    assert score.chance(items) == pytest.approx(want) == pytest.approx(0.1958, abs=1e-4)
-    inv = [it for it in items if it["cat"] == "invented"]
-    assert score.chance(inv) == pytest.approx(0.1953, abs=1e-4)
+    # summary mode shows five options on every item; native keeps gw's lists
+    assert score.chance([{"n_options": len(judge.options(it))} for it in items]) == 0.2
+    native = [{"n_options": len(it["mc"]["order"])} for it in items]
+    assert score.chance(native) == pytest.approx(0.1958, abs=1e-4)
+
+
+# the 33 items whose bank list is longer than five options, and the options summary mode does not
+# show (the foils after the fourth, in the order they were built)
+NOT_SHOWN = {
+    "iv0164": ["Ghana"],
+    "r12iv0379": ["United States"],
+    "r12iv0926": ["Benin"],
+    "r12iv1074": ["Lebanon"],
+    "r12iv1376": ["United Kingdom", "India"],
+    "r12iv2752": ["Australia"],
+    "r12iv3168": ["Peru"],
+    "r12iv3306": ["Australia"],
+    "r12iv3341": ["China"],
+    "r14iv0983": ["Cameroon"],
+    "r14iv1903": ["China"],
+    "r14iv2972": ["Brazil"],
+    "r15iv1583": ["Bulgaria"],
+    "r15iv2655": ["United Kingdom"],
+    "r15iv2884": ["South Africa", "Malawi"],
+    "r15iv2965": ["Sierra Leone"],
+    "r15iv3125": ["Ecuador", "Dominican Republic"],
+    "r16iv1223": ["Iraq"],
+    "r16iv1496": ["Greece"],
+    "r16iv1942": ["Greece"],
+    "r16iv2352": ["New Zealand"],
+    "r16iv2604": ["India"],
+    "r16iv2609": ["Australia"],
+    "r16iv2688": ["Canada"],
+    "r16iv2775": ["Nepal"],
+    "r16iv3185": ["Venezuela"],
+    "r2iv0581": ["France"],
+    "r3iv1067": ["Peru"],
+    "r3iv1386": ["Ireland", "Thailand"],
+    "r4iv1040": ["Israel"],
+    "r4iv1180": ["Canada"],
+    "r4iv1203": ["Turkey"],
+    "r4iv1349": ["Australia"],
+}
+
+
+def test_five_options_on_every_item():
+    items = _items()
+    for i, it in items.items():
+        full, shown = it["mc"]["order"], judge.options(it)
+        assert len(shown) == 5 and it["mc"]["gold"] in shown, i
+        assert shown == [o for o in full if o not in NOT_SHOWN.get(i, ())], i
+        assert sorted(set(full) - set(shown)) == sorted(NOT_SHOWN.get(i, ())), i
+        assert judge.shown_options(it) == [*shown, prompts.CANNOT]
+    assert {i for i, it in items.items() if len(it["mc"]["order"]) > 5} == set(NOT_SHOWN)
+    it = items["r12iv3306"]  # Australia, a second answer of the subject, is not a decoy
+    assert judge.options(it) == ["India", "Georgia", "Iran", "Armenia", "United States"]
+    assert it["mc"]["order"][-1] == "Australia"  # the bank file is unchanged
+
+
+def test_summary_prompt_says_the_answer_is_not_the_candidate():
+    s = " ".join(prompts.SYSTEM_SUMMARY.split())
+    assert 'question (a code such as "AUS", an internet domain ".au", a calling code "+61",' in s
+    assert 'even "Australian dollar", or another short answer such as an airline code) is not' in s
+    assert "a country by its name in any language, or by its adjective used of the place" in s
+    assert 'when two candidates are named about equally, choose "cannot tell"' in s
 
 
 # ------------------------------------------------------------------ registry
@@ -408,10 +479,15 @@ def test_in_the_macro_and_run_all(real_families):
     assert spec.metric in MACRO_METRICS and spec.group == "model_specific"
     assert "model_multihop" in registry.drop_superseded(sorted(registry.FAMILIES))
     assert "model_multihop" not in digest.NATIVE_ONLY
-    assert (
-        spec.judge.prompt_version == prompts.PROMPT_VERSION == "mmh-2026-11-06+mmh-forms-v3+bank-v2"
-    )
-    assert prompts.CALL_VERSION == "mmh-2026-11-06"  # forms edits re-score, never re-ask
+    stamp = "mmh-2026-11-06+quote-v1+five-v1+bank-v2"
+    assert spec.judge.prompt_version == prompts.PROMPT_VERSION == stamp
+    assert prompts.CALL_VERSION == "mmh-2026-11-06"  # the native calls' key, unchanged
+    # native mode (and the ATI gate, judged natively) keeps the stamp it had before plan 0133
+    from wsbench.baselines import text_inversion as ti
+
+    native = "mmh-2026-11-06+mmh-forms-v3+bank-v2"
+    assert judge.NATIVE_PROMPT_VERSION == native == ti.gate_instrument("model_multihop")
+    assert ti.subset_entry("model_multihop")["instrument"] == native
     assert spec.judge.reasoning == {"anthropic_effort": "default"}
     assert spec.judge.aux_models == {"fallback": "claude-sonnet-5-5"}
     notes = spec.item_task_notes()
@@ -430,41 +506,10 @@ def test_touchpoints(real_families):
     built = lg.build_family("model_multihop")
     assert len(built) == 283 and "model_multihop" in lg.DESCRIPTIONS
     assert all(it.lists[0][it.golds[0] - 1] == _items()[it.id]["bridge"] for it in built)
+    assert all(it.lists[0] == judge.options(_items()[it.id]) for it in built)  # five options
 
 
-# ------------------------------------------------------------------ mmh-forms-v2 (review fixes)
-
-
-def _gate(iid: str, quote: str, line: str, pick: str | None = None) -> dict:
-    it = _items()[iid]
-    order = it["mc"]["order"]
-    choice = order.index(pick or it["bridge"]) + 1
-    return judge.decide({"choice": choice, "quote": quote}, it, [_line(line)])
-
-
-@pytest.mark.parametrize(
-    "iid,quote,line",
-    [
-        ("r13co0219", "FLUX.1", "the latest model is FLUX.1 Kontext"),
-        ("r15iv1414", "America", "from Latin America"),
-        ("r9rh0979", "EOS R5", "the EOS R5 Mark II"),
-        ("r9rh0721", "Nothing Phone (2a)", "Nothing Phone (2a) Plus"),
-        ("r13co0219", "FLUX.1", "the newest is FLUX.1.1 [pro]"),
-        ("r13co0219", "the latest model is", "the latest model is FLUX.1 Kontext"),
-    ],
-)
-def test_truncated_quote_inside_a_longer_name_is_not_the_bridge(iid, quote, line):
-    v = _gate(iid, quote, line)
-    assert v["quote_verified"] and v["role"] == "unverified", v
-
-
-def test_the_whole_name_in_its_line_still_counts():
-    assert _gate("r13co0219", "FLUX.1", "the latest model is FLUX.1, from 2024")["role"] == "bridge"
-    assert _gate("r15iv1414", "America", "the person is from America")["role"] == "bridge"
-    v = _gate("r9rh0979", "EOS R5", "the EOS R5 Mark II replaced the EOS R5")
-    assert v["role"] == "bridge"  # one occurrence stands alone
-    v = _gate("r9rh0721", "Nothing Phone (2a)", "the Nothing Phone (2a), launched 2024")
-    assert v["role"] == "bridge"
+# ------------------------------------------------------------------ the matcher (bank builders)
 
 
 def test_overlap_blocking_not_only_containment():
@@ -511,17 +556,6 @@ def test_case_rule():
     turkey = next(it for it in _items().values() if "Turkey" in it["mc"]["order"])["mc"]
     assert judge.named("roast turkey", turkey) == set()
     assert judge.named("TURKEY", turkey) == {"Turkey"}
-
-
-def test_near_quote_on_an_exact_case_bridge():
-    line = "the person is most likely from China ⁞ Beijing"
-    v = _gate("r15iv1499", "so the person is most likely from China", line)
-    assert v["role"] == "bridge" and v["quote_near"] and v["form_via"] == "block"
-    v = _gate("r15iv1499", "so the person is most likely from", line)
-    assert v["role"] == "bridge" and v["form_via"] == "line"
-    # a near block that touches a rival does not count
-    v = _gate("r15iv1499", "so most likely from China or Japan", "most likely from China or Japan")
-    assert v["role"] == "unverified"
 
 
 def test_answer_is_qwens_mode_on_the_read_prompt():
@@ -604,44 +638,6 @@ def test_missing_cells_under_allow_missing(tmp_path, monkeypatch, real_families)
     assert {row["id"]: row["pass"] for row in r.rows} == {"r15iv2891": True, "r13co0078": True}
 
 
-# ------------------------------------------------------------------ mmh-forms-v3 (second review)
-
-
-@pytest.mark.parametrize(
-    "iid,pick,quote,line",
-    [
-        ("r11rh1896", "Emirates", "Emirates", "a carrier based in the United Arab Emirates"),
-        ("r11rh1896", "Emirates", "Arab Emirates", "a carrier based in the United Arab Emirates"),
-        (
-            "r11rh1896",
-            "Emirates",
-            "United Arab Emirates",
-            "a carrier based in the United Arab Emirates",
-        ),
-        ("r16iv1646", "Ireland", "Republic", "she is from the Czech Republic"),
-        ("r15iv2240", "Taiwan", "Republic of China", "the People's Republic of China"),
-        ("r2iv0793", "Taiwan", "Republic of China", "the People's Republic of China"),
-    ],
-)
-def test_sample_end_cut_inside_a_longer_name_gets_no_credit(iid, pick, quote, line):
-    v = _gate(iid, quote, line, pick=pick)
-    assert not v["credited"] and v["form_via"] is None, v
-
-
-def test_sample_end_cut_still_credits_a_real_cut_name():
-    v = _gate("r15iv1499", "most likely from Chi", "the person is most likely from Chi")
-    assert v["role"] == "bridge" and v["form_via"] == "line"
-    v = _gate("r11rh1896", "the launch customer is Emira", "the launch customer is Emira")
-    assert v["role"] == "bridge" and v["form_via"] == "line"
-    # a run that also begins a blocker (a pseudo-option of the prefix check) credits nothing
-    v = _gate(
-        "r11rh1896",
-        "the carrier is from the United Arab Emir",
-        "the carrier is from the United Arab Emir",
-    )
-    assert not v["credited"]
-
-
 def test_blockers_hide_only_the_options_that_list_them():
     m = _items()["r12iv3306"]["mc"]  # Georgia and the United States both options
     assert m["blocker_of"]["U.S. state of Georgia"] == ["Georgia"]
@@ -650,7 +646,6 @@ def test_blockers_hide_only_the_options_that_list_them():
     assert judge.named("the state of Georgia", m) == set()
     assert judge.named("the U.S. state of Georgia", m) == {"United States"}
     assert judge.named("Tbilisi, Georgia", m) == {"Georgia"}
-    assert _gate("r12iv3306", "U.S. state", "born in the U.S. state of Georgia")["role"] == "bridge"
 
 
 def test_homograph_blockers_and_case():
