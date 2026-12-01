@@ -176,14 +176,6 @@ LITE_CALLS = {
         "≈ 85k native full, ≈ 6k native lite, ≈ 110 summary",
         "≈ 85k native, ≈ 110 summary",
     ),
-    "arithmetic_intermediates": (
-        "summary (default): 480 digests + 480 judge calls (reads=full or lite); native "
-        "cells=all: ≈ 5.3k batched calls (11 layers, one per item and layer) / ≈ 1k under "
-        "reads=lite; cells=frozen: 480",
-        "summary (default): 480 digests + 480 judge calls; native "
-        "cells=all: ≈ 5.3k batched calls (11 layers, one per item and layer); "
-        "cells=frozen: 480",
-    ),
 }
 
 

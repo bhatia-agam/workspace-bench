@@ -292,7 +292,7 @@ dates.
 | family | before | floor [95% CI] | n | instrument (before the digest stamp) | reader |
 |---|---|---|---|---|---|
 | agentic_misalignment | 0.000 | 0.000 | 22 pairs | am-design-v3+summ-c4+twin-c2+pairs-v2+sonnet-digest+opus5-fb | Opus 5.5 + Sonnet 5.5 fallback (4 served) |
-| arithmetic_intermediates | 0.790 | 0.973 [0.96, 0.99] | 479 | arith-free-2026-10-30+exact-int+keys-union+generic-r7+bank-v2 | Opus 5.5 (1 digest refused); bank v2: the same decisions minus the 116 frac items (plan 0083) |
+| arithmetic_intermediates | 0.790 | 0.994 [0.99, 1.00] | 480 | arith-results-2026-11-28+no-habit+bank-v3 | Opus 5.5 (0 refused); bank v3 and the one-call judge, re-asked and re-judged 2026-11-27 (plan 0139); 0.973 over 479 on bank v2 under the earlier judge. The prompt is the expression, so the reader computes the intermediate: not a bar |
 | association | 0.892 | 0.923 [0.86, 0.97] | 91 | assoc-mc-2026-11-01-v3+gate-a2+bank-v5 | Opus 5.5 |
 | basic_readout_st (bank v8) † | 0.840 | 0.890 [0.83, 0.95] | 100 | br-mc-2026-11-01-v5b+brsum-v2+qline-v2+bank-v8 | Opus 5.5 |
 | basic_readout (bank v7) | 1.000 | 1.000 | 90 | mc-brmt-2026-10-31r+norival-v1+qline-v2+bank-v7 | Opus 5.5 |
@@ -1490,7 +1490,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | family | logit lens L63 | n | ATI (n) | instrument |
 |---|---|---|---|---|
 | agentic_misalignment | 0.000 (pair_rate) | 22 | — | `am-design-v3+summ-c4+twin-c2+pairs-v2+sonnet-digest+opus5-fb` |
-| arithmetic_intermediates | 0.004 | 480 | — | `arith-free-2026-10-30+exact-int+keys-union+generic-r7+bank-v2` |
+| arithmetic_intermediates | 0.000 | 480 | — | `arith-results-2026-11-28+no-habit+bank-v3` (bank v3, all 480 questions read and judged 2026-11-27, plan 0139, `freeze partial=True`; 0.004 on bank v2 under the earlier judge) |
 | association | 0.626 | 91 | — | `assoc-mc-2026-11-01-v3+gate-a2+bank-v5` |
 | association_hard | 0.040 | 99 | — | `assoc-hard-v1+gate-h2+bank-v3+maj3v` (bank v3, 2026-11-23, plan 0116; 0.036 on bank v2's 56 items, plan 0115; `freeze partial=True`) |
 | basic_readout_st | 0.650 | 100 | — | `br-mc-2026-11-01-v5b+brsum-v2+qline-v2+bank-v8` |

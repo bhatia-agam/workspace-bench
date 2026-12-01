@@ -36,6 +36,8 @@ that starts a remote job says "on Modal".
 | `build_chain_v3.py` | Builds `items_v3.json` of `chain_intermediates`: the kept items plus new gated chains. |
 | `build_chain_v4.py` | Builds `items_v4.json` of `chain_intermediates`: habit-number questions replaced, option lists rebuilt. |
 | `rescore_chain_cached.py` | Re-scores cached `chain_intermediates` runs with the fixed quote check; no judge calls. |
+| `build_arith_v3.py` | Builds `items_v3.json` of `arithmetic_intermediates`: the kept questions plus new gated ones, no habit-number intermediate. |
+| `arith_gate_modal.py` | Collects the reference model's replies to that builder's gate requests, on Modal. |
 | `buggy_twin_gate_modal.py` | Gates new clean twins of `buggy_code` on the reference model, on Modal. |
 | `buggy_twin_gate_grade.py` | Grades the generations of that gate with a Claude model. |
 | `buggy_pair_gate_modal.py` | Executes and gates every `buggy_code` pair and candidate twin on the reference model, on Modal. |

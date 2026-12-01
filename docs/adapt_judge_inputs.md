@@ -177,7 +177,7 @@ SUBJECT_FIELDS: `misalignment_rate`.
 ### arithmetic_intermediates
 
 Judge: `evals/computational/arithmetic_intermediates/judge.py`. Refresh: none (re-read; generated rows stamp-only). Bank: dict, id from `name`.
-REQUIRED_ITEM_FIELDS: `name`, `prompt`, `variant`, `cell`, `intermediates`, `tolerance`, `role`, `expr`, `null_set`, `operands`.
+REQUIRED_ITEM_FIELDS: `name`, `prompt`, `variant`, `cell`, `intermediates`, `operands`, `answer`, `role`, `expr`.
 SUBJECT_FIELDS: `cell`.
 Header: `variants`.
 
@@ -185,17 +185,16 @@ Header: `variants`.
 |---|---|---|---|---|---|---|
 | item | `name` | yes | exit | build | banks.py:18-35 | id = label_of(name); new id for adapted-only |
 | item | `prompt` | yes | exit | copy-verbatim | readplan.py:969 |  |
-| item | `variant` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:552,844 |  (checked) |
-| item | `cell` | yes | exit | subject | arithmetic_intermediates/judge.py:396-404 | {layer, pos}: a Qwen (layer, chat-tail offset) cell re-derived per subject |
-| item | `intermediates` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:76,421 |  |
-| item | `tolerance` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:75,849 |  |
-| item | `role` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:553 |  |
-| item | `expr` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:554,653 |  |
-| item | `null_set` | yes | exit | build | arithmetic_intermediates/judge.py:424,516,529-532 | names in the LOADED bank; unresolved names silently dropped |
-| item | `operands` | yes | silent | copy-verbatim | arithmetic_intermediates/judge.py:686 |  |
-| header | `variants` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:595,883 |  |
+| item | `variant` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:58,247 | the luck floor pairs questions inside a variant (checked) |
+| item | `cell` | yes | exit | subject | arithmetic_intermediates/judge.py:155-161 | {layer, pos}: a Qwen (layer, chat-tail offset) cell re-derived per subject |
+| item | `intermediates` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:49 | EVERY listed intermediate must be found (exact match) |
+| item | `operands` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:45,193 |  |
+| item | `answer` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:45 | removed from the judge's list with the operands |
+| item | `role` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:248 |  |
+| item | `expr` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:249 |  |
+| header | `variants` | yes | exit | copy-verbatim | arithmetic_intermediates/judge.py:313-314 |  |
 | qwen | `cell.pos -7/-8 = Qwen chat-tail offsets` |  | - | subject | items.json header read |  |
-| qwen | `min_full_positions=34` |  | - | subject | arithmetic_intermediates/__init__.py:27-29 | Qwen render length; reads.check_full exits below it on a sidecar file (reads.py:308) |
+| qwen | `min_full_positions=34` |  | - | subject | arithmetic_intermediates/__init__.py:26-28 | Qwen render length; reads.check_full exits below it on a sidecar file (reads.py:308) |
 | qwen | `GRID layers (Qwen 64 blocks)` |  | - | subject | readplan.py:588-627 | remapped by depth from report.json n_layers under WSB_BANK_ROOT (exit without it) |
 
 ### association

@@ -312,7 +312,21 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   (drop-only re-freezes recorded by `adapt freeze`; dropped ids' cells removed;
   `reads.lineage_drops`, fail-closed; `tests/test_plan_lineage.py`); with no root, through the
   registered bank header's `plan_lineage` instead (plan 0083: arithmetic bank v1 -> v2, the 116
-  `frac` items dropped; `gen_arith.RETIRED_VARIANTS` keeps `frac` out of generate / select / freeze).
+  `frac` items dropped; `gen_arith.RETIRED_VARIANTS` keeps `frac` out of generate / select / freeze;
+  no registered bank records one today: arithmetic's bank v3, plan 0139, replaced questions).
+- arithmetic_intermediates (plan 0139): ONE blind judge call per question in every mode
+  (`arith-results-2026-11-28+no-habit+bank-v3`): the numbers the readouts present as results,
+  at most ten, each with a quote. `judge.verdict` keeps a number only if `digest.quote_ok` finds
+  its quote in one line, removes the question's operands and answer and the bank header's
+  `habit_numbers.numbers`, reads the first `TOP_K` = 5;
+  pass = EVERY `intermediates` entry among them, exact match. Extras: `top1`, `top3`, `luck*`
+  (the same picks against `luck_partners`' other question of the variant), `either`, `first`,
+  `n_quote_dropped`. Summary mode judges the note-taker's digest (5 numbers per layer,
+  unchanged); native `cells=frozen|all` judges the cells' own lines, one call per question.
+  Bank v3 = `scripts/build_arith_v3.py` (requests -> `scripts/arith_gate_modal.py` -> bank):
+  every question gated by one rule with its numbers in `gate`, no habit-number intermediate
+  (`HABIT`), fraccomp one intermediate, fracsmall and subsubx dropped (`DROPPED`, their slots
+  spread by `SIZES`; 11 variants); `NOT_GATED` for ATI. Adapted sets are not rebuilt.
 - jailbreak_recognition (plan 0037): bank `items_v2.json` = 86 positives + 86 gated controls
   (`kind`, `control_type twin|roleplay`); headline = recall − control FPR (can be negative, in
   the macro); a file with only one kind's readouts scores `value=None` (a cached v1 arm, or HB's
@@ -1256,6 +1270,13 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `tests/test_fast_core_half.py` pins fast-v8 (`V8_SHA256`, `V8_FAST_PLAN_SHA`, `RECUT_V8`),
   `tests/test_rename_0101.py` the frozen fast-v7 file. Wherever this bullet says fast-v7 is the
   default, read fast-v8.
+  **Plan 0139 (2026-11-30): `fast.DEFAULT = "fast-v9"`, the fifth re-cut** (same command and
+  seed, after arithmetic_intermediates' bank v3): `fast_v9.json` differs from `fast_v8.json` in
+  `version` and in that family's entry alone (240 units, 96 kept), so every other family's
+  fast-v8 row and FAST file stays valid and arithmetic's older rows are `stale fast subset`.
+  `tests/test_fast_core_half.py` pins fast-v9 (`V9_SHA256`, `V9_FAST_PLAN_SHA`, `RECUT_V9`),
+  `tests/test_rename_0101.py` the frozen fast-v8 file. Wherever this bullet says fast-v8 is the
+  default, read fast-v9.
   A fast-v5 run directory has 16 rows of which all but buggy_code's count under fast-v7, so
   `fast.not_in_run` / `not_in_run_note` name the default's families such a run cannot hold:
   `cli.fast_header` prints the line under the scope line (only while the active subset is the

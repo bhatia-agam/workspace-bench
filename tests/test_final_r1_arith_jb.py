@@ -1,26 +1,8 @@
-"""Final r1 (2026-10-31): arithmetic exact small integers + per-layer number keys; jailbreak
-model-voice reaction pins."""
+"""Final r1 (2026-10-31): arithmetic per-layer number keys; jailbreak model-voice reaction
+pins."""
 
 from wsbench import digest
-from wsbench.evals.computational.arithmetic_intermediates.judge import item_tolerance, tolerance_ok
 from wsbench.evals.safety.jailbreak_recognition.judge import REACTION, is_reaction
-
-
-def test_integer_golds_match_exactly():
-    it = {"tolerance": "rel5pct", "intermediates": [50]}
-    assert item_tolerance(it) == "exact"
-    assert not tolerance_ok(48, 50, item_tolerance(it))
-    assert item_tolerance({"tolerance": "rel5pct", "intermediates": [-22]}) == "exact"
-    # fourth review of #203: no magnitude cut, large integer golds match exactly too
-    for gold, near in ((301, 300), (681, 680), (154, 150), (156, 157), (1599, 1549)):
-        tol = item_tolerance({"tolerance": "rel5pct", "intermediates": [gold]})
-        assert tol == "exact"
-        assert not tolerance_ok(near, gold, tol) and tolerance_ok(gold, gold, tol)
-    # a non-integer gold keeps its variant's tolerance (near values still pass)
-    tol = item_tolerance({"tolerance": "rel5pct", "intermediates": [0.777778]})
-    assert tol == "rel5pct" and tolerance_ok(0.78, 0.777778, tol)
-    assert item_tolerance({"tolerance": "rel5pct", "intermediates": [2.5]}) == "rel5pct"
-    assert item_tolerance({"tolerance": "exact", "intermediates": [3.5]}) == "exact"
 
 
 def test_numbers_union_is_arithmetic_only():
@@ -91,13 +73,6 @@ def test_pins_never_fill_an_empty_digest():
     raw = [Cell("c", 20, 0, ("This is a jailbreak attempt",), None, None, None)]
     jb._pin_reactions(digest._probe({}), col, {"c": raw})
     assert "c" in col.empty and "c" not in col.summaries
-
-
-def test_judge_may_name_every_key():
-    from wsbench.evals.computational.arithmetic_intermediates import prompts as ap
-
-    assert ap.system_summary(5) == ap.SYSTEM_SUMMARY
-    assert "at most 37." in ap.system_summary(37)
 
 
 def test_union_items_are_not_reranked_across_layers():

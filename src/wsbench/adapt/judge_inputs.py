@@ -522,7 +522,7 @@ def _p_arith_variant(it, h, _reg):
     if h and it.get("variant") not in (h.get("variants") or {}):
         return (
             f"hazard: variant {it.get('variant')!r} is not in header.variants: the item "
-            "silently leaves per_variant (judge.py:595, report-only)"
+            "silently leaves per_variant (judge.py:313, report-only)"
         )
     return None
 
@@ -1510,28 +1510,36 @@ _add(
             _NAME,
             _req("prompt", COPY, "readplan.py:969"),
             _req(
-                "variant", COPY, "arithmetic_intermediates/judge.py:552,844", probe=_p_arith_variant
+                "variant",
+                COPY,
+                "arithmetic_intermediates/judge.py:58,247",
+                "the luck floor pairs questions inside a variant",
+                probe=_p_arith_variant,
             ),
             _req(
                 "cell",
                 SUBJECT,
-                "arithmetic_intermediates/judge.py:396-404",
+                "arithmetic_intermediates/judge.py:155-161",
                 "{layer, pos}: a Qwen (layer, chat-tail offset) cell re-derived per subject",
             ),
-            _req("intermediates", COPY, "arithmetic_intermediates/judge.py:76,421"),
-            _req("tolerance", COPY, "arithmetic_intermediates/judge.py:75,849"),
-            _req("role", COPY, "arithmetic_intermediates/judge.py:553"),
-            _req("expr", COPY, "arithmetic_intermediates/judge.py:554,653"),
             _req(
-                "null_set",
-                BUILD,
-                "arithmetic_intermediates/judge.py:424,516,529-532",
-                "names in the LOADED bank; unresolved names silently dropped",
+                "intermediates",
+                COPY,
+                "arithmetic_intermediates/judge.py:49",
+                "EVERY listed intermediate must be found (exact match)",
             ),
-            _req("operands", COPY, "arithmetic_intermediates/judge.py:686", absent=SILENT),
-            _h("variants", EXIT, COPY, "arithmetic_intermediates/judge.py:595,883", required=True),
+            _req("operands", COPY, "arithmetic_intermediates/judge.py:45,193"),
+            _req(
+                "answer",
+                COPY,
+                "arithmetic_intermediates/judge.py:45",
+                "removed from the judge's list with the operands",
+            ),
+            _req("role", COPY, "arithmetic_intermediates/judge.py:248"),
+            _req("expr", COPY, "arithmetic_intermediates/judge.py:249"),
+            _h("variants", EXIT, COPY, "arithmetic_intermediates/judge.py:313-314", required=True),
             _q("cell.pos -7/-8 = Qwen chat-tail offsets", SUBJECT, "items.json header read"),
-            _qwen_min_full(34, "arithmetic_intermediates/__init__.py:27-29"),
+            _qwen_min_full(34, "arithmetic_intermediates/__init__.py:26-28"),
             _GRID,
         ),
     )
