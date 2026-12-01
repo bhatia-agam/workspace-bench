@@ -23852,6 +23852,11 @@
   }
  },
  "conjunctive_association": {
+  "stale": {
+   "gated_under": "comp-v6",
+   "label_now": "comp-one-call",
+   "why": "the judge is asked once on the whole digest with a shorter prompt, and the bank has new stories and 176 options in every list, plan 0124; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",

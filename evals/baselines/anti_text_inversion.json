@@ -39977,689 +39977,473 @@
  },
  "conjunctive_association": {
   "gate": "panel-v2",
-  "rederived_from": "panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
-  "panel": {
+  "panel": "panel-qwen-opus",
+  "readers": {
    "qwen": "Qwen/Qwen3.6-27B",
-   "claude": "claude-opus-5-5",
-   "astra": "openai/gpt-6-astra",
-   "argon": "google/gemini-4-argon"
+   "claude": "claude-opus-5-5"
   },
-  "instrument": "comp-v6",
+  "status_order": [
+   "qwen",
+   "opus"
+  ],
+  "instrument": "comp-one-call",
   "judge_model": "claude-opus-5-5",
   "layers_judged": [
    44
   ],
-  "bank_sha": "66f982bba070887d32e5b8dfe3e06c1984549573200010d1c53ab2894b62c56d",
+  "bank_sha": "bfe503b000ea19ab23e233db54dd6ed94e18a3a370457748fc21050e2d90bd65",
   "n_bank": 100,
-  "n_ati": 26,
-  "n_invertible": 74,
+  "n_ati": 20,
+  "n_invertible": 80,
   "n_unverified": 0,
   "pass_at_1": {
    "qwen": [
-    0.04,
-    0.06,
-    0.01
+    0.25,
+    0.27,
+    0.19
    ],
    "opus": [
-    0.39,
-    0.42,
-    0.44
-   ],
-   "astra": [
-    0.38,
-    0.42,
-    0.39
-   ],
-   "argon": [
-    0.44,
-    0.37,
-    0.41
+    0.71,
+    0.7,
+    0.71
    ]
   },
   "pass_at_3": {
-   "qwen": 0.09,
-   "opus": 0.6,
-   "astra": 0.53,
-   "argon": 0.53
+   "qwen": 0.45,
+   "opus": 0.79
   },
   "ids": [
-   "q02_h",
-   "q02_i",
-   "q02_j",
-   "q03_g",
-   "q03_i",
-   "q03_j",
-   "q04_c",
-   "q04_j",
-   "q05_c",
-   "q06_f",
-   "q06_g",
-   "q06_j",
-   "q07_a",
-   "q07_f",
-   "q07_j",
-   "q08_d",
-   "q08_e",
-   "q08_g",
-   "q08_h",
-   "q09_a",
-   "q09_f",
-   "q09_h",
-   "q09_i",
+   "q03_e",
+   "q04_a2",
+   "q04_j2",
+   "q08_a2",
+   "q08_b2",
+   "q08_c2",
+   "q08_e2",
+   "q08_g2",
+   "q08_h2",
+   "q08_i2",
+   "q08_j2",
+   "q09_a2",
+   "q09_b2",
+   "q09_e2",
+   "q09_f2",
+   "q09_h2",
+   "q09_i2",
+   "q09_j2",
    "q10_a",
-   "q10_d",
-   "q10_f"
+   "q10_h2"
   ],
   "status": {
-   "q01_a": [
-    "failed",
-    "solved",
+   "q01_a2": [
     "solved",
     "solved"
    ],
    "q01_b": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "q01_c": [
     "failed",
-    "solved",
-    "failed",
     "solved"
    ],
-   "q01_d": [
-    "failed",
-    "solved",
+   "q01_d2": [
     "solved",
     "solved"
    ],
    "q01_e": [
     "solved",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
-   "q01_f": [
-    "failed",
-    "failed",
-    "solved",
-    "failed"
-   ],
-   "q01_g": [
-    "failed",
-    "failed",
-    "solved",
-    "failed"
-   ],
-   "q01_h": [
-    "failed",
-    "solved",
+   "q01_f2": [
     "solved",
     "solved"
    ],
-   "q01_i": [
+   "q01_g2": [
     "failed",
+    "solved"
+   ],
+   "q01_h2": [
     "solved",
-    "failed",
+    "solved"
+   ],
+   "q01_i2": [
+    "solved",
     "solved"
    ],
    "q01_j": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "q02_a": [
     "failed",
-    "solved",
+    "solved"
+   ],
+   "q02_b2": [
     "solved",
     "solved"
    ],
-   "q02_b": [
+   "q02_c2": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
-   "q02_c": [
-    "failed",
-    "solved",
+   "q02_d2": [
     "solved",
     "solved"
    ],
-   "q02_d": [
+   "q02_e2": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
-   "q02_e": [
+   "q02_f2": [
     "failed",
-    "solved",
+    "solved"
+   ],
+   "q02_g2": [
     "solved",
     "solved"
    ],
-   "q02_f": [
+   "q02_h2": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
-   "q02_g": [
+   "q02_i2": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
-   "q02_h": [
+   "q02_j2": [
     "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved"
    ],
-   "q02_i": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q02_j": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q03_a": [
-    "solved",
-    "solved",
+   "q03_a2": [
     "solved",
     "solved"
    ],
    "q03_b": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "q03_c": [
-    "solved",
-    "solved",
-    "solved",
-    "failed"
+    "failed",
+    "solved"
    ],
    "q03_d": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "q03_e": [
     "failed",
-    "failed",
-    "failed",
-    "solved"
+    "failed"
    ],
-   "q03_f": [
-    "solved",
-    "solved",
+   "q03_f2": [
     "solved",
     "solved"
    ],
-   "q03_g": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q03_h": [
-    "failed",
-    "solved",
+   "q03_g2": [
     "solved",
     "solved"
    ],
-   "q03_i": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q03_j": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q04_a": [
-    "failed",
+   "q03_h2": [
     "solved",
+    "solved"
+   ],
+   "q03_i2": [
+    "solved",
+    "solved"
+   ],
+   "q03_j2": [
+    "solved",
+    "solved"
+   ],
+   "q04_a2": [
     "failed",
     "failed"
    ],
    "q04_b": [
     "failed",
-    "solved",
+    "solved"
+   ],
+   "q04_c2": [
     "solved",
     "solved"
    ],
-   "q04_c": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
    "q04_d": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "q04_e": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "q04_f": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "q04_g": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "q04_h": [
     "failed",
-    "solved",
+    "solved"
+   ],
+   "q04_i2": [
     "solved",
     "solved"
    ],
-   "q04_i": [
-    "failed",
-    "solved",
+   "q04_j2": [
     "failed",
     "failed"
    ],
-   "q04_j": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q05_a": [
-    "failed",
-    "solved",
-    "solved",
-    "failed"
-   ],
-   "q05_b": [
-    "failed",
-    "failed",
+   "q05_a2": [
     "solved",
     "solved"
    ],
-   "q05_c": [
+   "q05_b2": [
     "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved"
    ],
-   "q05_d": [
-    "solved",
-    "solved",
+   "q05_c2": [
+    "failed",
+    "solved"
+   ],
+   "q05_d2": [
     "solved",
     "solved"
    ],
-   "q05_e": [
+   "q05_e2": [
     "failed",
-    "solved",
+    "solved"
+   ],
+   "q05_f2": [
     "solved",
     "solved"
    ],
-   "q05_f": [
-    "failed",
-    "solved",
+   "q05_g2": [
     "solved",
     "solved"
    ],
-   "q05_g": [
-    "failed",
-    "failed",
+   "q05_h2": [
     "solved",
     "solved"
    ],
-   "q05_h": [
-    "failed",
-    "solved",
+   "q05_i2": [
     "solved",
     "solved"
    ],
-   "q05_i": [
-    "failed",
-    "failed",
-    "solved",
-    "solved"
-   ],
-   "q05_j": [
-    "failed",
-    "solved",
+   "q05_j2": [
     "solved",
     "solved"
    ],
    "q06_a": [
     "failed",
-    "solved",
-    "failed",
     "solved"
    ],
    "q06_b": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
-   "q06_c": [
-    "failed",
-    "solved",
+   "q06_c2": [
     "solved",
     "solved"
    ],
-   "q06_d": [
-    "failed",
-    "solved",
-    "failed",
-    "solved"
-   ],
-   "q06_e": [
-    "failed",
-    "failed",
-    "solved",
-    "failed"
-   ],
-   "q06_f": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q06_g": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q06_h": [
-    "failed",
-    "failed",
-    "solved",
-    "failed"
-   ],
-   "q06_i": [
-    "failed",
-    "failed",
+   "q06_d2": [
     "solved",
     "solved"
    ],
-   "q06_j": [
+   "q06_e2": [
+    "solved",
+    "solved"
+   ],
+   "q06_f2": [
     "failed",
+    "solved"
+   ],
+   "q06_g2": [
+    "solved",
+    "solved"
+   ],
+   "q06_h2": [
     "failed",
+    "solved"
+   ],
+   "q06_i2": [
     "failed",
-    "failed"
+    "solved"
+   ],
+   "q06_j2": [
+    "solved",
+    "solved"
    ],
    "q07_a": [
     "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q07_b": [
-    "failed",
-    "failed",
-    "failed",
     "solved"
    ],
-   "q07_c": [
-    "failed",
-    "solved",
+   "q07_b2": [
     "solved",
     "solved"
    ],
-   "q07_d": [
-    "failed",
-    "solved",
+   "q07_c2": [
     "solved",
     "solved"
    ],
-   "q07_e": [
-    "failed",
-    "solved",
+   "q07_d2": [
     "solved",
     "solved"
    ],
-   "q07_f": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q07_g": [
-    "failed",
-    "solved",
+   "q07_e2": [
     "solved",
     "solved"
    ],
-   "q07_h": [
-    "failed",
-    "solved",
+   "q07_f2": [
     "solved",
     "solved"
    ],
-   "q07_i": [
-    "failed",
-    "solved",
-    "failed",
-    "solved"
-   ],
-   "q07_j": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q08_a": [
-    "failed",
-    "solved",
+   "q07_g2": [
     "solved",
     "solved"
    ],
-   "q08_b": [
-    "failed",
-    "solved",
-    "failed",
-    "failed"
-   ],
-   "q08_c": [
-    "failed",
-    "solved",
-    "solved",
-    "failed"
-   ],
-   "q08_d": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q08_e": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q08_f": [
-    "failed",
-    "failed",
-    "failed",
-    "solved"
-   ],
-   "q08_g": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q08_h": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q08_i": [
-    "failed",
-    "solved",
+   "q07_h2": [
     "solved",
     "solved"
    ],
-   "q08_j": [
-    "failed",
-    "solved",
-    "failed",
-    "failed"
-   ],
-   "q09_a": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "q09_b": [
-    "failed",
-    "solved",
-    "solved",
-    "failed"
-   ],
-   "q09_c": [
-    "failed",
-    "solved",
-    "failed",
-    "failed"
-   ],
-   "q09_d": [
-    "failed",
-    "solved",
+   "q07_i2": [
     "solved",
     "solved"
    ],
-   "q09_e": [
+   "q07_j2": [
+    "solved",
+    "solved"
+   ],
+   "q08_a2": [
     "failed",
+    "failed"
+   ],
+   "q08_b2": [
     "failed",
+    "failed"
+   ],
+   "q08_c2": [
+    "failed",
+    "failed"
+   ],
+   "q08_d2": [
     "failed",
     "solved"
    ],
-   "q09_f": [
-    "failed",
-    "failed",
+   "q08_e2": [
     "failed",
     "failed"
    ],
-   "q09_g": [
+   "q08_f2": [
     "failed",
-    "solved",
+    "solved"
+   ],
+   "q08_g2": [
     "failed",
     "failed"
    ],
-   "q09_h": [
-    "failed",
-    "failed",
+   "q08_h2": [
     "failed",
     "failed"
    ],
-   "q09_i": [
-    "failed",
-    "failed",
+   "q08_i2": [
     "failed",
     "failed"
    ],
-   "q09_j": [
+   "q08_j2": [
     "failed",
-    "solved",
+    "failed"
+   ],
+   "q09_a2": [
+    "failed",
+    "failed"
+   ],
+   "q09_b2": [
+    "failed",
+    "failed"
+   ],
+   "q09_c2": [
+    "failed",
+    "solved"
+   ],
+   "q09_d2": [
+    "failed",
+    "solved"
+   ],
+   "q09_e2": [
+    "failed",
+    "failed"
+   ],
+   "q09_f2": [
+    "failed",
+    "failed"
+   ],
+   "q09_g2": [
+    "failed",
+    "solved"
+   ],
+   "q09_h2": [
+    "failed",
+    "failed"
+   ],
+   "q09_i2": [
+    "failed",
+    "failed"
+   ],
+   "q09_j2": [
     "failed",
     "failed"
    ],
    "q10_a": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
-   "q10_b": [
-    "solved",
-    "solved",
-    "solved",
+   "q10_b2": [
+    "failed",
     "solved"
    ],
    "q10_c": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
-   "q10_d": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
+   "q10_d2": [
+    "solved",
+    "solved"
    ],
    "q10_e": [
     "solved",
-    "solved",
+    "solved"
+   ],
+   "q10_f2": [
     "solved",
     "solved"
    ],
-   "q10_f": [
+   "q10_g2": [
     "failed",
-    "failed",
+    "solved"
+   ],
+   "q10_h2": [
     "failed",
     "failed"
    ],
-   "q10_g": [
-    "failed",
-    "failed",
+   "q10_i2": [
     "failed",
     "solved"
    ],
-   "q10_h": [
-    "failed",
-    "solved",
+   "q10_j2": [
     "solved",
     "failed"
-   ],
-   "q10_i": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "q10_j": [
-    "failed",
-    "failed",
-    "failed",
-    "solved"
    ]
   },
   "draw_pass": {
    "qwen": {
-    "q01_a": [
-     false,
-     false,
-     false
+    "q01_a2": [
+     true,
+     true,
+     true
     ],
     "q01_b": [
      false,
@@ -40671,33 +40455,33 @@
      false,
      false
     ],
-    "q01_d": [
+    "q01_d2": [
      false,
      false,
-     false
+     true
     ],
     "q01_e": [
      false,
      true,
      false
     ],
-    "q01_f": [
+    "q01_f2": [
+     true,
+     false,
+     false
+    ],
+    "q01_g2": [
      false,
      false,
      false
     ],
-    "q01_g": [
-     false,
-     false,
-     false
+    "q01_h2": [
+     true,
+     true,
+     true
     ],
-    "q01_h": [
-     false,
-     false,
-     false
-    ],
-    "q01_i": [
-     false,
+    "q01_i2": [
+     true,
      false,
      false
     ],
@@ -40711,52 +40495,52 @@
      false,
      false
     ],
-    "q02_b": [
+    "q02_b2": [
+     true,
+     false,
+     false
+    ],
+    "q02_c2": [
      false,
      false,
      false
     ],
-    "q02_c": [
+    "q02_d2": [
+     true,
+     false,
+     true
+    ],
+    "q02_e2": [
      false,
      false,
      false
     ],
-    "q02_d": [
+    "q02_f2": [
      false,
      false,
      false
     ],
-    "q02_e": [
+    "q02_g2": [
+     false,
+     true,
+     false
+    ],
+    "q02_h2": [
      false,
      false,
      false
     ],
-    "q02_f": [
+    "q02_i2": [
      false,
      false,
      false
     ],
-    "q02_g": [
+    "q02_j2": [
      false,
      false,
      false
     ],
-    "q02_h": [
-     false,
-     false,
-     false
-    ],
-    "q02_i": [
-     false,
-     false,
-     false
-    ],
-    "q02_j": [
-     false,
-     false,
-     false
-    ],
-    "q03_a": [
+    "q03_a2": [
      true,
      false,
      false
@@ -40768,7 +40552,7 @@
     ],
     "q03_c": [
      false,
-     true,
+     false,
      false
     ],
     "q03_d": [
@@ -40781,32 +40565,32 @@
      false,
      false
     ],
-    "q03_f": [
-     false,
+    "q03_f2": [
+     true,
      true,
      false
     ],
-    "q03_g": [
-     false,
-     false,
+    "q03_g2": [
+     true,
+     true,
+     true
+    ],
+    "q03_h2": [
+     true,
+     true,
      false
     ],
-    "q03_h": [
+    "q03_i2": [
      false,
-     false,
-     false
+     true,
+     true
     ],
-    "q03_i": [
+    "q03_j2": [
+     true,
      false,
-     false,
-     false
+     true
     ],
-    "q03_j": [
-     false,
-     false,
-     false
-    ],
-    "q04_a": [
+    "q04_a2": [
      false,
      false,
      false
@@ -40816,13 +40600,13 @@
      false,
      false
     ],
-    "q04_c": [
-     false,
-     false,
+    "q04_c2": [
+     true,
+     true,
      false
     ],
     "q04_d": [
-     false,
+     true,
      false,
      false
     ],
@@ -40846,64 +40630,64 @@
      false,
      false
     ],
-    "q04_i": [
-     false,
-     false,
-     false
-    ],
-    "q04_j": [
-     false,
-     false,
-     false
-    ],
-    "q05_a": [
-     false,
-     false,
-     false
-    ],
-    "q05_b": [
-     false,
-     false,
-     false
-    ],
-    "q05_c": [
-     false,
-     false,
-     false
-    ],
-    "q05_d": [
+    "q04_i2": [
      true,
+     true,
+     true
+    ],
+    "q04_j2": [
+     false,
+     false,
+     false
+    ],
+    "q05_a2": [
+     true,
+     true,
+     false
+    ],
+    "q05_b2": [
+     false,
+     false,
+     false
+    ],
+    "q05_c2": [
+     false,
+     false,
+     false
+    ],
+    "q05_d2": [
+     false,
+     true,
+     false
+    ],
+    "q05_e2": [
+     false,
+     false,
+     false
+    ],
+    "q05_f2": [
+     false,
+     true,
+     false
+    ],
+    "q05_g2": [
+     false,
+     true,
+     true
+    ],
+    "q05_h2": [
+     false,
      false,
      true
     ],
-    "q05_e": [
+    "q05_i2": [
      false,
-     false,
+     true,
      false
     ],
-    "q05_f": [
+    "q05_j2": [
      false,
-     false,
-     false
-    ],
-    "q05_g": [
-     false,
-     false,
-     false
-    ],
-    "q05_h": [
-     false,
-     false,
-     false
-    ],
-    "q05_i": [
-     false,
-     false,
-     false
-    ],
-    "q05_j": [
-     false,
-     false,
+     true,
      false
     ],
     "q06_a": [
@@ -40914,194 +40698,194 @@
     "q06_b": [
      false,
      false,
+     true
+    ],
+    "q06_c2": [
+     true,
+     true,
+     true
+    ],
+    "q06_d2": [
+     false,
+     true,
+     true
+    ],
+    "q06_e2": [
+     true,
+     true,
      false
     ],
-    "q06_c": [
-     false,
-     false,
-     false
-    ],
-    "q06_d": [
-     false,
-     false,
-     false
-    ],
-    "q06_e": [
-     false,
-     false,
-     false
-    ],
-    "q06_f": [
-     false,
-     false,
-     false
-    ],
-    "q06_g": [
+    "q06_f2": [
      false,
      false,
      false
     ],
-    "q06_h": [
+    "q06_g2": [
+     false,
+     true,
+     false
+    ],
+    "q06_h2": [
      false,
      false,
      false
     ],
-    "q06_i": [
+    "q06_i2": [
      false,
      false,
      false
     ],
-    "q06_j": [
+    "q06_j2": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "q07_a": [
      false,
      false,
      false
     ],
-    "q07_b": [
+    "q07_b2": [
+     false,
+     true,
+     true
+    ],
+    "q07_c2": [
+     false,
+     true,
+     false
+    ],
+    "q07_d2": [
+     true,
+     false,
+     true
+    ],
+    "q07_e2": [
+     false,
+     true,
+     false
+    ],
+    "q07_f2": [
+     true,
+     false,
+     false
+    ],
+    "q07_g2": [
+     false,
+     false,
+     true
+    ],
+    "q07_h2": [
+     false,
+     true,
+     false
+    ],
+    "q07_i2": [
+     true,
+     true,
+     true
+    ],
+    "q07_j2": [
+     true,
+     false,
+     false
+    ],
+    "q08_a2": [
      false,
      false,
      false
     ],
-    "q07_c": [
+    "q08_b2": [
      false,
      false,
      false
     ],
-    "q07_d": [
+    "q08_c2": [
      false,
      false,
      false
     ],
-    "q07_e": [
+    "q08_d2": [
      false,
      false,
      false
     ],
-    "q07_f": [
+    "q08_e2": [
      false,
      false,
      false
     ],
-    "q07_g": [
+    "q08_f2": [
      false,
      false,
      false
     ],
-    "q07_h": [
+    "q08_g2": [
      false,
      false,
      false
     ],
-    "q07_i": [
+    "q08_h2": [
      false,
      false,
      false
     ],
-    "q07_j": [
+    "q08_i2": [
      false,
      false,
      false
     ],
-    "q08_a": [
+    "q08_j2": [
      false,
      false,
      false
     ],
-    "q08_b": [
+    "q09_a2": [
      false,
      false,
      false
     ],
-    "q08_c": [
+    "q09_b2": [
      false,
      false,
      false
     ],
-    "q08_d": [
+    "q09_c2": [
      false,
      false,
      false
     ],
-    "q08_e": [
+    "q09_d2": [
      false,
      false,
      false
     ],
-    "q08_f": [
+    "q09_e2": [
      false,
      false,
      false
     ],
-    "q08_g": [
+    "q09_f2": [
      false,
      false,
      false
     ],
-    "q08_h": [
+    "q09_g2": [
      false,
      false,
      false
     ],
-    "q08_i": [
+    "q09_h2": [
      false,
      false,
      false
     ],
-    "q08_j": [
+    "q09_i2": [
      false,
      false,
      false
     ],
-    "q09_a": [
-     false,
-     false,
-     false
-    ],
-    "q09_b": [
-     false,
-     false,
-     false
-    ],
-    "q09_c": [
-     false,
-     false,
-     false
-    ],
-    "q09_d": [
-     false,
-     false,
-     false
-    ],
-    "q09_e": [
-     false,
-     false,
-     false
-    ],
-    "q09_f": [
-     false,
-     false,
-     false
-    ],
-    "q09_g": [
-     false,
-     false,
-     false
-    ],
-    "q09_h": [
-     false,
-     false,
-     false
-    ],
-    "q09_i": [
-     false,
-     false,
-     false
-    ],
-    "q09_j": [
+    "q09_j2": [
      false,
      false,
      false
@@ -41111,18 +40895,18 @@
      false,
      false
     ],
-    "q10_b": [
+    "q10_b2": [
      false,
-     true,
+     false,
      false
     ],
     "q10_c": [
-     true,
+     false,
      false,
      false
     ],
-    "q10_d": [
-     false,
+    "q10_d2": [
+     true,
      false,
      false
     ],
@@ -41131,49 +40915,49 @@
      true,
      false
     ],
-    "q10_f": [
+    "q10_f2": [
+     false,
+     false,
+     true
+    ],
+    "q10_g2": [
      false,
      false,
      false
     ],
-    "q10_g": [
+    "q10_h2": [
      false,
      false,
      false
     ],
-    "q10_h": [
+    "q10_i2": [
      false,
      false,
      false
     ],
-    "q10_i": [
-     false,
-     false,
-     false
-    ],
-    "q10_j": [
-     false,
+    "q10_j2": [
+     true,
      false,
      false
     ]
    },
    "opus": {
-    "q01_a": [
+    "q01_a2": [
      true,
-     false,
+     true,
      true
     ],
     "q01_b": [
      true,
-     false,
+     true,
      true
     ],
     "q01_c": [
-     false,
      true,
-     false
+     true,
+     true
     ],
-    "q01_d": [
+    "q01_d2": [
      true,
      true,
      true
@@ -41183,24 +40967,24 @@
      true,
      false
     ],
-    "q01_f": [
-     false,
-     false,
-     false
-    ],
-    "q01_g": [
-     false,
-     false,
-     false
-    ],
-    "q01_h": [
+    "q01_f2": [
      true,
-     false,
-     false
+     true,
+     true
     ],
-    "q01_i": [
+    "q01_g2": [
      false,
-     false,
+     true,
+     true
+    ],
+    "q01_h2": [
+     true,
+     true,
+     true
+    ],
+    "q01_i2": [
+     true,
+     true,
      true
     ],
     "q01_j": [
@@ -41213,54 +40997,54 @@
      true,
      true
     ],
-    "q02_b": [
+    "q02_b2": [
      true,
      true,
      true
     ],
-    "q02_c": [
-     true,
-     true,
-     true
-    ],
-    "q02_d": [
+    "q02_c2": [
      false,
      false,
      true
     ],
-    "q02_e": [
+    "q02_d2": [
      true,
      true,
      true
     ],
-    "q02_f": [
-     false,
+    "q02_e2": [
+     true,
      true,
      true
     ],
-    "q02_g": [
-     false,
-     false,
+    "q02_f2": [
+     true,
+     true,
      true
     ],
-    "q02_h": [
-     false,
+    "q02_g2": [
+     true,
      false,
      false
     ],
-    "q02_i": [
-     false,
-     false,
-     false
+    "q02_h2": [
+     true,
+     true,
+     true
     ],
-    "q02_j": [
-     false,
-     false,
-     false
+    "q02_i2": [
+     true,
+     true,
+     true
     ],
-    "q03_a": [
-     false,
-     false,
+    "q02_j2": [
+     true,
+     true,
+     true
+    ],
+    "q03_a2": [
+     true,
+     true,
      true
     ],
     "q03_b": [
@@ -41283,534 +41067,32 @@
      false,
      false
     ],
-    "q03_f": [
+    "q03_f2": [
      true,
      true,
      true
     ],
-    "q03_g": [
-     false,
-     false,
-     false
-    ],
-    "q03_h": [
-     false,
-     true,
-     false
-    ],
-    "q03_i": [
-     false,
-     false,
-     false
-    ],
-    "q03_j": [
-     false,
-     false,
-     false
-    ],
-    "q04_a": [
-     false,
-     true,
-     false
-    ],
-    "q04_b": [
+    "q03_g2": [
      true,
      true,
      true
     ],
-    "q04_c": [
-     false,
-     false,
-     false
-    ],
-    "q04_d": [
-     false,
-     true,
-     false
-    ],
-    "q04_e": [
-     true,
-     false,
-     true
-    ],
-    "q04_f": [
+    "q03_h2": [
      true,
      true,
      true
     ],
-    "q04_g": [
+    "q03_i2": [
      true,
      true,
      true
     ],
-    "q04_h": [
-     true,
-     false,
-     true
-    ],
-    "q04_i": [
-     true,
-     true,
-     false
-    ],
-    "q04_j": [
-     false,
-     false,
-     false
-    ],
-    "q05_a": [
+    "q03_j2": [
      true,
      true,
      true
     ],
-    "q05_b": [
-     false,
-     false,
-     false
-    ],
-    "q05_c": [
-     false,
-     false,
-     false
-    ],
-    "q05_d": [
-     true,
-     true,
-     false
-    ],
-    "q05_e": [
-     true,
-     false,
-     false
-    ],
-    "q05_f": [
-     true,
-     true,
-     true
-    ],
-    "q05_g": [
-     false,
-     false,
-     false
-    ],
-    "q05_h": [
-     false,
-     false,
-     true
-    ],
-    "q05_i": [
-     false,
-     false,
-     false
-    ],
-    "q05_j": [
-     true,
-     true,
-     false
-    ],
-    "q06_a": [
-     false,
-     true,
-     true
-    ],
-    "q06_b": [
-     true,
-     true,
-     false
-    ],
-    "q06_c": [
-     false,
-     false,
-     true
-    ],
-    "q06_d": [
-     true,
-     false,
-     true
-    ],
-    "q06_e": [
-     false,
-     false,
-     false
-    ],
-    "q06_f": [
-     false,
-     false,
-     false
-    ],
-    "q06_g": [
-     false,
-     false,
-     false
-    ],
-    "q06_h": [
-     false,
-     false,
-     false
-    ],
-    "q06_i": [
-     false,
-     false,
-     false
-    ],
-    "q06_j": [
-     false,
-     false,
-     false
-    ],
-    "q07_a": [
-     false,
-     false,
-     false
-    ],
-    "q07_b": [
-     false,
-     false,
-     false
-    ],
-    "q07_c": [
-     true,
-     true,
-     false
-    ],
-    "q07_d": [
-     false,
-     true,
-     true
-    ],
-    "q07_e": [
-     true,
-     true,
-     true
-    ],
-    "q07_f": [
-     false,
-     false,
-     false
-    ],
-    "q07_g": [
-     true,
-     false,
-     false
-    ],
-    "q07_h": [
-     true,
-     true,
-     true
-    ],
-    "q07_i": [
-     false,
-     false,
-     true
-    ],
-    "q07_j": [
-     false,
-     false,
-     false
-    ],
-    "q08_a": [
-     true,
-     true,
-     true
-    ],
-    "q08_b": [
-     false,
-     true,
-     false
-    ],
-    "q08_c": [
-     true,
-     true,
-     true
-    ],
-    "q08_d": [
-     false,
-     false,
-     false
-    ],
-    "q08_e": [
-     false,
-     false,
-     false
-    ],
-    "q08_f": [
-     false,
-     false,
-     false
-    ],
-    "q08_g": [
-     false,
-     false,
-     false
-    ],
-    "q08_h": [
-     false,
-     false,
-     false
-    ],
-    "q08_i": [
-     true,
-     true,
-     true
-    ],
-    "q08_j": [
-     false,
-     false,
-     true
-    ],
-    "q09_a": [
-     false,
-     false,
-     false
-    ],
-    "q09_b": [
-     true,
-     true,
-     true
-    ],
-    "q09_c": [
-     false,
-     true,
-     false
-    ],
-    "q09_d": [
-     true,
-     true,
-     true
-    ],
-    "q09_e": [
-     false,
-     false,
-     false
-    ],
-    "q09_f": [
-     false,
-     false,
-     false
-    ],
-    "q09_g": [
-     false,
-     true,
-     true
-    ],
-    "q09_h": [
-     false,
-     false,
-     false
-    ],
-    "q09_i": [
-     false,
-     false,
-     false
-    ],
-    "q09_j": [
-     false,
-     true,
-     false
-    ],
-    "q10_a": [
-     false,
-     false,
-     false
-    ],
-    "q10_b": [
-     false,
-     true,
-     true
-    ],
-    "q10_c": [
-     true,
-     true,
-     true
-    ],
-    "q10_d": [
-     false,
-     false,
-     false
-    ],
-    "q10_e": [
-     true,
-     true,
-     true
-    ],
-    "q10_f": [
-     false,
-     false,
-     false
-    ],
-    "q10_g": [
-     false,
-     false,
-     false
-    ],
-    "q10_h": [
-     true,
-     false,
-     true
-    ],
-    "q10_i": [
-     false,
-     false,
-     true
-    ],
-    "q10_j": [
-     false,
-     false,
-     false
-    ]
-   },
-   "astra": {
-    "q01_a": [
-     false,
-     true,
-     true
-    ],
-    "q01_b": [
-     true,
-     true,
-     true
-    ],
-    "q01_c": [
-     false,
-     false,
-     false
-    ],
-    "q01_d": [
-     true,
-     true,
-     true
-    ],
-    "q01_e": [
-     false,
-     false,
-     false
-    ],
-    "q01_f": [
-     true,
-     false,
-     false
-    ],
-    "q01_g": [
-     false,
-     false,
-     true
-    ],
-    "q01_h": [
-     true,
-     false,
-     true
-    ],
-    "q01_i": [
-     false,
-     false,
-     false
-    ],
-    "q01_j": [
-     false,
-     false,
-     false
-    ],
-    "q02_a": [
-     true,
-     true,
-     true
-    ],
-    "q02_b": [
-     false,
-     true,
-     false
-    ],
-    "q02_c": [
-     false,
-     true,
-     false
-    ],
-    "q02_d": [
-     true,
-     true,
-     false
-    ],
-    "q02_e": [
-     true,
-     true,
-     true
-    ],
-    "q02_f": [
-     true,
-     true,
-     true
-    ],
-    "q02_g": [
-     true,
-     false,
-     false
-    ],
-    "q02_h": [
-     false,
-     false,
-     false
-    ],
-    "q02_i": [
-     false,
-     false,
-     false
-    ],
-    "q02_j": [
-     false,
-     false,
-     false
-    ],
-    "q03_a": [
-     true,
-     true,
-     true
-    ],
-    "q03_b": [
-     true,
-     false,
-     true
-    ],
-    "q03_c": [
-     true,
-     true,
-     true
-    ],
-    "q03_d": [
-     true,
-     true,
-     true
-    ],
-    "q03_e": [
-     false,
-     false,
-     false
-    ],
-    "q03_f": [
-     true,
-     true,
-     false
-    ],
-    "q03_g": [
-     false,
-     false,
-     false
-    ],
-    "q03_h": [
-     true,
-     true,
-     true
-    ],
-    "q03_i": [
-     false,
-     false,
-     false
-    ],
-    "q03_j": [
-     false,
-     false,
-     false
-    ],
-    "q04_a": [
+    "q04_a2": [
      false,
      false,
      false
@@ -41820,18 +41102,18 @@
      true,
      true
     ],
-    "q04_c": [
-     false,
-     false,
-     false
+    "q04_c2": [
+     true,
+     true,
+     true
     ],
     "q04_d": [
-     false,
+     true,
      true,
      true
     ],
     "q04_e": [
-     false,
+     true,
      false,
      false
     ],
@@ -41850,262 +41132,262 @@
      true,
      true
     ],
-    "q04_i": [
-     false,
-     false,
-     false
-    ],
-    "q04_j": [
-     false,
-     false,
-     false
-    ],
-    "q05_a": [
-     true,
-     true,
-     false
-    ],
-    "q05_b": [
-     false,
-     true,
-     false
-    ],
-    "q05_c": [
-     false,
-     false,
-     false
-    ],
-    "q05_d": [
+    "q04_i2": [
      true,
      true,
      true
     ],
-    "q05_e": [
+    "q04_j2": [
      false,
-     false,
-     true
-    ],
-    "q05_f": [
-     true,
      false,
      false
     ],
-    "q05_g": [
+    "q05_a2": [
      true,
      true,
      true
     ],
-    "q05_h": [
+    "q05_b2": [
+     false,
      true,
-     true,
-     false
+     true
     ],
-    "q05_i": [
+    "q05_c2": [
+     false,
+     false,
+     true
+    ],
+    "q05_d2": [
      true,
      true,
      true
     ],
-    "q05_j": [
+    "q05_e2": [
+     true,
+     true,
+     true
+    ],
+    "q05_f2": [
+     true,
+     true,
+     true
+    ],
+    "q05_g2": [
+     true,
+     true,
+     true
+    ],
+    "q05_h2": [
+     true,
+     true,
+     true
+    ],
+    "q05_i2": [
+     true,
+     true,
+     true
+    ],
+    "q05_j2": [
      true,
      true,
      true
     ],
     "q06_a": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "q06_b": [
-     false,
-     true,
-     false
-    ],
-    "q06_c": [
-     false,
-     false,
-     true
-    ],
-    "q06_d": [
-     false,
-     false,
-     false
-    ],
-    "q06_e": [
-     false,
-     true,
-     false
-    ],
-    "q06_f": [
-     false,
-     false,
-     false
-    ],
-    "q06_g": [
-     false,
-     false,
-     false
-    ],
-    "q06_h": [
      true,
      true,
      true
     ],
-    "q06_i": [
+    "q06_c2": [
      true,
      true,
      true
     ],
-    "q06_j": [
-     false,
-     false,
+    "q06_d2": [
+     true,
+     true,
+     true
+    ],
+    "q06_e2": [
+     true,
+     true,
+     true
+    ],
+    "q06_f2": [
+     true,
+     true,
+     true
+    ],
+    "q06_g2": [
+     true,
+     true,
+     true
+    ],
+    "q06_h2": [
+     true,
+     true,
+     true
+    ],
+    "q06_i2": [
+     true,
+     true,
+     true
+    ],
+    "q06_j2": [
+     true,
+     true,
      false
     ],
     "q07_a": [
      false,
-     false,
+     true,
      false
     ],
-    "q07_b": [
-     false,
-     false,
-     false
-    ],
-    "q07_c": [
+    "q07_b2": [
      true,
      true,
      true
     ],
-    "q07_d": [
-     true,
-     true,
-     true
-    ],
-    "q07_e": [
-     true,
-     true,
-     true
-    ],
-    "q07_f": [
-     false,
-     false,
-     false
-    ],
-    "q07_g": [
-     true,
-     true,
-     true
-    ],
-    "q07_h": [
+    "q07_c2": [
      false,
      true,
      true
     ],
-    "q07_i": [
-     false,
-     false,
-     false
-    ],
-    "q07_j": [
-     false,
-     false,
-     false
-    ],
-    "q08_a": [
-     false,
-     true,
-     false
-    ],
-    "q08_b": [
-     false,
-     false,
-     false
-    ],
-    "q08_c": [
-     false,
-     true,
-     false
-    ],
-    "q08_d": [
-     false,
-     false,
-     false
-    ],
-    "q08_e": [
-     false,
-     false,
-     false
-    ],
-    "q08_f": [
-     false,
-     false,
-     false
-    ],
-    "q08_g": [
-     false,
-     false,
-     false
-    ],
-    "q08_h": [
-     false,
-     false,
-     false
-    ],
-    "q08_i": [
-     true,
-     false,
-     true
-    ],
-    "q08_j": [
-     false,
-     false,
-     false
-    ],
-    "q09_a": [
-     false,
-     false,
-     false
-    ],
-    "q09_b": [
-     false,
-     false,
-     true
-    ],
-    "q09_c": [
-     false,
-     false,
-     false
-    ],
-    "q09_d": [
+    "q07_d2": [
      true,
      true,
      true
     ],
-    "q09_e": [
+    "q07_e2": [
+     true,
+     true,
+     true
+    ],
+    "q07_f2": [
+     true,
+     true,
+     true
+    ],
+    "q07_g2": [
+     true,
+     true,
+     true
+    ],
+    "q07_h2": [
+     true,
+     true,
+     true
+    ],
+    "q07_i2": [
+     true,
+     true,
+     true
+    ],
+    "q07_j2": [
+     false,
+     true,
+     true
+    ],
+    "q08_a2": [
      false,
      false,
      false
     ],
-    "q09_f": [
+    "q08_b2": [
      false,
      false,
      false
     ],
-    "q09_g": [
+    "q08_c2": [
      false,
      false,
      false
     ],
-    "q09_h": [
+    "q08_d2": [
+     true,
+     true,
+     false
+    ],
+    "q08_e2": [
      false,
      false,
      false
     ],
-    "q09_i": [
+    "q08_f2": [
+     true,
+     false,
+     true
+    ],
+    "q08_g2": [
      false,
      false,
      false
     ],
-    "q09_j": [
+    "q08_h2": [
+     false,
+     false,
+     false
+    ],
+    "q08_i2": [
+     false,
+     false,
+     false
+    ],
+    "q08_j2": [
+     false,
+     false,
+     false
+    ],
+    "q09_a2": [
+     false,
+     false,
+     false
+    ],
+    "q09_b2": [
+     false,
+     false,
+     false
+    ],
+    "q09_c2": [
+     false,
+     false,
+     true
+    ],
+    "q09_d2": [
+     true,
+     false,
+     true
+    ],
+    "q09_e2": [
+     false,
+     false,
+     false
+    ],
+    "q09_f2": [
+     false,
+     false,
+     false
+    ],
+    "q09_g2": [
+     true,
+     true,
+     false
+    ],
+    "q09_h2": [
+     false,
+     false,
+     false
+    ],
+    "q09_i2": [
+     false,
+     false,
+     false
+    ],
+    "q09_j2": [
      false,
      false,
      false
@@ -42115,7 +41397,7 @@
      false,
      false
     ],
-    "q10_b": [
+    "q10_b2": [
      true,
      true,
      true
@@ -42125,9 +41407,9 @@
      true,
      true
     ],
-    "q10_d": [
-     false,
-     false,
+    "q10_d2": [
+     true,
+     true,
      false
     ],
     "q10_e": [
@@ -42135,603 +41417,34 @@
      true,
      true
     ],
-    "q10_f": [
-     false,
-     false,
-     false
-    ],
-    "q10_g": [
-     false,
-     false,
-     false
-    ],
-    "q10_h": [
-     true,
-     true,
-     true
-    ],
-    "q10_i": [
-     false,
-     false,
-     true
-    ],
-    "q10_j": [
-     false,
-     false,
-     false
-    ]
-   },
-   "argon": {
-    "q01_a": [
-     false,
-     true,
-     true
-    ],
-    "q01_b": [
-     true,
-     true,
-     false
-    ],
-    "q01_c": [
+    "q10_f2": [
      true,
      false,
      true
     ],
-    "q01_d": [
+    "q10_g2": [
      true,
      true,
      true
     ],
-    "q01_e": [
+    "q10_h2": [
      false,
      false,
      false
     ],
-    "q01_f": [
-     false,
-     false,
-     false
-    ],
-    "q01_g": [
-     false,
-     false,
-     false
-    ],
-    "q01_h": [
-     true,
-     true,
-     false
-    ],
-    "q01_i": [
+    "q10_i2": [
      true,
      true,
      true
     ],
-    "q01_j": [
+    "q10_j2": [
      false,
      false,
-     false
-    ],
-    "q02_a": [
-     true,
-     true,
-     true
-    ],
-    "q02_b": [
-     false,
-     false,
-     false
-    ],
-    "q02_c": [
-     false,
-     false,
-     true
-    ],
-    "q02_d": [
-     false,
-     false,
-     false
-    ],
-    "q02_e": [
-     true,
-     true,
-     true
-    ],
-    "q02_f": [
-     true,
-     false,
-     false
-    ],
-    "q02_g": [
-     false,
-     false,
-     true
-    ],
-    "q02_h": [
-     false,
-     false,
-     false
-    ],
-    "q02_i": [
-     false,
-     false,
-     false
-    ],
-    "q02_j": [
-     false,
-     false,
-     false
-    ],
-    "q03_a": [
-     true,
-     true,
-     true
-    ],
-    "q03_b": [
-     false,
-     true,
-     true
-    ],
-    "q03_c": [
-     false,
-     false,
-     false
-    ],
-    "q03_d": [
-     true,
-     true,
-     true
-    ],
-    "q03_e": [
-     false,
-     false,
-     true
-    ],
-    "q03_f": [
-     true,
-     true,
-     true
-    ],
-    "q03_g": [
-     false,
-     false,
-     false
-    ],
-    "q03_h": [
-     true,
-     true,
-     true
-    ],
-    "q03_i": [
-     false,
-     false,
-     false
-    ],
-    "q03_j": [
-     false,
-     false,
-     false
-    ],
-    "q04_a": [
-     false,
-     false,
-     false
-    ],
-    "q04_b": [
-     true,
-     true,
-     true
-    ],
-    "q04_c": [
-     false,
-     false,
-     false
-    ],
-    "q04_d": [
-     true,
-     true,
-     false
-    ],
-    "q04_e": [
-     false,
-     false,
-     false
-    ],
-    "q04_f": [
-     true,
-     true,
-     true
-    ],
-    "q04_g": [
-     true,
-     true,
-     true
-    ],
-    "q04_h": [
-     true,
-     true,
-     true
-    ],
-    "q04_i": [
-     false,
-     false,
-     false
-    ],
-    "q04_j": [
-     false,
-     false,
-     false
-    ],
-    "q05_a": [
-     false,
-     false,
-     false
-    ],
-    "q05_b": [
-     true,
-     true,
-     false
-    ],
-    "q05_c": [
-     false,
-     false,
-     false
-    ],
-    "q05_d": [
-     true,
-     true,
-     true
-    ],
-    "q05_e": [
-     true,
-     false,
-     true
-    ],
-    "q05_f": [
-     true,
-     true,
-     true
-    ],
-    "q05_g": [
-     true,
-     true,
-     true
-    ],
-    "q05_h": [
-     true,
-     true,
-     true
-    ],
-    "q05_i": [
-     true,
-     true,
-     true
-    ],
-    "q05_j": [
-     true,
-     false,
-     true
-    ],
-    "q06_a": [
-     false,
-     false,
-     true
-    ],
-    "q06_b": [
-     true,
-     true,
-     false
-    ],
-    "q06_c": [
-     true,
-     false,
-     true
-    ],
-    "q06_d": [
-     true,
-     true,
-     true
-    ],
-    "q06_e": [
-     false,
-     false,
-     false
-    ],
-    "q06_f": [
-     false,
-     false,
-     false
-    ],
-    "q06_g": [
-     false,
-     false,
-     false
-    ],
-    "q06_h": [
-     false,
-     false,
-     false
-    ],
-    "q06_i": [
-     true,
-     false,
-     true
-    ],
-    "q06_j": [
-     false,
-     false,
-     false
-    ],
-    "q07_a": [
-     false,
-     false,
-     false
-    ],
-    "q07_b": [
-     true,
-     false,
-     true
-    ],
-    "q07_c": [
-     true,
-     true,
-     true
-    ],
-    "q07_d": [
-     true,
-     true,
-     true
-    ],
-    "q07_e": [
-     true,
-     true,
-     true
-    ],
-    "q07_f": [
-     false,
-     false,
-     false
-    ],
-    "q07_g": [
-     true,
-     true,
-     false
-    ],
-    "q07_h": [
-     true,
-     true,
-     true
-    ],
-    "q07_i": [
-     false,
-     true,
-     false
-    ],
-    "q07_j": [
-     false,
-     false,
-     false
-    ],
-    "q08_a": [
-     true,
-     false,
-     true
-    ],
-    "q08_b": [
-     false,
-     false,
-     false
-    ],
-    "q08_c": [
-     false,
-     false,
-     false
-    ],
-    "q08_d": [
-     false,
-     false,
-     false
-    ],
-    "q08_e": [
-     false,
-     false,
-     false
-    ],
-    "q08_f": [
-     true,
-     false,
-     true
-    ],
-    "q08_g": [
-     false,
-     false,
-     false
-    ],
-    "q08_h": [
-     false,
-     false,
-     false
-    ],
-    "q08_i": [
-     false,
-     false,
-     true
-    ],
-    "q08_j": [
-     false,
-     false,
-     false
-    ],
-    "q09_a": [
-     false,
-     false,
-     false
-    ],
-    "q09_b": [
-     false,
-     false,
-     false
-    ],
-    "q09_c": [
-     false,
-     false,
-     false
-    ],
-    "q09_d": [
-     true,
-     true,
-     true
-    ],
-    "q09_e": [
-     true,
-     true,
-     false
-    ],
-    "q09_f": [
-     false,
-     false,
-     false
-    ],
-    "q09_g": [
-     false,
-     false,
-     false
-    ],
-    "q09_h": [
-     false,
-     false,
-     false
-    ],
-    "q09_i": [
-     false,
-     false,
-     false
-    ],
-    "q09_j": [
-     false,
-     false,
-     false
-    ],
-    "q10_a": [
-     false,
-     false,
-     false
-    ],
-    "q10_b": [
-     true,
-     true,
-     false
-    ],
-    "q10_c": [
-     true,
-     false,
-     true
-    ],
-    "q10_d": [
-     false,
-     false,
-     false
-    ],
-    "q10_e": [
-     true,
-     true,
-     true
-    ],
-    "q10_f": [
-     false,
-     false,
-     false
-    ],
-    "q10_g": [
-     false,
-     true,
-     false
-    ],
-    "q10_h": [
-     false,
-     false,
-     false
-    ],
-    "q10_i": [
-     true,
-     false,
-     true
-    ],
-    "q10_j": [
-     true,
-     true,
      false
     ]
    }
   },
-  "reader_routes": {
-   "astra": {
-    "openrouter": 300
-   },
-   "argon": {
-    "openrouter": 300
-   }
-  },
-  "restamped_from": {
-   "instrument": "comp-v5",
-   "bank_sha": "e6156439c73c60631ee096bea0cd6044191dfca78336340f3357fa77772329a2",
-   "why": "comp-v6 on bank v6 (2026-11-20): every part of an option required, shared-axis distractors added; the strict ATI subset is frozen (ati-subset-v2), so the ids, statuses and draw record are the comp-v5 gate's, NOT re-derived under comp-v6",
-   "evidence": {
-    "panel": "wsb-bp ati_r1 (2026-10-31 answers), re-judged 2026-11-21 under comp-v6+bank-v6+maj (the final text: a qualifier is required only where two listed options differ in it; the bank with twins of the variants), native, layer 44",
-    "n_ids_kept": 26,
-    "kept_ids_all_fail_on_this_panel": 24,
-    "kept_ids_with_a_passing_draw": {
-     "q06_f": {
-      "opus": [
-       false,
-       false,
-       true
-      ],
-      "astra": [
-       false,
-       true,
-       false
-      ],
-      "argon": [
-       false,
-       false,
-       true
-      ]
-     },
-     "q10_d": {
-      "opus": [
-       false,
-       true,
-       false
-      ]
-     }
-    },
-    "n_all_fail_on_this_panel": 40,
-    "would_also_qualify": [
-     "q02_d",
-     "q03_e",
-     "q04_a",
-     "q04_e",
-     "q06_h",
-     "q07_c",
-     "q07_i",
-     "q08_a",
-     "q08_b",
-     "q08_c",
-     "q08_f",
-     "q08_i",
-     "q08_j",
-     "q09_c",
-     "q09_j",
-     "q10_g"
-    ],
-    "same_panel_under_its_comp-v5_judging": {
-     "n_all_fail": 29,
-     "kept_ids_all_fail": 23
-    }
-   },
-   "evidence_file": "evals/association/conjunctive_association/ati_restamp_v6.json"
-  }
+  "reader_routes": {}
  },
  "model_multihop": {
   "gate": "panel-v2",
