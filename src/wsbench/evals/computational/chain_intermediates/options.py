@@ -6,7 +6,7 @@ Distractor rules for slot k of an item (in priority order):
 
 1. never the item's start or answer, a prompt literal (``literals``), another gold intermediate
    of the item, or the gold itself (so slot 2's gold can never earn slot-1 credit), and never a
-   habit number (:data:`HABIT_NUMBERS`, bank v4 on);
+   habit number (:data:`HABIT_NUMBERS`, the habit-free bank on);
 2. at most two error-path values from the item's ``distractors`` (the untaken branch or an
    off-by-one value, after rule 1), so a readout that computes the chain wrongly picks one;
 3. two or three intermediates of OTHER items in the same magnitude band
@@ -31,8 +31,8 @@ MAX_RANK_SHARE = 0.20
 # Habit numbers: numbers a lens writes whatever the chain is. Rule (plan 0138, measured on bank
 # v3 with Qwen3.6-27B's six methods): for some method, the number is one of the answers its
 # digest states in at least 10% of the chains where it is NOT a true value. A pick of such a
-# number says nothing about the chain, so it is never a wrong option, and from bank v4 on no
-# question has one as a scored intermediate.
+# number says nothing about the chain, so it is never a wrong option, and from the habit-free
+# bank on no question has one as a scored intermediate.
 HABIT_NUMBERS = frozenset({*range(10), 10, 12, 14, 15, 16, 17, 24, 25, 32, 42})
 
 
@@ -43,7 +43,8 @@ def band(gold: int) -> tuple[int, int]:
 
 def forbidden(item: dict[str, Any], *, habits: bool = True) -> set[int]:
     """Rule 1: the values a distractor of ANY slot of ``item`` may never be.
-    ``habits=False`` is the rule as it stood before bank v4 (for checking a list frozen then)."""
+    ``habits=False`` is the rule as it stood before the habit-free bank (for checking a list
+    frozen then)."""
     out = {int(item["start"]), int(item["answer"])}
     out |= {int(v) for v in item.get("literals", [])}
     out |= {int(v) for v in item["intermediates"]}
@@ -145,7 +146,7 @@ def sorted_rank(slot: dict[str, Any]) -> int:
 
 def check_slot(item: dict[str, Any], slot: dict[str, Any], *, habits: bool = True) -> list[str]:
     """The rule violations of one frozen slot (empty = valid). ``habits=False`` checks a list
-    frozen before bank v4 (:func:`forbidden`)."""
+    frozen before the habit-free bank (:func:`forbidden`)."""
     probs: list[str] = []
     opts = [int(v) for v in slot["options"]]
     gold = int(slot["gold"])

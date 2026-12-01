@@ -706,7 +706,7 @@ def check(path: Path = V3) -> str:
         for g in it["intermediates"]:
             if gold_n[int(g)] > GOLD_CAP or new_gold[int(g)] > NEW_GOLD_CAP:
                 bad.append(f"{it['name']}: gold {g} over the cap")
-    bad += [  # bank v3's lists predate the habit-number rule (bank v4, build_chain_v4.py)
+    bad += [  # bank v3's lists predate the habit-number rule (build_chain_habit_free.py)
         f"{it['name']}: {p}"
         for it in items
         for s in it["mc"]

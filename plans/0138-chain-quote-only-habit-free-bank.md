@@ -1,9 +1,9 @@
-# Plan 0138: chain_intermediates, one check on the judge's pick, and bank v4 without habit numbers
+# Plan 0138: chain_intermediates, one check on the judge's pick, and the habit-free bank without habit numbers
 
 Agam, 2026-11-27 to 2026-11-30. Three decisions, each about verdicts that did not match what
 the readouts say.
 
-## 1. One deterministic check (stamp `heads-v5` -> `quote-v1`)
+## 1. One deterministic check (stamp `heads-v5` -> `quote-check`)
 
 The summary MC verdict ran five code checks after the judge picked the true intermediate. In
 the stored Qwen3.6-27B runs on bank v3 (six methods, 762 slots) the four checks beyond the quote
@@ -36,7 +36,7 @@ reads a digest), two sentences the shared token-list note already says, "the dig
 prompt itself sit at adjacent positions", "That is a normal answer", and the two "does not
 count" sentences became one. The shared token-list note and the native prompts are unchanged.
 
-## 3. Bank v4: no habit number as a scored value or a wrong option
+## 3. The habit-free bank: no habit number as a scored value or a wrong option
 
 With the checks gone, the cross control (the same question on another chain's digest) rose
 from 1 to 8 of 120 for the O-lens on bank v3: the lens states small numbers as answers whatever
@@ -46,7 +46,7 @@ That gives 0 to 9 and 10, 12, 14, 15, 16, 17, 24, 25, 32, 42 (`options.HABIT_NUM
 the list would hold 22 two-digit numbers and replace 55 questions, about half the usable value
 range; 10% was chosen.
 
-`items_v4.json` (`scripts/build_chain_v4.py`): the 22 questions of bank v3 with a habit number
+`items_habit_free.json` (`scripts/build_chain_habit_free.py`): the 22 questions of bank v3 with a habit number
 as a scored intermediate are replaced by new chains under bank v3's construction rules, gate
 and probes, plus "no habit intermediate"; every option list is rebuilt by `options.build_mc`
 with the habit numbers among the forbidden values. Gate yield (Qwen3.6-27B, 356 candidates):
@@ -58,17 +58,20 @@ two-step chains: 115 two-step and 5 three-step chains, 125 scored values (bank v
 
 ## 4. What moves
 
-- Stamp `chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4`; ledger entry in
+- Stamp `chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4`; ledger entry in
   `tests/golden/manifest_0101_declared.json`.
+- Ids were renamed after judging; no call was re-asked and no readout was re-read. The stamp's
+  check tag, the bank file and three header keys of the bank took plain names; the floors were
+  re-frozen from relabelled copies of the stored results, with every verdict unchanged.
 - A new 120-row read plan (98 rows are bank v3's); `text_inversion.STALE_NO_ITEM_PENDING_AUDIT`
-  names bank v4's fingerprint (the entry still holds no question; not re-gated).
+  names the habit-free bank's fingerprint (the entry still holds no question; not re-gated).
 - The three floors re-measured; the fast subset re-cut (the family is core).
 - The adapted sets keep their lists; their results take the new stamp without a bank tag. A
   new adapted build draws no habit number.
 
 ## 5. Measured (Qwen3.6-27B; passes of 120)
 
-| method | bank v3, five checks (stored) | bank v3, quote check only, re-asked | bank v4, final | cross control, bank v4 |
+| method | bank v3, five checks (stored) | bank v3, quote check only, re-asked | the habit-free bank, final | cross control, the habit-free bank |
 |---|---|---|---|---|
 | O-lens | 6 | 23 | 24 | 5 |
 | O-lens before RL | 7 | 20 | 18 | 7 |
@@ -78,7 +81,7 @@ two-step chains: 115 two-step and 5 three-step chains, 125 scored values (bank v
 | model reply | 0 | 0 | 0 | 0 |
 
 The bank-v3 columns are the stored digests (re-asked with the old prompt and 12 and 42 out of
-the wrong options); the bank-v4 columns are new reads of all 120 chains, the shortened prompt
+the wrong options); the habit-free-bank columns are new reads of all 120 chains, the shortened prompt
 and the rebuilt lists. The judge repeats its pick on 107 of 127 O-lens slots when asked twice,
 so differences of two or three chains are inside the judge's own noise.
 
@@ -86,12 +89,12 @@ The cross control did not fall with the habit numbers gone (O-lens 8 -> 5 of 120
 1 -> 7, NLA 4 -> 4): the prose lenses state many different numbers as answers ("The answer is
 **26**", "**Answer:** 11", "18 + 10 = 28"), not only the ones on the list.
 
-Floors on bank v4: lucky guessing blind 0.142, described 0.175, uniform 0.120 (analytic 0.120;
+Floors on the habit-free bank: lucky guessing blind 0.142, described 0.175, uniform 0.120 (analytic 0.120;
 the described guesser is half a point over the chance + 0.05 bar); prompt-only 0.992; logit
 lens at the last layer 0.000.
 
 ## 6. Open
 
 - The described guesser's 0.175 against a bar of 0.170.
-- The anti-text-inversion entry is still bank v2's (0 questions); bank v4 is not gated.
+- The anti-text-inversion entry is still bank v2's (0 questions); the habit-free bank is not gated.
 - No chain with two intermediates passes for any method, and only 5 are left.

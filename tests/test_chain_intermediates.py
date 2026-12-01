@@ -491,8 +491,9 @@ def test_perm_null_excludes_own_values():
 def test_bank_v2():
     import hashlib
 
-    # bank v2 is frozen; the registered bank is v4 since plan 0138 (tests/test_chain_bank_v4.py)
-    assert registry.bank_path("chain_intermediates").name == "items_v4.json"
+    # bank v2 is frozen; the registered bank is the habit-free one since plan 0138
+    # (tests/test_chain_habit_free_bank.py)
+    assert registry.bank_path("chain_intermediates").name == "items_habit_free.json"
     header, items = load_bank(BANK_V2)
     assert header["version"] == 2 and header["supersedes"] == "items.json"
     assert len(items) == 120
@@ -501,7 +502,7 @@ def test_bank_v2():
     for it in items:
         assert all(10 <= v <= 99 for v in it["intermediates"]), it["id"]
         assert len(it["mc"]) == len(it["intermediates"])
-        for slot in it["mc"]:  # lists frozen before the habit-number rule (bank v4)
+        for slot in it["mc"]:  # lists frozen before the habit-number rule (the habit-free bank)
             assert not mcopt.check_slot(it, slot, habits=False), it["id"]
             assert slot["gold"] not in {it["start"], it["answer"], *it["literals"]}
         assert all(v not in it["literals"] for v in it["intermediates"])  # the leak rule

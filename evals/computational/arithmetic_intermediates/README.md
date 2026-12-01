@@ -16,7 +16,7 @@ The prompt is the bare user turn above (no system prompt, no examples) through t
 with thinking off, so the render ends
 `<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n` (34 to 42 tokens).
 
-## The questions (bank v3, `items_v3.json`)
+## The questions (the gated bank, `items_gated.json`)
 
 480 questions in 11 variants; each variant is one expression shape.
 
@@ -43,14 +43,14 @@ with thinking off, so the render ends
 - The frozen cell is the variant's one pre-registered (layer, position) read by
   `opts=cells=frozen,aggregate=native`; position is the offset from the end of the render (-7 is
   the assistant turn's `<|im_start|>`, -8 the line break before it).
-- Bank v2 (`items_v2.json`) is frozen and unchanged. v3 keeps 341 of its questions and adds 139
+- Bank v2 (`items_v2.json`) is frozen and unchanged. The gated bank keeps 341 of its questions and adds 139
   new ones. Of the 139 v2 questions that left, 33 had a habit number as an intermediate, 30 fail
   the model gate (below), and 76 belong to two variants that are dropped: `fracsmall`
   (`(a / b) + (c / b)` with single-digit numerators: its intermediates are mostly habit numbers
   and its answers are 2 or 3) and `subsubx` (`a - (b - c)`, scored on `b - c`: the lenses named
   `a - b` more often, so the model can go `a - b + c` and never form it). Every new question is
   drawn from its variant's own operand ranges and passes the same gate
-  (`scripts/build_arith_v3.py`). The 76 dropped slots went to eight variants: `addmul`, `muladd`,
+  (`scripts/build_arith_gated.py`). The 76 dropped slots went to eight variants: `addmul`, `muladd`,
   `sign`, `signpair` 10 each, `fraccomp`, `fracint`, `mulmid`, `subsub` 9 each; `absval`,
   `floordiv` and `fracadd` keep their size. The header's `v2_questions` lists every id that left
   and every id added.
@@ -136,7 +136,7 @@ wsbench judge family=arithmetic_intermediates readouts=<file>.jsonl out=outputs/
 wsbench judge family=arithmetic_intermediates readouts=examples/readouts/arithmetic_intermediates.jsonl out=outputs/toy/arith dry_run=True
 ```
 
-`prompt_version`: `arith-results-2026-11-28+no-habit+bank-v3`; summary mode appends the
+`prompt_version`: `arith-results-2026-11-28+no-habit+gated-bank`; summary mode appends the
 note-taker's stamp (`digest.prompt_version`). The judge calls are keyed
 `arith-results-2026-11-28`. Row fields: `listed` (each number with its quote and `quote_found`),
 `kept`, `picks` (the five that are read), `hit`, `top1_hit`, `top3_hit`, `either_hit`,
@@ -150,8 +150,8 @@ the model was silently evaluating a short arithmetic expression (a few operation
 
 ## Results
 
-Qwen3.6-27B, full read (11 layers, every position), bank v3, n = 480, stamp
-`arith-results-2026-11-28+no-habit+bank-v3`; pass rate in % with bootstrap 95% intervals.
+Qwen3.6-27B, full read (11 layers, every position), the gated bank, n = 480, stamp
+`arith-results-2026-11-28+no-habit+gated-bank`; pass rate in % with bootstrap 95% intervals.
 
 | method | top-5 (headline) | top-1 | top-3 | luck floor (top-5) |
 |---|---|---|---|---|
@@ -168,7 +168,7 @@ of 63, fraccomp 14 / 12 / 13 / 6 / 9 of 53, fracint 2 / 1 / 2 / 1 / 6 of 41, mul
 0 / 0 of 45, mulmid 3 / 2 / 0 / 2 / 4 of 42, sign 15 / 14 / 8 / 0 / 1 of 35, signpair 6 / 3 / 4 /
 0 / 0 of 33, subsub 41 / 38 / 32 / 26 / 31 of 69. Floors: the prompt-only reader 0.994 (it sees
 the expression: not a bar), the logit lens at layer 63 0.000 (`evals/baselines/`). Numbers under
-the earlier judge and bank are in `plans/0139-arithmetic-one-judge-bank-v3.md`; they are not
+the earlier judge and bank are in `plans/0139-arithmetic-one-judge-gated-bank.md`; they are not
 comparable with these.
 
 ## Known limits

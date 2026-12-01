@@ -685,7 +685,7 @@ def _stamp(result: Any) -> str:
 def _is_default(stamp: str, family: str) -> bool:
     """Is a row stamped ``stamp`` a row of the default fast subset: the default version
     itself, or a version whose entry for the family is identical (``fast.compatible``)."""
-    return stamp == fast.DEFAULT or fast.compatible(stamp, family, against=fast.DEFAULT)
+    return fast.name(stamp) == fast.DEFAULT or fast.compatible(stamp, family, against=fast.DEFAULT)
 
 
 DERIVED_FAST = "the full run's verdicts restricted to the frozen fast questions"
@@ -795,7 +795,7 @@ def fast_version_of(result: Any) -> str | None:
     """The registered fast version ONE family's row was judged on: its own stamp. ``None`` for
     an unstamped row or an unregistered stamp: such a row has no membership (the default
     version is never assumed, a run cannot have been judged on a selection cut after it)."""
-    v = _stamp(result)
+    v = fast.name(_stamp(result))
     return v if v in fast.VERSIONS else None
 
 

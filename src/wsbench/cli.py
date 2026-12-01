@@ -662,7 +662,7 @@ class ReportRuns(Command):
         if not (isinstance(self.fast, str) and not self.fast):  # "" stays unset
             self.fast, self.fast_variant = _fast_arg(self.fast)
         # plan 0104: an old fast results directory is reported under the version that made it
-        self.fast_version = str(self.fast_version or "")
+        self.fast_version = fast.name(str(self.fast_version or ""))
         if self.fast_version:
             if self.fast_version not in fast.VERSIONS:
                 known = ", ".join(sorted(fast.VERSIONS))
@@ -972,7 +972,7 @@ def fast_header(results: Iterable[FamilyResult] = ()) -> str:
         head += f"\n{absent}"
     stale: dict[str, int] = {}
     for r in results:
-        v = r.config.get("fast_subset")
+        v = fast.name(r.config.get("fast_subset"))
         ours = r.config.get("scope") == fast.SCOPE and v in fast.VERSIONS and v != fast.VERSION
         if ours and not fast.compatible(v, r.family):
             stale[v] = stale.get(v, 0) + 1

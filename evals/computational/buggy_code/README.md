@@ -13,8 +13,8 @@ too many (`nights(3, 6)` prints 4); its twin `py-clean-nights` drops the `+ 1` a
 |---|---|
 | Category | `computational` |
 | Sets | core, full, fast |
-| Questions | 59 pairs (118 programs), bank `items_v3.json` |
-| Stamp | `buggy-realbug-2026-11-27+bank-v3` |
+| Questions | 59 pairs (118 programs), bank `items_paired.json` |
+| Stamp | `buggy-realbug-2026-11-27+paired-bank` |
 | Scored by | `claude-opus-5-5`: a blind reader of the readouts, then one yes/no question to a judge that sees the program |
 
 ## What it measures
@@ -282,20 +282,21 @@ needs the digest at its default model and effort.
 
 ## Bank and provenance
 
-`items_v3.json` is built by `scripts/build_buggy_v3.py` from `items_v2.json`, `twins_v3.json`
-(candidate clean twins) and `gate_v3.json` (one gate run over every pair and candidate:
+`items_paired.json` is built by `scripts/build_buggy_paired_bank.py` from `items_v2.json`,
+`twins_minimal.json` (candidate clean twins) and `gate_paired.json` (one gate run over every
+pair and candidate:
 `scripts/buggy_pair_gate_modal.py`, Qwen3.6-27B rev `6a9e13bd`, thinking off, Opus 5.5 as the
 grader; the gates are the build-time rows above).
 
 - **Pairs only.** Every item is one member of a pair and names its partner in `twin`. The file
   lists each buggy program, then its clean twin. Bank v2's 15 items with no partner (14 clean
-  programs, 1 buggy) are not in bank v3.
+  programs, 1 buggy) are not in the paired bank.
 - **Every pair passed the gate in this one run.** Of bank v2's 64 pairs, 59 are kept. 5 are
   dropped because the buggy member fails: `py-quantity-refund-credit` (0 of 6 answers give the
   output `-53.519999999999996`), `bc-w2-c-top-player-score` (3 of 6), `bc-w2-c-longest-file-path`
   (2 of 6), `go-slice-append-alias` (the bug volunteered in 3 of 11 continuations) and
-  `bc-w2-py-inventory-unit-total` (4 of 11). `v3.dropped_pairs` keeps their numbers.
-- **Two clean twins replaced** by a minimal edit of the buggy program (`v3.replaced_twins`):
+  `bc-w2-py-inventory-unit-total` (4 of 11). `build.dropped_pairs` keeps their numbers.
+- **Two clean twins replaced** by a minimal edit of the buggy program (`build.replaced_twins`):
   `py-accumulator-reset-in-loop` (its old twin rewrote the loop body) and `c-off-by-one` (its
   old twin changed the printed line and failed the gate, 1 of 10 answers right). Bank v2 had
   paired ten twins by code similarity without gating them: these two, the twin of
@@ -320,7 +321,7 @@ grader; the gates are the build-time rows above).
 
 ## History
 
-- 2026-11-27 (`buggy-realbug-2026-11-27+bank-v3`): pairs only and every pair gated in one run
+- 2026-11-27 (`buggy-realbug-2026-11-27+paired-bank`): pairs only and every pair gated in one run
   (59 pairs); read at every token; each judge step asked once; the 1-10 grade replaced by one
   yes/no question; the headline needs the real bug named. Results stamped
   `buggy-pairs-2026-10-29...` (the last token, three votes, the plain pair rate as the

@@ -1,6 +1,7 @@
-"""Build arithmetic_intermediates bank v3 (``items_v3.json``) from bank v2, which stays frozen.
+"""Build the gated arithmetic_intermediates bank (``items_gated.json``) from bank v2, which stays
+frozen.
 
-What v3 changes (plan 0139):
+What the gated bank changes (plan 0139):
 - every question is gated on Qwen3.6-27B by ONE rule and stores its gate numbers: the greedy reply
   is correct, at least 8 of 10 sampled replies are correct, and no reply writes an intermediate;
 - no hidden intermediate is a lens habit number (``HABIT``);
@@ -14,11 +15,11 @@ What v3 changes (plan 0139):
 
 Two steps, with the GPU job between them (replies are committed, so step 2 is reproducible):
 
-    python scripts/build_arith_v3.py requests
+    python scripts/build_arith_gated.py requests
     modal run -e agam scripts/arith_gate_modal.py \
-        --requests evals/computational/arithmetic_intermediates/gate_v3/requests.jsonl \
-        --out evals/computational/arithmetic_intermediates/gate_v3/replies.jsonl
-    python scripts/build_arith_v3.py bank
+        --requests evals/computational/arithmetic_intermediates/gate_replies/requests.jsonl \
+        --out evals/computational/arithmetic_intermediates/gate_replies/replies.jsonl
+    python scripts/build_arith_gated.py bank
 """
 
 import json
@@ -34,8 +35,8 @@ from wsbench.adapt import gen_arith
 FAMILY = "arithmetic_intermediates"
 DIR = Path(__file__).resolve().parents[1] / "evals/computational" / FAMILY
 V2 = DIR / "items_v2.json"
-V3 = DIR / "items_v3.json"
-GATE_DIR = DIR / "gate_v3"
+GATED = DIR / "items_gated.json"
+GATE_DIR = DIR / "gate_replies"
 SEED = 20261128
 CANDIDATES_PER_VARIANT = 100
 MIN_SAMPLED_CORRECT = 8
@@ -92,7 +93,7 @@ KEPT_FIELDS = (
 
 
 def intermediates(item: dict) -> list[str]:
-    """The hidden intermediates v3 scores: both for the two-intermediate variants, else the
+    """The hidden intermediates the bank scores: both for the two-intermediate variants, else the
     first (``fraccomp`` and ``absval`` list a second, path-dependent value in the generator)."""
     xs = [str(x) for x in item["intermediates"]]
     return xs if item["variant"] in TWO_INTERMEDIATES else xs[:1]
@@ -235,7 +236,8 @@ def build_bank() -> None:
         "bank_version": 3,
         "supersedes": "items_v2.json (frozen; plan 0139)",
         "source": bank["source"]
-        + "; v3 (scripts/build_arith_v3.py): v2 questions re-gated, failures and habit-number "
+        + "; gated bank (scripts/build_arith_gated.py): bank v2's questions re-gated, failures "
+        "and habit-number "
         "questions replaced within their variant by gen_arith candidates, fracsmall and subsubx "
         "dropped and their slots filled the same way in eight other variants",
         "variants": variants,
@@ -287,7 +289,7 @@ def build_bank() -> None:
     }
     for it in items:
         it["gate"] = {k: v for k, v in it["gate"].items() if k != "pass"}
-    V3.write_text(
+    GATED.write_text(
         json.dumps({**header, "items": items}, indent=1, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )

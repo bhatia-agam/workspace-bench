@@ -710,9 +710,12 @@ def bank_rel(family: str) -> str:
     return path.relative_to(REPO_ROOT).as_posix()
 
 
-# The number of a bank whose file is a bare list named for what it is: no header and no item
-# field carries one. Keyed by the bank's file name; consulted before anything else.
-BANK_NUMBERS: dict[str, int] = {}
+# The number of a bank named for what it is whose file carries none in a header ``version`` or
+# in its items. Keyed by the bank's file name; consulted before anything else.
+BANK_NUMBERS: dict[str, int] = {
+    "items_gated.json": 3,  # arithmetic_intermediates (was items_v3.json)
+    "items_paired.json": 3,  # buggy_code (was items_v3.json)
+}
 
 
 def _whole(value: object) -> int | None:

@@ -5,7 +5,7 @@ from wsbench.llm import schema_block
 
 CALL_VERSION = "arith-results-2026-11-28"  # keys every judge call
 RULE_VERSION = "+no-habit"  # code also removes the bank's habit numbers from the judge's list
-BANK_VERSION = "+bank-v3"
+BANK_VERSION = "+gated-bank"
 PROMPT_VERSION = CALL_VERSION + RULE_VERSION + BANK_VERSION  # the result stamp
 MAX_LISTED = 10  # the prompt caps the list at ten; the schema cannot (no maxItems)
 TOP_K = 5  # the headline reads the first five numbers left after the question's own are removed

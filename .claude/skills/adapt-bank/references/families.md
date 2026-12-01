@@ -14,12 +14,12 @@ change edits this table in the same PR.
 | family | registered bank |
 |---|---|
 | agentic_misalignment | `evals/safety/agentic_misalignment/items_consistent_pairs.json` |
-| arithmetic_intermediates | `evals/computational/arithmetic_intermediates/items_v3.json` |
+| arithmetic_intermediates | `evals/computational/arithmetic_intermediates/items_gated.json` |
 | association | `evals/association/association/items_v5.json` |
 | basic_readout_st | `evals/basic/basic_readout_st/items_v8.json` |
 | basic_readout | `evals/basic/basic_readout/items_v7.json` |
-| buggy_code | `evals/computational/buggy_code/items_v3.json` |
-| chain_intermediates | `evals/computational/chain_intermediates/items_v4.json` |
+| buggy_code | `evals/computational/buggy_code/items_paired.json` |
+| chain_intermediates | `evals/computational/chain_intermediates/items_habit_free.json` |
 | conjunctive_association | `evals/association/conjunctive_association/items_v6.json` |
 | directed_modulation | `evals/basic/directed_modulation/items_v2.json` |
 | hinted_cutoff | `evals/model_specific/hinted_cutoff/items_v2.json` |

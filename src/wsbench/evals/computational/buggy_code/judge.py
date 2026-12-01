@@ -52,8 +52,11 @@ WHERE = ("before", "at", "after")  # the quoted readout's position against the b
 
 
 def instrument(header: dict[str, Any]) -> str:
-    """The result stamp of a bank: ``JUDGE_PROMPT_VERSION`` plus ``+bank-v<N>`` for bank v<N>
-    >= 2 (a bank whose header carries no version, as the adapted banks: no suffix)."""
+    """The result stamp of a bank: ``JUDGE_PROMPT_VERSION`` plus the bank's tag: ``+<bank>-bank``
+    for a header that names its ``bank``, ``+bank-v<N>`` for an older header with ``version``
+    N >= 2, nothing otherwise (the adapted banks)."""
+    if header.get("bank"):
+        return f"{JUDGE_PROMPT_VERSION}+{header['bank']}-bank"
     version = int(header.get("version", 1))
     return JUDGE_PROMPT_VERSION + (f"+bank-v{version}" if version >= 2 else "")
 

@@ -22,7 +22,8 @@ Opus is called without a key (workload identity federation, secret ``anthropic-w
     PYTHONPATH=src modal run -e <env> scripts/buggy_pair_gate_modal.py --out <dir>
 
 Writes ``<dir>/gate.json`` (one row per program: numbers and verdict) and ``<dir>/raw.json``
-(every generation and grade). ``scripts/build_buggy_v3.py`` builds the bank from ``gate.json``.
+(every generation and grade). ``scripts/build_buggy_paired_bank.py`` builds the bank from
+``gate.json``.
 """
 
 import json
@@ -280,7 +281,11 @@ def job(text: str, chat: bool, n: int, temp: float, max_new: int, seed: int) -> 
 
 
 @app.local_entrypoint()
-def main(out: str, bank: str = str(DIR / "items_v2.json"), twins: str = str(DIR / "twins_v3.json")):
+def main(
+    out: str,
+    bank: str = str(DIR / "items_v2.json"),
+    twins: str = str(DIR / "twins_minimal.json"),
+):
     items = json.loads(Path(bank).read_text())["items"]
     by_name = {it["name"]: it for it in items}
     progs = [it for it in items if it.get("twin") in by_name]

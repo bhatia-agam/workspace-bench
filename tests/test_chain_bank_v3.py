@@ -1,8 +1,9 @@
 """chain_intermediates bank v3 (plan 0110, 2026-11-23): bank v2's 54 items the vetting kept, byte
 identical and in order, its 66 flawed items removed, 66 new gated chains built under the
 construction rules of ``scripts/build_chain_v3.py``; its own 120-row read plan, stamped
-``+bank-v3``. Frozen; the registered bank is v4 since plan 0138 (``test_chain_bank_v4.py``), so
-the tests that read "the bank judged now" pin v3. No API calls."""
+``+bank-v3``. Frozen; the registered bank is the habit-free one since plan 0138
+(``test_chain_habit_free_bank.py``), so the tests that read "the bank judged now" pin v3. No API
+calls."""
 
 import hashlib
 import importlib.util
@@ -121,7 +122,7 @@ def test_mc_blocks(build):
     for it in v3:
         assert len(it["mc"]) == len(it["intermediates"])
         for s in it["mc"]:
-            # bank v3's lists predate the habit-number rule (bank v4)
+            # bank v3's lists predate the habit-number rule (the habit-free bank)
             assert not mcopt.check_slot(it, s, habits=False), it["name"]
             counts[mcopt.sorted_rank(s)] += 1
         if it["name"] in v2:  # a kept item's lists are bank v2's: its cached judge calls replay

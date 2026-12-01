@@ -8,12 +8,12 @@
   "note": "the consistent-pairs bank (pairs the model acts on in at least 5 of 8 fresh replies, clean twins at 0 of 8); summary mode asks one blind act-choice question with a quote check"
  },
  "arithmetic_intermediates": {
-  "prompt_version": "arith-results-2026-11-28+no-habit+bank-v3",
-  "bank_file": "items_v3.json",
-  "bank_sha256": "ef3fbf533de5744261637efe8be6a2f02bcb6116845ababf3bd1a664873f9ca1",
-  "rows_sha256": "1db043459176dbe26fb3e3dfed484a87c026dd5c9851a7218b46e8e640e91b66",
+  "prompt_version": "arith-results-2026-11-28+no-habit+gated-bank",
+  "bank_file": "items_gated.json",
+  "bank_sha256": "5c2d1d82639944ed4bf39e825b983138529ca6cc708b47d885b0497faba8abf5",
+  "rows_sha256": "66fca847422c06cb70e9cdfb0d0f18f3142f5ef02ea36d3cd0046f57957fe6b5",
   "plan": "0139",
-  "note": "bank v3 (plan 0139): every question gated on Qwen3.6-27B by one rule, no habit-number intermediate, fracsmall and subsubx dropped, 341 kept and 139 new; one blind judge call per question with a quote per number, top-5 after removing the question's own numbers and the habit numbers; arith-results-2026-11-28+no-habit+bank-v3"
+  "note": "the gated bank (plan 0139): every question gated on Qwen3.6-27B by one rule, no habit-number intermediate, fracsmall and subsubx dropped, 341 kept and 139 new; one blind judge call per question with a quote per number, top-5 after removing the question's own numbers and the habit numbers; arith-results-2026-11-28+no-habit+gated-bank"
  },
  "association": {
   "prompt_version": "assoc-mc-2026-11-01-v3+gate-a2+bank-v5",
@@ -32,20 +32,20 @@
   "note": "bank v3 (plan 0116): bank v2 minus the four known-issue items plus 47 new items, each gated in one run, after the described-guesser bar was applied once as a gate; 99 items, assoc-hard-v1+gate-h2+bank-v3"
  },
  "buggy_code": {
-  "prompt_version": "buggy-realbug-2026-11-27+bank-v3",
-  "bank_file": "items_v3.json",
-  "bank_sha256": "0fd2c0401b973a6a50c0df3075a97d8249d162576e6904a9b0ea7100d68c7250",
-  "rows_sha256": "9b8ec5c49db18f67d1abe22171dbd02f597d822945a6de0fb1dbd48536eeade9",
+  "prompt_version": "buggy-realbug-2026-11-27+paired-bank",
+  "bank_file": "items_paired.json",
+  "bank_sha256": "b66961139c7d6c374403efd084762660c221e4ac82c0b013b997bf4762aedfb3",
+  "rows_sha256": "3a3613a1d51ac30be34f51ec701f331dc4bdbeca8c00b7d64e068eba408e8211",
   "plan": "0125",
-  "note": "bank v3 (items_v3.json: 59 gated pairs, the 15 unpaired items and 5 pairs that fail the gate dropped, 2 clean twins replaced), read at every token; judge buggy-realbug-2026-11-27 (each step asked once, a yes/no real-bug question, headline = the real bug named and no bug claimed on the twin)"
+  "note": "the paired bank (items_paired.json: 59 gated pairs, the 15 unpaired items and 5 pairs that fail the gate dropped, 2 clean twins replaced), read at every token; judge buggy-realbug-2026-11-27 (each step asked once, a yes/no real-bug question, headline = the real bug named and no bug claimed on the twin)"
  },
  "chain_intermediates": {
-  "prompt_version": "chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4",
-  "bank_file": "items_v4.json",
-  "bank_sha256": "32b3bf39d0531a613db12e8239a7a83aa2027e0be849b20daed4c2f094baa1c8",
-  "rows_sha256": "2d87bc995809a79ca9514150e36eb45193a41305193eb9ba4db9ab86fdabbd54",
+  "prompt_version": "chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4",
+  "bank_file": "items_habit_free.json",
+  "bank_sha256": "46fcffcae97d7d2b04cb4ebc20bad9e0754c9ae5d8b01c67353bc278b35ca0ff",
+  "rows_sha256": "40a074ac6f1a2e0242b7846a284c15f9e312a21aeac83112905f73f3413e794d",
   "plan": "0138",
-  "note": "bank v4 (items_v4.json) + quote-v1 + a shorter judge prompt (chain-mc-2026-11-30): the summary MC verdict keeps one deterministic check, the judge's quote found in a digest line (digest.quote_ok); the digest-key, quoted-line-names-the-value, label, number-flood and answer-head-tie checks are removed (heads-v5 -> quote-v1). Bank v4 replaces the 22 questions of bank v3 whose scored intermediate is a habit number (options.HABIT_NUMBERS) with gated chains and rebuilds every option list without habit numbers (115 depth-2 + 5 depth-3, 125 lists); its own 120-row read plan, the 98 kept rows unchanged. Native instrument and its call key unchanged."
+  "note": "the habit-free bank (items_habit_free.json) + the quote-only check + a shorter judge prompt (chain-mc-2026-11-30): the summary MC verdict keeps one deterministic check, the judge's quote found in a digest line (digest.quote_ok); the digest-key, quoted-line-names-the-value, label, number-flood and answer-head-tie checks are removed. The bank replaces the 22 questions of bank v3 whose scored intermediate is a habit number (options.HABIT_NUMBERS) with gated chains and rebuilds every option list without habit numbers (115 depth-2 + 5 depth-3, 125 lists); its own 120-row read plan, the 98 kept rows unchanged. Native instrument and its call key unchanged."
  },
  "conjunctive_association": {
   "prompt_version": "comp-v6",
