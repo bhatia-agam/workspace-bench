@@ -3263,7 +3263,7 @@
     44
    ],
    "limit": 0,
-   "prompt_version": "mmh-2026-11-06+quote-v1+five-v1+bank-v2+digest-v5-task-extractive+sj-v10",
+   "prompt_version": "mmh-2026-11-06+quote-check+five-options+bank-v2+digest-v5-task-extractive+sj-v10",
    "reader": "",
    "reads": "full",
    "reads_checked": "no_sidecar",
