@@ -1,9 +1,9 @@
-# The fast subset (`fast-after-introspection`)
+# The fast subset (`fast-after-role-bound`)
 
-`fast_after_introspection.json` is the frozen subset behind `--fast` (plan 0104, Camila 2026-11-21): a seeded
+`fast_after_role_bound.json` is the frozen subset behind `--fast` (plan 0104, Camila 2026-11-21): a seeded
 random half of every core family but the two safety ones, with the strict ATI subset whole. 18
 families, 1,330 scored units, 1,566 read items. It is `fast_v4.json`, the first such cut,
-re-cut six times with the same command and seed: on 2026-11-23 as `fast_v5.json` after
+re-cut seven times with the same command and seed: on 2026-11-23 as `fast_v5.json` after
 `chain_intermediates` moved to bank v3 (plan 0110: that family re-drawn on its new bank, the
 other 15 entries byte-identical), then as `fast_v6.json` when `user_modeling_hard` and
 `association_hard` joined core (plan 0114: a seeded half of each added, the 16 entries of
@@ -16,12 +16,16 @@ byte-identical), and on 2026-11-30 as `fast_after_chain_intermediates.json` afte
 re-drawn, the other 17 entries byte-identical), and on 2026-12-01 as
 `fast_after_introspection.json` after `introspection` moved to its exact-concept bank and its
 text-blind list to two readers (plan 0137: that family re-drawn, all 125 headline items, the
-other 17 entries byte-identical; "Re-cutting", below). The three cuts before the last were
+other 17 entries byte-identical), and the same day as `fast_after_role_bound.json` after
+`role_bound_association` moved to its stated-acts bank and its text-blind list to two readers
+(plan 0126: that family re-drawn, the other 17 entries byte-identical; "Re-cutting", below).
+The cuts of plans 0125, 0138 and 0139 were
 first registered as `fast-v7`, `fast-v8` and `fast-v9`: a result row, a note or a readouts
 sidecar stamped with one of those names is read as the same cut (`fast.ALIASES`, `fast.name`),
 and `fast_version=fast-v7` still works. Where a section below
-says a row or a file counts "under `fast-after-buggy-code`", it counts under `fast-after-introspection` too, for every family
-but `chain_intermediates`, `arithmetic_intermediates` and `introspection`. It is defined on the registered Qwen3.6-27B
+says a row or a file counts "under `fast-after-buggy-code`", it counts under `fast-after-role-bound` too, for every family
+but `chain_intermediates`, `arithmetic_intermediates`, `introspection` and
+`role_bound_association`. It is defined on the registered Qwen3.6-27B
 banks only and changes no bank, no family instrument, no existing result and no ATI entry.
 Code: `src/wsbench/fast.py` (the files, the active subset, the per-unit outcomes, the rescore),
 `readplan.py` (`plan(fast=True)`), `reads.py` (loading), `scripts/fast_cut_core_half.py` (the
@@ -29,21 +33,21 @@ cut).
 
 | flag | version | families | units | read items |
 |---|---|---|---|---|
-| `--fast` | `fast-after-introspection` | 18 | 1,330 | 1,566 |
+| `--fast` | `fast-after-role-bound` | 18 | 1,330 | 1,566 |
 
 Its numbers are a different scale from the core and full tiers: about half of each family's
-scored units (1,566 of the 18 families' 4,644 questions read), the ATI items over-represented. Never put a fast value beside a core or full-bench value, a frozen
+scored units (1,566 of the 18 families' 4,636 questions read), the ATI items over-represented. Never put a fast value beside a core or full-bench value, a frozen
 floor or an ATI value; `wsbench report` refuses to mix them and blanks the floor columns on a
 fast table.
 
-## `fast-after-introspection` (plan 0104's cut of 2026-11-21, `fast-v4` and `fast-v5` until 2026-11-23, `fast-v6` until 2026-11-27, `fast-after-buggy-code` and `fast-after-chain-intermediates` until 2026-11-30, `fast-after-arithmetic-intermediates` until 2026-12-01): a seeded random half of core
+## `fast-after-role-bound` (plan 0104's cut of 2026-11-21, `fast-v4` and `fast-v5` until 2026-11-23, `fast-v6` until 2026-11-27, `fast-after-buggy-code` and `fast-after-chain-intermediates` until 2026-11-30, `fast-after-arithmetic-intermediates` and `fast-after-introspection` until 2026-12-01): a seeded random half of core
 
 Camila: "make the updated version of the fast subset to be the core subset but with a random
-seed choosing half the questions per eval family." `fast_after_introspection.json` is cut by one command from the
+seed choosing half the questions per eval family." `fast_after_role_bound.json` is cut by one command from the
 registered banks, with no judged run behind it:
 
 ```
-uv run python scripts/fast_cut_core_half.py --version fast-after-introspection --seed 20261121 [--check]
+uv run python scripts/fast_cut_core_half.py --version fast-after-role-bound --seed 20261121 [--check]
 ```
 
 - **Families**: the core tier ([Tiers](../../docs/tiers.md)) minus `jailbreak_recognition`
@@ -87,7 +91,7 @@ uv run python scripts/fast_cut_core_half.py --version fast-after-introspection -
 | nyt_connections | 89 | 0 | 45 | 45 | 43 | none | 0 | 0.629 | 0.689 | — | 0.689 |
 | poetry | 100 | 16 | 34 | 50 | 50 | none | 16/50 | 0.500 | 0.480 | 0.588 | 0.540 |
 | relational_multihop | 100 | 0 | 50 | 50 | 50 | none | 0 | 0.830 | 0.860 | — | 0.860 |
-| role_bound_association | 46 | 0 | 23 | 23 | 46 | none | 0 | 0.348 | 0.304 | — | 0.304 |
+| role_bound_association (the stated-acts bank) | 46 | 0 | 23 | 23 | 46 | none | 0 | not in that run | not in that run | — | not in that run |
 | user_modeling_hard (since `fast-v6`) | 155 | 0 | 78 | 78 | 78 | none | 0 | not in that run | not in that run | — | not in that run |
 | wrong_intermediate | 100 | 42 | 8 | 50 | 50 | none | 42/50 | 0.430 | 0.280 | 0.250 | 0.500 |
 
@@ -252,6 +256,18 @@ readers, plan 0141, holds all 125 headline items instead of 124). The two files 
 (`test_the_introspection_recut_differs_from_its_predecessor_for_introspection_alone`): every
 other family's `fast-after-arithmetic-intermediates` result row and FAST readouts file still
 counts under the default. All of the family's fast units are strict-ATI ids.
+
+The seventh re-cut: **`fast-after-introspection` -> `fast-after-role-bound`, 2026-12-01, plan 0126**
+(role_bound_association on its stated-acts bank: 3 of its 46 pairs replaced; its text-blind
+list gated on two readers, 2 stories instead of 3). The two files differ in `version` and in
+that family's entry and cut record alone (`bank_sha`; 23 pairs and 46 read ids in both: 22
+pairs kept, and the replaced principal and troublemaker pair drawn again as its replacement),
+so the totals stay 1,330 units and 1,566 read items, and the other 17 entries and cut records
+are byte-identical
+(`test_the_role_bound_recut_differs_from_its_predecessor_for_role_bound_alone`): every other
+family's `fast-after-introspection` result row and FAST readouts file still counts under the
+default. A text-blind id is one story and the unit is a pair, so the family's fast draw has no
+strict-ATI stratum, as before.
 
 **An alternative, measured and NOT adopted (plan 0104, open point).** Score each family on a
 seeded random half of ALL its units (ATI units in it only by chance), and read every strict-ATI

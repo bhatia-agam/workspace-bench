@@ -101,7 +101,7 @@ score):
 |---|---|
 | nothing, or `--core` | The 20 core evals, the set a method is reported on. |
 | `--full` | Every eval: 33. |
-| `--fast` (the same as `fast=True`) | The fast subset, for quick iteration: 18 core evals (every core eval but the two safety ones), 1,566 of their 4,644 questions read. Each eval that has a strict ATI subset contributes all of it (the questions no text-only reader solved) plus a random draw that brings it up to half of the units it scores; where the ATI subset is already more than half, all of it and nothing else. A scored unit can span several questions (a pair, an injected concept with its controls), so the questions read are not half of each eval's count. Not a random sample, then: a fast score leans toward the ATI questions ([docs/fast_subset.md](docs/fast_subset.md)). Also on `judge` and `report`. |
+| `--fast` (the same as `fast=True`) | The fast subset, for quick iteration: 18 core evals (every core eval but the two safety ones), 1,566 of their 4,636 questions read. Each eval that has a strict ATI subset contributes all of it (the questions no text-only reader solved) plus a random draw that brings it up to half of the units it scores; where the ATI subset is already more than half, all of it and nothing else. A scored unit can span several questions (a pair, an injected concept with its controls), so the questions read are not half of each eval's count. Not a random sample, then: a fast score leans toward the ATI questions ([docs/fast_subset.md](docs/fast_subset.md)). Also on `judge` and `report`. |
 | `group=<category>` | The evals of one category from [the table below](#the-evals), for example `group=safety`. `group=association` also takes `role_bound_association`; `--show` prints what a group resolves to. |
 | `families=a,b` | The evals you name. |
 | `items=id1,id2` | Only these questions (on `judge` and `run`). |
@@ -359,9 +359,9 @@ Four rows describe an earlier state of the bench and were not measured again:
   judged its score took 9 more minutes.
 - **The core row** is the share of the 17 evals that were core when the full run was measured.
   `conjunctive_association` (100 questions), `user_modeling_hard` (155) and `association_hard`
-  (99) are core as well now, 20 evals and 4,900 questions in all; their cells are in the row
+  (99) are core as well now, 20 evals and 4,892 questions in all; their cells are in the row
   for every eval but not in the core row.
-- **The row for every eval** was measured when the bench had 30 evals. It has 33 now, 6,360
+- **The row for every eval** was measured when the bench had 30 evals. It has 33 now, 6,352
   questions and 3,395,564 cells, and that set has not been timed.
 
 ## More documentation

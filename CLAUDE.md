@@ -1319,6 +1319,14 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   (`LATEST_SHA256`, `LATEST_FAST_PLAN_SHA`, `RECUT_INTRO`); a later re-cut changes that block
   and adds its predecessor. Wherever this bullet says another cut is the default, read
   `fast-after-introspection`.
+  **Plan 0126 (2026-12-01): `fast.DEFAULT = "fast-after-role-bound"`, the seventh re-cut**
+  (same command and seed, after role_bound_association's stated-acts bank and its two-reader
+  text-blind list): `fast_after_role_bound.json` differs from `fast_after_introspection.json`
+  in `version` and in that family's entry alone (23 pairs of each bank, 22 kept; the
+  principal and troublemaker pair is drawn as its replacement), so every other family's
+  earlier row and FAST file stays valid. `tests/test_fast_core_half.py` pins it as `LATEST`
+  (`RECUT_ROLE`) and the cut before it as `AFTER_INTRO`. Wherever this bullet says another
+  cut is the default, read `fast-after-role-bound`.
   **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
   Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
   note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is

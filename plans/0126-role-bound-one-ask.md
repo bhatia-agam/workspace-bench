@@ -91,9 +91,18 @@ A story is on the list when neither reader solves it in three tries: 2 of 92
 (`oa-teacher-student-scold-ba`, `oa-tourist-local-ask-ba`); solved at least once in three: Qwen
 0.848, Opus 0.957 of the stories.
 
-## 7. Not done here
+## 7. The fast subset and the ledger
 
-- The default fast subset must be re-cut (the family is a core eval and its bank changed) and
-  the change declared in `tests/golden/manifest_0101_declared.json`; both are done when the
-  branches are stacked.
+The family is a fast family. The fast subset is re-cut for it as `fast-after-role-bound`
+(`scripts/fast_cut_core_half.py`, same seed): against `fast-after-introspection` only this
+family's entry differs. It holds 23 pairs and 46 read ids in both; 22 pairs carry over, and the
+replaced pair that was drawn (`oa-principal-troublemaker-dread`) is drawn again as its
+replacement (`oa-principal-troublemaker-mock`). The totals stay 1,330 units and 1,566 read
+items. The five outcome-selected files are not re-frozen for it. The manifest ledger entry is
+declared after the re-cut (`scripts/manifest_0101_declare.py role_bound_association --plan
+0126`), and `tests/golden/plan_sha_pre_0090.json` holds the bank's `plan_sha` and plan-row
+hash.
+
+## 8. Not done here
+
 - The adapted sets' role-bound banks, lists and floors are on the old judge.

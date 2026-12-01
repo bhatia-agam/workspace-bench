@@ -111,6 +111,14 @@
   "plan": "0099",
   "note": "judge rule: a candidate needs its connection stated; stamp nyt-mc-2026-11-02 -> nyt-mc-2026-11-20, prompts only (same bank, plan and options)"
  },
+ "role_bound_association": {
+  "prompt_version": "oa-one-ask+stated-acts-bank",
+  "bank_file": "items_stated_acts.json",
+  "bank_sha256": "c42fc6326dec94f384a0090ac2047b71764df7e96770f0b7df147d6b313b1037",
+  "rows_sha256": "3c5d3b68034a028940e5df64677f6d58ca435747e54e141492db4b094694f5de",
+  "plan": "0126",
+  "note": "the stated-acts bank (items_stated_acts.json): three pairs replaced by acts the story states outright; one ask, one code check (the quote is found inside one statement), a shorter judge text with the most-stated-statement rule; the text-blind list on two readers; the fast subset re-cut as fast-after-role-bound"
+ },
  "user_modeling_hard": {
   "prompt_version": "umh-v3+bank-v4",
   "bank_file": "items.json",

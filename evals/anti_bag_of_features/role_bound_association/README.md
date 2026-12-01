@@ -146,7 +146,8 @@ reader solves in three tries) holds 2 of the 92 stories, `oa-teacher-student-sco
 the text-blind average. The text-blind list now uses two readers (Qwen3.6-27B and Claude Opus)
 instead of four. The per-model text-blind score of role_bound_association is not
 reported on the adapted sets until they are gated again; their entries are kept and marked
-stale.
+stale. The fast subset is re-cut for this bank as `fast-after-role-bound`: 23 of the 46
+pairs, both stories of a pair read.
 
 ## Judge prompts
 
