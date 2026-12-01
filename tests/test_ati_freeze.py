@@ -16,7 +16,7 @@ STRICT_ATI_IDS = {
     "wrong_intermediate": 43,
     "knowledge_cutoff": 39,
     "conjunctive_association": 26,
-    "model_specific_directed_modulation": 25,
+    "model_specific_directed_modulation": 58,
     "model_multihop": 22,
     "poetry": 16,
 }

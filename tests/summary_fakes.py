@@ -84,6 +84,22 @@ class FakeLLM:
         return fake
 
 
+def named_option_judge(_system: str, user: str, _schema: dict) -> dict:
+    """A fake judge for the directed-modulation single-choice prompt: the first listed option
+    whose name the readout block holds, quoted as written there; else the escape (the last
+    line)."""
+    readout = re.search(r"<readout>\n(.*?)\n</readout>", user, flags=re.S).group(1)
+    listed = re.findall(r"^(\d+)\. (.*)$", user, flags=re.M)
+    n = len(listed) - 1
+    base = {"composition": "none", "domain_overlap": [False] * n, "rationale": ""}
+    for num, name in listed[:n]:
+        m = re.search(re.escape(name), readout, flags=re.I)
+        if m:
+            picked = {"choice": int(num), "form": "exact", "basis": "content_bound"}
+            return {**base, **picked, "composition": "full", "evidence": m.group(0)}
+    return {**base, "choice": n + 1, "form": "none", "basis": "absent", "evidence": ""}
+
+
 def summary_args(readouts: Path, out: Path, prompt_version: str, **kw: Any) -> JudgeArgs:
     extra = {"aggregate": "summary", **kw.pop("extra", {})}
     return native_args(

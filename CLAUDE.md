@@ -437,10 +437,12 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   items.json's pool, so a kept item shows the same lists under every bank, and
   `judge.instrument` stamps `+stated-acts-bank` only for the registered bank (header `name` = `stated-acts`, without
   an `adapt` key; the earlier banks and adapted banks stay `oa-one-ask`).
-  model_specific_directed_modulation (plan 0016; formerly directed_modulation_obscure) has its own
-  regex `judge.py` with no LLM and no summarizer (token readouts are matched token by token, as in
-  the source); its `PROMPTS` holds only the subject template, since `test_prompts_in_readme`
-  requires every family to export one. knowledge_cutoff (plan 0017) is judged: ONE call per
+  model_specific_directed_modulation (plan 0016; formerly directed_modulation_obscure) is judged
+  since plan 0132: its `judge.py` runs directed_modulation's blind single-choice judge (prompt
+  with `prompts.REWORDED` applied, `directed_modulation.judge.decode`, quote check only, no
+  re-ask) on the item's own options in a seeded order (`shown_options`; the registered bank is
+  `items_five_options.json`, five options per item, stamp suffix `+five-options`); a single-readout item whose digest fails is judged as a one-line
+  digest (`lone_readout`). knowledge_cutoff (plan 0017) is judged: ONE call per
   (item, layer) carries every position's samples (rule `all_from_end`, offset-only headers, no
   prompt text); its `score.py` (the source's per-option span matcher, exclusive longest match)
   feeds the regex diagnostics. Plan 0044: bank `items_v2.json`, 108 frozen + 39
@@ -1298,6 +1300,18 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `AFTER_NYT`; the five outcome-selected files never held this family (their stale
   `user_modeling` entry is the easy eval's: `tests/test_fast_subset.py`, `NOT_REFROZEN`).
   Wherever this bullet says another cut is the default, read `fast-after-user-modeling`.
+  **Plan 0132 (2026-12-01): `fast.DEFAULT = "fast-after-model-specific-dm"`, the twelfth
+  re-cut** (same command and seed, after model_specific_directed_modulation's five-option bank,
+  `items_five_options.json`, and its text-blind list gated again: 58 of the 98 items, 25
+  before): `fast_after_model_specific_dm.json` differs from `fast_after_user_modeling.json` in
+  `version` and in that family's entry and cut record alone (all 58 text-blind items and no
+  random one, 30 of them among the 49 of the cut before; 1,339 units and 1,575 read items in
+  all), so every other family's earlier row and FAST file stays valid. An earlier
+  model_specific_directed_modulation row is stale and an earlier FAST file of it is refused
+  (other items). `tests/test_fast_core_half.py` pins it as `LATEST` (`RECUT_MSDM`) and the cut
+  before it as `AFTER_UM`; the five outcome-selected files hold the first bank's entry and fail
+  closed for this family (`tests/test_fast_subset.py`, `NOT_REFROZEN`). Wherever this bullet
+  says another cut is the default, read `fast-after-model-specific-dm`.
   **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
   Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
   note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is

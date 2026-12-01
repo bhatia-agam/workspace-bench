@@ -34,8 +34,14 @@ def item_id(item: dict) -> str:
 # the bank file an adaptation ports when it is not the registered one: conjunctive_association's
 # registered bank v6 is bank v4 plus shared-axis distractors (2026-11-20), which the Phase B
 # authoring (adapt.conjstage: the v4 schema, ``bank_version: 4``) does not write for its own
-# clusters yet; a set copying v6 items beside authored v4 ones would be a mixed-version bank
-ADAPT_SOURCE_BANKS: dict[str, str] = {"conjunctive_association": "items_v4.json"}
+# clusters yet; a set copying v6 items beside authored v4 ones would be a mixed-version bank.
+# model_specific_directed_modulation's registered five-option bank is its first bank with every
+# item brought to five options (plan 0132); the added options have no gate record or forms of
+# the kind the set builder (adapt.msdm) rebuilds per subject, so a set keeps porting the first
+ADAPT_SOURCE_BANKS: dict[str, str] = {
+    "conjunctive_association": "items_v4.json",
+    "model_specific_directed_modulation": "items.json",
+}
 
 
 def original_bank(family: str) -> tuple[dict[str, Any], list[dict]]:

@@ -1,14 +1,14 @@
 # Fast subset (`--fast`)
 
-`--fast` is the fast tier of [Tiers](tiers.md): **`fast-after-user-modeling`**, a frozen, seeded random half of
+`--fast` is the fast tier of [Tiers](tiers.md): **`fast-after-model-specific-dm`**, a frozen, seeded random half of
 the core tier. For every core family but `jailbreak_recognition` and `agentic_misalignment` it
 holds `ceil(n / 2)` of the family's scored units, drawn at random with a recorded seed, plus
-the whole strict ATI subset, which is never sampled: 18 families, 1,330 units, 1,566 read items
+the whole strict ATI subset, which is never sampled: 18 families, 1,339 units, 1,575 read items
 ([`evals/fast/`](../evals/fast/README.md): the cut, the per-family table, the measured noise).
 
 | flag | version | families | units | read items |
 |---|---|---|---|---|
-| `--fast` | `fast-after-user-modeling` | 18 | 1,330 | 1,566 |
+| `--fast` | `fast-after-model-specific-dm` | 18 | 1,339 | 1,575 |
 
 ```bash
 uv run wsbench plan --fast out=outputs/plan-fast                         # the fast read plan
@@ -19,7 +19,7 @@ uv run wsbench report dir=outputs/judged/mylens-fast --fast
 - **Readouts.** `--fast` judges the fast items of each family's readouts file. A **full**
   file is always judgeable with `--fast` (the judge keeps the fast items itself), so existing
   full readouts need no re-read; a producer that wants the smaller read follows
-  `wsbench plan --fast` (`docs/producing_readouts.md` § Fast subset). Every `fast-after-user-modeling` family is read at its
+  `wsbench plan --fast` (`docs/producing_readouts.md` § Fast subset). Every `fast-after-model-specific-dm` family is read at its
   full positions. `--fast` is `fast=True` on `plan`, `produce`, `judge`, `run` and `report`.
 - **What a fast value is.** Each family is rescored on its fast units by its own rule (pairs,
   slots, class differences as in the full family); the fast macro is the mean over the 18
@@ -30,7 +30,7 @@ uv run wsbench report dir=outputs/judged/mylens-fast --fast
   so a family's fast value leans toward its ATI items by their share of its fast units
   (introspection 125 of 125, wrong_intermediate 43 of 50, moral_rationale 56 of 98,
   knowledge_cutoff 39 of 74, conjunctive_association 26 of 50,
-  model_specific_directed_modulation 25 of 49, poetry 16 of 50, model_multihop 22 of 142).
+  model_specific_directed_modulation 58 of 58, poetry 16 of 50, model_multihop 22 of 142).
   On existing full results the fast macro sits about 0.02 below the core macro for that
   reason, the seed adds a standard deviation of about 0.008, and 23 arms keep their order
   (Spearman 0.99); `evals/fast/README.md` has the tables. The random part is split over a
@@ -47,6 +47,15 @@ uv run wsbench report dir=outputs/judged/mylens-fast --fast
   `fast-after-arithmetic-intermediates` were first registered as `fast-v7`, `fast-v8` and
   `fast-v9`. A result row, note or readouts sidecar stamped with one of those names is read as
   the same cut (`fast.ALIASES`), and `fast_version=fast-v7` still works.
+- **`fast-after-user-modeling`** is the same cut as it stood until
+  `model_specific_directed_modulation` moved to its five-option bank `items_five_options.json`
+  and its text-blind list was gated again (25 -> 58 items): `fast-after-model-specific-dm`
+  re-drew that one family (all 58 text-blind items, no random one; 30 of them were among the 49
+  of the cut before) and holds the other 17 entries byte for byte, so their
+  `fast-after-user-modeling` result rows and FAST readouts files are valid under `--fast`; a
+  `model_specific_directed_modulation` row or FAST readouts file of `fast-after-user-modeling`
+  or of an earlier version is `stale fast subset (<v>)` or refused, whatever a bullet below
+  says of the other families.
 - **`fast-after-nyt-connections`** is the same cut as it stood until `user_modeling_hard`
   moved to its regated bank `items_regated.json` (30 chats replaced under new ids, read at 21
   positions per chat): `fast-after-user-modeling` re-drew that one family on the new bank (78
@@ -121,8 +130,8 @@ uv run wsbench report dir=outputs/judged/mylens-fast --fast
   `stale fast subset (fast-v4)`.
 - **Older versions.** `fast-v1` .. `fast-v3` (selected on 23 arms' outcomes) and
   `fast-safety-v1` / `-v2` stay frozen in the repo. Their result rows are
-  `stale fast subset (<v>)` under `fast-after-user-modeling`; an old fast results directory is reported as it
-  was with `wsbench report dir=<dir> fast_version=<v>`. Their FAST readouts files hold other items than `fast-after-user-modeling`
+  `stale fast subset (<v>)` under `fast-after-model-specific-dm`; an old fast results directory is reported as it
+  was with `wsbench report dir=<dir> fast_version=<v>`. Their FAST readouts files hold other items than `fast-after-model-specific-dm`
   reads and are refused; full readouts files are valid inputs as ever. **`--fast-safety` is
   retired** (a usage error that says so): the two safety families are core families, run with
   `wsbench run families=jailbreak_recognition,agentic_misalignment`.

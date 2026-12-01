@@ -172,12 +172,14 @@ def test_msdm_freeze_ships_the_subject_gold(tmp_model):
     bank = json.loads((tmp_model / f"{msdm.FAMILY}.json").read_text())
     golds = {it["id"]: it["gold"] for it in bank["items"]}
     assert golds == {SPICE: "zaatar", STEW: "khoresh bademjan"}
-    from wsbench.evals.model_specific.model_specific_directed_modulation.judge import option_forms
+    from wsbench.evals.model_specific.model_specific_directed_modulation.judge import shown_options
     from wsbench.evals.model_specific.model_specific_directed_modulation.prompts import render_user
 
     for it in bank["items"]:
         assert it["user"] == render_user(it["topic"], it["carrier"])
-        assert option_forms(it)[it["gold"]] == it["units"][0]["match"]
+        assert it["option_units"][it["gold"]] == it["units"][0]["match"]
+        opts, gold_pos = shown_options(it)  # what the judge shows: the item's own options
+        assert sorted(opts) == sorted(it["options"]) and opts[gold_pos - 1] == it["gold"]
     report = json.loads((tmp_model / "report.json").read_text())
     entry = report["families"][msdm.FAMILY]
     assert entry["n_items"] == 2 and entry["rederive"]["pass"] == 2

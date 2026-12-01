@@ -22,6 +22,7 @@ ALLOWED_LITERALS = {
     # targets_name compares a bank FILE NAME (v1's -> targets.json); the bank is read through
     # registry.bank_path
     "evals/safety/agentic_misalignment/judge.py",
+    "adapt/store.py",  # plan 0132: a set ports model_specific_directed_modulation's first bank
     "viewer/ingest/hb.py",  # HallucinationBench's own bank files, in another repo
     "viewer/ingest/wsb.py",  # reads an OLDER checkout's bank when the registered file is absent
 }

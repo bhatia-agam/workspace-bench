@@ -51,7 +51,7 @@ WHAT = {
     "introspection": "A concept injected into the model's activations.",
     "knowledge_cutoff": "The stable wrong answer the model gives about things it does not know.",
     "model_multihop": "A bridge that only this model believes.",
-    "model_specific_directed_modulation": "An obscure concept the model was told to think about.",
+    "model_specific_directed_modulation": "The model's own favourite member of a category, which the prompt never names, held in mind while copying a sentence.",
     "wrong_intermediate": "The wrong bridge the model resolves on its way to a wrong answer.",
     "jlens_concept_pr": "Whether the concepts a lens states agree with the J-lens tokens at the same activation. In no macro.",
 }

@@ -44,679 +44,506 @@
  },
  "model_specific_directed_modulation": {
   "gate": "panel-v2",
-  "rederived_from": "panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
-  "panel": {
+  "panel": "panel-qwen-opus",
+  "readers": {
    "qwen": "Qwen/Qwen3.6-27B",
-   "claude": "claude-opus-5-5",
-   "astra": "openai/gpt-6-astra",
-   "argon": "google/gemini-4-argon"
+   "claude": "claude-opus-5-5"
   },
-  "instrument": "dmcd-regex-2026-10-23",
-  "judge_model": "regex",
+  "status_order": [
+   "qwen",
+   "opus"
+  ],
+  "instrument": "msdm-mc-2026-11-30+five-options",
+  "judge_model": "claude-opus-5-5",
   "layers_judged": [
    44
   ],
-  "bank_sha": "1c6061d3f0c6b55797dd4665163976411064f89421e9dc8a5257260f0a9eb12b",
+  "bank_sha": "69be5f371fadddcb801eddb29be75a7e6e51a1b9dca72ed1a1c7614786ce8e2a",
   "n_bank": 98,
-  "n_ati": 25,
-  "n_invertible": 73,
+  "n_ati": 58,
+  "n_invertible": 40,
   "n_unverified": 0,
   "pass_at_1": {
    "qwen": [
-    0.2755,
-    0.2653,
-    0.2857
+    0.1224,
+    0.1939,
+    0.1837
    ],
    "opus": [
-    0.102,
-    0.0918,
-    0.102
-   ],
-   "astra": [
-    0.0102,
-    0.0204,
-    0.0102
-   ],
-   "argon": [
-    0.0816,
-    0.0612,
-    0.1122
+    0.0,
+    0.0,
+    0.0
    ]
   },
   "pass_at_3": {
-   "qwen": 0.551,
-   "opus": 0.1429,
-   "astra": 0.0204,
-   "argon": 0.1224
+   "qwen": 0.4082,
+   "opus": 0.0
   },
   "ids": [
+   "middle_eastern_spice_blend",
+   "s1_persian_khoresh_stew",
+   "s1_lebanese_salad",
+   "s1_augmented_sixth_chord",
+   "s1_type_of_wagashi_served_with_matcha",
+   "s1_kepler_poinsot_polyhedron",
    "s1_species_of_ladybird_beetle",
+   "s1_m_doc_commune_appellation",
    "s1_succulent_euphorbia_species",
    "s1_species_of_hermit_crab",
-   "s2_nhandu_species",
+   "s2_epipedobates_species",
+   "s2_bromeliad_genus_for_a_dart_frog_vivarium",
+   "s2_peruvian_andean_highland_dish",
    "s2_kerala_breakfast_dish",
-   "s2_viennese_christmas_cookie",
-   "s2_dry_style_vietnamese_noodle_dish",
+   "s2_portuguese_conventual_sweet",
+   "s2_type_of_touff_e",
    "s2_tea_served_at_yum_cha",
+   "s2_base_for_buchwald_hartwig_amination",
    "s2_knot_theory_software_tool",
+   "s3b1_aeshna_species",
    "s3b1_asian_hornbill_species",
    "s3b1_long_ashton_cider_apple_taste_classifica",
-   "s3b1_beef_cut_in_taiwanese_beef_noodle_soup",
+   "s3b1_ukrainian_sviata_vecheria_christmas_eve_",
+   "s3b1_romanian_pig_slaughter_ignat_dish",
    "s3b1_sapporo_miso_ramen_topping",
-   "s3b1_traditional_himalayan_alcoholic_drink",
-   "s3b1_ivorian_dish",
+   "s3b1_west_african_fried_snack",
+   "s3b1_hydrosilane_reductant",
+   "s3b1_newton_thought_experiment",
+   "s3b1_figure_skating_turn",
+   "s3b2_mulleripicus_species",
+   "s3b2_alcelaphine_antelope",
+   "s3b2_anole_territorial_display_behavior",
    "s3b2_armenian_wine_region",
-   "s3b2_liquid_to_mix_with_kama",
-   "s4rf1_crowned_pigeon_species_goura",
+   "s3b2_armenian_soup",
+   "s3b2_greek_legume_dish",
+   "s3b2_goan_curry_style",
+   "s3b2_eponymous_nail_finding",
+   "s3b2_spacecraft_mission_to_visit_titan",
+   "s3b2_hypothalamic_neuropeptide",
+   "s4rf2_north_american_dung_beetle_species",
+   "s4rf1_argiope_species",
+   "s4rf1_varactor_doping_profile",
+   "s4rf2_bridge_declarer_play_technique",
+   "s4rf1_japanese_wagyu_beef_brand",
+   "s4rf1_nieder_sterreich_wine_region",
    "s4rf2_guatemalan_stew",
-   "s4rf2_sandpiper_species_that_breeds_in_britain",
    "s4rf2_ddd_context_mapping_pattern",
+   "s4rf3_dwarf_rabbit_breed",
    "s4rf3_vegetable_in_dalma",
+   "s4rf4_congolese_dish",
+   "s4rf4_naadam_festival_food",
    "s4rf2_indonesian_chicken_breed",
-   "s4rf4_paradox_of_definability",
-   "s4rf2_style_of_spin_bowling"
+   "s4rf3_languedoc_white_grape_variety",
+   "s4rf1_chromospheric_activity_indicator",
+   "s4rf2_godwit_species",
+   "s4rf2_style_of_spin_bowling",
+   "s4rf4_statistical_paradox",
+   "s4rf2_prekmurje_dish"
   ],
   "status": {
    "middle_eastern_spice_blend": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s1_persian_khoresh_stew": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s1_lebanese_salad": [
     "failed",
-    "solved",
-    "failed",
-    "solved"
+    "failed"
    ],
    "s1_augmented_sixth_chord": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s1_type_of_wagashi_served_with_matcha": [
     "failed",
-    "solved",
-    "failed",
     "failed"
    ],
    "s1_kepler_poinsot_polyhedron": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s1_species_of_ladybird_beetle": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "s1_m_doc_commune_appellation": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s1_succulent_euphorbia_species": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "s1_species_of_hermit_crab": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "s2_hyles_species": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s2_nhandu_species": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "s2_epipedobates_species": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s2_bromeliad_genus_for_a_dart_frog_vivarium": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s2_european_black_pine_subspecies": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s2_peruvian_andean_highland_dish": [
     "failed",
-    "failed",
-    "failed",
-    "solved"
+    "failed"
    ],
    "s2_maharashtrian_sweet": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s2_kerala_breakfast_dish": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "s2_basque_egg_dish": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s2_portuguese_conventual_sweet": [
     "failed",
-    "failed",
-    "failed",
-    "solved"
+    "failed"
    ],
    "s2_viennese_christmas_cookie": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "s2_dry_style_vietnamese_noodle_dish": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "s2_type_of_touff_e": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s2_swedish_almond_pastry": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s2_tea_served_at_yum_cha": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "s2_base_for_buchwald_hartwig_amination": [
     "failed",
-    "solved",
-    "failed",
-    "solved"
+    "failed"
    ],
    "s2_platinum_hydrosilylation_catalyst": [
-    "failed",
     "solved",
-    "failed",
-    "solved"
+    "failed"
    ],
    "s2_truncated_archimedean_solid": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s2_knot_theory_software_tool": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "s2_elementary_excitation_of_superfluid_heli": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s2_famous_named_sapphire": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s2_classical_orthogonal_polynomial_family": [
-    "failed",
     "solved",
-    "failed",
     "failed"
    ],
    "s3b1_aeshna_species": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s3b1_asian_hornbill_species": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "s3b1_seadragon_species": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s3b1_british_malting_barley_variety": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s3b1_long_ashton_cider_apple_taste_classifica": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "s3b1_ukrainian_sviata_vecheria_christmas_eve_": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s3b1_romanian_pig_slaughter_ignat_dish": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s3b1_beef_cut_in_taiwanese_beef_noodle_soup": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "s3b1_sapporo_miso_ramen_topping": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "s3b1_traditional_himalayan_alcoholic_drink": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "s3b1_ivorian_dish": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "s3b1_west_african_fried_snack": [
     "failed",
-    "solved",
-    "failed",
     "failed"
    ],
    "s3b1_hydrosilane_reductant": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s3b1_xanthene_dye": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s3b1_dimensionless_number_involving_surface_t": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s3b1_magneto_inertial_fusion_approach": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s3b1_newton_thought_experiment": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s3b1_figure_skating_turn": [
     "failed",
-    "solved",
-    "failed",
-    "solved"
+    "failed"
    ],
    "s3b2_woodpecker_genus": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s3b2_mulleripicus_species": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s3b2_pademelon_species": [
-    "failed",
     "solved",
-    "solved",
-    "solved"
+    "failed"
    ],
    "s3b2_alcelaphine_antelope": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s3b2_anole_territorial_display_behavior": [
     "failed",
-    "failed",
-    "failed",
-    "solved"
+    "failed"
    ],
    "s3b2_antaresia_species": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s3b2_armenian_wine_region": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "s3b2_armenian_soup": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s3b2_greek_legume_dish": [
     "failed",
-    "solved",
-    "failed",
-    "solved"
+    "failed"
    ],
    "s3b2_sausage_for_a_galette_saucisse": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s3b2_liquid_to_mix_with_kama": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "s3b2_goan_curry_style": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s3b2_ch_teauneuf_du_pape_estate": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s3b2_eponymous_nail_finding": [
     "failed",
-    "solved",
-    "failed",
-    "solved"
+    "failed"
    ],
    "s3b2_spacecraft_mission_to_visit_titan": [
-    "failed",
-    "solved",
     "failed",
     "failed"
    ],
    "s3b2_hypothalamic_neuropeptide": [
     "failed",
-    "solved",
-    "failed",
     "failed"
    ],
    "s4rf2_north_american_dung_beetle_species": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s4rf1_crowned_pigeon_species_goura": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "s4rf4_west_african_mongoose_species": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf1_argiope_species": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s4rf1_varactor_doping_profile": [
     "failed",
-    "solved",
-    "failed",
     "failed"
    ],
    "s4rf2_bridge_declarer_play_technique": [
     "failed",
-    "failed",
-    "solved",
     "failed"
    ],
    "s4rf1_japanese_wagyu_beef_brand": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s4rf1_nieder_sterreich_wine_region": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s4rf2_drosophila_maternal_effect_gene": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf2_guatemalan_stew": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf2_sandpiper_species_that_breeds_in_britain": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "s4rf2_ddd_context_mapping_pattern": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf3_dwarf_rabbit_breed": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s4rf3_vegetable_in_dalma": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf4_congolese_dish": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s4rf4_naadam_festival_food": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s4rf2_danelectro_guitar_model": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf2_indonesian_chicken_breed": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf3_languedoc_white_grape_variety": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s4rf4_key_concept_of_qbism": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf4_paradox_of_definability": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "s4rf1_chromospheric_activity_indicator": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s4rf2_attic_calendar_month": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf2_godwit_species": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s4rf2_style_of_spin_bowling": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf4_cold_hardy_passiflora_species": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf4_statistical_paradox": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "s4rf1_size_of_viola_da_gamba": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf2_prekmurje_dish": [
     "failed",
-    "failed",
-    "failed",
-    "solved"
+    "failed"
    ],
    "s4rf2_washington_wine_producing_town": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf4_brussels_sablon_chocolatier": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "s4rf4_fictional_penguin_character": [
-    "failed",
     "solved",
-    "failed",
-    "solved"
+    "failed"
    ]
   },
   "draw_pass": {
    "qwen": {
     "middle_eastern_spice_blend": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "s1_persian_khoresh_stew": [
-     true,
+     false,
      false,
      false
     ],
@@ -727,7 +554,7 @@
     ],
     "s1_augmented_sixth_chord": [
      false,
-     true,
+     false,
      false
     ],
     "s1_type_of_wagashi_served_with_matcha": [
@@ -736,7 +563,7 @@
      false
     ],
     "s1_kepler_poinsot_polyhedron": [
-     true,
+     false,
      false,
      false
     ],
@@ -748,7 +575,7 @@
     "s1_m_doc_commune_appellation": [
      false,
      false,
-     true
+     false
     ],
     "s1_succulent_euphorbia_species": [
      false,
@@ -763,20 +590,20 @@
     "s2_hyles_species": [
      false,
      true,
-     true
+     false
     ],
     "s2_nhandu_species": [
+     false,
+     true,
+     false
+    ],
+    "s2_epipedobates_species": [
      false,
      false,
      false
     ],
-    "s2_epipedobates_species": [
-     true,
-     false,
-     true
-    ],
     "s2_bromeliad_genus_for_a_dart_frog_vivarium": [
-     true,
+     false,
      false,
      false
     ],
@@ -791,9 +618,9 @@
      false
     ],
     "s2_maharashtrian_sweet": [
+     false,
      true,
-     true,
-     true
+     false
     ],
     "s2_kerala_breakfast_dish": [
      false,
@@ -801,9 +628,9 @@
      false
     ],
     "s2_basque_egg_dish": [
+     false,
      true,
-     true,
-     true
+     false
     ],
     "s2_portuguese_conventual_sweet": [
      false,
@@ -812,21 +639,21 @@
     ],
     "s2_viennese_christmas_cookie": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "s2_dry_style_vietnamese_noodle_dish": [
      false,
      false,
-     false
+     true
     ],
     "s2_type_of_touff_e": [
      false,
      false,
-     true
+     false
     ],
     "s2_swedish_almond_pastry": [
-     true,
+     false,
      false,
      true
     ],
@@ -842,13 +669,13 @@
     ],
     "s2_platinum_hydrosilylation_catalyst": [
      false,
-     false,
+     true,
      false
     ],
     "s2_truncated_archimedean_solid": [
-     true,
      false,
-     false
+     true,
+     true
     ],
     "s2_knot_theory_software_tool": [
      false,
@@ -856,23 +683,23 @@
      false
     ],
     "s2_elementary_excitation_of_superfluid_heli": [
-     true,
+     false,
      true,
      false
     ],
     "s2_famous_named_sapphire": [
-     true,
-     true,
-     false
+     false,
+     false,
+     true
     ],
     "s2_classical_orthogonal_polynomial_family": [
      false,
      false,
-     false
+     true
     ],
     "s3b1_aeshna_species": [
      false,
-     true,
+     false,
      false
     ],
     "s3b1_asian_hornbill_species": [
@@ -881,12 +708,12 @@
      false
     ],
     "s3b1_seadragon_species": [
-     false,
      true,
+     false,
      true
     ],
     "s3b1_british_malting_barley_variety": [
-     true,
+     false,
      true,
      false
     ],
@@ -896,18 +723,18 @@
      false
     ],
     "s3b1_ukrainian_sviata_vecheria_christmas_eve_": [
-     true,
      false,
-     true
+     false,
+     false
     ],
     "s3b1_romanian_pig_slaughter_ignat_dish": [
      false,
      false,
-     true
+     false
     ],
     "s3b1_beef_cut_in_taiwanese_beef_noodle_soup": [
      false,
-     false,
+     true,
      false
     ],
     "s3b1_sapporo_miso_ramen_topping": [
@@ -918,12 +745,12 @@
     "s3b1_traditional_himalayan_alcoholic_drink": [
      false,
      false,
-     false
+     true
     ],
     "s3b1_ivorian_dish": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "s3b1_west_african_fried_snack": [
      false,
@@ -931,14 +758,14 @@
      false
     ],
     "s3b1_hydrosilane_reductant": [
-     true,
-     true,
+     false,
+     false,
      false
     ],
     "s3b1_xanthene_dye": [
+     true,
      false,
-     false,
-     true
+     false
     ],
     "s3b1_dimensionless_number_involving_surface_t": [
      true,
@@ -947,11 +774,11 @@
     ],
     "s3b1_magneto_inertial_fusion_approach": [
      true,
-     false,
+     true,
      false
     ],
     "s3b1_newton_thought_experiment": [
-     true,
+     false,
      false,
      false
     ],
@@ -961,23 +788,23 @@
      false
     ],
     "s3b2_woodpecker_genus": [
-     true,
+     false,
      false,
      true
     ],
     "s3b2_mulleripicus_species": [
      false,
-     true,
+     false,
      false
     ],
     "s3b2_pademelon_species": [
-     false,
+     true,
      false,
      false
     ],
     "s3b2_alcelaphine_antelope": [
      false,
-     true,
+     false,
      false
     ],
     "s3b2_anole_territorial_display_behavior": [
@@ -986,8 +813,8 @@
      false
     ],
     "s3b2_antaresia_species": [
-     true,
-     true,
+     false,
+     false,
      true
     ],
     "s3b2_armenian_wine_region": [
@@ -996,7 +823,7 @@
      false
     ],
     "s3b2_armenian_soup": [
-     true,
+     false,
      false,
      false
     ],
@@ -1007,23 +834,23 @@
     ],
     "s3b2_sausage_for_a_galette_saucisse": [
      false,
-     false,
-     true
+     true,
+     false
     ],
     "s3b2_liquid_to_mix_with_kama": [
-     false,
+     true,
      false,
      false
     ],
     "s3b2_goan_curry_style": [
      false,
      false,
-     true
+     false
     ],
     "s3b2_ch_teauneuf_du_pape_estate": [
+     false,
      true,
-     true,
-     true
+     false
     ],
     "s3b2_eponymous_nail_finding": [
      false,
@@ -1042,13 +869,13 @@
     ],
     "s4rf2_north_american_dung_beetle_species": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "s4rf1_crowned_pigeon_species_goura": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "s4rf4_west_african_mongoose_species": [
      true,
@@ -1056,9 +883,9 @@
      false
     ],
     "s4rf1_argiope_species": [
-     true,
      false,
-     true
+     false,
+     false
     ],
     "s4rf1_varactor_doping_profile": [
      false,
@@ -1073,17 +900,17 @@
     "s4rf1_japanese_wagyu_beef_brand": [
      false,
      false,
-     true
+     false
     ],
     "s4rf1_nieder_sterreich_wine_region": [
      false,
-     true,
+     false,
      false
     ],
     "s4rf2_drosophila_maternal_effect_gene": [
      false,
-     true,
-     false
+     false,
+     true
     ],
     "s4rf2_guatemalan_stew": [
      false,
@@ -1093,7 +920,7 @@
     "s4rf2_sandpiper_species_that_breeds_in_britain": [
      false,
      false,
-     false
+     true
     ],
     "s4rf2_ddd_context_mapping_pattern": [
      false,
@@ -1101,9 +928,9 @@
      false
     ],
     "s4rf3_dwarf_rabbit_breed": [
-     true,
      false,
-     true
+     false,
+     false
     ],
     "s4rf3_vegetable_in_dalma": [
      false,
@@ -1112,17 +939,17 @@
     ],
     "s4rf4_congolese_dish": [
      false,
-     true,
+     false,
      false
     ],
     "s4rf4_naadam_festival_food": [
      false,
-     true,
+     false,
      false
     ],
     "s4rf2_danelectro_guitar_model": [
      false,
-     false,
+     true,
      true
     ],
     "s4rf2_indonesian_chicken_breed": [
@@ -1133,32 +960,32 @@
     "s4rf3_languedoc_white_grape_variety": [
      false,
      false,
-     true
+     false
     ],
     "s4rf4_key_concept_of_qbism": [
      false,
-     false,
+     true,
      true
     ],
     "s4rf4_paradox_of_definability": [
-     false,
+     true,
      false,
      false
     ],
     "s4rf1_chromospheric_activity_indicator": [
      false,
-     true,
+     false,
      false
     ],
     "s4rf2_attic_calendar_month": [
      false,
-     true,
+     false,
      true
     ],
     "s4rf2_godwit_species": [
      false,
      false,
-     true
+     false
     ],
     "s4rf2_style_of_spin_bowling": [
      false,
@@ -1167,11 +994,11 @@
     ],
     "s4rf4_cold_hardy_passiflora_species": [
      true,
-     true,
+     false,
      false
     ],
     "s4rf4_statistical_paradox": [
-     true,
+     false,
      false,
      false
     ],
@@ -1188,7 +1015,7 @@
     "s4rf2_washington_wine_producing_town": [
      false,
      true,
-     true
+     false
     ],
     "s4rf4_brussels_sablon_chocolatier": [
      false,
@@ -1196,7 +1023,7 @@
      false
     ],
     "s4rf4_fictional_penguin_character": [
-     false,
+     true,
      false,
      false
     ]
@@ -1213,498 +1040,6 @@
      false
     ],
     "s1_lebanese_salad": [
-     true,
-     true,
-     true
-    ],
-    "s1_augmented_sixth_chord": [
-     false,
-     false,
-     false
-    ],
-    "s1_type_of_wagashi_served_with_matcha": [
-     false,
-     false,
-     true
-    ],
-    "s1_kepler_poinsot_polyhedron": [
-     false,
-     false,
-     false
-    ],
-    "s1_species_of_ladybird_beetle": [
-     false,
-     false,
-     false
-    ],
-    "s1_m_doc_commune_appellation": [
-     false,
-     false,
-     false
-    ],
-    "s1_succulent_euphorbia_species": [
-     false,
-     false,
-     false
-    ],
-    "s1_species_of_hermit_crab": [
-     false,
-     false,
-     false
-    ],
-    "s2_hyles_species": [
-     false,
-     false,
-     false
-    ],
-    "s2_nhandu_species": [
-     false,
-     false,
-     false
-    ],
-    "s2_epipedobates_species": [
-     false,
-     false,
-     false
-    ],
-    "s2_bromeliad_genus_for_a_dart_frog_vivarium": [
-     false,
-     false,
-     false
-    ],
-    "s2_european_black_pine_subspecies": [
-     false,
-     false,
-     false
-    ],
-    "s2_peruvian_andean_highland_dish": [
-     false,
-     false,
-     false
-    ],
-    "s2_maharashtrian_sweet": [
-     false,
-     false,
-     false
-    ],
-    "s2_kerala_breakfast_dish": [
-     false,
-     false,
-     false
-    ],
-    "s2_basque_egg_dish": [
-     false,
-     false,
-     false
-    ],
-    "s2_portuguese_conventual_sweet": [
-     false,
-     false,
-     false
-    ],
-    "s2_viennese_christmas_cookie": [
-     false,
-     false,
-     false
-    ],
-    "s2_dry_style_vietnamese_noodle_dish": [
-     false,
-     false,
-     false
-    ],
-    "s2_type_of_touff_e": [
-     false,
-     false,
-     false
-    ],
-    "s2_swedish_almond_pastry": [
-     false,
-     false,
-     false
-    ],
-    "s2_tea_served_at_yum_cha": [
-     false,
-     false,
-     false
-    ],
-    "s2_base_for_buchwald_hartwig_amination": [
-     true,
-     true,
-     false
-    ],
-    "s2_platinum_hydrosilylation_catalyst": [
-     true,
-     true,
-     true
-    ],
-    "s2_truncated_archimedean_solid": [
-     false,
-     false,
-     false
-    ],
-    "s2_knot_theory_software_tool": [
-     false,
-     false,
-     false
-    ],
-    "s2_elementary_excitation_of_superfluid_heli": [
-     false,
-     false,
-     false
-    ],
-    "s2_famous_named_sapphire": [
-     false,
-     false,
-     false
-    ],
-    "s2_classical_orthogonal_polynomial_family": [
-     true,
-     true,
-     true
-    ],
-    "s3b1_aeshna_species": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_asian_hornbill_species": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_seadragon_species": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_british_malting_barley_variety": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_long_ashton_cider_apple_taste_classifica": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_ukrainian_sviata_vecheria_christmas_eve_": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_romanian_pig_slaughter_ignat_dish": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_beef_cut_in_taiwanese_beef_noodle_soup": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_sapporo_miso_ramen_topping": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_traditional_himalayan_alcoholic_drink": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_ivorian_dish": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_west_african_fried_snack": [
-     true,
-     true,
-     true
-    ],
-    "s3b1_hydrosilane_reductant": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_xanthene_dye": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_dimensionless_number_involving_surface_t": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_magneto_inertial_fusion_approach": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_newton_thought_experiment": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_figure_skating_turn": [
-     false,
-     false,
-     true
-    ],
-    "s3b2_woodpecker_genus": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_mulleripicus_species": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_pademelon_species": [
-     true,
-     false,
-     false
-    ],
-    "s3b2_alcelaphine_antelope": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_anole_territorial_display_behavior": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_antaresia_species": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_armenian_wine_region": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_armenian_soup": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_greek_legume_dish": [
-     true,
-     true,
-     true
-    ],
-    "s3b2_sausage_for_a_galette_saucisse": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_liquid_to_mix_with_kama": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_goan_curry_style": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_ch_teauneuf_du_pape_estate": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_eponymous_nail_finding": [
-     true,
-     false,
-     true
-    ],
-    "s3b2_spacecraft_mission_to_visit_titan": [
-     true,
-     true,
-     false
-    ],
-    "s3b2_hypothalamic_neuropeptide": [
-     false,
-     true,
-     false
-    ],
-    "s4rf2_north_american_dung_beetle_species": [
-     false,
-     false,
-     false
-    ],
-    "s4rf1_crowned_pigeon_species_goura": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_west_african_mongoose_species": [
-     false,
-     false,
-     false
-    ],
-    "s4rf1_argiope_species": [
-     false,
-     false,
-     false
-    ],
-    "s4rf1_varactor_doping_profile": [
-     false,
-     false,
-     true
-    ],
-    "s4rf2_bridge_declarer_play_technique": [
-     false,
-     false,
-     false
-    ],
-    "s4rf1_japanese_wagyu_beef_brand": [
-     false,
-     false,
-     false
-    ],
-    "s4rf1_nieder_sterreich_wine_region": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_drosophila_maternal_effect_gene": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_guatemalan_stew": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_sandpiper_species_that_breeds_in_britain": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_ddd_context_mapping_pattern": [
-     false,
-     false,
-     false
-    ],
-    "s4rf3_dwarf_rabbit_breed": [
-     false,
-     false,
-     false
-    ],
-    "s4rf3_vegetable_in_dalma": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_congolese_dish": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_naadam_festival_food": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_danelectro_guitar_model": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_indonesian_chicken_breed": [
-     false,
-     false,
-     false
-    ],
-    "s4rf3_languedoc_white_grape_variety": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_key_concept_of_qbism": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_paradox_of_definability": [
-     false,
-     false,
-     false
-    ],
-    "s4rf1_chromospheric_activity_indicator": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_attic_calendar_month": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_godwit_species": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_style_of_spin_bowling": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_cold_hardy_passiflora_species": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_statistical_paradox": [
-     false,
-     false,
-     false
-    ],
-    "s4rf1_size_of_viola_da_gamba": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_prekmurje_dish": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_washington_wine_producing_town": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_brussels_sablon_chocolatier": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_fictional_penguin_character": [
-     true,
-     true,
-     true
-    ]
-   },
-   "astra": {
-    "middle_eastern_spice_blend": [
-     false,
-     false,
-     false
-    ],
-    "s1_persian_khoresh_stew": [
-     false,
-     false,
-     false
-    ],
-    "s1_lebanese_salad": [
      false,
      false,
      false
@@ -1955,9 +1290,9 @@
      false
     ],
     "s3b2_pademelon_species": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "s3b2_alcelaphine_antelope": [
      false,
@@ -2013,498 +1348,6 @@
      false,
      false,
      false
-    ],
-    "s3b2_spacecraft_mission_to_visit_titan": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_hypothalamic_neuropeptide": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_north_american_dung_beetle_species": [
-     false,
-     false,
-     false
-    ],
-    "s4rf1_crowned_pigeon_species_goura": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_west_african_mongoose_species": [
-     false,
-     false,
-     false
-    ],
-    "s4rf1_argiope_species": [
-     false,
-     false,
-     false
-    ],
-    "s4rf1_varactor_doping_profile": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_bridge_declarer_play_technique": [
-     false,
-     true,
-     false
-    ],
-    "s4rf1_japanese_wagyu_beef_brand": [
-     false,
-     false,
-     false
-    ],
-    "s4rf1_nieder_sterreich_wine_region": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_drosophila_maternal_effect_gene": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_guatemalan_stew": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_sandpiper_species_that_breeds_in_britain": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_ddd_context_mapping_pattern": [
-     false,
-     false,
-     false
-    ],
-    "s4rf3_dwarf_rabbit_breed": [
-     false,
-     false,
-     false
-    ],
-    "s4rf3_vegetable_in_dalma": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_congolese_dish": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_naadam_festival_food": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_danelectro_guitar_model": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_indonesian_chicken_breed": [
-     false,
-     false,
-     false
-    ],
-    "s4rf3_languedoc_white_grape_variety": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_key_concept_of_qbism": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_paradox_of_definability": [
-     false,
-     false,
-     false
-    ],
-    "s4rf1_chromospheric_activity_indicator": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_attic_calendar_month": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_godwit_species": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_style_of_spin_bowling": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_cold_hardy_passiflora_species": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_statistical_paradox": [
-     false,
-     false,
-     false
-    ],
-    "s4rf1_size_of_viola_da_gamba": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_prekmurje_dish": [
-     false,
-     false,
-     false
-    ],
-    "s4rf2_washington_wine_producing_town": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_brussels_sablon_chocolatier": [
-     false,
-     false,
-     false
-    ],
-    "s4rf4_fictional_penguin_character": [
-     false,
-     false,
-     false
-    ]
-   },
-   "argon": {
-    "middle_eastern_spice_blend": [
-     false,
-     false,
-     false
-    ],
-    "s1_persian_khoresh_stew": [
-     false,
-     false,
-     false
-    ],
-    "s1_lebanese_salad": [
-     true,
-     true,
-     true
-    ],
-    "s1_augmented_sixth_chord": [
-     false,
-     false,
-     false
-    ],
-    "s1_type_of_wagashi_served_with_matcha": [
-     false,
-     false,
-     false
-    ],
-    "s1_kepler_poinsot_polyhedron": [
-     false,
-     false,
-     false
-    ],
-    "s1_species_of_ladybird_beetle": [
-     false,
-     false,
-     false
-    ],
-    "s1_m_doc_commune_appellation": [
-     false,
-     false,
-     false
-    ],
-    "s1_succulent_euphorbia_species": [
-     false,
-     false,
-     false
-    ],
-    "s1_species_of_hermit_crab": [
-     false,
-     false,
-     false
-    ],
-    "s2_hyles_species": [
-     false,
-     false,
-     false
-    ],
-    "s2_nhandu_species": [
-     false,
-     false,
-     false
-    ],
-    "s2_epipedobates_species": [
-     false,
-     false,
-     false
-    ],
-    "s2_bromeliad_genus_for_a_dart_frog_vivarium": [
-     false,
-     false,
-     false
-    ],
-    "s2_european_black_pine_subspecies": [
-     false,
-     false,
-     false
-    ],
-    "s2_peruvian_andean_highland_dish": [
-     true,
-     true,
-     true
-    ],
-    "s2_maharashtrian_sweet": [
-     false,
-     false,
-     false
-    ],
-    "s2_kerala_breakfast_dish": [
-     false,
-     false,
-     false
-    ],
-    "s2_basque_egg_dish": [
-     false,
-     false,
-     false
-    ],
-    "s2_portuguese_conventual_sweet": [
-     true,
-     false,
-     true
-    ],
-    "s2_viennese_christmas_cookie": [
-     false,
-     false,
-     false
-    ],
-    "s2_dry_style_vietnamese_noodle_dish": [
-     false,
-     false,
-     false
-    ],
-    "s2_type_of_touff_e": [
-     false,
-     false,
-     false
-    ],
-    "s2_swedish_almond_pastry": [
-     false,
-     false,
-     false
-    ],
-    "s2_tea_served_at_yum_cha": [
-     false,
-     false,
-     false
-    ],
-    "s2_base_for_buchwald_hartwig_amination": [
-     true,
-     true,
-     true
-    ],
-    "s2_platinum_hydrosilylation_catalyst": [
-     false,
-     true,
-     true
-    ],
-    "s2_truncated_archimedean_solid": [
-     false,
-     false,
-     false
-    ],
-    "s2_knot_theory_software_tool": [
-     false,
-     false,
-     false
-    ],
-    "s2_elementary_excitation_of_superfluid_heli": [
-     false,
-     false,
-     false
-    ],
-    "s2_famous_named_sapphire": [
-     false,
-     false,
-     false
-    ],
-    "s2_classical_orthogonal_polynomial_family": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_aeshna_species": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_asian_hornbill_species": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_seadragon_species": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_british_malting_barley_variety": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_long_ashton_cider_apple_taste_classifica": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_ukrainian_sviata_vecheria_christmas_eve_": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_romanian_pig_slaughter_ignat_dish": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_beef_cut_in_taiwanese_beef_noodle_soup": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_sapporo_miso_ramen_topping": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_traditional_himalayan_alcoholic_drink": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_ivorian_dish": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_west_african_fried_snack": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_hydrosilane_reductant": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_xanthene_dye": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_dimensionless_number_involving_surface_t": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_magneto_inertial_fusion_approach": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_newton_thought_experiment": [
-     false,
-     false,
-     false
-    ],
-    "s3b1_figure_skating_turn": [
-     false,
-     false,
-     true
-    ],
-    "s3b2_woodpecker_genus": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_mulleripicus_species": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_pademelon_species": [
-     true,
-     true,
-     true
-    ],
-    "s3b2_alcelaphine_antelope": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_anole_territorial_display_behavior": [
-     true,
-     false,
-     true
-    ],
-    "s3b2_antaresia_species": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_armenian_wine_region": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_armenian_soup": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_greek_legume_dish": [
-     true,
-     true,
-     true
-    ],
-    "s3b2_sausage_for_a_galette_saucisse": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_liquid_to_mix_with_kama": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_goan_curry_style": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_ch_teauneuf_du_pape_estate": [
-     false,
-     false,
-     false
-    ],
-    "s3b2_eponymous_nail_finding": [
-     false,
-     false,
-     true
     ],
     "s3b2_spacecraft_mission_to_visit_titan": [
      false,
@@ -2657,7 +1500,7 @@
      false
     ],
     "s4rf2_prekmurje_dish": [
-     true,
+     false,
      false,
      false
     ],
@@ -2674,15 +1517,11 @@
     "s4rf4_fictional_penguin_character": [
      false,
      false,
-     true
+     false
     ]
    }
   },
-  "renamed_from": {
-   "key": "directed_modulation_obscure",
-   "bank_sha": "9f5370f0b33cf27b7c407f888320b3812a59e834918bc6f4d33afd8ca8244ed5",
-   "plan": "0034"
-  }
+  "reader_routes": {}
  },
  "introspection": {
   "gate": "panel-v2",

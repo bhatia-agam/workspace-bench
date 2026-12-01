@@ -67,6 +67,12 @@ def _last_option(family: str) -> str:
         _h, items = j.load_bank(registry.bank_path(family))
         opts = j.option_sets(items)[items[0]["id"]][0]
         return p.option_lines(opts).splitlines()[-1]
+    if family == "model_specific_directed_modulation":  # plan 0132: directed_modulation's list
+        from wsbench.evals.basic.directed_modulation import prompts as p
+        from wsbench.evals.model_specific.model_specific_directed_modulation import judge as j
+
+        opts, _gold = j.shown_options(j.load_items()[1][0])
+        return p.option_lines(opts).splitlines()[-1]
     if family == "poetry":
         from wsbench.banks import load_bank as load_bank_file
         from wsbench.evals.basic.poetry.options import option_set

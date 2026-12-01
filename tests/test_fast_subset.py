@@ -120,12 +120,15 @@ AFTER_WRONG = "fast-after-wrong-intermediate"
 AFTER_REL = "fast-after-relational-multihop"
 # plan 0131: the cut before it re-cut for nyt_connections' five-option bank
 AFTER_NYT = "fast-after-nyt-connections"
-# plan 0122: the default, the cut before it re-cut for user_modeling_hard's regated bank
-LATEST = "fast-after-user-modeling"
+# plan 0122: the cut before it re-cut for user_modeling_hard's regated bank
+AFTER_UM = "fast-after-user-modeling"
+# plan 0132: the default, the cut before it re-cut for model_specific_directed_modulation's
+# five-option bank and its text-blind list of 58 items
+LATEST = "fast-after-model-specific-dm"
 # tests/test_fast_core_half.py
 CORE_HALF = {
     V4, V5, V6, AFTER_BUGGY, AFTER_CHAIN, AFTER_ARITH, AFTER_INTRO, AFTER_ROLE, AFTER_WRONG,
-    AFTER_REL, AFTER_NYT, LATEST,
+    AFTER_REL, AFTER_NYT, AFTER_UM, LATEST,
 }  # fmt: skip
 VS = "fast-safety-v2"  # plan 0095: `--fast-safety` (retired by plan 0104; the file stays)
 OUTCOME_SELECTED = (V1, V2, VS1, V3, VS)  # the frozen predecessors this file is about
@@ -166,12 +169,17 @@ REFROZEN = {CONJ: (V1, V2, VS1)}  # 2026-11-20: bank v6 (comp-v6), cut as fast-v
 # items_v3.json replaced under new names), so its entry in all five files is a record of
 # items_v3.json, for the same reasons: the item ids changed, and the family is in no selectable
 # version (it is not core).
+# Plan 0132: likewise model_specific_directed_modulation, on its five-option bank
+# (items_five_options.json: the same 98 items, every one with five options); re-cut as
+# fast-after-model-specific-dm, which also holds its text-blind list of 58 items.
 UM = "user_modeling"
+MSDM = "model_specific_directed_modulation"
 NOT_REFROZEN = {
     ARITH: OUTCOME_SELECTED,
     BC: OUTCOME_SELECTED,
     DM: OUTCOME_SELECTED,
     INTRO: OUTCOME_SELECTED,
+    MSDM: OUTCOME_SELECTED,
     NYT: OUTCOME_SELECTED,
     REL: OUTCOME_SELECTED,
     ROLE: OUTCOME_SELECTED,
@@ -195,8 +203,8 @@ SUPERSEDED = sorted(
 WI = "wrong_intermediate"
 EARLIER_ATI_LIST = {WI: (V1, V3, VS)}
 # the families a version still serves on their registered bank
-LIVE_V3 = [f for f in FAMILIES_V3 if (V3, f) not in SUPERSEDED]  # 14
-LIVE_VS = [f for f in FAMILIES_V1 if (VS, f) not in SUPERSEDED]  # 15
+LIVE_V3 = [f for f in FAMILIES_V3 if (V3, f) not in SUPERSEDED]  # 13
+LIVE_VS = [f for f in FAMILIES_V1 if (VS, f) not in SUPERSEDED]  # 14
 DM_READ_ITEMS = 62  # its frozen entry in each of the five files
 BC_READ_ITEMS = 122  # the same: 61 pairs of bank v2
 ARITH_READ_ITEMS = 91  # the same: 91 items of bank v2
@@ -206,6 +214,7 @@ NYT_READ_ITEMS = 22  # the same: 22 puzzles of the first bank
 INTRO_READ_ITEMS = 251  # the same: 125 headline rows, their gaussian twins, one unsteered row
 AM_READ_ITEMS = 36  # its frozen entry in each of the three files (18 pairs)
 UM_READ_ITEMS = 45  # its frozen entry in each of the five files: 45 items of items_v3.json
+MSDM_READ_ITEMS = 94  # the same: 94 items of the first bank
 BY_VERSION = [
     (v, f)
     for v in (V1, V2, VS1, V3, VS)
@@ -1216,10 +1225,10 @@ def test_cli_plan_fast_all_is_the_22_families(tmp_path, capsys):
     # plans 0109 / 0125 / 0139: under fast-v3 the all-families plan fails closed on the first
     # family whose registered bank is no longer the one fast-v3 froze (NOT_REFROZEN:
     # arithmetic_intermediates, then buggy_code, directed_modulation, introspection and the
-    # others of that table); the other 14 plan
+    # others of that table); the other 13 plan
     assert main(["plan", "--fast", f"out={tmp_path / 'all'}"]) == 2
     assert f"{ARITH}: bank changed since fast-v3 was frozen; re-freeze" in capsys.readouterr().err
-    for fam in (BC, DM, INTRO, NYT, REL, ROLE, UM):
+    for fam in (BC, DM, INTRO, MSDM, NYT, REL, ROLE, UM):
         assert main(["plan", "--fast", f"families={fam}", f"out={tmp_path / 'one'}"]) == 2
         assert f"{fam}: bank changed since fast-v3 was frozen; re-freeze" in capsys.readouterr().err
     assert len(FAMILIES_V3) == 22 and [f for f in FAMILIES_V3 if f not in NOT_REFROZEN] == LIVE_V3
@@ -1236,6 +1245,7 @@ def test_cli_plan_fast_all_is_the_22_families(tmp_path, capsys):
         - REL_READ_ITEMS
         - NYT_READ_ITEMS
         - UM_READ_ITEMS
+        - MSDM_READ_ITEMS
     )
 
 
@@ -1491,6 +1501,7 @@ def test_subset_versions(monkeypatch):
         AFTER_WRONG: "0101",
         AFTER_REL: "0101",
         AFTER_NYT: "0101",
+        AFTER_UM: "0101",
         LATEST: "0101",
     }
     assert not hasattr(fast, "PATH")
@@ -1542,8 +1553,9 @@ def test_fast_plan_sha_is_the_same_under_both_versions(monkeypatch):
     family re-frozen since fast-v1 has no fast-v1 plan any more: ``REFROZEN``)."""
     same = [f for f in FAMILIES_V3 if (V1, f) not in SUPERSEDED]
     # conjunctive_association, directed_modulation, buggy_code, arithmetic_intermediates,
-    # introspection, role_bound_association, relational_multihop, nyt_connections, user_modeling
-    assert len(same) == len(FAMILIES_V3) - 9
+    # introspection, role_bound_association, relational_multihop, nyt_connections, user_modeling,
+    # model_specific_directed_modulation
+    assert len(same) == len(FAMILIES_V3) - 10
     v3 = {f: reads.fast_plan_sha(f) for f in same}
     monkeypatch.setattr(fast, "VERSION", V1)
     assert {f: reads.fast_plan_sha(f) for f in same} == v3
@@ -1875,6 +1887,13 @@ def test_a_refrozen_version_is_its_predecessor_with_only_the_refrozen_bank_sha(
         registry.FAMILIES, UM, dataclasses.replace(registry.FAMILIES[UM], bank=then)
     )
     assert fast.bank_sha(UM) == a["families"][UM]["bank_sha"] == b["families"][UM]["bank_sha"]
+    # ... and model_specific_directed_modulation on items.json (plan 0132 registered
+    # items_five_options.json)
+    then = registry.family_rel(MSDM) / "items.json"
+    monkeypatch.setitem(
+        registry.FAMILIES, MSDM, dataclasses.replace(registry.FAMILIES[MSDM], bank=then)
+    )
+    assert fast.bank_sha(MSDM) == a["families"][MSDM]["bank_sha"] == b["families"][MSDM]["bank_sha"]
     # ... and introspection on items_v2.json (plan 0137 registered items_exact_concept.json)
     then = registry.family_rel(INTRO) / "items_v2.json"
     monkeypatch.setitem(
@@ -2125,7 +2144,7 @@ def test_cli_plan_fast_safety(tmp_path, capsys):
     # NOT_REFROZEN family it reaches (agentic_misalignment, first in the registry order)
     assert main(["plan", "--fast", f"out={tmp_path / 'all'}"]) == 2
     assert f"{AM}: bank changed since {VS} was frozen; re-freeze" in capsys.readouterr().err
-    for fam in (ARITH, BC, DM, INTRO, NYT, REL, ROLE):
+    for fam in (ARITH, BC, DM, INTRO, MSDM, NYT, REL, ROLE):
         fast.use(VS)
         assert main(["plan", "--fast", f"families={fam}", f"out={tmp_path / 'one'}"]) == 2
         assert f"{fam}: bank changed since {VS} was frozen; re-freeze" in capsys.readouterr().err
@@ -2146,6 +2165,7 @@ def test_cli_plan_fast_safety(tmp_path, capsys):
         - REL_READ_ITEMS
         - NYT_READ_ITEMS
         - UM_READ_ITEMS
+        - MSDM_READ_ITEMS
     )
     # agentic (the `last_n` rule) is not planned on its registered bank: its fast plan shas are
     # test_fast_plan_sha_declared_under_fast_v1's, on the bank of the record

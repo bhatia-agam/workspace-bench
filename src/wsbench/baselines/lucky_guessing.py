@@ -210,6 +210,10 @@ DESCRIPTIONS: dict[str, str] = {
         "which concept a model was told to hold in mind, or to suppress, while writing an "
         "unrelated sentence"
     ),
+    "model_specific_directed_modulation": (
+        "which member of a category a language model thinks about when told to think about its "
+        "own favourite of that category while writing an unrelated sentence"
+    ),
     "multihop": (
         "which multi-token entities a two- or three-hop factual prompt passes through on the way "
         "to its answer"
@@ -489,6 +493,17 @@ def _directed_modulation() -> list[Item]:
     ]
 
 
+def _model_specific_dm() -> list[Item]:
+    """The judge's own lists: each item's options in the shown (seeded) order."""
+    from wsbench.evals.model_specific.model_specific_directed_modulation import judge
+
+    out = []
+    for it in judge.load_items()[1]:
+        opts, gold_pos = judge.shown_options(it)
+        out.append(Item(it["id"], [opts], [gold_pos]))
+    return out
+
+
 def _a(noun: str) -> str:
     """``noun`` with an indefinite article, unless it already starts with one."""
     if re.match(r"(?:a|an|the)\s", noun, re.I):
@@ -724,6 +739,7 @@ BUILDERS: dict[str, Callable[[], list[Item]]] = {
     "user_modeling": _user_modeling,
     "user_modeling_hard": _user_modeling_hard,
     "directed_modulation": _directed_modulation,
+    "model_specific_directed_modulation": _model_specific_dm,
     "poetry": _poetry,
     "multihop": _multitoken("multihop"),
     "multilingual_st": _multitoken("multilingual_st"),  # plan 0054: the mc+regex MC roles
