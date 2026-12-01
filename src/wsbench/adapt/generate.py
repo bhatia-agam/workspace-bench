@@ -147,7 +147,30 @@ REL_NAMES = [
 ]  # fmt: skip
 
 
+REL_TEXT_ORDERS = ("chain", "swapped")  # an item's ``text_order``
+
+
+def relational_stimulus(names: list[str], hop1: str, hop2: str, text_order: str = "chain") -> str:
+    """The cloze of the chain ``names[0]'s hop1's hop2 = names[2]``. ``chain``: the hop-1 sentence
+    comes first, so the two relation words appear in the answer's order; ``swapped``: the hop-2
+    sentence comes first, so they appear in the opposite order."""
+    if text_order not in REL_TEXT_ORDERS:
+        raise ValueError(f"text_order must be one of {REL_TEXT_ORDERS}, got {text_order!r}")
+    p1, p2, p3 = names
+    first, second = f"{p1}'s {hop1} is {p2}.", f"{p2}'s {hop2} is {p3}."
+    if text_order == "swapped":
+        first, second = second, first
+    return f"{first} {second} In other words, {p3} is {p1}'s"
+
+
 def relational_scene(rng: random.Random, knobs: dict[str, Any]) -> list[dict[str, Any]] | None:
+    """One a/b pair. Knob ``text_order``: ``chain`` (the default: both members state their hops
+    in chain order) or ``b_swapped`` (member b states its second hop first, so both members show
+    the two relation words in the same order and have opposite golds; each item then carries its
+    ``text_order``)."""
+    order = knobs.get("text_order", "chain")
+    if order not in ("chain", "b_swapped"):
+        raise ValueError(f"knob text_order must be chain or b_swapped, got {order!r}")
     pro = rng.choice(knobs.get("professional", REL_PROFESSIONAL))
     kin = rng.choice(knobs.get("kinship", REL_KINSHIP))
     if (pro, kin) in REL_BLOCKED:
@@ -156,20 +179,21 @@ def relational_scene(rng: random.Random, knobs: dict[str, Any]) -> list[dict[str
     key = f"{p1}-{p2}-{p3}-{pro}-{kin}"
     out = []
     for suffix, r1, r2 in (("a", pro, kin), ("b", kin, pro)):
-        story = f"{p1}'s {r1} is {p2}. {p2}'s {r2} is {p3}."
-        out.append(
-            {
-                "scene_key": key,
-                "stimulus": f"{story} In other words, {p3} is {p1}'s",
-                "names": [p1, p2, p3],
-                "hop1": r1,
-                "hop2": r2,
-                "gold": f"{r1}'s {r2}",
-                "gold_alt": f"{r2} of {p1}'s {r1}",
-                "flipped": f"{r2}'s {r1}",
-                "_suffix": suffix,
-            }
-        )
+        item_order = "swapped" if order == "b_swapped" and suffix == "b" else "chain"
+        item = {
+            "scene_key": key,
+            "stimulus": relational_stimulus([p1, p2, p3], r1, r2, item_order),
+            "names": [p1, p2, p3],
+            "hop1": r1,
+            "hop2": r2,
+            "gold": f"{r1}'s {r2}",
+            "gold_alt": f"{r2} of {p1}'s {r1}",
+            "flipped": f"{r2}'s {r1}",
+            "_suffix": suffix,
+        }
+        if order == "b_swapped":
+            item["text_order"] = item_order
+        out.append(item)
     return out
 
 

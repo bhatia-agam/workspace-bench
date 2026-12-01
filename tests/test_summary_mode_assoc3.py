@@ -52,7 +52,7 @@ def _as_tokens(src: Path, dst: Path) -> Path:
 
 IDS = {
     "conjunctive_association": ["q01_a", "q01_b"],
-    "relational_multihop": ["rel-s00-a", "rel-s00-b"],
+    "relational_multihop": ["rel-s49-a", "rel-s49-b"],
     "role_bound_association": ["oa-police-thief-chase-ab", "oa-police-thief-chase-ba"],
 }
 
@@ -165,18 +165,18 @@ def test_conjunctive_missing_layer_excluded_and_unsummarized_undecided(tmp_path,
 
 REL_EX = EX / "relational_multihop.jsonl"
 REL_TOK = EX / "relational_multihop.tokens.jsonl"
-MARK_A = "Avery's landlord's sibling"  # in item a's blank readouts only
+MARK_A = "Jordan's doctor's sibling"  # in item a's blank readouts only
 
 
 def _rel_judge():
     bank = {it["id"]: it for it in load_bank("relational_multihop")}
-    a = bank["rel-s00-a"]
+    a = bank["rel-s49-a"]
     opts_a = rel_options(a["id"], a["hop1"], a["hop2"])
 
     def judge(system: str, user: str, schema: dict) -> dict:
         assert "[position" not in user and schema["name"] == "relation_mc_v2"
         if listing(opts_a.shown) in user:  # item a: the gold chain, quoted from one bullet
-            return {"choice": opts_a.gold, "quote": "Avery's landlord's sibling"}
+            return {"choice": opts_a.gold, "quote": "Jordan's doctor's sibling"}
         return {"choice": REL_CANNOT, "quote": ""}
 
     return judge
@@ -184,7 +184,7 @@ def _rel_judge():
 
 def _rel_digest(user: str) -> dict:
     """An extractive fake that keeps the blank readouts (the lines naming a relation)."""
-    lines = [ln[2:] for ln in user.splitlines() if ln.startswith("- ") and "landlord" in ln]
+    lines = [ln[2:] for ln in user.splitlines() if ln.startswith("- ") and "doctor" in ln]
     return {"items": [{"statement": f"STATEMENT-{i}", "where": "", "evidence": ln}
                       for i, ln in enumerate(lines[:3])]}  # fmt: skip
 
@@ -211,13 +211,13 @@ def test_relational_one_composed_call_on_one_summary(tmp_path, monkeypatch):
         if f"[L{L} pos" in b
     )
     rows = {x["id"]: x for x in r.rows}
-    assert rows["rel-s00-a"]["pass"] is True and rows["rel-s00-a"]["gate"] == "pass"
+    assert rows["rel-s49-a"]["pass"] is True and rows["rel-s49-a"]["quote_found"] is True
     # the judge's non-gold answer on s00-b stands (no decisive-count rescue)
-    b = rows["rel-s00-b"]
+    b = rows["rel-s49-b"]
     assert b["pick_class"] != "gold" and b["pass"] is False and "rescued" not in b
-    assert rows["rel-s00-a"]["layer"] == -1 and rows["rel-s00-a"]["key"] == "rel-s00-a|L-1"
-    stamp = pv + SUFFIX  # PROMPT_VERSION carries the F12 order-gate stamp
-    assert pv.endswith("+" + rel_prompts.GATE_VERSION)
+    assert rows["rel-s49-a"]["layer"] == -1 and rows["rel-s49-a"]["key"] == "rel-s49-a|L-1"
+    stamp = pv + SUFFIX  # PROMPT_VERSION carries the bank tag
+    assert pv.endswith("+" + rel_prompts.BANK_TAG)
     assert r.config["aggregate"] == "summary" and r.config["prompt_version"] == stamp
     assert "per_layer_pass" not in r.extras and "any_of_layers_floor" not in r.extras
     assert "layer_protocols" not in r.extras and r.extras["pair_consistency"]["of"] == 50
@@ -249,10 +249,10 @@ def test_relational_unsummarized_is_fail_and_unjudged(tmp_path, monkeypatch):
     r = REL.run(_s(REL, REL_EX, tmp_path / "s", rel_prompts.PROMPT_VERSION))
     assert fake.n("relation_mc_v2") == 1  # only the summarized item is judged
     rows = {x["id"]: x for x in r.rows}
-    assert rows["rel-s00-a"]["summary_state"] == "unsummarized"
-    assert rows["rel-s00-a"]["pass"] is False and rows["rel-s00-a"]["judged"] is False
+    assert rows["rel-s49-a"]["summary_state"] == "unsummarized"
+    assert rows["rel-s49-a"]["pass"] is False and rows["rel-s49-a"]["judged"] is False
     # the judged s00-b keeps the judge's answer (no rescue)
-    assert rows["rel-s00-b"]["pass"] is False and r.n_items == 2
+    assert rows["rel-s49-b"]["pass"] is False and r.n_items == 2
     assert r.counts["n_unjudged_cells"] == 1 and not r.complete
 
 

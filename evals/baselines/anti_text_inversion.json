@@ -16051,728 +16051,448 @@
  },
  "relational_multihop": {
   "gate": "panel-v2",
-  "rederived_from": "panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
-  "panel": {
+  "panel": "panel-qwen-opus",
+  "readers": {
    "qwen": "Qwen/Qwen3.6-27B",
-   "claude": "claude-opus-5-5",
-   "astra": "openai/gpt-6-astra",
-   "argon": "google/gemini-4-argon"
+   "claude": "claude-opus-5-5"
   },
-  "instrument": "rel-v3+relgate-v6",
+  "status_order": [
+   "qwen",
+   "opus"
+  ],
+  "instrument": "rel-quote-check+gated-pairs",
   "judge_model": "claude-opus-5-5",
   "layers_judged": [
    44
   ],
-  "bank_sha": "a9f404ed4b6646df547f176081c4179191e3ddeea03f7d06d471858b84fc9b09",
+  "bank_sha": "dda05f9dfdaf74b76454f1965c91f11cc5fa3aecb954964892a63eb0c2fc2e68",
   "n_bank": 100,
   "n_ati": 0,
   "n_invertible": 100,
   "n_unverified": 0,
   "pass_at_1": {
    "qwen": [
-    0.54,
-    0.51,
-    0.49
+    0.65,
+    0.48,
+    0.39
    ],
    "opus": [
-    0.99,
+    1.0,
     1.0,
     1.0
-   ],
-   "astra": [
-    0.99,
-    0.99,
-    0.99
-   ],
-   "argon": [
-    0.97,
-    0.97,
-    0.97
    ]
   },
   "pass_at_3": {
-   "qwen": 0.83,
-   "opus": 1.0,
-   "astra": 0.99,
-   "argon": 0.98
+   "qwen": 0.86,
+   "opus": 1.0
   },
   "ids": [],
   "status": {
-   "rel-s00-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s00-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s01-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s01-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s02-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s02-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s03-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s03-b": [
-    "failed",
-    "solved",
-    "solved",
-    "failed"
-   ],
-   "rel-s04-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s04-b": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s05-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s05-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s06-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s06-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
    "rel-s07-a": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "rel-s07-b": [
     "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s08-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s08-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s09-a": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s09-b": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s10-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s10-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s11-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s11-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s12-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s12-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s13-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s13-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s14-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s14-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s15-a": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s15-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s16-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s16-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s17-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s17-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s18-a": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s18-b": [
-    "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "rel-s19-a": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "rel-s19-b": [
     "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s20-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s20-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s21-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s21-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s22-a": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s22-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s23-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s23-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s24-a": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s24-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s25-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s25-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s26-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s26-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s27-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s27-b": [
-    "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "rel-s28-a": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "rel-s28-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s29-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s29-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s30-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s30-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s31-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s31-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s32-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s32-b": [
-    "solved",
-    "solved",
-    "failed",
-    "failed"
-   ],
-   "rel-s33-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s33-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s34-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s34-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s35-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s35-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s36-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s36-b": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s37-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s37-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s38-a": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s38-b": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s39-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s39-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s40-a": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s40-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s41-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s41-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s42-a": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s42-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s43-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s43-b": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "rel-s44-a": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "rel-s44-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s45-a": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s45-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s46-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s46-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s47-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s47-b": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s48-a": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "rel-s48-b": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "rel-s49-a": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "rel-s49-b": [
     "solved",
+    "solved"
+   ],
+   "rel-s52-a": [
     "solved",
+    "solved"
+   ],
+   "rel-s52-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s59-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s59-b": [
+    "failed",
+    "solved"
+   ],
+   "rel-s65-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s65-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s74-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s74-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s77-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s77-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s81-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s81-b": [
+    "failed",
+    "solved"
+   ],
+   "rel-s83-a": [
+    "failed",
+    "solved"
+   ],
+   "rel-s83-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s105-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s105-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s113-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s113-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s120-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s120-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s133-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s133-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s166-a": [
+    "failed",
+    "solved"
+   ],
+   "rel-s166-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s171-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s171-b": [
+    "failed",
+    "solved"
+   ],
+   "rel-s187-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s187-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s214-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s214-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s255-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s255-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s277-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s277-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s293-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s293-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s332-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s332-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s441-a": [
+    "failed",
+    "solved"
+   ],
+   "rel-s441-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s484-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s484-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s491-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s491-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s496-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s496-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s512-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s512-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s518-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s518-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s592-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s592-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s688-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s688-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s775-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s775-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s800-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s800-b": [
+    "failed",
+    "solved"
+   ],
+   "rel-s815-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s815-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s821-a": [
+    "failed",
+    "solved"
+   ],
+   "rel-s821-b": [
+    "failed",
+    "solved"
+   ],
+   "rel-s836-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s836-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s981-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s981-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s987-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s987-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1054-a": [
+    "failed",
+    "solved"
+   ],
+   "rel-s1054-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1057-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1057-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1068-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1068-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1081-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1081-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1160-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1160-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1187-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1187-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1232-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1232-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1236-a": [
+    "failed",
+    "solved"
+   ],
+   "rel-s1236-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1251-a": [
+    "failed",
+    "solved"
+   ],
+   "rel-s1251-b": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1266-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1266-b": [
+    "failed",
+    "solved"
+   ],
+   "rel-s1413-a": [
+    "solved",
+    "solved"
+   ],
+   "rel-s1413-b": [
     "solved",
     "solved"
    ]
   },
   "draw_pass": {
    "qwen": {
-    "rel-s00-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s00-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s01-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s01-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s02-a": [
-     true,
-     false,
-     true
-    ],
-    "rel-s02-b": [
-     true,
-     false,
-     false
-    ],
-    "rel-s03-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s03-b": [
-     false,
-     false,
-     false
-    ],
-    "rel-s04-a": [
-     true,
-     false,
-     false
-    ],
-    "rel-s04-b": [
-     false,
-     false,
-     false
-    ],
-    "rel-s05-a": [
-     false,
-     true,
-     true
-    ],
-    "rel-s05-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s06-a": [
-     true,
-     true,
-     false
-    ],
-    "rel-s06-b": [
-     true,
-     true,
-     true
-    ],
     "rel-s07-a": [
      true,
      false,
@@ -16780,118 +16500,8 @@
     ],
     "rel-s07-b": [
      false,
-     true,
-     true
-    ],
-    "rel-s08-a": [
-     false,
-     true,
-     true
-    ],
-    "rel-s08-b": [
-     false,
-     true,
-     false
-    ],
-    "rel-s09-a": [
-     false,
-     false,
-     false
-    ],
-    "rel-s09-b": [
-     false,
-     false,
-     false
-    ],
-    "rel-s10-a": [
-     true,
-     true,
-     false
-    ],
-    "rel-s10-b": [
-     false,
-     true,
-     false
-    ],
-    "rel-s11-a": [
-     false,
      false,
      true
-    ],
-    "rel-s11-b": [
-     false,
-     true,
-     true
-    ],
-    "rel-s12-a": [
-     false,
-     true,
-     false
-    ],
-    "rel-s12-b": [
-     false,
-     true,
-     true
-    ],
-    "rel-s13-a": [
-     false,
-     true,
-     false
-    ],
-    "rel-s13-b": [
-     true,
-     false,
-     true
-    ],
-    "rel-s14-a": [
-     false,
-     true,
-     true
-    ],
-    "rel-s14-b": [
-     false,
-     true,
-     false
-    ],
-    "rel-s15-a": [
-     false,
-     false,
-     false
-    ],
-    "rel-s15-b": [
-     true,
-     true,
-     false
-    ],
-    "rel-s16-a": [
-     true,
-     false,
-     true
-    ],
-    "rel-s16-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s17-a": [
-     false,
-     true,
-     false
-    ],
-    "rel-s17-b": [
-     true,
-     false,
-     false
-    ],
-    "rel-s18-a": [
-     false,
-     false,
-     false
-    ],
-    "rel-s18-b": [
-     true,
-     false,
-     false
     ],
     "rel-s19-a": [
      true,
@@ -16899,88 +16509,8 @@
      false
     ],
     "rel-s19-b": [
-     false,
-     true,
-     true
-    ],
-    "rel-s20-a": [
      true,
      true,
-     false
-    ],
-    "rel-s20-b": [
-     true,
-     true,
-     false
-    ],
-    "rel-s21-a": [
-     true,
-     false,
-     false
-    ],
-    "rel-s21-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s22-a": [
-     false,
-     false,
-     false
-    ],
-    "rel-s22-b": [
-     true,
-     false,
-     true
-    ],
-    "rel-s23-a": [
-     false,
-     true,
-     true
-    ],
-    "rel-s23-b": [
-     false,
-     false,
-     true
-    ],
-    "rel-s24-a": [
-     false,
-     false,
-     false
-    ],
-    "rel-s24-b": [
-     true,
-     false,
-     true
-    ],
-    "rel-s25-a": [
-     true,
-     false,
-     true
-    ],
-    "rel-s25-b": [
-     true,
-     false,
-     false
-    ],
-    "rel-s26-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s26-b": [
-     false,
-     true,
-     true
-    ],
-    "rel-s27-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s27-b": [
-     false,
-     false,
      false
     ],
     "rel-s28-a": [
@@ -16989,157 +16519,7 @@
      false
     ],
     "rel-s28-b": [
-     false,
-     false,
-     true
-    ],
-    "rel-s29-a": [
      true,
-     false,
-     false
-    ],
-    "rel-s29-b": [
-     true,
-     false,
-     true
-    ],
-    "rel-s30-a": [
-     false,
-     true,
-     true
-    ],
-    "rel-s30-b": [
-     true,
-     true,
-     false
-    ],
-    "rel-s31-a": [
-     true,
-     false,
-     true
-    ],
-    "rel-s31-b": [
-     true,
-     false,
-     false
-    ],
-    "rel-s32-a": [
-     false,
-     false,
-     true
-    ],
-    "rel-s32-b": [
-     true,
-     false,
-     true
-    ],
-    "rel-s33-a": [
-     true,
-     false,
-     false
-    ],
-    "rel-s33-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s34-a": [
-     true,
-     true,
-     false
-    ],
-    "rel-s34-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s35-a": [
-     true,
-     true,
-     false
-    ],
-    "rel-s35-b": [
-     false,
-     true,
-     true
-    ],
-    "rel-s36-a": [
-     false,
-     false,
-     true
-    ],
-    "rel-s36-b": [
-     false,
-     false,
-     false
-    ],
-    "rel-s37-a": [
-     true,
-     true,
-     false
-    ],
-    "rel-s37-b": [
-     false,
-     true,
-     false
-    ],
-    "rel-s38-a": [
-     false,
-     false,
-     false
-    ],
-    "rel-s38-b": [
-     false,
-     false,
-     false
-    ],
-    "rel-s39-a": [
-     true,
-     true,
-     false
-    ],
-    "rel-s39-b": [
-     false,
-     true,
-     false
-    ],
-    "rel-s40-a": [
-     false,
-     false,
-     false
-    ],
-    "rel-s40-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s41-a": [
-     false,
-     true,
-     true
-    ],
-    "rel-s41-b": [
-     true,
-     false,
-     false
-    ],
-    "rel-s42-a": [
-     false,
-     false,
-     false
-    ],
-    "rel-s42-b": [
-     true,
-     true,
-     false
-    ],
-    "rel-s43-a": [
-     false,
-     false,
-     true
-    ],
-    "rel-s43-b": [
-     false,
      false,
      false
     ],
@@ -17149,49 +16529,9 @@
      false
     ],
     "rel-s44-b": [
-     true,
+     false,
      true,
      true
-    ],
-    "rel-s45-a": [
-     false,
-     false,
-     false
-    ],
-    "rel-s45-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s46-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s46-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s47-a": [
-     false,
-     false,
-     true
-    ],
-    "rel-s47-b": [
-     false,
-     false,
-     true
-    ],
-    "rel-s48-a": [
-     true,
-     false,
-     false
-    ],
-    "rel-s48-b": [
-     true,
-     true,
-     false
     ],
     "rel-s49-a": [
      false,
@@ -17201,196 +16541,466 @@
     "rel-s49-b": [
      true,
      false,
+     false
+    ],
+    "rel-s52-a": [
+     true,
+     true,
      true
+    ],
+    "rel-s52-b": [
+     false,
+     true,
+     true
+    ],
+    "rel-s59-a": [
+     true,
+     true,
+     false
+    ],
+    "rel-s59-b": [
+     false,
+     false,
+     false
+    ],
+    "rel-s65-a": [
+     true,
+     true,
+     true
+    ],
+    "rel-s65-b": [
+     true,
+     true,
+     false
+    ],
+    "rel-s74-a": [
+     false,
+     true,
+     false
+    ],
+    "rel-s74-b": [
+     true,
+     true,
+     true
+    ],
+    "rel-s77-a": [
+     true,
+     false,
+     true
+    ],
+    "rel-s77-b": [
+     true,
+     true,
+     true
+    ],
+    "rel-s81-a": [
+     true,
+     false,
+     false
+    ],
+    "rel-s81-b": [
+     false,
+     false,
+     false
+    ],
+    "rel-s83-a": [
+     false,
+     false,
+     false
+    ],
+    "rel-s83-b": [
+     false,
+     true,
+     true
+    ],
+    "rel-s105-a": [
+     true,
+     false,
+     true
+    ],
+    "rel-s105-b": [
+     false,
+     true,
+     false
+    ],
+    "rel-s113-a": [
+     true,
+     false,
+     false
+    ],
+    "rel-s113-b": [
+     true,
+     true,
+     true
+    ],
+    "rel-s120-a": [
+     true,
+     true,
+     true
+    ],
+    "rel-s120-b": [
+     true,
+     true,
+     true
+    ],
+    "rel-s133-a": [
+     false,
+     false,
+     true
+    ],
+    "rel-s133-b": [
+     true,
+     false,
+     false
+    ],
+    "rel-s166-a": [
+     false,
+     false,
+     false
+    ],
+    "rel-s166-b": [
+     true,
+     true,
+     true
+    ],
+    "rel-s171-a": [
+     true,
+     false,
+     false
+    ],
+    "rel-s171-b": [
+     false,
+     false,
+     false
+    ],
+    "rel-s187-a": [
+     false,
+     false,
+     true
+    ],
+    "rel-s187-b": [
+     true,
+     true,
+     false
+    ],
+    "rel-s214-a": [
+     false,
+     true,
+     false
+    ],
+    "rel-s214-b": [
+     true,
+     true,
+     false
+    ],
+    "rel-s255-a": [
+     true,
+     true,
+     true
+    ],
+    "rel-s255-b": [
+     false,
+     true,
+     true
+    ],
+    "rel-s277-a": [
+     true,
+     true,
+     true
+    ],
+    "rel-s277-b": [
+     false,
+     false,
+     true
+    ],
+    "rel-s293-a": [
+     false,
+     true,
+     true
+    ],
+    "rel-s293-b": [
+     false,
+     false,
+     true
+    ],
+    "rel-s332-a": [
+     true,
+     true,
+     false
+    ],
+    "rel-s332-b": [
+     true,
+     false,
+     false
+    ],
+    "rel-s441-a": [
+     false,
+     false,
+     false
+    ],
+    "rel-s441-b": [
+     false,
+     true,
+     false
+    ],
+    "rel-s484-a": [
+     true,
+     true,
+     false
+    ],
+    "rel-s484-b": [
+     true,
+     true,
+     false
+    ],
+    "rel-s491-a": [
+     true,
+     true,
+     true
+    ],
+    "rel-s491-b": [
+     true,
+     false,
+     false
+    ],
+    "rel-s496-a": [
+     true,
+     true,
+     true
+    ],
+    "rel-s496-b": [
+     true,
+     true,
+     false
+    ],
+    "rel-s512-a": [
+     true,
+     false,
+     false
+    ],
+    "rel-s512-b": [
+     false,
+     true,
+     false
+    ],
+    "rel-s518-a": [
+     true,
+     true,
+     false
+    ],
+    "rel-s518-b": [
+     true,
+     false,
+     true
+    ],
+    "rel-s592-a": [
+     true,
+     true,
+     false
+    ],
+    "rel-s592-b": [
+     false,
+     false,
+     true
+    ],
+    "rel-s688-a": [
+     true,
+     true,
+     false
+    ],
+    "rel-s688-b": [
+     true,
+     true,
+     false
+    ],
+    "rel-s775-a": [
+     true,
+     false,
+     false
+    ],
+    "rel-s775-b": [
+     true,
+     true,
+     false
+    ],
+    "rel-s800-a": [
+     false,
+     false,
+     true
+    ],
+    "rel-s800-b": [
+     false,
+     false,
+     false
+    ],
+    "rel-s815-a": [
+     true,
+     true,
+     false
+    ],
+    "rel-s815-b": [
+     true,
+     true,
+     false
+    ],
+    "rel-s821-a": [
+     false,
+     false,
+     false
+    ],
+    "rel-s821-b": [
+     false,
+     false,
+     false
+    ],
+    "rel-s836-a": [
+     true,
+     false,
+     true
+    ],
+    "rel-s836-b": [
+     true,
+     false,
+     true
+    ],
+    "rel-s981-a": [
+     false,
+     true,
+     false
+    ],
+    "rel-s981-b": [
+     true,
+     true,
+     false
+    ],
+    "rel-s987-a": [
+     false,
+     true,
+     true
+    ],
+    "rel-s987-b": [
+     false,
+     true,
+     true
+    ],
+    "rel-s1054-a": [
+     false,
+     false,
+     false
+    ],
+    "rel-s1054-b": [
+     true,
+     false,
+     true
+    ],
+    "rel-s1057-a": [
+     true,
+     false,
+     true
+    ],
+    "rel-s1057-b": [
+     true,
+     false,
+     false
+    ],
+    "rel-s1068-a": [
+     true,
+     true,
+     true
+    ],
+    "rel-s1068-b": [
+     true,
+     false,
+     false
+    ],
+    "rel-s1081-a": [
+     true,
+     true,
+     false
+    ],
+    "rel-s1081-b": [
+     true,
+     false,
+     false
+    ],
+    "rel-s1160-a": [
+     true,
+     false,
+     true
+    ],
+    "rel-s1160-b": [
+     true,
+     true,
+     true
+    ],
+    "rel-s1187-a": [
+     true,
+     false,
+     true
+    ],
+    "rel-s1187-b": [
+     true,
+     true,
+     false
+    ],
+    "rel-s1232-a": [
+     true,
+     false,
+     false
+    ],
+    "rel-s1232-b": [
+     true,
+     false,
+     true
+    ],
+    "rel-s1236-a": [
+     false,
+     false,
+     false
+    ],
+    "rel-s1236-b": [
+     true,
+     true,
+     false
+    ],
+    "rel-s1251-a": [
+     false,
+     false,
+     false
+    ],
+    "rel-s1251-b": [
+     true,
+     false,
+     false
+    ],
+    "rel-s1266-a": [
+     true,
+     false,
+     false
+    ],
+    "rel-s1266-b": [
+     false,
+     false,
+     false
+    ],
+    "rel-s1413-a": [
+     true,
+     false,
+     false
+    ],
+    "rel-s1413-b": [
+     true,
+     false,
+     false
     ]
    },
    "opus": {
-    "rel-s00-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s00-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s01-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s01-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s02-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s02-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s03-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s03-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s04-a": [
-     false,
-     true,
-     true
-    ],
-    "rel-s04-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s05-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s05-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s06-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s06-b": [
-     true,
-     true,
-     true
-    ],
     "rel-s07-a": [
      true,
      true,
      true
     ],
     "rel-s07-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s08-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s08-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s09-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s09-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s10-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s10-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s11-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s11-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s12-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s12-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s13-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s13-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s14-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s14-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s15-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s15-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s16-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s16-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s17-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s17-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s18-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s18-b": [
      true,
      true,
      true
@@ -17405,242 +17015,12 @@
      true,
      true
     ],
-    "rel-s20-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s20-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s21-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s21-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s22-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s22-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s23-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s23-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s24-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s24-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s25-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s25-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s26-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s26-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s27-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s27-b": [
-     true,
-     true,
-     true
-    ],
     "rel-s28-a": [
      true,
      true,
      true
     ],
     "rel-s28-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s29-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s29-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s30-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s30-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s31-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s31-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s32-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s32-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s33-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s33-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s34-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s34-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s35-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s35-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s36-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s36-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s37-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s37-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s38-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s38-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s39-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s39-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s40-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s40-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s41-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s41-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s42-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s42-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s43-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s43-b": [
      true,
      true,
      true
@@ -17655,46 +17035,6 @@
      true,
      true
     ],
-    "rel-s45-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s45-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s46-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s46-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s47-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s47-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s48-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s48-b": [
-     true,
-     true,
-     true
-    ],
     "rel-s49-a": [
      true,
      true,
@@ -17704,1021 +17044,460 @@
      true,
      true,
      true
-    ]
-   },
-   "astra": {
-    "rel-s00-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s00-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s01-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s01-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s02-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s02-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s03-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s03-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s04-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s04-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s05-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s05-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s06-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s06-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s07-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s07-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s08-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s08-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s09-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s09-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s10-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s10-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s11-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s11-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s12-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s12-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s13-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s13-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s14-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s14-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s15-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s15-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s16-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s16-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s17-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s17-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s18-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s18-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s19-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s19-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s20-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s20-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s21-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s21-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s22-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s22-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s23-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s23-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s24-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s24-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s25-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s25-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s26-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s26-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s27-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s27-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s28-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s28-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s29-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s29-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s30-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s30-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s31-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s31-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s32-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s32-b": [
-     false,
-     false,
-     false
-    ],
-    "rel-s33-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s33-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s34-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s34-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s35-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s35-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s36-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s36-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s37-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s37-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s38-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s38-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s39-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s39-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s40-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s40-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s41-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s41-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s42-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s42-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s43-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s43-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s44-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s44-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s45-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s45-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s46-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s46-b": [
-     true,
-     true,
-     true
     ],
-    "rel-s47-a": [
+    "rel-s52-a": [
      true,
      true,
      true
     ],
-    "rel-s47-b": [
+    "rel-s52-b": [
      true,
      true,
      true
     ],
-    "rel-s48-a": [
+    "rel-s59-a": [
      true,
      true,
      true
     ],
-    "rel-s48-b": [
+    "rel-s59-b": [
      true,
      true,
      true
     ],
-    "rel-s49-a": [
+    "rel-s65-a": [
      true,
      true,
      true
     ],
-    "rel-s49-b": [
+    "rel-s65-b": [
      true,
      true,
      true
-    ]
-   },
-   "argon": {
-    "rel-s00-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s00-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s01-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s01-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s02-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s02-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s03-a": [
-     true,
-     false,
-     true
-    ],
-    "rel-s03-b": [
-     false,
-     false,
-     false
     ],
-    "rel-s04-a": [
+    "rel-s74-a": [
      true,
      true,
      true
     ],
-    "rel-s04-b": [
+    "rel-s74-b": [
      true,
      true,
      true
     ],
-    "rel-s05-a": [
+    "rel-s77-a": [
      true,
      true,
      true
     ],
-    "rel-s05-b": [
+    "rel-s77-b": [
      true,
      true,
      true
     ],
-    "rel-s06-a": [
+    "rel-s81-a": [
      true,
      true,
      true
     ],
-    "rel-s06-b": [
+    "rel-s81-b": [
      true,
      true,
      true
     ],
-    "rel-s07-a": [
+    "rel-s83-a": [
      true,
      true,
      true
     ],
-    "rel-s07-b": [
+    "rel-s83-b": [
      true,
      true,
      true
     ],
-    "rel-s08-a": [
+    "rel-s105-a": [
      true,
      true,
      true
     ],
-    "rel-s08-b": [
+    "rel-s105-b": [
      true,
      true,
      true
     ],
-    "rel-s09-a": [
+    "rel-s113-a": [
      true,
      true,
      true
     ],
-    "rel-s09-b": [
+    "rel-s113-b": [
      true,
      true,
      true
     ],
-    "rel-s10-a": [
+    "rel-s120-a": [
      true,
      true,
      true
     ],
-    "rel-s10-b": [
+    "rel-s120-b": [
      true,
      true,
      true
     ],
-    "rel-s11-a": [
+    "rel-s133-a": [
      true,
      true,
      true
     ],
-    "rel-s11-b": [
+    "rel-s133-b": [
      true,
      true,
      true
     ],
-    "rel-s12-a": [
+    "rel-s166-a": [
      true,
      true,
      true
     ],
-    "rel-s12-b": [
+    "rel-s166-b": [
      true,
      true,
      true
     ],
-    "rel-s13-a": [
+    "rel-s171-a": [
      true,
      true,
      true
     ],
-    "rel-s13-b": [
+    "rel-s171-b": [
      true,
      true,
      true
     ],
-    "rel-s14-a": [
+    "rel-s187-a": [
      true,
      true,
      true
     ],
-    "rel-s14-b": [
+    "rel-s187-b": [
      true,
      true,
      true
     ],
-    "rel-s15-a": [
+    "rel-s214-a": [
      true,
      true,
      true
     ],
-    "rel-s15-b": [
+    "rel-s214-b": [
      true,
      true,
      true
     ],
-    "rel-s16-a": [
+    "rel-s255-a": [
      true,
      true,
      true
     ],
-    "rel-s16-b": [
+    "rel-s255-b": [
      true,
      true,
      true
     ],
-    "rel-s17-a": [
+    "rel-s277-a": [
      true,
      true,
      true
     ],
-    "rel-s17-b": [
+    "rel-s277-b": [
      true,
      true,
      true
     ],
-    "rel-s18-a": [
+    "rel-s293-a": [
      true,
      true,
      true
     ],
-    "rel-s18-b": [
+    "rel-s293-b": [
      true,
      true,
      true
     ],
-    "rel-s19-a": [
+    "rel-s332-a": [
      true,
      true,
      true
     ],
-    "rel-s19-b": [
+    "rel-s332-b": [
      true,
      true,
      true
     ],
-    "rel-s20-a": [
+    "rel-s441-a": [
      true,
      true,
      true
     ],
-    "rel-s20-b": [
+    "rel-s441-b": [
      true,
      true,
      true
     ],
-    "rel-s21-a": [
+    "rel-s484-a": [
      true,
      true,
      true
     ],
-    "rel-s21-b": [
+    "rel-s484-b": [
      true,
      true,
      true
     ],
-    "rel-s22-a": [
+    "rel-s491-a": [
      true,
      true,
      true
     ],
-    "rel-s22-b": [
+    "rel-s491-b": [
      true,
      true,
      true
     ],
-    "rel-s23-a": [
+    "rel-s496-a": [
      true,
      true,
      true
     ],
-    "rel-s23-b": [
+    "rel-s496-b": [
      true,
      true,
      true
     ],
-    "rel-s24-a": [
+    "rel-s512-a": [
      true,
      true,
      true
     ],
-    "rel-s24-b": [
+    "rel-s512-b": [
      true,
      true,
      true
     ],
-    "rel-s25-a": [
+    "rel-s518-a": [
      true,
      true,
      true
     ],
-    "rel-s25-b": [
+    "rel-s518-b": [
      true,
      true,
      true
     ],
-    "rel-s26-a": [
+    "rel-s592-a": [
      true,
      true,
      true
     ],
-    "rel-s26-b": [
+    "rel-s592-b": [
      true,
      true,
      true
     ],
-    "rel-s27-a": [
+    "rel-s688-a": [
      true,
      true,
      true
     ],
-    "rel-s27-b": [
+    "rel-s688-b": [
      true,
      true,
-     false
-    ],
-    "rel-s28-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s28-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s29-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s29-b": [
-     true,
-     true,
-     true
-    ],
-    "rel-s30-a": [
-     true,
-     true,
-     true
-    ],
-    "rel-s30-b": [
-     true,
-     true,
      true
     ],
-    "rel-s31-a": [
+    "rel-s775-a": [
      true,
      true,
      true
     ],
-    "rel-s31-b": [
+    "rel-s775-b": [
      true,
      true,
      true
-    ],
-    "rel-s32-a": [
-     false,
-     true,
-     true
-    ],
-    "rel-s32-b": [
-     false,
-     false,
-     false
     ],
-    "rel-s33-a": [
+    "rel-s800-a": [
      true,
      true,
      true
     ],
-    "rel-s33-b": [
+    "rel-s800-b": [
      true,
      true,
      true
     ],
-    "rel-s34-a": [
+    "rel-s815-a": [
      true,
      true,
      true
     ],
-    "rel-s34-b": [
+    "rel-s815-b": [
      true,
      true,
      true
     ],
-    "rel-s35-a": [
+    "rel-s821-a": [
      true,
      true,
      true
     ],
-    "rel-s35-b": [
+    "rel-s821-b": [
      true,
      true,
      true
     ],
-    "rel-s36-a": [
+    "rel-s836-a": [
      true,
      true,
      true
     ],
-    "rel-s36-b": [
+    "rel-s836-b": [
      true,
      true,
      true
     ],
-    "rel-s37-a": [
+    "rel-s981-a": [
      true,
      true,
      true
     ],
-    "rel-s37-b": [
+    "rel-s981-b": [
      true,
      true,
      true
     ],
-    "rel-s38-a": [
+    "rel-s987-a": [
      true,
      true,
      true
     ],
-    "rel-s38-b": [
+    "rel-s987-b": [
      true,
      true,
      true
     ],
-    "rel-s39-a": [
+    "rel-s1054-a": [
      true,
      true,
      true
     ],
-    "rel-s39-b": [
+    "rel-s1054-b": [
      true,
      true,
      true
     ],
-    "rel-s40-a": [
+    "rel-s1057-a": [
      true,
      true,
      true
     ],
-    "rel-s40-b": [
+    "rel-s1057-b": [
      true,
      true,
      true
     ],
-    "rel-s41-a": [
+    "rel-s1068-a": [
      true,
      true,
      true
     ],
-    "rel-s41-b": [
+    "rel-s1068-b": [
      true,
      true,
      true
     ],
-    "rel-s42-a": [
+    "rel-s1081-a": [
      true,
      true,
      true
     ],
-    "rel-s42-b": [
+    "rel-s1081-b": [
      true,
      true,
      true
     ],
-    "rel-s43-a": [
+    "rel-s1160-a": [
      true,
      true,
      true
     ],
-    "rel-s43-b": [
+    "rel-s1160-b": [
      true,
      true,
      true
     ],
-    "rel-s44-a": [
+    "rel-s1187-a": [
      true,
      true,
      true
     ],
-    "rel-s44-b": [
+    "rel-s1187-b": [
      true,
      true,
      true
     ],
-    "rel-s45-a": [
+    "rel-s1232-a": [
      true,
      true,
      true
     ],
-    "rel-s45-b": [
+    "rel-s1232-b": [
      true,
      true,
      true
     ],
-    "rel-s46-a": [
+    "rel-s1236-a": [
      true,
      true,
      true
     ],
-    "rel-s46-b": [
+    "rel-s1236-b": [
      true,
      true,
      true
     ],
-    "rel-s47-a": [
+    "rel-s1251-a": [
      true,
      true,
      true
     ],
-    "rel-s47-b": [
+    "rel-s1251-b": [
      true,
      true,
      true
     ],
-    "rel-s48-a": [
+    "rel-s1266-a": [
      true,
      true,
      true
     ],
-    "rel-s48-b": [
+    "rel-s1266-b": [
      true,
      true,
      true
     ],
-    "rel-s49-a": [
+    "rel-s1413-a": [
      true,
      true,
      true
     ],
-    "rel-s49-b": [
+    "rel-s1413-b": [
      true,
      true,
      true
     ]
    }
   },
-  "reader_routes": {
-   "astra": {
-    "openrouter": 300
-   },
-   "argon": {
-    "openrouter": 300
-   }
-  }
+  "reader_routes": {}
  },
  "chain_intermediates": {
   "gate": "panel-v2",

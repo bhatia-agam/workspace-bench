@@ -741,19 +741,19 @@ SUBJECT_FIELDS: `intermediates`, `mc`, `qwen_commits`, `gate_variant`, `prompt_o
 
 ### relational_multihop
 
-Judge: `evals/anti_bag_of_features/relational_multihop/{judge,gate,score}.py`. Refresh: none (re-read). Bank: list, id from `id`.
+Judge: `evals/anti_bag_of_features/relational_multihop/{judge,score}.py`. Refresh: none (re-read). Bank: list, id from `id`.
 REQUIRED_ITEM_FIELDS: `id`, `stimulus`, `hop1`, `hop2`, `scene`.
 
 | kind | input | req | if absent | class | where | note |
 |---|---|---|---|---|---|---|
 | item | `id` | yes | exit | build | mcjudge.py:149-151 | raw id (bare-list bank) |
 | item | `stimulus` | yes | exit | copy-verbatim | readplan.py:390-403,905-907 | '. In other words' exactly once |
-| item | `hop1` | yes | exit | copy-verbatim | relational_multihop/judge.py:76-77,138,416 | a NEAR key |
-| item | `hop2` | yes | exit | copy-verbatim | relational_multihop/judge.py:76-77,138,416 | a NEAR key |
-| item | `scene` | yes | exit | copy-verbatim | relational_multihop/score.py:94 |  |
-| id_rule | `rel-{scene}-a / -b` |  | silent | hazard | relational_multihop/score.py:95 | pair_consistency (report-only) (checked) |
-| qwen | `BLANK_TOKEN "'s"` |  | - | subject | relational_multihop/judge.py:169-187 |  |
-| qwen | `min_full_positions=8` |  | - | subject | relational_multihop/__init__.py:23-25 | Qwen render length; reads.check_full exits below it on a sidecar file (reads.py:308) |
+| item | `hop1` | yes | exit | copy-verbatim | relational_multihop/judge.py:63-64,91-98,292 | a relation word |
+| item | `hop2` | yes | exit | copy-verbatim | relational_multihop/judge.py:63-64,91-98,292 | a relation word |
+| item | `scene` | yes | exit | copy-verbatim | relational_multihop/score.py:45 |  |
+| id_rule | `rel-{scene}-a / -b` |  | silent | hazard | relational_multihop/score.py:47 | pair_consistency (report-only) (checked) |
+| qwen | `BLANK_TOKEN "'s"` |  | - | subject | relational_multihop/judge.py:134-164 |  |
+| qwen | `min_full_positions=8` |  | - | subject | relational_multihop/__init__.py:22-25 | Qwen render length; reads.check_full exits below it on a sidecar file (reads.py:308) |
 | qwen | `GRID layers (Qwen 64 blocks)` |  | - | subject | readplan.py:588-627 | remapped by depth from report.json n_layers under WSB_BANK_ROOT (exit without it) |
 
 ### role_bound_association

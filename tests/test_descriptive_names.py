@@ -84,9 +84,9 @@ def test_bank_number_of_a_described_bank(tmp_path, monkeypatch):
     mixed = [{"id": "a", "bank_version": 8}, {"id": "b", "bank_version": 7}]
     assert run.bank_number(_bank(tmp_path, "items_mixed.json", mixed)) == 1
     # a bare list with nothing to read: 1, unless the file name is listed
-    bare = _bank(tmp_path, "items_gated_pairs.json", items)
+    bare = _bank(tmp_path, "items_not_listed.json", items)
     assert run.bank_number(bare) == 1
-    monkeypatch.setitem(run.BANK_NUMBERS, "items_gated_pairs.json", 2)
+    monkeypatch.setitem(run.BANK_NUMBERS, "items_not_listed.json", 2)
     assert run.bank_number(bare) == 2
     # the listed number comes before everything else
     monkeypatch.setitem(run.BANK_NUMBERS, "items_paired.json", 5)

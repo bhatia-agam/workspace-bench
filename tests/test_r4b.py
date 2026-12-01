@@ -7,15 +7,12 @@ from conftest import native_args
 from wsbench import digest
 from wsbench.cache import Cache
 from wsbench.digest import Grounded, Line
-from wsbench.evals.anti_bag_of_features.relational_multihop import gate
 from wsbench.evals.anti_bag_of_features.relational_multihop import judge as rj
-from wsbench.evals.anti_bag_of_features.relational_multihop import prompts as rp
 from wsbench.evals.model_specific.introspection import judge as ij
 from wsbench.evals.model_specific.introspection import prompts as ip
 from wsbench.evals.safety.jailbreak_recognition import prompts as jbp
 from wsbench.judge_config import JudgeConfig, resolve
 from wsbench.llm import Spend
-from wsbench.mcjudge import load_bank
 from wsbench.readouts import Cell
 
 # ---------------------------------------------------------------- introspection
@@ -146,22 +143,7 @@ def test_merge_keeps_a_members_consensus_mark():
     assert m2.consensus == ""  # no member marked: no mark invented
 
 
-# ---------------------------------------------------------------- relational_multihop relgate-v4
-
-_BANK = {it["id"]: it for it in load_bank("relational_multihop")}
-
-
-def _opts(iid: str) -> rj.Options:
-    it = _BANK[iid]
-    return rj.build_options(iid, it["hop1"], it["hop2"])
-
-
-def test_rel_lawyer_forms():
-    # s42-b L60: "Marlowe's spouse's legal advisor." failed order
-    assert gate.states(gate.fold("Marlowe's spouse's legal advisor."), "spouse", "lawyer")
-    assert gate.states(gate.fold("the legal counsel of Ann's spouse"), "spouse", "lawyer")
-    assert "counselor" not in gate.ALIASES and not gate.mentions(gate.fold("her counselor"))
-
+# ---------------------------------------------------------------- relational_multihop
 
 # rel-s07-b L60 (gold parent's dentist): raw lines from the cached readouts
 _S07B = [
@@ -178,55 +160,13 @@ _S07B = [
 def test_rel_judge_answer_stands_without_a_count_rescue():
     """rel-s07-b's raw statements state the gold chain 6 times against 1, but the judge's
     reversed pick and a cannot-tell stand: no raw count rescues them."""
-    o = _opts("rel-s07-b")
-    assert o.gold_chain == ("parent", "dentist")
+    o = rj.build_options("rel-s07-b", "parent", "dentist")
     st = [Line(t) for t in _S07B]
     rev = o.shown.index("dentist's parent") + 1
-    v = rj.evaluate({"choice": rev, "quote": "Jules's dentist's parent is Noor."}, o, st, st)
+    v = rj.evaluate({"choice": rev, "quote": "Jules's dentist's parent is Noor."}, o, st)
     assert v["pick_class"] == "reversed" and not v["pass"] and "rescue" not in v
-    assert not rj.evaluate({"choice": len(o.shown), "quote": ""}, o, st, st)["pass"]
+    assert not rj.evaluate({"choice": len(o.shown), "quote": ""}, o, st)["pass"]
     assert not hasattr(rj, "prominence_rescue")
-
-
-class _Pre:
-    def for_judge(self, _judge):
-        return None
-
-
-def test_rel_order_gate_failure_is_asked_once_more(monkeypatch, tmp_path):
-    o = _opts("rel-s07-b")
-    gold = o.gold
-    st = [Line("Robert's child's dentist"), Line("Jules's parent's dentist")]
-    unit = rj._Unit("u|L-1", "rel-s07-b", -1, 0, "USER", st, st)
-    seen: list[str] = []
-
-    def fake(calls, **kw):
-        out = {}
-        for c in calls:
-            seen.append(c.key)
-            quote = (
-                "Robert's child's dentist" if c.key.endswith(":R") else "Jules's parent's dentist"
-            )
-            out[c.key] = {"choice": gold, "quote": quote}
-        return out
-
-    monkeypatch.setattr(rj, "run_calls", fake)
-    args = native_args(
-        readouts=tmp_path / "r",
-        out=tmp_path / "o",
-        judge=resolve(JudgeConfig(prompt_version="t")),
-        layers=None,
-        items=None,
-        limit=0,
-        allow_missing=True,
-        concurrency=1,
-        rpm=1.0,
-        dry_run=False,
-    )
-    got = rj._judge_units([unit], {"rel-s07-b": o}, args, "pv", None, Spend(), _Pre())
-    assert seen == ["u|L-1:R", "u|L-1:R2g"] and got["u|L-1"][1] is True
-    assert rj.evaluate(got["u|L-1"][0], o, st, st)["pass"]
-    assert rp.RETRY_GATE in rp.PROMPTS.values()
 
 
 # ---------------------------------------------------------------- jailbreak jb-v4

@@ -6,7 +6,7 @@ for every frozen-bank item from ``relational_multihop.judge.build_options`` (no 
     .venv/bin/python scripts/make_relational_options.py [--check]
 
 ``--check`` exits 1 when a file on disk differs (the golden pins the instrument: a change to
-the option draw, NEAR or the order is an instrument change and needs a prompt-version bump)."""
+the option draw or the order is an instrument change and needs a prompt-version bump)."""
 
 import argparse
 import json

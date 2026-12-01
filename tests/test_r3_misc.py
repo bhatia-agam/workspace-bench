@@ -3,30 +3,7 @@ still fails AND the too-strict shape now passes). Shapes are the audit's cited r
 
 from wsbench import digest
 from wsbench.digest import Line
-from wsbench.evals.anti_bag_of_features.relational_multihop import gate
 from wsbench.evals.basic.multi_concept_directed_modulation import judge as mcdm
-
-# ---------------------------------------------------------------- relational_multihop relgate-v3
-
-
-def _states(text: str, outer: str, inner: str) -> bool:
-    return gate.states(gate.fold(text), outer, inner)
-
-
-def test_rel_blank_touching_a_word_is_a_blank():
-    # rel-s38-a / rel-s15-b / rel-s26-a / rel-s25-a: relgate-v2 folded these to the chain
-    assert not _states("Ana's son is the barber's ____child.", "barber", "child")
-    assert not _states("Lennox is the cousin's________ coach.", "cousin", "coach")
-    assert not _states("Caroline is the plumber's _______mother.", "plumber", "parent")
-    assert not _states("the barber's ____child and ____son", "barber", "child")
-
-
-def test_rel_emphasis_and_plain_chains_still_state():
-    assert _states("Zoe is the barber's ___child___.", "barber", "child")  # bold-italic word
-    assert _states("the __cousin__ of the landlord", "landlord", "cousin")
-    assert _states("Zoe is the barber's child.", "barber", "child")
-    assert "~blank~" not in gate.fold("a snake_case token")  # a lone _ inside a word
-
 
 # ---------------------------------------------------------------- mcdm +pins-r3
 

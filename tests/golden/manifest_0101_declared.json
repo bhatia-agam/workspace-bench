@@ -111,6 +111,14 @@
   "plan": "0099",
   "note": "judge rule: a candidate needs its connection stated; stamp nyt-mc-2026-11-02 -> nyt-mc-2026-11-20, prompts only (same bank, plan and options)"
  },
+ "relational_multihop": {
+  "prompt_version": "rel-quote-check+gated-pairs",
+  "bank_file": "items_gated_pairs.json",
+  "bank_sha256": "c73c6b0296619a8f97836fcb721084a52bd2af79702f3656f375c53812792851",
+  "rows_sha256": "1814e4fcd4b3cdc2558e1acb82bf924a58577ef1b7c91c4aec122fe547a9491b",
+  "plan": "0129",
+  "note": "the gated-pair bank (items_gated_pairs.json): 50 scenes x an a/b pair that shows the two relation words in one order and asks for opposite chains, every scene gated on the model and on an options-only guesser; one ask, one code check (the quote is found inside one statement), the most-stated-statement rule; the text-blind list on two readers (empty); the fast subset re-cut as fast-after-relational-multihop"
+ },
  "role_bound_association": {
   "prompt_version": "oa-one-ask+stated-acts-bank",
   "bank_file": "items_stated_acts.json",

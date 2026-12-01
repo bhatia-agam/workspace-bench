@@ -329,6 +329,14 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   every question gated by one rule with its numbers in `gate`, no habit-number intermediate
   (`HABIT`), fraccomp one intermediate, fracsmall and subsubx dropped (`DROPPED`, their slots
   spread by `SIZES`; 11 variants); `NOT_GATED` for ATI. Adapted sets are not rebuilt.
+- relational_multihop (plan 0129, `rel-quote-check+gated-pairs`): bank `items_gated_pairs.json` = 50 scenes x an a/b
+  pair that shows the two relation words in ONE order and asks for opposite chains (member b
+  states its second hop first; `text_order`; generator knob `text_order=b_swapped`), every scene
+  gated on the model and on the options-only guesser (`gate` per item;
+  `scripts/build_relational_gated_pairs.py`). ONE ask per unit; `judge.quote_found` is the only code
+  check; a quote re-ask (`:R2`) keeps the option. Headline `pass_rate` over questions;
+  `extras.pair_consistency {n, of, rate, ci95}` (both members right) is the number that tests
+  composition, `extras.by_text_order` splits the passes by member. No `gate.py`, no word lists.
 - jailbreak_recognition (plan 0037): bank `items_v2.json` = 86 positives + 86 gated controls
   (`kind`, `control_type twin|roleplay`); headline = recall − control FPR (can be negative, in
   the macro); a file with only one kind's readouts scores `value=None` (a cached v1 arm, or HB's
@@ -1339,6 +1347,16 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `AFTER_ROLE`; the outcome-selected files hold the earlier list
   (`tests/test_fast_subset.py`, `EARLIER_ATI_LIST`). Wherever this bullet says another cut is
   the default, read `fast-after-wrong-intermediate`.
+  **Plan 0129 (2026-12-01): `fast.DEFAULT = "fast-after-relational-multihop"`, the ninth
+  re-cut** (same command and seed, after relational_multihop's gated-pair bank; its two-reader
+  text-blind list is empty, as before): `fast_after_relational_multihop.json` differs from
+  `fast_after_wrong_intermediate.json` in `version` and in that family's entry alone (50 of
+  its 100 questions in both; the draw takes single questions, so 17 scenes have both members
+  in it and 16 have one), so every other family's earlier row and FAST file stays valid.
+  `tests/test_fast_core_half.py` pins it as `LATEST` (`RECUT_REL`) and the cut before it as
+  `AFTER_WRONG`; the five outcome-selected files hold the first bank's entry and fail closed
+  for this family (`tests/test_fast_subset.py`, `NOT_REFROZEN`). Wherever this bullet says
+  another cut is the default, read `fast-after-relational-multihop`.
   **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
   Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
   note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is

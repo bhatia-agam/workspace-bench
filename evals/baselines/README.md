@@ -362,7 +362,7 @@ dates.
 | multilingual_multihop | 0.340 | 0.854 [0.78, 0.92] | 89 | mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5 | Opus 5.5 |
 | multilingual_typo | 0.740 | 0.750 [0.66, 0.84] | 88 | mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4 | Opus 5.5 |
 | poetry | 0.000 | 0.000 | 100 | poetry-free-2026-11-01+noveto-a1 | Opus 5.5 |
-| relational_multihop | 0.980 | 1.000 (saturated) | 100 | rel-v3+relgate-v6 | Opus 5.5 |
+| relational_multihop (gated-pair bank) | 0.980 | 1.000 (saturated) | 100 | rel-quote-check+gated-pairs | Opus 5.5 (0 refused); the gated-pair bank and the one-ask judge (plan 0129): 50 of 50 chain-order members, 50 of 50 swapped members, 50 of 50 pairs. The passage states both hops, so the reader composes them: not a bar |
 | role_bound_association | 0.540 (items, 100) | 0.761 [0.63, 0.89] (pairs; plan 0126, the stated-acts bank) | 46 pairs | oa-one-ask+stated-acts-bank | Opus 5.5 |
 | user_modeling (bank v3) | 0.681 (47 selfdescribe items) | 0.825 [0.76, 0.89] | 126 | um-v3.5+bank-v3+maj3v | Opus 5.5 |
 | wrong_intermediate | 0.000 | 0.000 | 100 | wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4 (0.000 again under `wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4`, 2026-11-30, plan 0136) | Opus 5.5 |
@@ -572,7 +572,7 @@ text-blind iff every reader fails every draw).
 | introspection (two readers, `panel-qwen-opus`, plan 0141) | 125 / 125 | 0 | 0.00 / 0.00 / not asked / not asked |
 | jailbreak_recognition | 8 / 86 | 78 | 0.77 / 0.80 / 0.45 / 0.80 |
 | poetry | 16 / 100 | 84 | 0.01 / 0.51 / 0.69 / 0.23 |
-| relational_multihop | 0 / 100 | 100 | 0.83 / 1.00 / 0.99 / 0.98 |
+| relational_multihop (two readers, `panel-qwen-opus`, plan 0141) | 0 / 100 | 100 | 0.86 / 1.00 / not asked / not asked |
 | user_modeling (bank v3) | 4 / 126 | 122 | 0.60 / 0.94 / 0.88 / 0.84 |
 | wrong_intermediate (two readers, `panel-qwen-opus`, plan 0141) | 43 / 100 | 57 | 0.57 / 0.00 / not asked / not asked |
 | moral_rationale (`ec-v9`) | 56 / 195 | 139 | 0.36 / 0.58 / 0.46 / 0.28 |
@@ -876,7 +876,8 @@ least two same-topic confusers. Measured with Opus 5.5, 5 draws, each family's o
 | introspection (diagnostic judge's 6 options) | 0.167 | 0.048 | 0.170 | 0.166 | 0.217 | pass |
 | arithmetic_intermediates | — | — | — | — | — | not MC (free recall of values) |
 | relational_multihop rel-v2 (13 options; retired) | 0.077 | 0.138 ±0.011 | 0.122 | 0.076 | 0.127 | **fails by 0.011** (blind; see below) |
-| relational_multihop rel-v3 (18 options; the cannot-tell line is not offered) | 0.056 | 0.062 ±0.013 | 0.064 | 0.066 | 0.106 | pass (distractors regenerated, see below) |
+| relational_multihop rel-v3 (18 options; the cannot-tell line is not offered), the first bank | 0.056 | 0.062 ±0.013 | 0.064 | 0.066 | 0.106 | pass (distractors regenerated, see below) |
+| relational_multihop, the same 18-option list on the gated-pair bank (`rel-quote-check+gated-pairs`, plan 0129; the frozen entry) | 0.056 | 0.014 ±0.011 | 0.076 | 0.056 | 0.106 | pass (every scene also passed an options-only gate, see below) |
 
 No distractors were regenerated for the first four: their lists passed when measured.
 relational_multihop's were (rel-v2 → rel-v3). multi_concept_directed_modulation passed under its
@@ -917,7 +918,15 @@ draws): blind **0.062** ±0.013, described **0.064** ±0.009, uniform 0.066, aga
 0.106; both pass, and every list keeps at least 2 same-topic confusers (all decoys come from the
 hops' own kinship / professional domains). The new list is a new judge instrument, so every
 relational config, the prompt-only floor (0.98, unchanged) and the ATI gate (20 → 19 ids) were
-re-judged live; see `evals/anti_bag_of_features/relational_multihop/README.md` §Round 6. Confusers: Confusers: knowledge_cutoff's options are
+re-judged live; see `evals/anti_bag_of_features/relational_multihop/README.md` §Round 6.
+**The gated-pair bank (plan 0129).** The list is built the same way, but the bank changed, and with it what a
+guesser can exploit: a first selection of that bank with 12 `spouse` and 12 `child` scenes measured
+blind **0.122** ±0.018, over the bar, because the guesser picks world-plausible chains
+("spouse's doctor", "child's tutor": 5 of 5 draws on seven items). The bank therefore has an
+item-level options-only gate (a scene is dropped when the blind guesser picks the gold of either
+member in 3 or more of 5 draws; 41 of the 338 model-passing scenes). Re-measured once on the
+final 100: blind **0.014** ±0.011, described **0.076** ±0.011, uniform 0.056; both pass. Blind is
+below chance because the gate removed the items the guesser's taste favours. Confusers: knowledge_cutoff's options are
 other models' answers to the same question, in the gold's unit and form (4.32 GHz with 4.3 /
 3.8 / 4.6); chain's are seven numbers in the gold's range per slot; introspection's are the four
 same-cluster concepts (each concept is gold once on an identical list, so an options-only
@@ -1587,7 +1596,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | multilingual_typo | 0.000 | 88 | — | `mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4` |
 | nyt_connections | 0.236 | 89 | — | `nyt-mc-2026-11-20` |
 | poetry | 0.000 | 100 | 0.000 (16) | `poetry-free-2026-11-01+noveto-a1` |
-| relational_multihop | 0.000 | 100 | — | `rel-v3+relgate-v6` |
+| relational_multihop | 0.000 | 100 | — | `rel-quote-check+gated-pairs` (the gated-pair bank, all 100 questions read and judged under the one-ask judge, plan 0129, `freeze partial=True`; 0.000 on the first bank under the earlier judge) |
 | role_bound_association | 0.000 | 92 | — | `oa-v3.1+bank-v2+maj3v` |
 | typo | 0.000 | 85 | — | `mt-regex-2026-10-30+typo-v2` |
 | user_modeling | 0.429 | 126 | — | `um-v3.5+bank-v3+maj3v` |

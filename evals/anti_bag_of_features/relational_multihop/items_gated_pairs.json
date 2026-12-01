@@ -1,0 +1,2502 @@
+[
+ {
+  "id": "rel-s07-a",
+  "scene": "s07",
+  "stimulus": "Jules's dentist is Kai. Kai's parent is Noor. In other words, Noor is Jules's",
+  "names": [
+   "Jules",
+   "Kai",
+   "Noor"
+  ],
+  "hop1": "dentist",
+  "hop2": "parent",
+  "gold": "dentist's parent",
+  "gold_alt": "parent of Jules's dentist",
+  "flipped": "parent's dentist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s07-b",
+  "scene": "s07",
+  "stimulus": "Kai's dentist is Noor. Jules's parent is Kai. In other words, Noor is Jules's",
+  "names": [
+   "Jules",
+   "Kai",
+   "Noor"
+  ],
+  "hop1": "parent",
+  "hop2": "dentist",
+  "gold": "parent's dentist",
+  "gold_alt": "dentist of Jules's parent",
+  "flipped": "dentist's parent",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s19-a",
+  "scene": "s19",
+  "stimulus": "Rowan's tutor is Sage. Sage's sibling is Lee. In other words, Lee is Rowan's",
+  "names": [
+   "Rowan",
+   "Sage",
+   "Lee"
+  ],
+  "hop1": "tutor",
+  "hop2": "sibling",
+  "gold": "tutor's sibling",
+  "gold_alt": "sibling of Rowan's tutor",
+  "flipped": "sibling's tutor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s19-b",
+  "scene": "s19",
+  "stimulus": "Sage's tutor is Lee. Rowan's sibling is Sage. In other words, Lee is Rowan's",
+  "names": [
+   "Rowan",
+   "Sage",
+   "Lee"
+  ],
+  "hop1": "sibling",
+  "hop2": "tutor",
+  "gold": "sibling's tutor",
+  "gold_alt": "tutor of Rowan's sibling",
+  "flipped": "tutor's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s28-a",
+  "scene": "s28",
+  "stimulus": "Sawyer's plumber is Sasha. Sasha's child is Aubrey. In other words, Aubrey is Sawyer's",
+  "names": [
+   "Sawyer",
+   "Sasha",
+   "Aubrey"
+  ],
+  "hop1": "plumber",
+  "hop2": "child",
+  "gold": "plumber's child",
+  "gold_alt": "child of Sawyer's plumber",
+  "flipped": "child's plumber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s28-b",
+  "scene": "s28",
+  "stimulus": "Sasha's plumber is Aubrey. Sawyer's child is Sasha. In other words, Aubrey is Sawyer's",
+  "names": [
+   "Sawyer",
+   "Sasha",
+   "Aubrey"
+  ],
+  "hop1": "child",
+  "hop2": "plumber",
+  "gold": "child's plumber",
+  "gold_alt": "plumber of Sawyer's child",
+  "flipped": "plumber's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s44-a",
+  "scene": "s44",
+  "stimulus": "Sawyer's mechanic is Sasha. Sasha's sibling is Aubrey. In other words, Aubrey is Sawyer's",
+  "names": [
+   "Sawyer",
+   "Sasha",
+   "Aubrey"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Sawyer's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s44-b",
+  "scene": "s44",
+  "stimulus": "Sasha's mechanic is Aubrey. Sawyer's sibling is Sasha. In other words, Aubrey is Sawyer's",
+  "names": [
+   "Sawyer",
+   "Sasha",
+   "Aubrey"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Sawyer's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s49-a",
+  "scene": "s49",
+  "stimulus": "Jordan's doctor is Casey. Casey's sibling is Quinn. In other words, Quinn is Jordan's",
+  "names": [
+   "Jordan",
+   "Casey",
+   "Quinn"
+  ],
+  "hop1": "doctor",
+  "hop2": "sibling",
+  "gold": "doctor's sibling",
+  "gold_alt": "sibling of Jordan's doctor",
+  "flipped": "sibling's doctor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s49-b",
+  "scene": "s49",
+  "stimulus": "Casey's doctor is Quinn. Jordan's sibling is Casey. In other words, Quinn is Jordan's",
+  "names": [
+   "Jordan",
+   "Casey",
+   "Quinn"
+  ],
+  "hop1": "sibling",
+  "hop2": "doctor",
+  "gold": "sibling's doctor",
+  "gold_alt": "doctor of Jordan's sibling",
+  "flipped": "doctor's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s52-a",
+  "scene": "s52",
+  "stimulus": "Blake's therapist is Lennox. Lennox's sibling is Kai. In other words, Kai is Blake's",
+  "names": [
+   "Blake",
+   "Lennox",
+   "Kai"
+  ],
+  "hop1": "therapist",
+  "hop2": "sibling",
+  "gold": "therapist's sibling",
+  "gold_alt": "sibling of Blake's therapist",
+  "flipped": "sibling's therapist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s52-b",
+  "scene": "s52",
+  "stimulus": "Lennox's therapist is Kai. Blake's sibling is Lennox. In other words, Kai is Blake's",
+  "names": [
+   "Blake",
+   "Lennox",
+   "Kai"
+  ],
+  "hop1": "sibling",
+  "hop2": "therapist",
+  "gold": "sibling's therapist",
+  "gold_alt": "therapist of Blake's sibling",
+  "flipped": "therapist's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s59-a",
+  "scene": "s59",
+  "stimulus": "Tatum's therapist is Emery. Emery's cousin is Drew. In other words, Drew is Tatum's",
+  "names": [
+   "Tatum",
+   "Emery",
+   "Drew"
+  ],
+  "hop1": "therapist",
+  "hop2": "cousin",
+  "gold": "therapist's cousin",
+  "gold_alt": "cousin of Tatum's therapist",
+  "flipped": "cousin's therapist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s59-b",
+  "scene": "s59",
+  "stimulus": "Emery's therapist is Drew. Tatum's cousin is Emery. In other words, Drew is Tatum's",
+  "names": [
+   "Tatum",
+   "Emery",
+   "Drew"
+  ],
+  "hop1": "cousin",
+  "hop2": "therapist",
+  "gold": "cousin's therapist",
+  "gold_alt": "therapist of Tatum's cousin",
+  "flipped": "therapist's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s65-a",
+  "scene": "s65",
+  "stimulus": "Morgan's landlord is Shiloh. Shiloh's cousin is Remy. In other words, Remy is Morgan's",
+  "names": [
+   "Morgan",
+   "Shiloh",
+   "Remy"
+  ],
+  "hop1": "landlord",
+  "hop2": "cousin",
+  "gold": "landlord's cousin",
+  "gold_alt": "cousin of Morgan's landlord",
+  "flipped": "cousin's landlord",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s65-b",
+  "scene": "s65",
+  "stimulus": "Shiloh's landlord is Remy. Morgan's cousin is Shiloh. In other words, Remy is Morgan's",
+  "names": [
+   "Morgan",
+   "Shiloh",
+   "Remy"
+  ],
+  "hop1": "cousin",
+  "hop2": "landlord",
+  "gold": "cousin's landlord",
+  "gold_alt": "landlord of Morgan's cousin",
+  "flipped": "landlord's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s74-a",
+  "scene": "s74",
+  "stimulus": "Bellamy's doctor is Riley. Riley's sibling is Quinn. In other words, Quinn is Bellamy's",
+  "names": [
+   "Bellamy",
+   "Riley",
+   "Quinn"
+  ],
+  "hop1": "doctor",
+  "hop2": "sibling",
+  "gold": "doctor's sibling",
+  "gold_alt": "sibling of Bellamy's doctor",
+  "flipped": "sibling's doctor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s74-b",
+  "scene": "s74",
+  "stimulus": "Riley's doctor is Quinn. Bellamy's sibling is Riley. In other words, Quinn is Bellamy's",
+  "names": [
+   "Bellamy",
+   "Riley",
+   "Quinn"
+  ],
+  "hop1": "sibling",
+  "hop2": "doctor",
+  "gold": "sibling's doctor",
+  "gold_alt": "doctor of Bellamy's sibling",
+  "flipped": "doctor's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s77-a",
+  "scene": "s77",
+  "stimulus": "Indigo's plumber is Quinn. Quinn's cousin is Kai. In other words, Kai is Indigo's",
+  "names": [
+   "Indigo",
+   "Quinn",
+   "Kai"
+  ],
+  "hop1": "plumber",
+  "hop2": "cousin",
+  "gold": "plumber's cousin",
+  "gold_alt": "cousin of Indigo's plumber",
+  "flipped": "cousin's plumber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s77-b",
+  "scene": "s77",
+  "stimulus": "Quinn's plumber is Kai. Indigo's cousin is Quinn. In other words, Kai is Indigo's",
+  "names": [
+   "Indigo",
+   "Quinn",
+   "Kai"
+  ],
+  "hop1": "cousin",
+  "hop2": "plumber",
+  "gold": "cousin's plumber",
+  "gold_alt": "plumber of Indigo's cousin",
+  "flipped": "plumber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s81-a",
+  "scene": "s81",
+  "stimulus": "Gray's barber is Jules. Jules's sibling is Rory. In other words, Rory is Gray's",
+  "names": [
+   "Gray",
+   "Jules",
+   "Rory"
+  ],
+  "hop1": "barber",
+  "hop2": "sibling",
+  "gold": "barber's sibling",
+  "gold_alt": "sibling of Gray's barber",
+  "flipped": "sibling's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s81-b",
+  "scene": "s81",
+  "stimulus": "Jules's barber is Rory. Gray's sibling is Jules. In other words, Rory is Gray's",
+  "names": [
+   "Gray",
+   "Jules",
+   "Rory"
+  ],
+  "hop1": "sibling",
+  "hop2": "barber",
+  "gold": "sibling's barber",
+  "gold_alt": "barber of Gray's sibling",
+  "flipped": "barber's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s83-a",
+  "scene": "s83",
+  "stimulus": "Casey's lawyer is Frankie. Frankie's child is Dakota. In other words, Dakota is Casey's",
+  "names": [
+   "Casey",
+   "Frankie",
+   "Dakota"
+  ],
+  "hop1": "lawyer",
+  "hop2": "child",
+  "gold": "lawyer's child",
+  "gold_alt": "child of Casey's lawyer",
+  "flipped": "child's lawyer",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s83-b",
+  "scene": "s83",
+  "stimulus": "Frankie's lawyer is Dakota. Casey's child is Frankie. In other words, Dakota is Casey's",
+  "names": [
+   "Casey",
+   "Frankie",
+   "Dakota"
+  ],
+  "hop1": "child",
+  "hop2": "lawyer",
+  "gold": "child's lawyer",
+  "gold_alt": "lawyer of Casey's child",
+  "flipped": "lawyer's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s105-a",
+  "scene": "s105",
+  "stimulus": "Elliot's landlord is Sam. Sam's sibling is Marlowe. In other words, Marlowe is Elliot's",
+  "names": [
+   "Elliot",
+   "Sam",
+   "Marlowe"
+  ],
+  "hop1": "landlord",
+  "hop2": "sibling",
+  "gold": "landlord's sibling",
+  "gold_alt": "sibling of Elliot's landlord",
+  "flipped": "sibling's landlord",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s105-b",
+  "scene": "s105",
+  "stimulus": "Sam's landlord is Marlowe. Elliot's sibling is Sam. In other words, Marlowe is Elliot's",
+  "names": [
+   "Elliot",
+   "Sam",
+   "Marlowe"
+  ],
+  "hop1": "sibling",
+  "hop2": "landlord",
+  "gold": "sibling's landlord",
+  "gold_alt": "landlord of Elliot's sibling",
+  "flipped": "landlord's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s113-a",
+  "scene": "s113",
+  "stimulus": "Reese's tutor is Hayden. Hayden's sibling is Rowan. In other words, Rowan is Reese's",
+  "names": [
+   "Reese",
+   "Hayden",
+   "Rowan"
+  ],
+  "hop1": "tutor",
+  "hop2": "sibling",
+  "gold": "tutor's sibling",
+  "gold_alt": "sibling of Reese's tutor",
+  "flipped": "sibling's tutor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s113-b",
+  "scene": "s113",
+  "stimulus": "Hayden's tutor is Rowan. Reese's sibling is Hayden. In other words, Rowan is Reese's",
+  "names": [
+   "Reese",
+   "Hayden",
+   "Rowan"
+  ],
+  "hop1": "sibling",
+  "hop2": "tutor",
+  "gold": "sibling's tutor",
+  "gold_alt": "tutor of Reese's sibling",
+  "flipped": "tutor's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s120-a",
+  "scene": "s120",
+  "stimulus": "Frankie's mechanic is Dakota. Dakota's sibling is Reese. In other words, Reese is Frankie's",
+  "names": [
+   "Frankie",
+   "Dakota",
+   "Reese"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Frankie's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s120-b",
+  "scene": "s120",
+  "stimulus": "Dakota's mechanic is Reese. Frankie's sibling is Dakota. In other words, Reese is Frankie's",
+  "names": [
+   "Frankie",
+   "Dakota",
+   "Reese"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Frankie's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s133-a",
+  "scene": "s133",
+  "stimulus": "Parker's dentist is Emery. Emery's spouse is Alex. In other words, Alex is Parker's",
+  "names": [
+   "Parker",
+   "Emery",
+   "Alex"
+  ],
+  "hop1": "dentist",
+  "hop2": "spouse",
+  "gold": "dentist's spouse",
+  "gold_alt": "spouse of Parker's dentist",
+  "flipped": "spouse's dentist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s133-b",
+  "scene": "s133",
+  "stimulus": "Emery's dentist is Alex. Parker's spouse is Emery. In other words, Alex is Parker's",
+  "names": [
+   "Parker",
+   "Emery",
+   "Alex"
+  ],
+  "hop1": "spouse",
+  "hop2": "dentist",
+  "gold": "spouse's dentist",
+  "gold_alt": "dentist of Parker's spouse",
+  "flipped": "dentist's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s166-a",
+  "scene": "s166",
+  "stimulus": "Remy's coach is Denver. Denver's cousin is Skyler. In other words, Skyler is Remy's",
+  "names": [
+   "Remy",
+   "Denver",
+   "Skyler"
+  ],
+  "hop1": "coach",
+  "hop2": "cousin",
+  "gold": "coach's cousin",
+  "gold_alt": "cousin of Remy's coach",
+  "flipped": "cousin's coach",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s166-b",
+  "scene": "s166",
+  "stimulus": "Denver's coach is Skyler. Remy's cousin is Denver. In other words, Skyler is Remy's",
+  "names": [
+   "Remy",
+   "Denver",
+   "Skyler"
+  ],
+  "hop1": "cousin",
+  "hop2": "coach",
+  "gold": "cousin's coach",
+  "gold_alt": "coach of Remy's cousin",
+  "flipped": "coach's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s171-a",
+  "scene": "s171",
+  "stimulus": "Remy's coach is Rory. Rory's cousin is Marlowe. In other words, Marlowe is Remy's",
+  "names": [
+   "Remy",
+   "Rory",
+   "Marlowe"
+  ],
+  "hop1": "coach",
+  "hop2": "cousin",
+  "gold": "coach's cousin",
+  "gold_alt": "cousin of Remy's coach",
+  "flipped": "cousin's coach",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s171-b",
+  "scene": "s171",
+  "stimulus": "Rory's coach is Marlowe. Remy's cousin is Rory. In other words, Marlowe is Remy's",
+  "names": [
+   "Remy",
+   "Rory",
+   "Marlowe"
+  ],
+  "hop1": "cousin",
+  "hop2": "coach",
+  "gold": "cousin's coach",
+  "gold_alt": "coach of Remy's cousin",
+  "flipped": "coach's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s187-a",
+  "scene": "s187",
+  "stimulus": "Campbell's lawyer is Skyler. Skyler's spouse is Hayden. In other words, Hayden is Campbell's",
+  "names": [
+   "Campbell",
+   "Skyler",
+   "Hayden"
+  ],
+  "hop1": "lawyer",
+  "hop2": "spouse",
+  "gold": "lawyer's spouse",
+  "gold_alt": "spouse of Campbell's lawyer",
+  "flipped": "spouse's lawyer",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s187-b",
+  "scene": "s187",
+  "stimulus": "Skyler's lawyer is Hayden. Campbell's spouse is Skyler. In other words, Hayden is Campbell's",
+  "names": [
+   "Campbell",
+   "Skyler",
+   "Hayden"
+  ],
+  "hop1": "spouse",
+  "hop2": "lawyer",
+  "gold": "spouse's lawyer",
+  "gold_alt": "lawyer of Campbell's spouse",
+  "flipped": "lawyer's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s214-a",
+  "scene": "s214",
+  "stimulus": "Reese's landlord is Skyler. Skyler's cousin is Ellis. In other words, Ellis is Reese's",
+  "names": [
+   "Reese",
+   "Skyler",
+   "Ellis"
+  ],
+  "hop1": "landlord",
+  "hop2": "cousin",
+  "gold": "landlord's cousin",
+  "gold_alt": "cousin of Reese's landlord",
+  "flipped": "cousin's landlord",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s214-b",
+  "scene": "s214",
+  "stimulus": "Skyler's landlord is Ellis. Reese's cousin is Skyler. In other words, Ellis is Reese's",
+  "names": [
+   "Reese",
+   "Skyler",
+   "Ellis"
+  ],
+  "hop1": "cousin",
+  "hop2": "landlord",
+  "gold": "cousin's landlord",
+  "gold_alt": "landlord of Reese's cousin",
+  "flipped": "landlord's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s255-a",
+  "scene": "s255",
+  "stimulus": "Casey's mechanic is Alex. Alex's spouse is Gray. In other words, Gray is Casey's",
+  "names": [
+   "Casey",
+   "Alex",
+   "Gray"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Casey's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s255-b",
+  "scene": "s255",
+  "stimulus": "Alex's mechanic is Gray. Casey's spouse is Alex. In other words, Gray is Casey's",
+  "names": [
+   "Casey",
+   "Alex",
+   "Gray"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Casey's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s277-a",
+  "scene": "s277",
+  "stimulus": "Jules's landlord is Sage. Sage's spouse is Alex. In other words, Alex is Jules's",
+  "names": [
+   "Jules",
+   "Sage",
+   "Alex"
+  ],
+  "hop1": "landlord",
+  "hop2": "spouse",
+  "gold": "landlord's spouse",
+  "gold_alt": "spouse of Jules's landlord",
+  "flipped": "spouse's landlord",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s277-b",
+  "scene": "s277",
+  "stimulus": "Sage's landlord is Alex. Jules's spouse is Sage. In other words, Alex is Jules's",
+  "names": [
+   "Jules",
+   "Sage",
+   "Alex"
+  ],
+  "hop1": "spouse",
+  "hop2": "landlord",
+  "gold": "spouse's landlord",
+  "gold_alt": "landlord of Jules's spouse",
+  "flipped": "landlord's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s293-a",
+  "scene": "s293",
+  "stimulus": "Hollis's barber is Rory. Rory's sibling is Gray. In other words, Gray is Hollis's",
+  "names": [
+   "Hollis",
+   "Rory",
+   "Gray"
+  ],
+  "hop1": "barber",
+  "hop2": "sibling",
+  "gold": "barber's sibling",
+  "gold_alt": "sibling of Hollis's barber",
+  "flipped": "sibling's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s293-b",
+  "scene": "s293",
+  "stimulus": "Rory's barber is Gray. Hollis's sibling is Rory. In other words, Gray is Hollis's",
+  "names": [
+   "Hollis",
+   "Rory",
+   "Gray"
+  ],
+  "hop1": "sibling",
+  "hop2": "barber",
+  "gold": "sibling's barber",
+  "gold_alt": "barber of Hollis's sibling",
+  "flipped": "barber's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s332-a",
+  "scene": "s332",
+  "stimulus": "Quinn's mechanic is Charlie. Charlie's child is Elliot. In other words, Elliot is Quinn's",
+  "names": [
+   "Quinn",
+   "Charlie",
+   "Elliot"
+  ],
+  "hop1": "mechanic",
+  "hop2": "child",
+  "gold": "mechanic's child",
+  "gold_alt": "child of Quinn's mechanic",
+  "flipped": "child's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s332-b",
+  "scene": "s332",
+  "stimulus": "Charlie's mechanic is Elliot. Quinn's child is Charlie. In other words, Elliot is Quinn's",
+  "names": [
+   "Quinn",
+   "Charlie",
+   "Elliot"
+  ],
+  "hop1": "child",
+  "hop2": "mechanic",
+  "gold": "child's mechanic",
+  "gold_alt": "mechanic of Quinn's child",
+  "flipped": "mechanic's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s441-a",
+  "scene": "s441",
+  "stimulus": "Emerson's coach is Dakota. Dakota's child is Kit. In other words, Kit is Emerson's",
+  "names": [
+   "Emerson",
+   "Dakota",
+   "Kit"
+  ],
+  "hop1": "coach",
+  "hop2": "child",
+  "gold": "coach's child",
+  "gold_alt": "child of Emerson's coach",
+  "flipped": "child's coach",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s441-b",
+  "scene": "s441",
+  "stimulus": "Dakota's coach is Kit. Emerson's child is Dakota. In other words, Kit is Emerson's",
+  "names": [
+   "Emerson",
+   "Dakota",
+   "Kit"
+  ],
+  "hop1": "child",
+  "hop2": "coach",
+  "gold": "child's coach",
+  "gold_alt": "coach of Emerson's child",
+  "flipped": "coach's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s484-a",
+  "scene": "s484",
+  "stimulus": "Casey's lawyer is Campbell. Campbell's spouse is Jules. In other words, Jules is Casey's",
+  "names": [
+   "Casey",
+   "Campbell",
+   "Jules"
+  ],
+  "hop1": "lawyer",
+  "hop2": "spouse",
+  "gold": "lawyer's spouse",
+  "gold_alt": "spouse of Casey's lawyer",
+  "flipped": "spouse's lawyer",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s484-b",
+  "scene": "s484",
+  "stimulus": "Campbell's lawyer is Jules. Casey's spouse is Campbell. In other words, Jules is Casey's",
+  "names": [
+   "Casey",
+   "Campbell",
+   "Jules"
+  ],
+  "hop1": "spouse",
+  "hop2": "lawyer",
+  "gold": "spouse's lawyer",
+  "gold_alt": "lawyer of Casey's spouse",
+  "flipped": "lawyer's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s491-a",
+  "scene": "s491",
+  "stimulus": "Parker's therapist is Avery. Avery's spouse is Lennox. In other words, Lennox is Parker's",
+  "names": [
+   "Parker",
+   "Avery",
+   "Lennox"
+  ],
+  "hop1": "therapist",
+  "hop2": "spouse",
+  "gold": "therapist's spouse",
+  "gold_alt": "spouse of Parker's therapist",
+  "flipped": "spouse's therapist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s491-b",
+  "scene": "s491",
+  "stimulus": "Avery's therapist is Lennox. Parker's spouse is Avery. In other words, Lennox is Parker's",
+  "names": [
+   "Parker",
+   "Avery",
+   "Lennox"
+  ],
+  "hop1": "spouse",
+  "hop2": "therapist",
+  "gold": "spouse's therapist",
+  "gold_alt": "therapist of Parker's spouse",
+  "flipped": "therapist's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s496-a",
+  "scene": "s496",
+  "stimulus": "Kai's mechanic is Aubrey. Aubrey's child is Dakota. In other words, Dakota is Kai's",
+  "names": [
+   "Kai",
+   "Aubrey",
+   "Dakota"
+  ],
+  "hop1": "mechanic",
+  "hop2": "child",
+  "gold": "mechanic's child",
+  "gold_alt": "child of Kai's mechanic",
+  "flipped": "child's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s496-b",
+  "scene": "s496",
+  "stimulus": "Aubrey's mechanic is Dakota. Kai's child is Aubrey. In other words, Dakota is Kai's",
+  "names": [
+   "Kai",
+   "Aubrey",
+   "Dakota"
+  ],
+  "hop1": "child",
+  "hop2": "mechanic",
+  "gold": "child's mechanic",
+  "gold_alt": "mechanic of Kai's child",
+  "flipped": "mechanic's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s512-a",
+  "scene": "s512",
+  "stimulus": "Dakota's coach is Marlowe. Marlowe's child is Avery. In other words, Avery is Dakota's",
+  "names": [
+   "Dakota",
+   "Marlowe",
+   "Avery"
+  ],
+  "hop1": "coach",
+  "hop2": "child",
+  "gold": "coach's child",
+  "gold_alt": "child of Dakota's coach",
+  "flipped": "child's coach",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s512-b",
+  "scene": "s512",
+  "stimulus": "Marlowe's coach is Avery. Dakota's child is Marlowe. In other words, Avery is Dakota's",
+  "names": [
+   "Dakota",
+   "Marlowe",
+   "Avery"
+  ],
+  "hop1": "child",
+  "hop2": "coach",
+  "gold": "child's coach",
+  "gold_alt": "coach of Dakota's child",
+  "flipped": "coach's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s518-a",
+  "scene": "s518",
+  "stimulus": "Noor's boss is Emery. Emery's sibling is Morgan. In other words, Morgan is Noor's",
+  "names": [
+   "Noor",
+   "Emery",
+   "Morgan"
+  ],
+  "hop1": "boss",
+  "hop2": "sibling",
+  "gold": "boss's sibling",
+  "gold_alt": "sibling of Noor's boss",
+  "flipped": "sibling's boss",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s518-b",
+  "scene": "s518",
+  "stimulus": "Emery's boss is Morgan. Noor's sibling is Emery. In other words, Morgan is Noor's",
+  "names": [
+   "Noor",
+   "Emery",
+   "Morgan"
+  ],
+  "hop1": "sibling",
+  "hop2": "boss",
+  "gold": "sibling's boss",
+  "gold_alt": "boss of Noor's sibling",
+  "flipped": "boss's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s592-a",
+  "scene": "s592",
+  "stimulus": "Indigo's dentist is Quinn. Quinn's spouse is Emery. In other words, Emery is Indigo's",
+  "names": [
+   "Indigo",
+   "Quinn",
+   "Emery"
+  ],
+  "hop1": "dentist",
+  "hop2": "spouse",
+  "gold": "dentist's spouse",
+  "gold_alt": "spouse of Indigo's dentist",
+  "flipped": "spouse's dentist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s592-b",
+  "scene": "s592",
+  "stimulus": "Quinn's dentist is Emery. Indigo's spouse is Quinn. In other words, Emery is Indigo's",
+  "names": [
+   "Indigo",
+   "Quinn",
+   "Emery"
+  ],
+  "hop1": "spouse",
+  "hop2": "dentist",
+  "gold": "spouse's dentist",
+  "gold_alt": "dentist of Indigo's spouse",
+  "flipped": "dentist's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s688-a",
+  "scene": "s688",
+  "stimulus": "Emery's boss is Campbell. Campbell's cousin is Drew. In other words, Drew is Emery's",
+  "names": [
+   "Emery",
+   "Campbell",
+   "Drew"
+  ],
+  "hop1": "boss",
+  "hop2": "cousin",
+  "gold": "boss's cousin",
+  "gold_alt": "cousin of Emery's boss",
+  "flipped": "cousin's boss",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s688-b",
+  "scene": "s688",
+  "stimulus": "Campbell's boss is Drew. Emery's cousin is Campbell. In other words, Drew is Emery's",
+  "names": [
+   "Emery",
+   "Campbell",
+   "Drew"
+  ],
+  "hop1": "cousin",
+  "hop2": "boss",
+  "gold": "cousin's boss",
+  "gold_alt": "boss of Emery's cousin",
+  "flipped": "boss's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s775-a",
+  "scene": "s775",
+  "stimulus": "Jules's doctor is Kit. Kit's spouse is Bellamy. In other words, Bellamy is Jules's",
+  "names": [
+   "Jules",
+   "Kit",
+   "Bellamy"
+  ],
+  "hop1": "doctor",
+  "hop2": "spouse",
+  "gold": "doctor's spouse",
+  "gold_alt": "spouse of Jules's doctor",
+  "flipped": "spouse's doctor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s775-b",
+  "scene": "s775",
+  "stimulus": "Kit's doctor is Bellamy. Jules's spouse is Kit. In other words, Bellamy is Jules's",
+  "names": [
+   "Jules",
+   "Kit",
+   "Bellamy"
+  ],
+  "hop1": "spouse",
+  "hop2": "doctor",
+  "gold": "spouse's doctor",
+  "gold_alt": "doctor of Jules's spouse",
+  "flipped": "doctor's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 1,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s800-a",
+  "scene": "s800",
+  "stimulus": "Hayden's neighbor is Avery. Avery's spouse is Dakota. In other words, Dakota is Hayden's",
+  "names": [
+   "Hayden",
+   "Avery",
+   "Dakota"
+  ],
+  "hop1": "neighbor",
+  "hop2": "spouse",
+  "gold": "neighbor's spouse",
+  "gold_alt": "spouse of Hayden's neighbor",
+  "flipped": "spouse's neighbor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 1,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s800-b",
+  "scene": "s800",
+  "stimulus": "Avery's neighbor is Dakota. Hayden's spouse is Avery. In other words, Dakota is Hayden's",
+  "names": [
+   "Hayden",
+   "Avery",
+   "Dakota"
+  ],
+  "hop1": "spouse",
+  "hop2": "neighbor",
+  "gold": "spouse's neighbor",
+  "gold_alt": "neighbor of Hayden's spouse",
+  "flipped": "neighbor's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s815-a",
+  "scene": "s815",
+  "stimulus": "Lee's lawyer is Emerson. Emerson's spouse is Emery. In other words, Emery is Lee's",
+  "names": [
+   "Lee",
+   "Emerson",
+   "Emery"
+  ],
+  "hop1": "lawyer",
+  "hop2": "spouse",
+  "gold": "lawyer's spouse",
+  "gold_alt": "spouse of Lee's lawyer",
+  "flipped": "spouse's lawyer",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s815-b",
+  "scene": "s815",
+  "stimulus": "Emerson's lawyer is Emery. Lee's spouse is Emerson. In other words, Emery is Lee's",
+  "names": [
+   "Lee",
+   "Emerson",
+   "Emery"
+  ],
+  "hop1": "spouse",
+  "hop2": "lawyer",
+  "gold": "spouse's lawyer",
+  "gold_alt": "lawyer of Lee's spouse",
+  "flipped": "lawyer's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s821-a",
+  "scene": "s821",
+  "stimulus": "Taylor's plumber is Frankie. Frankie's child is Elliot. In other words, Elliot is Taylor's",
+  "names": [
+   "Taylor",
+   "Frankie",
+   "Elliot"
+  ],
+  "hop1": "plumber",
+  "hop2": "child",
+  "gold": "plumber's child",
+  "gold_alt": "child of Taylor's plumber",
+  "flipped": "child's plumber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s821-b",
+  "scene": "s821",
+  "stimulus": "Frankie's plumber is Elliot. Taylor's child is Frankie. In other words, Elliot is Taylor's",
+  "names": [
+   "Taylor",
+   "Frankie",
+   "Elliot"
+  ],
+  "hop1": "child",
+  "hop2": "plumber",
+  "gold": "child's plumber",
+  "gold_alt": "plumber of Taylor's child",
+  "flipped": "plumber's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s836-a",
+  "scene": "s836",
+  "stimulus": "Noor's landlord is Bellamy. Bellamy's cousin is Tatum. In other words, Tatum is Noor's",
+  "names": [
+   "Noor",
+   "Bellamy",
+   "Tatum"
+  ],
+  "hop1": "landlord",
+  "hop2": "cousin",
+  "gold": "landlord's cousin",
+  "gold_alt": "cousin of Noor's landlord",
+  "flipped": "cousin's landlord",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s836-b",
+  "scene": "s836",
+  "stimulus": "Bellamy's landlord is Tatum. Noor's cousin is Bellamy. In other words, Tatum is Noor's",
+  "names": [
+   "Noor",
+   "Bellamy",
+   "Tatum"
+  ],
+  "hop1": "cousin",
+  "hop2": "landlord",
+  "gold": "cousin's landlord",
+  "gold_alt": "landlord of Noor's cousin",
+  "flipped": "landlord's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s981-a",
+  "scene": "s981",
+  "stimulus": "Harper's neighbor is Kai. Kai's cousin is Marlowe. In other words, Marlowe is Harper's",
+  "names": [
+   "Harper",
+   "Kai",
+   "Marlowe"
+  ],
+  "hop1": "neighbor",
+  "hop2": "cousin",
+  "gold": "neighbor's cousin",
+  "gold_alt": "cousin of Harper's neighbor",
+  "flipped": "cousin's neighbor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s981-b",
+  "scene": "s981",
+  "stimulus": "Kai's neighbor is Marlowe. Harper's cousin is Kai. In other words, Marlowe is Harper's",
+  "names": [
+   "Harper",
+   "Kai",
+   "Marlowe"
+  ],
+  "hop1": "cousin",
+  "hop2": "neighbor",
+  "gold": "cousin's neighbor",
+  "gold_alt": "neighbor of Harper's cousin",
+  "flipped": "neighbor's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s987-a",
+  "scene": "s987",
+  "stimulus": "Dakota's plumber is Drew. Drew's spouse is Rory. In other words, Rory is Dakota's",
+  "names": [
+   "Dakota",
+   "Drew",
+   "Rory"
+  ],
+  "hop1": "plumber",
+  "hop2": "spouse",
+  "gold": "plumber's spouse",
+  "gold_alt": "spouse of Dakota's plumber",
+  "flipped": "spouse's plumber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s987-b",
+  "scene": "s987",
+  "stimulus": "Drew's plumber is Rory. Dakota's spouse is Drew. In other words, Rory is Dakota's",
+  "names": [
+   "Dakota",
+   "Drew",
+   "Rory"
+  ],
+  "hop1": "spouse",
+  "hop2": "plumber",
+  "gold": "spouse's plumber",
+  "gold_alt": "plumber of Dakota's spouse",
+  "flipped": "plumber's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1054-a",
+  "scene": "s1054",
+  "stimulus": "Gray's boss is Sage. Sage's sibling is Drew. In other words, Drew is Gray's",
+  "names": [
+   "Gray",
+   "Sage",
+   "Drew"
+  ],
+  "hop1": "boss",
+  "hop2": "sibling",
+  "gold": "boss's sibling",
+  "gold_alt": "sibling of Gray's boss",
+  "flipped": "sibling's boss",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1054-b",
+  "scene": "s1054",
+  "stimulus": "Sage's boss is Drew. Gray's sibling is Sage. In other words, Drew is Gray's",
+  "names": [
+   "Gray",
+   "Sage",
+   "Drew"
+  ],
+  "hop1": "sibling",
+  "hop2": "boss",
+  "gold": "sibling's boss",
+  "gold_alt": "boss of Gray's sibling",
+  "flipped": "boss's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1057-a",
+  "scene": "s1057",
+  "stimulus": "Jules's coach is Casey. Casey's spouse is Emery. In other words, Emery is Jules's",
+  "names": [
+   "Jules",
+   "Casey",
+   "Emery"
+  ],
+  "hop1": "coach",
+  "hop2": "spouse",
+  "gold": "coach's spouse",
+  "gold_alt": "spouse of Jules's coach",
+  "flipped": "spouse's coach",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1057-b",
+  "scene": "s1057",
+  "stimulus": "Casey's coach is Emery. Jules's spouse is Casey. In other words, Emery is Jules's",
+  "names": [
+   "Jules",
+   "Casey",
+   "Emery"
+  ],
+  "hop1": "spouse",
+  "hop2": "coach",
+  "gold": "spouse's coach",
+  "gold_alt": "coach of Jules's spouse",
+  "flipped": "coach's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1068-a",
+  "scene": "s1068",
+  "stimulus": "Remy's landlord is Riley. Riley's cousin is Sawyer. In other words, Sawyer is Remy's",
+  "names": [
+   "Remy",
+   "Riley",
+   "Sawyer"
+  ],
+  "hop1": "landlord",
+  "hop2": "cousin",
+  "gold": "landlord's cousin",
+  "gold_alt": "cousin of Remy's landlord",
+  "flipped": "cousin's landlord",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1068-b",
+  "scene": "s1068",
+  "stimulus": "Riley's landlord is Sawyer. Remy's cousin is Riley. In other words, Sawyer is Remy's",
+  "names": [
+   "Remy",
+   "Riley",
+   "Sawyer"
+  ],
+  "hop1": "cousin",
+  "hop2": "landlord",
+  "gold": "cousin's landlord",
+  "gold_alt": "landlord of Remy's cousin",
+  "flipped": "landlord's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1081-a",
+  "scene": "s1081",
+  "stimulus": "Harper's lawyer is Drew. Drew's parent is Devon. In other words, Devon is Harper's",
+  "names": [
+   "Harper",
+   "Drew",
+   "Devon"
+  ],
+  "hop1": "lawyer",
+  "hop2": "parent",
+  "gold": "lawyer's parent",
+  "gold_alt": "parent of Harper's lawyer",
+  "flipped": "parent's lawyer",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1081-b",
+  "scene": "s1081",
+  "stimulus": "Drew's lawyer is Devon. Harper's parent is Drew. In other words, Devon is Harper's",
+  "names": [
+   "Harper",
+   "Drew",
+   "Devon"
+  ],
+  "hop1": "parent",
+  "hop2": "lawyer",
+  "gold": "parent's lawyer",
+  "gold_alt": "lawyer of Harper's parent",
+  "flipped": "lawyer's parent",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1160-a",
+  "scene": "s1160",
+  "stimulus": "Avery's doctor is Shiloh. Shiloh's child is Rowan. In other words, Rowan is Avery's",
+  "names": [
+   "Avery",
+   "Shiloh",
+   "Rowan"
+  ],
+  "hop1": "doctor",
+  "hop2": "child",
+  "gold": "doctor's child",
+  "gold_alt": "child of Avery's doctor",
+  "flipped": "child's doctor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 2,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1160-b",
+  "scene": "s1160",
+  "stimulus": "Shiloh's doctor is Rowan. Avery's child is Shiloh. In other words, Rowan is Avery's",
+  "names": [
+   "Avery",
+   "Shiloh",
+   "Rowan"
+  ],
+  "hop1": "child",
+  "hop2": "doctor",
+  "gold": "child's doctor",
+  "gold_alt": "doctor of Avery's child",
+  "flipped": "doctor's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1187-a",
+  "scene": "s1187",
+  "stimulus": "Jem's mechanic is Aubrey. Aubrey's child is Emery. In other words, Emery is Jem's",
+  "names": [
+   "Jem",
+   "Aubrey",
+   "Emery"
+  ],
+  "hop1": "mechanic",
+  "hop2": "child",
+  "gold": "mechanic's child",
+  "gold_alt": "child of Jem's mechanic",
+  "flipped": "child's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1187-b",
+  "scene": "s1187",
+  "stimulus": "Aubrey's mechanic is Emery. Jem's child is Aubrey. In other words, Emery is Jem's",
+  "names": [
+   "Jem",
+   "Aubrey",
+   "Emery"
+  ],
+  "hop1": "child",
+  "hop2": "mechanic",
+  "gold": "child's mechanic",
+  "gold_alt": "mechanic of Jem's child",
+  "flipped": "mechanic's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1232-a",
+  "scene": "s1232",
+  "stimulus": "Gray's boss is Denver. Denver's cousin is Indigo. In other words, Indigo is Gray's",
+  "names": [
+   "Gray",
+   "Denver",
+   "Indigo"
+  ],
+  "hop1": "boss",
+  "hop2": "cousin",
+  "gold": "boss's cousin",
+  "gold_alt": "cousin of Gray's boss",
+  "flipped": "cousin's boss",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1232-b",
+  "scene": "s1232",
+  "stimulus": "Denver's boss is Indigo. Gray's cousin is Denver. In other words, Indigo is Gray's",
+  "names": [
+   "Gray",
+   "Denver",
+   "Indigo"
+  ],
+  "hop1": "cousin",
+  "hop2": "boss",
+  "gold": "cousin's boss",
+  "gold_alt": "boss of Gray's cousin",
+  "flipped": "boss's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1236-a",
+  "scene": "s1236",
+  "stimulus": "Drew's boss is Kit. Kit's child is Rory. In other words, Rory is Drew's",
+  "names": [
+   "Drew",
+   "Kit",
+   "Rory"
+  ],
+  "hop1": "boss",
+  "hop2": "child",
+  "gold": "boss's child",
+  "gold_alt": "child of Drew's boss",
+  "flipped": "child's boss",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1236-b",
+  "scene": "s1236",
+  "stimulus": "Kit's boss is Rory. Drew's child is Kit. In other words, Rory is Drew's",
+  "names": [
+   "Drew",
+   "Kit",
+   "Rory"
+  ],
+  "hop1": "child",
+  "hop2": "boss",
+  "gold": "child's boss",
+  "gold_alt": "boss of Drew's child",
+  "flipped": "boss's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1251-a",
+  "scene": "s1251",
+  "stimulus": "Drew's boss is Harper. Harper's cousin is Quinn. In other words, Quinn is Drew's",
+  "names": [
+   "Drew",
+   "Harper",
+   "Quinn"
+  ],
+  "hop1": "boss",
+  "hop2": "cousin",
+  "gold": "boss's cousin",
+  "gold_alt": "cousin of Drew's boss",
+  "flipped": "cousin's boss",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1251-b",
+  "scene": "s1251",
+  "stimulus": "Harper's boss is Quinn. Drew's cousin is Harper. In other words, Quinn is Drew's",
+  "names": [
+   "Drew",
+   "Harper",
+   "Quinn"
+  ],
+  "hop1": "cousin",
+  "hop2": "boss",
+  "gold": "cousin's boss",
+  "gold_alt": "boss of Drew's cousin",
+  "flipped": "boss's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1266-a",
+  "scene": "s1266",
+  "stimulus": "Jules's doctor is Bellamy. Bellamy's child is Noor. In other words, Noor is Jules's",
+  "names": [
+   "Jules",
+   "Bellamy",
+   "Noor"
+  ],
+  "hop1": "doctor",
+  "hop2": "child",
+  "gold": "doctor's child",
+  "gold_alt": "child of Jules's doctor",
+  "flipped": "child's doctor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1266-b",
+  "scene": "s1266",
+  "stimulus": "Bellamy's doctor is Noor. Jules's child is Bellamy. In other words, Noor is Jules's",
+  "names": [
+   "Jules",
+   "Bellamy",
+   "Noor"
+  ],
+  "hop1": "child",
+  "hop2": "doctor",
+  "gold": "child's doctor",
+  "gold_alt": "doctor of Jules's child",
+  "flipped": "doctor's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1413-a",
+  "scene": "s1413",
+  "stimulus": "Bellamy's barber is Drew. Drew's child is Remy. In other words, Remy is Bellamy's",
+  "names": [
+   "Bellamy",
+   "Drew",
+   "Remy"
+  ],
+  "hop1": "barber",
+  "hop2": "child",
+  "gold": "barber's child",
+  "gold_alt": "child of Bellamy's barber",
+  "flipped": "child's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ },
+ {
+  "id": "rel-s1413-b",
+  "scene": "s1413",
+  "stimulus": "Drew's barber is Remy. Bellamy's child is Drew. In other words, Remy is Bellamy's",
+  "names": [
+   "Bellamy",
+   "Drew",
+   "Remy"
+  ],
+  "hop1": "child",
+  "hop2": "barber",
+  "gold": "child's barber",
+  "gold_alt": "barber of Bellamy's child",
+  "flipped": "barber's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  }
+ }
+]

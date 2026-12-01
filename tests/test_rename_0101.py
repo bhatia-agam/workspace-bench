@@ -1185,6 +1185,11 @@ FROZEN_FAST_FILES = {
     # plan 0126's re-cut, the default until plan 0136 re-cut it as fast-after-wrong-intermediate
     # after wrong_intermediate's text-blind list was gated again
     "fast-after-role-bound": "3e032720f95e5afbcfbfcfe860d9a5183754060259dd4ac0d6799fdcdc851734",
+    # plan 0136's re-cut, the default until plan 0129 re-cut it as fast-after-relational-multihop
+    # for relational_multihop's gated-pair bank
+    "fast-after-wrong-intermediate": (
+        "7cbfd62a928762d05cf166d50a06f541ca8554b08a70a0c741fa8de4e1caa60b"
+    ),
 }
 # another selection than the five outcome-selected versions
 CORE_HALF_RECORDS = {
@@ -1196,6 +1201,7 @@ CORE_HALF_RECORDS = {
     "fast-after-arithmetic-intermediates",
     "fast-after-introspection",
     "fast-after-role-bound",
+    "fast-after-wrong-intermediate",
 }
 
 
