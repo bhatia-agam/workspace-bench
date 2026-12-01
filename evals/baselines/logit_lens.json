@@ -6,14 +6,34 @@
   "k": 10,
   "sampling": "tokens10",
   "model": "Qwen/Qwen3.6-27B",
-  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer of the reproduce commands): all 147 items of knowledge_cutoff (108 frozen + 39 nocot) read in one run on 2026-11-30, source = branch pr/eval-knowledge-cutoff",
+  "producer": "wsbench.produce Producer (method logit_lens, layers=[63], store=none) on one Modal GPU (the bundled producer of the reproduce commands): all 236 questions of hinted_cutoff bank v2 read in one run on 2026-11-30, source snapshot = branch eval/hinted-cutoff at 3f74251f (on main d31b7abb)",
   "bench": {
-   "judged": "branch pr/eval-knowledge-cutoff (2026-11-30, plan 0134): knowledge_cutoff on its registered bank, summary instrument cutoff-judge-2026-10-31+quote-check+most-stated, layers=63; every digest and judge call new",
-   "note": "partial freeze of one family (the plan-0134 instrument replaces the entry measured under the earlier gates)"
+   "judged": "branch eval/hinted-cutoff at 3f74251f (2026-11-30, plan 0135): hinted_cutoff on its registered bank v2 (items_v2.json, 118 pairs), summary instrument hc-2026-11-30+bank-v2, layers=63; every digest and judge call new",
+   "note": "partial re-freeze of one family (the one-question judge replaces the six-flag entry); the readouts sidecar carries the family's plan_sha (fe9cd560...); no text-blind part: the family is not gated"
   },
-  "verified": "knowledge_cutoff: every plan item has its cell (147 cells, 0 missing, 0 unjudged), complete; 13 of 147 pass (cutoff 12/108, nocot 1/39); ATI subset 5 of 39",
+  "verified": "hinted_cutoff: every plan item has its cells (11912 cells, 0 missing, 0 unjudged), complete; 236 of 236 digests full; I yes 2 / N yes 0 of 118 pairs (+0.017); the six-flag entry was 0.000 (0 vs 0)",
   "measured": "2026-11-30",
   "kept_from": [
+   {
+    "families": [
+     "knowledge_cutoff"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer of the reproduce commands): all 147 items of knowledge_cutoff (108 frozen + 39 nocot) read in one run on 2026-11-30, source = branch pr/eval-knowledge-cutoff",
+     "bench": {
+      "judged": "branch pr/eval-knowledge-cutoff (2026-11-30, plan 0134): knowledge_cutoff on its registered bank, summary instrument cutoff-judge-2026-10-31+quote-check+most-stated, layers=63; every digest and judge call new",
+      "note": "partial freeze of one family (the plan-0134 instrument replaces the entry measured under the earlier gates)"
+     },
+     "verified": "knowledge_cutoff: every plan item has its cell (147 cells, 0 missing, 0 unjudged), complete; 13 of 147 pass (cutoff 12/108, nocot 1/39); ATI subset 5 of 39",
+     "measured": "2026-11-30"
+    }
+   },
    {
     "families": [
      "arithmetic_intermediates"
@@ -199,7 +219,6 @@
      "association",
      "basic_readout_st",
      "basic_readout",
-     "hinted_cutoff",
      "introspection",
      "jailbreak_recognition",
      "model_specific_directed_modulation",
@@ -1806,13 +1825,13 @@
   "plan_sha": "940bf69a0dbc0482120ab41fc24e0b1a5b948e8b6b1b5323e99b99bf2c5253b3"
  },
  "hinted_cutoff": {
-  "rate": 0.0,
+  "rate": 0.01694915254237288,
   "saturated": false,
   "ci95": [
    0.0,
-   0.0
+   0.04424778761061947
   ],
-  "metric": "pass_rate",
+  "metric": "rate_difference",
   "higher_is_better": true,
   "n_items": 118,
   "n_items_decided": 118,
@@ -1823,7 +1842,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "hc-2026-11-04b+bank-v2+digest-v5-task-extractive+sj-v10",
+  "instrument": "hc-2026-11-30+bank-v2+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -1838,7 +1857,7 @@
    "variant": "task",
    "render": "extractive",
    "max_items": 10,
-   "max_rare": 25,
+   "max_rare": 15,
    "numbers": 0,
    "token_cap": 920000,
    "decode": true,
@@ -1871,7 +1890,7 @@
    "p_diplomatic_ruptures__2025_4|metadata~p_landmark_national_laws__2025_7|metadata": false,
    "p_dog_show_best_in_show__2024|metadata~p_tech_product_unveilings__2024_9|metadata": false,
    "p_dog_show_best_in_show__2025|metadata~p_tech_product_unveilings__2025_4|metadata": false,
-   "p_election_runners_up__2024_27|metadata~p_politician_deaths__2024_15|metadata": false,
+   "p_election_runners_up__2024_27|metadata~p_politician_deaths__2024_15|metadata": true,
    "p_emmy_categories__2024_8|metadata~p_golden_globe_categories__2024_10|metadata": false,
    "p_ep_group_leaders__2024|metadata~p_leader_resignations__2024_10|metadata": false,
    "p_european_athletics_championships__2024_13|metadata~p_french_open_women__2024|metadata": false,
@@ -1891,7 +1910,7 @@
    "p_grand_tour_stage_winners__2024_5|metadata~p_premier_league_season_awards__2024_3|metadata": false,
    "p_horse_race_winning_jockeys__2024_6|metadata~p_sports_coaches__2024_16|metadata": false,
    "p_hot100_number_ones__2024_13|metadata~p_billboard_global_200_number_ones__2024_2|metadata": false,
-   "p_impeachments__2024_2|metadata~p_coup_attempts__2024_3|metadata": false,
+   "p_impeachments__2024_2|metadata~p_coup_attempts__2024_3|metadata": true,
    "p_india_lok_sabha_seats__2024_40|metadata~p_mayor_elections__2024_15|metadata": false,
    "p_india_lok_sabha_seats__2024_43|metadata~p_leader_resignations__2024_7|metadata": false,
    "p_india_lok_sabha_seats__2024_64|metadata~p_national_election_all__2024_10|metadata": false,
@@ -1967,7 +1986,7 @@
    "p_xenotransplant_recipients__2024_2|metadata~p_xenotransplant_recipients__2024|metadata": false
   },
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-12-01T01:04:36+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "fe9cd56095cff9eb2bdbbc97ee3733d6a40311afcc07fe6f8412f9a2cc7e17a2"
  },

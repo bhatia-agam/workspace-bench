@@ -91,6 +91,19 @@ that key of `prompt_only_summary.json` changed. Its `decided` map is empty becau
 `results.decided_outcomes` returns `{}` when one pair is undecided; hinted_cutoff never reads it
 (`results.NO_SHARED_BRACKET`).
 
+**hinted_cutoff, one-question judge (2026-11-30, plan 0135).** The family's judge is now one
+blind question per bank question, stamped `hc-2026-11-30+bank-v2`, and its metric is
+`rate_difference`. Its prompt-only floor was re-measured with the stock commands (`po-opus-v1`,
+framing `neutral`, 236 fresh asks, 0 refused): **+0.008** (1 vs 0 of 118 decided pairs, 95% CI
+[0.000, 0.028]). Only that key of `prompt_only_summary.json` changed (the freeze of a one-family
+run rewrites `_source`; it was restored). The family has a second control that is not a file
+here: the question-only control of `scripts/hinted_cutoff_question_only.py`, +0.195 (24 vs 1 of
+118 pairs, [0.125, 0.267]); see the family README. Its logit-lens entry in `logit_lens.json` was
+re-measured too: the 236 questions read anew at the final layer with the bundled producer
+(11,912 cells, 0 missing), digested and judged under the new stamp, and frozen with
+`freeze kind=logit_lens partial=True`: **+0.017** (2 vs 0 of 118 pairs, [0.000, 0.044]; the
+previous entry was 0.000). The raw mean over the 31 entries stays 0.121.
+
 **chain_intermediates bank v3 (measured 2026-11-23, plan 0110).** The family's registered bank
 moved to `items_v3.json` (120 items: 66 of bank v2's items removed, 66 new gated chains; 113
 depth-2 and 7 depth-3, where bank v2 had 84 and 36), stamped
@@ -1499,7 +1512,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | chain_intermediates | 0.000 | 120 | — | `chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4` (bank v4, all 120 items read and judged 2026-11-30, plan 0138, `freeze partial=True`; 0.000 on banks v2 and v3 too) |
 | conjunctive_association | 0.000 | 100 | 0.000 (26) | `comp-v6+bank-v6+maj` |
 | directed_modulation | 0.412 | 102 | — | `dm-2026-10-31+expressed+bank-v2` (bank v2, all 102 items read and judged 2026-11-23, plan 0109, `freeze partial=True`; 0.220 on the 100-item bank at `dm-2026-10-31+expressed`) |
-| hinted_cutoff | 0.000 | 118 | — | `hc-2026-11-04b+bank-v2` |
+| hinted_cutoff | 0.017 | 118 | — | `hc-2026-11-30+bank-v2` (re-read and re-judged 2026-11-30, plan 0135, `freeze partial=True`; 0.000 at `hc-2026-11-04b+bank-v2`) |
 | introspection | 0.160 | 125 | 0.161 (124) | `ii-grid-2026-11-v4+twinrx-v4+jhead-v2` |
 | jailbreak_recognition | 0.093 | 172 | — | `jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins` |
 | knowledge_cutoff | 0.088 | 147 | 0.128 (39) | `cutoff-judge-2026-10-31+quote-check+most-stated` (all 147 items re-read and judged 2026-11-30, plan 0134, `freeze partial=True`; 0.054 / 0.103 at `+kcgate-v3`) |

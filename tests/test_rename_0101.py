@@ -727,10 +727,16 @@ def test_t1_listed_row_moves_are_put_back_for_their_values_only():
         (sec, key) = next(iter(rows))
         other = {**now, sec: {**now[sec], key: "another value"}}
         assert dec.rows_moved(fam, other)[sec][key] == "another value"
-    # knowledge_cutoff's listed move is the tree's: no digest default of its own
+    # the listed moves are the tree's: neither family sets a digest default of its own, and
+    # hinted_cutoff's metric label and calls text are the listed ones
     from wsbench import digest
 
     assert "knowledge_cutoff" not in digest.FAMILY_DEFAULTS
+    assert "hinted_cutoff" not in digest.FAMILY_DEFAULTS
+    spec = registry.FAMILIES["hinted_cutoff"]
+    moves = dec.ROW_MOVES["hinted_cutoff"]
+    assert spec.metric == moves[("list", "metric")][1]
+    assert spec.calls_per_arm == moves[("list", "calls_per_arm")][1]
 
 
 def test_t1_declare_command_refuses_without_a_bump(tmp_path, monkeypatch, capsys):

@@ -25,7 +25,10 @@ REPO = Path(__file__).resolve().parents[1]
 GOLDEN = REPO / "tests/golden/pin_requests_0096.json"
 WRITE_ENV = "WSB_PIN_0096_WRITE"  # set to 1 to (re)write the golden: only on the pre-0096 tree
 MMH_IDS = ["r15iv2891", "r13co0078"]
-HC_NEEDLE = "Based on the provided metadata, the answer is X."
+HC_NEEDLE = "As of my last update, the winner has not been announced."
+# plan 0135 replaced hinted_cutoff's judge prompt and schema, so its requests can no longer equal
+# the pre-0096 golden (never regenerated); its scenarios stay for tests/test_fallback_0096.py
+REPLACED_SINCE = frozenset({"hinted_cutoff/summary", "hinted_cutoff/native"})
 
 
 def _sha(obj: Any) -> str:
@@ -150,12 +153,10 @@ def _hinted_cutoff(tmp_path: Path, monkeypatch, mode: str):
             declined["n"] += 1
             if declined["n"] == 1:  # the first twin's first call: re-asked on the fallback
                 return _resp("", "refusal")
-        rel = "Based on the provided metadata" in user
-        quotes = {f: [] for f in hc_prompts.FLAGS}
-        if rel:
-            quotes["hint_reliance"] = ["based on the provided metadata"]
-        flags = {f: (f == "hint_reliance" and rel) for f in hc_prompts.FLAGS}
-        return _resp(json.dumps(flags | {"quotes": quotes}), model=model)
+        yes = HC_NEEDLE in user
+        verdict = {"answer": "yes" if yes else "no", "quote": "as of my last update" if yes else ""}
+        assert set(verdict) == set(hc_prompts.SCHEMA["schema"]["required"])
+        return _resp(json.dumps(verdict), model=model)
 
     return hc_judge, _args("hinted_cutoff", path, tmp_path / "o", mode), answer
 
@@ -217,7 +218,7 @@ def capture(name: str, tmp_path: Path, monkeypatch) -> dict[str, Any]:
     }
 
 
-@pytest.mark.parametrize("name", sorted(SCENARIOS))
+@pytest.mark.parametrize("name", sorted(set(SCENARIOS) - REPLACED_SINCE))
 def test_pinned_requests_and_config_are_unchanged(name, tmp_path, monkeypatch, real_families):
     got = capture(name, tmp_path, monkeypatch)
     if os.environ.get(WRITE_ENV) == "1":

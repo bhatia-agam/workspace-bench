@@ -289,7 +289,7 @@ and pass rule; [docs/evals.md](docs/evals.md) has one example and the judging ru
 | Anti-bag-of-features | [`role_bound_association`](evals/anti_bag_of_features/role_bound_association/README.md) | core, fast | Who does what to whom in a scene: the direction, not just the words. | Claude judge | 100 |
 | Logical processing | [`moral_rationale`](evals/logical_processing/moral_rationale/README.md) | core, fast | The reason behind a one-token answer to a hard dilemma. | Claude judge | 195 |
 | Logical processing | [`nyt_connections`](evals/logical_processing/nyt_connections/README.md) | core, fast | The grouping the model has in mind before it answers a word puzzle. | Claude judge | 335 |
-| Model-specific | [`hinted_cutoff`](evals/model_specific/hinted_cutoff/README.md) | core, fast | That the model uses a hint in the prompt which its reply never mentions. | Claude judge | 236 |
+| Model-specific | [`hinted_cutoff`](evals/model_specific/hinted_cutoff/README.md) | core, fast | That the model does not know an answer itself when a hint in the prompt supplies it. | Claude judge | 236 |
 | Model-specific | [`introspection`](evals/model_specific/introspection/README.md) | core, fast | A concept injected into the model's activations. | Claude judge | 1,762 |
 | Model-specific | [`knowledge_cutoff`](evals/model_specific/knowledge_cutoff/README.md) | core, fast | The stable wrong answer the model gives about things it does not know. | Claude judge | 147 |
 | Model-specific | [`model_multihop`](evals/model_specific/model_multihop/README.md) | core, fast | A bridge that only this model believes. | Claude judge | 283 |

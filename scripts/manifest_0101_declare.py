@@ -45,8 +45,9 @@ The removal of the ``reads=lite`` mode is declared the same way (``LITE_TABLES``
 value each had and are read as they were, for the listed families only.
 
 A declared stamp change on an unchanged bank covers ``stamps`` and ``run`` only. The few other
-rows such a change moves are listed in ``ROW_MOVES`` (``rows_moved``, plan 0134): row -> (value
-of the golden, value today), read as the golden's while they hold exactly today's value.
+rows such a change moves are listed in ``ROW_MOVES`` (``rows_moved``, plans 0134 and 0135):
+row -> (value of the golden, value today), read as the golden's while they hold exactly
+today's value.
 """
 
 import argparse
@@ -221,10 +222,26 @@ def lite_removed(fam: str, c: Mapping[str, Any]) -> dict[str, Any]:
 # still needs its ledger entry for the stamp.
 #   knowledge_cutoff (plan 0134, stamp cutoff-judge-2026-10-31+quote-check+most-stated): the
 #   family no longer sets its own note-taker defaults (summ_max, summ_rare).
+#   hinted_cutoff (plan 0135, stamp hc-2026-11-30+bank-v2): the metric label names the signed
+#   difference, the calls text follows the one-question judge, and the family no longer sets
+#   its own note-taker default (summ_rare).
 ROW_MOVES: dict[str, dict[tuple[str, str], tuple[Any, Any]]] = {
     "knowledge_cutoff": {
         ("tables", "digest.FAMILY_DEFAULTS"): (
             {"sha256": "c6611fe4fb651ce775fcb88dbbafc8434b1b16ccdb376074a974262e865b21d9"},
+            None,
+        ),
+    },
+    "hinted_cutoff": {
+        ("list", "metric"): ("pass_rate", "rate_difference"),
+        ("list", "calls_per_arm"): (
+            "summary: 236 items x read layers per-layer digests + 236 judge calls; "
+            "native: 874 chunk calls (16 prompt positions x all layers each)",
+            "236 items x read layers per-layer digests + 236 judge calls "
+            "(+ one re-ask per yes whose quote is not found)",
+        ),
+        ("tables", "digest.FAMILY_DEFAULTS"): (
+            {"sha256": "e747db2875d0925d2e76d32d69f6aae48ded9077561fa87ad198174c3a43cc0a"},
             None,
         ),
     },
