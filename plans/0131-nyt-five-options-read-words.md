@@ -78,5 +78,10 @@ showed that the design did not intend:
 The bank file, the builder and the stamp were renamed after judging; no call
 was re-asked and no readout was re-read.
 
-Not done here: the adapted sets (their banks, readouts and floors of this family), and the
-re-gate of the GLM-5.3 opt-in text-blind entry, which the new stamp makes stale.
+Not done here: the adapted sets (their banks, readouts and floors of this family).
+
+GLM-5.3's opt-in text-blind entry of this family (`adapted/glm-5.3/anti_text_inversion*.json`,
+21 and 17 stable slots) is kept and marked stale in both files (`text-inversion
+stage=mark_stale`). The new stamp and read positions put it out of date, and it cannot be gated
+again now: the per-model gate's readers were reached through OpenRouter. The per-model
+text-blind score of this family is not reported until that set is gated again.

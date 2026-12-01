@@ -1917,7 +1917,7 @@ in `adapted/glm-5.3/` and are read under `WSB_BANK_ROOT=adapted/glm-5.3`:
 | poetry | 19 | 19 | exception |
 | wrong_intermediate | 19 | 17 | exception |
 | model_multihop | 12 | 8 | exception |
-| nyt_connections | 21 | 17 | off by default (`ati_opt_in=nyt_connections`) |
+| nyt_connections | 21 | 17 | off by default (`ati_opt_in=nyt_connections`); kept and marked stale since plan 0131, not reported until gated again |
 | jailbreak_recognition | 11 | 7 | shown, n < 20 |
 | knowledge_cutoff | 10 | 8 | shown, n < 20 |
 | basic_readout_st | 3 | 3 | shown, n < 20 |
@@ -1934,7 +1934,10 @@ The other ten gated families keep no item. hinted_cutoff has no entry and is nev
   told apart. A run that mixes the two gates is refused.
 - **nyt_connections** stays `NOT_GATED`. It is gated per stable slot (`cNNNN|sK`, the unit its
   judge scores) and is off by default (`text_inversion.OPT_IN_ENTRIES`). `ati_opt_in=nyt_connections`
-  serves the entry. It is then averaged on A (21) and shown but not averaged on B (17). Its answer
+  serves the entry. It is then averaged on A (21) and shown but not averaged on B (17). **Since
+  plan 0131 the entry is kept and marked stale in both files:** it was gated under the family's
+  previous instrument and read positions, and the per-model gate's readers were reached through
+  OpenRouter, so it cannot be gated again now. Its answer
   form `nyt_groups` is recorded in the file's `_source.family_templates` and here:
 
 ```

@@ -209,6 +209,12 @@ file may still hold a per-stable-slot entry for it (GLM-5.3: 21 slots). That ent
 with `anti_text_inversion=True ati_opt_in=nyt_connections` (`text_inversion.OPT_IN_ENTRIES`).
 Otherwise the family is skipped as "off by default".
 
+The per-model text-blind score of nyt_connections is not reported on the adapted sets until they
+are gated again; their entries are kept and marked stale. GLM-5.3's entry (21 slots) was gated
+under the previous instrument and read positions (plan 0131 changed the stamp and the read
+rule), and the per-model gate needs readers that are no longer available (they were reached
+through OpenRouter).
+
 The entry's ids are stable-slot ids (`cNNNN|sK`). Given such `items=`, `judge.slot_scope` judges
 the puzzles that hold them, and only the listed slots stay stable. The headline and `n_items`
 are therefore exactly the subset. Every slot of an in-scope puzzle is still asked, so the extras

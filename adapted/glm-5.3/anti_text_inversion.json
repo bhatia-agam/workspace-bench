@@ -62349,6 +62349,11 @@
   "macro_exception": "Camila 2026-11-09 (GLM-5.3): explicit exception to the n >= 20 minimum (12 in A); the family-specific mmh_bridge entry"
  },
  "nyt_connections": {
+  "stale": {
+   "gated_under": "nyt-mc-2026-11-20",
+   "label_now": "nyt-mc-2026-11-20+own-words+five-options",
+   "why": "the judge gained two checks on a pick of the model's label (the quote must be more than the puzzle's own words; one re-ask for the quote) and the read moved from the last 12 prompt tokens to the 16 words on, plan 0131; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
