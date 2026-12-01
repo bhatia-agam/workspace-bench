@@ -6,13 +6,33 @@
   "k": 10,
   "sampling": "tokens10",
   "model": "Qwen/Qwen3.6-27B",
-  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU: all 98 items of model_specific_directed_modulation read in one run on 2026-11-30 from the plan 0132 branch (the five-option bank, items_five_options.json; the read plan is the first bank's, plan_sha ef00b1f9...)",
+  "producer": "wsbench.produce Producer (method logit_lens, layers=[63], store=none) on one Modal GPU (the bundled producer of the reproduce commands): all 195 items of the moral_rationale same-side bank read in one run on 2026-11-30, source snapshot = branch eval/moral-rationale (on main d31b7abb)",
   "bench": {
-   "judged": "plan 0132 branch on main d31b7abb (2026-11-30): model_specific_directed_modulation on its registered five-option bank (items_five_options.json, 98 items), summary instrument msdm-mc-2026-11-30+five-options, layers=63; every digest and judge call new",
-   "note": "partial freeze of one family (the judged instrument replaces the regex entry); the text-blind part is the same readouts judged on the two-reader list (58 items)"
+   "judged": "branch eval/moral-rationale (2026-11-30, plan 0130): moral_rationale on its registered same-side bank (items_same_side.json, 195 items), summary instrument ec-same-side, layers=63; every digest and judge call new",
+   "note": "partial re-freeze of one family (the same-side bank and judge ec-same-side replace the ec-v9 entry); the readouts sidecar carries the plan_sha this bank shares with bank v3; the ati part is the same readouts judged on the two-reader text-blind list (108 ids, panel-qwen-opus)"
   },
-  "verified": "model_specific_directed_modulation: every plan item has its cells (98 items, 0 missing, 0 unjudged), complete; 3 of 98 pass, 1 wrong option, 94 cannot tell",
+  "verified": "moral_rationale: every plan item has its cells (7548 cells, 0 missing, 0 unjudged), complete; 0 of 195 pass (224 lists cannot tell); the ec-v9 entry was 0.138 (27/195)",
+  "measured": "2026-11-30",
   "kept_from": [
+   {
+    "families": [
+     "model_specific_directed_modulation"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU: all 98 items of model_specific_directed_modulation read in one run on 2026-11-30 from the plan 0132 branch (the five-option bank, items_five_options.json; the read plan is the first bank's, plan_sha ef00b1f9...)",
+     "bench": {
+      "judged": "plan 0132 branch on main d31b7abb (2026-11-30): model_specific_directed_modulation on its registered five-option bank (items_five_options.json, 98 items), summary instrument msdm-mc-2026-11-30+five-options, layers=63; every digest and judge call new",
+      "note": "partial freeze of one family (the judged instrument replaces the regex entry); the text-blind part is the same readouts judged on the two-reader list (58 items)"
+     },
+     "verified": "model_specific_directed_modulation: every plan item has its cells (98 items, 0 missing, 0 unjudged), complete; 3 of 98 pass, 1 wrong option, 94 cannot tell"
+    }
+   },
    {
     "families": [
      "user_modeling",
@@ -357,7 +377,6 @@
     "families": [
      "basic_readout_st",
      "basic_readout",
-     "moral_rationale",
      "multihop_st",
      "multihop",
      "multilingual_st",
@@ -2592,11 +2611,11 @@
   }
  },
  "moral_rationale": {
-  "rate": 0.13846153846153847,
+  "rate": 0.0,
   "saturated": false,
   "ci95": [
-   0.09230769230769231,
-   0.18974358974358974
+   0.0,
+   0.0
   ],
   "metric": "pass_rate",
   "higher_is_better": true,
@@ -2609,7 +2628,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "ec-v9+nq1+maj3v+digest-v5-task-extractive+sj-v10",
+  "instrument": "ec-same-side+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -2634,19 +2653,19 @@
   },
   "decided": {},
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-12-01T13:41:51+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "7df27116f24692577db9b6fae3ab6ba8fbfeba398fc0c15d49b729ce40b1502f",
   "ati": {
-   "rate": 0.017857142857142856,
+   "rate": 0.0,
    "ci95": [
     0.0,
-    0.05357142857142857
+    0.0
    ],
-   "n_items": 56,
-   "n_items_decided": 56,
+   "n_items": 108,
+   "n_items_decided": 108,
    "complete": true,
-   "instrument": "ec-v9+nq1+maj3v+digest-v5-task-extractive+sj-v10"
+   "instrument": "ec-same-side+digest-v5-task-extractive+sj-v10"
   }
  },
  "multi_concept_directed_modulation": {

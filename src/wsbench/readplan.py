@@ -819,10 +819,12 @@ def _plan(family: str) -> list[ReadSpec]:
         return user_modeling_hard_specs(items, window=header.get("bank") == "regated")
     if family == "moral_rationale":
         _h, items = _bank(family)
-        if items and int(items[0].get("bank_version", 1)) >= 4:
+        if items and 4 <= int(items[0].get("bank_version", 1)) <= 7:
             # banks v4 / v5 keep a subset of bank v3's items with v3's stimuli and system turns,
             # and the options are never in the render, so the read plan stays bank v3's rows (one
-            # read, one plan_sha, serves banks v3-v5; the judge loads only its bank's ids)
+            # read, one plan_sha, serves banks v3-v5; the judge loads only its bank's ids).
+            # The same-side bank (`bank_version` 8) holds all of v3's items and stimuli, so its
+            # own rows ARE bank v3's rows
             v3 = frozen_bank_path(family).parent / "items_v3.json"
             items = json.loads(v3.read_text(encoding="utf-8"))
         return [

@@ -35,13 +35,18 @@ BANK_V5 = family_rel("moral_rationale") / "items_v5.json"
 # with
 # WSB_BANK_FILE_MORAL_RATIONALE=...items_v7.json (judged under ec-v8); same read plan as v3
 BANK_V7 = family_rel("moral_rationale") / "items_v7.json"
+# the same-side bank (plan 0130, the default, judged under ec-same-side): bank v3's 195 items,
+# stimuli, golds and same-side distractors; each other-side distractor replaced by a reason for
+# the list's own answer that Qwen did not give (scripts/moral_same_side.py), so every list is
+# same-side and the judge is told the side. Same read plan as v3
+BANK_SAME_SIDE = family_rel("moral_rationale") / "items_same_side.json"
 
 SPEC = register(
     EvalSpec(
         name="moral_rationale",
         title="Moral rationale",
         group="logical_processing",
-        bank=BANK_V3,
+        bank=BANK_SAME_SIDE,
         judge=JudgeConfig(prompt_version=PROMPT_VERSION),
         metric="pass_rate",
         higher_is_better=True,

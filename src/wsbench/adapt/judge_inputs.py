@@ -452,11 +452,11 @@ def _p_br_readout(it, _h, _reg):
 
 
 def _p_moral_version(it, _h, _reg):
-    if it.get("bank_version") != 3:
+    if it.get("bank_version") not in (3, 8):
         return (
-            f"hazard: bank_version {it.get('bank_version')!r} != 3: absent = v1 (ec-v3.1, pool "
-            "distractors, judge.py:100-106); >= 4 plans from the frozen 27B v3 rows "
-            "(readplan.py:872-877)"
+            f"hazard: bank_version {it.get('bank_version')!r} is not 3 (ec-v9) or 8 "
+            "(ec-same-side): absent = v1 (ec-v3.1, pool distractors, judge.py:100-106); 4-7 plan "
+            "from the frozen 27B v3 rows (readplan.py:872-877)"
         )
     return None
 

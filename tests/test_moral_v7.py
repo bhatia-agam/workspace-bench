@@ -32,15 +32,15 @@ def _v7mod():
     return mod
 
 
-def test_v3_stays_registered_and_v7_is_opt_in_under_its_own_stamp(monkeypatch):
-    """Bank v7 does not meet the moral standard (its gold guessers sit far above chance), so v3
-    stays the default; v7 is selected by its env and judged under its own stamp of the one-pick
-    instrument (built under ec-v8, now ec-v9-b7), and neither bank takes the other's stamp."""
+def test_v7_is_not_registered_and_is_opt_in_under_its_own_stamp(monkeypatch):
+    """Bank v7 is not the registered bank (the same-side bank is, plan 0130; bank v3 before); it is
+    selected by its env and judged under its own stamp of the one-pick instrument (built under
+    ec-v8, now ec-v9-b7), and neither v3 nor v7 takes the other's stamp."""
     monkeypatch.delenv("WSB_BANK_FILE_MORAL_RATIONALE", raising=False)
     registry.load_all()
     spec = registry.FAMILIES[FAMILY]
-    assert spec.bank == Path("evals/logical_processing/moral_rationale/items_v3.json")
-    assert spec.judge.prompt_version == "ec-v9" != mrp.PROMPT_VERSION_V7 == "ec-v9-b7"
+    assert spec.bank == Path("evals/logical_processing/moral_rationale/items_same_side.json")
+    assert spec.judge.prompt_version == "ec-same-side" != mrp.PROMPT_VERSION_V7 == "ec-v9-b7"
     from wsbench.mcjudge import load_bank
 
     monkeypatch.setenv("WSB_BANK_FILE_MORAL_RATIONALE", V7_ENV)

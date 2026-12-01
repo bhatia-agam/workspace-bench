@@ -719,7 +719,7 @@ def test_process_mode_refuses_a_fast_version_only_this_process_made_active(
     _land(root, "a")
     monkeypatch.setattr(fast, "VERSION", "fast-v3")
     args = _config("procs=True", "fast=True")
-    msg = r"judges fast-after-model-specific-dm, but the active .* is fast-v3"
+    msg = r"judges fast-after-moral-rationale, but the active .* is fast-v3"
     with pytest.raises(SystemExit, match=msg):
         runner.run_families([spec], args, readouts_root=root, out=out)
     assert spawner.order == [] and list(rundirs.iterdir()) == []

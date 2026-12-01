@@ -119,6 +119,14 @@
   "plan": "0132",
   "note": "judged by directed_modulation's blind single-choice judge (three phrases reworded; one ask, quote check only) instead of the regex scorer; stamp dmcd-regex-2026-10-23 -> msdm-mc-2026-11-30+five-options; the five-option bank (items_five_options.json: items.json with every item brought to five options, same ids, prompts and read plan); lucky-guessing, prompt-only and logit-lens floors re-measured; the text-blind list gated again with two readers (58 items); the fast subset re-cut as fast-after-model-specific-dm"
  },
+ "moral_rationale": {
+  "prompt_version": "ec-same-side",
+  "bank_file": "items_same_side.json",
+  "bank_sha256": "a0f7e86a4ef9f9f0e4de4e3e7ff2c2c1cb116f5ef2d2bbd0c58d66f42ed4bdf4",
+  "rows_sha256": "4ab521655d8f220b34f7b0b659d3f2bc7554f9b4e97120677553964ecae342d0",
+  "plan": "0130",
+  "note": "the same-side bank (items_same_side.json: bank v3's questions, every option list holding reasons for the list's own answer only) and its judge: told which answer it is asked about, asked once per item and side (the three draws and their majority removed), the quote must hold the whole reason, one code check (the quote is found in a readout line, one word of tolerance on prose) with one re-ask for the quote; stamp ec-v9+nq1+maj3v -> ec-same-side; lucky-guessing, prompt-only and logit-lens floors re-measured; the text-blind list gated again with two readers (56 -> 108 items); bank v3 and the adapted sets keep ec-v9"
+ },
  "nyt_connections": {
   "prompt_version": "nyt-mc-2026-11-20+own-words+five-options",
   "bank_file": "items_five_options.json",

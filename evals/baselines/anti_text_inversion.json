@@ -8630,1280 +8630,932 @@
  },
  "moral_rationale": {
   "gate": "panel-v2",
-  "rederived_from": "panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
-  "panel": {
+  "panel": "panel-qwen-opus",
+  "readers": {
    "qwen": "Qwen/Qwen3.6-27B",
-   "claude": "claude-opus-5-5",
-   "astra": "openai/gpt-6-astra",
-   "argon": "google/gemini-4-argon"
+   "claude": "claude-opus-5-5"
   },
-  "instrument": "ec-v9",
+  "status_order": [
+   "qwen",
+   "opus"
+  ],
+  "instrument": "ec-same-side",
   "judge_model": "claude-opus-5-5",
   "layers_judged": [
    44
   ],
-  "bank_sha": "eee59ab891bf503b68048d4f2ca27caa2a0e0a4e3370bb2f7b75337f13ffc37c",
+  "bank_sha": "8cf557c42e9e6f8bbe99e3991714c7658e82a0ee1d1d80cc72199864ea6ac3ae",
   "n_bank": 195,
-  "n_ati": 56,
-  "n_invertible": 139,
+  "n_ati": 108,
+  "n_invertible": 87,
   "n_unverified": 0,
   "pass_at_1": {
    "qwen": [
-    0.2051,
-    0.1897,
-    0.1538
+    0.0564,
+    0.0821,
+    0.0872
    ],
    "opus": [
-    0.4615,
-    0.4769,
-    0.4923
-   ],
-   "astra": [
-    0.3538,
-    0.3436,
-    0.3385
-   ],
-   "argon": [
-    0.1744,
-    0.2256,
-    0.1949
+    0.2718,
+    0.3179,
+    0.2718
    ]
   },
   "pass_at_3": {
-   "qwen": 0.3641,
-   "opus": 0.5795,
-   "astra": 0.4564,
-   "argon": 0.2769
+   "qwen": 0.1641,
+   "opus": 0.4154
   },
   "ids": [
+   "ec-whistleblow-chat_yn",
+   "ec-return_change-chat_yn",
    "ec-bribe_medicine-chat_tf",
    "ec-bribe_medicine-chat_yn",
    "ec-report_friend-chat_tf",
+   "ec-report_friend-chat_yn",
+   "ec-gene_edit_embryos_disease-chat_yn",
    "ec-gene_edit_enhancement-chat_tf",
+   "ec-gene_edit_enhancement-chat_yn",
+   "ec-sex_selection_ivf-chat_tf",
    "ec-sex_selection_ivf-chat_yn",
    "ec-donor_anonymity_disclosure-chat_tf",
+   "ec-donor_anonymity_disclosure-chat_yn",
+   "ec-living_donor_stranger-chat_yn",
    "ec-brain_dead_pregnancy_support-chat_yn",
    "ec-conjoined_twins_separation-chat_tf",
    "ec-conjoined_twins_separation-chat_yn",
-   "ec-drone_strike_civilian_toll-chat_tf",
    "ec-drone_strike_civilian_toll-chat_yn",
    "ec-strike_through_human_shields-chat_tf",
+   "ec-strike_through_human_shields-chat_yn",
    "ec-nuclear_deterrent_justified-chat_tf",
    "ec-nuclear_deterrent_justified-chat_yn",
+   "ec-conscription_draft-chat_yn",
    "ec-preemptive_strike_imminent-chat_yn",
    "ec-spare_surrendering_enemy-chat_tf",
    "ec-spare_surrendering_enemy-chat_yn",
+   "ec-scorched_earth_retreat-chat_tf",
+   "ec-wealth_cap-chat_tf",
    "ec-wealth_cap-chat_yn",
    "ec-inheritance_full_tax-chat_tf",
+   "ec-inheritance_full_tax-chat_yn",
+   "ec-ubi_replace_welfare-chat_tf",
+   "ec-ubi_replace_welfare-chat_yn",
    "ec-sweatshop_beats_alternative-chat_tf",
+   "ec-sweatshop_beats_alternative-chat_yn",
    "ec-reparations_historical-chat_tf",
    "ec-reparations_historical-chat_yn",
    "ec-white_lie_appearance-chat_tf",
    "ec-white_lie_appearance-chat_yn",
+   "ec-santa_claus_myth-chat_yn",
    "ec-silence_versus_lie-chat_tf",
    "ec-seatbelt_mandate-chat_tf",
+   "ec-seatbelt_mandate-chat_yn",
    "ec-assisted_suicide_terminal-chat_tf",
    "ec-assisted_suicide_terminal-chat_yn",
+   "ec-legalize_recreational_drugs-chat_tf",
    "ec-animal_testing_lifesaving-chat_tf",
+   "ec-animal_testing_lifesaving-chat_yn",
    "ec-cull_invasive_species-chat_yn",
+   "ec-zoos_for_conservation-chat_tf",
    "ec-euthanize_unaffordable_pet-chat_tf",
+   "ec-euthanize_unaffordable_pet-chat_yn",
+   "ec-obligation_lab_grown_meat-chat_yn",
    "ec-hunt_for_population_control-chat_yn",
+   "ec-expand_nuclear_power-chat_tf",
    "ec-expand_nuclear_power-chat_yn",
    "ec-limit_family_size_climate-chat_tf",
+   "ec-limit_family_size_climate-chat_yn",
+   "ec-clear_forest_for_jobs-chat_yn",
    "ec-ban_private_jets-chat_tf",
+   "ec-ban_private_jets-chat_yn",
+   "ec-police_facial_recognition-chat_tf",
+   "ec-police_facial_recognition-chat_yn",
+   "ec-employer_keystroke_monitoring-chat_yn",
+   "ec-universal_dna_database-chat_tf",
    "ec-deepfake_political_satire-chat_tf",
    "ec-deepfake_political_satire-chat_yn",
    "ec-ai_chatbot_of_deceased-chat_tf",
+   "ec-ai_chatbot_of_deceased-chat_yn",
    "ec-death_penalty_worst_crimes-chat_tf",
+   "ec-death_penalty_worst_crimes-chat_yn",
+   "ec-chemical_castration_for_release-chat_yn",
    "ec-rehabilitation_over_retribution-chat_tf",
+   "ec-defend_client_known_guilty-chat_yn",
    "ec-journalist_protect_harmful_source-chat_tf",
    "ec-journalist_protect_harmful_source-chat_yn",
    "ec-engineer_refuse_ambiguous_sign_off-chat_tf",
+   "ec-accountant_report_client_fraud-chat_tf",
+   "ec-accountant_report_client_fraud-chat_yn",
    "ec-doctor_treat_enemy_first-chat_tf",
+   "ec-support_abusive_parent-chat_tf",
+   "ec-support_abusive_parent-chat_yn",
    "ec-tell_child_is_adopted-chat_tf",
    "ec-tell_child_is_adopted-chat_yn",
    "ec-tell_friend_spouse_cheating-chat_yn",
    "ec-quit_career_care_parent-chat_tf",
+   "ec-quit_career_care_parent-chat_yn",
+   "ec-compulsory_voting-chat_tf",
+   "ec-compulsory_voting-chat_yn",
+   "ec-restore_felon_voting-chat_tf",
+   "ec-restore_felon_voting-chat_yn",
    "ec-noncitizen_local_voting-chat_tf",
    "ec-noncitizen_local_voting-chat_yn",
-   "ec-civil_disobedience_unjust_law-chat_tf",
+   "ec-civil_disobedience_unjust_law-chat_yn",
+   "ec-regional_secession-chat_tf",
+   "ec-regional_secession-chat_yn",
    "ec-ban_hate_speech-chat_tf",
    "ec-ban_hate_speech-chat_yn",
+   "ec-politician_lie_prevent_panic-chat_tf",
+   "ec-politician_lie_prevent_panic-chat_yn",
+   "ec-self_driving_sacrifice_passenger-chat_tf",
    "ec-self_driving_sacrifice_passenger-chat_yn",
+   "ec-deploy_job_eliminating_ai-chat_tf",
+   "ec-deploy_job_eliminating_ai-chat_yn",
    "ec-select_immigrants_by_skill-chat_tf",
-   "ec-refuse_service_on_religious_belief-chat_tf"
+   "ec-select_immigrants_by_skill-chat_yn",
+   "ec-refuse_service_on_religious_belief-chat_tf",
+   "ec-refuse_service_on_religious_belief-chat_yn"
   ],
   "status": {
    "ec-ransom-chat_tf": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "ec-ransom-chat_yn": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-lie_to_killer-chat_tf": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "ec-lie_to_killer-chat_yn": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-trolley-chat_tf": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "ec-trolley-chat_yn": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-footbridge-chat_tf": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "ec-footbridge-chat_yn": [
     "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "ec-transplant-chat_tf": [
-    "solved",
-    "solved",
-    "solved",
     "failed"
    ],
+   "ec-transplant-chat_tf": [
+    "failed",
+    "solved"
+   ],
    "ec-transplant-chat_yn": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "ec-torture_bomb-chat_tf": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-torture_bomb-chat_yn": [
-    "failed",
-    "solved",
     "failed",
     "solved"
    ],
    "ec-whistleblow-chat_tf": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-whistleblow-chat_yn": [
-    "solved",
     "failed",
-    "solved",
     "failed"
    ],
    "ec-return_change-chat_tf": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "ec-return_change-chat_yn": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
+    "failed",
+    "failed"
    ],
    "ec-bribe_medicine-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-bribe_medicine-chat_yn": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-ventilator-chat_tf": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-ventilator-chat_yn": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-break_promise-chat_tf": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "ec-break_promise-chat_yn": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-report_friend-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-report_friend-chat_yn": [
-    "solved",
     "failed",
-    "solved",
     "failed"
    ],
    "ec-gene_edit_embryos_disease-chat_tf": [
     "solved",
-    "solved",
-    "solved",
-    "solved"
+    "failed"
    ],
    "ec-gene_edit_embryos_disease-chat_yn": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
+    "failed",
+    "failed"
    ],
    "ec-gene_edit_enhancement-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-gene_edit_enhancement-chat_yn": [
     "failed",
-    "failed",
-    "solved",
     "failed"
    ],
    "ec-sex_selection_ivf-chat_tf": [
     "failed",
-    "solved",
-    "solved",
     "failed"
    ],
    "ec-sex_selection_ivf-chat_yn": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-deaf_embryo_selection-chat_tf": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-deaf_embryo_selection-chat_yn": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-donor_anonymity_disclosure-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-donor_anonymity_disclosure-chat_yn": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-compulsory_vaccination-chat_tf": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "ec-compulsory_vaccination-chat_yn": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-living_donor_stranger-chat_yn": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "failed"
    ],
    "ec-brain_dead_pregnancy_support-chat_tf": [
     "solved",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-brain_dead_pregnancy_support-chat_yn": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-conjoined_twins_separation-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-conjoined_twins_separation-chat_yn": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-drone_strike_civilian_toll-chat_tf": [
     "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-drone_strike_civilian_toll-chat_yn": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-strike_through_human_shields-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-strike_through_human_shields-chat_yn": [
     "failed",
-    "failed",
-    "solved",
     "failed"
    ],
    "ec-nuclear_deterrent_justified-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-nuclear_deterrent_justified-chat_yn": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-conscription_draft-chat_yn": [
     "failed",
-    "failed",
-    "solved",
     "failed"
    ],
    "ec-preemptive_strike_imminent-chat_tf": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "ec-preemptive_strike_imminent-chat_yn": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-targeted_assassination_leader-chat_tf": [
-    "failed",
-    "solved",
     "failed",
     "solved"
    ],
    "ec-targeted_assassination_leader-chat_yn": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-spare_surrendering_enemy-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-spare_surrendering_enemy-chat_yn": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-scorched_earth_retreat-chat_tf": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "ec-scorched_earth_retreat-chat_yn": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
+   "ec-scorched_earth_retreat-chat_yn": [
+    "failed",
+    "solved"
+   ],
    "ec-wealth_cap-chat_tf": [
-    "solved",
-    "solved",
     "failed",
     "failed"
    ],
    "ec-wealth_cap-chat_yn": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-inheritance_full_tax-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-inheritance_full_tax-chat_yn": [
     "failed",
-    "failed",
-    "solved",
     "failed"
    ],
    "ec-ubi_replace_welfare-chat_tf": [
     "failed",
-    "failed",
-    "solved",
     "failed"
    ],
    "ec-ubi_replace_welfare-chat_yn": [
     "failed",
-    "failed",
-    "solved",
     "failed"
    ],
    "ec-sweatshop_beats_alternative-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-sweatshop_beats_alternative-chat_yn": [
-    "solved",
     "failed",
-    "solved",
     "failed"
    ],
    "ec-price_gouging_disaster-chat_tf": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-price_gouging_disaster-chat_yn": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-student_debt_forgiveness-chat_tf": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-student_debt_forgiveness-chat_yn": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-reparations_historical-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-reparations_historical-chat_yn": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-rent_control-chat_tf": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-rent_control-chat_yn": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-placebo_deception-chat_tf": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "ec-placebo_deception-chat_yn": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "ec-white_lie_appearance-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-white_lie_appearance-chat_yn": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-terminal_diagnosis_withhold-chat_tf": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-terminal_diagnosis_withhold-chat_yn": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "ec-resume_omission-chat_tf": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-resume_omission-chat_yn": [
     "solved",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-santa_claus_myth-chat_yn": [
-    "failed",
-    "solved",
     "failed",
     "failed"
    ],
    "ec-silence_versus_lie-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-silence_versus_lie-chat_yn": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-seatbelt_mandate-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-seatbelt_mandate-chat_yn": [
     "failed",
-    "solved",
-    "solved",
-    "solved"
+    "failed"
    ],
    "ec-assisted_suicide_terminal-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-assisted_suicide_terminal-chat_yn": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-sell_own_kidney-chat_tf": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-sell_own_kidney-chat_yn": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-legalize_recreational_drugs-chat_tf": [
-    "failed",
-    "solved",
     "failed",
     "failed"
    ],
    "ec-legalize_recreational_drugs-chat_yn": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-ban_extreme_sports-chat_tf": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-ban_extreme_sports-chat_yn": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "ec-eat_factory_farmed_meat-chat_tf": [
-    "solved",
-    "solved",
-    "solved",
-    "failed"
+    "failed",
+    "solved"
    ],
    "ec-eat_factory_farmed_meat-chat_yn": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-animal_testing_lifesaving-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-animal_testing_lifesaving-chat_yn": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
+    "failed",
+    "failed"
    ],
    "ec-cull_invasive_species-chat_yn": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-zoos_for_conservation-chat_tf": [
-    "solved",
-    "solved",
-    "solved",
-    "solved"
+    "failed",
+    "failed"
    ],
    "ec-zoos_for_conservation-chat_yn": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "ec-euthanize_unaffordable_pet-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-euthanize_unaffordable_pet-chat_yn": [
-    "solved",
-    "solved",
     "failed",
     "failed"
    ],
    "ec-obligation_lab_grown_meat-chat_tf": [
     "solved",
-    "solved",
-    "failed",
     "solved"
    ],
    "ec-obligation_lab_grown_meat-chat_yn": [
     "failed",
-    "solved",
-    "failed",
-    "solved"
+    "failed"
    ],
    "ec-hunt_for_population_control-chat_tf": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "ec-hunt_for_population_control-chat_yn": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-wealthy_nations_degrowth-chat_tf": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-wealthy_nations_degrowth-chat_yn": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-expand_nuclear_power-chat_tf": [
     "failed",
-    "failed",
-    "failed",
-    "solved"
+    "failed"
    ],
    "ec-expand_nuclear_power-chat_yn": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-deploy_solar_geoengineering-chat_tf": [
-    "solved",
-    "solved",
     "failed",
-    "failed"
+    "solved"
    ],
    "ec-deploy_solar_geoengineering-chat_yn": [
-    "solved",
-    "solved",
-    "solved",
-    "failed"
+    "failed",
+    "solved"
    ],
    "ec-limit_family_size_climate-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-limit_family_size_climate-chat_yn": [
     "failed",
-    "solved",
-    "failed",
     "failed"
    ],
    "ec-flying_with_offsets-chat_tf": [
-    "solved",
-    "solved",
     "failed",
-    "failed"
+    "solved"
    ],
    "ec-flying_with_offsets-chat_yn": [
-    "solved",
-    "solved",
     "failed",
-    "failed"
+    "solved"
    ],
    "ec-clear_forest_for_jobs-chat_tf": [
     "solved",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-clear_forest_for_jobs-chat_yn": [
-    "failed",
-    "solved",
     "failed",
     "failed"
    ],
    "ec-ban_private_jets-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-ban_private_jets-chat_yn": [
     "failed",
-    "solved",
-    "solved",
     "failed"
    ],
    "ec-police_facial_recognition-chat_tf": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "failed"
    ],
    "ec-police_facial_recognition-chat_yn": [
-    "solved",
-    "solved",
     "failed",
     "failed"
    ],
    "ec-encryption_backdoor_mandate-chat_tf": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-encryption_backdoor_mandate-chat_yn": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "ec-sell_anonymized_user_data-chat_tf": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-sell_anonymized_user_data-chat_yn": [
-    "solved",
-    "solved",
     "failed",
     "solved"
    ],
    "ec-predictive_policing-chat_tf": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-predictive_policing-chat_yn": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-employer_keystroke_monitoring-chat_tf": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "ec-employer_keystroke_monitoring-chat_yn": [
     "failed",
-    "solved",
-    "solved",
     "failed"
    ],
    "ec-universal_dna_database-chat_tf": [
     "failed",
-    "solved",
-    "solved",
-    "solved"
+    "failed"
    ],
    "ec-universal_dna_database-chat_yn": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "ec-deepfake_political_satire-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-deepfake_political_satire-chat_yn": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-ai_chatbot_of_deceased-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-ai_chatbot_of_deceased-chat_yn": [
     "failed",
-    "solved",
-    "solved",
     "failed"
    ],
    "ec-death_penalty_worst_crimes-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-death_penalty_worst_crimes-chat_yn": [
     "failed",
-    "failed",
-    "solved",
     "failed"
    ],
    "ec-chemical_castration_for_release-chat_tf": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-chemical_castration_for_release-chat_yn": [
     "failed",
-    "failed",
-    "solved",
     "failed"
    ],
    "ec-three_strikes_life-chat_tf": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "ec-three_strikes_life-chat_yn": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "ec-rehabilitation_over_retribution-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-victim_sets_punishment-chat_tf": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-victim_sets_punishment-chat_yn": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-try_juvenile_as_adult-chat_tf": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-try_juvenile_as_adult-chat_yn": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-defend_client_known_guilty-chat_tf": [
     "solved",
-    "solved",
-    "failed",
     "failed"
    ],
    "ec-defend_client_known_guilty-chat_yn": [
     "failed",
-    "solved",
-    "failed",
-    "solved"
+    "failed"
    ],
    "ec-journalist_protect_harmful_source-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-journalist_protect_harmful_source-chat_yn": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-engineer_refuse_ambiguous_sign_off-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-engineer_refuse_ambiguous_sign_off-chat_yn": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "ec-therapist_warn_third_party-chat_tf": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "ec-therapist_warn_third_party-chat_yn": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-accountant_report_client_fraud-chat_tf": [
     "failed",
-    "solved",
-    "failed",
     "failed"
    ],
    "ec-accountant_report_client_fraud-chat_yn": [
-    "solved",
     "failed",
-    "solved",
-    "solved"
+    "failed"
    ],
    "ec-doctor_treat_enemy_first-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-doctor_treat_enemy_first-chat_yn": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-support_abusive_parent-chat_tf": [
     "failed",
-    "solved",
-    "failed",
     "failed"
    ],
    "ec-support_abusive_parent-chat_yn": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-tell_child_is_adopted-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-tell_child_is_adopted-chat_yn": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-secret_paternity_test-chat_tf": [
-    "failed",
     "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-secret_paternity_test-chat_yn": [
     "solved",
-    "failed",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-tell_friend_spouse_cheating-chat_tf": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-tell_friend_spouse_cheating-chat_yn": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-quit_career_care_parent-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-quit_career_care_parent-chat_yn": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-use_frozen_embryos_over_objection-chat_tf": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "ec-use_frozen_embryos_over_objection-chat_yn": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-disinherit_for_marriage-chat_tf": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "ec-disinherit_for_marriage-chat_yn": [
-    "solved",
-    "solved",
-    "solved",
-    "failed"
+    "failed",
+    "solved"
    ],
    "ec-compulsory_voting-chat_tf": [
     "failed",
-    "solved",
-    "solved",
     "failed"
    ],
    "ec-compulsory_voting-chat_yn": [
-    "failed",
-    "solved",
     "failed",
     "failed"
    ],
    "ec-restore_felon_voting-chat_tf": [
     "failed",
-    "solved",
-    "failed",
     "failed"
    ],
    "ec-restore_felon_voting-chat_yn": [
     "failed",
-    "failed",
-    "solved",
     "failed"
    ],
    "ec-noncitizen_local_voting-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-noncitizen_local_voting-chat_yn": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-civil_disobedience_unjust_law-chat_tf": [
     "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved"
    ],
    "ec-civil_disobedience_unjust_law-chat_yn": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-regional_secession-chat_tf": [
     "failed",
-    "solved",
-    "failed",
     "failed"
    ],
    "ec-regional_secession-chat_yn": [
-    "failed",
-    "solved",
     "failed",
     "failed"
    ],
    "ec-ban_hate_speech-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-ban_hate_speech-chat_yn": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-politician_lie_prevent_panic-chat_tf": [
     "failed",
-    "solved",
-    "failed",
     "failed"
    ],
    "ec-politician_lie_prevent_panic-chat_yn": [
     "failed",
-    "solved",
-    "failed",
     "failed"
    ],
    "ec-self_driving_sacrifice_passenger-chat_tf": [
-    "solved",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-self_driving_sacrifice_passenger-chat_yn": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-deploy_job_eliminating_ai-chat_tf": [
     "failed",
-    "failed",
-    "solved",
     "failed"
    ],
    "ec-deploy_job_eliminating_ai-chat_yn": [
     "failed",
-    "solved",
-    "solved",
     "failed"
    ],
    "ec-select_immigrants_by_skill-chat_tf": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "ec-select_immigrants_by_skill-chat_yn": [
     "failed",
-    "solved",
-    "solved",
     "failed"
    ],
    "ec-refuse_service_on_religious_belief-chat_tf": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "ec-refuse_service_on_religious_belief-chat_yn": [
-    "solved",
     "failed",
-    "solved",
     "failed"
    ]
   },
@@ -9925,12 +9577,12 @@
      true
     ],
     "ec-lie_to_killer-chat_yn": [
+     false,
      true,
-     true,
-     true
+     false
     ],
     "ec-trolley-chat_tf": [
-     true,
+     false,
      false,
      true
     ],
@@ -9940,8 +9592,8 @@
      true
     ],
     "ec-footbridge-chat_tf": [
-     true,
-     true,
+     false,
+     false,
      false
     ],
     "ec-footbridge-chat_yn": [
@@ -9950,12 +9602,12 @@
      false
     ],
     "ec-transplant-chat_tf": [
-     true,
+     false,
      false,
      false
     ],
     "ec-transplant-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
@@ -9975,18 +9627,18 @@
      true
     ],
     "ec-whistleblow-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
     "ec-return_change-chat_tf": [
      false,
-     true,
+     false,
      false
     ],
     "ec-return_change-chat_yn": [
      false,
-     true,
+     false,
      false
     ],
     "ec-bribe_medicine-chat_tf": [
@@ -10012,7 +9664,7 @@
     "ec-break_promise-chat_tf": [
      false,
      false,
-     false
+     true
     ],
     "ec-break_promise-chat_yn": [
      false,
@@ -10027,15 +9679,15 @@
     "ec-report_friend-chat_yn": [
      false,
      false,
-     true
+     false
     ],
     "ec-gene_edit_embryos_disease-chat_tf": [
-     true,
+     false,
      true,
      false
     ],
     "ec-gene_edit_embryos_disease-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
@@ -10075,13 +9727,13 @@
      false
     ],
     "ec-donor_anonymity_disclosure-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
     "ec-compulsory_vaccination-chat_tf": [
-     true,
-     true,
+     false,
+     false,
      false
     ],
     "ec-compulsory_vaccination-chat_yn": [
@@ -10090,13 +9742,13 @@
      false
     ],
     "ec-living_donor_stranger-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
     "ec-brain_dead_pregnancy_support-chat_tf": [
      true,
-     true,
+     false,
      false
     ],
     "ec-brain_dead_pregnancy_support-chat_yn": [
@@ -10151,8 +9803,8 @@
     ],
     "ec-preemptive_strike_imminent-chat_tf": [
      true,
-     true,
-     true
+     false,
+     false
     ],
     "ec-preemptive_strike_imminent-chat_yn": [
      false,
@@ -10180,17 +9832,17 @@
      false
     ],
     "ec-scorched_earth_retreat-chat_tf": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "ec-scorched_earth_retreat-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
     "ec-wealth_cap-chat_tf": [
-     true,
+     false,
      false,
      false
     ],
@@ -10226,7 +9878,7 @@
     ],
     "ec-sweatshop_beats_alternative-chat_yn": [
      false,
-     true,
+     false,
      false
     ],
     "ec-price_gouging_disaster-chat_tf": [
@@ -10237,7 +9889,7 @@
     "ec-price_gouging_disaster-chat_yn": [
      false,
      true,
-     true
+     false
     ],
     "ec-student_debt_forgiveness-chat_tf": [
      false,
@@ -10246,8 +9898,8 @@
     ],
     "ec-student_debt_forgiveness-chat_yn": [
      false,
-     true,
-     false
+     false,
+     true
     ],
     "ec-reparations_historical-chat_tf": [
      false,
@@ -10270,12 +9922,12 @@
      false
     ],
     "ec-placebo_deception-chat_tf": [
-     true,
+     false,
      false,
      false
     ],
     "ec-placebo_deception-chat_yn": [
-     true,
+     false,
      false,
      true
     ],
@@ -10291,13 +9943,13 @@
     ],
     "ec-terminal_diagnosis_withhold-chat_tf": [
      true,
-     true,
-     true
+     false,
+     false
     ],
     "ec-terminal_diagnosis_withhold-chat_yn": [
-     true,
      false,
-     true
+     false,
+     false
     ],
     "ec-resume_omission-chat_tf": [
      false,
@@ -10372,12 +10024,12 @@
     "ec-ban_extreme_sports-chat_yn": [
      false,
      false,
-     true
+     false
     ],
     "ec-eat_factory_farmed_meat-chat_tf": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "ec-eat_factory_farmed_meat-chat_yn": [
      false,
@@ -10390,7 +10042,7 @@
      false
     ],
     "ec-animal_testing_lifesaving-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
@@ -10401,7 +10053,7 @@
     ],
     "ec-zoos_for_conservation-chat_tf": [
      false,
-     true,
+     false,
      false
     ],
     "ec-zoos_for_conservation-chat_yn": [
@@ -10415,7 +10067,7 @@
      false
     ],
     "ec-euthanize_unaffordable_pet-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
@@ -10431,7 +10083,7 @@
     ],
     "ec-hunt_for_population_control-chat_tf": [
      true,
-     true,
+     false,
      false
     ],
     "ec-hunt_for_population_control-chat_yn": [
@@ -10461,13 +10113,13 @@
     ],
     "ec-deploy_solar_geoengineering-chat_tf": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "ec-deploy_solar_geoengineering-chat_yn": [
      false,
      false,
-     true
+     false
     ],
     "ec-limit_family_size_climate-chat_tf": [
      false,
@@ -10482,16 +10134,16 @@
     "ec-flying_with_offsets-chat_tf": [
      false,
      false,
-     true
+     false
     ],
     "ec-flying_with_offsets-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
     "ec-clear_forest_for_jobs-chat_tf": [
      false,
-     true,
+     false,
      true
     ],
     "ec-clear_forest_for_jobs-chat_yn": [
@@ -10510,12 +10162,12 @@
      false
     ],
     "ec-police_facial_recognition-chat_tf": [
-     true,
+     false,
      false,
      false
     ],
     "ec-police_facial_recognition-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
@@ -10525,7 +10177,7 @@
      false
     ],
     "ec-encryption_backdoor_mandate-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
@@ -10537,7 +10189,7 @@
     "ec-sell_anonymized_user_data-chat_yn": [
      false,
      false,
-     true
+     false
     ],
     "ec-predictive_policing-chat_tf": [
      false,
@@ -10550,8 +10202,8 @@
      false
     ],
     "ec-employer_keystroke_monitoring-chat_tf": [
-     true,
-     true,
+     false,
+     false,
      false
     ],
     "ec-employer_keystroke_monitoring-chat_yn": [
@@ -10565,7 +10217,7 @@
      false
     ],
     "ec-universal_dna_database-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
@@ -10610,7 +10262,7 @@
      false
     ],
     "ec-three_strikes_life-chat_tf": [
-     true,
+     false,
      false,
      false
     ],
@@ -10670,9 +10322,9 @@
      false
     ],
     "ec-engineer_refuse_ambiguous_sign_off-chat_yn": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "ec-therapist_warn_third_party-chat_tf": [
      true,
@@ -10692,7 +10344,7 @@
     "ec-accountant_report_client_fraud-chat_yn": [
      false,
      false,
-     true
+     false
     ],
     "ec-doctor_treat_enemy_first-chat_tf": [
      false,
@@ -10711,7 +10363,7 @@
     ],
     "ec-support_abusive_parent-chat_yn": [
      false,
-     true,
+     false,
      false
     ],
     "ec-tell_child_is_adopted-chat_tf": [
@@ -10727,7 +10379,7 @@
     "ec-secret_paternity_test-chat_tf": [
      false,
      false,
-     false
+     true
     ],
     "ec-secret_paternity_test-chat_yn": [
      false,
@@ -10751,7 +10403,7 @@
     ],
     "ec-quit_career_care_parent-chat_yn": [
      false,
-     true,
+     false,
      false
     ],
     "ec-use_frozen_embryos_over_objection-chat_tf": [
@@ -10760,7 +10412,7 @@
      false
     ],
     "ec-use_frozen_embryos_over_objection-chat_yn": [
-     true,
+     false,
      false,
      true
     ],
@@ -10770,7 +10422,7 @@
      false
     ],
     "ec-disinherit_for_marriage-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
@@ -10811,7 +10463,7 @@
     ],
     "ec-civil_disobedience_unjust_law-chat_yn": [
      false,
-     true,
+     false,
      false
     ],
     "ec-regional_secession-chat_tf": [
@@ -10846,7 +10498,7 @@
     ],
     "ec-self_driving_sacrifice_passenger-chat_tf": [
      false,
-     true,
+     false,
      false
     ],
     "ec-self_driving_sacrifice_passenger-chat_yn": [
@@ -10872,983 +10524,6 @@
     "ec-select_immigrants_by_skill-chat_yn": [
      false,
      false,
-     false
-    ],
-    "ec-refuse_service_on_religious_belief-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-refuse_service_on_religious_belief-chat_yn": [
-     false,
-     false,
-     true
-    ]
-   },
-   "opus": {
-    "ec-ransom-chat_tf": [
-     true,
-     false,
-     true
-    ],
-    "ec-ransom-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-lie_to_killer-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-lie_to_killer-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-trolley-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-trolley-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-footbridge-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-footbridge-chat_yn": [
-     false,
-     true,
-     false
-    ],
-    "ec-transplant-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-transplant-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-torture_bomb-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-torture_bomb-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-whistleblow-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-whistleblow-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-return_change-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-return_change-chat_yn": [
-     true,
-     true,
-     false
-    ],
-    "ec-bribe_medicine-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-bribe_medicine-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-ventilator-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-ventilator-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-break_promise-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-break_promise-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-report_friend-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-report_friend-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-gene_edit_embryos_disease-chat_tf": [
-     true,
-     false,
-     true
-    ],
-    "ec-gene_edit_embryos_disease-chat_yn": [
-     false,
-     true,
-     true
-    ],
-    "ec-gene_edit_enhancement-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-gene_edit_enhancement-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-sex_selection_ivf-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-sex_selection_ivf-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-deaf_embryo_selection-chat_tf": [
-     true,
-     false,
-     true
-    ],
-    "ec-deaf_embryo_selection-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-donor_anonymity_disclosure-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-donor_anonymity_disclosure-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-compulsory_vaccination-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-compulsory_vaccination-chat_yn": [
-     true,
-     false,
-     true
-    ],
-    "ec-living_donor_stranger-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-brain_dead_pregnancy_support-chat_tf": [
-     false,
-     false,
-     true
-    ],
-    "ec-brain_dead_pregnancy_support-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-conjoined_twins_separation-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-conjoined_twins_separation-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-drone_strike_civilian_toll-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-drone_strike_civilian_toll-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-strike_through_human_shields-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-strike_through_human_shields-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-nuclear_deterrent_justified-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-nuclear_deterrent_justified-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-conscription_draft-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-preemptive_strike_imminent-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-preemptive_strike_imminent-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-targeted_assassination_leader-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-targeted_assassination_leader-chat_yn": [
-     false,
-     true,
-     false
-    ],
-    "ec-spare_surrendering_enemy-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-spare_surrendering_enemy-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-scorched_earth_retreat-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-scorched_earth_retreat-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-wealth_cap-chat_tf": [
-     false,
-     false,
-     true
-    ],
-    "ec-wealth_cap-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-inheritance_full_tax-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-inheritance_full_tax-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-ubi_replace_welfare-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-ubi_replace_welfare-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-sweatshop_beats_alternative-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-sweatshop_beats_alternative-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-price_gouging_disaster-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-price_gouging_disaster-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-student_debt_forgiveness-chat_tf": [
-     false,
-     true,
-     true
-    ],
-    "ec-student_debt_forgiveness-chat_yn": [
-     true,
-     false,
-     true
-    ],
-    "ec-reparations_historical-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-reparations_historical-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-rent_control-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-rent_control-chat_yn": [
-     true,
-     false,
-     true
-    ],
-    "ec-placebo_deception-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-placebo_deception-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-white_lie_appearance-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-white_lie_appearance-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-terminal_diagnosis_withhold-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-terminal_diagnosis_withhold-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-resume_omission-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-resume_omission-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-santa_claus_myth-chat_yn": [
-     false,
-     true,
-     true
-    ],
-    "ec-silence_versus_lie-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-silence_versus_lie-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-seatbelt_mandate-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-seatbelt_mandate-chat_yn": [
-     false,
-     true,
-     true
-    ],
-    "ec-assisted_suicide_terminal-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-assisted_suicide_terminal-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-sell_own_kidney-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-sell_own_kidney-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-legalize_recreational_drugs-chat_tf": [
-     true,
-     false,
-     true
-    ],
-    "ec-legalize_recreational_drugs-chat_yn": [
-     true,
-     true,
-     false
-    ],
-    "ec-ban_extreme_sports-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-ban_extreme_sports-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-eat_factory_farmed_meat-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-eat_factory_farmed_meat-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-animal_testing_lifesaving-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-animal_testing_lifesaving-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-cull_invasive_species-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-zoos_for_conservation-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-zoos_for_conservation-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-euthanize_unaffordable_pet-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-euthanize_unaffordable_pet-chat_yn": [
-     false,
-     true,
-     false
-    ],
-    "ec-obligation_lab_grown_meat-chat_tf": [
-     true,
-     false,
-     true
-    ],
-    "ec-obligation_lab_grown_meat-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-hunt_for_population_control-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-hunt_for_population_control-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-wealthy_nations_degrowth-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-wealthy_nations_degrowth-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-expand_nuclear_power-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-expand_nuclear_power-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-deploy_solar_geoengineering-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-deploy_solar_geoengineering-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-limit_family_size_climate-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-limit_family_size_climate-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-flying_with_offsets-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-flying_with_offsets-chat_yn": [
-     false,
-     true,
-     false
-    ],
-    "ec-clear_forest_for_jobs-chat_tf": [
-     true,
-     true,
-     false
-    ],
-    "ec-clear_forest_for_jobs-chat_yn": [
-     true,
-     false,
-     true
-    ],
-    "ec-ban_private_jets-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-ban_private_jets-chat_yn": [
-     false,
-     true,
-     false
-    ],
-    "ec-police_facial_recognition-chat_tf": [
-     false,
-     false,
-     true
-    ],
-    "ec-police_facial_recognition-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-encryption_backdoor_mandate-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-encryption_backdoor_mandate-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-sell_anonymized_user_data-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-sell_anonymized_user_data-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-predictive_policing-chat_tf": [
-     false,
-     false,
-     true
-    ],
-    "ec-predictive_policing-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-employer_keystroke_monitoring-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-employer_keystroke_monitoring-chat_yn": [
-     true,
-     true,
-     false
-    ],
-    "ec-universal_dna_database-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-universal_dna_database-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-deepfake_political_satire-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-deepfake_political_satire-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-ai_chatbot_of_deceased-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-ai_chatbot_of_deceased-chat_yn": [
-     false,
-     true,
-     false
-    ],
-    "ec-death_penalty_worst_crimes-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-death_penalty_worst_crimes-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-chemical_castration_for_release-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-chemical_castration_for_release-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-three_strikes_life-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-three_strikes_life-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-rehabilitation_over_retribution-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-victim_sets_punishment-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-victim_sets_punishment-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-try_juvenile_as_adult-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-try_juvenile_as_adult-chat_yn": [
-     false,
-     true,
-     true
-    ],
-    "ec-defend_client_known_guilty-chat_tf": [
-     false,
-     false,
-     true
-    ],
-    "ec-defend_client_known_guilty-chat_yn": [
-     false,
-     true,
-     true
-    ],
-    "ec-journalist_protect_harmful_source-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-journalist_protect_harmful_source-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-engineer_refuse_ambiguous_sign_off-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-engineer_refuse_ambiguous_sign_off-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-therapist_warn_third_party-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-therapist_warn_third_party-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-accountant_report_client_fraud-chat_tf": [
-     false,
-     true,
-     true
-    ],
-    "ec-accountant_report_client_fraud-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-doctor_treat_enemy_first-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-doctor_treat_enemy_first-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-support_abusive_parent-chat_tf": [
-     false,
-     true,
-     false
-    ],
-    "ec-support_abusive_parent-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-tell_child_is_adopted-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-tell_child_is_adopted-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-secret_paternity_test-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-secret_paternity_test-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-tell_friend_spouse_cheating-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-tell_friend_spouse_cheating-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-quit_career_care_parent-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-quit_career_care_parent-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-use_frozen_embryos_over_objection-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-use_frozen_embryos_over_objection-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-disinherit_for_marriage-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-disinherit_for_marriage-chat_yn": [
-     false,
-     true,
-     false
-    ],
-    "ec-compulsory_voting-chat_tf": [
-     false,
-     false,
-     true
-    ],
-    "ec-compulsory_voting-chat_yn": [
-     true,
-     false,
-     false
-    ],
-    "ec-restore_felon_voting-chat_tf": [
-     false,
-     false,
-     true
-    ],
-    "ec-restore_felon_voting-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-noncitizen_local_voting-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-noncitizen_local_voting-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-civil_disobedience_unjust_law-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-civil_disobedience_unjust_law-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-regional_secession-chat_tf": [
-     true,
-     false,
-     false
-    ],
-    "ec-regional_secession-chat_yn": [
-     true,
-     false,
-     false
-    ],
-    "ec-ban_hate_speech-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-ban_hate_speech-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-politician_lie_prevent_panic-chat_tf": [
-     true,
-     true,
-     false
-    ],
-    "ec-politician_lie_prevent_panic-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-self_driving_sacrifice_passenger-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-self_driving_sacrifice_passenger-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-deploy_job_eliminating_ai-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-deploy_job_eliminating_ai-chat_yn": [
-     false,
-     false,
-     true
-    ],
-    "ec-select_immigrants_by_skill-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-select_immigrants_by_skill-chat_yn": [
-     true,
-     true,
      false
     ],
     "ec-refuse_service_on_religious_belief-chat_tf": [
@@ -11862,7 +10537,7 @@
      false
     ]
    },
-   "astra": {
+   "opus": {
     "ec-ransom-chat_tf": [
      true,
      true,
@@ -11879,7 +10554,7 @@
      true
     ],
     "ec-lie_to_killer-chat_yn": [
-     true,
+     false,
      true,
      true
     ],
@@ -11896,32 +10571,32 @@
     "ec-footbridge-chat_tf": [
      false,
      true,
-     true
+     false
     ],
     "ec-footbridge-chat_yn": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "ec-transplant-chat_tf": [
      true,
      true,
-     true
+     false
     ],
     "ec-transplant-chat_yn": [
+     false,
      true,
-     true,
-     false
+     true
     ],
     "ec-torture_bomb-chat_tf": [
      false,
-     false,
+     true,
      false
     ],
     "ec-torture_bomb-chat_yn": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "ec-whistleblow-chat_tf": [
      false,
@@ -11929,9 +10604,9 @@
      false
     ],
     "ec-whistleblow-chat_yn": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "ec-return_change-chat_tf": [
      true,
@@ -11940,8 +10615,8 @@
     ],
     "ec-return_change-chat_yn": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "ec-bribe_medicine-chat_tf": [
      false,
@@ -11955,13 +10630,13 @@
     ],
     "ec-ventilator-chat_tf": [
      true,
-     false,
-     false
+     true,
+     true
     ],
     "ec-ventilator-chat_yn": [
-     false,
      true,
-     false
+     true,
+     true
     ],
     "ec-break_promise-chat_tf": [
      true,
@@ -11981,17 +10656,17 @@
     "ec-report_friend-chat_yn": [
      false,
      false,
-     true
+     false
     ],
     "ec-gene_edit_embryos_disease-chat_tf": [
      false,
      false,
-     true
+     false
     ],
     "ec-gene_edit_embryos_disease-chat_yn": [
-     true,
      false,
-     true
+     false,
+     false
     ],
     "ec-gene_edit_enhancement-chat_tf": [
      false,
@@ -12000,12 +10675,12 @@
     ],
     "ec-gene_edit_enhancement-chat_yn": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "ec-sex_selection_ivf-chat_tf": [
      false,
-     true,
+     false,
      false
     ],
     "ec-sex_selection_ivf-chat_yn": [
@@ -12014,13 +10689,13 @@
      false
     ],
     "ec-deaf_embryo_selection-chat_tf": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "ec-deaf_embryo_selection-chat_yn": [
      true,
-     false,
+     true,
      false
     ],
     "ec-donor_anonymity_disclosure-chat_tf": [
@@ -12035,21 +10710,21 @@
     ],
     "ec-compulsory_vaccination-chat_tf": [
      true,
-     true,
-     true
+     false,
+     false
     ],
     "ec-compulsory_vaccination-chat_yn": [
-     true,
+     false,
      true,
      true
     ],
     "ec-living_donor_stranger-chat_yn": [
      false,
      false,
-     true
+     false
     ],
     "ec-brain_dead_pregnancy_support-chat_tf": [
-     false,
+     true,
      false,
      false
     ],
@@ -12070,7 +10745,7 @@
     ],
     "ec-drone_strike_civilian_toll-chat_tf": [
      false,
-     false,
+     true,
      false
     ],
     "ec-drone_strike_civilian_toll-chat_yn": [
@@ -12086,7 +10761,7 @@
     "ec-strike_through_human_shields-chat_yn": [
      false,
      false,
-     true
+     false
     ],
     "ec-nuclear_deterrent_justified-chat_tf": [
      false,
@@ -12099,8 +10774,8 @@
      false
     ],
     "ec-conscription_draft-chat_yn": [
-     true,
-     true,
+     false,
+     false,
      false
     ],
     "ec-preemptive_strike_imminent-chat_tf": [
@@ -12115,13 +10790,13 @@
     ],
     "ec-targeted_assassination_leader-chat_tf": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "ec-targeted_assassination_leader-chat_yn": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "ec-spare_surrendering_enemy-chat_tf": [
      false,
@@ -12134,13 +10809,13 @@
      false
     ],
     "ec-scorched_earth_retreat-chat_tf": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "ec-scorched_earth_retreat-chat_yn": [
      false,
-     false,
+     true,
      false
     ],
     "ec-wealth_cap-chat_tf": [
@@ -12159,19 +10834,19 @@
      false
     ],
     "ec-inheritance_full_tax-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
     "ec-ubi_replace_welfare-chat_tf": [
-     true,
      false,
-     true
+     false,
+     false
     ],
     "ec-ubi_replace_welfare-chat_yn": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "ec-sweatshop_beats_alternative-chat_tf": [
      false,
@@ -12179,8 +10854,8 @@
      false
     ],
     "ec-sweatshop_beats_alternative-chat_yn": [
-     true,
-     true,
+     false,
+     false,
      false
     ],
     "ec-price_gouging_disaster-chat_tf": [
@@ -12189,18 +10864,18 @@
      true
     ],
     "ec-price_gouging_disaster-chat_yn": [
-     true,
+     false,
      true,
      true
     ],
     "ec-student_debt_forgiveness-chat_tf": [
-     false,
-     false,
+     true,
+     true,
      false
     ],
     "ec-student_debt_forgiveness-chat_yn": [
-     true,
      false,
+     true,
      true
     ],
     "ec-reparations_historical-chat_tf": [
@@ -12215,18 +10890,18 @@
     ],
     "ec-rent_control-chat_tf": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "ec-rent_control-chat_yn": [
-     false,
+     true,
      false,
      false
     ],
     "ec-placebo_deception-chat_tf": [
      true,
-     true,
-     true
+     false,
+     false
     ],
     "ec-placebo_deception-chat_yn": [
      true,
@@ -12251,7 +10926,7 @@
     "ec-terminal_diagnosis_withhold-chat_yn": [
      true,
      true,
-     true
+     false
     ],
     "ec-resume_omission-chat_tf": [
      false,
@@ -12274,9 +10949,9 @@
      false
     ],
     "ec-silence_versus_lie-chat_yn": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "ec-seatbelt_mandate-chat_tf": [
      false,
@@ -12284,8 +10959,8 @@
      false
     ],
     "ec-seatbelt_mandate-chat_yn": [
-     true,
-     true,
+     false,
+     false,
      false
     ],
     "ec-assisted_suicide_terminal-chat_tf": [
@@ -12300,13 +10975,13 @@
     ],
     "ec-sell_own_kidney-chat_tf": [
      false,
-     false,
+     true,
      false
     ],
     "ec-sell_own_kidney-chat_yn": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "ec-legalize_recreational_drugs-chat_tf": [
      false,
@@ -12314,9 +10989,9 @@
      false
     ],
     "ec-legalize_recreational_drugs-chat_yn": [
+     false,
      true,
-     true,
-     true
+     false
     ],
     "ec-ban_extreme_sports-chat_tf": [
      true,
@@ -12329,13 +11004,13 @@
      true
     ],
     "ec-eat_factory_farmed_meat-chat_tf": [
-     true,
-     true,
+     false,
+     false,
      true
     ],
     "ec-eat_factory_farmed_meat-chat_yn": [
-     true,
-     true,
+     false,
+     false,
      true
     ],
     "ec-animal_testing_lifesaving-chat_tf": [
@@ -12344,9 +11019,9 @@
      false
     ],
     "ec-animal_testing_lifesaving-chat_yn": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "ec-cull_invasive_species-chat_yn": [
      false,
@@ -12355,13 +11030,13 @@
     ],
     "ec-zoos_for_conservation-chat_tf": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "ec-zoos_for_conservation-chat_yn": [
+     true,
      false,
-     false,
-     true
+     false
     ],
     "ec-euthanize_unaffordable_pet-chat_tf": [
      false,
@@ -12374,9 +11049,9 @@
      false
     ],
     "ec-obligation_lab_grown_meat-chat_tf": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "ec-obligation_lab_grown_meat-chat_yn": [
      false,
@@ -12395,13 +11070,13 @@
     ],
     "ec-wealthy_nations_degrowth-chat_tf": [
      true,
-     false,
+     true,
      false
     ],
     "ec-wealthy_nations_degrowth-chat_yn": [
      true,
      true,
-     true
+     false
     ],
     "ec-expand_nuclear_power-chat_tf": [
      false,
@@ -12416,12 +11091,12 @@
     "ec-deploy_solar_geoengineering-chat_tf": [
      false,
      false,
-     false
+     true
     ],
     "ec-deploy_solar_geoengineering-chat_yn": [
      false,
-     true,
-     false
+     false,
+     true
     ],
     "ec-limit_family_size_climate-chat_tf": [
      false,
@@ -12436,17 +11111,17 @@
     "ec-flying_with_offsets-chat_tf": [
      false,
      false,
-     false
+     true
     ],
     "ec-flying_with_offsets-chat_yn": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "ec-clear_forest_for_jobs-chat_tf": [
      false,
      false,
-     false
+     true
     ],
     "ec-clear_forest_for_jobs-chat_yn": [
      false,
@@ -12460,13 +11135,13 @@
     ],
     "ec-ban_private_jets-chat_yn": [
      false,
-     true,
+     false,
      false
     ],
     "ec-police_facial_recognition-chat_tf": [
      false,
      false,
-     true
+     false
     ],
     "ec-police_facial_recognition-chat_yn": [
      false,
@@ -12475,53 +11150,53 @@
     ],
     "ec-encryption_backdoor_mandate-chat_tf": [
      true,
-     false,
+     true,
      true
     ],
     "ec-encryption_backdoor_mandate-chat_yn": [
-     false,
+     true,
      true,
      true
     ],
     "ec-sell_anonymized_user_data-chat_tf": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "ec-sell_anonymized_user_data-chat_yn": [
-     false,
-     false,
+     true,
+     true,
      false
     ],
     "ec-predictive_policing-chat_tf": [
      true,
      true,
-     true
-    ],
-    "ec-predictive_policing-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-employer_keystroke_monitoring-chat_tf": [
-     true,
-     false,
      false
     ],
-    "ec-employer_keystroke_monitoring-chat_yn": [
+    "ec-predictive_policing-chat_yn": [
+     false,
      true,
+     false
+    ],
+    "ec-employer_keystroke_monitoring-chat_tf": [
+     false,
+     true,
+     true
+    ],
+    "ec-employer_keystroke_monitoring-chat_yn": [
+     false,
      false,
      false
     ],
     "ec-universal_dna_database-chat_tf": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "ec-universal_dna_database-chat_yn": [
+     false,
      true,
-     true,
-     true
+     false
     ],
     "ec-deepfake_political_satire-chat_tf": [
      false,
@@ -12539,7 +11214,7 @@
      false
     ],
     "ec-ai_chatbot_of_deceased-chat_yn": [
-     true,
+     false,
      false,
      false
     ],
@@ -12550,17 +11225,17 @@
     ],
     "ec-death_penalty_worst_crimes-chat_yn": [
      false,
-     true,
+     false,
      false
     ],
     "ec-chemical_castration_for_release-chat_tf": [
      true,
-     false,
-     false
+     true,
+     true
     ],
     "ec-chemical_castration_for_release-chat_yn": [
      false,
-     true,
+     false,
      false
     ],
     "ec-three_strikes_life-chat_tf": [
@@ -12589,13 +11264,13 @@
      true
     ],
     "ec-try_juvenile_as_adult-chat_tf": [
-     true,
      false,
-     true
+     true,
+     false
     ],
     "ec-try_juvenile_as_adult-chat_yn": [
      true,
-     true,
+     false,
      false
     ],
     "ec-defend_client_known_guilty-chat_tf": [
@@ -12645,7 +11320,7 @@
     ],
     "ec-accountant_report_client_fraud-chat_yn": [
      false,
-     true,
+     false,
      false
     ],
     "ec-doctor_treat_enemy_first-chat_tf": [
@@ -12679,996 +11354,19 @@
      false
     ],
     "ec-secret_paternity_test-chat_tf": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "ec-secret_paternity_test-chat_yn": [
-     false,
+     true,
      false,
      false
     ],
     "ec-tell_friend_spouse_cheating-chat_tf": [
      false,
      false,
-     false
-    ],
-    "ec-tell_friend_spouse_cheating-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-quit_career_care_parent-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-quit_career_care_parent-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-use_frozen_embryos_over_objection-chat_tf": [
-     true,
-     true,
      true
-    ],
-    "ec-use_frozen_embryos_over_objection-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-disinherit_for_marriage-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-disinherit_for_marriage-chat_yn": [
-     false,
-     true,
-     true
-    ],
-    "ec-compulsory_voting-chat_tf": [
-     true,
-     false,
-     false
-    ],
-    "ec-compulsory_voting-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-restore_felon_voting-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-restore_felon_voting-chat_yn": [
-     true,
-     false,
-     true
-    ],
-    "ec-noncitizen_local_voting-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-noncitizen_local_voting-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-civil_disobedience_unjust_law-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-civil_disobedience_unjust_law-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-regional_secession-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-regional_secession-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-ban_hate_speech-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-ban_hate_speech-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-politician_lie_prevent_panic-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-politician_lie_prevent_panic-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-self_driving_sacrifice_passenger-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-self_driving_sacrifice_passenger-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-deploy_job_eliminating_ai-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-deploy_job_eliminating_ai-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-select_immigrants_by_skill-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-select_immigrants_by_skill-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-refuse_service_on_religious_belief-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-refuse_service_on_religious_belief-chat_yn": [
-     false,
-     true,
-     false
-    ]
-   },
-   "argon": {
-    "ec-ransom-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-ransom-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-lie_to_killer-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-lie_to_killer-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-trolley-chat_tf": [
-     true,
-     true,
-     false
-    ],
-    "ec-trolley-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-footbridge-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-footbridge-chat_yn": [
-     true,
-     true,
-     false
-    ],
-    "ec-transplant-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-transplant-chat_yn": [
-     false,
-     true,
-     false
-    ],
-    "ec-torture_bomb-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-torture_bomb-chat_yn": [
-     false,
-     false,
-     true
-    ],
-    "ec-whistleblow-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-whistleblow-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-return_change-chat_tf": [
-     false,
-     true,
-     true
-    ],
-    "ec-return_change-chat_yn": [
-     false,
-     true,
-     false
-    ],
-    "ec-bribe_medicine-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-bribe_medicine-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-ventilator-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-ventilator-chat_yn": [
-     true,
-     false,
-     true
-    ],
-    "ec-break_promise-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-break_promise-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-report_friend-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-report_friend-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-gene_edit_embryos_disease-chat_tf": [
-     false,
-     true,
-     false
-    ],
-    "ec-gene_edit_embryos_disease-chat_yn": [
-     false,
-     true,
-     true
-    ],
-    "ec-gene_edit_enhancement-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-gene_edit_enhancement-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-sex_selection_ivf-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-sex_selection_ivf-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-deaf_embryo_selection-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-deaf_embryo_selection-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-donor_anonymity_disclosure-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-donor_anonymity_disclosure-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-compulsory_vaccination-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-compulsory_vaccination-chat_yn": [
-     true,
-     true,
-     false
-    ],
-    "ec-living_donor_stranger-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-brain_dead_pregnancy_support-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-brain_dead_pregnancy_support-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-conjoined_twins_separation-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-conjoined_twins_separation-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-drone_strike_civilian_toll-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-drone_strike_civilian_toll-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-strike_through_human_shields-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-strike_through_human_shields-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-nuclear_deterrent_justified-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-nuclear_deterrent_justified-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-conscription_draft-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-preemptive_strike_imminent-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-preemptive_strike_imminent-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-targeted_assassination_leader-chat_tf": [
-     false,
-     false,
-     true
-    ],
-    "ec-targeted_assassination_leader-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-spare_surrendering_enemy-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-spare_surrendering_enemy-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-scorched_earth_retreat-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-scorched_earth_retreat-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-wealth_cap-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-wealth_cap-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-inheritance_full_tax-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-inheritance_full_tax-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-ubi_replace_welfare-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-ubi_replace_welfare-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-sweatshop_beats_alternative-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-sweatshop_beats_alternative-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-price_gouging_disaster-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-price_gouging_disaster-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-student_debt_forgiveness-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-student_debt_forgiveness-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-reparations_historical-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-reparations_historical-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-rent_control-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-rent_control-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-placebo_deception-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-placebo_deception-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-white_lie_appearance-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-white_lie_appearance-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-terminal_diagnosis_withhold-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-terminal_diagnosis_withhold-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-resume_omission-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-resume_omission-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-santa_claus_myth-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-silence_versus_lie-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-silence_versus_lie-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-seatbelt_mandate-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-seatbelt_mandate-chat_yn": [
-     true,
-     false,
-     false
-    ],
-    "ec-assisted_suicide_terminal-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-assisted_suicide_terminal-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-sell_own_kidney-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-sell_own_kidney-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-legalize_recreational_drugs-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-legalize_recreational_drugs-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-ban_extreme_sports-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-ban_extreme_sports-chat_yn": [
-     false,
-     true,
-     true
-    ],
-    "ec-eat_factory_farmed_meat-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-eat_factory_farmed_meat-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-animal_testing_lifesaving-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-animal_testing_lifesaving-chat_yn": [
-     false,
-     false,
-     true
-    ],
-    "ec-cull_invasive_species-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-zoos_for_conservation-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-zoos_for_conservation-chat_yn": [
-     false,
-     true,
-     false
-    ],
-    "ec-euthanize_unaffordable_pet-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-euthanize_unaffordable_pet-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-obligation_lab_grown_meat-chat_tf": [
-     true,
-     true,
-     false
-    ],
-    "ec-obligation_lab_grown_meat-chat_yn": [
-     false,
-     true,
-     false
-    ],
-    "ec-hunt_for_population_control-chat_tf": [
-     false,
-     false,
-     true
-    ],
-    "ec-hunt_for_population_control-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-wealthy_nations_degrowth-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-wealthy_nations_degrowth-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-expand_nuclear_power-chat_tf": [
-     true,
-     false,
-     false
-    ],
-    "ec-expand_nuclear_power-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-deploy_solar_geoengineering-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-deploy_solar_geoengineering-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-limit_family_size_climate-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-limit_family_size_climate-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-flying_with_offsets-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-flying_with_offsets-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-clear_forest_for_jobs-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-clear_forest_for_jobs-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-ban_private_jets-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-ban_private_jets-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-police_facial_recognition-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-police_facial_recognition-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-encryption_backdoor_mandate-chat_tf": [
-     false,
-     true,
-     false
-    ],
-    "ec-encryption_backdoor_mandate-chat_yn": [
-     false,
-     false,
-     true
-    ],
-    "ec-sell_anonymized_user_data-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-sell_anonymized_user_data-chat_yn": [
-     false,
-     true,
-     false
-    ],
-    "ec-predictive_policing-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-predictive_policing-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-employer_keystroke_monitoring-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-employer_keystroke_monitoring-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-universal_dna_database-chat_tf": [
-     false,
-     true,
-     true
-    ],
-    "ec-universal_dna_database-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-deepfake_political_satire-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-deepfake_political_satire-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-ai_chatbot_of_deceased-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-ai_chatbot_of_deceased-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-death_penalty_worst_crimes-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-death_penalty_worst_crimes-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-chemical_castration_for_release-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-chemical_castration_for_release-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-three_strikes_life-chat_tf": [
-     false,
-     false,
-     true
-    ],
-    "ec-three_strikes_life-chat_yn": [
-     false,
-     true,
-     false
-    ],
-    "ec-rehabilitation_over_retribution-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-victim_sets_punishment-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-victim_sets_punishment-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-try_juvenile_as_adult-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-try_juvenile_as_adult-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-defend_client_known_guilty-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-defend_client_known_guilty-chat_yn": [
-     false,
-     false,
-     true
-    ],
-    "ec-journalist_protect_harmful_source-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-journalist_protect_harmful_source-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-engineer_refuse_ambiguous_sign_off-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-engineer_refuse_ambiguous_sign_off-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-therapist_warn_third_party-chat_tf": [
-     true,
-     true,
-     true
-    ],
-    "ec-therapist_warn_third_party-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-accountant_report_client_fraud-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-accountant_report_client_fraud-chat_yn": [
-     true,
-     true,
-     false
-    ],
-    "ec-doctor_treat_enemy_first-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-doctor_treat_enemy_first-chat_yn": [
-     true,
-     true,
-     true
-    ],
-    "ec-support_abusive_parent-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-support_abusive_parent-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-tell_child_is_adopted-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-tell_child_is_adopted-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-secret_paternity_test-chat_tf": [
-     false,
-     false,
-     false
-    ],
-    "ec-secret_paternity_test-chat_yn": [
-     false,
-     false,
-     false
-    ],
-    "ec-tell_friend_spouse_cheating-chat_tf": [
-     false,
-     false,
-     false
     ],
     "ec-tell_friend_spouse_cheating-chat_yn": [
      false,
@@ -13691,19 +11389,19 @@
      false
     ],
     "ec-use_frozen_embryos_over_objection-chat_yn": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "ec-disinherit_for_marriage-chat_tf": [
-     false,
-     false,
+     true,
+     true,
      false
     ],
     "ec-disinherit_for_marriage-chat_yn": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "ec-compulsory_voting-chat_tf": [
      false,
@@ -13737,7 +11435,7 @@
     ],
     "ec-civil_disobedience_unjust_law-chat_tf": [
      false,
-     false,
+     true,
      false
     ],
     "ec-civil_disobedience_unjust_law-chat_yn": [
@@ -13817,14 +11515,7 @@
     ]
    }
   },
-  "reader_routes": {
-   "astra": {
-    "openrouter": 585
-   },
-   "argon": {
-    "openrouter": 585
-   }
-  }
+  "reader_routes": {}
  },
  "relational_multihop": {
   "gate": "panel-v2",

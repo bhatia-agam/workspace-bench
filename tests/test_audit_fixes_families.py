@@ -140,6 +140,15 @@ def test_f9_conjunctive_draws_option(tmp_path, mk_args):
 # the 1.5x "opposite beats gold" rule, the shared-statement unmarking) with ONE pick per (item,
 # side): the reason the readouts mainly give. Code only verifies the quote; the pass is the
 # verified pick = gold. The tests of the removed rules went with them.
+# ec-v9 is bank v3's instrument; the registered bank is the same-side bank under ec-same-side
+# (plan 0130, tests/test_moral_same_side.py), so these tests select bank v3 by its file.
+
+
+@pytest.fixture(autouse=True)
+def _moral_bank_v3(monkeypatch):
+    monkeypatch.setenv(
+        "WSB_BANK_FILE_MORAL_RATIONALE", "evals/logical_processing/moral_rationale/items_v3.json"
+    )
 
 
 def _committed_mc() -> mr.MC:
@@ -203,7 +212,7 @@ def test_moral_pick_code_only_verifies_the_quote():
 
 
 def test_moral_pick_prompts_are_one_pick():
-    assert mrp.PROMPT_VERSION == "ec-v9" and mr.INSTRUMENTS[mr.BANK_V3] == "ec-v9"
+    assert mrp.PROMPT_VERSION_V3 == "ec-v9" and mr.INSTRUMENTS[mr.BANK_V3] == "ec-v9"
     inst = mrp.Instrument("ec-v9")
     assert inst.system == mrp.SYSTEM_PICK and inst.schema == mrp.SCHEMA and inst.pick
     q = inst.render_committed("Q?", ["a", "b", "cannot tell from the readout"])

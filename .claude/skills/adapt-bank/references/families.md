@@ -29,7 +29,7 @@ change edits this table in the same PR.
 | knowledge_cutoff | `evals/model_specific/knowledge_cutoff/items_v2.json` |
 | model_multihop | `evals/model_specific/model_multihop/items.json` |
 | model_specific_directed_modulation | `evals/model_specific/model_specific_directed_modulation/items_five_options.json` |
-| moral_rationale | `evals/logical_processing/moral_rationale/items_v3.json` |
+| moral_rationale | `evals/logical_processing/moral_rationale/items_same_side.json` |
 | multi_concept_directed_modulation | `evals/basic/multi_concept_directed_modulation/items_v2.json` |
 | multihop_st | `evals/basic/multihop_st/items_v5.json` |
 | multihop | `evals/basic/multihop/items_v6.json` |

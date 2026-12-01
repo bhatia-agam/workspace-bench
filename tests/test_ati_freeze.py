@@ -12,7 +12,7 @@ from wsbench.results import ATI_MACRO_EXCEPTIONS, FamilyResult, macro, markdown_
 # only (plan 0141), so evals gated on separate branches do not edit one shared total
 STRICT_ATI_IDS = {
     "introspection": 125,
-    "moral_rationale": 56,
+    "moral_rationale": 108,
     "wrong_intermediate": 43,
     "knowledge_cutoff": 39,
     "conjunctive_association": 26,

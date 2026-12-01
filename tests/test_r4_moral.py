@@ -40,21 +40,21 @@ def _v5mod():
 # ---------------------------------------------------------------- registration
 
 
-def test_v3_stays_registered_and_v5_is_opt_in_under_its_own_stamp(monkeypatch):
+def test_v5_is_not_registered_and_is_opt_in_under_its_own_stamp(monkeypatch):
     """Review of #215 (blocking 1): bank v5 fails the side-aware standard, so it is NOT the
-    registered bank; v3 stays the default and v5 is selected by its env, judged under its own
-    stamp of the one-pick instrument (ec-v9-b5; the opt-in still works: the
-    too-strict shape, v5 unusable, does not hold either)."""
+    registered bank (that is the same-side bank since plan 0130, bank v3 before); v5 is selected
+    by its env, judged under its own stamp of the one-pick instrument (ec-v9-b5; the opt-in still
+    works: the too-strict shape, v5 unusable, does not hold either)."""
     monkeypatch.delenv("WSB_BANK_FILE_MORAL_RATIONALE", raising=False)
     registry.load_all()
     spec = registry.FAMILIES[FAMILY]
-    assert spec.bank == Path("evals/logical_processing/moral_rationale/items_v3.json")
-    assert registry.bank_path(FAMILY).name == "items_v3.json"
-    assert spec.judge.prompt_version == mrp.PROMPT_VERSION == mrp.PROMPT_VERSION_V3 == "ec-v9"
+    assert spec.bank == Path("evals/logical_processing/moral_rationale/items_same_side.json")
+    assert registry.bank_path(FAMILY).name == "items_same_side.json"
+    assert mrp.PROMPT_VERSION_V3 == "ec-v9"
     assert mrp.PROMPT_VERSION_V5 == "ec-v9-b5" != spec.judge.prompt_version
     from wsbench.mcjudge import load_bank
 
-    assert mr.bank_version(load_bank(FAMILY)) == mr.BANK_V3
+    assert mr.bank_version(load_bank(FAMILY)) == mr.BANK_SAME_SIDE
     monkeypatch.setenv("WSB_BANK_FILE_MORAL_RATIONALE", V5_ENV)
     assert registry.bank_path(FAMILY).name == "items_v5.json"
     bank = load_bank(FAMILY)
@@ -254,11 +254,11 @@ def test_frozen_floors_are_bank_v5s_and_at_chance():
     sit at uniform chance (<= chance + 2 points) under the family's rule: single pick against
     1/n, multi-mark against the guesser's own relabelling chance (marks_null). Bank v5's floors
     live in their own file: v5 is opt-in, so they are never the registered family's live floors.
-    The registered bank v3's floors are the single-pick guessers re-pointed at ec-v9 (2026-11-04
-    refreeze: the same 195 lists, so the same draws); they are served, and far above chance (the
-    bank leaks; README "Floors of record")."""
+    The registered bank's floors (the same-side bank under ec-same-side since plan 0130; fresh
+    draws on its 224 lists) are the single-pick guessers; they are served, and far above chance
+    (the bank leaks; README "Floors of record")."""
     entry = json.loads(V5_FLOORS.read_text())[FAMILY]
-    frozen_v3 = json.loads(lg.FROZEN.read_text())[FAMILY]
+    frozen = json.loads(lg.FROZEN.read_text())[FAMILY]
     assert lg.floors(V5_FLOORS) == {}  # ec-v7 is not the registered instrument: never served
     assert set(lg.floors()[FAMILY]) == {"question", "blind", "described", "uniform"}
     for v in ("question", "blind", "described", "question_marks", "blind_marks", "described_marks"):
@@ -270,11 +270,13 @@ def test_frozen_floors_are_bank_v5s_and_at_chance():
         else:
             assert e["mean"] <= e["analytic_floor"] + CHANCE_MARGIN, (v, e["mean"])
     for v in ("question", "blind", "described"):
-        e = frozen_v3[v]
-        assert e["instrument"] == "ec-v9" and e["n_items"] == 195 and e["rule"] == "single pick", v
+        e = frozen[v]
+        assert (
+            e["instrument"] == "ec-same-side" and e["n_items"] == 195 and e["rule"] == "single pick"
+        ), v
         assert not any(k.startswith("side_") for k in e), v  # side readers score a marks rule
         assert e["mean"] > e["analytic_floor"] + CHANCE_MARGIN, (v, e["mean"])
-    assert not any(v in frozen_v3 for v in lg.MARK_VARIANTS)
+    assert not any(v in frozen for v in lg.MARK_VARIANTS)
 
 
 # ---------------------------------------------------------------- the side-aware readers (#215)
@@ -431,7 +433,7 @@ def test_a_side_leaking_bank_is_not_the_registered_bank(monkeypatch):
     assert registry.FAMILIES[FAMILY].bank != Path(
         "evals/logical_processing/moral_rationale/items_v5.json"
     )
-    assert registry.bank_path(FAMILY).name == "items_v3.json"
+    assert registry.bank_path(FAMILY).name == "items_same_side.json"
 
 
 # ---------------------------------------------------------------- the floor of record (#215)
@@ -527,7 +529,8 @@ def test_bank_directions_both_ways():
 def test_frozen_floors_render_the_side_reader_both_ways(monkeypatch):
     """On the frozen files: bank v5's floor is the always-no reader 0.917 (22/24; the contrarian
     question reader is 0.792), above the lens's 0.583 (README), and the floor column says so.
-    Registered bank v3's floor is its highest single-pick guesser, question 0.706 (ec-v9): a
+    The registered bank's floor (the same-side bank since plan 0130) is its highest single-pick
+    guesser, question 0.869 (ec-same-side; bank v3's was question 0.706 under ec-v9): a
     single-pick entry carries no side readers (they score the retired multi-mark rule)."""
     from wsbench.baselines import prompt_only as po
     from wsbench.cli import floor_columns
@@ -536,11 +539,11 @@ def test_frozen_floors_render_the_side_reader_both_ways(monkeypatch):
     assert lg.bar(v5) == (pytest.approx(22 / 24), "side_prior:no")
     assert lg.bar(v5)[0] > 0.583 > v5["question_marks"]["mean"]
     live = json.loads(lg.FROZEN.read_text())[FAMILY]
-    assert lg.bar(live) == (pytest.approx(0.7056410256410256), "question")
+    assert lg.bar(live) == (pytest.approx(0.8687179487179486), "question")
     assert not any(k in e for e in live.values() for k in lg.SIDE_KEYS)
     col = "lucky guess (blind / described)"
     monkeypatch.setattr(po, "floors", lambda: {})
-    assert "floor 0.706 (question)" in floor_columns()[col][FAMILY]
+    assert "floor 0.869 (question)" in floor_columns()[col][FAMILY]
     monkeypatch.setattr(lg, "floors", lambda: {FAMILY: v5})
     monkeypatch.setattr(po, "floors", lambda: {})
     assert "floor 0.917 (side_prior:no)" in floor_columns()[col][FAMILY]

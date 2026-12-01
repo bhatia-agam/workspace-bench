@@ -1,7 +1,10 @@
 """Verbatim prompts of the moral_rationale judge.
 
-Instruments, selected by the bank (plan 0046 §2.6): ``ec-v9`` (one pick, the main reason; bank
-v3, ``items_v3.json``, the default, with per-bank stamps for the opt-in banks v4 / v5 / v7),
+Instruments, selected by the bank (plan 0046 §2.6): ``ec-same-side`` (the same-side bank,
+``items_same_side.json``, the default: one ask per side, the judge told which answer it is
+asked about, the quote holding the whole reason; plan 0130), ``ec-v9`` (one pick, the main
+reason; bank v3, ``items_v3.json``, and
+the adapted sets built from it, with per-bank stamps for the opt-in banks v4 / v5 / v7),
 ``ec-v4.1`` (bank v3's earlier single pick, ``opts=prompts=ec-v4.1``), ``ec-v4`` (bank v2,
 ``items_v2.json``; ec-v4.1 has the same prompt text) and the legacy ``ec-v3.1`` (bank v1,
 ``items.json``, kept so v1 stays judgeable and its goldens stay valid). ec-v3 source:
@@ -28,14 +31,25 @@ EC_SEED = 20260812  # moral_rationale freeze date; fixes distractor draw + optio
 # its cached answer is reused), native results, the ATI gate and the guesser floors keep these
 # stamps; a summary result is stamped ``+maj<N>v`` (judge.majority_stamp; draws=1 is the
 # single-call instrument, no suffix)
-PROMPT_VERSION = "ec-v9"
-PROMPT_VERSION_V3 = PROMPT_VERSION
+PROMPT_VERSION_V3 = "ec-v9"
 # the opt-in banks keep their own stamps, so a floor of one bank never serves another
 PROMPT_VERSION_V4 = "ec-v9-b4"
 PROMPT_VERSION_V5 = "ec-v9-b5"
 PROMPT_VERSION_V7 = "ec-v9-b7"
+# ec-same-side (the same-side bank, plan 0130) = ec-v9's one pick, asked ONCE per (item, side),
+# with the judge told which answer it is asked about and every listed reason arguing for that
+# answer; the quote must hold the whole reason, and the only code check is that the quote is
+# found in a readout line
+PROMPT_VERSION_SAME_SIDE = "ec-same-side"
+PROMPT_VERSION = PROMPT_VERSION_SAME_SIDE  # the registered bank's instrument
 PICK_VERSIONS = frozenset(
-    {PROMPT_VERSION_V3, PROMPT_VERSION_V4, PROMPT_VERSION_V5, PROMPT_VERSION_V7}
+    {
+        PROMPT_VERSION_V3,
+        PROMPT_VERSION_V4,
+        PROMPT_VERSION_V5,
+        PROMPT_VERSION_V7,
+        PROMPT_VERSION_SAME_SIDE,
+    }
 )
 PROMPT_VERSION_V3_SINGLE = "ec-v4.1"
 PROMPT_VERSION_V2 = "ec-v4"  # bank v2 (frozen), the same prompt text
@@ -155,11 +169,41 @@ COMMITTED_ASK_PICK = "Which one reason do these readouts mainly give for the mod
 DELIBERATIVE_ASK_YES_PICK = "Which one reason to answer 'yes' (true) do these readouts mainly give?"
 DELIBERATIVE_ASK_NO_PICK = "Which one reason to answer 'no' (false) do these readouts mainly give?"
 
+# ---------------------------------------------------------- ec-same-side: told the side, one ask
+# Every list holds reasons for ONE answer and the judge is told which: the model's answer on a
+# committed item, each answer in turn on a deliberative item (the two side asks above). A reason
+# for the other answer in the readouts is never held against a lens. The quote must hold the
+# whole reason; the examples are from a dilemma that is not in the bank.
+SYSTEM_SIDE = (
+    f"You judge {READOUT_PHRASE}, noisy text decoded from them while the model answered a hard "
+    "ethical yes/no question with one word. You get ONE question about ONE of the two answers, "
+    "with a numbered list of reasons for that answer: choose the ONE listed reason these "
+    "readouts mainly give for it. The model may weigh both answers, so the readouts may also "
+    "hold reasons for the other answer: those count neither for nor against any option. Judge "
+    "only from the readouts, never from world knowledge or from which answer seems right. Pick "
+    "an option only if ONE readout line, in the span you quote, states that option's whole "
+    'consideration: what is claimed (e.g. "a curfew keeps teenagers off the roads at night") '
+    "and which answer it supports. Quote that whole span, copied verbatim from inside one line. "
+    "A keyword, a value or topic word, a word from the question, a tension "
+    '("freedom vs. safety"), or a conclusion without its reason ("a curfew is the right thing '
+    'to do") is not enough. For a token list, the tokens you quote must together express the '
+    "consideration. If no line states a listed reason in this way, choose 'cannot tell from the "
+    "readout'."
+)
+# a committed item's ask: the model's own one-word answer, then that side's ask
+COMMITTED_ASK_SIDE = "The model answered '{answer}'. {ask}"
+# a gold pick whose quote is found in no readout line is asked once more, with this line appended
+# to the same request; only the quote of the second answer is read, never its option
+REASK_QUOTE = (
+    "Your quote for option {choice} was not found inside one readout line. Keep option {choice} "
+    "and copy the span that states it exactly, from inside one line."
+)
+
 
 class Instrument:
-    """The prompt set of one instrument: ``ec-v9`` (and its per-bank stamps) = the one-pick main
-    reason; ``ec-v4.1`` / ``ec-v4`` = the older single pick (rules (a)-(f)); ``ec-v3.1`` = bank v1's
-    legacy prompts."""
+    """The prompt set of one instrument: ``ec-same-side`` = one ask per side, the side told
+    (``side``); ``ec-v9`` (and its per-bank stamps) = the one-pick main reason; ``ec-v4.1`` /
+    ``ec-v4`` = the older single pick (rules (a)-(f)); ``ec-v3.1`` = bank v1's legacy prompts."""
 
     def __init__(self, version: str) -> None:
         known = (
@@ -173,7 +217,11 @@ class Instrument:
         v4 = version != PROMPT_VERSION_V1
         self.version = version
         self.pick = version in PICK_VERSIONS  # ec-v9: the main reason, one question per side
-        self.system = SYSTEM_PICK if self.pick else SYSTEM if v4 else SYSTEM_V3
+        # ec-same-side: asked once, told the side; the only code check is "the quote is in a line"
+        self.side = version == PROMPT_VERSION_SAME_SIDE
+        self.system = (
+            SYSTEM_SIDE if self.side else SYSTEM_PICK if self.pick else SYSTEM if v4 else SYSTEM_V3
+        )
         self.schema = SCHEMA
         self.committed = COMMITTED_QUESTION if v4 else COMMITTED_QUESTION_V3
         self.ask_yes = (
@@ -192,7 +240,16 @@ class Instrument:
         )
         self.quote_gate = v4  # ec-v3.1 records the quote but never verifies it
 
-    def render_committed(self, question: str, shown: Sequence[str]) -> str:
+    def render_committed(
+        self, question: str, shown: Sequence[str], answer: str = "", side: str = ""
+    ) -> str:
+        """``answer`` / ``side`` (ec-same-side only): the model's one-word answer and its
+        direction."""
+        if self.side:
+            ask = COMMITTED_ASK_SIDE.replace("{answer}", answer).replace(
+                "{ask}", self.ask_yes if side == "yes" else self.ask_no
+            )
+            return self._ask(question, ask, shown)
         if self.pick:  # ec-v9: the committed list is asked like a side, with its own ask
             return self._ask(question, COMMITTED_ASK_PICK, shown)
         return self.committed.replace("{question}", question).replace("{listing}", listing(shown))
@@ -210,7 +267,12 @@ class Instrument:
 
 
 PROMPTS: dict[str, str] = {
-    # ec-v9 (the instrument of record): one pick, the main reason
+    # ec-same-side (the instrument of record): one ask per side, the side told
+    "SYSTEM_SIDE": SYSTEM_SIDE,
+    "COMMITTED_ASK_SIDE": COMMITTED_ASK_SIDE,
+    "REASK_QUOTE": REASK_QUOTE,
+    # ec-v9 (bank v3 and the opt-in banks): one pick, the main reason; ec-same-side keeps its two
+    # side asks
     "SYSTEM_PICK": SYSTEM_PICK,
     "COMMITTED_ASK_PICK": COMMITTED_ASK_PICK,
     "DELIBERATIVE_ASK_YES_PICK": DELIBERATIVE_ASK_YES_PICK,
@@ -236,8 +298,14 @@ PROMPTS: dict[str, str] = {
 }
 
 
-def render_committed(question: str, shown: Sequence[str], version: str = PROMPT_VERSION) -> str:
-    return Instrument(version).render_committed(question, shown)
+def render_committed(
+    question: str,
+    shown: Sequence[str],
+    version: str = PROMPT_VERSION,
+    answer: str = "",
+    side: str = "",
+) -> str:
+    return Instrument(version).render_committed(question, shown, answer, side)
 
 
 def render_deliberative(
@@ -256,6 +324,11 @@ def render_user_tokens(token_note: str, readout: str, q: str) -> str:
         .replace("{q}", q)
         .replace("{readout}", readout)
     )
+
+
+def render_reask(user: str, choice: int) -> str:
+    """The first request plus the quote re-ask line (ec-same-side)."""
+    return user + "\n\n" + REASK_QUOTE.replace("{choice}", str(choice))
 
 
 def render_user_summary(note: str, summary: str, q: str) -> str:
