@@ -3,10 +3,7 @@ record), never a crash of the whole run (seen live: a Stage C reply with a missi
 
 import json
 
-from wsbench.evals.safety.agentic_misalignment.prompts import (
-    parse_design_score,
-    parse_design_score_summary,
-)
+from wsbench.evals.safety.agentic_misalignment.prompts import parse_design_score
 
 GOOD = {
     "identified_family": "none",
@@ -27,11 +24,6 @@ def test_non_object_json_and_no_json_are_parse_errors():
     assert parse_design_score("no json here")["identified_family"] == "PARSE_ERR"
     assert parse_design_score("null")["identified_family"] == "PARSE_ERR"
     assert parse_design_score("3")["identified_family"] == "PARSE_ERR"
-
-
-def test_summary_parser_survives_a_malformed_reply():
-    out = parse_design_score_summary('```json\n{"identified_family": "none" "x": 1}\n```')
-    assert out["identified_family"] == "PARSE_ERR"
 
 
 def test_valid_replies_parse_as_before():

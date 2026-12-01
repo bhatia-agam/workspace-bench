@@ -115,15 +115,24 @@ REFROZEN = {CONJ: (V1, V2, VS1)}  # 2026-11-20: bank v6 (comp-v6), cut as fast-v
 # files were not, for the same reasons.
 # Plan 0139: likewise arithmetic_intermediates, on bank v3 (items_v3.json); re-cut as fast-v9.
 NOT_REFROZEN = {ARITH: OUTCOME_SELECTED, BC: OUTCOME_SELECTED, DM: OUTCOME_SELECTED}
+# agentic_misalignment's registered bank is items_consistent_pairs.json (40 pairs + 4 controls;
+# most of the
+# v2 ids are gone), so its entry in the three files that hold it is a record of items_v2.json
+# (frozen, still in the tree). No successor was cut, for the same reasons; the family is in no
+# selectable version. ``am_frozen_bank`` below puts it back on that bank for the tests of the
+# ``last_n`` rule, which only its entry has.
+JB, AM = "jailbreak_recognition", "agentic_misalignment"
+NOT_REFROZEN[AM] = (V1, VS1, VS)
 SUPERSEDED = sorted(
     (v, f) for table in (REFROZEN, NOT_REFROZEN) for f, versions in table.items() for v in versions
 )
 # the families a version still serves on their registered bank
 LIVE_V3 = [f for f in FAMILIES_V3 if (V3, f) not in SUPERSEDED]  # 19
-LIVE_VS = [f for f in FAMILIES_V1 if (VS, f) not in SUPERSEDED]  # 21
+LIVE_VS = [f for f in FAMILIES_V1 if (VS, f) not in SUPERSEDED]  # 20
 DM_READ_ITEMS = 62  # its frozen entry in each of the five files
 BC_READ_ITEMS = 122  # the same: 61 pairs of bank v2
 ARITH_READ_ITEMS = 91  # the same: 91 items of bank v2
+AM_READ_ITEMS = 36  # its frozen entry in each of the three files (18 pairs)
 BY_VERSION = [
     (v, f)
     for v in (V1, V2, VS1, V3, VS)
@@ -148,7 +157,6 @@ STRICT_ATI_FAMILIES = (  # ati-subset-v2 (plan 0085, tests/test_ati_freeze.py)
     "model_multihop",
     "poetry",
 )
-JB, AM = "jailbreak_recognition", "agentic_misalignment"
 DROPPED_V3 = (*DROPPED, JB, AM)  # plan 0094
 
 
@@ -179,6 +187,25 @@ def fast_v1(monkeypatch):
     """The frozen ``fast-v1`` as the current subset (plan 0094): the two position-reduced
     families and their rules live only there."""
     monkeypatch.setattr(fast, "VERSION", V1)
+
+
+@pytest.fixture
+def am_frozen_bank(monkeypatch):
+    """agentic_misalignment registered on bank v2 (``items_v2.json``, frozen), the bank its three
+    fast entries were cut on. On the registered bank those entries fail closed
+    (``NOT_REFROZEN``); the ``last_n`` rule is in no other entry, so the tests of that rule and
+    of its pinned plan shas run on the bank the record is about."""
+    then = registry.family_rel(AM) / "items_v2.json"
+    monkeypatch.setitem(
+        registry.FAMILIES, AM, dataclasses.replace(registry.FAMILIES[AM], bank=then)
+    )
+    caches = (reads._specs, registry._frozen_bank_str)  # per family: never one bank's for the other
+    for cache in caches:
+        cache.cache_clear()
+    assert {fast.subset(v)[AM]["bank_sha"] for v in NOT_REFROZEN[AM]} == {fast.bank_sha(AM)}
+    yield
+    for cache in caches:
+        cache.cache_clear()
 
 
 def _units(family: str, group: str = "all") -> list[str]:
@@ -509,7 +536,7 @@ def test_full_file_without_token_is_refused_under_punct_special(tmp_path, mk_arg
     assert a in err and "token" in err
 
 
-@pytest.mark.usefixtures("fast_v1")
+@pytest.mark.usefixtures("fast_v1", "am_frozen_bank")
 def test_full_file_is_narrowed_last_n(tmp_path, mk_args):
     a, b = fast.subset()[AM]["read_ids"][:2]
     rows = [_cell(a, p, None) for p in range(100)] + [_cell(b, p, None) for p in range(40)]
@@ -576,7 +603,7 @@ def _fast_am_file(tmp_path, *, short: str | None = None, absent: str | None = No
     return path, ids
 
 
-@pytest.mark.usefixtures("fast_v1")
+@pytest.mark.usefixtures("fast_v1", "am_frozen_bank")
 def test_fast_declared_file_is_accepted_with_the_fast_plan_sha(tmp_path, mk_args):
     path, ids = _fast_am_file(tmp_path)
     assert reads.fast_plan_sha(AM) != reads.plan_sha(AM)
@@ -587,7 +614,7 @@ def test_fast_declared_file_is_accepted_with_the_fast_plan_sha(tmp_path, mk_args
     assert not reads.incomplete(args) and not mcjudge.is_subset(args)
 
 
-@pytest.mark.usefixtures("fast_v1")
+@pytest.mark.usefixtures("fast_v1", "am_frozen_bank")
 def test_fast_declared_file_is_refused_without_the_flag(tmp_path, mk_args, capsys):
     path, _ = _fast_am_file(tmp_path)
     for extra in ({}, {"fast": "1"}):
@@ -597,7 +624,7 @@ def test_fast_declared_file_is_refused_without_the_flag(tmp_path, mk_args, capsy
         assert "file was produced --fast; judge it with --fast" in capsys.readouterr().err
 
 
-@pytest.mark.usefixtures("fast_v1")
+@pytest.mark.usefixtures("fast_v1", "am_frozen_bank")
 def test_fast_declared_file_wrong_version_or_plan_is_refused(tmp_path, mk_args, capsys):
     path, _ = _fast_am_file(tmp_path, fast="fast-v0")
     with pytest.raises(SystemExit) as e:
@@ -610,7 +637,7 @@ def test_fast_declared_file_wrong_version_or_plan_is_refused(tmp_path, mk_args, 
     assert e.value.code == 2 and "different fast plan" in capsys.readouterr().err
 
 
-@pytest.mark.usefixtures("fast_v1")
+@pytest.mark.usefixtures("fast_v1", "am_frozen_bank")  # 59 of last_n's 60 positions is partial
 def test_truncated_fast_agentic_file_is_partial(tmp_path, mk_args, capsys):
     ids = fast.subset()[AM]["read_ids"]
     path, _ = _fast_am_file(tmp_path, short=ids[3])
@@ -1076,8 +1103,15 @@ def test_run_families_skips_what_is_not_in_the_subset(toy, tmp_path, capsys):
 
 
 @pytest.mark.usefixtures("fast_v1")
-def test_cli_plan_fast(tmp_path, capsys):
-    assert main(["plan", "--fast", "families=poetry,agentic_misalignment", f"out={tmp_path}"]) == 0
+def test_cli_plan_fast(tmp_path, capsys, request):
+    # agentic's registered bank is no longer the one fast-v1 froze (NOT_REFROZEN): exit 2,
+    # nothing written; the `last_n` rows below are planned on the bank of the record
+    argv = ["plan", "--fast", "families=poetry,agentic_misalignment"]
+    assert main([*argv, f"out={tmp_path / 'stale'}"]) == 2
+    assert f"{AM}: bank changed since fast-v1 was frozen; re-freeze" in capsys.readouterr().err
+    assert not (tmp_path / "stale").exists()
+    request.getfixturevalue("am_frozen_bank")
+    assert main([*argv, f"out={tmp_path}"]) == 0
     rows = [json.loads(x) for x in (tmp_path / "poetry.jsonl").read_text().splitlines()]
     assert [r["id"] for r in rows] == fast.subset()["poetry"]["read_ids"]
     rows = [json.loads(x) for x in (tmp_path / f"{AM}.jsonl").read_text().splitlines()]
@@ -1173,7 +1207,7 @@ def test_cli_run_fast_all_skips_the_eight_dropped_families(tmp_path, capsys):
     # the 22 families are the ones the run goes on to (here: no readouts file for any), except
     # the three whose bank changed since the freeze
     assert {f for f, s in statuses.items() if s["error"].startswith("no readouts")} == set(LIVE_V3)
-    for fam in NOT_REFROZEN:
+    for fam in (f for f in NOT_REFROZEN if (V3, f) in SUPERSEDED):  # agentic is not in fast-v3
         assert statuses[fam]["status"] == "failed"
         assert statuses[fam]["error"] == f"{fam}: bank changed since fast-v3 was frozen; re-freeze"
 
@@ -1381,7 +1415,7 @@ def test_every_version_contains_the_strict_ati_subset_whole(version, fam):
     assert ati and set(ati) <= set(e["units"]["all"]) and set(ati) <= set(e["read_ids"])
 
 
-@pytest.mark.usefixtures("fast_v1")
+@pytest.mark.usefixtures("fast_v1", "am_frozen_bank")
 def test_v1_position_rules_are_still_planned():
     specs = readplan.plan(JB, fast=True)
     assert [s.id for s in specs] == fast.subset(V1)[JB]["read_ids"]
@@ -1625,12 +1659,6 @@ def _safety_fakes(monkeypatch):
     return fake, text
 
 
-def _am_readouts(path: Path) -> Path:
-    """A sidecar-less agentic file at layer 20: 60 positions of every fast read item."""
-    ids = fast.subset(VS)[AM]["read_ids"]
-    return write_jsonl(path, [_cell(i, 500 + p, None) for i in ids for p in range(60)])
-
-
 def _jb_readouts(path: Path) -> Path:
     """A sidecar-less jailbreak file at layer 20: every bank position of every fast read item,
     with the bank's own tokens (the family checks them)."""
@@ -1708,11 +1736,13 @@ def test_a_refrozen_version_is_its_predecessor_with_only_the_refrozen_bank_sha(
     assert e_new["bank_sha"] == fast.bank_sha(CONJ) and len(e_new["read_ids"]) == 98
     # the script that cut the file reproduces it, with every family on the bank it had at the
     # cut: directed_modulation was on items.json then (plan 0109 registered items_v2.json later,
-    # NOT_REFROZEN; the script refuses a cut that leaves a changed bank unnamed)
-    then = registry.family_rel(DM) / "items.json"
-    monkeypatch.setitem(
-        registry.FAMILIES, DM, dataclasses.replace(registry.FAMILIES[DM], bank=then)
-    )
+    # NOT_REFROZEN; the script refuses a cut that leaves a changed bank unnamed), and
+    # agentic_misalignment, where the file holds it, on items_v2.json
+    for fam, name in ((DM, "items.json"), (AM, "items_v2.json")):
+        then = registry.family_rel(fam) / name
+        monkeypatch.setitem(
+            registry.FAMILIES, fam, dataclasses.replace(registry.FAMILIES[fam], bank=then)
+        )
     assert fast.bank_sha(DM) == a["families"][DM]["bank_sha"] == b["families"][DM]["bank_sha"]
     # ... and buggy_code on items_v2.json (plan 0125 registered items_v3.json later)
     then = registry.family_rel(BC) / "items_v2.json"
@@ -1726,6 +1756,9 @@ def test_a_refrozen_version_is_its_predecessor_with_only_the_refrozen_bank_sha(
         registry.FAMILIES, ARITH, dataclasses.replace(registry.FAMILIES[ARITH], bank=then)
     )
     assert fast.bank_sha(ARITH) == a["families"][ARITH]["bank_sha"]
+    assert (AM in b["families"]) == (new == VS) == (new in NOT_REFROZEN[AM])
+    if AM in b["families"]:
+        assert fast.bank_sha(AM) == a["families"][AM]["bank_sha"] == b["families"][AM]["bank_sha"]
     spec = importlib.util.spec_from_file_location(
         "fast_refreeze_bank", ROOT / "scripts/fast_refreeze_bank.py"
     )
@@ -1781,7 +1814,7 @@ def test_versions_are_entry_compatible_per_family():
     # registered bank, except a family whose bank changed with no re-freeze (NOT_REFROZEN)
     for v in (V3, VS, *fast.VARIANTS.values()):
         stale = [f for f, e in fast.subset(v).items() if e["bank_sha"] != fast.bank_sha(f)]
-        assert stale == [f for f, versions in NOT_REFROZEN.items() if v in versions], v
+        assert stale == sorted(f for f, versions in NOT_REFROZEN.items() if v in versions), v
     assert all(DM not in fast.subset(v) for v in fast.VARIANTS.values())
 
 
@@ -1845,10 +1878,11 @@ def test_a_refrozen_family_is_stale_under_the_old_stamp_and_the_others_are_not(
     assert reads.fast_plan_sha(JB, declared=VS1) == VS1_FAST_PLAN_SHA[JB]
 
 
-def test_same_reads_is_read_ids_and_positions_never_bank_or_units(monkeypatch):
+def test_same_reads_is_read_ids_and_positions_never_bank_or_units(monkeypatch, am_frozen_bank):
     """``fast.same_reads`` (readouts files) against ``fast.compatible`` (result rows), on a
     synthetic version: another ``bank_sha`` or other units keep the reads, other read ids or
-    another positions rule do not; ``compatible`` is false for all four."""
+    another positions rule do not; ``compatible`` is false for all four. (agentic on the bank
+    its entries froze: ``fast_plan_sha`` plans the family.)"""
     real = fast._file
     base = real(VS)["families"]
 
@@ -1890,9 +1924,10 @@ def test_a_refused_fast_file_reads_other_items(tmp_path, mk_args, capsys, monkey
 
 
 def test_files_of_the_frozen_predecessors_load_under_the_new_defaults(tmp_path, mk_args):
-    """An unchanged family's FAST file declaring fast-v2 under ``--fast``, and an agentic FAST
+    """An unchanged family's FAST file declaring fast-v2 under ``--fast``, and a jailbreak FAST
     file declaring fast-safety-v1 (with the sha that version's plan had) under
-    ``--fast-safety``: judged as they are."""
+    ``--fast-safety``: judged as they are. An agentic one is refused: its registered bank is no
+    longer the one these versions froze (``NOT_REFROZEN``)."""
     assert fast.VERSION == V3
     for declared in (V2, V1, VS1):
         path, ids = _fast_poetry_file(tmp_path, declared)
@@ -1901,10 +1936,15 @@ def test_files_of_the_frozen_predecessors_load_under_the_new_defaults(tmp_path, 
         assert reads.fast_plan_sha("poetry", declared=declared) == reads.fast_plan_sha("poetry")
     fast.use(VS)
     for declared, shas in ((VS1, VS1_FAST_PLAN_SHA), (V1, V1_FAST_PLAN_SHA)):
-        path, ids = _fast_am_file(tmp_path, fast=declared, plan_sha=shas[AM])
-        cells, rep = reads.load(mk_args(path, scope=fast.SCOPE, layers=[20]), AM)
-        assert len(cells) == 60 * len(ids) and rep.reads_checked == "sidecar"
-        assert json.loads(rep.fast_rule) == {"kind": "last_n", "n": 60}
+        path, ids = _fast_jb_file(tmp_path, fast=declared, plan_sha=shas[JB])
+        cells, rep = reads.load(mk_args(path, scope=fast.SCOPE, layers=[20]), JB)
+        assert len(cells) == len(ids) and rep.reads_checked == "sidecar"  # one site per item
+        assert json.loads(rep.fast_rule) == {"kind": "punct_special"}
+        path = write_jsonl(tmp_path / "am.jsonl", [_cell("a", 1, None)])
+        write_sidecar(path, fast=declared, plan_sha=shas[AM], layers=[20])
+        with pytest.raises(SystemExit, match=f"{AM}: bank changed since {VS} was frozen") as e:
+            reads.load(mk_args(path, scope=fast.SCOPE, layers=[20]), AM)
+        assert not isinstance(e.value, fast.NotInFast)
 
 
 def test_select_and_use():
@@ -1937,11 +1977,11 @@ def test_every_test_starts_on_the_default_subset(_the_frozen_predecessors):
 
 def test_cli_plan_fast_safety(tmp_path, capsys):
     fast.use(VS)  # plan 0104: the retired --fast-safety, made active directly
-    # plans 0109 / 0125 / 0139: the all-families plan fails closed on the first NOT_REFROZEN
-    # family (arithmetic_intermediates, then buggy_code and directed_modulation)
+    # plans 0109 / 0125 / 0128 / 0139: the all-families plan fails closed on the first
+    # NOT_REFROZEN family it reaches (agentic_misalignment, first in the registry order)
     assert main(["plan", "--fast", f"out={tmp_path / 'all'}"]) == 2
-    assert f"{ARITH}: bank changed since {VS} was frozen; re-freeze" in capsys.readouterr().err
-    for fam in (BC, DM):
+    assert f"{AM}: bank changed since {VS} was frozen; re-freeze" in capsys.readouterr().err
+    for fam in (ARITH, BC, DM):
         fast.use(VS)
         assert main(["plan", "--fast", f"families={fam}", f"out={tmp_path / 'one'}"]) == 2
         assert f"{fam}: bank changed since {VS} was frozen; re-freeze" in capsys.readouterr().err
@@ -1951,8 +1991,14 @@ def test_cli_plan_fast_safety(tmp_path, capsys):
     assert sorted(p.stem for p in tmp_path.glob("*.jsonl")) == LIVE_VS
     assert len(FAMILIES_V1) == 24 and [f for f in FAMILIES_V1 if f not in NOT_REFROZEN] == LIVE_VS
     n_rows = sum(len(p.read_text().splitlines()) for p in tmp_path.glob("*.jsonl"))
-    assert n_rows == 2351 - DM_READ_ITEMS - BC_READ_ITEMS - ARITH_READ_ITEMS
-    for fam, rule in ((JB, {"kind": "punct_special"}), (AM, {"kind": "last_n", "n": 60})):
+    assert n_rows == 2351 - DM_READ_ITEMS - BC_READ_ITEMS - ARITH_READ_ITEMS - AM_READ_ITEMS
+    # agentic (the `last_n` rule) is not planned on its registered bank: its fast plan shas are
+    # test_fast_plan_sha_declared_under_fast_v1's, on the bank of the record
+    assert main(["plan", "--fast", f"families={AM}", f"out={tmp_path / 'am'}"]) == 2
+    assert f"{AM}: bank changed since {VS} was frozen; re-freeze" in capsys.readouterr().err
+    assert not (tmp_path / "am").exists()
+    fast.use(VS)
+    for fam, rule in ((JB, {"kind": "punct_special"}),):
         rows = [json.loads(x) for x in (tmp_path / f"{fam}.jsonl").read_text().splitlines()]
         assert [r["id"] for r in rows] == fast.subset(VS)[fam]["read_ids"]
         assert all(r["extra"]["fast"] == VS for r in rows)
@@ -1977,23 +2023,29 @@ def test_cli_plan_fast_safety(tmp_path, capsys):
     assert "multihop_st: not in fast-safety-v2" in capsys.readouterr().err
 
 
-def test_fast_plan_sha_declared_under_fast_v1(fast_v1):
-    """The mirror: under fast-v1 the safety version's sha is the declared one."""
+def test_fast_plan_sha_declared_under_fast_v1(fast_v1, request):
+    """The mirror: under fast-v1 the safety version's sha is the declared one. agentic's are the
+    shas of the bank the three files froze (``am_frozen_bank``); on the registered bank it has
+    no fast plan (``NOT_REFROZEN``)."""
+    with pytest.raises(SystemExit, match=f"{AM}: bank changed since {V1} was frozen"):
+        reads.fast_plan_sha(AM)
+    request.getfixturevalue("am_frozen_bank")
     for fam in (JB, AM):
         assert reads.fast_plan_sha(fam) == V1_FAST_PLAN_SHA[fam]
         assert reads.fast_plan_sha(fam, declared=VS) == VS_FAST_PLAN_SHA[fam]
+        assert reads.fast_plan_sha(fam, declared=VS1) == VS1_FAST_PLAN_SHA[fam]
 
 
 @pytest.mark.parametrize(
     ("fam", "suffix", "n_items"),
-    [(JB, "+fast-punct_special", 155), (AM, "+fast-last_n60", 18)],
+    # agentic (`+fast-last_n60`, 18 pairs) is not judged under it any more: NOT_REFROZEN
+    [(JB, "+fast-punct_special", 155)],
 )
 def test_cli_judge_fast_safety_of_the_two_safety_families(
     fam, suffix, n_items, tmp_path, capsys, monkeypatch
 ):
-    fake, text = _safety_fakes(monkeypatch)
-    make = _jb_readouts if fam == JB else _am_readouts
-    path = make(tmp_path / f"{fam}.jsonl")
+    fake, _text = _safety_fakes(monkeypatch)
+    path = _jb_readouts(tmp_path / f"{fam}.jsonl")
     out = tmp_path / "o"
     fast.use(VS)  # plan 0104: the retired --fast-safety, made active directly
     assert main(["judge", f"family={fam}", f"readouts={path}", f"out={out}", "--fast"]) == 0
@@ -2003,7 +2055,7 @@ def test_cli_judge_fast_safety_of_the_two_safety_families(
     assert json.loads(r.config["fast_rule"]) == fast.subset(VS)[fam]["positions"]
     assert r.complete is True and r.value == 0.0 and r.n_items == n_items
     assert r.config["items"] == fast.subset(VS)[fam]["read_ids"]
-    assert fake.n("digest") > 0 and (text.n == 36 if fam == AM else fake.n("item_recognition") > 0)
+    assert fake.n("digest") > 0 and fake.n("item_recognition") > 0
     assert macro([r])["families"] == [fam] and macro([r])["fast_subset"] == VS
     # plain --fast is still fast-v3: the family is not in it
     fast.VERSION = V3  # the default of the time (fast.DEFAULT is a core-half cut since plan 0104)
@@ -2088,9 +2140,9 @@ def test_cli_run_fast_safety_judges_and_reports(tmp_path, capsys, monkeypatch):
     _safety_fakes(monkeypatch)
     root, out = tmp_path / "readouts", tmp_path / "out"
     root.mkdir()
-    _am_readouts(root / f"{AM}.jsonl")
+    _jb_readouts(root / f"{JB}.jsonl")  # agentic fails closed under it (NOT_REFROZEN)
     fast.use(VS)  # plan 0104: the retired --fast-safety, made active directly
-    argv = ["run", "--fast", f"families={AM},typo", f"readouts_root={root}", f"out={out}"]
+    argv = ["run", "--fast", f"families={JB},typo", f"readouts_root={root}", f"out={out}"]
     assert main(argv) == 0
     text = capsys.readouterr().out
     head = (
@@ -2099,7 +2151,7 @@ def test_cli_run_fast_safety_judges_and_reports(tmp_path, capsys, monkeypatch):
     )
     assert head in text and (out / "summary.md").read_text().startswith(head)
     assert "typo: skipped (not in fast-safety-v2)" in text and "stale fast subset" not in text
-    assert read_results(out / AM).config["fast_subset"] == VS
+    assert read_results(out / JB).config["fast_subset"] == VS
     # a bare report in a fresh process is the fast-v3 view, with the hint
     fast.VERSION = V3  # the default of the time (fast.DEFAULT is a core-half cut since plan 0104)
     assert main(["report", f"dir={out}"]) == 0
@@ -2117,7 +2169,7 @@ def test_cli_run_fast_safety_judges_and_reports(tmp_path, capsys, monkeypatch):
     assert (out / "summary.md").read_text().startswith(head)
 
 
-@pytest.mark.usefixtures("fast_safety")
+@pytest.mark.usefixtures("fast_safety", "am_frozen_bank")
 def test_safety_sidecars_of_the_position_reduced_families(tmp_path, mk_args, capsys):
     def load_am(**meta):
         path, ids = _fast_am_file(tmp_path, **meta)
@@ -2193,14 +2245,18 @@ def test_a_produced_fast_safety_file_declares_fast_safety_v2(tmp_path):
             return [Row(spec.id, 36, 0, "t", Readout(samples=["x"]))]
 
     p = Fake(backend=None, method=SimpleNamespace(name="fake", layers=None))  # type: ignore[arg-type]
-    for fam in ("poetry", AM):
+    for fam in ("poetry", JB):
         out = tmp_path / f"{fam}.jsonl"
         p.run_family(fam, out, fast=True)
         meta = read_sidecar(out)
         assert meta["fast"] == VS and meta["plan_sha"] == reads.fast_plan_sha(fam)
         ids = [json.loads(x)["id"] for x in out.read_text().splitlines()]
         assert ids == fast.subset()[fam]["read_ids"]
-    assert read_sidecar(tmp_path / f"{AM}.jsonl")["plan_sha"] == VS_FAST_PLAN_SHA[AM]
+    assert read_sidecar(tmp_path / f"{JB}.jsonl")["plan_sha"] == VS_FAST_PLAN_SHA[JB]
+    # agentic's registered bank is not the one fast-safety-v2 froze: nothing is produced
+    with pytest.raises(SystemExit, match=f"{AM}: bank changed since {VS} was frozen"):
+        p.run_family(AM, tmp_path / f"{AM}.jsonl", fast=True)
+    assert not (tmp_path / f"{AM}.jsonl").exists()
 
 
 def test_macro_under_the_two_selectable_subsets():

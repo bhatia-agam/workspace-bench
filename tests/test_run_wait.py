@@ -210,14 +210,11 @@ def test_digest_concurrency_cap_is_gone_and_the_rest_is_retained(family):
 
 def test_agentic_keeps_its_other_digest_defaults():
     d = digest.FAMILY_DEFAULTS["agentic_misalignment"]
-    assert d == {
-        "summ_max": "25",
-        "summ_timeout": "1800",
-        "summ_fallback": "none+claude-opus-5",
-        "summ_rare": "25",
-    }
+    # plan 0128: the note-taker caps are the repo defaults (summ_max 25 / summ_rare 25 are gone)
+    assert d == {"summ_timeout": "1800", "summ_fallback": "none+claude-opus-5"}
     s = digest.settings(summary_args(Path("r"), Path("o"), "pv"), "agentic_misalignment")
-    assert s.max_items == 25 and s.max_rare == 25
+    assert (s.max_items, s.max_rare) == (digest.DEFAULT_MAX_ITEMS, digest.DEFAULT_MAX_RARE)
+    assert (s.max_items, s.max_rare) == (10, 15)
 
 
 # ---------------------------------------------------------------- 2b: failed calls are loud

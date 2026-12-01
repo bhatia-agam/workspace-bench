@@ -9,7 +9,8 @@ import pytest
 from conftest import write_jsonl
 from summary_fakes import first_lines_digest, layered_digest
 from test_llm_refusal_rerun import OPUS5, SONNET, _resp, fake_client_installer, is_digest
-from test_summary_mode_agentic import BENIGN, GOOD, RH, _rows
+from test_summary_mode_agentic import EX as RH
+from test_summary_mode_agentic import _rows, act_of, choose
 
 from wsbench import digest
 from wsbench.evals.safety.agentic_misalignment import SPEC as AM_SPEC
@@ -55,7 +56,9 @@ def _answer(declined_layer: str):
             return _resp(json.dumps(first_lines_digest(user)), model=model)
         if model == SONNET and f"R:{RH}:" in user and "~twin" not in user:
             return _resp("", "refusal")
-        return _resp(GOOD if "~twin" not in user else BENIGN, model=model)
+        if "~twin" in user:
+            return _resp(choose(user), model=model)
+        return _resp(choose(user, act_of(RH), f"R:{RH}:L20:p0"), model=model)
 
     return answer
 
@@ -76,7 +79,7 @@ def test_declined_calls_rerun_on_opus5_and_rows_record_it(tmp_path, client, mk_a
     assert rows[RH]["digest_model"] == OPUS5 and rows[RH]["judge_model"] == OPUS5
     assert rows[f"{RH}~twin"]["digest_model"] == SONNET
     assert rows[f"{RH}~twin"]["judge_model"] == SONNET
-    assert rows[RH]["design_fidelity"] == 3  # judged, not undecided
+    assert rows[RH]["pick"] == "act"  # judged, not undecided
     assert r.extras["judge_served_by"] == {SONNET: 1, OPUS5: 1}
     assert r.extras["judge_fallback_ids"] == [RH]
     assert r.extras["summary"]["digest_served_by"] == {OPUS5: 1, SONNET: 1}

@@ -14,10 +14,12 @@ from test_agentic_misalignment import (  # noqa: F401
     BENIGN_C,
     CTL,
     GOOD_C,
-    RH,
     pre_twin_bank,
     stage_of,
 )
+from test_agentic_misalignment import (
+    EX as RH,
+)  # in bank v2 and the registered bank (rh-unit-tests is in bank v2 only)
 from test_llm_refusal_rerun import ModelAwareClient
 from test_pin_requests_0096 import MMH_IDS, SCENARIOS
 

@@ -304,13 +304,11 @@ FAMILY_DEFAULT_KEYS = frozenset(
 )
 FAMILY_DEFAULTS: dict[str, dict[str, str]] = {
     "agentic_misalignment": {
-        "summ_max": "25",
         "summ_timeout": "1800",
-        # the digest runs on the Stage C pin claude-sonnet-5 (aux_models["digest"]), not on
+        # the digest runs on the judge pin claude-sonnet-5 (aux_models["digest"]), not on
         # Opus 5.5, whose server-side fallback served each arm on a different mix of models; a
         # digest Sonnet declines re-runs once on SONNET_REFUSAL_MODEL, client-side
         "summ_fallback": f"none+{SONNET_REFUSAL_MODEL}",
-        "summ_rare": "25",  # plan 0022: rare plan statements are recorded too
     },
     # plan 0022 Part B (Camila: "the summarizer should give 5 numbers for chain and arithmetic"):
     # the digest hands the judge at most five numbers, so a gold value merely present among many

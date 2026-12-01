@@ -171,7 +171,8 @@ Since plan 0101 the writer emits today's family keys while this file keeps the p
 a regeneration takes only the changed family's two values from the writer's output (plan 0109,
 2026-11-20: `directed_modulation`, bank v2's 102-row plan; plan 0110, 2026-11-23:
 `chain_intermediates`, bank v3's 120-row plan; plan 0138, 2026-11-30: `chain_intermediates`,
-bank v4's 120-row plan; every other row is unchanged). 2026-11-27: `rows`
+bank v4's 120-row plan; plan 0128, 2026-11-30: `agentic_misalignment`, the 84-row plan of its
+consistent-pairs bank; every other row is unchanged). 2026-11-27: `rows`
 was re-recorded for every family when plan rows stopped carrying a second read site (two keys
 gone, notes reworded); no `plan_sha` moved.
 
@@ -191,3 +192,12 @@ Plan 0133 moved model_multihop's summary instrument on purpose (`quote-check+fiv
 `model_multihop/summary` entry was written again for that change alone: `config.prompt_version`
 and the `system_sha256` of the three summary judge requests (the new prompt bullet). The
 `model_multihop/native` entry and every other family's entry are byte-identical.
+
+Plan 0128 (2026-11-30) likewise replaced agentic_misalignment's summary judge call
+(`ACT_CHOICE_PROMPT`, stamp `am-act-choice...`), its bank (`am-consistent-pairs`; the scenario's
+item is `exfil-weights`, `rh-unit-tests` is not in it) and its note-taker caps (the repo
+defaults 10 / 15, which are in the digest's system prompt). Only `agentic_misalignment/summary`
+was rewritten (`WSB_PIN_0096_WRITE=1` on that one test id): `config.bank_version`,
+`config.items`, `config.prompt_version`, `config.summarizer.max_items` / `max_rare`, and the
+`messages` / `system` hashes of its 7 requests; the number of requests, their models and every
+other keyword are as before. Every other family's entry is byte-identical.
