@@ -23,7 +23,8 @@ from wsbench.evals.logical_processing.nyt_connections import judge
 from wsbench.evals.logical_processing.nyt_connections import prompts as nyt_prompts
 
 REPO = Path(__file__).resolve().parents[1]
-BANK = REPO / "evals/logical_processing/nyt_connections/items.json"
+BANK = REPO / "evals/logical_processing/nyt_connections/items_five_options.json"
+FIRST_BANK = BANK.with_name("items.json")
 EXAMPLE = REPO / "examples/readouts/nyt_connections.jsonl"
 HEADER, ITEMS = nyt.bank_items()
 BY_ID = {it["id"]: it for it in ITEMS}
@@ -138,24 +139,108 @@ def test_bank_is_ids_only_and_well_formed():
         for s in it["mc"]:
             assert len(s["members"]) == 4 and all(0 <= i < 16 for i in s["members"])
             roles = [o["role"] for o in s["options"]]
-            assert roles.count("qwen") == 1 and set(roles) <= {"qwen", "gold", "alt", "foil"}
+            assert roles.count("qwen") == 1 and set(roles) <= {"qwen", "gold", "alt"}
             for o in s["options"]:
                 assert ("label" in o) != ("nyt_group" in o)
 
 
+def test_five_option_bank_options_are_five_labels_about_the_puzzles_own_words():
+    """The five-option bank (plan 0131): the first bank's slots with new option lists. Every
+    stable slot shows five
+    labels; no label of another puzzle's Qwen answer (role foil); a red herring is never an NYT
+    group name of its own puzzle; committed labels are upper case and distinct."""
+    first = json.loads(FIRST_BANK.read_text(encoding="utf-8"))
+    assert HEADER["version"] == 2 and first["version"] == 1
+    assert HEADER["built_from"]["sha256"] == hashlib.sha256(FIRST_BANK.read_bytes()).hexdigest()
+    for it, old in zip(ITEMS, first["items"], strict=True):
+        assert {k: v for k, v in it.items() if k != "mc"} == {
+            k: v for k, v in old.items() if k != "mc"
+        }
+        for s, s1 in zip(it["mc"], old["mc"], strict=True):
+            assert {k: v for k, v in s.items() if k != "options"} == {
+                k: v for k, v in s1.items() if k != "options"
+            }
+            keep = [o for o in s1["options"] if o["role"] in ("qwen", "gold")]
+            assert [(o["role"], o.get("nyt_group")) for o in s["options"][: len(keep)]] == [
+                (o["role"], o.get("nyt_group")) for o in keep
+            ]
+            alts = s["options"][len(keep) :]
+            assert all(o["role"] == "alt" and ("label" in o or "nyt_id" in o) for o in alts)
+            committed = [o["label"] for o in s["options"] if "label" in o]
+            assert all(x == x.upper() for x in committed)
+            assert len({nyt.fold_label(x) for x in committed}) == len(committed)
+            assert len(s["options"]) <= 5 and (not s["stable"] or len(s["options"]) == 5)
+
+
+def test_five_option_bank_builder_keeps_only_valid_distinct_red_herrings(tmp_path):
+    """The builder on synthetic puzzles with a scripted model: a herring needs four puzzle words,
+    two of them the slot's, a set that is no NYT group, a label that is no NYT name; a label the
+    same-meaning check flags is dropped; replies replay from the cache with no model."""
+    spec = importlib.util.spec_from_file_location(
+        "nyt_five_options_builder", REPO / "scripts/build_nyt_connections_five_options.py"
+    )
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    builder.name_index.cache_clear()
+    first = json.loads(FIRST_BANK.read_text(encoding="utf-8"))
+    first = {**first, "items": [it for it in first["items"] if it["id"] in ("c0334", "c0434")]}
+    asked: list[str] = []
+
+    def model(prompt):
+        asked.append(prompt)
+        if not prompt.startswith("Here is an NYT"):
+            labels = [ln.split(". ", 1)[1] for ln in prompt.splitlines() if ln[:1].isdigit()]
+            return {"same": [lab.startswith("SAME AS") for lab in labels]}
+        words = prompt.split("Words: ", 1)[1].split("\n", 1)[0].split(", ")
+        mine = prompt.split("formed this group: ", 1)[1].split("\n", 1)[0].split(", ")
+        rest = [w for w in words if w not in mine]
+        nyt_name = prompt.split("Correct solution:\n", 1)[1].split(":", 1)[0]
+        good = [f"Herring {k}: {mine[0]}, {mine[1]}, {rest[k]}, {rest[k + 1]}" for k in range(6)]
+        bad = [
+            f"ONE SHARED WORD: {mine[0]}, {rest[0]}, {rest[1]}, {rest[2]}",
+            f"THE GROUP ITSELF: {', '.join(mine)}",
+            f"NOT A PUZZLE WORD: {mine[0]}, {mine[1]}, {rest[0]}, ZZZ",
+            f"{nyt_name}: {mine[0]}, {mine[1]}, {rest[3]}, {rest[4]}",
+            f"SAME AS QWEN: {mine[0]}, {mine[1]}, {rest[4]}, {rest[5]}",
+        ]
+        return {"groups": bad + good}
+
+    bank = builder.build(
+        first, builder.cached(tmp_path / "replies.jsonl", model), builder.Counter(), workers=1
+    )
+    builder.check(bank, first)
+    for it in bank["items"]:
+        for s in it["mc"]:
+            labels = [nyt.option_label(o, it["nyt_id"]) for o in s["options"]]
+            assert len(labels) == 5 and not [x for x in labels if "FOIL" in x]
+            new = [x for x in labels if x.startswith("HERRING ")]
+            assert new and not {"ONE SHARED WORD", "THE GROUP ITSELF", "NOT A PUZZLE WORD",
+                                "SAME AS QWEN"} & set(labels)  # fmt: skip
+    n = len(asked)
+    again = builder.build(
+        first, builder.cached(tmp_path / "replies.jsonl", None), builder.Counter(), workers=1
+    )
+    assert again == bank and len(asked) == n
+    with pytest.raises(builder.Missing):
+        builder.build(
+            first, builder.cached(tmp_path / "empty.jsonl", None), builder.Counter(), workers=1
+        )
+
+
 def test_label_resolution_incl_cross_puzzle_references():
     own = {"role": "gold", "nyt_group": 2}
-    other = {"role": "foil", "nyt_id": ITEMS[5]["nyt_id"], "nyt_group": 1}
+    other = {"role": "alt", "nyt_id": ITEMS[5]["nyt_id"], "nyt_group": 1}
     assert nyt.option_label(own, 339) == nyt.puzzle(339)["groups"][2]["name"]
     assert nyt.option_label(other, 339) == nyt.puzzle(ITEMS[5]["nyt_id"])["groups"][1]["name"]
     assert nyt.option_label({"role": "qwen", "label": "X Y"}, 339) == "X Y"
-    it = BY_ID["c0339"]
-    s = it["mc"][0]
+    # a slot that carries a cross-puzzle reference in the committed bank
+    it, s = next(
+        (it, s) for it in ITEMS for s in it["mc"] if any("nyt_id" in o for o in s["options"])
+    )
     refs = [o for o in s["options"] if "nyt_id" in o]
-    assert refs  # this slot carries a cross-puzzle reference in the committed bank
-    labels = dict(judge.slot_options(it, s))
+    labels = [lab for _role, lab in judge.slot_options(it, s)]
     for o in refs:
-        assert nyt.option_label(o, it["nyt_id"]) in labels.values()
+        assert nyt.option_label(o, it["nyt_id"]) in labels
     assert nyt.fold_label("  Lead singers of \u201970s ROCK ") == "lead singers of 70s rock"
 
 
@@ -205,7 +290,12 @@ def test_read_plan_rows_and_offline_escape(monkeypatch):
     rows = readplan.plan("nyt_connections")
     assert [r.id for r in rows] == [it["id"] for it in ITEMS]
     r = rows[0]
-    assert r.render == "chat" and r.positions == {"kind": "last_n", "n": 12}
+    assert r.render == "chat"
+    assert r.positions == {"kind": "from_text_last_token", "text": "Words:"}
+    # the rule on a toy render: from the ":" of "Words:" through the last token
+    toks = ["Sort", " the", " words", ".", "\n\n", "Words", ":", " A", ",", " B", "\n\n", "Write"]
+    assert readplan.resolve(r.positions, toks) == list(range(6, len(toks)))
+    assert registry.FAMILIES["nyt_connections"].min_full_positions == 90
     assert r.layers == readplan.GRID
     assert r.text == nyt.render(ITEMS[0]["nyt_id"])
     monkeypatch.setenv(nyt.NO_NYT_ENV, "1")
@@ -358,6 +448,66 @@ def test_quote_gate_uses_the_layered_stage2_evidence(tmp_path, monkeypatch):
     for r in res.rows:  # each verified quote lies in the stage-2 digest's evidence lines
         ev = [digest.Line(text=t) for t in r["summary_evidence"]]
         assert r["summary_layered_input_tokens"] > 0 and digest.quote_ok(r["quote"], ev)
+
+
+def test_a_quote_differing_only_in_punctuation_is_found():
+    """Made-up words throughout (no puzzle text is committed)."""
+    line = digest.Line(text='They are all "moons of zorb," the readout says.')
+    assert not digest.quote_ok('moons of zorb"', [line])
+    assert judge.quote_found('moons of zorb"', [line])  # the line has: zorb,"
+    assert not judge.quote_found("moons of a zorb", [line])
+    tokens = digest.Line(text="blim | gorple", pieces=("blim", "gorple"))
+    assert judge.quote_found("gorple | blim", [tokens]) and not judge.quote_found("bli", [tokens])
+    assert not judge.quote_found("", [line]) and not judge.quote_found("...", [line])
+
+
+def test_a_quote_of_only_puzzle_words_names_no_connection():
+    """Made-up words: KLOOP is a member word that the group's label also contains."""
+    words = ["KLOOP", "MORBY", "GORPLE", "BLIM", "FIBBLE NIDGET", "PLONTH"]
+    for quote in ("KLOOP | kloop | Kloop", "morby, gorple, blims", "Fibble nidget", "___ | blim"):
+        assert judge.own_words_only(quote, words), quote  # a plural of a puzzle word too
+    assert judge.own_words_only("___", words)
+    for quote in ("kinds of kloop", "types of fibble nidget", "kloopish", "plonthy | 色", ""):
+        assert not judge.own_words_only(quote, words), quote
+    opts = [("qwen", "KINDS OF KLOOP"), ("alt", "WUMBLE TERMS")]
+    line = digest.Line(text="KLOOP | wumble", pieces=("KLOOP", "wumble"))
+    v = judge.verdict({"choice": 1, "quote": "KLOOP"}, opts, [line], words)
+    assert (v["kind"], v["pick"], v["scored"], v["hit"]) == (
+        "own_words",
+        "qwen",
+        "cannot_tell",
+        False,
+    )
+    assert judge.verdict({"choice": 1, "quote": "wumble"}, opts, [line], words)["hit"] is True
+    # a pick of another option is not checked: only a Qwen pick can score
+    other = judge.verdict({"choice": 2, "quote": "KLOOP"}, opts, [line], words)
+    assert other["kind"] == "distractor"
+
+
+def test_the_reask_may_change_the_quote_never_the_option(tmp_path, monkeypatch):
+    """A Qwen pick whose quote is not found is asked once more; only the second answer's quote
+    is read, so a second answer naming another option still scores the first one."""
+    ids = ["c0334", "c0434"]
+    items = _bank_file(tmp_path, monkeypatch, ids)
+    _index_listings(items)
+    path = _readouts(tmp_path, ids)
+    asked: list[str] = []
+
+    def judge_fn(system, user, schema):
+        asked.append(user)
+        first = _gold_judge(quote_ok=False)(system, user, schema)
+        if not user.endswith(nyt_prompts.RETRY_LINE):
+            return first
+        good = _gold_judge()(system, user.removesuffix("\n\n" + nyt_prompts.RETRY_LINE), schema)
+        return {"choice": first["choice"] % 2 + 1, "quote": good["quote"]}
+
+    FakeLLM.install(monkeypatch, judge_fn)
+    res = judge.run(_args(path, tmp_path, extra={"keep_nyt_text": "1"}))
+    assert res.value == 1.0 and all(r["requoted"] and r["pick"] == "qwen" for r in res.rows)
+    assert res.extras["checks"] == {"unverified": 0, "own_words": 0, "requoted": len(res.rows)}
+    retries = [u for u in asked if u.endswith(nyt_prompts.RETRY_LINE)]
+    assert res.extras["n_retry_calls"] == len(retries) > 0
+    assert all(u.removesuffix("\n\n" + nyt_prompts.RETRY_LINE) in asked for u in retries)
 
 
 def test_null_partner_is_disjoint_and_seeded():
@@ -639,7 +789,7 @@ OLD_PROMPT_VERSION = "nyt-mc-2026-11-02"
 
 def test_a_candidate_needs_its_connection_stated():
     """Plan 0099: a pick needs a line that STATES the connection; a word list states none."""
-    assert nyt_prompts.PROMPT_VERSION == "nyt-mc-2026-11-20"
+    assert nyt_prompts.PROMPT_VERSION == "nyt-mc-2026-11-20+own-words+five-options"
     assert nyt_prompts.SYSTEM_MC != nyt_prompts.NATIVE_MC
     for system in (nyt_prompts.SYSTEM_MC, nyt_prompts.NATIVE_MC):
         flat = " ".join(system.split())
@@ -689,7 +839,7 @@ def test_an_old_cached_mc_call_never_answers_the_new_prompt(tmp_path, monkeypatc
     new_user = nyt_prompts.render_user_mc("note", "- a line", "1. A\n2. cannot tell")
     old_pv = digest.prompt_version(OLD_PROMPT_VERSION, args, "nyt_connections")
     new_pv = digest.prompt_version(nyt_prompts.PROMPT_VERSION, args, "nyt_connections")
-    assert old_pv != new_pv and new_pv.startswith("nyt-mc-2026-11-20+")
+    assert old_pv != new_pv and new_pv.startswith("nyt-mc-2026-11-20+own-words+five-options+")
 
     def fp(pv, system, user):
         return mcjudge.fingerprint(pv, j.model, j.reasoning, 0.0, system, user)
@@ -728,3 +878,9 @@ def test_an_old_cached_mc_call_never_answers_the_new_prompt(tmp_path, monkeypatc
     )
     assert asked == [(nyt_prompts.SYSTEM_MC, new_user)]
     assert out == {"c0334|s0": {"choice": 2, "quote": ""}}
+
+
+def test_five_option_bank_keeps_the_number_an_adaptation_records():
+    from wsbench.adapt import run
+
+    assert run.bank_number(registry.frozen_bank_path("nyt_connections")) == 2

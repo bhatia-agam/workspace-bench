@@ -1986,7 +1986,7 @@ _add(
                 "nyt.py (fetch, puzzles)",
                 "ids-only bank: text only at plan time; WSB_NO_NYT -> no rows",
             ),
-            _qwen_min_full(12, "nyt_connections/__init__.py"),
+            _qwen_min_full(90, "nyt_connections/__init__.py"),
             _GRID,
         ),
         note="plan 0062: every slot, label and stability is Qwen3.6-27B's own; a new subject "

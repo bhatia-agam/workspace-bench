@@ -1103,11 +1103,12 @@ def _nyt_rows() -> list[ReadSpec]:
             "nyt_connections",
             it["id"],
             "chat",
-            {"kind": "last_n", "n": 12},
+            {"kind": "from_text_last_token", "text": "Words:"},
             GRID,
             text=nyt.render(int(it["nyt_id"])),
             note="an NYT Connections puzzle, members-only answer format (text rendered from the "
-            "pinned mirror at plan time; never republish it); the last 12 prompt tokens, before "
+            'pinned mirror at plan time; never republish it); from the ":" of "Words:" through '
+            "the end of the prompt (the 16 words, the format lines, the chat markers), before "
             "the model writes anything",
         )
         for it in items

@@ -503,7 +503,7 @@ def test_f_family_outside_the_fast_subset_is_skipped_at_once(offline, ticker, tm
     root.mkdir()
     argv = ["run", "--fast", "all=True", f"readouts_root={root}", f"out={out}", "wait=600"]
     assert main(argv) == 0
-    error = "not in fast-after-relational-multihop"
+    error = "not in fast-after-nyt-connections"
     assert f"notfast: skipped ({error})" in capsys.readouterr().out
     assert _manifest(out)["families"]["notfast"] == {"status": "skipped", "error": error}
     assert ticker.ticks == 0 and ran == [] and offline == []

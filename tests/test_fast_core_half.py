@@ -1,4 +1,4 @@
-"""Plan 0104's cut, today ``fast-after-relational-multihop`` (the default subset, ``LATEST``): a
+"""Plan 0104's cut, today ``fast-after-nyt-connections`` (the default subset, ``LATEST``): a
 seeded random half of every core family but the two safety ones, with the strict ATI subset whole
 (``scripts/fast_cut_core_half.py``). ``fast-v4`` was the first such cut; plan 0110 re-cut it as
 ``fast-v5`` with the same seed after chain_intermediates' bank moved to v3; plan 0114 re-cut
@@ -13,7 +13,8 @@ re-cut that as ``fast-after-role-bound``, same seed, after role_bound_associatio
 stated-acts bank; plan 0136 re-cut that as ``fast-after-wrong-intermediate``, same seed, after
 wrong_intermediate's text-blind list was gated again (its bank did not move); plan 0129 re-cut
 that as ``fast-after-relational-multihop``, same seed, after relational_multihop moved to its
-gated-pair bank. Plan 0142:
+gated-pair bank; plan 0131 re-cut that as ``fast-after-nyt-connections``, same seed, after
+nyt_connections moved to its five-option bank. Plan 0142:
 three of them were first registered as ``fast-v7`` / ``fast-v8`` / ``fast-v9``, names that still
 resolve (``fast.ALIASES``)."""
 
@@ -38,8 +39,15 @@ from wsbench.results import FamilyResult, macro, read_results, write_results
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/fast_cut_core_half.py"
 # the default subset; a later re-cut moves this block down as a frozen predecessor
-LATEST, SEED = "fast-after-relational-multihop", 20261121
-LATEST_SHA256 = "85054d0be27457e1f1ab3727beaf88c9a262ec6b701b570783a65b30d1ba793c"
+LATEST, SEED = "fast-after-nyt-connections", 20261121
+LATEST_SHA256 = "7a2f6269a704c44d8e1a827a8d0826bc5d266c92fca38ebc22b76b1a75bf3e35"
+# the family whose bank changed since fast-after-relational-multihop. Its slots, units and read
+# ids did not move (only the option lists and the read positions did), so an older cut has the
+# same reads for it (``fast.same_reads``) but its rows are stale (``fast.compatible``)
+RECUT_NYT = ("nyt_connections",)
+# plan 0129's re-cut, frozen: the same cut before nyt_connections' five-option bank
+AFTER_REL = "fast-after-relational-multihop"
+AFTER_REL_SHA256 = "85054d0be27457e1f1ab3727beaf88c9a262ec6b701b570783a65b30d1ba793c"
 # the family whose bank changed since fast-after-wrong-intermediate
 RECUT_REL = ("relational_multihop",)
 # plan 0136's re-cut, frozen: the same cut before relational_multihop's gated-pair bank
@@ -146,7 +154,9 @@ LATEST_FAST_PLAN_SHA = {
     "multi_concept_directed_modulation": (
         "88cfb1cdde90452dc0ec4b5c19399e439d048a5a48d4fb3f54f48c2c3096b46a"
     ),
-    "nyt_connections": "280e424644366487ff10adfc727babccd2c2ea7901b935b08acfbdbd95453843",
+    # the five-option bank, read from "Words:" on (plan 0131); on the first bank, read at the
+    # last 12 tokens, it was 280e4246...
+    "nyt_connections": "1da7f623955468cbfdfe14349697528e88711649588203e5af8b85171406e84d",
     "poetry": "a553bc9707f626f281c05e3ac9cc4139f112d008b47281d24f9382d39946b526",
     # the gated-pair bank (plan 0129); under fast-v4 .. fast-after-wrong-intermediate, on the
     # first bank, it was 97ddc2b1...
@@ -178,14 +188,14 @@ def test_the_latest_recut_is_the_default_and_the_only_selectable_subset():
     assert fast.DEFAULT == LATEST == fast.VERSION and fast.VARIANTS == {"": LATEST}
     assert (
         fast.KEY_ERA[LATEST] == "0101"
-        and fast.VERSIONS[LATEST].name == "fast_after_relational_multihop.json"
+        and fast.VERSIONS[LATEST].name == "fast_after_nyt_connections.json"
     )
     assert fast.families() == sorted(TABLE) == tiers.families("fast")
     assert set(TABLE) == set(tiers.CORE) - set(SAFETY) and len(TABLE) == 18
     for fam in SAFETY:  # the owner's ruling: out of the fast tier
         with pytest.raises(fast.NotInFast) as e:
             fast.entry(fam)
-        assert e.value.code == f"{fam}: not in fast-after-relational-multihop"
+        assert e.value.code == f"{fam}: not in fast-after-nyt-connections"
 
 
 def test_the_file_is_frozen_and_the_cut_is_reproducible(cut, doc, tmp_path):
@@ -344,9 +354,11 @@ def test_fast_v5_is_fast_v4_recut_for_chain_intermediates_alone():
             *RECUT_WRONG,
             *RECUT_REL,
         )
-        assert fast.compatible(V4, fam) == fast.same_reads(V4, fam) == valid, fam
+        current = valid and fam not in RECUT_NYT  # its rows are stale, its reads are not
+        assert fast.compatible(V4, fam) == current, fam
+        assert fast.same_reads(V4, fam) == valid, fam
         assert macro([_row(fam, V4)])["excluded"] == (
-            [] if valid else [{"family": fam, "reason": f"stale fast subset ({V4})"}]
+            [] if current else [{"family": fam, "reason": f"stale fast subset ({V4})"}]
         )
         if fam not in RECUT:
             assert old["cut"][fam] == doc["cut"][fam], fam
@@ -399,9 +411,11 @@ def test_fast_v6_is_fast_v5_with_the_two_hard_families_added(cut):
             *RECUT_BUGGY, *RECUT_CHAIN, *RECUT_ARITH, *RECUT_INTRO, *RECUT_ROLE, *RECUT_WRONG,
             *RECUT_REL,
         )  # fmt: skip
-        assert fast.compatible(V5, fam) == fast.same_reads(V5, fam) == valid, fam
+        current = valid and fam not in RECUT_NYT  # its rows are stale, its reads are not
+        assert fast.compatible(V5, fam) == current, fam
+        assert fast.same_reads(V5, fam) == valid, fam
         assert macro([_row(fam, V5)])["excluded"] == (
-            [] if valid else [{"family": fam, "reason": f"stale fast subset ({V5})"}]
+            [] if current else [{"family": fam, "reason": f"stale fast subset ({V5})"}]
         ), fam
         if valid:
             assert reads.fast_plan_sha(fam, declared=V5) == LATEST_FAST_PLAN_SHA[fam]
@@ -480,9 +494,11 @@ def test_fast_after_buggy_code_is_fast_v6_recut_for_buggy_code_alone(cut):
             *RECUT_WRONG,
             *RECUT_REL,
         )
-        assert fast.compatible(V6, fam) == fast.same_reads(V6, fam) == valid, fam
+        current = valid and fam not in RECUT_NYT  # its rows are stale, its reads are not
+        assert fast.compatible(V6, fam) == current, fam
+        assert fast.same_reads(V6, fam) == valid, fam
         assert macro([_row(fam, V6)])["excluded"] == (
-            [] if valid else [{"family": fam, "reason": f"stale fast subset ({V6})"}]
+            [] if current else [{"family": fam, "reason": f"stale fast subset ({V6})"}]
         )
         if valid:
             assert reads.fast_plan_sha(fam, declared=V6) == LATEST_FAST_PLAN_SHA[fam]
@@ -547,9 +563,11 @@ def test_fast_after_chain_intermediates_is_fast_after_buggy_code_recut_for_chain
             *RECUT_WRONG,
             *RECUT_REL,
         )  # the default
-        assert fast.compatible(AFTER_BUGGY, fam) == fast.same_reads(AFTER_BUGGY, fam) == valid, fam
+        current = valid and fam not in RECUT_NYT  # its rows are stale, its reads are not
+        assert fast.compatible(AFTER_BUGGY, fam) == current, fam
+        assert fast.same_reads(AFTER_BUGGY, fam) == valid, fam
         assert macro([_row(fam, AFTER_BUGGY)])["excluded"] == (
-            [] if valid else [{"family": fam, "reason": f"stale fast subset ({AFTER_BUGGY})"}]
+            [] if current else [{"family": fam, "reason": f"stale fast subset ({AFTER_BUGGY})"}]
         )
         assert old["cut"][fam] == doc["cut"][fam], fam  # the counts, chain's included
         if valid:
@@ -598,9 +616,11 @@ def test_the_arithmetic_recut_differs_from_its_predecessor_for_arithmetic_alone(
         ), fam
         # under the default
         valid = kept and fam not in (*RECUT_INTRO, *RECUT_ROLE, *RECUT_WRONG, *RECUT_REL)
-        assert fast.compatible(AFTER_CHAIN, fam) == fast.same_reads(AFTER_CHAIN, fam) == valid, fam
+        current = valid and fam not in RECUT_NYT  # its rows are stale, its reads are not
+        assert fast.compatible(AFTER_CHAIN, fam) == current, fam
+        assert fast.same_reads(AFTER_CHAIN, fam) == valid, fam
         assert macro([_row(fam, AFTER_CHAIN)])["excluded"] == (
-            [] if valid else [{"family": fam, "reason": f"stale fast subset ({AFTER_CHAIN})"}]
+            [] if current else [{"family": fam, "reason": f"stale fast subset ({AFTER_CHAIN})"}]
         )
         assert (old["cut"][fam] == doc["cut"][fam]) == kept, fam
         if valid:
@@ -653,9 +673,11 @@ def test_the_introspection_recut_differs_from_its_predecessor_for_introspection_
             == kept
         ), fam
         valid = kept and fam not in (*RECUT_ROLE, *RECUT_WRONG, *RECUT_REL)  # under the default
-        assert fast.compatible(AFTER_ARITH, fam) == fast.same_reads(AFTER_ARITH, fam) == valid, fam
+        current = valid and fam not in RECUT_NYT  # its rows are stale, its reads are not
+        assert fast.compatible(AFTER_ARITH, fam) == current, fam
+        assert fast.same_reads(AFTER_ARITH, fam) == valid, fam
         assert macro([_row(fam, AFTER_ARITH)])["excluded"] == (
-            [] if valid else [{"family": fam, "reason": f"stale fast subset ({AFTER_ARITH})"}]
+            [] if current else [{"family": fam, "reason": f"stale fast subset ({AFTER_ARITH})"}]
         )
         assert (old["cut"][fam] == doc["cut"][fam]) == kept, fam
         if valid:
@@ -706,9 +728,11 @@ def test_the_role_bound_recut_differs_from_its_predecessor_for_role_bound_alone(
             == kept
         ), fam
         valid = kept and fam not in (*RECUT_WRONG, *RECUT_REL)  # under the default
-        assert fast.compatible(AFTER_INTRO, fam) == fast.same_reads(AFTER_INTRO, fam) == valid, fam
+        current = valid and fam not in RECUT_NYT  # its rows are stale, its reads are not
+        assert fast.compatible(AFTER_INTRO, fam) == current, fam
+        assert fast.same_reads(AFTER_INTRO, fam) == valid, fam
         assert macro([_row(fam, AFTER_INTRO)])["excluded"] == (
-            [] if valid else [{"family": fam, "reason": f"stale fast subset ({AFTER_INTRO})"}]
+            [] if current else [{"family": fam, "reason": f"stale fast subset ({AFTER_INTRO})"}]
         )
         if kept:
             assert old["cut"][fam] == doc["cut"][fam], fam
@@ -764,9 +788,11 @@ def test_the_wrong_intermediate_recut_differs_from_its_predecessor_for_that_fami
             == kept
         ), fam
         valid = kept and fam not in RECUT_REL  # under the default
-        assert fast.compatible(AFTER_ROLE, fam) == fast.same_reads(AFTER_ROLE, fam) == valid, fam
+        current = valid and fam not in RECUT_NYT  # its rows are stale, its reads are not
+        assert fast.compatible(AFTER_ROLE, fam) == current, fam
+        assert fast.same_reads(AFTER_ROLE, fam) == valid, fam
         assert macro([_row(fam, AFTER_ROLE)])["excluded"] == (
-            [] if valid else [{"family": fam, "reason": f"stale fast subset ({AFTER_ROLE})"}]
+            [] if current else [{"family": fam, "reason": f"stale fast subset ({AFTER_ROLE})"}]
         )
         if kept:
             assert old["cut"][fam] == doc["cut"][fam], fam
@@ -790,13 +816,15 @@ def test_the_wrong_intermediate_recut_differs_from_its_predecessor_for_that_fami
         fast.VERSION = fast.DEFAULT
 
 
-def test_the_relational_multihop_recut_differs_from_its_predecessor_for_that_family_alone(doc):
+def test_the_relational_multihop_recut_differs_from_its_predecessor_for_that_family_alone():
     """Plan 0129: the re-cut after relational_multihop's gated-pair bank (same command, same
     seed). The frozen fast-after-wrong-intermediate file is untouched; every other family's
     entry and cut record is that file's byte for byte, so its result rows and FAST readouts stay
-    valid under the default. relational_multihop is re-drawn on the new bank: 50 of its 100
+    valid under fast-after-relational-multihop and, nyt_connections' rows apart (stale since),
+    under the default. relational_multihop is re-drawn on the new bank: 50 of its 100
     questions, no text-blind id (the two-reader list is empty, as the four-reader one was), one
     question in both draws; its earlier rows are stale."""
+    doc = json.loads(fast.VERSIONS[AFTER_REL].read_text(encoding="utf-8"))
     raw_wrong = fast.VERSIONS[AFTER_WRONG].read_bytes()
     assert (
         hashlib.sha256(raw_wrong).hexdigest() == AFTER_WRONG_SHA256
@@ -811,9 +839,16 @@ def test_the_relational_multihop_recut_differs_from_its_predecessor_for_that_fam
         kept = fam not in RECUT_REL
         same = json.dumps(old["families"][fam]) == json.dumps(doc["families"][fam])
         assert same == kept, fam
-        assert fast.compatible(AFTER_WRONG, fam) == fast.same_reads(AFTER_WRONG, fam) == kept, fam
+        assert (
+            fast.compatible(AFTER_WRONG, fam, AFTER_REL)
+            == fast.same_reads(AFTER_WRONG, fam, AFTER_REL)
+            == kept
+        ), fam
+        current = kept and fam not in RECUT_NYT  # its rows are stale, its reads are not
+        assert fast.compatible(AFTER_WRONG, fam) == current, fam
+        assert fast.same_reads(AFTER_WRONG, fam) == kept, fam
         assert macro([_row(fam, AFTER_WRONG)])["excluded"] == (
-            [] if kept else [{"family": fam, "reason": f"stale fast subset ({AFTER_WRONG})"}]
+            [] if current else [{"family": fam, "reason": f"stale fast subset ({AFTER_WRONG})"}]
         )
         assert old["cut"][fam] == doc["cut"][fam], fam  # the counts, this family's included
         if kept:
@@ -836,6 +871,48 @@ def test_the_relational_multihop_recut_differs_from_its_predecessor_for_that_fam
     try:
         with pytest.raises(
             SystemExit, match="bank changed since fast-after-wrong-intermediate was frozen"
+        ):
+            fast.entry(fam)  # ... but nothing new is planned or judged on it
+        assert fast.entry("poetry") == doc["families"]["poetry"]
+    finally:
+        fast.VERSION = fast.DEFAULT
+
+
+def test_the_nyt_connections_recut_differs_from_its_predecessor_for_that_family_alone(doc):
+    """Plan 0131: the re-cut after nyt_connections' five-option bank (same command, same seed).
+    The frozen fast-after-relational-multihop file is untouched; every other family's entry and
+    cut record is that file's byte for byte, so its result rows and FAST readouts stay valid
+    under the default. nyt_connections' entry differs in its bank hash alone: the same 45 slots
+    in 43 puzzles, so the two cuts have the same reads for it, but its earlier rows are stale
+    (other option lists) and an earlier FAST readouts file is refused by its ``plan_sha`` (read
+    at the last 12 tokens, not from the 16 words on)."""
+    raw_rel = fast.VERSIONS[AFTER_REL].read_bytes()
+    assert hashlib.sha256(raw_rel).hexdigest() == AFTER_REL_SHA256
+    assert fast.KEY_ERA[AFTER_REL] == "0101"
+    old = json.loads(raw_rel)
+    assert list(old["families"]) == list(doc["families"]) == sorted(TABLE)
+    assert {k: v for k, v in old.items() if k not in ("version", "families")} == {
+        k: v for k, v in doc.items() if k not in ("version", "families")
+    }
+    for fam in TABLE:
+        kept = fam not in RECUT_NYT
+        same = json.dumps(old["families"][fam]) == json.dumps(doc["families"][fam])
+        assert same == kept, fam
+        assert fast.compatible(AFTER_REL, fam) == kept, fam
+        assert fast.same_reads(AFTER_REL, fam), fam
+        assert macro([_row(fam, AFTER_REL)])["excluded"] == (
+            [] if kept else [{"family": fam, "reason": f"stale fast subset ({AFTER_REL})"}]
+        )
+        assert reads.fast_plan_sha(fam, declared=AFTER_REL) == LATEST_FAST_PLAN_SHA[fam]
+    fam = "nyt_connections"
+    a, b = old["families"][fam], doc["families"][fam]
+    assert {k for k in a if a[k] != b[k]} == {"bank_sha"}
+    assert a["bank_sha"] != b["bank_sha"] == fast.bank_sha(fam)
+    assert len(b["units"]["all"]) == 45 and len(b["read_ids"]) == 43
+    fast.use(AFTER_REL)  # an old directory of it is still reported (`report fast_version=`)
+    try:
+        with pytest.raises(
+            SystemExit, match="bank changed since fast-after-relational-multihop was frozen"
         ):
             fast.entry(fam)  # ... but nothing new is planned or judged on it
         assert fast.entry("poetry") == doc["families"]["poetry"]
@@ -1003,7 +1080,7 @@ def test_macro_and_report_under_the_new_default_and_for_old_directories(tmp_path
             {"family": "poetry", "reason": f"stale fast subset ({old})"}
         ]
     head = (
-        "scope: fast subset fast-after-relational-multihop "
+        "scope: fast subset fast-after-nyt-connections "
         "(18 families; not comparable with full-bench numbers)"
     )
     assert fast_header() == head + "; rows of other subsets are excluded"
@@ -1034,10 +1111,11 @@ def test_macro_and_report_under_the_new_default_and_for_old_directories(tmp_path
 
 
 def test_a_fast_v5_directory_under_the_default_names_the_families_it_lacks(tmp_path, capsys):
-    """Plan 0114: a fast-v5 directory reported under the default, its 9 rows that the
+    """Plan 0114: a fast-v5 directory reported under the default, its 8 rows that the
     default holds unchanged (buggy_code's, chain_intermediates', arithmetic_intermediates',
-    introspection's, role_bound_association's, wrong_intermediate's and relational_multihop's
-    are stale since plans 0125, 0138, 0139, 0137, 0126, 0136 and 0129: the re-cut tests). Every
+    introspection's, role_bound_association's, wrong_intermediate's, relational_multihop's and
+    nyt_connections' are stale since plans 0125, 0138, 0139, 0137, 0126, 0136, 0129 and 0131:
+    the re-cut tests). Every
     row still counts
     (``fast.compatible``) and no value moves; the header says which two families of the default
     the run has no row for, since no stale row points at it."""
@@ -1045,25 +1123,25 @@ def test_a_fast_v5_directory_under_the_default_names_the_families_it_lacks(tmp_p
         set(TABLE)
         - set(JOINED)
         - {*RECUT_BUGGY, *RECUT_CHAIN, *RECUT_ARITH, *RECUT_INTRO, *RECUT_ROLE, *RECUT_WRONG}
-        - {*RECUT_REL}
+        - {*RECUT_REL, *RECUT_NYT}
     )
     old = [_row(fam, V5, value=0.25 + i / 100) for i, fam in enumerate(kept)]
     line = (
-        "2 families of fast-after-relational-multihop not in this run: "
+        "2 families of fast-after-nyt-connections not in this run: "
         "association_hard, user_modeling_hard"
     )
     assert fast.not_in_run({r.family: V5 for r in old}) == sorted(JOINED)
     assert fast.not_in_run_note({r.family: V5 for r in old}) == line
     assert fast_header(old).splitlines() == [fast_header(), line]
-    m = macro(old)  # the rows and the macro are what they were: 9 rows, none excluded
-    assert m["families"] == [r.family for r in old] and m["excluded"] == [] and len(old) == 9
-    assert m["value"] == pytest.approx(sum(r.value for r in old) / 9)
+    m = macro(old)  # the rows and the macro are what they were: 8 rows, none excluded
+    assert m["families"] == [r.family for r in old] and m["excluded"] == [] and len(old) == 8
+    assert m["value"] == pytest.approx(sum(r.value for r in old) / 8)
     # nothing to say for a run of the default, for one that has the two rows (whatever the
     # other rows are stamped), or for rows of a version the default does not count
     assert fast.not_in_run(dict.fromkeys(kept, LATEST)) == []
     assert fast_header([_row(f) for f in kept]) == fast_header()
     both = [*old, *(_row(f) for f in JOINED)]
-    assert fast_header(both) == fast_header() and len(macro(both)["families"]) == 11
+    assert fast_header(both) == fast_header() and len(macro(both)["families"]) == 10
     assert fast.not_in_run({"poetry": "fast-v3"}) == [] == fast.not_in_run({"poetry": None})
     assert fast.not_in_run({}) == [] and fast.not_in_run_note({}) == ""
     # fast-v4 (chain_intermediates stale): the note and the fast_version= hint, both
@@ -1074,7 +1152,7 @@ def test_a_fast_v5_directory_under_the_default_names_the_families_it_lacks(tmp_p
     ]
     # one family joined: singular; and under the old version itself nothing is absent
     assert fast.not_in_run_note(dict.fromkeys([*kept, "association_hard"], V5)) == (
-        "1 family of fast-after-relational-multihop not in this run: user_modeling_hard"
+        "1 family of fast-after-nyt-connections not in this run: user_modeling_hard"
     )
     assert fast.not_in_run(dict.fromkeys(kept, V5), against=V5) == []
     # the report of the directory: the line in the text, the same macro in the json
@@ -1085,7 +1163,7 @@ def test_a_fast_v5_directory_under_the_default_names_the_families_it_lacks(tmp_p
     assert text.splitlines()[:2] == [fast_header(), line]
     assert main(["report", f"dir={tmp_path}", "json=True"]) == 0
     got = json.loads(capsys.readouterr().out)["macro"]
-    assert got["fast_subset"] == LATEST and len(got["families"]) == 9 and got["excluded"] == []
+    assert got["fast_subset"] == LATEST and len(got["families"]) == 8 and got["excluded"] == []
     assert got["value"] == pytest.approx(m["value"])
     assert main(["report", f"dir={tmp_path}", "fast_version=fast-v5"]) == 0  # as it was
     assert capsys.readouterr().out.splitlines()[0].startswith("scope: fast subset fast-v5 (16 ")
@@ -1114,7 +1192,7 @@ def test_plan_judge_run_report_smoke_on_the_default_fast_subset(tmp_path, capsys
     assert n == 1566
     capsys.readouterr()
     assert main(["plan", "--fast", "families=jailbreak_recognition", f"out={tmp_path / 'x'}"]) == 2
-    assert "jailbreak_recognition: not in fast-after-relational-multihop" in capsys.readouterr().err
+    assert "jailbreak_recognition: not in fast-after-nyt-connections" in capsys.readouterr().err
     # reads: a full poetry file (every plan id) is restricted to the 50 fast ids
     e = fast.entry("poetry")
     ids = [s.id for s in readplan.plan("poetry")]
@@ -1142,7 +1220,7 @@ def test_plan_judge_run_report_smoke_on_the_default_fast_subset(tmp_path, capsys
     out_of_fast = {
         f
         for f, v in run["families"].items()
-        if v.get("error") == "not in fast-after-relational-multihop"
+        if v.get("error") == "not in fast-after-nyt-connections"
     }
     assert set(run["families"]) - out_of_fast == set(TABLE) and set(SAFETY) <= out_of_fast
     assert {v["status"] for v in run["families"].values()} == {"skipped"}
@@ -1280,9 +1358,7 @@ def test_the_strict_ati_view_leaves_a_chain_row_out(tmp_path, capsys):
     capsys.readouterr()
     assert main(["report", f"dir={tmp_path}", "--fast", "anti_text_inversion=True"]) == 0
     text = capsys.readouterr().out
-    assert text.startswith(
-        "scope: strict ATI view of the fast run (fast-after-relational-multihop)"
-    )
+    assert text.startswith("scope: strict ATI view of the fast run (fast-after-nyt-connections)")
     assert "poetry" in text and "chain_intermediates" not in text
     m = macro([v for r in made.values() if (v := fast.ati_view(r)) is not None])
     assert m["families"] == ["poetry"] and m["value"] == pytest.approx(alone.value)
@@ -1345,9 +1421,7 @@ def test_the_strict_ati_macro_from_a_fast_run(tmp_path, capsys):
     capsys.readouterr()
     assert main(["report", f"dir={tmp_path}", "--fast", "anti_text_inversion=True"]) == 0
     text = capsys.readouterr().out
-    assert text.startswith(
-        "scope: strict ATI view of the fast run (fast-after-relational-multihop)"
-    )
+    assert text.startswith("scope: strict ATI view of the fast run (fast-after-nyt-connections)")
     assert (
         "arithmetic_intermediates" not in text and (tmp_path / "summary.md").read_text() == before
     )

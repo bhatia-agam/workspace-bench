@@ -174,7 +174,8 @@ a regeneration takes only the changed family's two values from the writer's outp
 the habit-free bank's 120-row plan; plan 0128, 2026-11-30: `agentic_misalignment`, the 84-row
 plan of its consistent-pairs bank; every other row is unchanged). 2026-11-27: `rows`
 was re-recorded for every family when plan rows stopped carrying a second read site (two keys
-gone, notes reworded); no `plan_sha` moved.
+gone, notes reworded); no `plan_sha` moved. Plan 0131, 2026-11-30: `nyt_connections`, the same
+335 rows read from "Words:" to the end of the prompt instead of at the last 12 tokens.
 
 ## Pinned-path request pin (plan 0096, 2026-11-18)
 

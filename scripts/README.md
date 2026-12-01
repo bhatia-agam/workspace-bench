@@ -75,6 +75,7 @@ that starts a remote job says "on Modal".
 | `moral_llm_harvest_modal.py` | Asks two hosted models the `moral_rationale` dilemmas for `moral_v7.py`, on Modal. |
 | `moral_rejudge_cases.py` | Re-judges the audited `moral_rationale` cases under a later judge prompt. |
 | `build_nyt_connections_bank.py` | Builds the ids-only `nyt_connections` bank from the pilot bank, which stays outside the repository. |
+| `build_nyt_connections_five_options.py` | Builds `items_five_options.json` of `nyt_connections` from the first bank: five options per slot, all about the puzzle's own words; asks a Claude model for red-herring labels. |
 | `nyt_connections_bar.py` | The pre-declared comparison of `nyt_connections` against its prompt-only floor. |
 | `build_hinted_cutoff_bank.py` | Builds a `hinted_cutoff` bank from the source project's frozen set. |
 | `hinted_cutoff_question_only.py` | The question-only control of `hinted_cutoff`: the judge model sees each question alone and says whether the model knows it. |

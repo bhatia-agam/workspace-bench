@@ -5,6 +5,21 @@ judge picks from option lists, and a strong model handed only those lists is not
 guesser (golds tend to be more specific and more answer-shaped than distractors drawn from
 other items). The floors here are what a real arm has to clear.
 
+> **nyt_connections, 2026-11-30 (plan 0131).** The family moved to the five-option bank (five options per
+> slot, all about the puzzle's own words), is read from "Words:" to the end of the prompt, and
+> its judge gained the own-words check (`nyt-mc-2026-11-20+own-words+five-options`). Its floors
+> were re-measured on the 89 headline slots and re-frozen (old -> new): prompt-only summary
+> 0.517 -> **0.573** [0.472, 0.674] (`po-opus-v1`, 335 fresh Opus asks, 0 refused, 335 of 335
+> digests; only the `nyt_connections` entry was merged into `prompt_only_summary.json`, its
+> `_source` untouched); logit lens L63 0.236 -> **0.326** [0.225, 0.427] (a new read of all 335
+> puzzles at the new positions; `freeze kind=logit_lens partial=True`); lucky guessing, 5 draws
+> (analytic uniform 0.298 -> 0.200): blind 0.342 -> **0.348**, described 0.396 -> **0.481**,
+> question (the guesser sees the 16 words) 0.573 -> **0.656**. The described and question
+> guessers rose: with the other-puzzle label gone, Qwen's label is the one true category among
+> red herrings, and a guesser that knows the task can often tell which that is. Not
+> re-measured: the adapted sets' entries. The GLM-5.3 ATI opt-in entry, gated under the
+> previous stamp, is kept and marked stale.
+
 > **role_bound_association, 2026-11-30 (plan 0126).** The family's judge moved to `oa-one-ask`
 > (one ask, the quote check as the only code check, no pinned lines, a shorter prompt with the
 > most-stated rule) and its bank to the stated-acts bank (three pairs replaced). Its floors were re-measured on
@@ -1550,7 +1565,7 @@ uv run wsbench run all=True readouts_root=<dir> layers=63 anti_text_inversion=Tr
 uv run wsbench freeze kind=logit_lens src=<judged> ati_src=<ati> readouts=<dir> source=<run_config.json>
 ```
 
-Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.134** (31 families; 0.133 before wrong_intermediate's entry of 2026-11-30, plan 0136, which moved 0.000 -> 0.050; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
+Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.137** (31 families; 0.134 before nyt_connections' five-option bank entry of 2026-11-30, plan 0131, 0.236 -> 0.326; 0.133 before wrong_intermediate's entry of 2026-11-30, plan 0136, which moved 0.000 -> 0.050; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
 full set (31 families) and **0.046** on the strict ATI subset (0.043 before plan 0136, whose wrong_intermediate entry is on a two-reader list, 0.000 of 42 -> 0.023 of 43; 0.050 before plan 0137, whose introspection entry is on a two-reader list; 0.046 before plan 0134; 7 of the 8 families of the frozen
 `ati-subset-v2` macro, plan 0085: model_multihop has no entry). An entry carries `ati` only for
 those 7 families; the other gated families have too few surviving ids for a number (basic_readout_st
@@ -1594,7 +1609,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | multilingual | 0.000 | 100 | — | `mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-v1+bank-v5` |
 | multilingual_multihop | 0.000 | 89 | — | `mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5` |
 | multilingual_typo | 0.000 | 88 | — | `mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4` |
-| nyt_connections | 0.236 | 89 | — | `nyt-mc-2026-11-20` |
+| nyt_connections | 0.326 | 89 | — | `nyt-mc-2026-11-20+own-words+five-options` (the five-option bank, all 335 puzzles read from "Words:" on and judged 2026-11-30, plan 0131, `freeze partial=True`; 0.236 on the first bank at the last 12 tokens) |
 | poetry | 0.000 | 100 | 0.000 (16) | `poetry-free-2026-11-01+noveto-a1` |
 | relational_multihop | 0.000 | 100 | — | `rel-quote-check+gated-pairs` (the gated-pair bank, all 100 questions read and judged under the one-ask judge, plan 0129, `freeze partial=True`; 0.000 on the first bank under the earlier judge) |
 | role_bound_association | 0.000 | 92 | — | `oa-v3.1+bank-v2+maj3v` |
@@ -1902,7 +1917,7 @@ in `adapted/glm-5.3/` and are read under `WSB_BANK_ROOT=adapted/glm-5.3`:
 | poetry | 19 | 19 | exception |
 | wrong_intermediate | 19 | 17 | exception |
 | model_multihop | 12 | 8 | exception |
-| nyt_connections | 21 | 17 | off by default (`ati_opt_in=nyt_connections`) |
+| nyt_connections | 21 | 17 | off by default (`ati_opt_in=nyt_connections`); kept and marked stale since plan 0131, not reported until gated again |
 | jailbreak_recognition | 11 | 7 | shown, n < 20 |
 | knowledge_cutoff | 10 | 8 | shown, n < 20 |
 | basic_readout_st | 3 | 3 | shown, n < 20 |
@@ -1919,7 +1934,10 @@ The other ten gated families keep no item. hinted_cutoff has no entry and is nev
   told apart. A run that mixes the two gates is refused.
 - **nyt_connections** stays `NOT_GATED`. It is gated per stable slot (`cNNNN|sK`, the unit its
   judge scores) and is off by default (`text_inversion.OPT_IN_ENTRIES`). `ati_opt_in=nyt_connections`
-  serves the entry. It is then averaged on A (21) and shown but not averaged on B (17). Its answer
+  serves the entry. It is then averaged on A (21) and shown but not averaged on B (17). **Since
+  plan 0131 the entry is kept and marked stale in both files:** it was gated under the family's
+  previous instrument and read positions, and the per-model gate's readers were reached through
+  OpenRouter, so it cannot be gated again now. Its answer
   form `nyt_groups` is recorded in the file's `_source.family_templates` and here:
 
 ```
