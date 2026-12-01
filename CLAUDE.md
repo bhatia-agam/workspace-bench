@@ -1218,7 +1218,16 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   fast-v6 (`V6_SHA256`, `V6_FAST_PLAN_SHA`, `JOINED`), `tests/test_rename_0101.py` the frozen
   fast-v5 file. Wherever this bullet says fast-v5 is the default, or counts 16 families, read
   fast-v6 and 18.
-  A fast-v5 run directory has 16 rows that all count under fast-v6 and no stale row, so
+  **Plan 0125 (2026-11-27): `fast.DEFAULT = "fast-v7"`, the third re-cut** (same command and
+  seed, after buggy_code moved to bank v3, `items_v3.json`, 59 pairs): `fast_v7.json` differs
+  from `fast_v6.json` in `version` and in buggy_code's entry and cut record alone (30 of 59
+  pairs and 60 read ids; bank v2: 32 of 64 and 64; 18 pairs in both), so fast is 18 families,
+  1,329 units, 1,565 read items, every fast-v6 row and FAST file of the other 17 stays valid,
+  and a buggy_code row of fast-v6 or earlier is `stale fast subset (<v>)`; under
+  `fast_version=fast-v6` `fast.entry` fails closed for it. `tests/test_fast_core_half.py` pins
+  fast-v7 (`V7_SHA256`, `V7_FAST_PLAN_SHA`, `RECUT_V7`), `tests/test_rename_0101.py` the frozen
+  fast-v6 file. Wherever this bullet says fast-v6 is the default, read fast-v7.
+  A fast-v5 run directory has 16 rows of which all but buggy_code's count under fast-v7, so
   `fast.not_in_run` / `not_in_run_note` name the default's families such a run cannot hold:
   `cli.fast_header` prints the line under the scope line (only while the active subset is the
   default) and the viewer's `stamp_note` appends it; a note only, no row or score changes.
