@@ -1,7 +1,7 @@
 # Plan 0134: knowledge_cutoff, one code check on the judge's pick
 
 Agam, 2026-11-30. Result stamp `cutoff-judge-2026-10-31+kcgate-v3` ->
-`cutoff-judge-2026-10-31+quote-v1+most-stated-v1`. Bank, read plan and the native prompt (the
+`cutoff-judge-2026-10-31+quote-check+most-stated`. Bank, read plan and the native prompt (the
 anti-text-inversion gate's instrument, `cutoff-judge-2026-10-31`) are unchanged.
 
 ## Why

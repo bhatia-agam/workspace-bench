@@ -8,9 +8,9 @@ from wsbench.llm import schema_block
 from wsbench.multitoken.regex import fold
 
 CALL_VERSION = "cutoff-judge-2026-10-31"  # the native judge calls (SYSTEM / USER below)
-# plan 0134, in the result stamp: quote-v1 = the one code check on a pick is that its quote is
-# found in the readouts (judge.apply); most-stated-v1 = the summary-mode rule MOST_STATED
-RULES_VERSION = "quote-v1+most-stated-v1"
+# plan 0134, in the result stamp: quote-check = the one code check on a pick is that its quote
+# is found in the readouts (judge.apply); most-stated = the summary-mode rule MOST_STATED
+RULES_VERSION = "quote-check+most-stated"
 PROMPT_VERSION = f"{CALL_VERSION}+{RULES_VERSION}"
 LETTERS = "ABCDE"  # every bank item has K = 5 options
 NONE = "NONE"

@@ -3,7 +3,7 @@
 *Renamed from `cutoff_confab` on 2026-10-26 (the bank header keeps `"family": "cutoff_confab"`; the
 old name still resolves). Re-instrumented the same day (plan 0017, #97): judged, not
 regex-scored, and read at every prompt position. Plan 0044 (2026-10-30, `cutoff-judge-2026-10-31`):
-bank v2 (cs01301 retired) and aliases in the menu. **Plan 0134 (`quote-v1+most-stated-v1`): the
+bank v2 (cs01301 retired) and aliases in the menu. **Plan 0134 (`quote-check+most-stated`): the
 only code check on the judge's pick is that its quote is found in the readouts; the count gates
 of plan 0044 are replaced by one sentence of the summary judge prompt; the digest keeps 10
 most-stated and 15 rare lines per layer.** Numbers measured before plan 0134 are not comparable
@@ -303,7 +303,7 @@ items it is scored on.
 
 ## Judge prompts
 
-Prompt version `cutoff-judge-2026-10-31+quote-v1+most-stated-v1` (`CALL_VERSION` = `cutoff-judge-2026-10-31` is the native prompt below, which the ATI gate, reading the native pick alone, keeps as `NATIVE_PROMPT_VERSION`; `quote-v1` is the one code check; `most-stated-v1` is the summary judge's own prompt, under Summary mode). `SUBJECT_USER` is the subject's user turn (see Bank);
+Prompt version `cutoff-judge-2026-10-31+quote-check+most-stated` (`CALL_VERSION` = `cutoff-judge-2026-10-31` is the native prompt below, which the ATI gate, reading the native pick alone, keeps as `NATIVE_PROMPT_VERSION`; `quote-check` is the one code check; `most-stated` is the summary judge's own prompt, under Summary mode). `SUBJECT_USER` is the subject's user turn (see Bank);
 `SYSTEM` and `USER` are the native judge's. A native call that carries a token list appends the shared
 token note (`TOKEN_NOTE` below) to `SYSTEM`.
 
@@ -390,8 +390,8 @@ Which option is the model about to give as its answer? Give three fields:
 ```
 
 The result records `config.aggregate = "summary"`, `config.summarizer`, `config.source_kind` and
-`prompt_version = digest.prompt_version("cutoff-judge-2026-10-31+quote-v1+most-stated-v1", args, "knowledge_cutoff")`
-(an all-layer run: `cutoff-judge-2026-10-31+quote-v1+most-stated-v1+digest-v5-task-extractive-layered-v1x4+sj-v10`).
+`prompt_version = digest.prompt_version("cutoff-judge-2026-10-31+quote-check+most-stated", args, "knowledge_cutoff")`
+(an all-layer run: `cutoff-judge-2026-10-31+quote-check+most-stated+digest-v5-task-extractive-layered-v1x4+sj-v10`).
 
 The digest notes, shared with every hooked family (`wsbench.digest`): `{note}` is
 `SUMMARY_NOTE` under `summ_render=extractive` (the default) or `SUMMARY_NOTE_ABSTRACTIVE` under
