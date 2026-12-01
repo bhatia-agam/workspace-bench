@@ -263,6 +263,21 @@ held 124). The logit-lens entry's `ati` part is the same L63 readouts judged wit
 `anti_text_inversion=True`: **0.112** [0.056, 0.168] (14 of 125; 400 judge calls, the digests
 replayed).
 
+**association and association_hard under plan 0123's judge (2026-11-30): floors re-measured.**
+The judge of both families changed (one ask, one quote check, the readout must name the
+thing; stamps `assoc-named+quote-check+bank-v5` and `assoc-hard-named+quote-check+bank-v3`),
+so their floors were measured again with the same commands and frozen in place of the earlier
+entries, which the tables below still show as of their dates. Prompt-only (`po-opus-v1`, one
+fresh draw of readouts, 0 refused): association 0.978 [0.945, 1.000] (89 of 91; 0.923 before),
+association_hard 0.970 [0.929, 1.000] (96 of 99; 0.970 before). The same fresh readouts under
+the earlier judge gave 0.945 and 0.939, so the floor does not fall under the stricter naming
+rule. Logit lens L63 (all items read again on one Modal GPU, `freeze kind=logit_lens
+partial=True`): association 0.637 (58 of 91; 0.626 before), association_hard 0.061 (6 of 99;
+0.040 before). Lucky guessers (5 draws; they never see the judge, so they move by draw only):
+association blind 0.167, described 0.433, topic 0.602, uniform 0.108; association_hard blind
+0.010, described 0.083, topic 0.414 (not a floor), uniform 0.147. association's
+anti-text-inversion entry is NOT re-gated: it still carries the earlier stamp.
+
 **association_hard, bank v3 (2026-11-23, plan 0116): every floor re-measured.** Bank v3 is bank
 v2 minus four known-issue items plus 47 new items (99 items, `assoc-hard-v1+gate-h2+bank-v3`).
 Lucky guessers (5 draws, the bank's frozen option order): blind 0.010, described **0.091** (the
@@ -1582,7 +1597,7 @@ uv run wsbench run all=True readouts_root=<dir> layers=63 anti_text_inversion=Tr
 uv run wsbench freeze kind=logit_lens src=<judged> ati_src=<ati> readouts=<dir> source=<run_config.json>
 ```
 
-Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.137** (31 families; 0.134 before nyt_connections' five-option bank entry of 2026-11-30, plan 0131, 0.236 -> 0.326; 0.133 before wrong_intermediate's entry of 2026-11-30, plan 0136, which moved 0.000 -> 0.050; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
+Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.143** (31 families; 0.142 before the entries of association and association_hard of 2026-11-30, plan 0123, 0.626 -> 0.637 and 0.040 -> 0.061; 0.137 before jailbreak_recognition's entry on its gated bank, 0.093 -> 0.233; 0.134 before nyt_connections' five-option bank entry of 2026-11-30, plan 0131, 0.236 -> 0.326; 0.133 before wrong_intermediate's entry of 2026-11-30, plan 0136, which moved 0.000 -> 0.050; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
 full set (31 families) and **0.046** on the strict ATI subset (0.043 before plan 0136, whose wrong_intermediate entry is on a two-reader list, 0.000 of 42 -> 0.023 of 43; 0.050 before plan 0137, whose introspection entry is on a two-reader list; 0.046 before plan 0134; 7 of the 8 families of the frozen
 `ati-subset-v2` macro, plan 0085: model_multihop has no entry). An entry carries `ati` only for
 those 7 families; the other gated families have too few surviving ids for a number (basic_readout_st
@@ -1605,8 +1620,8 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 |---|---|---|---|---|
 | agentic_misalignment | 0.410 (pair_rate; 39 of 40 pairs decided) | 40 | — | `am-act-choice+act-pairs+sonnet-digest+opus5-fb+consistent-pairs` |
 | arithmetic_intermediates | 0.000 | 480 | — | `arith-results-2026-11-28+no-habit+gated-bank` (the gated bank, all 480 questions read and judged 2026-11-27, plan 0139, `freeze partial=True`; 0.004 on bank v2 under the earlier judge) |
-| association | 0.626 | 91 | — | `assoc-mc-2026-11-01-v3+gate-a2+bank-v5` |
-| association_hard | 0.040 | 99 | — | `assoc-hard-v1+gate-h2+bank-v3+maj3v` (bank v3, 2026-11-23, plan 0116; 0.036 on bank v2's 56 items, plan 0115; `freeze partial=True`) |
+| association | 0.637 | 91 | — | `assoc-named+quote-check+bank-v5` (2026-11-30, plan 0123; 0.626 under the earlier judge; `freeze partial=True`) |
+| association_hard | 0.061 | 99 | — | `assoc-hard-named+quote-check+bank-v3` (2026-11-30, plan 0123; 0.040 under the earlier judge, plan 0116; `freeze partial=True`) |
 | basic_readout_st | 0.650 | 100 | — | `br-mc-2026-11-01-v5b+brsum-v2+qline-v2+bank-v8` |
 | basic_readout | 0.067 | 90 | — | `mc-brmt-2026-10-31r+norival-v1+qline-v2+bank-v7` |
 | buggy_code | 0.000 | 59 | — | `buggy-realbug-2026-11-27+paired-bank` (the paired bank, all 118 programs read at every token and judged 2026-11-27, plan 0125, `freeze partial=True`; 0.000 on bank v2's last-token read too) |

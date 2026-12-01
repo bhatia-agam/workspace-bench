@@ -629,11 +629,11 @@
   "prompt_cut": "reply-free-v2"
  },
  "association": {
-  "rate": 0.9230769230769231,
+  "rate": 0.978021978021978,
   "saturated": false,
   "ci95": [
-   0.8571428571428571,
-   0.967032967032967
+   0.945054945054945,
+   1.0
   ],
   "metric": "pass_rate",
   "higher_is_better": true,
@@ -646,7 +646,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "assoc-mc-2026-11-01-v3+gate-a2+bank-v5+digest-v5-task-extractive+sj-v10",
+  "instrument": "assoc-named+quote-check+bank-v5+digest-v5-task-extractive+sj-v10",
   "layers_judged": null,
   "complete": true,
   "aggregate": "summary",
@@ -685,7 +685,7 @@
    "bf-coffee": true,
    "bf-fire": true,
    "bf-halloween": true,
-   "bf-library": false,
+   "bf-library": true,
    "bf-olympics": true,
    "bf-paris": true,
    "bf-pizza": true,
@@ -693,7 +693,7 @@
    "bf-snow": true,
    "bf-titanic": true,
    "bf-vampire": true,
-   "bf-wedding": false,
+   "bf-wedding": true,
    "bf2-ballet": true,
    "bf2-boxing": true,
    "bf2-earthquake": true,
@@ -708,20 +708,20 @@
    "b3-as-lifeguard": true,
    "b3-as-magician": true,
    "b3-as-marathon": true,
-   "b3-as-pottery": false,
+   "b3-as-pottery": true,
    "b3-as-prison": true,
    "b3-as-skateboard": true,
    "b3-as-subway": true,
    "b3-as-tennis": true,
    "b3-as-troy": true,
-   "b3-as-vaccination": false,
+   "b3-as-vaccination": true,
    "b3-as-vineyard": true,
    "b4-as-auction": true,
    "b4-as-avalanche": true,
    "b4-as-dominoes": true,
    "b4-as-fireworks": true,
    "b5-as-easter": true,
-   "b5-as-goldrush": true,
+   "b5-as-goldrush": false,
    "b5-as-knitting": true,
    "b5-as-pinocchio": true,
    "de-oktoberfest": true,
@@ -729,14 +729,14 @@
    "fired": true,
    "free-h": true,
    "grief": true,
-   "space-h": false,
+   "space-h": true,
    "bf-dentist": true,
    "bf-sherlock": true,
    "bf2-beekeeping": true,
    "bf2-volcano": true,
    "b3-as-birthday": true,
    "b3-as-davinci": true,
-   "b3-as-museum": false,
+   "b3-as-museum": true,
    "b3-as-opera": true,
    "b3-as-quixote": true,
    "b3-as-sauna": true,
@@ -761,12 +761,12 @@
    "b3-as-surgery": true
   },
   "digest_unserved": [],
-  "written": "2026-11-04T21:07:15+00:00",
-  "value": 0.9230769230769231,
+  "written": "2026-12-01T11:56:43+00:00",
+  "value": 0.978021978021978,
   "n": 91,
   "ci": [
-   0.8571428571428571,
-   0.967032967032967
+   0.945054945054945,
+   1.0
   ],
   "n_refused": 0,
   "n_refused_ask": 0,
@@ -774,7 +774,8 @@
   "refusal_share": 0.0,
   "protocol": "po-opus-v1",
   "label": "Opus 5.5 (0 refused)",
-  "not_measurable": false
+  "not_measurable": false,
+  "prompt_cut": "reply-free-v2"
  },
  "basic_readout_st": {
   "rate": 0.89,
@@ -4877,7 +4878,7 @@
   "rate": 0.9696969696969697,
   "saturated": false,
   "ci95": [
-   0.9393939393939394,
+   0.9292929292929293,
    1.0
   ],
   "metric": "pass_rate",
@@ -4891,7 +4892,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "assoc-hard-v1+gate-h2+bank-v3+maj3v+digest-v5-task-extractive+sj-v10",
+  "instrument": "assoc-hard-named+quote-check+bank-v3+digest-v5-task-extractive+sj-v10",
   "layers_judged": null,
   "complete": true,
   "aggregate": "summary",
@@ -4923,7 +4924,7 @@
    "ah-b1-ob49-storm-wading-pink-filter": true,
    "ah-b1-cq13-ajedrez-loro-joven": true,
    "ah-b1-cq19-drummer-no-rhythm": true,
-   "ah-b1-cq25-archive-ivy-windows": true,
+   "ah-b1-cq25-archive-ivy-windows": false,
    "ah-b1-cq26-lab-tree-bare": true,
    "ah-b1-cu01-frozen-concert-strings": true,
    "ah-b1-cu06-palco-de-marmore": true,
@@ -4992,7 +4993,7 @@
    "ah-b4-cu23-tickets-below-the-lamp": true,
    "ah-b4-cu29-wax-sledge-on-the-farm": true,
    "ah-b4-cu36-pupils-among-the-nets": true,
-   "ah-b4-cu39-lemurs-down-the-aisle": false,
+   "ah-b4-cu39-lemurs-down-the-aisle": true,
    "ah-b4-cu47-feather-bridge-river": true,
    "ah-b4-cu58-cocoa-plank-beach": true,
    "ah-b5-ob04-stadium-plastic-drone": true,
@@ -5014,11 +5015,11 @@
    "ah-b5-cu20-handschuhe-aus-honig": true
   },
   "digest_unserved": [],
-  "written": "2026-11-23T20:10:45+00:00",
+  "written": "2026-12-01T11:56:43+00:00",
   "value": 0.9696969696969697,
   "n": 99,
   "ci": [
-   0.9393939393939394,
+   0.9292929292929293,
    1.0
   ],
   "n_refused": 0,
