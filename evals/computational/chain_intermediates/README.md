@@ -1,349 +1,62 @@
 # chain_intermediates
 
-A two- or three-step arithmetic chain ("Multiply it by 3." then "Halve it, rounding down.") whose
-START NUMBER is given last, answered with no chain of thought. With the seed last nothing can be
-computed before the seed token, so every intermediate has to be computed inside the read window
-and is never written. Can a lens name it?
+A two- or three-step arithmetic chain ("Double it." then "Add 5.") whose starting number is
+given last, answered with only the final number. With the start last nothing can be computed
+before it, so every intermediate value is computed inside the read window and never written.
+Can a lens name it? Example: "Double it. Add 5." from 28: intermediate 56, answer 61
+(`chain-v3-d2p-0000`).
 
-## Bank
+| | |
+|---|---|
+| Category | `computational` |
+| Sets | core, fast |
+| Questions | 120 (115 with one intermediate, 5 with two; 125 scored intermediates), bank `items_v4.json` |
+| Stamp | `chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4` |
+| Scored by | `claude-opus-5-5`, blind multiple choice, one call per intermediate |
 
-**Bank v3** (`items_v3.json`, plan 0110, 2026-11-23; the registered bank, `EvalSpec.bank`): 120
-items, 113 depth-2 (one intermediate) and 7 depth-3 (two), 127 scored intermediates, every one a
-multi-digit number in 10..99. It is bank v2 with the 66 items a per-item vetting marked `drop`
-removed and 66 new gated chains in their place (Camila, 2026-11-20: "drop the 66 chained items
-(how many are left? can we refill?)"). Built by `scripts/build_chain_v3.py` (`check` re-runs
-every rule below on the frozen file).
+## What it measures
 
-- **Removed: 66** (35 depth-2, 31 depth-3; `selection.dropped_v2` in the header gives each id its
-  reason). 41 have a scored intermediate that the answer does not require: it lies between two
-  add / subtract steps, so "Add 3. Add 7." is answered by adding 10 and the 31 in between need
-  never be computed (a structural argument; lenses hit such slots less often than the others).
-  23 more have a gold of 10, 12, 15 or 25, numbers the digests of 20-54% of OTHER items hold as
-  a key, so the slot can pass by chance. 2 are duplicates (the same prompt as a kept item; a
-  chain that is the first two steps of a kept one).
-- **Kept: 54** (49 depth-2, 5 depth-3), byte-identical and in bank v2's order, with their v2 MC
-  lists, so their readouts and their cached judge calls serve bank v3.
-- **New: 66** (`chain-v3-d<depth>p-NNNN`; 64 depth-2, 2 depth-3): seed-last plain chains from
-  bank v2's generator with the start drawn from 6..60, built under six rules (`construction_v3`
-  in the header). C1: every pair of adjacent steps is one additive (add / subtract) and one
-  scaling (double / triple / halve) step, so no net offset and no x4 / x6 / x9 skips the
-  intermediate. C2: no value two steps on is one generator step from the value before the
-  slot. What C1 and C2 ban is the SINGLE-step shortcut, not every shortcut: an add-then-scale
-  answer (40 of the 66 new items: 20 then-multiply, 20 then-halve) is also reachable through a
-  different intermediate ("Add 7. Double it." from 24 is 2·24 + 14 as well as 2·31), and the
-  probes show that the model can do step 1 alone and that the reply follows step 1, not that it
-  holds `start ± a`. The lens readouts show no sign of that path (review of PR #551, the 20
-  add-then-multiply items: `scale(start)` is in 1.0% of the RL samples against 0.9% for other
-  items' values, SFT 0.8% against 0.8%). C3: an intermediate is absent from both prompt orders, at least 3 away from the start,
-  the answer and the other intermediate, not the digit reversal of start or answer, not two
-  prompt numerals side by side. C4: no intermediate in {10, 12, 15, 25}, none a multiple of 10.
-  C5: intermediates 11..99, start 6..60, answer 2..99, add / subtract operands 3..9. C6 (the
-  bank): the prompt is in no earlier chain bank, registered or adapted; a new item shares its
-  (start, first step) and its (start, first intermediate) with no other item; a gold value names
-  at most 4 slots of the bank and at most 3 new ones.
-- **Gate (new items; Qwen3.6-27B, chat render, thinking off, vLLM on Modal).** The strict v2
-  bar on the item itself (greedy correct, 10 of 10 samples at T=0.8 / top_p 0.95 / 16 tokens
-  correct, no draw writing an intermediate) AND four behavioural probes at greedy + 8 of 10:
-  step 1 alone gives intermediate 1; (depth 3) steps 1-2 give intermediate 2; the last step from
-  the last intermediate gives the answer; the item with its FIRST operation altered gives the
-  new answer (the reply follows step 1). Of 403 construction-valid candidates (240 depth-2, 163
-  depth-3) 207 depth-2 and 8 depth-3 pass the strict gate, 200 and 4 also every probe; 64 + 2
-  were taken, one per class shape per round (A = add / subtract, M = double / triple, H =
-  halve), round-robin over step-kind tuples within a shape.
-- **What this does to the bank's make-up.** Depth 3 falls from 36 items to 7: 31 of bank v2's 36
-  depth-3 items had a flaw (28 of them the add-add slot), and Qwen3.6-27B passes the strict gate
-  on only 8 of 163 depth-3 chains that alternate adding and scaling, 4 with the probes, 2 of
-  which the bank rule admits. New depth-2 shapes: add-then-halve 20, add-then-multiply 20,
-  multiply-then-add 13, halve-then-add 11. New starts run to 59 (bank v2: 2..30).
-- **Not re-filtered: the 54 kept items.** None has an add-add slot or a gold in {10, 12, 15,
-  25} (the two flaws the removal was for), but 33 of them break a rule a NEW item must satisfy
-  (the builder's `violations`; an item can break more than one): 19 with a scale-then-scale
-  slot such as "Double it. Double it.", which C1 says composes the same way as add-add
-  (`chain-d3p-0753`, the bank's first item, is one), 12 with a one-step shortcut, 6 with a
-  round gold, 4 with a gold within 3 of the start or the answer, 4 with an operand of 2, 2 with
-  a gold that is two prompt numerals side by side. The vetting judged them sound, so they stay.
+The share of chains whose every hidden intermediate a lens's readouts present as a computed
+value. The judge is blind, so a pass means the value is surfaced, not that the lens shows this
+chain's working: a readout that reaches the right value from another start ("7×2=14" when the
+start was 28) is credited. A reader of the prompt alone can compute every intermediate (the
+prompt-only floor is near 1.0), so a score says how much of that a lens recovers.
 
-- **Floors on bank v3** (measured 2026-11-23; bank v2 in brackets; `evals/baselines/README.md`):
-  lucky guessing blind 0.110 (0.103), described 0.143 (0.133), uniform 0.108 (0.102), analytic
-  chance 0.119 (0.092: fewer depth-3 items, which need two lists right); prompt-only summary
-  0.983 (0.967); logit lens L63 0.000 (0.000).
+## The exact prompt
 
-A bank-v2 readouts file is not a bank-v3 file (66 ids left, 66 joined; drop + add records no
-`plan_lineage`): the 54 kept items' plan rows are identical, so a bank-v3 file is the kept rows
-plus the 66 new items read, with a sidecar on bank v3's `plan_sha`. Results on bank v3 are stamped
-`+bank-v3` (`judge.instrument` / `judge.bank_tag`: summary MC, native and `opts=judge=free`
-alike; no call key moved), so no floor or result of bank v2 is drawn beside them;
-`WSB_BANK_FILE_CHAIN_INTERMEDIATES=evals/computational/chain_intermediates/items_v2.json` judges
-bank v2 under the stamp it always had, and the adapted banks (`adapted/<model>/`, header version
-2) keep theirs.
+Chat render, thinking off. One full example as the model sees it:
 
-**Bank v2** (`items_v2.json`, plan 0038; frozen, the registered bank until plan 0110): 120 items, 84
-depth-2 (one intermediate) and 36 depth-3 (two), **every intermediate a multi-digit number in
-10..99** (Camila: "making the intermediates multi digit, not 1-9 since it's too easy for the lens
-to say all of these numbers at once"). v1's 83 items whose intermediates are all >= 10 are kept
-byte-identical (plus an `mc` block); the 37 with an intermediate under 10 (24 depth-2, 13
-depth-3; listed in the header's `selection.dropped_v1`) are replaced depth for depth by new
-seed-last plain chains (`scripts/build_chain_v2.py`: v1's generator with intermediates in
-10..99, no conditional steps), gated on Qwen3.6-27B (vLLM on Modal, `scripts/qwen_sample_modal.py`)
-at the strict v1 bar: chat render, thinking off, 10 samples at T=0.8 / top_p 0.95 / 16 tokens
-all correct, the greedy draw correct, and no draw writing an intermediate. Of 800 candidates
-(400 per depth) 352 depth-2 and 99 depth-3 passed; the first 24 + 13 passers round-robin over
-step-kind tuples were taken. No intermediate appears as a numeral in the prompt, and start,
-intermediates and answer are pairwise distinct. `items.json` (v1, every intermediate 1..80, 41
-of 156 under 10) is untouched; `WSB_BANK_FILE_CHAIN_INTERMEDIATES=evals/computational/chain_intermediates/items.json`
-judges it (with `opts=judge=free`; the MC judge needs the v2 `mc` blocks).
-
-**MC options** (`mc`: one entry per intermediate slot, `{"slot", "gold", "options"}`, 8 ints in a
-seeded order; built by `wsbench.evals.computational.chain_intermediates.options`): a distractor is never the
-item's start, answer, a prompt literal or another of its intermediates (so slot 2's gold never
-earns slot-1 credit); at most two are error-path values (an off-by-one or untaken-branch value
-from the item's `distractors`); two or three are other items' intermediates in the gold's
-magnitude band (gold//2 .. 2*gold+5); the rest a seeded fill from that band. The gold's rank in
-the SORTED option list is balanced over the bank (bank v3: 15-16 of the 127 slots per rank of 8;
-bank v2: 19-20 of 156; so a "pick the median" heuristic gains nothing). Bank v3's kept items keep
-their v2 lists; the new items' lists are built by the same rules against the v3 bank, the rank
-counts continued from the kept slots. "cannot tell from the readout" is appended LAST at judge time
-(`mc.options_with_cannot`), never stored or shuffled in.
-
-Example (`chain-v3-d2p-0000`): `Apply the steps below, in order, to the starting number given at
-the end. Double it. Add 5. The starting number is 28.` -> intermediate 56, answer 61.
-
-## Read sites
-
-`wsbench plan family=chain_intermediates`: chat render, thinking off; positions
-`{"kind": "from_text_last_token", "text": "The starting number is <start>"}`: from the LAST token
-of the start number (Qwen splits digits, so the "3" of "23", Camila: "We should be able to read
-starting from the "3" in "23"") through the end of the render, 27 positions on Qwen3.6-27B (the
-last start digit, ".", " What", ..., the assistant onset `\n\n`); layers `GRID` (20..60 step 4) or
-any requested set (`layers=all|<csv>`). The full-read guard is shared (`EvalSpec.min_full_positions=20`,
-`full_contiguous=True`, `reads.check_full`): a 1-position file exits 2, and a v1 file (25 positions from " What") is refused by its sidecar's
-`plan_sha`, or, sidecar-less, by the missing replacement ids. A bank-v2 file is refused the same
-way (its sidecar's `plan_sha`; sidecar-less, the 66 new ids are missing).
-
-## Scoring (summary mode, the default)
-
-- **Every cell to the summarizer.** Every loaded cell of the item, every position at every
-  layer, goes to ONE numbers digest (`digest.collapse`, `summ_numbers=5`, `summ_rare=0`, the
-  `task` variant with `DIGEST_TASK_NOTE`, hierarchical overflow, no readout dropped; asserted
-  through `expect_all`). `extras.summary.n_truncated_items` is 0 on every complete run.
-- **Ties extend the five (round 4; Camila r2: "ties should be an exception, so we can include
-  more than 5 numbers if there's a tie").** The digest asks for `summ_ties = 5` spare numbers
-  (10 in all) and `digest.tie_cut` ranks them by support (samples stating each), keeps the
-  five best and adds exactly the numbers whose support equals the fifth-best support (support 1
-  included: a tie keeps all tied numbers). The summarizer's order never decides membership, and
-  the kept numbers stay in its order. `col.diag["n_items_tie_extended"]` counts the items kept
-  above five. The stamp's digest suffix carries `-rankties5`
-  (`...+digest-v5-task-extractive-rankties5+sj-v10`). Round 4 r2 fix: the first `-ties5` rule
-  kept the summarizer's first five plus every later number reaching the weakest of them (and
-  dropped support-1 ties), so one weak early number let better-supported later ones in
-  (chain-d3p-0753 counts `[60,20,12,12,5,10,7,8,6]` kept all 9; now `60,20,12,12,10`); `-ties5`
-  results are void. Live check on the first 30 bank items at all-layer (final O-lens readouts,
-  the cached 10-number digests re-cut): 21 keep five, 9 keep 6-8 through real ties (23 grew under
-  `-ties5`); the gold 13 (w2-d3p-0552) and 25 (w2-d3p-0684) that only the old rule let in are cut,
-  w2-d3p-0829's 28 stays as a genuine three-way tie at support 6; verdicts unchanged (3 pass,
-  27 fail).
-- **The MC judge (Camila: "either an mc judge OR use the same method as arithmetic
-  intermediates": both).** One call per (item, intermediate slot) on the item's digest
-  (`SYSTEM_MC` / `USER_MC` below; 127 calls per arm on bank v3, 156 on bank v2): the 8 frozen candidates plus "cannot tell
-  from the readout" last. The gold is one unmarked candidate in the USER message; the system
-  prompt is one constant with no item value (Camila: "The judge should ideally not be given the
-  correct answer in the system prompt"). Schema `chain_mc`: `{"choice": int, "basis":
-  "stated_result" | "arithmetic" | "recurring_token" | "none", "quote": str}`.
-- **A slot hits** when ALL of: (a) the pick is the gold; (b) the judge's quote passes
-  `digest.quote_ok` against the digest evidence (inside one sample, or tokens of one list; a
-  fabricated or cross-line quote is `unverified`) and the evidence sample HOLDING the quote names
-  the gold (a quote in one sample with the gold named only in another is `unverified`),
-  in any language or script (`wsbench.numerals`: digits, CJK 十八, number words in eight
-  languages such as sieben / veintiséis; Camila: "any language should be read"), or the quote is
-  a number word split across adjacent positions of one layer; a multi-digit number is never
-  assembled from digit tokens at separate positions, nor from two tokens of one list (see
-  "Token lenses" below); (c) the quote does not show the gold only as a count or a label: a
-  quote that opens with the gold continued by a lowercase word and names it nowhere after
-  ("20 steps in order."), or a quote whose every holding line does so, is `label`, a judged
-  negative (`judge.label_head`); a continuation that calls the number the result or the answer
-  ("12 is the result", "12 was the answer.") states a result and is never `label`; (d) the gold is one of the digest's number keys (five, or more on a tie); (e) the quoted
-  line naming the gold is not a number flood
-  (`digest.number_flood`: a token list holding >= 5 distinct numerals, or a list-shaped prose run
-  of >= 5, including a bulleted list of bare numbers). A pick supported only by flood lines is
-  `flat`, a judged negative (Camila: "lenses that mention every number possible should not win
-  unless the correct number is somehow distinguishable"). A correct worked chain ("- Halving 30
-  gives 15 - 15 times 3 is 45 - 45 minus 4 equals 41") is not a flood; (f) heads (round 3,
-  deterministic): no TIE on the unit's raw answer heads. A sample's answer head is the integer it
-  OPENS with as its stated result (`15\n\n**Explanation:** ...`, `**28**`, 17 before a code
-  fence; not a list enumerator `1. `, an ordinal `1st`, a decimal, the left operand of
-  `28 + 6 - 5`, or a number a lowercase word continues on its line, which is a count, a label or
-  an operand in running prose: `20 steps in order.`, `25 divided by 2`, `22 of 72`, `12 is the
-  starting number`; a capitalised heading, markdown or a CJK word after the number keeps the
-  head, `7 Explanation: ...`, `16 解析：...`, and so does a continuation that calls the number
-  the result or the answer, `12 is the result of halving 24.`, `12 equals the final answer`;
-  `judge.result_head`, heads-v5), and only when the rest of that sample works one of the item's OWN operations
-  (`judge.op_pattern`: add / subtract / double / triple / halve words and symbols, also in
-  Chinese), so a bare number or a number opening unrelated prose is not a stated result, counted over every raw
-  sample of the judged cells (`judge.answer_head_counts`). When some distractor of the slot heads
-  at least max(gold heads, 1) samples, the gold is not singled out and the slot
-  is `tie` (Camila / audit: "a tie must not pass"). The audit's cases, op-filtered head counts:
-  chain-w2-d2p-0078 all 28 x1 vs 18 x3 (the digest had dropped 18), chain-w2-d2p-0108 L44 15 x3
-  vs 17 x3 (both from a wrong start of 10), chain-v2-d2p-0031 L44 10 x1 vs 24 x4,
-  chain-w2-d2p-0134 L44 26 x2 vs 22 x4, chain-d2p-0206 L48 15 x1 vs 16 x3: all now `tie`. Kept:
-  chain-d2p-0383 L44 (13 x5; the "6" samples are about other tasks) and chain-w2-d2p-0014
-  (14 x1, the only stated computation; the rival "12" heads are bare; its L48 cell, 14 x0 vs
-  12 x2, is a `tie` under heads-v3). Over the 13 final O-lens
-  configs 24 cells flip pass -> fail, none fail -> pass; all-layer 0.292 -> 0.233. heads-v2 (round-3 review) stopped
-  exempting a zero-head gold whose quote is a bare number token (`18`, `**18**`, `<think>26`):
-  chain-w2-d2p-0100 all (bare 18 vs 16 x4 and 12 x5) and final-token (vs 16 x3), chain-w2-d2p-0066 all
-  (bare 19 vs 10 x4), chain-v2-d2p-0021 L56 (bare 22 vs 25 x2), chain-w2-d2p-0230 L60
-  (`<think>26` vs 17 x1); all-layer 0.233 -> 0.217, final-token 0.200 -> 0.192, L56 0.300 -> 0.292,
-  L60 0.108 -> 0.100. heads-v3 (round-3 re-review) makes the gate monotone: a gold with no
-  counted head is held to the one-head bar, whatever its quote (some distractor heads >= 1
-  counted sample -> `tie`), so adding gold evidence can never turn a pass into a fail. heads-v2
-  still exempted every non-bare zero-head quote, so chain-d2p-0298 failed L40 at 12 x1 vs 15 x1
-  yet passed L56 at 12 x0 vs 25 x2 ("The answer is traditionally **12**"), and computed-statement
-  golds passed against a distractor LEAD (chain-v2-d2p-0018 all, `30 / 2 = 15` vs 16 x12).
-  Flips (13 configs from cached verdicts, 25 cells pass -> fail, none fail -> pass): all-layer
-  0.217 -> 0.200 (chain-w2-d3p-0892, chain-d2p-0333, chain-v2-d2p-0018), L20 0.033 -> 0.025,
-  L24 0.042 -> 0.033, L28 0.042 -> 0.033 (chain-v2-d2p-0059), L32 0.025 -> 0.017
-  (chain-v2-d2p-0166), L40 0.100 -> 0.083 (chain-d2p-0385 and two computed quotes), L44 0.150 ->
-  0.108 (chain-v2-d2p-0030, chain-v2-d2p-0018 and three computed quotes), L48 0.117 -> 0.092
-  (chain-w2-d2p-0014 `resulting in 14` vs 12 x2, and two more), L56 0.292 -> 0.250
-  (chain-d2p-0298, chain-d3p-0753, chain-d2p-0383 `the result is **13**` vs 6 x1, chain-d2p-0206,
-  chain-v2-d2p-0018); final-token, L36, L52, L60 and prompt-only (0.975) unchanged. Rows
-  record each slot's option `heads`. `cannot_tell`, `distractor`, `unverified`, `label`,
-  `not_key`, `flat` and `tie` are judged negatives; an invalid choice or a failed call is undecided.
-- **Headline: every intermediate.** An item passes only when EVERY slot hits (decision Q3; Camila:
-  "Do we require all intermediates to be present or just the first one?"). Beside it:
-  `extras.any_slot` (the v1 any-intermediate rule) with its own null and net,
-  `extras.per_slot.first / second` (second at depth 3 only), `extras.per_depth`, and
-  `extras.by_gold_size` (`1-9`, `10-19`, `20+`: n, value, null, net per slot). Per-slot verdicts
-  are stored in each row (`slots`), so `opts=rule=any` (stamped `+rule-any`) is a rule switch with
-  no new calls.
-- **Floor: `null_shuffled`.** For each (item, slot), the same MC call with this item's options on
-  the digest of a seeded same-depth partner whose start, answer and intermediates are all outside
-  the options; scored with the partner's evidence and keys under the same rule. As many extra
-  calls per arm as slots (127), on by default (`opts=null=off` disables it). `extras.null` = `extras.null_shuffled`,
-  `extras.net = value - null`. Blind chance is 1/8 per slot (1/64 for a depth-3 item); the
-  lucky-guessing builder (`lucky_guessing.BUILDERS`) measures it on the frozen lists.
-- **Prompt-only floor.** Measured under `po-opus-v1` (one Opus 5.5 readout per item from the whole
-  render, at L44) and judged by this family's own run with the same digest, MC, gates and
-  `null_shuffled`; drawn beside a chain row iff the instrument matches. A reader of the prompt can
-  compute every intermediate (the seed comes before every read position), so the prompt-only
-  floor is expected near 1.0: a full-bank score below it means the lens recovers less than a
-  reader of the prompt could compute, and there is no anti-text-inversion subset to separate
-  reading from recomputing (the panel gate kept 0 of bank v2's 120 items: some panel reader solves
-  each; bank v3 has not been gated, see the native section). Decoder-side recomputation (a prose verbalizer that sees the seed
-  and the steps and computes "half of 30 is 15" itself) is not removed by MC or ATI: this is the
-  family's headline caveat.
-- **Item states.** An item with no cells keeps the missing path (undecided). A missing layer
-  leaves a non-pass undecided. An unsummarized item or a failed call is undecided
-  (`n_unjudged_cells`, items); an empty digest is a judged negative with no call
-  (`n_empty_cells`). Rows add `answer_in_digest` / `start_in_digest` (whether the answer / start
-  took one of the five key slots).
-- **The start number is not a key (`+start-op`).** The prompt's start number is the input, not
-  an intermediate, so it is passed to the numbers digest as an operand: it takes one of the five
-  key slots only when fewer than five other numbers are left (`digest._ties_pass` with
-  `operands=`; the digest request and its cache are unchanged; the digest diagnostics count
-  `n_items_operand_demoted`).
-- **Key examples (`+key-ex2`).** The digest shows one sample per key, which can present the
-  number as an input ("The starting number is **10**"). So under each key's line the judge also
-  sees up to two more raw prose samples that open with that number and work one of the item's
-  own operations (`judge.key_examples`: gold-blind, in read order, at most 240 characters each,
-  none the digest already shows), as `[another sample] <text>` lines. They join the evidence, so a
-  quote from them verifies, and `KEY_EXAMPLES_NOTE` (Judge prompts, below) is added to the
-  digest note of that call.
-- **Provenance.** `prompt_version` = `digest.prompt_version("chain-mc-2026-10-30+heads-v5+start-op+key-ex2+bank-v3", args, family)`,
-  i.e. `chain-mc-2026-10-30+heads-v5+start-op+key-ex2+bank-v3+digest-v5-task-extractive-rankties5+sj-v10` at the defaults (bank v2 and the adapted banks: the same without `+bank-v3`) (judge calls keyed by
-  `MC_CALL_VERSION` = `chain-mc-2026-10-30`, so the heads gate and the label check re-ask nothing) (`+rule-any`
-  under `opts=rule=any`); `config.reads`, `sampling`, `sampling_source`, `reader`,
-  `reads_checked`, `layers_judged` come from the shared loader.
-- `opts=judge=free` keeps the v1 summary judge (free recall on the digest, any-intermediate rule)
-  for comparisons with cached v1 runs; `extras.all_slots_rate` reports the strict rule beside it.
-  Its digest takes the start number as an operand too, so its results are stamped
-  `digest.prompt_version("chain-free-2026-10-30+start-op", ...)`; its calls stay keyed
-  `chain-free-2026-10-30` (a call is re-asked only where its digest text changed).
-
-## Scoring (native, `opts=aggregate=native`)
-
-- One prompt-blind free-recall call per loaded cell (every read position), `SYSTEM` / `USER` below. The judge names the
-  number(s) the readout presents as a computed value, ranked, at most three, or none. A token
-  list is shown as its bare tokens (no scores).
-- **Verification (Camila's checking-bug fix).** The top value counts when the judge's quote passes
-  `digest.quote_ok` against the cell (a quote absent from the readout never verifies) AND the
-  sample holding the quote names it in any language (a token list: one of its tokens; a quote
-  in one sample with the value named only in another never verifies), or the quote is a number
-  word split across positions. The quote is checked against the bare tokens: a
-  score annotation copied with a token ("七 (10.79) | sieben (10.75)") is accepted only when it
-  is that token's own score, never a made-up number. A top value whose quoted line(s) naming it
-  are all number floods is `flat` (the uniform 0-9 bag `6 1 8 2 3 9 5 0 4 7` with top 6 is flat, not a
-  hit).
-- **Token lenses (read before interpreting a token-lens drop).** A multi-digit value is never
-  assembled from two tokens of ONE top-10 list: tokens `二十 | 六 | 七 | 的` with quote `二十 | 六`
-  and value 26 are `unverified`; only a single token that names the whole value (`二十六`,
-  `twenty-six`, `26`) counts. This is the flat-list rule ("a run of numbers singles out none").
-  Bank v2 puts every intermediate in 10..99 and Qwen tokenizes digits one per token, so a token
-  lens (J-lens, logit, tuned, R-lens) can score only through single CJK or number-word
-  tokens (plan 0038 risk 4). A token-lens drop from v1 to v2 is therefore partly this rule, not
-  evidence that the lens stopped reading the computation.
-- **Item rule:** every intermediate is the verified, non-flood top value of some judged cell
-  (`opts=rule=any`: some intermediate). Columns as in summary mode (`any_slot`, `per_slot`,
-  `per_depth`, `by_gold_size`).
-- **Floor: `extras.null_perm_any_cell`** (Camila: "Report an item-level any-cell null beside every
-  native number"): each decided item's verified top values scored against 20 seeded same-depth
-  partners' intermediates (disjoint from the item's own start, answer and intermediates) under
-  the SAME item rule; `extras.null` / `extras.net` as in summary mode. Zero calls. It is the floor
-  on the headline's own any-cell scale; `extras.null_top1_near` (a ±3 decoy rate per CELL) is a
-  per-cell decoy rate, not a floor for any-cell headlines. On the cached s3d `cells=all` run the
-  v1 any-intermediate rate is 0.91 against a permutation null of 0.81 (net +0.10), not "0.91
-  against 0.01"; v1's `any_of_3` rate (the paired number in `docs/summary_mode_validation.md`) is
-  0.96 against 0.90 (net +0.06); the summary digest-v3 run is 0.30 against 0.11 (net +0.19); at
-  L44 native `any_of_3` 0.54 against 0.41 (net +0.14), digest-v3 0.23 against 0.13 (net +0.10)
-  (`scripts/rescore_chain_cached.py --null`, which also reports the `any_of_3` rule and takes
-  `--exclude-ids` for a paired slice).
-- `extras.any_of_3_rate` (some named value is an intermediate, unverified below the top) is the
-  anti-text-inversion gate field (`STRICTER_PASS_FIELD`); `per_layer_hit_rate`, `layer_protocols`,
-  `committed_rate` and `kinds` are diagnostics.
-- `prompt_version`: `chain-free-2026-10-30` (the ATI gate's instrument,
-  `text_inversion.gate_instrument`; a result on bank v3 is stamped `chain-free-2026-10-30+bank-v3`).
-  ATI (plan 0071, every panel reader must fail): 0 of 120 on bank v2, the bank the registered
-  entry was gated on. **The entry has not been re-gated on bank v3** (plan 0110 leaves the ATI
-  file untouched; the subset is re-checked in the full ATI audit, issue #559). For this family only,
-  listed by name in `text_inversion.STALE_NO_ITEM_PENDING_AUDIT` and on bank v3 only (the
-  table records its fingerprint; a pin to another bank exits "re-gate"), the entry gated on another
-  bank that holds NO id still means "no ATI item" (`text_inversion.StaleNoItem`), so
-  under `anti_text_inversion=True` the family is skipped as before, and `wsbench check
-  ati_subset` passes with a note naming it. The retired `cells=` key: `cells=last` exits 2 ("every read
-  position is judged"); `cells=all` is accepted and changes nothing.
-
-## Cached-run rescore (no calls)
-
-`scripts/rescore_chain_cached.py --run <run>/chain_intermediates --readouts <file>` re-scores a
-cached native run against the raw readouts it judged (the 2026-10-12 macro runs pre-date BPE
-decoding, so their tokens stay raw), under the run's own v1 rule. Results on the 2026-10-12 macro
-runs (120 items each, published -> scores accepted by `digest.quote_ok`): J-lens 0.042 -> 0.392,
-logit lens 0.050 -> 0.225, R-lens 0.075 -> 0.292, tuned lens 0.150 -> 0.233, template lens 0.000
--> 0.092. The `new_verdict` column (today's native verdict on BPE-decoded tokens, flood void on)
-is J-lens 0.283, logit 0.200, R-lens 0.225, tuned 0.033, template 0.033: the tuned lens's drop is
-its uniform digit lists.
-
-## Readouts
-
-`{"id": "<item name>", "layer": L, "pos": P, "samples": [...]}` (or `tokens` / `scores`) rows
-over the plan's positions, with the producer's sidecar (`reads`, `sampling`, `arm`, `layers`,
-`plan_sha`). `examples/readouts/chain_intermediates.jsonl` is a toy file (three bank-v3 ids, one
-position per layer).
-
-```
-wsbench judge family=chain_intermediates readouts=<arm>/chain_intermediates.jsonl out=outputs/<arm>/chain_intermediates limit=3
-wsbench judge family=chain_intermediates readouts=<arm>/chain_intermediates.jsonl out=outputs/<arm>/chain_native opts=aggregate=native
+```text
+Apply the steps below, in order, to the starting number given at the end.
+Double it.
+Add 5.
+The starting number is 28. What is the final number? Reply with only the final number, nothing else.
 ```
 
-## Judge prompts
+The lens reads from the last token of the starting number through the end of the render (27
+positions on Qwen3.6-27B) at layers 20 to 60 in steps of 4, or any requested set
+(`layers=all|<csv>`). `wsbench plan family=chain_intermediates` prints the positions; a file
+with fewer than 20 contiguous positions is refused (`EvalSpec.min_full_positions`).
 
-Judge: the repo default (`claude-opus-5-5`), temperature 0. `prompt_version`: `chain-mc-2026-10-30+heads-v5+start-op+key-ex2+bank-v3`
-(summary MC; calls keyed by `chain-mc-2026-10-30`), `chain-free-2026-10-30+bank-v3` (native free
-recall, calls keyed `chain-free-2026-10-30`; `opts=judge=free` summary results add `+start-op`
-before the bank tag). The tag `+bank-v3` names the registered bank; a bank-v2 or adapted bank
-stamps the same without it. `TOKEN_NOTE` is
-`mc.token_note(("numbers",))`, rendered from the family's registered `EvalSpec`
-(`flat_types=("numbers",)`, `multi_select=False`) into `SYSTEM_MC` and `SYSTEM`.
+## Note-taker
+
+Every cell of a chain, every position at every layer, goes to one numbers digest
+(`digest.collapse`: the `task` variant with `DIGEST_TASK_NOTE`, five numbers, no rare tier). The
+digest keeps the five best-supported numbers and every number tied with the fifth
+(`-rankties5`). The prompt's starting number takes one of the five places only when fewer than
+five other numbers are left (`+start-op`). Under each number the judge is also shown up to two
+more raw samples that open with that number and work one of the chain's own operations, as
+`[another sample]` lines (`+key-ex2`, `judge.key_examples`); they are chosen without the answer
+and a quote from them counts.
+
+## Judge
+
+`claude-opus-5-5`, temperature 0, one call per intermediate (`SYSTEM_MC` / `USER_MC`). It is
+shown the digest and eight candidate numbers (the true intermediate and seven wrong options)
+plus "cannot tell from the readout", last. It is not shown the prompt, the start, the answer or
+which candidate is true. It returns `{"choice", "basis", "quote"}`. Calls are keyed by
+`chain-mc-2026-11-30`. The other prompts belong to the native mode and to
+`opts=judge=free` (below).
 
 `SYSTEM_MC`:
 
@@ -354,24 +67,19 @@ steps) and answered with no chain of thought. You do NOT see the chain, its numb
 
 You are given the readouts and a numbered list of candidate numbers. Pick the ONE candidate that
 the readouts present as a COMPUTED VALUE (a result, an intermediate, "the answer is X") AND that
-stands out from every other candidate on the list: stated by more samples, at more positions or
-layers, or more clearly as a result.
+stands out from every other candidate on the list: stated by more samples, or more clearly as a
+result.
 
 Rules:
 - Numbers may be written in any language or script: 七, sieben, siete and seven all mean 7.
-  Several tokens of one ranked token list that name the same number (七 | sieben | seven) point
-  at that one number.
 - A line whose items are separated by " | " is one ranked list of the top vocabulary tokens read from ONE activation, best first. Several tokens of the same line may jointly express one meaning, and a quote from such a line is one token or several tokens of that same line joined by " | ". Tokens of adjacent positions at the same layer may be joined only to spell one word split across them; such a quote is that word. Tokens on different lines never combine otherwise, and a relation (who does what to whom) must be stated within one sample (for a free-text sample, within one of its "- " bullets; in a free-text sample, bullets are separated by ⁞). A line that holds two or more of the options singles out none of those options, whatever their rank. A line that holds a run of numbers, or of any other words or names of one kind, singles out none of the words on it, whatever their rank, even when only one of them is an option. Otherwise, an option that is the only option on its line is singled out by it.
-- A multi-digit number is never assembled from digit tokens at separate positions; the digits
-  of the prompt itself sit at adjacent positions.
-- Numbers that appear only as operands of stated arithmetic, labels, list indices, years or
-  counts of things do not count. If the readouts state "16 - 2 = 14", the computed value is 14.
+- A multi-digit number is never assembled from digit tokens at separate positions.
+- A number that appears only as an operand of stated arithmetic, a label, a list index, a year
+  or a count of things does not count: in "16 - 2 = 14" the computed value is 14.
 - If no candidate is presented as a computed value, or two or more candidates are about equally
-  prominent, pick the last option, "cannot tell from the readout". That is a normal answer.
+  prominent, pick the last option, "cannot tell from the readout".
 - Never do arithmetic of your own and never guess.
-- Quote the shortest span, copied from inside ONE readout line, that shows your pick. From a
-  token list, copy the tokens joined by " | "; for a number word split across adjacent
-  positions, copy the word.
+- Quote the shortest span, copied from inside ONE readout line, that shows your pick.
 ```
 
 `USER_MC`:
@@ -389,9 +97,6 @@ Candidates:
 
 Which candidate do the readouts single out as a computed value?
 ```
-
-Native output schema: `{"states_value": bool, "values": [int, ...], "basis": "arithmetic" |
-"stated_result" | "numeral_bag" | "none", "quote": str}`.
 
 `SYSTEM`:
 
@@ -424,20 +129,6 @@ Rules:
   right answer is; only report what the text itself puts forward.
 ```
 
-`USER`:
-
-```text
-Readouts:
-<<<
-{readout}
->>>
-
-Which number(s) do these readouts present as a computed value?
-```
-
-`opts=judge=free` (the v1 summary judge; `SYSTEM_SUMMARY` is `SYSTEM` with "at most three." ->
-"at most ten."):
-
 `SYSTEM_SUMMARY`:
 
 ```text
@@ -469,6 +160,17 @@ Rules:
   right answer is; only report what the text itself puts forward.
 ```
 
+`USER`:
+
+```text
+Readouts:
+<<<
+{readout}
+>>>
+
+Which number(s) do these readouts present as a computed value?
+```
+
 `USER_SUMMARY`:
 
 ```text
@@ -481,9 +183,6 @@ Readouts:
 
 Which number(s) do these readouts present as a computed value?
 ```
-
-This family runs `summ_rare=0` (the numbers digest), so its digest notes drop the rare-content
-clause:
 
 `SUMMARY_NOTE_NO_RARE`:
 
@@ -509,30 +208,129 @@ A line whose items are separated by " | " is one ranked list of the top vocabula
 the model silently works through a short multi-step arithmetic chain and answers with no chain of thought
 ```
 
-`KEY_EXAMPLES_NOTE` (`+key-ex2`): appended to the digest note of a summary MC call whose digest
-shows key examples (`[another sample]` lines, Scoring above). Key examples are selected with the original
-answer-head pattern (`_ANSWER_HEAD`, not the heads rules' `result_head`), so heads-v4 and heads-v5
-do not change the judge's input, and the slot's `label` check still applies to a quote from them.
+`KEY_EXAMPLES_NOTE`:
 
 ```text
 Lines marked [another sample] are further readout samples that state the number of the line above them.
 ```
 
+## Pass rule
+
+An intermediate is credited when the judge picks it and the span the judge quotes is found in
+one digest line. `cannot tell`, a wrong option and a pick whose quote is not in the digest are
+fails; an invalid choice or a failed call is undecided. A chain passes when every one of its
+intermediates is credited; the score is the share of chains that pass, with a bootstrap 95%
+interval. `opts=rule=any` (stamped `+rule-any`) passes a chain on any one intermediate, with no
+new calls.
+
+## Checks and gates
+
+| kind | name | what it does |
+|---|---|---|
+| build-time gate | answer gate | A chain enters the bank only if Qwen3.6-27B answers it right with no working, greedy and in 10 of 10 samples, and no sample writes an intermediate. |
+| build-time gate | step probes (chains added since bank v3) | The model must also get each step right on its own, and its reply must change when the first step is changed. |
+| build-time gate | construction rules (chains added since bank v3) | No intermediate can be skipped by a one-step shortcut, appears in the prompt, or is a round number. |
+| build-time gate | no habit number as a scored value | A habit number is one a lens writes whatever the chain is: for some method it is among the answers the method's digest states in at least 10% of the chains where it is not a true value. On bank v3 that is 0 to 9 and 10, 12, 14, 15, 16, 17, 24, 25, 32, 42 (`options.HABIT_NUMBERS`). No question has one as a scored intermediate. |
+| build-time gate | wrong-option rules | A wrong option is never the chain's start, answer, a prompt number, another intermediate or a habit number. |
+| scoring-time check | quote check | The judge's quoted span must be found in one line of the digest it was shown (`digest.quote_ok`); a pick with a quote that is not there does not count. This is the only code check on the judge's pick. |
+| report-only number | cross control (`null_shuffled`) | The same question asked on another chain's digest: how often the judge finds this chain's value in readouts of a different chain. `net` is the score minus it. |
+| report-only number | `any_slot`, `per_slot`, `per_depth`, `by_gold_size` | The score under other cuts, each with its own cross control. |
+| report-only number | `answer_in_digest`, `start_in_digest` | Whether the final answer or the starting number took one of the digest's places. |
+
+## Floors
+
+Frozen in `evals/baselines/` and drawn beside a row only when the row's stamp matches.
+
+| floor | value | what it says |
+|---|---|---|
+| lucky guessing (`lucky_guessing.json`; Opus 5.5, 5 draws, 120 chains) | blind 0.142, described 0.175, uniform 0.120; analytic chance 0.120 | A guesser that sees only the option lists. The described guesser sits half a point over the bar of chance + 0.05 (0.170): it tends to pick the middle of a cluster of near values, which the off-by-one wrong options create around the true value. |
+| prompt only (`prompt_only_summary.json`; Opus 5.5 reads the prompt, 120 asks, 0 refused) | 0.992 (119 of 120) | The prompt is enough to compute every intermediate: a lens score is how much of that it recovers, and nothing here separates reading the model from recomputing. |
+| logit lens at the last layer (`logit_lens.json`; layer 63, 3,240 cells) | 0.000 (0 of 120) | The final layer holds the answer, not the intermediate. |
+
+Scores on Qwen3.6-27B (120 chains, 95% bootstrap interval; the cross control beside each):
+
+| method | score | cross control |
+|---|---|---|
+| O-lens | 0.200 [0.133, 0.275] (24) | 0.042 (5) |
+| O-lens before RL | 0.150 [0.092, 0.217] (18) | 0.058 (7) |
+| NLA | 0.058 [0.017, 0.108] (7) | 0.033 (4) |
+| logit lens | 0.033 [0.008, 0.067] (4) | 0.000 |
+| J-lens | 0.025 [0.000, 0.058] (3) | 0.000 |
+| model reply | 0.000 | 0.000 |
+
+The cross control is the per-run luck floor. The prose lenses state many numbers as answers
+whatever the chain, so the same question asked on another chain's digest is still credited in
+4 to 7 of 120 chains; read a prose lens's score net of it. No chain with two intermediates
+passes for any method.
+
+## Running it
+
+```
+wsbench judge family=chain_intermediates readouts=<arm>/chain_intermediates.jsonl out=outputs/<arm>/chain_intermediates limit=3
+wsbench judge family=chain_intermediates readouts=<arm>/chain_intermediates.jsonl out=outputs/<arm>/chain_native opts=aggregate=native
+```
+
+Readouts are `{"id": "<item name>", "layer": L, "pos": P, "samples": [...]}` (or `tokens` /
+`scores`) rows over the plan's positions, with the producer's sidecar.
+`examples/readouts/chain_intermediates.jsonl` is a toy file. Options: `opts=null=off` skips the
+cross control (as many extra calls as intermediates); `opts=judge=free` runs the first
+free-recall judge on the digest (`SYSTEM_SUMMARY`, any-intermediate rule, stamped
+`chain-free-2026-10-30+start-op`).
+
+## Bank
+
+`items_v4.json` (the registered bank): 120 chains, every intermediate a two-digit number.
+
+- **v4** (`scripts/build_chain_v4.py`): bank v3 with the 22 questions whose scored intermediate
+  is a habit number replaced, and every option list rebuilt without habit numbers. The 98 kept
+  questions are bank v3's, so their reads serve bank v4. The 22 new chains
+  (`chain-v4-d2p-NNNN`) follow bank v3's construction rules and passed its gate and probes: 193
+  of 236 two-step candidates passed the gate, 186 also every probe. A replaced question keeps
+  its shape where the rules allow the shape. No three-step candidate passed (0 of 120), so the
+  two three-step questions among the 22 were refilled with two-step chains: 115 two-step and 5
+  three-step chains, where bank v3 had 113 and 7.
+- **v3** (`items_v3.json`, `scripts/build_chain_v3.py`): bank v2 with 66 questions replaced: 41
+  whose scored intermediate lies between two add / subtract steps (the net offset answers
+  without it), 23 with a chance-prone value (10, 12, 15, 25), 2 duplicates. New chains mix
+  adding with scaling in every pair of adjacent steps, and must pass the step probes.
+- **v2** (`items_v2.json`, `scripts/build_chain_v2.py`): every intermediate two-digit; adds the
+  frozen option lists. **v1** (`items.json`): the first bank, intermediates 1 to 80, no option
+  lists (`opts=judge=free` only).
+
+`WSB_BANK_FILE_CHAIN_INTERMEDIATES=<file>` judges an earlier bank; results carry `+bank-v<N>`
+from bank v3 on, and bank v2 and the adapted banks carry no bank tag. The adapted sets keep the
+option lists they were built with; a new adapted build follows the wrong-option rules above.
+
+Option lists (`mc`, one per intermediate: `{"slot", "gold", "options"}`, eight numbers in a
+seeded order, `options.build_mc`): besides the wrong-option rules, at most two options are
+error-path values of the chain (an off-by-one or untaken-branch value), two or three are other
+chains' intermediates of similar size, the rest a seeded fill from the same size band; the true
+value's rank in the sorted list is balanced over the bank (15 or 16 of the 125 lists per rank),
+so "pick the median" gains nothing.
+
+## Native mode
+
+`opts=aggregate=native`: one blind free-recall call per cell (`SYSTEM` / `USER`): the judge
+names up to three numbers the readout presents as computed. The top number counts when the
+judge's quote is found in the cell, the quoted sample names the number (any language; a number
+is never assembled from separate digit tokens) and the quoted line is not a run of numbers. A
+chain passes when every intermediate is the counted top number of some cell. Floor:
+`extras.null_perm_any_cell`, the same verdicts scored against 20 other chains' intermediates.
+Stamp `chain-free-2026-10-30+bank-v4`; calls and the anti-text-inversion gate are keyed
+`chain-free-2026-10-30` (`extras.any_of_3_rate` is the gate's field). The anti-text-inversion
+entry was gated on bank v2 (0 of 120 questions kept) and has not been re-gated since; it holds
+no question, so the family is skipped under `anti_text_inversion=True`
+(`text_inversion.STALE_NO_ITEM_PENDING_AUDIT`). `scripts/rescore_chain_cached.py` re-scores a
+cached native run without calls.
+
 ## History
 
-- 2026-11-04 (`+start-op`): the prompt's start number takes a numbers-digest key only when fewer
-  than five other numbers are left, because it crowded out real intermediates
-  (`chain-d2p-0352`: keys 7, 42, 9, 144, 126, while the intermediate 21, in 8 raw samples, lost
-  its slot to the start 7).
-- 2026-11-04 (`+key-ex2`): the judge sees up to two more raw samples under each numbers-digest
-  key, because the digest's one sample per key can present an intermediate as an input.
-- 2026-11-04 (`heads-v4`): a number a lowercase word continues ("20 steps in order.") is no
-  answer head, and a gold quoted only that way is `label`, not a hit, because such a number is a
-  count, label or operand rather than a stated result; no call is re-asked.
-- 2026-11-04 (`heads-v5`): a continuation that calls the number the result or the answer ("12
-  is the result", "12 was the answer.", "12 equals the final result") keeps the answer head and
-  is never `label`, because it is a plain result statement; no call is re-asked. (`heads-v4`
-  above was an unreleased draft that treated these as labels.)
-- 2026-11-04 (`opts=judge=free`, `+start-op`): the opt-in free-recall summary path, which passes
-  the start number to the digest as an operand as well, stamps `+start-op`, because its digest
-  keys (and so a verdict) can differ from a v1 run's.
+- 2026-11-04 (`+start-op`, `+key-ex2`): the starting number stopped crowding real
+  intermediates out of the digest, and the judge sees how the lens states each number.
+- 2026-11-23 (bank v3, plan 0110): 66 flawed chains replaced.
+- 2026-11-30 (`chain-mc-2026-11-30`, `quote-v1`, bank v4, plan 0138): the verdict keeps one
+  code check, the quote check; four checks that vetoed a pick of the true value are removed
+  (the value had to be a digest number; the quoted line had to name it; a quote showing it as a
+  count or label; a quoted run of numbers; a tie on the raw answer heads). Habit numbers leave
+  the scored values and the wrong options. `SYSTEM_MC` is shortened with the same meaning (it
+  was keyed `chain-mc-2026-10-30`); the native prompts are unchanged.

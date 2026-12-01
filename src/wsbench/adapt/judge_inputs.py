@@ -1488,7 +1488,7 @@ _add(
                 "kinds",
                 COPY,
                 "chain_intermediates/judge.py:650-653,740-741,874",
-                "absent: head_tie veto never fires (lenient)",
+                "absent: the judge is shown no extra samples under the digest keys",
                 absent=SILENT,
             ),
             _req("depth", COPY, "chain_intermediates/judge.py:339,761", absent=SILENT),

@@ -34,6 +34,7 @@ that starts a remote job says "on Modal".
 | `poetry/qwen_gate.py` | The rhyme gate of `poetry` on the reference model: request rows and the grade. |
 | `build_chain_v2.py` | Builds `items_v2.json` of `chain_intermediates`: two-digit intermediates, frozen option lists. |
 | `build_chain_v3.py` | Builds `items_v3.json` of `chain_intermediates`: the kept items plus new gated chains. |
+| `build_chain_v4.py` | Builds `items_v4.json` of `chain_intermediates`: habit-number questions replaced, option lists rebuilt. |
 | `rescore_chain_cached.py` | Re-scores cached `chain_intermediates` runs with the fixed quote check; no judge calls. |
 | `buggy_twin_gate_modal.py` | Gates new clean twins of `buggy_code` on the reference model, on Modal. |
 | `buggy_twin_gate_grade.py` | Grades the generations of that gate with a Claude model. |
