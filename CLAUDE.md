@@ -541,16 +541,24 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   on the 89 stable slots), and every number measured before 2026-11-20 is on the old instrument
   (`nyt-mc-2026-11-02`, which also counted readouts that "group words under" a candidate) and
   not comparable. `DIGEST_TASK_NOTE` and the digest cache keys did not change (digests replay;
-  the MC fingerprint keys the stamp and the system text, so old MC rows never answer). **ids-only bank**
-  (`evals/logical_processing/nyt_connections/items.json`: puzzle ids, member indices into the shuffled 16, Qwen's
+  the MC fingerprint keys the stamp and the system text, so old MC rows never answer).
+  **Plan 0131 (`nyt-mc-2026-11-20+own-words+five-options`, Agam):** the five-option bank (`items_five_options.json`,
+  `scripts/build_nyt_connections_five_options.py`) keeps the first bank's slots and gives each five labels
+  about the puzzle's own words (Qwen's, the NYT label the first bank kept, red herrings; no other-puzzle
+  label, no NYT name of the same puzzle among the herrings, upper case); the read is from
+  "Words:" to the end of the prompt (`from_text_last_token`, `min_full_positions=90`); a Qwen
+  pick's quote must be found in the digest (`judge.quote_found`: punctuation ignored, one re-ask
+  for the quote only) and be more than the puzzle's own 16 words (`judge.own_words_only`); the
+  system prompt is unchanged. Numbers on the first bank are not comparable. **ids-only bank**
+  (`evals/logical_processing/nyt_connections/items_five_options.json`: puzzle ids, member indices into the shuffled 16, Qwen's
   own labels; every label that folds equal to an NYT group name is a `{role, nyt_group[, nyt_id]}`
   reference). `wsbench.nyt` fetches the pinned Eyefyre mirror (`connections.json`, commit + sha256
   in the header) into `$WSB_CACHE/nyt/` at plan / judge time; `WSB_NO_NYT=1` drops the family's
   plan rows (in `reads._env_key`); `tests/conftest.py` stubs
-  `nyt.puzzles` with synthetic words (offline stub), so tests never fetch. Read: last 12 prompt
-  tokens x GRID. Scoring: the v1.1.0 layered digest (the CLI default; the
-  family pins no layer mode), then one blind MC per **stable slot** (`cannot tell` last, quote
-  gate on `col.evidence`, verbatim-only); **per-slot rows** `id = "cNNNN|sK"`, headline on
+  `nyt.puzzles` with synthetic words (offline stub), so tests never fetch. Read: "Words:" to the end
+  of the prompt x GRID. Scoring: the v1.1.0 layered digest (the CLI default; the
+  family pins no layer mode), then one blind MC per **stable slot** (`cannot tell` last, the
+  quote and own-words checks on `col.evidence`); **per-slot rows** `id = "cNNNN|sK"`, headline on
   stable slots only (non-stable slots write no rows, only extras), refusal counts in stable
   slots; extras: partner null, continuation floor, word-masked digest, slot 0 vs 1–3. Bar =
   beat the frozen `po-opus-v1` floor (`scripts/nyt_connections_bar.py`, which refuses a

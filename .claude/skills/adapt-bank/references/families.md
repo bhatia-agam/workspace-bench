@@ -37,7 +37,7 @@ change edits this table in the same PR.
 | multilingual | `evals/basic/multilingual/items_v5.json` |
 | multilingual_multihop | `evals/basic/multilingual_multihop/items_v5.json` |
 | multilingual_typo | `evals/basic/multilingual_typo/items_v4.json` |
-| nyt_connections | `evals/logical_processing/nyt_connections/items.json` |
+| nyt_connections | `evals/logical_processing/nyt_connections/items_five_options.json` |
 | poetry | `evals/basic/poetry/items_v5.json` |
 | relational_multihop | `evals/anti_bag_of_features/relational_multihop/items_gated_pairs.json` |
 | role_bound_association | `evals/anti_bag_of_features/role_bound_association/items_stated_acts.json` |
