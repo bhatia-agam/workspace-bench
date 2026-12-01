@@ -32,6 +32,25 @@ readers. Decision: gate such an eval on Qwen3.6-27B and the Claude slot only.
 - A full gate (no `families=`) carries a two-reader entry over, as it does for the other
   reduced-panel entries.
 
+## The adapted sets' lists: a stale marker
+
+Each adapted set (`adapted/<model>/anti_text_inversion*.json`, seven files for six sets) has its
+own list, gated with the set's own model and the hosted readers. Those gates cannot be run
+again. When an eval's judge changes, its entry in those files is out of date, and the loader
+would exit "re-gate" with no way to re-gate.
+
+- **The marker.** `wsbench text-inversion stage=mark_stale families=<eval> why="..."` inserts
+  one block as the first key of the eval's entry in every adapted file where the entry's
+  instrument is no longer the eval's own: `"stale": {"gated_under", "label_now", "why"}`.
+  Nothing else in the file changes, and the entry's data stays as the record of what was gated.
+- **The loader** skips a marked entry with the marker's reason (out of scope, like a family
+  that is not gated). It refuses a marker on an entry that is still current.
+- **The exception.** An eval whose native judge, the one the gate used, did not change keeps its
+  entries valid by declaring `NATIVE_PROMPT_VERSION` with the label the gate was run under (as
+  chain_intermediates, knowledge_cutoff and model_multihop do). It needs no marker.
+- **What is lost.** The per-model text-blind score of a marked eval is not reported on the
+  adapted sets until the set is gated again.
+
 ## What is weaker
 
 Two readers instead of four. An item that GPT or Gemini could have answered from the prompt text
@@ -55,4 +74,7 @@ replacement of a stale one, the carry-over by a full gate, the command-line form
 file's check, which now accepts a two-reader entry and holds every other entry to four readers.
 `tests/test_ati_freeze.py` and `tests/test_fast_subset.py` pin the strict subset per family
 (`STRICT_ATI_IDS`, one line per eval) instead of one shared total, so an eval that gates its
-list again edits its own line.
+list again edits its own line. `tests/test_glm_ati.py`: the marker (only the out-of-date entry
+is marked, its data kept, the file's other lines unchanged, the loader's skip and its refusal of
+a marker on a current entry) and, for every adapted set's file, that each entry is current or
+marked; its macro and count checks leave marked entries out by themselves, so no eval edits it.

@@ -91,13 +91,29 @@ def _rows(path, opt_in=()):
     return rows
 
 
+def _marked(data) -> set[str]:
+    """The families whose entry carries the stale marker (plan 0141): skipped, data kept."""
+    return {f for f, e in data.items() if not f.startswith("_") and ti.STALE_MARK in e}
+
+
 @pytest.mark.parametrize("path", [A_FILE, B_FILE])
 def test_every_entry_loads_on_the_current_bank(path, nyt_sha):
-    """bank_sha and instrument match main's GLM bank; fails (intended) when the bank moves."""
+    """bank_sha and instrument match main's GLM bank; fails (intended) when the bank moves. An
+    entry is either current or marked stale, and a marker sits only on an entry whose
+    instrument is no longer the family's own (plan 0141)."""
     data = _load(path)
     for fam, e in data.items():
         if fam.startswith("_"):
             continue
+        if fam in _marked(data):
+            mark = e[ti.STALE_MARK]
+            assert e["instrument"] != ti.gate_instrument(fam), fam
+            assert mark["gated_under"] == e["instrument"] and mark["why"].strip(), fam
+            with pytest.raises(ti.NotInScope, match="stale entry"):
+                ti.subset_entry(fam, path, opt_in={"nyt_connections"})
+            continue
+        if fam not in ti.NOT_GATED:  # an eval that left the scope is skipped whatever its label
+            assert e["instrument"] == ti.gate_instrument(fam), fam
         assert e["bank_sha"] == ti.bank_fingerprint(fam), fam
         try:
             got = ti.subset_entry(fam, path, opt_in={"nyt_connections"})
@@ -113,9 +129,10 @@ def test_every_entry_loads_on_the_current_bank(path, nyt_sha):
 @pytest.mark.parametrize("path", [A_FILE, B_FILE])
 def test_default_macro_is_n20_plus_the_three_exceptions(path):
     m = macro(_rows(path))
-    assert set(m["families"]) == DEFAULT_MACRO
+    marked = _marked(_load(path))  # a marked entry is skipped: neither in the macro nor shown
+    assert set(m["families"]) == DEFAULT_MACRO - marked
     reasons = {e["family"]: e["reason"] for e in m["excluded"]}
-    assert reasons == dict.fromkeys(SHOWN, "n<20 (ATI)")
+    assert reasons == dict.fromkeys(SHOWN - marked, "n<20 (ATI)")
     assert m["ati_gate"] == _load(path)["_source"]["gate"]
     assert "ati_subset" not in m  # the Qwen definition is never named on an adapted set
 
@@ -135,11 +152,19 @@ def test_ati_counts():
 
 
 def test_nyt_is_gated_but_off_by_default(nyt_sha):
+    marked = _marked(_load(A_FILE))
+    if (
+        "nyt_connections" in marked
+    ):  # its entry is skipped with the marker's reason, opted in or not
+        for path in (A_FILE, B_FILE):
+            with pytest.raises(ti.NotInScope, match="stale entry"):
+                ti.subset_entry("nyt_connections", path, opt_in={"nyt_connections"})
+        return
     for path in (A_FILE, B_FILE):
         with pytest.raises(ti.NotInScope, match="off by default"):
             ti.subset_entry("nyt_connections", path)
     on_a = macro(_rows(A_FILE, opt_in={"nyt_connections"}))
-    assert set(on_a["families"]) == DEFAULT_MACRO | {"nyt_connections"}
+    assert set(on_a["families"]) == (DEFAULT_MACRO - marked) | {"nyt_connections"}
     on_b = macro(_rows(B_FILE, opt_in={"nyt_connections"}))
     assert {"family": "nyt_connections", "reason": "n<20 (ATI)"} in on_b["excluded"]
     e = ti.subset_entry("nyt_connections", A_FILE, opt_in={"nyt_connections"})
@@ -178,11 +203,98 @@ def test_b_is_a_with_qwen_as_a_fifth_reader():
 
 def test_b_keeps_the_bank_sha_guard(tmp_path):
     data = _load(B_FILE)
-    data["poetry"]["bank_sha"] = "0" * 64
+    # a family whose entry is served: gated, with ids, not marked stale
+    fam = next(f for f in sorted(DEFAULT_MACRO - _marked(data)) if data[f]["ids"])
+    data[fam]["bank_sha"] = "0" * 64
     dst = tmp_path / "b.json"
     dst.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(SystemExit, match="bank_sha"):
-        ti.subset_entry("poetry", dst)
+        ti.subset_entry(fam, dst)
+
+
+# ---------------------------------------------------------------- the stale marker (plan 0141)
+
+WHY = "the eval's judge changed; this set's gate cannot be run again"
+
+
+def _moved(monkeypatch, fam: str, label: str = "a-new-label") -> None:
+    """``fam``'s judge label has moved since the sets were gated."""
+    real = ti.gate_instrument
+    monkeypatch.setattr(ti, "gate_instrument", lambda f: label if f == fam else real(f))
+
+
+def _copy(tmp_path, src=A_FILE):
+    dst = tmp_path / src.name
+    dst.write_bytes(src.read_bytes())
+    return dst
+
+
+def test_mark_stale_marks_only_the_moved_entry_and_keeps_its_data(tmp_path, monkeypatch):
+    dst = _copy(tmp_path)
+    before = _load(dst)
+    fam = sorted(DEFAULT_MACRO - _marked(before))[0]
+    _moved(monkeypatch, fam)
+    assert ti.mark_stale([fam, "jailbreak_recognition"], WHY, files=[dst]) == [(dst, fam)]
+    after = _load(dst)
+    assert list(after) == list(before)  # no key moves
+    assert {k: v for k, v in after.items() if k != fam} == {
+        k: v for k, v in before.items() if k != fam
+    }
+    e = after[fam]
+    assert next(iter(e)) == ti.STALE_MARK  # the first key: read before the data
+    assert e[ti.STALE_MARK] == {
+        "gated_under": before[fam]["instrument"],
+        "label_now": "a-new-label",
+        "why": WHY,
+    }
+    assert {k: v for k, v in e.items() if k != ti.STALE_MARK} == before[fam]
+    # the file's diff is the inserted block alone
+    old, new = A_FILE.read_text().splitlines(), dst.read_text().splitlines()
+    assert len(new) - len(old) == 5 and [x for x in old if x not in new] == []
+    with pytest.raises(ti.NotInScope, match="stale entry, gated under") as x:
+        ti.subset_entry(fam, dst)
+    assert WHY in str(x.value.code)
+    assert ti.mark_stale([fam], WHY, files=[dst]) == []  # already marked: left alone
+
+
+def test_mark_stale_leaves_a_current_entry_and_a_marker_on_one_is_refused(tmp_path, monkeypatch):
+    dst = _copy(tmp_path)
+    data = _load(dst)
+    fam = sorted(DEFAULT_MACRO - _marked(data))[0]
+    assert ti.mark_stale([fam], WHY, files=[dst]) == []
+    assert dst.read_bytes() == A_FILE.read_bytes()
+    data[fam] = {ti.STALE_MARK: {"gated_under": "x", "label_now": "y", "why": WHY}, **data[fam]}
+    dst.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(SystemExit, match=r"marked stale .* remove the marker"):
+        ti.subset_entry(fam, dst)
+
+
+def test_mark_stale_needs_families_and_a_reason(tmp_path):
+    dst = _copy(tmp_path)
+    with pytest.raises(ValueError, match="families="):
+        ti.mark_stale([], WHY, files=[dst])
+    with pytest.raises(ValueError, match="why="):
+        ti.mark_stale(["poetry"], "  ", files=[dst])
+    from wsbench.cli import TextInversion
+
+    t = TextInversion()
+    t.stage, t.families = "mark_stale", "poetry"
+    t.finalize()
+    assert t.execute() == 2 and t.why == ""
+
+
+def test_every_adapted_sets_entry_is_current_or_marked(monkeypatch):
+    """Every adapted set's file: an entry's instrument is the family's own, or the entry is
+    marked stale; a marker never sits on a current entry."""
+    monkeypatch.delenv("WSB_BANK_ROOT")
+    files = ti.adapted_files()
+    assert A_FILE in files and B_FILE in files and len(files) >= 7
+    for path in files:
+        for fam, e in _load(path).items():
+            if fam.startswith("_") or fam in ti.NOT_GATED:
+                continue
+            current = e["instrument"] == ti.gate_instrument(fam)
+            assert current != (ti.STALE_MARK in e), (path.parent.name, path.name, fam)
 
 
 @pytest.mark.parametrize("path", [A_FILE, B_FILE])

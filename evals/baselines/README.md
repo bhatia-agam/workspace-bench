@@ -1882,6 +1882,23 @@ What is the model thinking about in this prompt? Give your best guess of the fou
   wrong_intermediate, model_multihop and nyt_connections) and on main. `tests/test_glm_ati.py`
   fails when the GLM bank moves: re-gate, or report the stale ids.
 
+**Stale entries of the adapted sets (plan 0141).** An adapted set's list was gated with the set's
+own model and the hosted readers, which cannot be reached any more, so it cannot be gated again.
+When an eval's judge changes, its entry in every adapted set's file no longer matches the eval's
+instrument. `wsbench text-inversion stage=mark_stale families=<eval> why="..."` marks those
+entries: it inserts one block as the entry's first key,
+`"stale": {"gated_under": <the label it was gated under>, "label_now": <the eval's label>, "why": ...}`,
+in every `adapted/<model>/anti_text_inversion*.json` whose entry is out of date, and changes
+nothing else (the entry's ids, statuses and readers stay as the record of what was gated). A
+marked entry is skipped under `anti_text_inversion=True` with the marker's reason, like a family
+that is not gated: the per-model text-blind score of that eval is not reported on the adapted
+sets until the set is gated again. A marker on an entry that is still current is refused.
+`tests/test_glm_ati.py` checks, for every adapted set's file, that each entry is current or
+marked and that no marker sits on a current entry. An eval whose native judge (the one the gate
+used) did not change needs no marker: it declares `NATIVE_PROMPT_VERSION` with the label the
+gate was run under in its judge module, as chain_intermediates, knowledge_cutoff and
+model_multihop do, and its entries stay valid.
+
 ### Running the panel with only an OpenRouter secret
 
 Where Modal holds only an `openrouter` secret and Claude is reached with a bearer token

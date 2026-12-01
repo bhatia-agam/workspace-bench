@@ -76,6 +76,9 @@ ADAPTED_GATE_VERSION = "adapted-panel-v1"
 ADAPTED_QWEN27B_GATE_VERSION = "adapted-panel-v1+qwen27b"
 ADAPTED_GATES = (ADAPTED_GATE_VERSION, ADAPTED_QWEN27B_GATE_VERSION)
 BANK_SHA_GATES = (GATE_VERSION, *ADAPTED_GATES)  # entries whose bank_sha is checked
+# plan 0141: the key an adapted set's entry carries once its eval's judge label has moved and the
+# set's gate cannot be run again (``mark_stale``). The entry's data stays; it is skipped
+STALE_MARK = "stale"
 # plan 0085: the strict-ATI subset DEFINITION (which families the macro admits). v1 = plan 0071
 # (n >= 20 only); v2 = n >= 20 plus poetry and the pinned model_multihop (results.
 # ATI_MACRO_EXCEPTIONS), nyt_connections and hinted_cutoff out (Camila 2026-11-08)
@@ -1957,6 +1960,53 @@ def adapted_gated_families() -> list[str]:
     return out
 
 
+def adapted_files() -> list[Path]:
+    """Every adapted set's text-blind file in the repository, variants included."""
+    return sorted((REPO_ROOT / "adapted").glob("*/anti_text_inversion*.json"))
+
+
+def mark_stale(
+    families: Iterable[str], why: str, files: Iterable[Path] | None = None
+) -> list[tuple[Path, str]]:
+    """Plan 0141: mark the adapted sets' entries of ``families`` whose instrument is no longer
+    the family's own (``gate_instrument``). Such a set's gate asked readers that cannot be
+    reached any more, so the entry cannot be gated again; the marker (``STALE_MARK``, the
+    entry's first key: the label it was gated under, the label now, ``why``) keeps the entry's
+    data and makes ``subset_entry`` skip it with that reason. Each file is rewritten in place
+    and only the marked entries change. An entry that is current, or already marked, is left.
+    Returns the (file, family) pairs marked."""
+    from wsbench import registry
+
+    registry.load_all()
+    fams = [canonical(f) for f in families]
+    if not fams:
+        raise ValueError("name the families= whose stale entries to mark")
+    if not why.strip():
+        raise ValueError("give why= (what changed, and that the set's gate cannot be re-run)")
+    marked: list[tuple[Path, str]] = []
+    for path in adapted_files() if files is None else files:
+        raw = path.read_text(encoding="utf-8")
+        data = json.loads(raw)
+        if json.dumps(data, indent=1, ensure_ascii=False) + "\n" != raw:
+            raise ValueError(f"{path}: not in the gate's own JSON layout; mark it by hand")
+        hit = []
+        for fam in fams:
+            key = next((k for k in (fam, *legacy_names(fam)) if k in data), None)
+            entry = data.get(key) if key else None
+            if not isinstance(entry, dict) or entry.get("gate") not in ADAPTED_GATES:
+                continue
+            now = gate_instrument(fam)
+            if STALE_MARK in entry or entry.get("instrument") == now:
+                continue
+            mark = {"gated_under": entry.get("instrument"), "label_now": now, "why": why.strip()}
+            data[key] = {STALE_MARK: mark, **entry}
+            hit.append(fam)
+        if hit:
+            path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", "utf-8")
+            marked.extend((path, f) for f in hit)
+    return marked
+
+
 def gate_adapted(
     out: Path,
     draws: int = DRAWS,
@@ -2118,7 +2168,10 @@ def subset_entry(
     ATI audit (issue #559). Every other entry on another bank still exits "re-gate": one with at
     least one id, one of any other family (ids or not), one of an adapted set's gate, and this
     family's own on any bank but the recorded one.
-    An ``OPT_IN_ENTRIES`` family named in ``opt_in`` is served like a pinned one (plan 0088)."""
+    An ``OPT_IN_ENTRIES`` family named in ``opt_in`` is served like a pinned one (plan 0088).
+    An adapted set's entry that carries ``STALE_MARK`` (``mark_stale``, plan 0141) raises
+    ``NotInScope`` with the marker's reason; a marker on an entry whose instrument is current
+    exits instead."""
 
     dst = frozen_path() if dst is None else dst
     family = canonical(family)
@@ -2127,6 +2180,18 @@ def subset_entry(
     frozen = json.loads(dst.read_text(encoding="utf-8")) if dst.exists() else {}
     not_gated = {**NOT_GATED, **frozen.get("_not_gated", {})}
     entry = _by_family(frozen, family)  # an entry stored under a former key still counts
+    if isinstance(entry, dict) and entry.get("gate") in ADAPTED_GATES and STALE_MARK in entry:
+        # plan 0141: an adapted set's entry marked stale is skipped with its recorded reason
+        if entry.get("instrument") == gate_instrument(family):
+            raise SystemExit(
+                f"{family}: marked stale in {dst.name} although its instrument is the "
+                "family's own; remove the marker"
+            )
+        mark = entry[STALE_MARK]
+        raise NotInScope(
+            f"{family}: not gated for {SCOPE} (stale entry, gated under "
+            f"{mark.get('gated_under')!r}: {mark.get('why')})"
+        )
     # plan 0085: a pinned family's entry is served despite the (merged) not-gated list; every
     # check below still applies. Without an entry (an adapted set) it is skipped as before.
     # plan 0088: so is an opt-in family's entry, only when the caller opts in

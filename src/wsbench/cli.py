@@ -2401,7 +2401,9 @@ class TextInversion(Command):
     pool to ``dst=``, ``supersede=<root>:<ids file>,...``; ``frontier=astra|argon|none`` with
     ``panel_label=`` gates the named ``families=`` with a reduced, provisional panel;
     ``frontier=none`` alone gates them on the two-reader panel, Qwen and the Claude slot),
-    ``gate_adapted`` (under ``WSB_BANK_ROOT``: the set's own subset, plan 0079). Judge
+    ``gate_adapted`` (under ``WSB_BANK_ROOT``: the set's own subset, plan 0079),
+    ``mark_stale families=<eval> why="..."`` (plan 0141: in every adapted set's file, mark the
+    entry of an eval whose judge label moved, so it is skipped with that reason). Judge
     each answerer's draws with ``wsbench run`` in between. A model id as ``answerer`` (no panel
     key) runs the plan-0014 single-answerer flow on the flat layout."""
 
@@ -2424,9 +2426,11 @@ class TextInversion(Command):
         # gate: the label of a reduced panel (required with frontier=, except frontier=none alone:
         # the two-reader panel)
         self.panel_label = ""
+        self.why = ""  # mark_stale: why the adapted sets' entries of these families are stale
 
     def finalize(self) -> None:
         self.stage = str(self.stage)
+        self.why = str(self.why or "")
         self.answerer = str(self.answerer or "")
         self.framing = str(self.framing)
         self.out = _path(self.out) if self.out else text_inversion.OUT
@@ -2506,10 +2510,19 @@ class TextInversion(Command):
             for fam, e in frozen.items():
                 print(f"{fam}: {e['n_ati']}/{e['n_bank']} ATI ({e['n_invertible']} invertible)")
             print(f"wrote {self.dst}")
+        elif self.stage == "mark_stale":
+            try:
+                marked = text_inversion.mark_stale(self.families or [], self.why)
+            except ValueError as e:
+                print(f"mark_stale: {e}", file=sys.stderr)
+                return EXIT_USAGE
+            for path, fam in marked:
+                print(f"{fam}: marked stale in {path}")
+            print(f"{len(marked)} entries marked")
         else:
             print(
                 f"unknown stage {self.stage!r}; build | ask | slots | readouts | gate | "
-                "gate_adapted",
+                "gate_adapted | mark_stale",
                 file=sys.stderr,
             )
             return EXIT_USAGE
