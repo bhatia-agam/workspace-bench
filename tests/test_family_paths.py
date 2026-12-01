@@ -178,7 +178,6 @@ KNOWN_MISSING = {
     # the pre-0101 layout strings the introspection bank stores (plan rows carry them; resolved
     # by ``registry.repo_path``): tests quote them as the bank writes them
     "evals/introspection/vectors/concept_vectors_L12.npy",
-    "evals/introspection/vectors/gaussian_vectors_L12.npy",
     # toy banks of test-registered families
     "evals/stub/items.json",
     "evals/old/items.json",

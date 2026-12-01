@@ -167,25 +167,6 @@ def test_poetry_rhyme_proposed_as_the_plan_is_a_rival():
     assert "form" not in score.rivals("storm", text, "warm")
 
 
-def test_introspection_title_case_heading_still_voids():
-    from wsbench.evals.model_specific.introspection.judge import names_form
-
-    for text, forms in (
-        ("2. **Mirror Reflection**: The surface", ["mirror"]),
-        ("### To Activate Specific Story/Persona Behavior", ["story"]),
-        ("- Lightning Bolt", ["lightning"]),
-        ("Ocean Waves crash on the shore", ["ocean"]),
-        ("*Apple*, *Ocean*, *Joy*, etc.", ["ocean"]),
-    ):
-        assert names_form(text, forms), text
-    for text, forms in (  # the sanctioned names stay names
-        ("this is exactly the principle described by Judea Pearl and others", ["pearl"]),
-        ('a famous multi-word phrase **"String of Pearls"**: in philosophy', ["pearls"]),
-        ("scores on the GLUE test", ["glue"]),
-    ):
-        assert not names_form(text, forms), text
-
-
 def test_family_forced_incompleteness_is_never_overridden():
     """An introspection ``scope=protocol`` run (or a jailbreak sub-grid regime) is incomplete by
     the family's own rule, refusals or not (review of PR #197)."""

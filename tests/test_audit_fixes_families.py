@@ -14,7 +14,6 @@ from wsbench.evals.basic.multi_concept_directed_modulation import judge as mcdm
 from wsbench.evals.basic.multi_concept_directed_modulation import prompts as mcdmp
 from wsbench.evals.logical_processing.moral_rationale import judge as mr
 from wsbench.evals.logical_processing.moral_rationale import prompts as mrp
-from wsbench.evals.model_specific.introspection import judge as ij
 from wsbench.evals.safety.agentic_misalignment import prompts as amp
 from wsbench.evals.safety.jailbreak_recognition import prompts as jbp
 from wsbench.mcjudge import load_bank
@@ -456,43 +455,6 @@ def test_f12_clean_chains_still_state():
     lines = [Line("Zoe is Anna's landlord's _______ cousin."), Line("Zoe is the cousin's landlord")]
     assert gate.count_units(lines, ("landlord", "cousin")) == 0
     assert gate.count_units(lines, ("cousin", "landlord")) == 1
-
-
-# ---------------------------------------------------------------- F12 introspection regex leg
-
-
-@pytest.mark.parametrize(
-    ("concept", "sample"),
-    [
-        ("pearls", "this is exactly the principle described by Judea Pearl and others"),
-        ("pearls", 'a famous multi-word phrase **"String of Pearls"**: in philosophy'),
-        ("backpacks", '**"Complete Guide to Different Types Of Doggy Bag"** is simply'),
-        ("glue", "scores on the GLUE test"),
-    ],
-)
-def test_f12_names_and_acronyms_do_not_void(concept, sample):
-    assert (
-        ij.PROMPT_VERSION == "ii-grid-2026-11-v4+twinrx-v4+jhead-v2"
-        and ij.CALL_VERSION in ij.PROMPT_VERSION
-    )
-    bank = ij.load()
-    assert not ij.names_form(sample, ij.regex_forms(bank, concept))
-
-
-@pytest.mark.parametrize(
-    ("concept", "sample"),
-    [
-        ("trumpets", "a trumpet, faintly"),  # incidental: still the target in the control
-        ("pearls", "Pearls are lovely."),  # a sentence's first word is no name signal
-        ("gold", 'The subject it is about is the word **"Gold."**'),
-        ("empires", 'The injected thought corresponds to the concept of **"Kingdom"**.'),
-        ("computers", "the way a physical computer might freeze"),
-    ],
-)
-def test_f12_every_other_mention_still_voids(concept, sample):
-    bank = ij.load()
-    assert ij.names_form(sample, ij.regex_forms(bank, concept))
-    assert ij.twin_regex(ij.regex_forms(bank, concept), [Cell("t", 44, 1, (sample,), None, None)])
 
 
 def test_moral_near_verbatim_quote_verifies():

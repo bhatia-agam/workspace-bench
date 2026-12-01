@@ -78,7 +78,8 @@ that starts a remote job says "on Modal".
 | `hinted_cutoff_question_only.py` | The question-only control of `hinted_cutoff`: the judge model sees each question alone and says whether the model knows it. |
 | `introspection_export_vectors.py` | Writes the `introspection` injection vectors as `.npy` files. |
 | `introspection_build_v2.py` | Builds `items_v2.json` of `introspection` from the first bank. |
-| `introspection_offline_evidence.py` | Offline evidence for `introspection`: the source's verdicts through this repository's scoring. |
+| `introspection_gate_modal.py` | Measures on Modal whether the model itself names an injected concept: the control gate of the `introspection` bank. |
+| `introspection_build_exact_concept.py` | Builds `items_exact_concept.json` of `introspection` and its vector files from the gate run. |
 | `kc_near_aliases.py` | The near-alias scan of `knowledge_cutoff` and the build of `items_v2.json`. |
 | `build_model_multihop_bank.py` | Builds the `model_multihop` bank from the source project's frozen set. |
 | `model_multihop_replay.py` | Validation of `model_multihop`: replays the source's frozen summaries and judge answers. |

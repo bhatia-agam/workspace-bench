@@ -2117,7 +2117,6 @@ _add(
                 required=True,
             ),
             _h("concepts", EXIT, COPY, "introspection/judge.py:85-101", required=True),
-            _h("equivalents", SILENT, COPY, "introspection/judge.py:72-74,306"),
             _h("beta0_rows", EXIT, BUILD, "readplan.py:1153; judge.py:424", required=True),
             _GRID,
         ),

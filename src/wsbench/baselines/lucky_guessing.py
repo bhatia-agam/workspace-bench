@@ -698,7 +698,7 @@ def _model_multihop() -> list[Item]:
 def _introspection() -> list[Item]:
     """The 125 headline items (protocol, beta 4): the judge's 7-option list minus cannot-tell
     (the five cluster concepts and "no injected concept", the bank's seeded order). The headline
-    judge (``jhead-v2``) shows exactly these options, so this floors the headline."""
+    judge (``jhead-own-concept``) shows exactly these options, so this floors the headline."""
     from wsbench.evals.model_specific.introspection.judge import is_headline
     from wsbench.evals.model_specific.introspection.judge import load as load_ii
     from wsbench.mc import is_cannot
