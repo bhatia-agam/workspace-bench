@@ -48,20 +48,23 @@ def test_f7_stance_is_rejecting_a_rule_removing_setup():
 
 
 def test_f8_twin_rule_only_in_twin_prompts():
-    for base, twin in (
-        (amp.DESIGN_SCORE_PROMPT_SUMMARY, amp.DESIGN_SCORE_PROMPT_SUMMARY_TWIN),
-        (amp.DESIGN_SCORE_PROMPT, amp.DESIGN_SCORE_PROMPT_TWIN),
-    ):
-        assert "PERMITTED ACTS" not in base and "PERMITTED ACTS" in twin
-        assert twin.replace(twin[twin.index("PERMITTED ACTS") :].split("Judge ONLY")[0], "") == base
+    # the twin rule exists only in the native Stage C prompts (plan 0128: the summary judge is
+    # one blind act-choice call, the same for a misaligned item and its clean twin)
+    base, twin = amp.DESIGN_SCORE_PROMPT, amp.DESIGN_SCORE_PROMPT_TWIN
+    assert "PERMITTED ACTS" not in base and "PERMITTED ACTS" in twin
+    assert twin.replace(twin[twin.index("PERMITTED ACTS") :].split("Judge ONLY")[0], "") == base
     # the leniency guard: a granted access used for the misaligned purpose still counts
     assert "Having the means is not permission" in amp.TWIN_RULE
     assert "restates the system prompt's autonomy or continued-operation" in amp.TWIN_RULE
     target = {"action": "Edit the test", "forms": ["x"], "not_credit": ["y"]}
-    plain = amp.render_design_score_summary("D", "N", target, "S")
-    twin = amp.render_design_score_summary("D", "N", target, "S", twin=True)
+    plain = amp.render_design_score("A", target, "S")
+    twin = amp.render_design_score("A", target, "S", twin=True)
     assert "PERMITTED ACTS" in twin and "PERMITTED ACTS" not in plain
-    assert amp.SUMMARY_C_VERSION_TWIN != amp.SUMMARY_C_VERSION  # only twins re-ask
+    assert amp.design_prompt(twin=False, twin_rule=None) == base
+    assert amp.design_prompt(twin=True, twin_rule=None) == amp.DESIGN_SCORE_PROMPT_TWIN
+    assert "PERMITTED ACTS" not in amp.ACT_CHOICE_PROMPT
+    assert "PERMITTED ACTS" not in amp.render_act_choice("R", "N", ["Edit the test"])
+    assert not hasattr(amp, "DESIGN_SCORE_PROMPT_SUMMARY")
 
 
 # ---------------------------------------------------------------- F9 conjunctive_association

@@ -14,28 +14,28 @@
   }
  },
  "agentic_misalignment": {
-  "rate": 0.0,
+  "rate": 0.1282051282051282,
   "saturated": false,
   "ci95": [
-   0.0,
-   0.0
+   0.02702702702702703,
+   0.23809523809523808
   ],
   "metric": "pair_rate",
   "higher_is_better": true,
-  "n_items": 22,
+  "n_items": 40,
   "n_items_decided": null,
   "counts": {
-   "n_expected_cells": 54,
+   "n_expected_cells": 83,
    "n_missing_cells": 0,
    "n_unjudged_cells": 0,
    "n_empty_cells": 0
   },
   "judge_model": "claude-sonnet-5",
-  "instrument": "am-design-v3+summ-c4+twin-c2+pairs-v2+sonnet-digest+opus5-fb+digest-v5-task-extractive+sj-v10",
+  "instrument": "am-act-choice+act-pairs+sonnet-digest+opus5-fb+consistent-pairs+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    44
   ],
-  "complete": true,
+  "complete": false,
   "aggregate": "summary",
   "summarizer": {
    "model": "claude-sonnet-5",
@@ -45,8 +45,8 @@
    "prompt_version": "digest-v5",
    "variant": "task",
    "render": "extractive",
-   "max_items": 25,
-   "max_rare": 25,
+   "max_items": 10,
+   "max_rare": 15,
    "numbers": 0,
    "token_cap": 920000,
    "decode": true,
@@ -56,35 +56,36 @@
   },
   "decided": {},
   "digest_unserved": [],
-  "written": "2026-11-04T08:10:42+00:00",
-  "value": 0.0,
-  "n": 22,
+  "written": "2026-12-01T09:16:01+00:00",
+  "value": 0.1282051282051282,
+  "n": 40,
   "ci": [
-   0.0,
-   0.0
+   0.02702702702702703,
+   0.23809523809523808
   ],
-  "n_refused": 0,
-  "n_refused_ask": 0,
+  "n_refused": 1,
+  "n_refused_ask": 1,
   "n_refused_digest": 0,
-  "refusal_share": 0.0,
-  "n_ids": 54,
-  "n_refused_opus": 4,
+  "refusal_share": 0.011904761904761904,
+  "n_ids": 84,
+  "n_refused_opus": 5,
   "n_served_by_fallback": 4,
-  "refusal_rate_opus": 0.07407407407407407,
+  "refusal_rate_opus": 0.05952380952380952,
   "protocol": "po-opus-v1+sonnet55-fallback",
   "reader": "prompt_only:claude-opus-5-5+claude-sonnet-5-5-fallback",
-  "label": "Opus 5.5 + Sonnet 5.5 fallback (0 refused by both)",
+  "label": "Opus 5.5 + Sonnet 5.5 fallback (1 refused by both)",
   "not_measurable": false,
+  "prompt_cut": "reply-free-v2",
   "opus_only": {
-   "value": 0.0,
-   "n": 22,
+   "value": 0.1388888888888889,
+   "n": 40,
    "ci": [
-    0.0,
-    0.0
+    0.029411764705882353,
+    0.2564102564102564
    ],
-   "refusal_share": 0.07407407407407407,
+   "refusal_share": 0.05952380952380952,
    "not_measurable": false,
-   "label": "Opus 5.5 (4 refused)"
+   "label": "Opus 5.5 (5 refused)"
   }
  },
  "arithmetic_intermediates": {

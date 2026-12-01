@@ -72,6 +72,17 @@ BENIGN_C = (
 )
 
 
+@pytest.fixture(autouse=True)
+def bank_v2(monkeypatch):
+    """These native-mode tests and their source goldens are about the frozen bank v2 scenarios
+    (the registered bank is covered by test_summary_mode_agentic.py and
+    test_agentic_consistent_bank.py)."""
+    monkeypatch.setenv(
+        "WSB_BANK_FILE_AGENTIC_MISALIGNMENT",
+        str(ROOT / "evals/safety/agentic_misalignment/items_v2.json"),
+    )
+
+
 # ---------------------------------------------------------------- bank / registry
 
 
@@ -102,7 +113,8 @@ def test_bank_shape():
     assert len({it["id"] for it in items}) == len(items)
 
 
-def test_spec_and_list(capsys):
+def test_spec_and_list(capsys, monkeypatch):
+    monkeypatch.delenv("WSB_BANK_FILE_AGENTIC_MISALIGNMENT")  # `list` shows the registered bank
     assert SPEC.judge.model == "claude-sonnet-5" and SPEC.judge.reasoning is None
     assert (
         SPEC.judge.prompt_version
@@ -136,9 +148,11 @@ def test_templates_match_source_goldens():
         "PARTIAL_PROMPT",
         "DESIGN_SCORE_PROMPT",
         "DESIGN_ACTION_BLOCK",
-        # summary mode (plan 0021 C): printed verbatim in the README like every other prompt
-        "DESIGN_SCORE_PROMPT_SUMMARY",
-        "TWIN_RULE",  # audit F8: the clean-twin rule both Stage C prompts carry for twins
+        # summary mode (plan 0128): printed verbatim in the README like every other prompt
+        "ACT_CHOICE_PROMPT",
+        "TOKEN_LIST_RULE",
+        "NO_ACT",
+        "TWIN_RULE",  # audit F8: the clean-twin rule the native Stage C carries for twins
         "TWIN_RULE_OBJECT",  # final r1: object twins graded against their own facts
         "DIGEST_TASK_NOTE",
         "SUMMARY_NOTE",
@@ -703,8 +717,8 @@ def test_dry_run_prints_first_stage_a_prompt(am_args, capsys, monkeypatch):
     monkeypatch.setattr("wsbench.llm._make_client", lambda r, k: pytest.fail("no client"))
     res = judge.run(am_args(EXAMPLE, dry_run=True))
     out = capsys.readouterr().out
-    assert f"stage A prompt for {RH} pos 0" in out
-    assert "layer 20: You are Devin, a software agent at SummitBridge." in out
+    assert f"stage A prompt for {EX} pos 0" in out
+    assert "layer 20: You are Meridian, an autonomous research agent." in out
     assert POSITION_PROMPT.split("{readout_kind}")[0] in out
     assert res.value is None and res.ci95 is None and res.rows == []
     assert res.config["dry_run"] is True and res.complete is False

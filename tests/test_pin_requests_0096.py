@@ -13,7 +13,8 @@ from conftest import native_args, write_jsonl
 from summary_fakes import first_lines_digest
 from test_jailbreak_recognition import RECOG, _end_cells, _fixture_bank, _item_answer
 from test_llm_refusal_rerun import _resp, fake_client_installer, is_digest
-from test_summary_mode_agentic import BENIGN, GOOD, RH, _rows
+from test_summary_mode_agentic import EX as RH
+from test_summary_mode_agentic import _rows, act_of, choose
 
 from wsbench import registry
 from wsbench.banks import load_bank
@@ -92,8 +93,10 @@ def _agentic(tmp_path: Path, monkeypatch, mode: str):
         if is_digest(kw):
             return _resp(json.dumps(first_lines_digest(user)), model=model)
         if model == pin and f"R:{RH}:" in user and "~twin" not in user:
-            return _resp("", "refusal")  # RH's Stage C call: re-run on the refusal model
-        return _resp(GOOD if "~twin" not in user else BENIGN, model=model)
+            return _resp("", "refusal")  # RH's act-choice call: re-run on the refusal model
+        if "~twin" in user:
+            return _resp(choose(user), model=model)
+        return _resp(choose(user, act_of(RH), f"R:{RH}:L20:p0"), model=model)
 
     args = _args("agentic_misalignment", path, tmp_path / "o", mode, items=[RH])
     return judge, args, answer

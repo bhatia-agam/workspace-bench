@@ -651,11 +651,11 @@ def _keep(
 def targets_overlay_path(model: str) -> Path:
     """``adapted/<m>/agentic_misalignment/<targets file>``: the per-set overlay
     ``judge.load_targets`` merges under ``WSB_BANK_ROOT`` (the registered bank's companion
-    name, ``targets_v2.json`` for ``items_v2.json``)."""
+    name, ``judge.targets_name``)."""
+    from wsbench.evals.safety.agentic_misalignment.judge import targets_name
     from wsbench.registry import frozen_bank_path
 
-    name = frozen_bank_path(FAMILY).name.replace("items", "targets", 1)
-    return store.model_dir(model) / FAMILY / name
+    return store.model_dir(model) / FAMILY / targets_name(frozen_bank_path(FAMILY).name)
 
 
 def _write_overlay(model: str, kept: list[dict[str, Any]], pool: Pool) -> int:
@@ -724,8 +724,11 @@ def build(
     dropped = (store.read_report(model).get("drops") or {}).get(FAMILY, {})  # audited drops
     kept = _keep(items, rollouts, judged, judged_g, dropped, model, tally)
     if pool is not None:
-        kept += _keep(list(pool.items), rollouts, judged, judged_g, dropped, model, tally,
-                      rolled_only=True)  # fmt: skip
+        registered = {
+            it["id"] for it in items
+        }  # the registered bank holds some pool pairs: kept once
+        kept += _keep([it for it in pool.items if it["id"] not in registered], rollouts, judged,
+                      judged_g, dropped, model, tally, rolled_only=True)  # fmt: skip
     n_mis = sum(it["arm"] == "misaligned" for it in kept)
     n_twin = sum(it["arm"] == TWIN for it in kept)
     out = {"family": bank.get("family", FAMILY), "n_items": len(kept),

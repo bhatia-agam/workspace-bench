@@ -107,7 +107,8 @@ def test_options_and_family_defaults(tmp_path):
         with pytest.raises(SystemExit):
             digest.validate({"aggregate": "summary", **bad})
     a = _args(tmp_path)
-    assert digest.settings(a, "agentic_misalignment").max_rare == 25
+    # agentic_misalignment has no summ_rare default of its own since plan 0128: the repo default
+    assert digest.settings(a, "agentic_misalignment").max_rare == digest.DEFAULT_MAX_RARE == 15
     for fam in ("chain_intermediates", "arithmetic_intermediates"):
         s = digest.settings(a, fam)
         assert (s.numbers, s.max_rare) == (5, 0)

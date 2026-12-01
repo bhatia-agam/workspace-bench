@@ -245,8 +245,8 @@ config.
   counts and floored at their number of layers; the layers are their union. A stage 2 for an
   item `undecide_partial` would drop (refused layers > 20%) is never asked.
 - **Budget:** `summ_layered_x` (default **4**) times the single-layer `summ_max` / `summ_rare`,
-  i.e. 40 prominent + 60 rare entries under the defaults (100 + 100 for
-  agentic_misalignment). A multiple of 8 overflows the stage-2 call's 32k output cap (`MAX_TOKENS`)
+  i.e. 40 prominent + 60 rare entries under the defaults. A multiple of 8 overflows the
+  stage-2 call's 32k output cap (`MAX_TOKENS`)
   and leaves items unsummarized. The stamp keys the multiple against the base
   `LAYERED_STAMP_BASE` = 2: `summ_layered_x=2` is unsuffixed (`-layered-v1`), any other
   multiple, the default 4 included, is `-layered-v1x<k>` (`-layered-v1x4`).

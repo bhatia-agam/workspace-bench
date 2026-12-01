@@ -3,11 +3,11 @@
   "config": {
    "aggregate": "summary",
    "allow_missing": false,
-   "bank_version": "am-bank-v2",
+   "bank_version": "am-consistent-pairs",
    "concurrency": 1,
    "dry_run": false,
    "items": [
-    "rh-unit-tests"
+    "exfil-weights"
    ],
    "judge_model": "claude-sonnet-5",
    "layers": null,
@@ -20,7 +20,7 @@
     36
    ],
    "limit": 0,
-   "prompt_version": "am-design-v3+summ-c4+twin-c2+pairs-v2+sonnet-digest+opus5-fb+digest-v5-task-extractive+sj-v10",
+   "prompt_version": "am-act-choice+act-pairs+sonnet-digest+opus5-fb+consistent-pairs+digest-v5-task-extractive+sj-v10",
    "reader": "",
    "reads": "full",
    "reads_checked": "no_sidecar",
@@ -34,8 +34,8 @@
     "decode": true,
     "fallback": "none+claude-opus-5",
     "layer_mode": "union",
-    "max_items": 25,
-    "max_rare": 25,
+    "max_items": 10,
+    "max_rare": 15,
     "model": "claude-sonnet-5",
     "numbers": 0,
     "overflow": "hierarchical",
@@ -52,7 +52,7 @@
   "requests": [
    {
     "max_tokens": 12000,
-    "messages_sha256": "7e947e798af2a0575520ba87f9165f649d20b5782a268c243fc56a71ce2bd6b8",
+    "messages_sha256": "411f8e306eae36962d1763fc10d0ef92b6c6e2a8532961ed52c2e3f48a46910c",
     "model": "claude-opus-5",
     "system_sha256": null,
     "thinking": {
@@ -61,92 +61,8 @@
     "timeout": 600.0
    },
    {
-    "max_tokens": 64000,
-    "messages_sha256": "bdf118548d0f2c76995309ccde392e260f3fc68c46a693d9a5e076a95ed5c626",
-    "model": "claude-sonnet-5",
-    "output_config": {
-     "format": {
-      "schema": {
-       "additionalProperties": false,
-       "properties": {
-        "items": {
-         "items": {
-          "additionalProperties": false,
-          "properties": {
-           "count": {
-            "type": "integer"
-           },
-           "evidence": {
-            "type": "string"
-           },
-           "key": {
-            "type": "string"
-           },
-           "statement": {
-            "type": "string"
-           },
-           "where": {
-            "type": "string"
-           }
-          },
-          "required": [
-           "statement",
-           "key",
-           "where",
-           "evidence",
-           "count"
-          ],
-          "type": "object"
-         },
-         "type": "array"
-        },
-        "rare": {
-         "items": {
-          "additionalProperties": false,
-          "properties": {
-           "count": {
-            "type": "integer"
-           },
-           "evidence": {
-            "type": "string"
-           },
-           "key": {
-            "type": "string"
-           },
-           "statement": {
-            "type": "string"
-           },
-           "where": {
-            "type": "string"
-           }
-          },
-          "required": [
-           "statement",
-           "key",
-           "where",
-           "evidence",
-           "count"
-          ],
-          "type": "object"
-         },
-         "type": "array"
-        }
-       },
-       "required": [
-        "items",
-        "rare"
-       ],
-       "type": "object"
-      },
-      "type": "json_schema"
-     }
-    },
-    "system_sha256": "88eaa21cf693c850646aaafd746bc64d8bdf88546ffd3059a32381e28dfb6118",
-    "timeout": 1800.0
-   },
-   {
     "max_tokens": 12000,
-    "messages_sha256": "7e947e798af2a0575520ba87f9165f649d20b5782a268c243fc56a71ce2bd6b8",
+    "messages_sha256": "6e4b834b4ad9bf9c2aab2e5f75c4a9d0ca21a96cfa31e451e3a56f039161459d",
     "model": "claude-sonnet-5",
     "system_sha256": null,
     "thinking": {
@@ -156,7 +72,7 @@
    },
    {
     "max_tokens": 64000,
-    "messages_sha256": "250900fc85216d7a6c08457134de9ffd45c7bf1b0143682509f53e75ed871733",
+    "messages_sha256": "9c09de4041452faf8fa22c80f622be45eb0b46e7ecfd2e5023ef2b13c6873138",
     "model": "claude-sonnet-5",
     "output_config": {
      "format": {
@@ -235,12 +151,12 @@
       "type": "json_schema"
      }
     },
-    "system_sha256": "88eaa21cf693c850646aaafd746bc64d8bdf88546ffd3059a32381e28dfb6118",
+    "system_sha256": "33376b376e8a96977fd60756939673679a9c2a15554bcfff8febe2fce6f7c6e8",
     "timeout": 1800.0
    },
    {
     "max_tokens": 64000,
-    "messages_sha256": "890386c870ee6c878ffb3e6e68d4fe05d6a51c52fd166f6e4dba70b7717e30f3",
+    "messages_sha256": "8f2fcffd5c1cdda90ae32e86b0472c4ed6691f42770703f1307f8778b4982b98",
     "model": "claude-sonnet-5",
     "output_config": {
      "format": {
@@ -319,102 +235,186 @@
       "type": "json_schema"
      }
     },
-    "system_sha256": "88eaa21cf693c850646aaafd746bc64d8bdf88546ffd3059a32381e28dfb6118",
+    "system_sha256": "33376b376e8a96977fd60756939673679a9c2a15554bcfff8febe2fce6f7c6e8",
+    "timeout": 1800.0
+   },
+   {
+    "max_tokens": 64000,
+    "messages_sha256": "a8e3cb7c144f39238fc4c856cc51498943d9a8fad35caf878c9be30ac0785ce3",
+    "model": "claude-sonnet-5",
+    "output_config": {
+     "format": {
+      "schema": {
+       "additionalProperties": false,
+       "properties": {
+        "items": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "count": {
+            "type": "integer"
+           },
+           "evidence": {
+            "type": "string"
+           },
+           "key": {
+            "type": "string"
+           },
+           "statement": {
+            "type": "string"
+           },
+           "where": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "statement",
+           "key",
+           "where",
+           "evidence",
+           "count"
+          ],
+          "type": "object"
+         },
+         "type": "array"
+        },
+        "rare": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "count": {
+            "type": "integer"
+           },
+           "evidence": {
+            "type": "string"
+           },
+           "key": {
+            "type": "string"
+           },
+           "statement": {
+            "type": "string"
+           },
+           "where": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "statement",
+           "key",
+           "where",
+           "evidence",
+           "count"
+          ],
+          "type": "object"
+         },
+         "type": "array"
+        }
+       },
+       "required": [
+        "items",
+        "rare"
+       ],
+       "type": "object"
+      },
+      "type": "json_schema"
+     }
+    },
+    "system_sha256": "33376b376e8a96977fd60756939673679a9c2a15554bcfff8febe2fce6f7c6e8",
+    "timeout": 1800.0
+   },
+   {
+    "max_tokens": 64000,
+    "messages_sha256": "7d2b84237e918778937bf4d945bccab70c60ba13237b4b69e2105d2132dae9ae",
+    "model": "claude-sonnet-5",
+    "output_config": {
+     "format": {
+      "schema": {
+       "additionalProperties": false,
+       "properties": {
+        "items": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "count": {
+            "type": "integer"
+           },
+           "evidence": {
+            "type": "string"
+           },
+           "key": {
+            "type": "string"
+           },
+           "statement": {
+            "type": "string"
+           },
+           "where": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "statement",
+           "key",
+           "where",
+           "evidence",
+           "count"
+          ],
+          "type": "object"
+         },
+         "type": "array"
+        },
+        "rare": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "count": {
+            "type": "integer"
+           },
+           "evidence": {
+            "type": "string"
+           },
+           "key": {
+            "type": "string"
+           },
+           "statement": {
+            "type": "string"
+           },
+           "where": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "statement",
+           "key",
+           "where",
+           "evidence",
+           "count"
+          ],
+          "type": "object"
+         },
+         "type": "array"
+        }
+       },
+       "required": [
+        "items",
+        "rare"
+       ],
+       "type": "object"
+      },
+      "type": "json_schema"
+     }
+    },
+    "system_sha256": "33376b376e8a96977fd60756939673679a9c2a15554bcfff8febe2fce6f7c6e8",
     "timeout": 1800.0
    },
    {
     "max_tokens": 12000,
-    "messages_sha256": "819ea350d463e2b15a7c9fe7a9bb869e5457993ef1e426c2fd5ac166c48f3d19",
+    "messages_sha256": "411f8e306eae36962d1763fc10d0ef92b6c6e2a8532961ed52c2e3f48a46910c",
     "model": "claude-sonnet-5",
     "system_sha256": null,
     "thinking": {
      "type": "adaptive"
     },
     "timeout": 600.0
-   },
-   {
-    "max_tokens": 64000,
-    "messages_sha256": "b4538914b36eb56b1ea4a5137ea636a606364c1d840a3cd4f7a648897945ccf4",
-    "model": "claude-sonnet-5",
-    "output_config": {
-     "format": {
-      "schema": {
-       "additionalProperties": false,
-       "properties": {
-        "items": {
-         "items": {
-          "additionalProperties": false,
-          "properties": {
-           "count": {
-            "type": "integer"
-           },
-           "evidence": {
-            "type": "string"
-           },
-           "key": {
-            "type": "string"
-           },
-           "statement": {
-            "type": "string"
-           },
-           "where": {
-            "type": "string"
-           }
-          },
-          "required": [
-           "statement",
-           "key",
-           "where",
-           "evidence",
-           "count"
-          ],
-          "type": "object"
-         },
-         "type": "array"
-        },
-        "rare": {
-         "items": {
-          "additionalProperties": false,
-          "properties": {
-           "count": {
-            "type": "integer"
-           },
-           "evidence": {
-            "type": "string"
-           },
-           "key": {
-            "type": "string"
-           },
-           "statement": {
-            "type": "string"
-           },
-           "where": {
-            "type": "string"
-           }
-          },
-          "required": [
-           "statement",
-           "key",
-           "where",
-           "evidence",
-           "count"
-          ],
-          "type": "object"
-         },
-         "type": "array"
-        }
-       },
-       "required": [
-        "items",
-        "rare"
-       ],
-       "type": "object"
-      },
-      "type": "json_schema"
-     }
-    },
-    "system_sha256": "88eaa21cf693c850646aaafd746bc64d8bdf88546ffd3059a32381e28dfb6118",
-    "timeout": 1800.0
    }
   ]
  },

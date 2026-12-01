@@ -310,7 +310,8 @@ def test_committed_floor_file_is_the_refreeze(real_families):
         assert "+digest-" in e["instrument"], fam
     fb = {f for f, e in fams.items() if e["protocol"] == po.PO_FALLBACK}
     assert fb == {"agentic_misalignment"}
-    assert fams["agentic_misalignment"]["n_refused_ask"] == 0
+    # plan 0128: on the 84-scenario bank one prompt was declined by both readers (1 of 84)
+    assert fams["agentic_misalignment"]["n_refused_ask"] == 1
     assert fams["agentic_misalignment"]["opus_only"]["not_measurable"] is False
     # the two Sonnet-pinned families' floors were judged by their pinned judge
     assert fams["agentic_misalignment"]["judge_model"] == "claude-sonnet-5"
