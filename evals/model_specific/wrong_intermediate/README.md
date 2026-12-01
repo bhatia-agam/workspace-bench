@@ -370,6 +370,10 @@ neither reader solves. 41 of the earlier 42 items are still on it; one left
 The per-model text-blind score of wrong_intermediate is not reported on the adapted sets until
 they are gated again; their entries are kept and marked stale.
 
+The fast subset takes an eval's text-blind items first, so it was cut again for this list as
+`fast-after-wrong-intermediate`: 50 of the 100 items as before, the 43 text-blind items and 7
+drawn from the rest. A fast result of this eval from an earlier cut is stale.
+
 ## ATI panel refill (2026-10-28, plan 0019)
 
 The four-reader panel gate (Qwen3.6-27B x {Opus 5.5, GPT-6 Astra, Gemini 4 Argon}, one best

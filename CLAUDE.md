@@ -1329,6 +1329,16 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   earlier row and FAST file stays valid. `tests/test_fast_core_half.py` pins it as `LATEST`
   (`RECUT_ROLE`) and the cut before it as `AFTER_INTRO`. Wherever this bullet says another
   cut is the default, read `fast-after-role-bound`.
+  **Plan 0136 (2026-12-01): `fast.DEFAULT = "fast-after-wrong-intermediate"`, the eighth
+  re-cut** (same command and seed, after wrong_intermediate's text-blind list was gated again
+  under its quote-only judge with two readers; its bank and read plan are the same):
+  `fast_after_wrong_intermediate.json` differs from `fast_after_role_bound.json` in `version`
+  and in that family's entry alone (50 units in both, the 43 text-blind ids first and 7 from
+  the rest, 44 units kept), so every other family's earlier row and FAST file stays valid.
+  `tests/test_fast_core_half.py` pins it as `LATEST` (`RECUT_WRONG`) and the cut before it as
+  `AFTER_ROLE`; the outcome-selected files hold the earlier list
+  (`tests/test_fast_subset.py`, `EARLIER_ATI_LIST`). Wherever this bullet says another cut is
+  the default, read `fast-after-wrong-intermediate`.
   **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
   Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
   note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is

@@ -69,6 +69,9 @@ after judging (it had a version suffix); no call was re-asked and no readout was
   (Qwen3.6-27B and Claude Opus) instead of four (plan 0141): three answers per reader per item.
   Opus names the wrong bridge on no item, Qwen on 57 of 100; 43 items are on the list (42
   before; 41 of them stay). The logit-lens L63 entry's text-blind part is 1 of 43.
+- Fast subset. The cut takes the text-blind items first, so it is cut again as
+  `fast-after-wrong-intermediate` (same command and seed): this eval's 50 items are the 43
+  text-blind items and 7 of the rest; the other 17 evals' entries are byte-identical.
 
 ## 5. Done when
 

@@ -1182,6 +1182,9 @@ FROZEN_FAST_FILES = {
     # plan 0137's re-cut, the default until plan 0126 re-cut it as fast-after-role-bound for
     # role_bound_association's stated-acts bank
     "fast-after-introspection": "b172fd0c2c3688590a1be48e76339ee31042acbe5e68f1950c43558bd54c088d",
+    # plan 0126's re-cut, the default until plan 0136 re-cut it as fast-after-wrong-intermediate
+    # after wrong_intermediate's text-blind list was gated again
+    "fast-after-role-bound": "3e032720f95e5afbcfbfcfe860d9a5183754060259dd4ac0d6799fdcdc851734",
 }
 # another selection than the five outcome-selected versions
 CORE_HALF_RECORDS = {
@@ -1192,6 +1195,7 @@ CORE_HALF_RECORDS = {
     "fast-after-chain-intermediates",
     "fast-after-arithmetic-intermediates",
     "fast-after-introspection",
+    "fast-after-role-bound",
 }
 
 
