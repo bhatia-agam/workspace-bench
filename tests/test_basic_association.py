@@ -120,9 +120,9 @@ def test_registered_spec(real_families):
 
     assert SPEC.group == "association" and SPEC.metric == "pass_rate"  # plan 0107
     assert SPEC.judge.model == DEFAULT_JUDGE
-    # the stamp adds the gate (gate-a2) and the bank (bank-v5); the calls stay keyed as before
-    assert SPEC.judge.prompt_version == ASSOC_PV == "assoc-mc-2026-11-01-v3+gate-a2+bank-v5"
-    assert CALL_VERSION == "assoc-mc-2026-11-01-v3"
+    # the stamp adds the quote check (quote-check) and the bank (bank-v5)
+    assert SPEC.judge.prompt_version == ASSOC_PV == "assoc-named+quote-check+bank-v5"
+    assert CALL_VERSION == "assoc-named"
     assert SPEC.calls_per_arm == "≈ 200" and str(SPEC.bank).endswith("items_v5.json")
 
 

@@ -1,33 +1,13 @@
-"""association (bank v2, plan 0039): one 8-way MC (+ cannot tell) per item over a digest of every
-read cell (summary mode, the default) or per (item, layer) (native, ``opts=aggregate=native``,
-the ATI gate instrument), then a deterministic gate on the quote.
+"""association (bank v2, plan 0039; judge of plan 0123): one 8-way MC (+ cannot tell) per item
+over a digest of every read cell (summary mode, the default) or per (item, layer) (native,
+``opts=aggregate=native``, the ATI gate instrument). The judge is asked once, and reads the
+note-taker's digest as it is: no line is added with knowledge of the options.
 
-Gate of a pick (C3; ``digest.quote_ok`` is THE verifier, the family only adds conditions):
+An item passes when the judge picks the gold and its quote is found in a readout line
+(``digest.quote_ok``, the one deterministic check). A gold pick whose quote is not found is
+re-asked once (key ``<key>|retry1``) for the quote only: the option stays the first answer's.
+A second miss is ``gold_unverified`` (fail); a failed call is undecided."""
 
-1. not gold -> fail (distractor / cannot tell / invalid); api_fail -> undecided.
-2. the quote must verify (``digest.quote_ok``) against the item's evidence lines (summary) or
-   ``digest.native_lines`` (native); a miss is re-asked ONCE (C4, key ``<key>|retry1``) and the
-   retried answer is gated from step 1; a second miss -> ``gold_unverified`` (fail).
-2b. token readouts (``sampling == tokens10``): when EVERY line holding the quote also names
-   another shown option (``mc.form_in``), the pick is void -> ``gold_flat_list`` (fail).
-3. the quote names a listed form (gold + ``mc.aliases``, case-blind; a :data:`HOMOGRAPH_GOLDS`
-   gold by :func:`quote_names_gold`: capital kept, never hyphen-glued) -> pass (``listed_form``).
-3b. (round 3) else the PROSE sample holding the quote names a listed form, next to the quote,
-   and no other shown option -> pass (``gold_listed_line``, ``credit = listed_line``;
-   :func:`line_names_gold`).
-3c. (round 3) else another prose evidence sample has a sentence naming a listed form and no
-   other shown option -> pass (``gold_listed_evidence``; :func:`evidence_names_gold`). 3b and
-   3c test the other options by ALL their forms (:func:`other_option_forms`) and apply only
-   when the quote itself names none of them.
-4. a quote without Latin letters that names no listed form -> ``gold_unlisted_script`` (fail).
-4b. a quote holding a :data:`HOMOGRAPH_GOLDS` gold only lowercased or hyphen-glued ->
-   ``gold_common_word`` (fail; the shape / common word, never re-judged on the quote alone).
-5. otherwise ONE quote-only re-judge (``<key>|quote``): gold again -> ``gold_description``
-   (pass, ``credit = description``); anything else -> ``gold_desc_rejected`` (fail); a failed
-   call -> ``api_fail`` (undecided, ``failed_stage = quote_check``). Code only verifies a pick:
-   no raw-sample support count overrules the judge."""
-
-import re
 from collections import defaultdict
 from collections.abc import Sequence
 from typing import Any
@@ -56,10 +36,6 @@ from .prompts import ASSOC_SEED, CALL_VERSION, CHANCE, PROMPT_VERSION
 
 FAMILY = "association"
 CHANCE_LABEL = "1/8: a forced guess among the 8 substantive options (cannot tell excluded)"
-_LATIN = re.compile(r"[A-Za-zÀ-ɏ]")
-
-# a gold pick's outcome -> pass / fail
-PASSING = {"gold_listed_form", "gold_listed_line", "gold_listed_evidence", "gold_description"}
 
 
 def load_items() -> list[dict[str, Any]]:
@@ -75,11 +51,6 @@ def load_items() -> list[dict[str, Any]]:
     return items
 
 
-def gold_forms(it: dict[str, Any]) -> list[str]:
-    m = it["mc"]
-    return [m["gold"], *m.get("aliases", [])]
-
-
 def build_options(it: dict[str, Any]) -> tuple[list[str], int]:
     """(shown options incl. cannot tell LAST, gold 1-based position). The substantive options are
     shuffled with the item's seed first; the escape is appended by ``mc.options_with_cannot``."""
@@ -87,310 +58,6 @@ def build_options(it: dict[str, Any]) -> tuple[list[str], int]:
     opts = list(dict.fromkeys([m["gold"], *m["distractors"]]))
     shown = mc.options_with_cannot(mc.seeded_shuffle(opts, f"{ASSOC_SEED}:{it['id']}"))
     return shown, shown.index(m["gold"]) + 1
-
-
-# ---------------------------------------------------------------- the deterministic gate
-
-
-def holding_lines(quote: str, lines: Sequence[digest.Line]) -> list[digest.Line]:
-    """The lines that hold ``quote`` by the verifier's own per-line rule
-    (:func:`digest.line_holds`): token lines by piece membership, so a reordered, multi-token
-    or score-annotated token quote is still held by its list (and so can be voided)."""
-    return [ln for ln in lines if digest.line_holds(quote, ln)]
-
-
-# decision Q4 in code: a token list naming this many other bank concepts besides the gold is a
-# flat run of one kind, which singles out none of them (3, not multitoken's 2: the concept pool
-# is common nouns of mixed kinds, so two stray concepts on a related list are not yet a run)
-FLAT_RUN_MIN = 3
-
-
-def bank_concepts(items: Sequence[dict[str, Any]]) -> list[list[str]]:
-    """The bank's concepts, one entry (its forms) each: every item's gold with its aliases, and
-    every distractor with its ``distractor_aliases`` (bank v3; the competitor pool a flat run is
-    drawn from); entries sharing a form are one concept (``multitoken.family.merge_forms``)."""
-    from wsbench.multitoken.family import merge_forms
-
-    raw: list[list[str]] = []
-    for it in items:
-        m = it.get("mc") or {}
-        raw.append([str(f) for f in [m.get("gold"), *m.get("aliases", [])] if f])
-        # bank v3 (round 4) lists each distractor's own forms (translations, variants), so a
-        # distractor named in Chinese or the scene language blocks the gold like its bare form
-        dal = m.get("distractor_aliases") or {}
-        raw += [
-            [str(d), *[str(a) for a in dal.get(d) or []]] for d in m.get("distractors", []) if d
-        ]
-    return merge_forms(raw)
-
-
-def flat_list_void(
-    quote: str,
-    lines: Sequence[digest.Line],
-    others: Sequence[str],
-    sampling: str,
-    *,
-    gold: Sequence[str] = (),
-    rivals: Sequence[Sequence[str]] = (),
-) -> bool:
-    """Step 2b: under token sampling, every line that holds the quote also names another shown
-    option (the mechanical form of "a list holding two or more of the options singles out none
-    of them"), or names >= ``FLAT_RUN_MIN`` other bank concepts (``rivals``, any sharing a form
-    with ``gold`` not counted: a flat run of one kind singles out none of them, decision Q4).
-    A quote held by no single line (a split word) is never voided here."""
-    if sampling != "tokens10":
-        return False
-    held = holding_lines(quote, lines)
-    if not held:
-        return False
-    g = {mc.fold(f).strip() for f in gold}
-    rv = [e for e in rivals if not ({mc.fold(f).strip() for f in e} & g)]
-
-    def run(ln: digest.Line) -> bool:
-        if any(mc.form_in(ln.text, [o]) for o in others):
-            return True
-        return sum(1 for e in rv if mc.form_in(ln.text, e)) >= FLAT_RUN_MIN
-
-    return all(run(ln) for ln in held)
-
-
-_SENTENCE = re.compile(r"(?<=[.!?])\s+|\n+|\u205e")
-# a listed form right after one of these (within the sentence) is denied or meta, not named:
-# 'no explicit "barber" mention', "not a prison"
-_NEGATION = re.compile(r"\b(?:no|not|without|never|nor|isn't|wasn't|aren't|n't)\b[^.!?]*$")
-
-
-def _sentences(text: str) -> list[str]:
-    return [x for x in _SENTENCE.split(text) if x.strip()]
-
-
-def _names_only_gold(sentence: str, forms: Sequence[str], others: Sequence[str]) -> bool:
-    """One sentence names a gold listed form, not after a negation, and no other shown option
-    (``others``: EVERY form of every other shown option, :func:`other_option_forms`, so a
-    distractor's plural, translation or alias blocks exactly as the gold's own forms count).
-    A form written with a capital (a proper name: "Pentagon", "Troy") counts only in that case,
-    so the shape word of "a pentagon-shaped building" is not the Pentagon; a form glued to a
-    following hyphen ("pentagon-shaped") is a modifier and never counts."""
-    if mc.form_in(sentence, others):
-        return False
-    folded = mc.fold(sentence)
-    for f in forms:
-        ff = mc.fold(f).strip()
-        if not ff or not mc.form_in(sentence, [f]):
-            continue
-        proper = f[:1].isupper()
-        # every occurrence by form_in's own rule (whole words; CJK as a substring)
-        pat = re.escape(ff) if mc._CJK.search(ff) else rf"(?<!\w){re.escape(ff)}(?!\w)"
-        for m in re.finditer(pat, folded):
-            if _NEGATION.search(folded[: m.start()]) or folded[m.end() : m.end() + 1] == "-":
-                continue
-            if proper and not _cased_at(sentence, f, folded, m.start()):
-                continue
-            return True
-    return False
-
-
-# Golds whose name is also a common word that the item's own scene invites: ``pentagon``'s scene is
-# a five-sided building, so a readout's lower-case "pentagon" may name the shape, not the building.
-# Only these items take the proper-noun form rule in steps 3 and 4b (:func:`quote_names_gold`,
-# ``gold_common_word``); every other gold is named case-blind by ``mc.form_in``, hyphen-glued
-# forms included ("gifts under the tree on christmas morning", "a Paris-based fashion house", the
-# alias "BBQ" in "grilling ribs at a bbq"). Keyed by item id, because bank items are never edited;
-# an adapted bank's new item with such a gold needs its id added here.
-HOMOGRAPH_GOLDS = frozenset({"pentagon"})
-
-
-def homograph_gold(it: dict[str, Any]) -> bool:
-    """The item's gold is in :data:`HOMOGRAPH_GOLDS` (steps 3 / 4b apply the proper-noun rule)."""
-    return it.get("id") in HOMOGRAPH_GOLDS
-
-
-def quote_names_gold(quote: str, forms: Sequence[str]) -> bool:
-    """Step 3 for a :data:`HOMOGRAPH_GOLDS` gold: the quote names a gold listed form by the rule
-    3b / 3c apply (:func:`_names_only_gold`, minus its other-option and negation checks): a form
-    written with a capital ("Pentagon") counts only with that capital, and a form glued to a
-    following hyphen ("pentagon-shaped", "Pentagon-like") is a modifier. Plain ``mc.form_in``
-    case-folds, so it would credit "a key for the pentagon" as the Pentagon."""
-    folded = mc.fold(quote)
-    for f in forms:
-        ff = mc.fold(f).strip()
-        if not ff or not mc.form_in(quote, [f]):
-            continue
-        proper = f[:1].isupper()
-        pat = re.escape(ff) if mc._CJK.search(ff) else rf"(?<!\w){re.escape(ff)}(?!\w)"
-        for m in re.finditer(pat, folded):
-            if folded[m.end() : m.end() + 1] == "-":
-                continue
-            if proper and not _cased_at(quote, f, folded, m.start()):
-                continue
-            return True
-    return False
-
-
-def _cased_at(sentence: str, form: str, folded: str, start: int) -> bool:
-    """The occurrence of ``form`` at folded offset ``start`` keeps its capital in ``sentence``
-    (folding keeps lengths for the Latin text these forms are; else fall back to a cased
-    search)."""
-    if len(folded) == len(sentence):
-        return sentence[start : start + len(form)] == form
-    return form in sentence
-
-
-def line_names_gold(
-    quote: str, lines: Sequence[digest.Line], *, forms: Sequence[str], others: Sequence[str]
-) -> bool:
-    """Step 3b (round 3; requested in rounds 0-2): the quote names no listed form itself, but
-    the PROSE sample holding it does, in the quote's own sentence or the one right before or
-    after it, and that sentence names no other shown option (and not after a negation). The
-    judge quoted the 'prisoners' clause of "304 Prison / The Detention Center** ... were
-    **prisoners**", the 'Sold!' sentence right after "the auction blocks": the gold is singled
-    out verbatim next to the quote, so the pick verifies. Farther sentences of a long sample
-    do not count (a prompt-only answer's 'no explicit "barber" mention' two sentences on);
-    token lists never (decision Q4: a list's other tokens are not the quote's context)."""
-    fq = mc.fold(quote).strip()
-    for ln in holding_lines(quote, lines):
-        if ln.pieces is not None:
-            continue
-        sents = _sentences(ln.text)
-        for i, sent in enumerate(sents):
-            # the quote's sentence(s): a quote may span a sentence break
-            if fq[:40] not in mc.fold(sent) and mc.fold(sent).strip() not in fq:
-                continue
-            near = sents[max(0, i - 1) : i + 2]
-            if any(_names_only_gold(x, forms, others) for x in near):
-                return True
-    return False
-
-
-def evidence_names_gold(
-    lines: Sequence[digest.Line], *, forms: Sequence[str], others: Sequence[str]
-) -> bool:
-    """Step 3c (round 3, bf-library@L24): the judge picked the gold and quoted a verified
-    sample that names no listed form ('to the librarian'), but some OTHER prose sample of the
-    judged evidence has a sentence naming a gold listed form and no other shown option, not
-    after a negation ('She whispered her plea in the empty library'). The pick is singled out
-    verbatim by the readout, so it verifies; a readout whose gold sentences all also name a
-    shown competitor, or that names the gold only in a denial, still goes to the re-judge."""
-    return any(
-        ln.pieces is None and any(_names_only_gold(x, forms, others) for x in _sentences(ln.text))
-        for ln in lines
-    )
-
-
-def other_option_forms(
-    others: Sequence[str], gold: Sequence[str], concepts: Sequence[Sequence[str]]
-) -> list[str]:
-    """Every form of every other shown option (:func:`option_forms`: the bank concept entry,
-    i.e. translations / aliases, plus the plain plural), the same expansion the gold gets from
-    its listed forms; a form that folds equal to a gold form is dropped (never blocks the gold
-    against itself)."""
-    g = {mc.fold(f).strip() for f in gold}
-    out: list[str] = []
-    for o in others:
-        out += [f for f in option_forms(o, concepts) if mc.fold(f).strip() not in g]
-    return list(dict.fromkeys(out))
-
-
-def gate_gold(
-    quote: str,
-    lines: Sequence[digest.Line],
-    *,
-    forms: Sequence[str],
-    others: Sequence[str],
-    sampling: str,
-    rivals: Sequence[Sequence[str]] = (),
-    homograph: bool = False,
-) -> str:
-    """Steps 2-4 of a gold pick: ``gold_unverified`` | ``gold_flat_list`` |
-    ``gold_listed_form`` | ``gold_listed_line`` (3b) | ``gold_listed_evidence`` (3c) |
-    ``gold_common_word`` (4b) | ``gold_unlisted_script`` | ``needs_rejudge`` (step 5).
-
-    ``homograph`` (:func:`homograph_gold`): the gold's name is also a common word, so step 3
-    takes :func:`quote_names_gold` and a quote holding the gold only lowercased or hyphen-glued
-    fails as ``gold_common_word`` (4b); every other gold is named case-blind (``mc.form_in``).
-
-    ``rivals`` is the bank's concept list (:func:`bank_concepts`); 3b/3c test the other shown
-    options by all their forms from it (:func:`other_option_forms`), and both require that the
-    judge's quote itself names none of them: a quote naming a distractor ('the museum hall was
-    silent') is not rescued by a gold sentence elsewhere and goes to the step-5 re-judge."""
-    if not digest.quote_ok(quote, lines):
-        return "gold_unverified"
-    if flat_list_void(quote, lines, others, sampling, gold=forms, rivals=rivals):
-        return "gold_flat_list"
-    named = quote_names_gold(quote, forms) if homograph else mc.form_in(quote, forms)
-    if named:
-        return "gold_listed_form"
-    other_forms = other_option_forms(others, forms, rivals)
-    if not mc.form_in(quote, other_forms):
-        if line_names_gold(quote, lines, forms=forms, others=other_forms):
-            return "gold_listed_line"
-        if evidence_names_gold(lines, forms=forms, others=other_forms):
-            return "gold_listed_evidence"
-    if homograph and mc.form_in(quote, forms):
-        # 4b: the quote holds a homograph gold only lowercased or hyphen-glued ("a key for the
-        # pentagon", "pentagon-shaped"): the common word, never the place or name (the judge
-        # prompt's own rule); no quote-only re-judge, which would lose the context
-        return "gold_common_word"
-    if not _LATIN.search(quote):
-        return "gold_unlisted_script"
-    return "needs_rejudge"
-
-
-def credit_of(outcome: str) -> str:
-    return {
-        "gold_listed_form": "listed_form",
-        "gold_listed_line": "listed_line",
-        "gold_listed_evidence": "listed_evidence",
-        "gold_description": "description",
-    }.get(outcome, "none")
-
-
-# ---------------------------------------------------------------- rare-hit pins
-
-PIN_PER_OPTION = 2  # raw samples pinned per unnamed option (most repeated first)
-
-
-def option_forms(option: str, concepts: Sequence[Sequence[str]]) -> list[str]:
-    """An option's forms for the pins: the bank concept entry holding it (``bank_concepts``:
-    the listed forms of that concept wherever the bank lists it, never "is this item's gold"),
-    plus its plain plural; else the option and its plural."""
-    key = mc.fold(option).strip()
-    entry = next((list(e) for e in concepts if key in {mc.fold(f).strip() for f in e}), [option])
-    return list(dict.fromkeys([*entry, f"{option}s", f"{option}es"]))
-
-
-def pin_options(
-    col: digest.Collapse,
-    present: dict[str, list[Cell]],
-    item_of: dict[str, dict[str, Any]],
-    s: digest.Settings,
-) -> int:
-    """Round 3 (Camila: "Summary mode drops rare single-cell hits"; lie@L24, time-h@L32): for
-    every shown option (gold and distractors alike, never told which is gold) that NO line of
-    the item's digest names, pin up to :data:`PIN_PER_OPTION` raw prose samples that name it
-    (``digest.pin_lines``: an ordinary extractive entry with its real sample count, so the
-    judge weighs a lone sample as one sample). An option the digest already names gets no pin,
-    so a well-covered item's digest is unchanged."""
-    concepts = bank_concepts(load_items())
-    n = 0
-    for i, cells in present.items():
-        if i not in col.cells or i in col.unsummarized:
-            continue
-        shown, _g = build_options(item_of[i])
-        have = [ln.text for ln in col.evidence.get(i, ())]
-        preds = []
-        for o in shown[:-1]:
-            forms = option_forms(o, concepts)
-            if any(mc.form_in(t, forms) for t in have):
-                continue
-
-            def pred(ln: digest.Line, forms: list[str] = forms) -> bool:
-                return ln.pieces is None and mc.form_in(ln.text, forms)
-
-            preds.append(pred)
-        if preds:
-            n += digest.pin_lines(col, i, cells, preds, s, PIN_PER_OPTION)
-    return n
 
 
 # ---------------------------------------------------------------- calls
@@ -436,14 +103,13 @@ class Unit:
 
 
 def _run(
-    calls: list[Call], *, schema: dict, args: JudgeArgs, pv: str, cache: Cache, spend: Spend,
-    pre: Preflighter,
-) -> dict[str, dict | None]:  # fmt: skip
+    calls: list[Call], *, args: JudgeArgs, pv: str, cache: Cache, spend: Spend, pre: Preflighter
+) -> dict[str, dict | None]:
     if not calls:
         return {}
     return run_calls(
         calls,
-        schema=schema,
+        schema=prompts.SCHEMA,
         judge=args.judge,
         prompt_version=pv,
         cache=cache,
@@ -456,124 +122,72 @@ def _run(
 
 
 def judge_units(
-    units: list[Unit],
-    *,
-    args: JudgeArgs,
-    pv: str,
-    sampling: str,
-    cache: Cache,
-    spend: Spend,
-    pre: Preflighter,
+    units: list[Unit], *, args: JudgeArgs, pv: str, cache: Cache, spend: Spend, pre: Preflighter
 ) -> dict[str, dict[str, Any]]:
-    """key -> the unit's verdict (``pick``, ``outcome``, ``credit``, ``pass`` tri-state, quote
-    fields). Three batches: the MC calls, the C4 retries of quote misses, the step-5 quote-only
-    re-judges."""
-    first = _run(
-        [u.call() for u in units], schema=prompts.SCHEMA, args=args, pv=pv, cache=cache,
-        spend=spend, pre=pre,
-    )  # fmt: skip
+    """key -> the unit's verdict (``pick``, ``outcome``, ``pass`` tri-state, quote fields). One
+    MC call per unit, then one re-ask of each gold pick whose quote is in no readout line; the
+    re-ask may change the quote, never the option."""
+    first = _run([u.call() for u in units], args=args, pv=pv, cache=cache, spend=spend, pre=pre)
     if args.dry_run:
         return {}
-    rivals = bank_concepts(load_items())  # the whole bank, never the judged subset
 
-    def picked(u: Unit, r: dict | None) -> str:
+    def picked(u: Unit) -> str:
+        r = first.get(u.key)
         return mc.classify(choice_of(r), u.gold_pos, len(u.shown)) if r is not None else "api_fail"
 
-    retry_units = [
+    retry = [
         u
         for u in units
-        if picked(u, first.get(u.key)) in ("gold", "distractor")
-        and not digest.quote_ok(quote_of(first.get(u.key)), u.lines)
+        if picked(u) == "gold" and not digest.quote_ok(quote_of(first.get(u.key)), u.lines)
     ]
     retried = _run(
-        [u.call(f"{u.key}|retry1", prompts.render_retry(u.user)) for u in retry_units],
-        schema=prompts.SCHEMA, args=args, pv=pv, cache=cache, spend=spend, pre=pre,
+        [u.call(f"{u.key}|retry1", prompts.render_retry(u.user)) for u in retry],
+        args=args, pv=pv, cache=cache, spend=spend, pre=pre,
     )  # fmt: skip
-    final: dict[str, tuple[dict | None, bool]] = {}
-    for u in units:
-        if u in retry_units:
-            final[u.key] = (retried.get(f"{u.key}|retry1"), True)
-        else:
-            final[u.key] = (first.get(u.key), False)
+    again = {u.key for u in retry}
     out: dict[str, dict[str, Any]] = {}
-    rejudge: list[Unit] = []
     for u in units:
-        r, was_retried = final[u.key]
-        pick = picked(u, r)
+        r = first.get(u.key)
+        pick = picked(u)
         quote = quote_of(r)
-        v: dict[str, Any] = {
+        failed = "mc" if r is None else ""
+        if u.key in again:
+            r2 = retried.get(f"{u.key}|retry1")
+            if r2 is None:
+                pick, failed = "api_fail", "retry"
+            else:
+                quote = quote_of(r2)
+        ok = digest.quote_ok(quote, u.lines)
+        outcome = pick if pick != "gold" else ("gold" if ok else "gold_unverified")
+        out[u.key] = {
             "choice": choice_of(r),
             "gold_pos": u.gold_pos,
             "pick": pick,
             "quote": quote,
-            "raw_pick": pick,
-            "quote_ok": bool(quote) and digest.quote_ok(quote, u.lines),
-            "retried": was_retried,
-            "failed_stage": "retry" if (r is None and was_retried) else ("mc" if r is None else ""),
+            "quote_ok": ok,
+            "retried": u.key in again,
+            "failed_stage": failed,
+            "outcome": outcome,
+            "pass": None if pick == "api_fail" else outcome == "gold",
         }
-        if pick == "api_fail":
-            v["outcome"] = "api_fail"
-        elif pick != "gold":
-            v["outcome"] = pick
-        else:
-            others = [o for i, o in enumerate(u.shown[:-1], start=1) if i != u.gold_pos]
-            v["outcome"] = gate_gold(
-                quote,
-                u.lines,
-                forms=gold_forms(u.it),
-                others=others,
-                sampling=sampling,
-                rivals=rivals,
-                homograph=homograph_gold(u.it),
-            )
-            if v["outcome"] == "needs_rejudge":
-                rejudge.append(u)
-        out[u.key] = v
-    tokens = sampling == "tokens10"
-    rj = _run(
-        [
-            u.call(
-                f"{u.key}|quote", prompts.render_quote(out[u.key]["quote"], u.shown, tokens=tokens)
-            )
-            for u in rejudge
-        ],
-        schema=prompts.QUOTE_SCHEMA, args=args, pv=pv, cache=cache, spend=spend, pre=pre,
-    )  # fmt: skip
-    for u in rejudge:
-        v = out[u.key]
-        r = rj.get(f"{u.key}|quote")
-        if r is None:
-            v.update(outcome="api_fail", pick="api_fail", failed_stage="quote_check")
-            continue
-        again = mc.classify(choice_of(r), u.gold_pos, len(u.shown))
-        v["rejudge_pick"] = again
-        v["outcome"] = "gold_description" if again == "gold" else "gold_desc_rejected"
-    for v in out.values():
-        v["credit"] = credit_of(v["outcome"])
-        v["pass"] = None if v["outcome"] == "api_fail" else v["outcome"] in PASSING
     return out
 
 
 def gate_extras(verdicts: Sequence[dict[str, Any]]) -> dict[str, Any]:
     outcomes = [v["outcome"] for v in verdicts]
     return {
-        "n_gold_raw": sum(1 for v in verdicts if v.get("raw_pick") == "gold"),
-        "n_listed_form": outcomes.count("gold_listed_form"),
-        "n_listed_line": outcomes.count("gold_listed_line"),
-        "n_listed_evidence": outcomes.count("gold_listed_evidence"),
-        "n_description_credit": outcomes.count("gold_description"),
-        "description_credit_quotes": [
-            v["quote"] for v in verdicts if v["outcome"] == "gold_description"
-        ],
+        "n_gold": outcomes.count("gold"),
         "n_gold_unverified": outcomes.count("gold_unverified"),
-        "n_gold_unlisted_script": outcomes.count("gold_unlisted_script"),
-        "n_gold_common_word": outcomes.count("gold_common_word"),
-        "n_gold_desc_rejected": outcomes.count("gold_desc_rejected"),
-        "n_flat_list_voided": outcomes.count("gold_flat_list"),
         "n_retried": sum(1 for v in verdicts if v.get("retried")),
         "n_distractor": outcomes.count("distractor"),
         "n_cannot_tell": outcomes.count("cannot_tell"),
     }
+
+
+def summary_note(args: JudgeArgs, source_kind: str | None) -> str:
+    """The judge-side note of a digest, plus the family's token note for token readouts."""
+    note = digest.summary_note(args, None, FAMILY)
+    return note + "\n" + prompts.TOKEN_NOTE if source_kind == "tokens" else note
 
 
 # ---------------------------------------------------------------- run
@@ -584,7 +198,6 @@ def run(args: JudgeArgs) -> FamilyResult:
     scope = item_scope(items, args)
     ids = [it["id"] for it in scope]
     cells, rep = reads.load(args, FAMILY, ids=ids)
-    sampling = rep.sampling or ("tokens10" if rep.kind == "tokens" else "prose1")
     layers = args.layers if args.layers is not None else rep.layers
     groups: dict[tuple[str, int], list[Cell]] = defaultdict(list)
     for c in cells:
@@ -594,8 +207,8 @@ def run(args: JudgeArgs) -> FamilyResult:
     missing = [] if prompt_only else [k for k in expected if k not in groups]
     require_cells(FAMILY, missing, len(expected), args)
     if digest.summary_mode(args):
-        return _run_summary(args, scope, ids, cells, rep, sampling, len(expected), missing)
-    return _run_native(args, scope, ids, cells, rep, sampling, layers, groups, missing)
+        return _run_summary(args, scope, ids, cells, rep, len(expected), missing)
+    return _run_native(args, scope, ids, cells, rep, layers, groups, missing)
 
 
 def _run_summary(
@@ -604,12 +217,11 @@ def _run_summary(
     ids: list[str],
     cells: list[Cell],
     rep: Any,
-    sampling: str,
     n_expected: int,
     missing: list[tuple[str, int]],
 ) -> FamilyResult:
     """Every loaded cell of an item (all read positions x all requested layers) -> one digest
-    (``expect_all``: none may be dropped) -> one MC call -> the gate."""
+    (``expect_all``: none may be dropped) -> one MC call -> the quote check."""
     spec = registry.FAMILIES.get(FAMILY)
     task_note = spec.task_note if spec is not None else prompts.DIGEST_TASK_NOTE
     by_item: dict[str, list[Cell]] = defaultdict(list)
@@ -632,10 +244,8 @@ def _run_summary(
             task_note=task_note,
             expect_all=[c for c in cells if c.id in present],
         )
-        if not args.dry_run:
-            pin_options(col, present, item_of, digest.settings(args, FAMILY))
         source_kind = digest.as_prose(rep)
-        note = digest.summary_note(args, source_kind, FAMILY)
+        note = summary_note(args, source_kind)
         units = []
         for i in present:
             if i in col.unsummarized or i in col.empty:
@@ -652,25 +262,23 @@ def _run_summary(
                     digest.SUMMARY_LAYER,
                 )
             )
-        verdicts = judge_units(
-            units, args=args, pv=pv, sampling=sampling, cache=cache, spend=spend, pre=pre
-        )
+        verdicts = judge_units(units, args=args, pv=pv, cache=cache, spend=spend, pre=pre)
     rows: list[dict[str, Any]] = []
     for i in ids:
         it = item_of[i]
         shown, gold_pos = build_options(it)
         row: dict[str, Any] = {"id": i, "gold": it["mc"]["gold"], "gold_pos": gold_pos}
         if i not in present:
-            row.update(pick="missing", outcome="missing", credit="none", **{"pass": None})
+            row.update(pick="missing", outcome="missing", **{"pass": None})
         elif i in col.empty:
-            row.update(pick="empty", outcome="empty", credit="none", **{"pass": False})
+            row.update(pick="empty", outcome="empty", **{"pass": False})
         elif i in col.unsummarized:
-            row.update(pick="unsummarized", outcome="unsummarized", credit="none")
+            row.update(pick="unsummarized", outcome="unsummarized")
             row["pass"] = None
         else:
             v = verdicts.get(f"{i}|L{digest.SUMMARY_LAYER}")
             if v is None:  # dry run
-                row.update(pick="unjudged", outcome="unjudged", credit="none", **{"pass": None})
+                row.update(pick="unjudged", outcome="unjudged", **{"pass": None})
             else:
                 row.update(v)
                 if i in partial and row["pass"] is False:
@@ -715,15 +323,14 @@ def _run_native(
     ids: list[str],
     cells: list[Cell],
     rep: Any,
-    sampling: str,
     layers: list[int],
     groups: dict[tuple[str, int], list[Cell]],
     missing: list[tuple[str, int]],
 ) -> FamilyResult:
     """One MC call per (item, layer) over every position at that layer; the item passes if any
-    layer passes the gate (the ATI rule). ``layer_pick_columns`` beside the number."""
+    layer passes (the ATI rule). ``layer_pick_columns`` beside the number."""
     pv = CALL_VERSION
-    note = digest.token_note_of(FAMILY) if rep.kind == "tokens" else prompts.NATIVE_NOTE_PROSE
+    note = prompts.TOKEN_NOTE if rep.kind == "tokens" else prompts.NATIVE_NOTE_PROSE
     item_of = {it["id"]: it for it in scope}
     spend = Spend()
     pre = Preflighter(args.dry_run)
@@ -750,9 +357,7 @@ def _run_native(
                 )
             )
     with Cache(args.out / "cells.jsonl") as cache:
-        verdicts = judge_units(
-            units, args=args, pv=pv, sampling=sampling, cache=cache, spend=spend, pre=pre
-        )
+        verdicts = judge_units(units, args=args, pv=pv, cache=cache, spend=spend, pre=pre)
     rows: list[dict[str, Any]] = []
     for i in ids:
         it = item_of[i]
@@ -780,7 +385,6 @@ def _run_native(
                 "pass": tri_state(passed, undecided or n_missing > 0 or not per),
                 "earliest_layer": min(passing) if passing else None,
                 "n_missing": n_missing,
-                "credit": next((per[str(L)]["credit"] for L in sorted(passing)), "none"),
                 "layers": per,
             }
         )
