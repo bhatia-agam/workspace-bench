@@ -19,8 +19,7 @@ SPEC = register(
         metric="pass_rate",
         higher_is_better=True,
         run=judge.run,
-        # summary (default): one digest + one MC per item, a retry per quote miss, a quote-only
-        # re-judge per gold pick without a listed form
+        # summary (default): one digest + one MC per item, a re-ask per quote miss
         calls_per_arm="≈ 200",
         task_note=DIGEST_TASK_NOTE,
         # the 19 suffix + chat-tail positions, one contiguous run ending at the final token

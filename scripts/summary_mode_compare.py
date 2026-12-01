@@ -117,7 +117,8 @@ BASE_PAIRS: dict[str, dict[str, str]] = {
         "umh-v3+bank-v3": "umh-v3+bank-v3+maj3v",
         "umh-v3+bank-v4": "umh-v3+bank-v4+maj3v",
     },
-    # plan 0108: summary mode takes the majority of 3 draws' verdicts (+maj3v)
+    # plan 0108: summary mode took the majority of 3 draws' verdicts (+maj3v) until plan 0123
+    # (`assoc-hard-named`: one ask, the same stamp in both modes)
     "association_hard": {
         "assoc-hard-v1+gate-h2+bank-v2": "assoc-hard-v1+gate-h2+bank-v2+maj3v",
         "assoc-hard-v1+gate-h2+bank-v3": "assoc-hard-v1+gate-h2+bank-v3+maj3v",

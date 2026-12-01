@@ -21,9 +21,8 @@ EX = REPO / "examples/readouts"
 FLAT = ("numbers",)
 
 # every family whose summary-mode judge is an LLM call fed by the shared example readouts
+# (association and association_hard have their own token note, prompts.TOKEN_NOTE: plan 0123)
 SUMMARY_JUDGED = [
-    "association",
-    "association_hard",
     "basic_readout_st",
     "buggy_code",
     "conjunctive_association",

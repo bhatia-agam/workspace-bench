@@ -161,14 +161,16 @@ def test_t1_category_move_waives_one_row_of_one_family(monkeypatch):
         assert was != now and {was, now} <= set(registry.CATEGORIES)
         assert registry.category_of(fam) == now  # the manifest keys this family by its own key
         assert registry.frozen_name(fam) == fam
-    # the real golden and ledger: the entry declares exactly that row
+    # the real golden: the move is that one row. Plan 0107 declared it under the golden's own
+    # stamp; plan 0123 then changed the family's judge, so the ledger entry is now that plan's
+    # (a stamp bump, same bank), and it hashes the family's whole entry, the moved row included
     golden = json.loads((REPO / "tests/golden/manifest_0101_pre.json").read_text("utf-8"))
     g = golden["families"]["association"]
     assert g["list"]["category"] == "basic"
     entry = dec.load_ledger()["association"]
     moved_rows = {**g, "list": {**g["list"], "category": "association"}}
-    assert {k: entry[k] for k in dec.triple(g)} == dec.triple(g)  # no stamp or bank bump
-    assert entry["rows_sha256"] == dec.rows_sha256(moved_rows) and entry["plan"] == "0107"
+    assert entry["plan"] == "0123" and entry["bank_sha256"] == dec.triple(g)["bank_sha256"]
+    assert entry["prompt_version"] != dec.triple(g)["prompt_version"]
     assert dec.category_renamed(g, moved_rows, "association") == moved_rows
     assert dec.category_renamed(g, moved_rows, "poetry") is g
     assert dec.category_renamed(g, moved_rows) is g

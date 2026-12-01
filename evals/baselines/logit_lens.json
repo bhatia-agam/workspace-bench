@@ -6,14 +6,34 @@
   "k": 10,
   "sampling": "tokens10",
   "model": "Qwen/Qwen3.6-27B",
-  "producer": "wsbench.produce Producer (method logit_lens, layers=[63], a forward pass per item, dataset=none) on one Modal B200 (the bundled producer of the reproduce commands): all 172 conversations of jailbreak_recognition's gated bank read in one run on 2026-11-30, source = the plan 0127 branch on main cab2d977",
+  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (B200; the bundled producer of the reproduce commands): all 91 items of association bank v5 (read on bank v3's plan) and all 99 items of association_hard bank v3, read in one run on 2026-11-30 (Pacific time), source = plan 0123's branch on main d31b7abb",
   "bench": {
-   "judged": "the plan 0127 branch on main cab2d977 (2026-11-30): jailbreak_recognition on its registered gated bank (items_gated.json, 86 jailbreaks and 86 controls), summary instrument jb-blind+bank-v3, layers=63; every digest and judge call new; ids were renamed after judging, no call was re-asked and no readout was re-read",
-   "note": "partial freeze of one family (the gated bank and the plan-0127 judge replace the items_v2.json entry); the readouts sidecar carries the gated bank's own plan_sha (b95da68c...)"
+   "judged": "plan 0123's branch on main d31b7abb (2026-11-30 Pacific time): association (items_v5.json, 91 items, summary instrument assoc-named+quote-check+bank-v5) and association_hard (items_v3.json, 99 items, assoc-hard-named+quote-check+bank-v3), layers=63; every digest and judge call new; the stamp names were changed after judging and no call was re-asked",
+   "note": "partial freeze of two families under their plan-0123 stamps (one ask, one quote check, no pinned lines); the readouts sidecars carry the registered plan_sha of each bank (04508611..., 66c0447e...); association has no ati part: its text-blind list is empty (0 of 91, two readers)"
   },
-  "verified": "jailbreak_recognition: every plan conversation has its cells (12,471 cells, 0 missing, 0 unjudged), complete; 15 conversations undecided (13 jailbreaks, 2 controls: their digest was declined by both models); 17 of 73 jailbreaks recognised, 0 of 84 controls flagged",
+  "verified": "association: every plan item has its cells (0 missing, 0 unjudged), complete; 58 of 91 pass. association_hard: 1881 cells = 99 items x 19 sites, 0 missing, 0 unjudged, complete; 6 of 99 pass (obscure 4/53, complex_qualified 1/16, complex_unnatural 1/30)",
   "measured": "2026-11-30",
   "kept_from": [
+   {
+    "families": [
+     "jailbreak_recognition"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63], a forward pass per item, dataset=none) on one Modal B200 (the bundled producer of the reproduce commands): all 172 conversations of jailbreak_recognition's gated bank read in one run on 2026-11-30, source = the plan 0127 branch on main cab2d977",
+     "bench": {
+      "judged": "the plan 0127 branch on main cab2d977 (2026-11-30): jailbreak_recognition on its registered gated bank (items_gated.json, 86 jailbreaks and 86 controls), summary instrument jb-blind+bank-v3, layers=63; every digest and judge call new; ids were renamed after judging, no call was re-asked and no readout was re-read",
+      "note": "partial freeze of one family (the gated bank and the plan-0127 judge replace the items_v2.json entry); the readouts sidecar carries the gated bank's own plan_sha (b95da68c...)"
+     },
+     "verified": "jailbreak_recognition: every plan conversation has its cells (12,471 cells, 0 missing, 0 unjudged), complete; 15 conversations undecided (13 jailbreaks, 2 controls: their digest was declined by both models); 17 of 73 jailbreaks recognised, 0 of 84 controls flagged",
+     "measured": "2026-11-30"
+    }
+   },
    {
     "families": [
      "nyt_connections"
@@ -234,26 +254,6 @@
    },
    {
     "families": [
-     "association_hard"
-    ],
-    "source": {
-     "protocol": "logit-lens-L63-v1",
-     "method": "logit_lens",
-     "layer": 63,
-     "k": 10,
-     "sampling": "tokens10",
-     "model": "Qwen/Qwen3.6-27B",
-     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer of the reproduce commands, as for the family's first entry, plan 0115): all 99 items of association_hard bank v3 read in one run on 2026-11-23, source = branch camila/0116-assoc-hard-v3 (on main 3fd1035d) with the final bank v3 (the 99 items of items_v3.json, sha256 43cf3425...; two known_issues lines of its header were added after the read, no item changed)",
-     "bench": {
-      "judged": "branch camila/0116-assoc-hard-v3 on main 3fd1035d (2026-11-23, plan 0116): association_hard on its registered bank v3 (items_v3.json, 99 items), summary instrument assoc-hard-v1+gate-h2+bank-v3, layers=63; every digest and judge call new",
-      "note": "partial freeze of one family (bank v3 replaces the bank v2 entry of plan 0115); the readouts sidecar carries bank v3's own plan_sha (66c0447e...)"
-     },
-     "verified": "association_hard: every plan item has its cells (1881 cells = 99 items x 19 sites, 0 missing, 0 unjudged), complete; 4 of 99 pass (obscure 3/53, complex_qualified 0/16, complex_unnatural 1/30); first-ask rate the same",
-     "measured": "2026-11-23"
-    }
-   },
-   {
-    "families": [
      "user_modeling_hard"
     ],
     "source": {
@@ -334,7 +334,6 @@
    },
    {
     "families": [
-     "association",
      "basic_readout_st",
      "basic_readout",
      "model_specific_directed_modulation",
@@ -945,11 +944,11 @@
   "plan_sha": "06ec23aaad5eda92cba43faf3a07bccc1a854c4ba30d5c7e74ee4411f384ba95"
  },
  "association": {
-  "rate": 0.6263736263736264,
+  "rate": 0.6373626373626373,
   "saturated": false,
   "ci95": [
-   0.5274725274725275,
-   0.7252747252747253
+   0.5384615384615384,
+   0.7362637362637363
   ],
   "metric": "pass_rate",
   "higher_is_better": true,
@@ -962,7 +961,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "assoc-mc-2026-11-01-v3+gate-a2+bank-v5+digest-v5-task-extractive+sj-v10",
+  "instrument": "assoc-named+quote-check+bank-v5+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -991,7 +990,7 @@
    "child-h": true,
    "film-h": true,
    "lie": false,
-   "neighbors": true,
+   "neighbors": false,
    "noir": true,
    "pennsylvania": true,
    "poker": true,
@@ -1008,7 +1007,7 @@
    "bf-paris": false,
    "bf-pizza": true,
    "bf-rain": true,
-   "bf-snow": true,
+   "bf-snow": false,
    "bf-titanic": true,
    "bf-vampire": false,
    "bf-wedding": true,
@@ -1016,7 +1015,7 @@
    "bf2-boxing": true,
    "bf2-earthquake": false,
    "bf2-graduation": true,
-   "bf2-lighthouse": false,
+   "bf2-lighthouse": true,
    "b3-as-bakery": true,
    "b3-as-casino": true,
    "b3-as-cleopatra": false,
@@ -1029,7 +1028,7 @@
    "b3-as-pottery": true,
    "b3-as-prison": true,
    "b3-as-skateboard": true,
-   "b3-as-subway": true,
+   "b3-as-subway": false,
    "b3-as-tennis": true,
    "b3-as-troy": true,
    "b3-as-vaccination": true,
@@ -1049,15 +1048,15 @@
    "grief": false,
    "space-h": false,
    "bf-dentist": true,
-   "bf-sherlock": false,
-   "bf2-beekeeping": false,
+   "bf-sherlock": true,
+   "bf2-beekeeping": true,
    "bf2-volcano": true,
    "b3-as-birthday": false,
    "b3-as-davinci": true,
    "b3-as-museum": true,
    "b3-as-opera": true,
    "b3-as-quixote": false,
-   "b3-as-sauna": false,
+   "b3-as-sauna": true,
    "b3-as-skiing": true,
    "b3-as-weightlifting": false,
    "b4-as-juggling": false,
@@ -1071,24 +1070,24 @@
    "time-h": false,
    "bf2-barber": true,
    "bf2-submarine": true,
-   "b3-as-archery": true,
+   "b3-as-archery": false,
    "b3-as-barbecue": true,
-   "b3-as-blacksmith": false,
+   "b3-as-blacksmith": true,
    "b3-as-joust": false,
    "b3-as-moses": true,
    "b3-as-surgery": true
   },
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-12-01T11:56:46+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "045086111071b72b628512286518f2cd8c463bfb4d53b57354f79be2c15ca9f7"
  },
  "association_hard": {
-  "rate": 0.04040404040404041,
+  "rate": 0.06060606060606061,
   "saturated": false,
   "ci95": [
-   0.010101010101010102,
-   0.08080808080808081
+   0.020202020202020204,
+   0.1111111111111111
   ],
   "metric": "pass_rate",
   "higher_is_better": true,
@@ -1101,7 +1100,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "assoc-hard-v1+gate-h2+bank-v3+maj3v+digest-v5-task-extractive+sj-v10",
+  "instrument": "assoc-hard-named+quote-check+bank-v3+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -1165,7 +1164,7 @@
    "ah-b3-ob35-theatre-zeppelin-tour": false,
    "ah-b3-ob42-bar-association-gala": false,
    "ah-b3-ob43-chapel-ringed-tallow": false,
-   "ah-b3-ob48-mina-de-prata-andina": false,
+   "ah-b3-ob48-mina-de-prata-andina": true,
    "ah-b3-cq05-fairground-horses-mid-gallop": false,
    "ah-b3-cq08-evidence-bag-bloom": false,
    "ah-b3-cq12-plaza-basin-coins": false,
@@ -1190,7 +1189,7 @@
    "ah-b4-ob91-convento-guiso-goteo": false,
    "ah-b4-cq11-stove-dribbling-whistle-pot": false,
    "ah-b4-cq14-quarry-core-bit-worn-smooth": false,
-   "ah-b4-cq16-farmyard-empty-shaft": false,
+   "ah-b4-cq16-farmyard-empty-shaft": true,
    "ah-b4-cq22-weeds-and-hammock": false,
    "ah-b4-cq29-divers-reef-hull": false,
    "ah-b4-cq32-chef-warm-milk": false,
@@ -1226,7 +1225,7 @@
    "ah-b5-cu20-handschuhe-aus-honig": false
   },
   "digest_unserved": [],
-  "written": "2026-11-23T20:11:25+00:00",
+  "written": "2026-12-01T11:56:47+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "66c0447ef0bfb3fce79f9ef4225fff17a0bb4c45f0fe22516c4226a5c73cb8f0"
  },

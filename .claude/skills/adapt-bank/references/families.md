@@ -93,10 +93,10 @@ re-stamped (`references/porting.md`).
     Flag it in the note.
 - **Main knob:** cue strength.
 - **Bank now:** `items_v5` (91 items: v3 minus winter / pentagon, v3's read plan; stamp
-  `+gate-a2+bank-v5`; plan 0039 + round 4): `mc` {gold, aliases, distractors[7]}
+  `+quote-check+bank-v5`; plan 0039 + round 4): `mc` {gold, aliases, distractors[7]}
   (lint requires it, `adapt/lint.py`), leakage-screened on the bank of record
   (`scripts/association_distractors.py`, `scripts/mc_leakage_r4.py`, topic guesser; these write
-  `evals/`, never run them for an adapted set); quote gate + pins. Read render `chat_summarize`
+  `evals/`, never run them for an adapted set); one quote check, no pinned lines. Read render `chat_summarize`
   (19-position suffix span × GRID), so `eval_render` / `readout` are no longer
   needed. The adapt gate's referent question is asked in that render too (plan 0060 D10; records
   gated before it carry no `sampling.gate_render` and `adapt regrade` skips them: regate), and

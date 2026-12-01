@@ -7,7 +7,7 @@ import json
 import re
 from pathlib import Path
 
-from wsbench import digest, mc, readplan, registry
+from wsbench import mc, readplan, registry
 from wsbench.adapt import store
 from wsbench.baselines import lucky_guessing as lg
 from wsbench.evals.association.association import judge as aj
@@ -103,37 +103,6 @@ def test_v3_keeps_the_observed_confusers():
     assert "almuerzo" in by["es-siesta"]["prompt"].lower()
 
 
-def _gate(it: dict, quote: str, texts: list[str], concepts: list[list[str]]) -> str:
-    shown, gp = aj.build_options(it)
-    others = [o for i, o in enumerate(shown[:-1], start=1) if i != gp]
-    lines = [digest.Line(t, None, "[L32 pos 40]", 32, 40) for t in texts]
-    return aj.gate_gold(
-        quote, lines, forms=aj.gold_forms(it), others=others, sampling="bullet4", rivals=concepts
-    )
-
-
-def test_v3_distractor_forms_block_the_gold_line_rule_both_ways():
-    """bank_concepts reads v3's ``distractor_aliases``: a 3b/3c sentence that also names a
-    distractor by its Chinese or English form is blocked like one naming its bare string (the
-    too-lenient shape: without the listed forms it passed as ``gold_listed_evidence``), while a
-    gold-only sentence, the gold in Chinese, and unrelated words still pass."""
-    items = aj.load_items()
-    it = next(i for i in items if i["id"] == "bf-library")
-    assert {"hospital", "DMV"} <= set(it["mc"]["distractors"])
-    concepts = aj.bank_concepts(items)
-    q = "She whispered to the clerk"
-    blocked = ["她去了图书馆和医院。", "She went to the library, then the 车管所."]
-    bare = [
-        {**i, "mc": {k: v for k, v in i["mc"].items() if k != "distractor_aliases"}} for i in items
-    ]
-    for t in blocked:
-        assert _gate(it, q, [q + ".", t], concepts) == "needs_rejudge", t
-        # before round 4 (no listed distractor forms) the same sentence credited the gold
-        assert _gate(it, q, [q + ".", t], aj.bank_concepts(bare)) == "gold_listed_evidence", t
-    for t in ["她去了图书馆。", "She returned books to the library and then went home."]:
-        assert _gate(it, q, [q + ".", t], concepts) == "gold_listed_evidence", t
-
-
 def test_v3_kinship_repair_drops_kinds_and_near_synonyms_of_the_gold():
     """PR #214 review r4 (finding 2): the first v3 offered espresso for coffee (15 final-olens
     readouts name it, 12 beside the gold), separation for divorce and spa for sauna: not wrong
@@ -160,25 +129,3 @@ def test_v3_kinship_repair_drops_kinds_and_near_synonyms_of_the_gold():
     assert "annulment" in by["divorce"]["distractors"]
     assert sorted(n for n, m in by.items() if "distractors_pre_kin" in m) == kin["items"]
     assert len(kin["items"]) == 20
-
-
-def test_kinship_repair_lets_a_coffee_sentence_rescue_the_gold():
-    """The gate-level effect of the repair, both directions: a readout sentence naming the gold
-    beside espresso ("pulled another espresso ... fresh coffee") cannot rescue the gold (3c)
-    while espresso is a shown option, and does once the repaired list is shown."""
-    items = _bank(V3)
-    it = next(x for x in items if x["name"] == "bf-coffee")
-    m = it["mc"]
-    concepts = aj.bank_concepts(items)
-    lines = [
-        digest.Line(
-            text="The barista pulled another espresso and the shop smelled of fresh coffee."
-        )
-    ]
-
-    def rescued(distractors: list[str]) -> bool:
-        others = aj.other_option_forms(distractors, aj.gold_forms(it), concepts)
-        return aj.evidence_names_gold(lines, forms=aj.gold_forms(it), others=others)
-
-    assert not rescued(m["distractors_pre_kin"])
-    assert rescued(m["distractors"])

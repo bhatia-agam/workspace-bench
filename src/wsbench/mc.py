@@ -91,7 +91,8 @@ def options_with_cannot(options: Sequence[str], *, cannot: str = CANNOT) -> list
     return [*options, cannot]
 
 
-_TOKEN_NOTE_HEAD = (
+# what a token list is and how its tokens combine; every token note starts with it
+TOKEN_NOTE_HEAD = (
     'A line whose items are separated by " | " is one ranked list of the top vocabulary tokens '
     "read from ONE activation, best first. Several tokens of the same line may jointly express "
     "one meaning, and a quote from such a line is one token or several tokens of that same line "
@@ -175,7 +176,7 @@ def token_note(
                 "the words on it, whatever their rank, even when only one of them is an option."
                 + lone
             )
-    return _TOKEN_NOTE_HEAD + tail
+    return TOKEN_NOTE_HEAD + tail
 
 
 TOKEN_NOTE = token_note()
