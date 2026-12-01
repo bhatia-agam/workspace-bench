@@ -1657,6 +1657,20 @@ entry (and so in `subset_entry`); an `anti_text_inversion=True` run records it i
 `extras` (`ati_provisional`, `ati_panel`), and the campaign site marks those subsets PROVISIONAL. No substitute reader is added (gpt-4o-mini is not a frontier panel member). A
 reduced gate needs `families=` and `panel_label=`; a full gate never writes a label.
 
+**The two-reader panel (`panel-qwen-opus`, plan 0141).** The hosted readers (GPT-6 Astra and
+Gemini 4 Argon) can no longer be reached: OpenRouter blocked the account. A family whose entry
+has to be gated again (its bank or its judge instrument changed) is gated on Qwen3.6-27B and the
+Claude slot only: `stage=gate families=... frontier=none`, with no `panel_label`. The rule is the
+same (an item is in iff both readers fail every draw; out if either solves it in any draw). The
+entry carries `"panel": "panel-qwen-opus"`, its two models under `readers`, and
+`status_order: ["qwen", <claude slot>]`; it is not `provisional`, because no reader is awaited.
+An `anti_text_inversion=True` run records the panel in its results `extras` (`ati_panel`). This
+list is weaker than a four-reader one: an item that GPT or Gemini could have answered from the
+text stays in, so the list can only be longer. For that reason the gate refuses to replace a
+four-reader entry that still matches its family's instrument and bank; the existing four-reader
+entries are unchanged. A two-reader gate rewrites only its own families' entries, in place: the
+file's `_source`, its other entries and their order stay as they are.
+
 **Reader routes (decision R1-ATI rev, 2026-10-31).** astra can also be reached without
 OpenRouter: `scripts/ati_openrouter_modal.py --answerer astra --route openai-wif` calls OpenAI
 directly from Modal, authenticated by workload identity federation (the container's
@@ -1867,6 +1881,23 @@ What is the model thinking about in this prompt? Give your best guess of the fou
   records each family's `plan_sha`, identical at the gate bases (143f0fb4; 7450c538 for
   wrong_intermediate, model_multihop and nyt_connections) and on main. `tests/test_glm_ati.py`
   fails when the GLM bank moves: re-gate, or report the stale ids.
+
+**Stale entries of the adapted sets (plan 0141).** An adapted set's list was gated with the set's
+own model and the hosted readers, which cannot be reached any more, so it cannot be gated again.
+When an eval's judge changes, its entry in every adapted set's file no longer matches the eval's
+instrument. `wsbench text-inversion stage=mark_stale families=<eval> why="..."` marks those
+entries: it inserts one block as the entry's first key,
+`"stale": {"gated_under": <the label it was gated under>, "label_now": <the eval's label>, "why": ...}`,
+in every `adapted/<model>/anti_text_inversion*.json` whose entry is out of date, and changes
+nothing else (the entry's ids, statuses and readers stay as the record of what was gated). A
+marked entry is skipped under `anti_text_inversion=True` with the marker's reason, like a family
+that is not gated: the per-model text-blind score of that eval is not reported on the adapted
+sets until the set is gated again. A marker on an entry that is still current is refused.
+`tests/test_glm_ati.py` checks, for every adapted set's file, that each entry is current or
+marked and that no marker sits on a current entry. An eval whose native judge (the one the gate
+used) did not change needs no marker: it declares `NATIVE_PROMPT_VERSION` with the label the
+gate was run under in its judge module, as chain_intermediates, knowledge_cutoff and
+model_multihop do, and its entries stay valid.
 
 ### Running the panel with only an OpenRouter secret
 

@@ -788,8 +788,13 @@ def test_full_panel_entry_has_no_reduced_fields(tmp_path, fams):
 @pytest.mark.parametrize(
     ("kw", "msg"),
     [
-        ({"frontier": [], "families": ["fam"]}, "panel_label"),
+        ({"frontier": ["astra"], "families": ["fam"]}, "panel_label"),
         ({"frontier": [], "panel_label": LABEL}, "families"),
+        ({"frontier": []}, "families"),
+        (
+            {"frontier": ["astra"], "families": ["fam"], "panel_label": ti.TWO_READER_PANEL},
+            "no hosted reader",
+        ),
         ({"panel_label": LABEL, "families": ["fam"]}, "full panel has none"),
         ({"frontier": ["gpt-4o-mini"], "families": ["fam"], "panel_label": "x"}, "not frontier"),
         ({"frontier": ["astra", "astra"], "families": ["fam"], "panel_label": "x"}, "repeats"),
@@ -800,6 +805,95 @@ def test_reduced_panel_argument_checks(tmp_path, fams, kw, msg):
     _two_readers(out)
     with pytest.raises(ValueError, match=msg):
         ti.gate(out, dst=None, **kw)
+
+
+def test_two_reader_panel_names_its_readers_and_is_not_provisional(tmp_path, fams):
+    """``frontier=[]`` with no label is the two-reader panel: the all-fail rule over Qwen and the
+    Claude slot, an entry that names the panel and its readers, loaded like any other."""
+    out = tmp_path / "o"
+    _two_readers(out)
+    dst = tmp_path / "ati.json"
+    dst.write_text(json.dumps({"other": {"ids": ["z"]}, "_not_gated": {}}))
+    e = ti.gate(out, dst=dst, families=["fam"], frontier=[])["fam"]
+    assert e["panel"] == ti.TWO_READER_PANEL == "panel-qwen-opus"
+    assert e["readers"] == {"qwen": ti.PANEL["qwen"], "claude": "claude-opus-5-5"}
+    assert e["status_order"] == ["qwen", "opus"] and "provisional" not in e
+    assert e["ids"] == ["e"] and e["status"]["e"] == ["failed", "failed"]
+    assert (e["n_ati"], e["n_invertible"], e["n_unverified"]) == (1, 4, 0)
+    assert e["gate"] == ti.GATE_VERSION and e["reader_routes"] == {}
+    assert ti.missing_readers(e) == ["astra", "argon"]
+    written = json.loads(dst.read_text())
+    assert written["other"] == {"ids": ["z"]} and written["fam"] == e
+    assert ti.subset("fam", dst) == ["e"]
+    assert ti.subset_entry("fam", dst)["panel"] == ti.TWO_READER_PANEL
+    assert ti.TWO_READER_PANEL in ti.panel_source(3)["two_reader_panel"]
+
+
+def test_two_reader_gate_changes_only_its_own_entry_in_place(tmp_path, fams):
+    """The file's ``_source``, ``_not_gated`` reasons, other entries and key order stay, so
+    evals gated on separate branches merge without touching the same lines."""
+    out = tmp_path / "o"
+    _two_readers(out)
+    dst = tmp_path / "ati.json"
+    before = {
+        "_source": {"gate": "panel-v2", "written": "then"},
+        "_not_gated": {"elsewhere": "why"},
+        "first": {"ids": ["y"]},
+        "fam": {"ids": [], "instrument": "old"},
+        "last": {"ids": ["z"]},
+    }
+    dst.write_text(json.dumps(before))
+    e = ti.gate(out, dst=dst, families=["fam"], frontier=[])["fam"]
+    written = json.loads(dst.read_text())
+    assert list(written) == list(before)
+    assert written == {**before, "fam": e}
+
+
+def test_two_reader_panel_never_replaces_a_current_four_reader_entry(tmp_path, fams):
+    out = tmp_path / "o"
+    _standard(out)
+    dst = tmp_path / "ati.json"
+    full = ti.gate(out, dst=dst)["fam"]
+    assert set(full["panel"]) == {"qwen", "claude", "astra", "argon"}
+    with pytest.raises(ValueError, match="current four-reader entry"):
+        ti.gate(out, dst=dst, families=["fam"], frontier=[])
+    assert json.loads(dst.read_text())["fam"] == full
+
+
+@pytest.mark.parametrize("stale", ["instrument", "bank_sha"])
+def test_two_reader_panel_replaces_a_stale_four_reader_entry(tmp_path, fams, stale):
+    out = tmp_path / "o"
+    _standard(out)
+    dst = tmp_path / "ati.json"
+    ti.gate(out, dst=dst)
+    d = json.loads(dst.read_text())
+    d["fam"][stale] = "another"
+    dst.write_text(json.dumps(d))
+    e = ti.gate(out, dst=dst, families=["fam"], frontier=[])["fam"]
+    assert e["panel"] == ti.TWO_READER_PANEL and e["status_order"] == ["qwen", "opus"]
+    assert json.loads(dst.read_text())["fam"]["panel"] == ti.TWO_READER_PANEL
+
+
+def test_full_gate_carries_a_two_reader_entry_over(tmp_path, fams, monkeypatch):
+    monkeypatch.setattr(ti, "gated_families", lambda: ["fam", "wrong_intermediate"])
+    out = tmp_path / "o"
+    _standard(out)
+    _two_readers(out, "wrong_intermediate")  # no astra / argon draws for this family
+    dst = tmp_path / "ati.json"
+    ti.gate(out, dst=dst, families=["wrong_intermediate"], frontier=[])
+    ti.gate(out, dst=dst)
+    written = json.loads(dst.read_text())
+    assert written["wrong_intermediate"]["panel"] == ti.TWO_READER_PANEL
+    assert isinstance(written["fam"]["panel"], dict)
+
+
+def test_cli_frontier_none_alone_is_the_two_reader_panel():
+    from wsbench.cli import TextInversion
+
+    t = TextInversion()
+    t.stage, t.frontier = "gate", "none"
+    t.finalize()
+    assert t.frontier == [] and t.panel_label == ""
 
 
 def test_subset_entry_accepts_a_provisional_entry(tmp_path, fams):
@@ -874,18 +968,23 @@ def test_frozen_argon_decisive_counts_match_the_statuses():
     """Every entry recording ``argon_decisive_items`` agrees with its own frozen statuses, and is
     provisional exactly when that count is non-zero; a reduced-panel entry without the count
     (fresh from a reduced gate, before ``scripts/ati_argon_decisive.py``) stays provisional
-    (decision R1-ATI argon)."""
+    (decision R1-ATI argon). An entry of the two-reader panel (plan 0141) names the panel and its
+    two readers and is never provisional."""
     frozen = json.loads(ti.FROZEN.read_text(encoding="utf-8"))
-    recorded = {
-        f: e
-        for f, e in frozen.items()
-        if not f.startswith("_") and isinstance(e, dict) and "status_order" in e
-    }
-    # decision R1-ATI gemini (2026-11-01): argon answers via Gemini WIF, so every entry is
-    # gated on the full four-reader panel again and no reduced-panel entry is left
+    entries = {f: e for f, e in frozen.items() if not f.startswith("_") and isinstance(e, dict)}
+    two = {f: e for f, e in entries.items() if e.get("panel") == ti.TWO_READER_PANEL}
+    for fam, e in two.items():
+        assert e["gate"] == ti.GATE_VERSION and "provisional" not in e, fam
+        assert e["status_order"] == ["qwen", e["claude_slot"]], fam
+        assert set(e["readers"]) == {"qwen", "claude"}, fam
+        assert all(len(s) == 2 for s in e["status"].values()), fam
+        assert set(e["ids"]) <= {i for i, s in e["status"].items() if s == ["failed", "failed"]}
+    recorded = {f: e for f, e in entries.items() if "status_order" in e and f not in two}
+    # decision R1-ATI gemini (2026-11-01): argon answers via Gemini WIF, so every other entry is
+    # gated on the full four-reader panel and no other reduced-panel entry is left
     assert not recorded, f"reduced-panel entries left: {sorted(recorded)}"
-    for f, e in frozen.items():
-        if not f.startswith("_") and isinstance(e, dict) and e.get("gate") == ti.GATE_VERSION:
+    for f, e in entries.items():
+        if e.get("gate") == ti.GATE_VERSION and f not in two:
             assert set(e["panel"]) == {"qwen", "claude", "astra", "argon"}
             assert "provisional" not in e and "argon_decisive_items" not in e
     for fam, e in recorded.items():

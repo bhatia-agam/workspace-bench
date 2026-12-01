@@ -312,9 +312,12 @@ def test_a_version_frozen_before_a_bank_change_fails_closed_for_that_family(
         readplan.plan(fam, fast=True)
 
 
-def test_strict_ati_subset_is_350_ids():
+def test_strict_ati_subset_holds_each_familys_frozen_ids():
+    from test_ati_freeze import STRICT_ATI_IDS
+
     assert ti.SUBSET_VERSION == "ati-subset-v2"
-    assert sum(len(ti.subset_entry(f, ti.FROZEN)["ids"]) for f in STRICT_ATI_FAMILIES) == 350
+    got = {f: len(ti.subset_entry(f, ti.FROZEN)["ids"]) for f in STRICT_ATI_FAMILIES}
+    assert got == STRICT_ATI_IDS
 
 
 def test_entry_fails_closed(monkeypatch):

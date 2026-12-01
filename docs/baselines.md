@@ -26,7 +26,10 @@ asked what the model is thinking about in the prompt, three draws each, every dr
 family's own scorer: Qwen3.6-27B itself (thinking off) and the frontier group (Claude Opus 5.5,
 or Sonnet 5.5 where Opus refuses, GPT-6 Astra and Gemini 4 Argon). An item is in the subset iff
 EVERY reader fails every draw; if any one reader gets it in any draw, it is out
-(gate `panel-v2`). It keeps a lens from being credited for reading the prompt. The subset is frozen in
+(gate `panel-v2`). An entry gated since the hosted readers became unreachable uses two readers
+only, Qwen3.6-27B and Claude Opus (`panel-qwen-opus`): the same rule over those two, so an item
+GPT or Gemini could have answered from the text may stay in. Each entry records its readers, and
+a two-reader list never replaces a four-reader entry that is still valid for its eval. It keeps a lens from being credited for reading the prompt. The subset is frozen in
 `evals/baselines/anti_text_inversion.json` (`wsbench text-inversion stage=...` rebuilds it).
 Families not gated or with no surviving item are skipped under the flag (never run on the full
 bank); a family whose entry was gated under another judge instrument, or on another bank (the
