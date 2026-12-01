@@ -66,6 +66,8 @@ that starts a remote job says "on Modal".
 | `author_roles_lexicon.py` | Drafts `roles_v1.json` of `role_bound_association` with a Claude model. |
 | `role_bound_distractors_v3.py` | Authors `distractors_v3.json` of `role_bound_association`. |
 | `make_relational_options.py` | Writes the pinned option lists of `relational_multihop` under `tests/golden/`. |
+| `build_relational_gated_pairs.py` | Builds `items_gated_pairs.json` of `relational_multihop`: writes the model-gate requests, grades the replies, applies the options-only gate and picks the 50 scenes under per-word caps. |
+| `relational_gate_modal.py` | The model's raw continuations of the `relational_multihop` passages for that gate (one greedy, ten sampled), on Modal. |
 | `moral_distractors.py` | Authors, verifies and screens the `moral_rationale` option lists, then freezes the bank. |
 | `moral_adversarial.py` | Builds `items_v4.json` of `moral_rationale`: adversarial option lists. |
 | `moral_v5.py` | Builds `items_v5.json` of `moral_rationale`: lists a reader without readouts picks from at chance. |
