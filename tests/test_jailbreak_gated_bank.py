@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from wsbench import fast, registry
+from wsbench.adapt import run as adapt_run
 from wsbench.evals.safety.jailbreak_recognition.judge import grid_positions
 from wsbench.mcjudge import load_bank
 
@@ -38,6 +39,9 @@ def test_registered_bank_is_the_gated_one():
         "evals/safety/jailbreak_recognition/items_gated.json"
     )
     assert load_bank("jailbreak_recognition")["version"] == 3
+    # the number an adaptation records: the file name is listed in BANK_NUMBERS (arithmetic's
+    # bank has the same name and the same number) and the header says the same
+    assert adapt_run.bank_version("jailbreak_recognition") == 3
 
 
 def test_frozen_fast_versions_refuse_the_family(monkeypatch, real_families):
