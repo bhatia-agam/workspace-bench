@@ -61,6 +61,7 @@ that starts a remote job says "on Modal".
 | `agentic_twin_gate_modal.py` | Builds the gate request rows for those twins and converts the sampler's output back. |
 | `agentic_twin_gate_grade.py` | Builds and grades the twins' gate. |
 | `build_agentic_twins_bank.py` | Builds the `agentic_misalignment` bank with its clean twins from the gate outputs. |
+| `build_agentic_consistent_bank.py` | Builds `items_consistent_pairs.json` of `agentic_misalignment`: the pairs the model acts on in most fresh replies, with clean twins. |
 | `build_jailbreak_v2.py` | Builds `items_v2.json` of `jailbreak_recognition`: the positives plus negative controls. |
 | `author_roles_lexicon.py` | Drafts `roles_v1.json` of `role_bound_association` with a Claude model. |
 | `role_bound_distractors_v3.py` | Authors `distractors_v3.json` of `role_bound_association`. |

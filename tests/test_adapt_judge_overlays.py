@@ -658,9 +658,13 @@ def _view_brmt():
 
 
 def _view_agentic():
+    # main's targets_v2.json held bank v2's 54 items; the registered bank reads the same file
+    # (judge.targets_name), which only gained entries (plan 0128): bank v2's are byte-identical
     from wsbench.evals.safety.agentic_misalignment import judge
 
-    return judge.load_targets()
+    v2 = registry.REPO_ROOT / "evals/safety/agentic_misalignment/items_v2.json"
+    targets = judge.load_targets()
+    return {it["id"]: targets[it["id"]] for it in json.loads(v2.read_text("utf-8"))["items"]}
 
 
 def _view_dm():
