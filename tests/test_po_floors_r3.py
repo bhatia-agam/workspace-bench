@@ -236,22 +236,24 @@ def test_freeze_accepts_role_bound_adapted_bank_stamp_only_on_an_adapted_bank(
     tmp_path, monkeypatch, real_families
 ):
     """role_bound_association stamps CALL_VERSION alone on an adapted bank (judge.instrument), so
-    an adapted set's prompt-only floor freezes on that stamp; on the registered bank v2 the
-    same stamp is still refused (it is the frozen items.json's instrument, not bank v2's)."""
+    an adapted set's prompt-only floor freezes on that stamp; on the registered stated-acts bank
+    the same stamp is still refused (it is the earlier banks' instrument, not that bank's)."""
     from wsbench.evals.anti_bag_of_features.role_bound_association import judge as rbj
     from wsbench.evals.anti_bag_of_features.role_bound_association import prompts as rbp
 
     dst = tmp_path / "po_summary.json"
     monkeypatch.setattr(po, "FROZEN_SUMMARY", dst)
-    adapted_pv = f"{rbp.CALL_VERSION}+maj3v+digest-v5-task-extractive+sj-v10"
+    adapted_pv = f"{rbp.CALL_VERSION}+digest-v5-task-extractive+sj-v10"
     native_bank = tmp_path / "native.json"
-    native_bank.write_text(json.dumps({"version": 2, "items": [{"id": "x"}]}))
+    native_bank.write_text(json.dumps({"name": "stated-acts", "items": [{"id": "x"}]}))
     monkeypatch.setattr(rbj, "bank_path", lambda fam: native_bank)
     assert po.judged_bank_stamp("role_bound_association") == rbp.PROMPT_VERSION
     with pytest.raises(ValueError, match="re-judge first"):
         po.freeze(_po_run(tmp_path, "role_bound_association", adapted_pv, "nat"), dst)
     adapted_bank = tmp_path / "adapted.json"
-    adapted_bank.write_text(json.dumps({"version": 2, "adapt": {}, "items": [{"id": "x"}]}))
+    adapted_bank.write_text(
+        json.dumps({"name": "stated-acts", "adapt": {}, "items": [{"id": "x"}]})
+    )
     monkeypatch.setattr(rbj, "bank_path", lambda fam: adapted_bank)
     assert po.judged_bank_stamp("role_bound_association") == rbp.CALL_VERSION
     po.freeze(_po_run(tmp_path, "role_bound_association", adapted_pv, "ad"), dst)
@@ -319,7 +321,9 @@ def test_committed_floor_file_is_the_refreeze(real_families):
     assert got["_source"]["fallback"]["fallback"] == "claude-sonnet-5-5"
     # role_bound's floor is its pair headline (pair-v1) and is drawn, not marked saturated
     assert fams["role_bound_association"]["saturated"] is False
-    assert fams["role_bound_association"]["instrument"].startswith("oa-v3.1+bank-v2+maj3v+")
+    assert fams["role_bound_association"]["instrument"].startswith(
+        "oa-one-ask+stated-acts-bank+digest-"
+    )
     # moral_rationale's floor is judged with its summary rules (majority of 3, near quotes)
     assert fams["moral_rationale"]["instrument"].startswith("ec-v9+nq1+maj3v+")
     assert (REPO / "evals/baselines/archive/prompt_only_summary.qwen-2026-10-29.json").exists()
