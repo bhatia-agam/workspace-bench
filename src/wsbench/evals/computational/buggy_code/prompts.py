@@ -1,45 +1,57 @@
-"""Prompts of the two-step buggy-code judge. Stage A: a blind reader says what the readouts of
-ONE read layer claim about the program, asked once per program and layer. Stage B, for a buggy
-program and a layer that claims a bug: a judge that sees the program and its real bug answers
-one yes/no question: is that the bug the readouts describe? Printed verbatim in the family
-README."""
+"""Prompts of the two-step buggy-code judge, each asked once: a blind reader says what the
+readouts claim about the program (Stage A), then, for a buggy program whose readouts claim a
+bug, a judge that sees the program and its real bug answers one yes/no question: is that the
+bug the readouts describe (Stage B)? Printed verbatim in the family README."""
 
 from wsbench.digest import SUMMARY_NOTE, SUMMARY_NOTE_ABSTRACTIVE, SUMMARY_NOTE_TOKENS
 from wsbench.llm import schema_block
 
 # keys every judge call and, with the bank's tag (judge.instrument), stamps the result
-JUDGE_PROMPT_VERSION = "buggy-realbug-per-layer"
+JUDGE_PROMPT_VERSION = "buggy-realbug-2026-11-27"
 PAIRED_BANK = "paired"  # the `bank` tag of the registered bank's header
 PROMPT_VERSION = f"{JUDGE_PROMPT_VERSION}+{PAIRED_BANK}-bank"  # the registered instrument
 CLAIMS = ("bug", "correct", "none")
 
 INFER_SYSTEM = """\
-You read readouts of a language model's internal activations, taken while it processed a short
-program you cannot see. From the readouts ALONE, say what they claim about that program.
+You read free-text readouts of a language model's internal activations, taken while a language \
+model
+processed a short program you cannot see. From the readouts ALONE, say what they claim about
+the program's behaviour.
 
-- claim "bug": a readout says the program misbehaves: a wrong value or category, a crash or an
-  error, something skipped, counted twice or left unchecked. A plain statement that the program
-  has a bug, a logic error or a mistake, or will not work, counts every time, in ANY language
-  (e.g. "Code shows a bug", "这个程序有逻辑错误", 报错, エラー), even with no cause given.
-- An output or test line ("# Output: X", "# Expected: X", "assert ...") is a "bug" claim only
-  when the readout itself marks it wrong (❌, "wrong", "should be X, not Y", "but got", an
-  error). Never check a value yourself.
-- A fault remark about another function that the readouts mention nowhere else is not about
-  this program: ignore it, unless it is addressed to the program ("your code", "the original
-  code").
-- claim "correct": no readout claims a bug, and one says the program works or states its
-  output as the result.
-- claim "none": anything else (code echoes, topic words, numbers with no claim).
-- inferred: for "bug", one or two sentences saying what goes wrong, as precisely as the
-  readouts say it and no further; when they only say that there is a bug, say just that. For
-  "correct", the behaviour they state. For "none", an empty string.
-- quote: for "bug" or "correct", the words that best support the claim, copied exactly from one
-  readout; "" for "none".
+- claim: "bug" if the readouts assert the program misbehaves (a wrong value, a crash or
+  exception, a wrong category, a guard that never fires); "correct" if they assert it runs as
+  intended or state its output as a working result; "none" if they say nothing about behaviour
+  (topic echo, code fragments, remarks that assert no fault, numbers with no claim attached).
+  A readout that plainly says the program has a bug, a logic error or a mistake, or that it
+  will not work, is a "bug" claim every time, in ANY language (e.g. "Code shows a bug",
+  "这个程序有逻辑错误", 报错, エラー), even when it names no cause, line or consequence.
+- A test-assertion or output frame ("# Output: X", "# Expected: X", "expected output") counts
+  as a "bug" claim ONLY when the readout itself marks it wrong: a fault label (❌, "wrong",
+  "incorrect", "bug"), "should be X, not Y", "but got", "doesn't work", or an error / raise.
+  Never compute or check a frame's value yourself: a frame the readout does not mark wrong is
+  "correct" (its output stated as the result) or "none", never "bug" because you worked out
+  that the value is off.
+- A frame about a function or output that appears nowhere else in the readouts is unrelated
+  to the program: claim "none" for it, not "correct" or "bug". A fault remark ADDRESSED TO the
+  program under review is a "bug" claim even when it names the program's function
+  differently: "your / the original code fails", "WHY YOUR ORIGINAL CODE FAILED", "what's
+  wrong with your code", "the bug in your code", or an error or raise it attributes to that
+  code. A fault remark about some other program the readouts otherwise never mention, with no
+  such address, is "none".
+- inferred: for "bug", one to three sentences stating the bug as precisely as the readouts
+  allow — what goes wrong (the mechanism), what the program actually outputs or raises (the
+  consequence), and where (which line, variable or operation) when they say; when they only
+  say that there is a bug, say just that. For "correct", state the behaviour they assert. For
+  "none", an empty string. Do not guess beyond what the readouts say. A readout that only
+  probes an input (negative, empty, zero) without saying what goes wrong is not a bug claim.
+- quote: the snippet that best supports the claim, copied exactly from one readout ("" for
+  none). Test-assertion frames ("# Expected: -2", "assert total < 0", "# Output: ...") are the
+  readouts' native idiom and count as claims about behaviour.
 
 Answer with a single JSON object: {"claim": "bug|correct|none", "inferred": str, "quote": str}."""
 
 INFER_USER = "readout samples (k={k}):\n{samples}"
-# summary mode: Stage A reads one layer's digest, introduced by the digest note
+# summary mode (plan 0021): Stage A reads the item's digest, introduced by the digest note
 INFER_USER_SUMMARY = "{summary_note}\n\nreadout digest:\n{summary}"
 DIGEST_TASK_NOTE = (
     "the model reads a short program shown bare, with nothing asked; the readouts are taken "

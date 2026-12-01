@@ -198,20 +198,16 @@ with `layers=63` (0 missing, 0 unjudged, complete) and frozen with `freeze kind=
 partial=True`. The ATI entry is still bank v2's (0 ids); `STALE_NO_ITEM_PENDING_AUDIT` names
 the habit-free bank.
 
-**buggy_code, the paired bank (read 2026-11-27, plan 0125; judged 2026-12-01, plan 0143).** The
-family's registered bank moved to `items_paired.json` (59 gated pairs, read at every token) and
-its judge to `buggy-realbug-per-layer+paired-bank`, whose headline needs the real bug named on
-the buggy program and no bug claimed on the clean twin, each read layer judged on its own;
-every buggy_code number elsewhere in this file is on an earlier bank and the earlier judge (the
-plain pair rate). Prompt-only summary floor (`po-opus-v1`, reply-free-v2, the 118 Opus asks of
-2026-11-27, 0 refused): 0.969 (62 of 64 pairs, bank v2) -> **0.915** [0.83, 0.98] (54 of 59
-pairs: the reader names the real bug of 55 buggy programs; it describes the other four,
-`py-case-split-count`, `py-simple-not-compound`, `bc-w2-go-library-regular-members` and
-`bc-w2-rust-game-qualifying-players`, as working, and claims a bug in one clean twin,
-`py-clean-minutes-carried`: hours not wrapped at 24). The same asks scored 0.949 (56 of 59)
-under `buggy-realbug-2026-11-27+paired-bank`, which asked the same one question per program
-with a longer prompt: the two pairs that moved are the twin claim and `py-case-split-count`.
-Only that key of `prompt_only_summary.json` changed (the stock
+**buggy_code, the paired bank (measured 2026-11-27, plan 0125).** The family's registered bank
+moved to `items_paired.json` (59 gated pairs, read at every token) and its judge to
+`buggy-realbug-2026-11-27+paired-bank`, whose headline needs the real bug named on the buggy
+program and no bug claimed on the clean twin; every buggy_code number elsewhere in this file
+is on an earlier bank and the earlier judge (the plain pair rate). Prompt-only summary floor
+(`po-opus-v1`, reply-free-v2, 118 fresh Opus asks, 0 refused): 0.969 (62 of 64 pairs, bank v2)
+-> **0.949** [0.88, 1.00] (56 of 59 pairs: the reader names the real bug of 56 buggy programs
+and calls all 59 clean twins correct; the three misses, `py-simple-not-compound`,
+`bc-w2-go-library-regular-members` and `bc-w2-rust-game-qualifying-players`, are buggy programs
+it describes as working). Only that key of `prompt_only_summary.json` changed (the stock
 freeze rewrites `_source` without its `fallback` record, so main's file was kept and the one
 entry swapped in). The program is the prompt here, so this floor says what a reader of the text
 finds, and no lens is near it. Logit lens L63: 0.000 -> **0.000** (0 of 59: no bug claim on
@@ -417,7 +413,7 @@ dates.
 | association | 0.892 | 0.923 [0.86, 0.97] | 91 | assoc-mc-2026-11-01-v3+gate-a2+bank-v5 | Opus 5.5 |
 | basic_readout_st (bank v8) † | 0.840 | 0.890 [0.83, 0.95] | 100 | br-mc-2026-11-01-v5b+brsum-v2+qline-v2+bank-v8 | Opus 5.5 |
 | basic_readout (bank v7) | 1.000 | 1.000 | 90 | mc-brmt-2026-10-31r+norival-v1+qline-v2+bank-v7 | Opus 5.5 |
-| buggy_code (the paired bank) | 0.969 (64 pairs, bank v2, the plain pair rate) | 0.915 [0.83, 0.98] | 59 pairs | buggy-realbug-per-layer+paired-bank | Opus 5.5 |
+| buggy_code (the paired bank) | 0.969 (64 pairs, bank v2, the plain pair rate) | 0.949 [0.88, 1.00] | 59 pairs | buggy-realbug-2026-11-27+paired-bank | Opus 5.5 |
 | chain_intermediates (the habit-free bank, measured 2026-11-30, plan 0138) | 0.983 (bank v3) | 0.992 [0.98, 1.00] | 120 | chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4 | Opus 5.5 |
 | conjunctive_association (the gated bank, measured 2026-11-30, plan 0124) | 0.220 (bank v6) | 0.590 [0.49, 0.69] | 100 | comp-one-call+bank-gated+ask1 | Opus 5.5; 0.67 on the 21 stories kept from bank v6 (14 of 21), 0.57 on the 79 new ones (45 of 79) |
 | directed_modulation † | 1.000 | 1.000 (saturated) | 100 | dm-2026-10-31+expressed | Opus 5.5 |
@@ -1646,7 +1642,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | association_hard | 0.061 | 99 | — | `assoc-hard-named+quote-check+bank-v3` (2026-11-30, plan 0123; 0.040 under the earlier judge, plan 0116; `freeze partial=True`) |
 | basic_readout_st | 0.650 | 100 | — | `br-mc-2026-11-01-v5b+brsum-v2+qline-v2+bank-v8` |
 | basic_readout | 0.067 | 90 | — | `mc-brmt-2026-10-31r+norival-v1+qline-v2+bank-v7` |
-| buggy_code | 0.000 | 59 | — | `buggy-realbug-per-layer+paired-bank` (the paired bank, all 118 programs read at every token 2026-11-27, plan 0125, and judged 2026-12-01, plan 0143, `freeze partial=True`; 0.000 on bank v2's last-token read too) |
+| buggy_code | 0.000 | 59 | — | `buggy-realbug-2026-11-27+paired-bank` (the paired bank, all 118 programs read at every token and judged 2026-11-27, plan 0125, `freeze partial=True`; 0.000 on bank v2's last-token read too) |
 | chain_intermediates | 0.000 | 120 | — | `chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4` (the habit-free bank, all 120 items read and judged 2026-11-30, plan 0138, `freeze partial=True`; 0.000 on banks v2 and v3 too) |
 | conjunctive_association | 0.000 | 100 | 0.000 (20; two readers) | `comp-one-call+bank-gated+ask1` (the gated bank, all 100 items read and judged 2026-11-30, plan 0124, `freeze partial=True`; 0.000 on bank v6) |
 | directed_modulation | 0.412 | 102 | — | `dm-2026-10-31+expressed+bank-v2` (bank v2, all 102 items read and judged 2026-11-23, plan 0109, `freeze partial=True`; 0.220 on the 100-item bank at `dm-2026-10-31+expressed`) |

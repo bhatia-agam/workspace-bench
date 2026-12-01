@@ -104,7 +104,7 @@ def test_the_bank_is_read_at_every_token(monkeypatch):
 
 def test_stamp_by_bank():
     assert registry.FAMILIES["buggy_code"].judge.prompt_version == bp.PROMPT_VERSION
-    assert bp.PROMPT_VERSION == "buggy-realbug-per-layer+paired-bank"
+    assert bp.PROMPT_VERSION == "buggy-realbug-2026-11-27+paired-bank"
     assert bp.PROMPT_VERSION == bp.JUDGE_PROMPT_VERSION + "+paired-bank"
     assert judge.instrument(_raw(PAIRED)) == bp.PROMPT_VERSION
     assert judge.instrument(_raw(SOURCE)) == bp.JUDGE_PROMPT_VERSION + "+bank-v2"
