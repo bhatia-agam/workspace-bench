@@ -13,8 +13,10 @@ other items). The floors here are what a real arm has to clear.
 > merged into `prompt_only_summary.json`, its `_source` untouched); logit lens L63 0.000 ->
 > **0.000** (all 92 stories read again; `freeze kind=logit_lens partial=True`); lucky guessing
 > per story blind 0.133 -> 0.124, described 0.165 -> 0.117, topic 0.239 -> 0.217 (pair rule
-> 0.017 / 0.003 / 0.000; new draws on the new lists of six stories). The text-blind entry of
-> this family is still the one gated under `oa-v3.1+bank-v2` and has to be gated again.
+> 0.017 / 0.003 / 0.000; new draws on the new lists of six stories). The text-blind list of
+> this family was gated again with two readers (`panel-qwen-opus`, plan 0141): 3 of 92 stories
+> under the four readers and the earlier judge -> **2 of 92** (`oa-teacher-student-scold-ba`,
+> `oa-tourist-local-ask-ba`; 92 prompts x 3 draws each from Qwen3.6-27B and Opus, 0 refused).
 
 > **nyt_connections, 2026-11-20 (plan 0099).** The family's judge moved to `nyt-mc-2026-11-20`: a
 > candidate needs its connection stated by a readout line; a list of words alone is cannot tell
@@ -551,7 +553,7 @@ text-blind iff every reader fails every draw).
 | wrong_intermediate | 42 / 100 | 58 | 0.58 / 0.00 / 0.00 / 0.00 |
 | moral_rationale (`ec-v9`) | 56 / 195 | 139 | 0.36 / 0.58 / 0.46 / 0.28 |
 | conjunctive_association | 26 / 100 | 74 | 0.09 / 0.60 / 0.53 / 0.53 |
-| role_bound_association | 3 / 92 | 89 | 0.62 / 0.88 / 0.79 / 0.78 |
+| role_bound_association (two readers, `panel-qwen-opus`, plan 0141) | 2 / 92 | 90 | 0.85 / 0.96 / not asked / not asked |
 | multilingual_st | 0 / 99 | 99 | 0.79 / 1.00 / 0.91 / 0.99 |
 | multilingual | 0 / 100 | 100 | 1.00 / 1.00 / 1.00 / 1.00 |
 | multilingual_multihop | 0 / 89 | 89 | 0.98 / 1.00 / 0.98 / 1.00 |

@@ -140,10 +140,13 @@ and pair rule (`evals/baselines/README.md` has the method of each):
 
 The story states who did what to whom, so a text reader does well: a lens is read against the
 prompt-only row, not against chance. The prompt-only floor is drawn beside a run on its digest
-instrument (one layer, or `summ_layers=union`). The text-blind subset (stories no text-only
-reader solves) was gated under the earlier judge and bank and has to be gated again for
-`oa-one-ask+stated-acts-bank`; until then the family has no text-blind row. The text-blind
-list now uses two readers (Qwen3.6-27B and Claude Opus) instead of four.
+instrument (one layer, or `summ_layers=union`). The text-blind list (stories no text-only
+reader solves in three tries) holds 2 of the 92 stories, `oa-teacher-student-scold-ba` and
+`oa-tourist-local-ask-ba`: too few for a text-blind score, so the row is shown but stays out of
+the text-blind average. The text-blind list now uses two readers (Qwen3.6-27B and Claude Opus)
+instead of four. The per-model text-blind score of role_bound_association is not
+reported on the adapted sets until they are gated again; their entries are kept and marked
+stale.
 
 ## Judge prompts
 

@@ -82,12 +82,18 @@ sentence as approved.
 | lucky guessing, blind / described / topic / uniform, per story (pair rule) | 0.133 / 0.165 / 0.239 / 0.011 (0.010 / 0.017 / 0.000 / 0.000) | 0.124 / 0.117 / 0.217 / 0.011 (0.017 / 0.003 / 0.000 / 0.000) |
 | logit lens at the last layer (L63, all 92 stories read again) | 0.000 | 0.000 |
 
-## 6. Not done here
+## 6. The text-blind list, from two readers (plan 0141)
 
-- The text-blind subset entry (`anti_text_inversion.json`) is gated under `oa-v3.1+bank-v2`.
-  Its re-gate needs two hosted readers that could not be reached; the tests that load the
-  subset fail for this family until then.
+The family's entry was gated under the earlier judge and bank with four readers (3 of 92
+stories). It is gated again with the two-reader panel `panel-qwen-opus`: the 92 prompts, three
+answers each from Qwen3.6-27B and Claude Opus (0 refused), judged with this family's own judge.
+A story is on the list when neither reader solves it in three tries: 2 of 92
+(`oa-teacher-student-scold-ba`, `oa-tourist-local-ask-ba`); solved at least once in three: Qwen
+0.848, Opus 0.957 of the stories.
+
+## 7. Not done here
+
 - The default fast subset must be re-cut (the family is a core eval and its bank changed) and
-  the change declared in `tests/golden/manifest_0101_declared.json`; the cut reads the
-  text-blind subset first, so both wait for the re-gate.
+  the change declared in `tests/golden/manifest_0101_declared.json`; both are done when the
+  branches are stacked.
 - The adapted sets' role-bound banks, lists and floors are on the old judge.

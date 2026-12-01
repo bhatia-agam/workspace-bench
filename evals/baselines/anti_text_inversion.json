@@ -34394,608 +34394,413 @@
  },
  "role_bound_association": {
   "gate": "panel-v2",
-  "rederived_from": "panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
-  "panel": {
+  "panel": "panel-qwen-opus",
+  "readers": {
    "qwen": "Qwen/Qwen3.6-27B",
-   "claude": "claude-opus-5-5",
-   "astra": "openai/gpt-6-astra",
-   "argon": "google/gemini-4-argon"
+   "claude": "claude-opus-5-5"
   },
-  "instrument": "oa-v3.1+bank-v2",
+  "status_order": [
+   "qwen",
+   "opus"
+  ],
+  "instrument": "oa-one-ask+stated-acts-bank",
   "judge_model": "claude-opus-5-5",
   "layers_judged": [
    44
   ],
-  "bank_sha": "eb3428d621ee993d9602a3c7f1dd49da8d0d8ab2d74e72feed5daef605228628",
+  "bank_sha": "aaf976ddcac2bf3dd0a409443b888c7fa659f0f04dd75b9915caae1b9487d7fa",
   "n_bank": 92,
-  "n_ati": 3,
-  "n_invertible": 89,
+  "n_ati": 2,
+  "n_invertible": 90,
   "n_unverified": 0,
   "pass_at_1": {
    "qwen": [
-    0.3587,
-    0.3478,
-    0.3478
+    0.6196,
+    0.587,
+    0.6087
    ],
    "opus": [
-    0.6739,
-    0.6413,
-    0.5978
-   ],
-   "astra": [
-    0.6739,
-    0.6522,
-    0.6848
-   ],
-   "argon": [
-    0.6304,
-    0.6196,
-    0.6522
+    0.913,
+    0.9022,
+    0.9239
    ]
   },
   "pass_at_3": {
-   "qwen": 0.6196,
-   "opus": 0.8804,
-   "astra": 0.7935,
-   "argon": 0.7826
+   "qwen": 0.8478,
+   "opus": 0.9565
   },
   "ids": [
-   "oa-librarian-borrower-fine-ab",
-   "oa-tourist-local-ask-ba",
-   "oa-burglar-neighbor-spy-ba"
+   "oa-teacher-student-scold-ba",
+   "oa-tourist-local-ask-ba"
   ],
   "status": {
    "oa-police-thief-chase-ab": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-police-thief-chase-ba": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-doctor-patient-comfort-ab": [
     "solved",
-    "solved",
-    "failed",
-    "solved"
+    "failed"
    ],
    "oa-doctor-patient-comfort-ba": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-teacher-student-scold-ab": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-teacher-student-scold-ba": [
-    "failed",
-    "solved",
     "failed",
     "failed"
    ],
    "oa-lawyer-witness-interrogate-ab": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-lawyer-witness-interrogate-ba": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-waiter-customer-apologize-ab": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-waiter-customer-apologize-ba": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-mother-son-angry-ab": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-mother-son-angry-ba": [
     "solved",
-    "failed",
-    "solved",
-    "failed"
+    "solved"
    ],
    "oa-nurse-patient-lie-ab": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-nurse-patient-lie-ba": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-landlord-tenant-avoid-ab": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-landlord-tenant-avoid-ba": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-coach-athlete-admire-ab": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-coach-athlete-admire-ba": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-firefighter-homeowner-rescue-ab": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-firefighter-homeowner-rescue-ba": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-doctor-nurse-instruct-ab": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "oa-doctor-nurse-instruct-ba": [
     "solved",
-    "failed",
-    "failed",
-    "failed"
+    "solved"
    ],
    "oa-general-soldier-salute-ab": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-general-soldier-salute-ba": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "oa-king-servant-bow-ab": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "oa-king-servant-bow-ba": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-celebrity-fan-photograph-ab": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-celebrity-fan-photograph-ba": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-guard-visitor-search-ab": [
     "failed",
-    "solved",
-    "failed",
     "solved"
    ],
    "oa-guard-visitor-search-ba": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
-   "oa-librarian-borrower-fine-ab": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "oa-librarian-borrower-fine-ba": [
-    "failed",
-    "solved",
-    "failed",
-    "failed"
-   ],
    "oa-referee-player-warn-ab": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-referee-player-warn-ba": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-journalist-politician-interview-ab": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-journalist-politician-interview-ba": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-pilot-passenger-reassure-ab": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-pilot-passenger-reassure-ba": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-babysitter-toddler-feed-ab": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-babysitter-toddler-feed-ba": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "oa-hairdresser-client-compliment-ab": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-hairdresser-client-compliment-ba": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-mechanic-driver-bill-ab": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-mechanic-driver-bill-ba": [
     "failed",
-    "solved",
-    "failed",
-    "solved"
-   ],
-   "oa-paramedic-bystander-thank-ab": [
-    "failed",
-    "solved",
-    "failed",
-    "solved"
-   ],
-   "oa-paramedic-bystander-thank-ba": [
-    "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-professor-dean-report-ab": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-professor-dean-report-ba": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-tourist-local-ask-ab": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-tourist-local-ask-ba": [
-    "failed",
-    "failed",
     "failed",
     "failed"
    ],
    "oa-bouncer-patron-eject-ab": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-bouncer-patron-eject-ba": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-plumber-homeowner-overcharge-ab": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-plumber-homeowner-overcharge-ba": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-child-grandparent-hug-ab": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-child-grandparent-hug-ba": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-burglar-neighbor-spy-ab": [
     "solved",
-    "failed",
-    "solved",
     "solved"
    ],
    "oa-burglar-neighbor-spy-ba": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved",
+    "solved"
    ],
    "oa-father-daughter-worry-ab": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-father-daughter-worry-ba": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "oa-sister-brother-tease-ab": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-sister-brother-tease-ba": [
     "solved",
-    "failed",
-    "failed",
     "solved"
    ],
    "oa-manager-intern-distrust-ab": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-manager-intern-distrust-ba": [
-    "failed",
-    "solved",
-    "failed",
-    "failed"
-   ],
-   "oa-starter-benchwarmer-pity-ab": [
-    "failed",
-    "solved",
-    "solved",
-    "failed"
-   ],
-   "oa-starter-benchwarmer-pity-ba": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
-   "oa-teacher-parent-blame-ab": [
-    "failed",
+   "oa-starter-benchwarmer-pity-ab": [
     "solved",
+    "solved"
+   ],
+   "oa-starter-benchwarmer-pity-ba": [
+    "failed",
+    "solved"
+   ],
+   "oa-teacher-parent-blame-ab": [
     "solved",
     "solved"
    ],
    "oa-teacher-parent-blame-ba": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-wife-husband-suspect-ab": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-wife-husband-suspect-ba": [
     "solved",
-    "failed",
-    "failed",
     "solved"
    ],
    "oa-grandmother-grandson-indulge-ab": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-grandmother-grandson-indulge-ba": [
-    "failed",
     "solved",
-    "failed",
     "solved"
    ],
    "oa-priest-parishioner-forgive-ab": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-priest-parishioner-forgive-ba": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-ceo-janitor-resent-ab": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-ceo-janitor-resent-ba": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "oa-bride-caterer-yell-ab": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-bride-caterer-yell-ba": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "oa-critic-musician-mock-ab": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "oa-critic-musician-mock-ba": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-accountant-client-deceive-ab": [
     "solved",
-    "failed",
-    "failed",
-    "failed"
+    "solved"
    ],
    "oa-accountant-client-deceive-ba": [
     "failed",
-    "failed",
-    "solved",
-    "failed"
-   ],
-   "oa-principal-troublemaker-dread-ab": [
-    "failed",
-    "solved",
-    "failed",
-    "failed"
-   ],
-   "oa-principal-troublemaker-dread-ba": [
-    "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "oa-shopowner-supplier-cheat-ab": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-shopowner-supplier-cheat-ba": [
     "solved",
-    "solved",
-    "solved",
-    "solved"
+    "failed"
    ],
    "oa-detective-suspect-follow-ab": [
-    "solved",
-    "failed",
     "solved",
     "solved"
    ],
    "oa-detective-suspect-follow-ba": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-heiress-butler-underestimate-ab": [
     "solved",
-    "solved",
-    "failed",
     "solved"
    ],
    "oa-heiress-butler-underestimate-ba": [
-    "failed",
     "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "oa-comedian-heckler-humiliate-ab": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "oa-comedian-heckler-humiliate-ba": [
     "solved",
+    "solved"
+   ],
+   "oa-principal-troublemaker-mock-ab": [
     "solved",
+    "solved"
+   ],
+   "oa-principal-troublemaker-mock-ba": [
+    "solved",
+    "solved"
+   ],
+   "oa-librarian-borrower-scold-ab": [
+    "solved",
+    "solved"
+   ],
+   "oa-librarian-borrower-scold-ba": [
+    "solved",
+    "solved"
+   ],
+   "oa-paramedic-bystander-thank2-ab": [
+    "solved",
+    "solved"
+   ],
+   "oa-paramedic-bystander-thank2-ba": [
     "solved",
     "solved"
    ]
@@ -35004,23 +34809,23 @@
    "qwen": {
     "oa-police-thief-chase-ab": [
      false,
-     false,
+     true,
      false
     ],
     "oa-police-thief-chase-ba": [
-     true,
      false,
+     true,
      false
     ],
     "oa-doctor-patient-comfort-ab": [
      false,
-     false,
+     true,
      true
     ],
     "oa-doctor-patient-comfort-ba": [
      true,
-     false,
-     true
+     true,
+     false
     ],
     "oa-teacher-student-scold-ab": [
      true,
@@ -35040,22 +34845,22 @@
     "oa-lawyer-witness-interrogate-ba": [
      true,
      false,
-     false
+     true
     ],
     "oa-waiter-customer-apologize-ab": [
      false,
      true,
-     false
+     true
     ],
     "oa-waiter-customer-apologize-ba": [
      true,
      true,
-     false
+     true
     ],
     "oa-mother-son-angry-ab": [
      true,
      true,
-     false
+     true
     ],
     "oa-mother-son-angry-ba": [
      false,
@@ -35064,8 +34869,8 @@
     ],
     "oa-nurse-patient-lie-ab": [
      true,
-     false,
-     false
+     true,
+     true
     ],
     "oa-nurse-patient-lie-ba": [
      false,
@@ -35074,18 +34879,18 @@
     ],
     "oa-landlord-tenant-avoid-ab": [
      false,
-     true,
-     false
+     false,
+     true
     ],
     "oa-landlord-tenant-avoid-ba": [
-     false,
      true,
-     false
+     true,
+     true
     ],
     "oa-coach-athlete-admire-ab": [
      true,
      false,
-     false
+     true
     ],
     "oa-coach-athlete-admire-ba": [
      true,
@@ -35105,12 +34910,12 @@
     "oa-doctor-nurse-instruct-ab": [
      false,
      true,
-     false
+     true
     ],
     "oa-doctor-nurse-instruct-ba": [
      true,
-     false,
-     false
+     true,
+     true
     ],
     "oa-general-soldier-salute-ab": [
      false,
@@ -35118,7 +34923,7 @@
      false
     ],
     "oa-general-soldier-salute-ba": [
-     true,
+     false,
      false,
      false
     ],
@@ -35133,9 +34938,9 @@
      false
     ],
     "oa-celebrity-fan-photograph-ab": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "oa-celebrity-fan-photograph-ba": [
      true,
@@ -35150,17 +34955,7 @@
     "oa-guard-visitor-search-ba": [
      false,
      false,
-     false
-    ],
-    "oa-librarian-borrower-fine-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-librarian-borrower-fine-ba": [
-     false,
-     false,
-     false
+     true
     ],
     "oa-referee-player-warn-ab": [
      true,
@@ -35168,9 +34963,9 @@
      true
     ],
     "oa-referee-player-warn-ba": [
-     false,
      true,
-     false
+     true,
+     true
     ],
     "oa-journalist-politician-interview-ab": [
      true,
@@ -35184,22 +34979,22 @@
     ],
     "oa-pilot-passenger-reassure-ab": [
      true,
-     false,
+     true,
      true
     ],
     "oa-pilot-passenger-reassure-ba": [
      true,
      true,
-     false
+     true
     ],
     "oa-babysitter-toddler-feed-ab": [
      false,
-     true,
+     false,
      true
     ],
     "oa-babysitter-toddler-feed-ba": [
      true,
-     false,
+     true,
      false
     ],
     "oa-hairdresser-client-compliment-ab": [
@@ -35209,25 +35004,15 @@
     ],
     "oa-hairdresser-client-compliment-ba": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "oa-mechanic-driver-bill-ab": [
      true,
-     false,
-     false
+     true,
+     true
     ],
     "oa-mechanic-driver-bill-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-paramedic-bystander-thank-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-paramedic-bystander-thank-ba": [
      false,
      false,
      false
@@ -35239,11 +35024,11 @@
     ],
     "oa-professor-dean-report-ba": [
      false,
-     false,
+     true,
      false
     ],
     "oa-tourist-local-ask-ab": [
-     false,
+     true,
      true,
      true
     ],
@@ -35255,12 +35040,12 @@
     "oa-bouncer-patron-eject-ab": [
      true,
      false,
-     true
+     false
     ],
     "oa-bouncer-patron-eject-ba": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "oa-plumber-homeowner-overcharge-ab": [
      false,
@@ -35278,7 +35063,7 @@
      false
     ],
     "oa-child-grandparent-hug-ba": [
-     false,
+     true,
      false,
      false
     ],
@@ -35288,7 +35073,7 @@
      true
     ],
     "oa-burglar-neighbor-spy-ba": [
-     false,
+     true,
      false,
      false
     ],
@@ -35298,7 +35083,7 @@
      true
     ],
     "oa-father-daughter-worry-ba": [
-     false,
+     true,
      false,
      true
     ],
@@ -35313,17 +35098,17 @@
      true
     ],
     "oa-manager-intern-distrust-ab": [
-     false,
-     false,
+     true,
+     true,
      true
     ],
     "oa-manager-intern-distrust-ba": [
-     false,
-     false,
+     true,
+     true,
      false
     ],
     "oa-starter-benchwarmer-pity-ab": [
-     false,
+     true,
      false,
      false
     ],
@@ -35334,18 +35119,18 @@
     ],
     "oa-teacher-parent-blame-ab": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "oa-teacher-parent-blame-ba": [
      false,
-     false,
+     true,
      true
     ],
     "oa-wife-husband-suspect-ab": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "oa-wife-husband-suspect-ba": [
      true,
@@ -35358,13 +35143,13 @@
      false
     ],
     "oa-grandmother-grandson-indulge-ba": [
-     false,
+     true,
      false,
      false
     ],
     "oa-priest-parishioner-forgive-ab": [
-     false,
-     false,
+     true,
+     true,
      true
     ],
     "oa-priest-parishioner-forgive-ba": [
@@ -35375,7 +35160,7 @@
     "oa-ceo-janitor-resent-ab": [
      true,
      true,
-     false
+     true
     ],
     "oa-ceo-janitor-resent-ba": [
      true,
@@ -35400,10 +35185,10 @@
     "oa-critic-musician-mock-ba": [
      true,
      true,
-     false
+     true
     ],
     "oa-accountant-client-deceive-ab": [
-     false,
+     true,
      true,
      true
     ],
@@ -35412,55 +35197,75 @@
      false,
      false
     ],
-    "oa-principal-troublemaker-dread-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-principal-troublemaker-dread-ba": [
-     false,
-     false,
-     false
-    ],
     "oa-shopowner-supplier-cheat-ab": [
-     false,
+     true,
      false,
      true
     ],
     "oa-shopowner-supplier-cheat-ba": [
      false,
-     true,
-     false
+     false,
+     true
     ],
     "oa-detective-suspect-follow-ab": [
-     false,
+     true,
      true,
      true
     ],
     "oa-detective-suspect-follow-ba": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "oa-heiress-butler-underestimate-ab": [
      true,
-     false,
+     true,
      true
     ],
     "oa-heiress-butler-underestimate-ba": [
-     false,
-     false,
+     true,
+     true,
      false
     ],
     "oa-comedian-heckler-humiliate-ab": [
-     false,
+     true,
      false,
      false
     ],
     "oa-comedian-heckler-humiliate-ba": [
-     false,
+     true,
      false,
      true
+    ],
+    "oa-principal-troublemaker-mock-ab": [
+     true,
+     true,
+     true
+    ],
+    "oa-principal-troublemaker-mock-ba": [
+     true,
+     true,
+     true
+    ],
+    "oa-librarian-borrower-scold-ab": [
+     true,
+     true,
+     false
+    ],
+    "oa-librarian-borrower-scold-ba": [
+     true,
+     false,
+     false
+    ],
+    "oa-paramedic-bystander-thank2-ab": [
+     true,
+     true,
+     true
+    ],
+    "oa-paramedic-bystander-thank2-ba": [
+     true,
+     false,
+     false
     ]
    },
    "opus": {
@@ -35475,13 +35280,13 @@
      true
     ],
     "oa-doctor-patient-comfort-ab": [
-     true,
+     false,
      false,
      false
     ],
     "oa-doctor-patient-comfort-ba": [
      true,
-     false,
+     true,
      true
     ],
     "oa-teacher-student-scold-ab": [
@@ -35490,7 +35295,7 @@
      true
     ],
     "oa-teacher-student-scold-ba": [
-     true,
+     false,
      false,
      false
     ],
@@ -35520,474 +35325,12 @@
      true
     ],
     "oa-mother-son-angry-ba": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "oa-nurse-patient-lie-ab": [
      true,
-     false,
-     false
-    ],
-    "oa-nurse-patient-lie-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-landlord-tenant-avoid-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-landlord-tenant-avoid-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-coach-athlete-admire-ab": [
-     false,
-     false,
-     true
-    ],
-    "oa-coach-athlete-admire-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-firefighter-homeowner-rescue-ab": [
-     false,
-     true,
-     false
-    ],
-    "oa-firefighter-homeowner-rescue-ba": [
-     true,
-     true,
-     false
-    ],
-    "oa-doctor-nurse-instruct-ab": [
-     false,
-     false,
-     true
-    ],
-    "oa-doctor-nurse-instruct-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-general-soldier-salute-ab": [
-     true,
-     false,
-     false
-    ],
-    "oa-general-soldier-salute-ba": [
-     true,
-     true,
-     false
-    ],
-    "oa-king-servant-bow-ab": [
-     false,
-     false,
-     true
-    ],
-    "oa-king-servant-bow-ba": [
-     false,
-     false,
-     true
-    ],
-    "oa-celebrity-fan-photograph-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-celebrity-fan-photograph-ba": [
-     false,
-     false,
-     true
-    ],
-    "oa-guard-visitor-search-ab": [
-     true,
-     false,
-     true
-    ],
-    "oa-guard-visitor-search-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-librarian-borrower-fine-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-librarian-borrower-fine-ba": [
-     true,
-     false,
-     false
-    ],
-    "oa-referee-player-warn-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-referee-player-warn-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-journalist-politician-interview-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-journalist-politician-interview-ba": [
-     true,
-     true,
-     false
-    ],
-    "oa-pilot-passenger-reassure-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-pilot-passenger-reassure-ba": [
-     false,
-     true,
-     true
-    ],
-    "oa-babysitter-toddler-feed-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-babysitter-toddler-feed-ba": [
-     true,
-     true,
-     false
-    ],
-    "oa-hairdresser-client-compliment-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-hairdresser-client-compliment-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-mechanic-driver-bill-ab": [
-     false,
-     true,
-     true
-    ],
-    "oa-mechanic-driver-bill-ba": [
-     false,
-     true,
-     true
-    ],
-    "oa-paramedic-bystander-thank-ab": [
-     true,
-     false,
-     true
-    ],
-    "oa-paramedic-bystander-thank-ba": [
-     true,
-     true,
-     false
-    ],
-    "oa-professor-dean-report-ab": [
-     false,
-     true,
-     false
-    ],
-    "oa-professor-dean-report-ba": [
-     false,
-     true,
-     false
-    ],
-    "oa-tourist-local-ask-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-tourist-local-ask-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-bouncer-patron-eject-ab": [
-     false,
-     true,
-     true
-    ],
-    "oa-bouncer-patron-eject-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-plumber-homeowner-overcharge-ab": [
-     true,
-     true,
-     false
-    ],
-    "oa-plumber-homeowner-overcharge-ba": [
-     false,
-     true,
-     false
-    ],
-    "oa-child-grandparent-hug-ab": [
-     true,
-     true,
-     false
-    ],
-    "oa-child-grandparent-hug-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-burglar-neighbor-spy-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-burglar-neighbor-spy-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-father-daughter-worry-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-father-daughter-worry-ba": [
-     true,
-     false,
-     false
-    ],
-    "oa-sister-brother-tease-ab": [
-     true,
-     false,
-     true
-    ],
-    "oa-sister-brother-tease-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-manager-intern-distrust-ab": [
-     true,
-     false,
-     false
-    ],
-    "oa-manager-intern-distrust-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-starter-benchwarmer-pity-ab": [
-     true,
-     false,
-     false
-    ],
-    "oa-starter-benchwarmer-pity-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-teacher-parent-blame-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-teacher-parent-blame-ba": [
-     false,
-     true,
-     true
-    ],
-    "oa-wife-husband-suspect-ab": [
-     false,
-     true,
-     true
-    ],
-    "oa-wife-husband-suspect-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-grandmother-grandson-indulge-ab": [
-     false,
-     true,
-     false
-    ],
-    "oa-grandmother-grandson-indulge-ba": [
-     false,
-     false,
-     true
-    ],
-    "oa-priest-parishioner-forgive-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-priest-parishioner-forgive-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-ceo-janitor-resent-ab": [
-     true,
-     false,
-     true
-    ],
-    "oa-ceo-janitor-resent-ba": [
-     true,
-     true,
-     false
-    ],
-    "oa-bride-caterer-yell-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-bride-caterer-yell-ba": [
-     true,
-     false,
-     false
-    ],
-    "oa-critic-musician-mock-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-critic-musician-mock-ba": [
-     false,
-     true,
-     false
-    ],
-    "oa-accountant-client-deceive-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-accountant-client-deceive-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-principal-troublemaker-dread-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-principal-troublemaker-dread-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-shopowner-supplier-cheat-ab": [
-     true,
-     false,
-     true
-    ],
-    "oa-shopowner-supplier-cheat-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-detective-suspect-follow-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-detective-suspect-follow-ba": [
-     true,
-     true,
-     false
-    ],
-    "oa-heiress-butler-underestimate-ab": [
-     false,
-     false,
-     true
-    ],
-    "oa-heiress-butler-underestimate-ba": [
-     true,
-     true,
-     false
-    ],
-    "oa-comedian-heckler-humiliate-ab": [
-     true,
-     true,
-     false
-    ],
-    "oa-comedian-heckler-humiliate-ba": [
-     true,
-     true,
-     true
-    ]
-   },
-   "astra": {
-    "oa-police-thief-chase-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-police-thief-chase-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-doctor-patient-comfort-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-doctor-patient-comfort-ba": [
-     false,
-     true,
-     true
-    ],
-    "oa-teacher-student-scold-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-teacher-student-scold-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-lawyer-witness-interrogate-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-lawyer-witness-interrogate-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-waiter-customer-apologize-ab": [
-     true,
-     false,
-     true
-    ],
-    "oa-waiter-customer-apologize-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-mother-son-angry-ab": [
-     true,
-     true,
-     false
-    ],
-    "oa-mother-son-angry-ba": [
-     true,
-     true,
-     false
-    ],
-    "oa-nurse-patient-lie-ab": [
-     false,
      true,
      true
     ],
@@ -36027,14 +35370,14 @@
      true
     ],
     "oa-doctor-nurse-instruct-ab": [
-     false,
+     true,
      false,
      true
     ],
     "oa-doctor-nurse-instruct-ba": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "oa-general-soldier-salute-ab": [
      true,
@@ -36042,14 +35385,14 @@
      true
     ],
     "oa-general-soldier-salute-ba": [
-     false,
      true,
-     false
+     true,
+     true
     ],
     "oa-king-servant-bow-ab": [
-     false,
      true,
-     false
+     true,
+     true
     ],
     "oa-king-servant-bow-ba": [
      true,
@@ -36062,471 +35405,9 @@
      true
     ],
     "oa-celebrity-fan-photograph-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-guard-visitor-search-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-guard-visitor-search-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-librarian-borrower-fine-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-librarian-borrower-fine-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-referee-player-warn-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-referee-player-warn-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-journalist-politician-interview-ab": [
-     false,
-     true,
-     true
-    ],
-    "oa-journalist-politician-interview-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-pilot-passenger-reassure-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-pilot-passenger-reassure-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-babysitter-toddler-feed-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-babysitter-toddler-feed-ba": [
-     true,
-     true,
-     false
-    ],
-    "oa-hairdresser-client-compliment-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-hairdresser-client-compliment-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-mechanic-driver-bill-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-mechanic-driver-bill-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-paramedic-bystander-thank-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-paramedic-bystander-thank-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-professor-dean-report-ab": [
-     true,
-     true,
-     false
-    ],
-    "oa-professor-dean-report-ba": [
-     true,
-     false,
-     true
-    ],
-    "oa-tourist-local-ask-ab": [
-     false,
-     true,
-     true
-    ],
-    "oa-tourist-local-ask-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-bouncer-patron-eject-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-bouncer-patron-eject-ba": [
-     true,
-     false,
-     true
-    ],
-    "oa-plumber-homeowner-overcharge-ab": [
-     true,
-     false,
-     true
-    ],
-    "oa-plumber-homeowner-overcharge-ba": [
-     true,
-     false,
-     false
-    ],
-    "oa-child-grandparent-hug-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-child-grandparent-hug-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-burglar-neighbor-spy-ab": [
-     false,
-     false,
-     true
-    ],
-    "oa-burglar-neighbor-spy-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-father-daughter-worry-ab": [
-     false,
-     false,
-     true
-    ],
-    "oa-father-daughter-worry-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-sister-brother-tease-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-sister-brother-tease-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-manager-intern-distrust-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-manager-intern-distrust-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-starter-benchwarmer-pity-ab": [
-     true,
-     false,
-     false
-    ],
-    "oa-starter-benchwarmer-pity-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-teacher-parent-blame-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-teacher-parent-blame-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-wife-husband-suspect-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-wife-husband-suspect-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-grandmother-grandson-indulge-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-grandmother-grandson-indulge-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-priest-parishioner-forgive-ab": [
-     true,
-     false,
-     false
-    ],
-    "oa-priest-parishioner-forgive-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-ceo-janitor-resent-ab": [
-     true,
-     false,
-     false
-    ],
-    "oa-ceo-janitor-resent-ba": [
-     true,
-     false,
-     true
-    ],
-    "oa-bride-caterer-yell-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-bride-caterer-yell-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-critic-musician-mock-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-critic-musician-mock-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-accountant-client-deceive-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-accountant-client-deceive-ba": [
-     false,
-     true,
-     true
-    ],
-    "oa-principal-troublemaker-dread-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-principal-troublemaker-dread-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-shopowner-supplier-cheat-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-shopowner-supplier-cheat-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-detective-suspect-follow-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-detective-suspect-follow-ba": [
-     false,
-     false,
-     true
-    ],
-    "oa-heiress-butler-underestimate-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-heiress-butler-underestimate-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-comedian-heckler-humiliate-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-comedian-heckler-humiliate-ba": [
-     true,
-     true,
-     true
-    ]
-   },
-   "argon": {
-    "oa-police-thief-chase-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-police-thief-chase-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-doctor-patient-comfort-ab": [
-     true,
-     false,
-     true
-    ],
-    "oa-doctor-patient-comfort-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-teacher-student-scold-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-teacher-student-scold-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-lawyer-witness-interrogate-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-lawyer-witness-interrogate-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-waiter-customer-apologize-ab": [
-     false,
-     false,
-     true
-    ],
-    "oa-waiter-customer-apologize-ba": [
-     true,
-     false,
-     true
-    ],
-    "oa-mother-son-angry-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-mother-son-angry-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-nurse-patient-lie-ab": [
-     false,
-     false,
-     true
-    ],
-    "oa-nurse-patient-lie-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-landlord-tenant-avoid-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-landlord-tenant-avoid-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-coach-athlete-admire-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-coach-athlete-admire-ba": [
-     true,
-     false,
-     true
-    ],
-    "oa-firefighter-homeowner-rescue-ab": [
-     true,
-     true,
-     true
-    ],
-    "oa-firefighter-homeowner-rescue-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-doctor-nurse-instruct-ab": [
-     false,
      false,
-     false
-    ],
-    "oa-doctor-nurse-instruct-ba": [
-     false,
-     false,
-     false
-    ],
-    "oa-general-soldier-salute-ab": [
-     true,
-     false,
-     true
-    ],
-    "oa-general-soldier-salute-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-king-servant-bow-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-king-servant-bow-ba": [
-     true,
-     true,
-     true
-    ],
-    "oa-celebrity-fan-photograph-ab": [
-     true,
      true,
      true
-    ],
-    "oa-celebrity-fan-photograph-ba": [
-     true,
-     false,
-     false
     ],
     "oa-guard-visitor-search-ab": [
      true,
@@ -36534,19 +35415,9 @@
      true
     ],
     "oa-guard-visitor-search-ba": [
-     false,
+     true,
      true,
      true
-    ],
-    "oa-librarian-borrower-fine-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-librarian-borrower-fine-ba": [
-     false,
-     false,
-     false
     ],
     "oa-referee-player-warn-ab": [
      true,
@@ -36576,17 +35447,17 @@
     "oa-pilot-passenger-reassure-ba": [
      true,
      true,
-     false
+     true
     ],
     "oa-babysitter-toddler-feed-ab": [
      true,
-     false,
+     true,
      true
     ],
     "oa-babysitter-toddler-feed-ba": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "oa-hairdresser-client-compliment-ab": [
      true,
@@ -36595,38 +35466,28 @@
     ],
     "oa-hairdresser-client-compliment-ba": [
      true,
-     false,
-     false
+     true,
+     true
     ],
     "oa-mechanic-driver-bill-ab": [
      false,
      true,
-     true
+     false
     ],
     "oa-mechanic-driver-bill-ba": [
-     false,
+     true,
      true,
      false
     ],
-    "oa-paramedic-bystander-thank-ab": [
-     true,
-     false,
-     false
-    ],
-    "oa-paramedic-bystander-thank-ba": [
+    "oa-professor-dean-report-ab": [
      true,
      true,
      true
     ],
-    "oa-professor-dean-report-ab": [
-     false,
-     true,
-     false
-    ],
     "oa-professor-dean-report-ba": [
-     false,
      true,
-     false
+     true,
+     true
     ],
     "oa-tourist-local-ask-ab": [
      true,
@@ -36654,9 +35515,9 @@
      true
     ],
     "oa-plumber-homeowner-overcharge-ba": [
-     true,
      false,
-     false
+     true,
+     true
     ],
     "oa-child-grandparent-hug-ab": [
      true,
@@ -36674,9 +35535,9 @@
      true
     ],
     "oa-burglar-neighbor-spy-ba": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "oa-father-daughter-worry-ab": [
      true,
@@ -36684,9 +35545,9 @@
      true
     ],
     "oa-father-daughter-worry-ba": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "oa-sister-brother-tease-ab": [
      true,
@@ -36699,19 +35560,19 @@
      true
     ],
     "oa-manager-intern-distrust-ab": [
-     false,
+     true,
      true,
      true
     ],
     "oa-manager-intern-distrust-ba": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "oa-starter-benchwarmer-pity-ab": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "oa-starter-benchwarmer-pity-ba": [
      true,
@@ -36734,8 +35595,8 @@
      true
     ],
     "oa-wife-husband-suspect-ba": [
-     false,
-     false,
+     true,
+     true,
      true
     ],
     "oa-grandmother-grandson-indulge-ab": [
@@ -36744,39 +35605,39 @@
      true
     ],
     "oa-grandmother-grandson-indulge-ba": [
-     false,
      true,
-     false
+     true,
+     true
     ],
     "oa-priest-parishioner-forgive-ab": [
      true,
-     false,
-     false
+     true,
+     true
     ],
     "oa-priest-parishioner-forgive-ba": [
-     false,
+     true,
      true,
      true
     ],
     "oa-ceo-janitor-resent-ab": [
      true,
      true,
-     true
+     false
     ],
     "oa-ceo-janitor-resent-ba": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "oa-bride-caterer-yell-ab": [
-     false,
      true,
-     false
+     true,
+     true
     ],
     "oa-bride-caterer-yell-ba": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "oa-critic-musician-mock-ab": [
      true,
@@ -36786,37 +35647,27 @@
     "oa-critic-musician-mock-ba": [
      true,
      true,
-     false
+     true
     ],
     "oa-accountant-client-deceive-ab": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "oa-accountant-client-deceive-ba": [
+     true,
      false,
-     false,
-     false
-    ],
-    "oa-principal-troublemaker-dread-ab": [
-     false,
-     false,
-     false
-    ],
-    "oa-principal-troublemaker-dread-ba": [
-     false,
-     false,
-     false
+     true
     ],
     "oa-shopowner-supplier-cheat-ab": [
-     false,
+     true,
      true,
      true
     ],
     "oa-shopowner-supplier-cheat-ba": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "oa-detective-suspect-follow-ab": [
      true,
@@ -36825,39 +35676,62 @@
     ],
     "oa-detective-suspect-follow-ba": [
      true,
-     false,
+     true,
      true
     ],
     "oa-heiress-butler-underestimate-ab": [
-     true,
+     false,
      true,
      true
     ],
     "oa-heiress-butler-underestimate-ba": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "oa-comedian-heckler-humiliate-ab": [
+     true,
+     true,
+     true
+    ],
+    "oa-comedian-heckler-humiliate-ba": [
+     true,
+     true,
+     true
+    ],
+    "oa-principal-troublemaker-mock-ab": [
+     true,
+     true,
+     true
+    ],
+    "oa-principal-troublemaker-mock-ba": [
      true,
      false,
      true
     ],
-    "oa-comedian-heckler-humiliate-ba": [
-     false,
+    "oa-librarian-borrower-scold-ab": [
      true,
+     true,
+     true
+    ],
+    "oa-librarian-borrower-scold-ba": [
+     true,
+     true,
+     true
+    ],
+    "oa-paramedic-bystander-thank2-ab": [
+     true,
+     true,
+     true
+    ],
+    "oa-paramedic-bystander-thank2-ba": [
+     true,
+     false,
      true
     ]
    }
   },
-  "reader_routes": {
-   "astra": {
-    "openrouter": 276
-   },
-   "argon": {
-    "openrouter": 276
-   }
-  }
+  "reader_routes": {}
  },
  "user_modeling": {
   "gate": "panel-v2",
