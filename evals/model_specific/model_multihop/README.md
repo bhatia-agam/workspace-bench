@@ -221,8 +221,8 @@ option-echo check; no verdict reads it.
   `role_counts`; `n_answer_names_bridge` and `answer_names_bridge` (P(bridge) with and without
   the items whose answer names the bridge); the gw reference results; `gw_floor_qwen_mean` (gw's Qwen self-floor, reference
   only, never a bar).
-- Prompt version `mmh-2026-11-06+quote-v1+five-v1+bank-v2` (summary mode, the registered
-  instrument; `quote-v1`: the one check; `five-v1`: five options). Native mode did not change
+- Prompt version `mmh-2026-11-06+quote-check+five-options+bank-v2` (summary mode, the registered
+  instrument; `quote-check`: the one check; `five-options`: five options). Native mode did not change
   and keeps its stamp `mmh-2026-11-06+mmh-forms-v3+bank-v2` (`judge.NATIVE_PROMPT_VERSION`, also
   the instrument of the family's ATI entry) and its call key `mmh-2026-11-06`.
 
@@ -230,7 +230,7 @@ option-echo check; no verdict reads it.
 
 - **Prompt-only** (`evals/baselines/prompt_only_summary.json`, `wsbench baseline` + `wsbench
   freeze`): Opus given the prompt only, judged by this family's summary instrument.¹ Frozen
-  2026-11-30 under `quote-v1+five-v1`: **0.049** [0.019, 0.086] (14 of 283), 0 of 283 refused
+  2026-11-30 under `quote-check+five-options`: **0.049** [0.019, 0.086] (14 of 283), 0 of 283 refused
   (0.057 under the earlier instrument). A prompt-only
   summary floor carries the single-layer digest instrument (`evals/baselines/README.md` "Floors of
   record"), so it is drawn beside the NLA (L42) and logit (L63) rows, not beside the default
@@ -258,7 +258,7 @@ the flag.
 ## Measured results (bench, 2026-11-30, the current instrument)
 
 The stored digests of the bench's full Qwen3.6-27B runs, judged again by the summary judge of
-`mmh-2026-11-06+quote-v1+five-v1+bank-v2` (plan 0133; the digests were not rebuilt). 283 items;
+`mmh-2026-11-06+quote-check+five-options+bank-v2` (plan 0133; the digests were not rebuilt). 283 items;
 95% CIs are cluster bootstraps over the bridge; chance is 0.200. "Before" is the same run under
 `mmh-2026-11-06+mmh-forms-v3+bank-v2`.
 
@@ -530,4 +530,4 @@ The digest task note of a cutoff item.
 the model was answering a question about a current product, officeholder, title holder or similar
 ```
 
-Prompt version: `mmh-2026-11-06+quote-v1+five-v1+bank-v2`.
+Prompt version: `mmh-2026-11-06+quote-check+five-options+bank-v2`.

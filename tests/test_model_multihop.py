@@ -479,7 +479,7 @@ def test_in_the_macro_and_run_all(real_families):
     assert spec.metric in MACRO_METRICS and spec.group == "model_specific"
     assert "model_multihop" in registry.drop_superseded(sorted(registry.FAMILIES))
     assert "model_multihop" not in digest.NATIVE_ONLY
-    stamp = "mmh-2026-11-06+quote-v1+five-v1+bank-v2"
+    stamp = "mmh-2026-11-06+quote-check+five-options+bank-v2"
     assert spec.judge.prompt_version == prompts.PROMPT_VERSION == stamp
     assert prompts.CALL_VERSION == "mmh-2026-11-06"  # the native calls' key, unchanged
     # native mode (and the ATI gate, judged natively) keeps the stamp it had before plan 0133

@@ -792,7 +792,7 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   Opus calls), `carry_forward.py` (both twins of every pair an earlier audit dropped);
   `subject_ccut.py` wraps a tokenizer without `offset_mapping` in `OffsetTok` (fast tokenizers
   pass through unchanged).
-- model_multihop (plans 0076 and 0133, `mmh-2026-11-06+quote-v1+five-v1+bank-v2`, group model_specific, in the macro):
+- model_multihop (plans 0076 and 0133, `mmh-2026-11-06+quote-check+five-options+bank-v2`, group model_specific, in the macro):
   283 headline items of gw `frozen_v2.json` (invented 255 + cutoff 28), id-keyed (NEVER write
   gw's `name` key: `readplan.bank_file` / `judge_inputs.item_id` switch on it). `captured` render
   (`input_ids`), read = gw `post` (every position after the entity). Options frozen in `mc` (`order`, `gold` = the bridge NAME, `forms`, optional

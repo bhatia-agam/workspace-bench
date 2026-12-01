@@ -72,12 +72,12 @@
   "note": "one code check on the judge's pick (quote found in the readouts); the summary judge's own short prompt with the most-stated rule; shared 10 + 15 digest caps (the digest.FAMILY_DEFAULTS row, listed in ROW_MOVES); native prompt, bank and plan unchanged"
  },
  "model_multihop": {
-  "prompt_version": "mmh-2026-11-06+quote-v1+five-v1+bank-v2",
+  "prompt_version": "mmh-2026-11-06+quote-check+five-options+bank-v2",
   "bank_file": "items.json",
   "bank_sha256": "2daa7bd4a782e62582ffa2fca2a9e8fd59da37db8abb218535f703e87e13011e",
-  "rows_sha256": "c6805dafaf425300289d51af2119fa815efe112d3f8033235957da77996c388d",
+  "rows_sha256": "87eeb83d043ab6406f520eacdfdf120ab0a8185e16e651ae7cdb253756fb97b9",
   "plan": "0133",
-  "note": "quote-v1 + five-v1 (summary mode): five options per item, the bridge and its first four foils (judge.options; 37 later foils of 33 items, the subject's own minority answers, are not shown; items.json unchanged); the one check on the judge's answer is that its quote is found in a digest line (the name-form rule with its cut-short-name path and the prompt-echo rule removed); one bullet in SYSTEM_SUMMARY (the model's answer, a code, a domain, a currency's name, is not the candidate). Native mode is unchanged and keeps its stamp mmh-2026-11-06+mmh-forms-v3+bank-v2 (judge.NATIVE_PROMPT_VERSION, the ATI gate's instrument)"
+  "note": "summary mode: five options per item, the bridge and its first four foils (judge.options; 37 later foils of 33 items, the subject's own minority answers, are not shown; items.json unchanged); the one check on the judge's answer is that its quote is found in a digest line (the name-form rule with its cut-short-name path and the prompt-echo rule removed); one bullet in SYSTEM_SUMMARY (the model's answer, a code, a domain, a currency's name, is not the candidate). Native mode is unchanged and keeps its own stamp (judge.NATIVE_PROMPT_VERSION, the ATI gate's instrument)"
  },
  "nyt_connections": {
   "prompt_version": "nyt-mc-2026-11-20",

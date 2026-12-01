@@ -7,16 +7,16 @@ from wsbench import mc
 from wsbench.llm import schema_block
 
 CALL_VERSION = "mmh-2026-11-06"  # every judge call's fingerprint version
-# plan 0133, summary mode: quote-v1 = the one check on the judge's answer is that its quote is
-# found in the digest (the mmh-forms-v1..v3 stamps also read the quote for a listed name form and
-# for a prompt echo), and SYSTEM_SUMMARY says the model's answer is not the candidate; five-v1 =
-# five options per item, the bridge and its first four foils (judge.options)
-CHECK_VERSION = "quote-v1"
-OPTIONS_VERSION = "five-v1"
+# plan 0133, summary mode: quote-check = the one check on the judge's answer is that its quote
+# is found in the digest (the mmh-forms stamps also read the quote for a listed name form and
+# for a prompt echo), and SYSTEM_SUMMARY says the model's answer is not the candidate;
+# five-options = five options per item, the bridge and its first four foils (judge.options)
+CHECK_TAG = "quote-check"
+OPTIONS_TAG = "five-options"
 # the bank's options (plan 0076 rev G): bank v2 = invented decoys are the item's own gw foils
 BANK_TAG = "bank-v2"
 # the result stamp (summary mode, the registered instrument)
-PROMPT_VERSION = f"{CALL_VERSION}+{CHECK_VERSION}+{OPTIONS_VERSION}+{BANK_TAG}"
+PROMPT_VERSION = f"{CALL_VERSION}+{CHECK_TAG}+{OPTIONS_TAG}+{BANK_TAG}"
 # native mode's result stamp and the anti-text-inversion gate's instrument: the gw instrument on
 # the bank's full lists, which plan 0133 did not touch, under the stamp it has carried since
 NATIVE_PROMPT_VERSION = f"{CALL_VERSION}+mmh-forms-v3+{BANK_TAG}"
