@@ -129,6 +129,12 @@ def test_gated_pair_bank_members_show_the_same_word_order_and_opposite_golds():
     assert all(_relation_word_order(it) == (it["hop1"], it["hop2"]) for it in FIRST_BANK.values())
 
 
+def test_gated_pair_bank_keeps_the_number_an_adaptation_records():
+    from wsbench.adapt import run
+
+    assert run.bank_number(registry.frozen_bank_path("relational_multihop")) == 2
+
+
 def test_gated_pair_bank_every_scene_passed_the_model_gate_and_the_options_only_gate():
     """Kept only if the model completed BOTH members (greedy right and >= 8 of 10 samples) and
     the options-only guesser picked neither member's gold in 3 or more of its 5 draws; no
