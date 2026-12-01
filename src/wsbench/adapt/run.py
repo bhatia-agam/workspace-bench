@@ -713,6 +713,7 @@ def bank_rel(family: str) -> str:
 # The number of a bank named for what it is whose file carries none in a header ``version`` or
 # in its items. Keyed by the bank's file name; consulted before anything else.
 BANK_NUMBERS: dict[str, int] = {
+    "items_five_options.json": 2,  # nyt_connections (the bank after items.json)
     "items_gated.json": 3,  # arithmetic_intermediates (was items_v3.json)
     "items_gated_pairs.json": 2,  # relational_multihop (the bank after items.json)
     "items_paired.json": 3,  # buggy_code (was items_v3.json)

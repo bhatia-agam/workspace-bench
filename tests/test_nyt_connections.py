@@ -878,3 +878,9 @@ def test_an_old_cached_mc_call_never_answers_the_new_prompt(tmp_path, monkeypatc
     )
     assert asked == [(nyt_prompts.SYSTEM_MC, new_user)]
     assert out == {"c0334|s0": {"choice": 2, "quote": ""}}
+
+
+def test_five_option_bank_keeps_the_number_an_adaptation_records():
+    from wsbench.adapt import run
+
+    assert run.bank_number(registry.frozen_bank_path("nyt_connections")) == 2
