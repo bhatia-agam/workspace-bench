@@ -1657,6 +1657,20 @@ entry (and so in `subset_entry`); an `anti_text_inversion=True` run records it i
 `extras` (`ati_provisional`, `ati_panel`), and the campaign site marks those subsets PROVISIONAL. No substitute reader is added (gpt-4o-mini is not a frontier panel member). A
 reduced gate needs `families=` and `panel_label=`; a full gate never writes a label.
 
+**The two-reader panel (`panel-qwen-opus`, plan 0141).** The hosted readers (GPT-6 Astra and
+Gemini 4 Argon) can no longer be reached: OpenRouter blocked the account. A family whose entry
+has to be gated again (its bank or its judge instrument changed) is gated on Qwen3.6-27B and the
+Claude slot only: `stage=gate families=... frontier=none`, with no `panel_label`. The rule is the
+same (an item is in iff both readers fail every draw; out if either solves it in any draw). The
+entry carries `"panel": "panel-qwen-opus"`, its two models under `readers`, and
+`status_order: ["qwen", <claude slot>]`; it is not `provisional`, because no reader is awaited.
+An `anti_text_inversion=True` run records the panel in its results `extras` (`ati_panel`). This
+list is weaker than a four-reader one: an item that GPT or Gemini could have answered from the
+text stays in, so the list can only be longer. For that reason the gate refuses to replace a
+four-reader entry that still matches its family's instrument and bank; the existing four-reader
+entries are unchanged. A two-reader gate rewrites only its own families' entries, in place: the
+file's `_source`, its other entries and their order stay as they are.
+
 **Reader routes (decision R1-ATI rev, 2026-10-31).** astra can also be reached without
 OpenRouter: `scripts/ati_openrouter_modal.py --answerer astra --route openai-wif` calls OpenAI
 directly from Modal, authenticated by workload identity federation (the container's
