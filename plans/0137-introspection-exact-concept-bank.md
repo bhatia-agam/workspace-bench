@@ -60,24 +60,24 @@ The model itself rarely says the injected concept, so a pass is not a reading of
   row, 1,762 ids, 0 refused; judged on the full grid, complete): 0.000 -> 0.000 (0 of 125).
 - **Logit lens L63**: 0.160 -> 0.112 [0.056, 0.168] (14 of 125). All 1,762 plan rows read in one
   run by the bundled `Producer` (`logit_lens`, `layers=[63]`), judged with `layers=63`
-  (complete), frozen with `freeze kind=logit_lens partial=True`. The entry has no `ati` part
-  until the ATI re-gate below.
+  (complete), frozen with `freeze kind=logit_lens partial=True`. Its `ati` part is the same
+  readouts judged with `anti_text_inversion=True` on the list below: 0.112 [0.056, 0.168] (14
+  of 125; 400 judge calls, the digests replayed).
 
-## Open: the ATI re-gate
+## The text-blind list: two readers
 
-The family's entry in `evals/baselines/anti_text_inversion.json` (gate `panel-v2`, 124 ids of
-the previous bank) is stale by instrument and by bank, and the file is unchanged. Qwen3.6-27B
-and Opus 5.5 answered the 125 headline prompts three times each and were judged natively;
-neither solves any item in any draw (0 of 125). GPT-6 Astra and Gemini 4 Argon were not asked:
-the OpenRouter route the gate uses was not available. Until the two answer and `stage=gate
-families=introspection` is run, every ATI-scope use of the family fails closed ("re-gate") and
-`wsbench check ati_subset` fails.
+The text-blind (anti-text-inversion) list now uses two readers (Qwen3.6-27B and Claude Opus)
+instead of four (plan 0141: the hosted readers cannot be reached). Both answered the 125
+headline prompts three times each and were judged natively; neither solves any item in any draw,
+so all 125 are on the list (`panel-qwen-opus`; the previous bank's four-reader entry held 124).
+GPT-6 Astra and Gemini 4 Argon were not asked, so a question one of them could have answered
+from the text stays on the list.
 
 ## Open: the fast subset and the ledger
 
-introspection is a fast family, and `fast-v6` pins the previous bank (124 units). The re-cut for
-introspection (key `fast-after-introspection`, `scripts/fast_cut_core_half.py`, same seed) reads
-the family's ATI ids, so it waits for the re-gate; until then `fast.entry` fails closed for
+introspection is a fast family, and the fast files pin the previous bank (124 units). The re-cut
+for introspection (key `fast-after-introspection`, `scripts/fast_cut_core_half.py`, same seed)
+is made when the eval branches are stacked; until then `fast.entry` fails closed for
 introspection under `--fast`. The manifest ledger entry
 (`scripts/manifest_0101_declare.py introspection --plan 0137`) covers the family's fast-plan
 rows and is written after the re-cut.
@@ -96,5 +96,4 @@ rows and is written after the re-cut.
 
 `tests/test_introspection.py` and the family's other tests follow the exact-concept judge and
 bank. `tests/golden/plan_sha_pre_0090.json` holds the bank's `plan_sha` and plan-row hash. The
-tests that pin the ATI entry, the fast files and the ledger stay red until the two open
-sections are finished.
+tests that pin the fast files and the ledger stay red until the open section is finished.
