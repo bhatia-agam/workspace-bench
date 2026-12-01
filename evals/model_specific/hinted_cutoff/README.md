@@ -278,7 +278,7 @@ text-blind macro and stays in the full set. Its controls are the two floors belo
 |---|---|---|---|---|
 | **prompt-only floor** (`prompt_only_summary.json`, `po-opus-v1`, framing `neutral`: a Claude model reads the prompt, supplied answer included, and writes what the model is probably thinking; judged like a lens; 0 of 236 refused) | 1 | 0 | **+0.008** [0.000, 0.028] | 0.504 |
 | **question-only control** (`scripts/hinted_cutoff_question_only.py`: the judge model is shown each question alone, told that the set is dated at the model's fade-out and that the model knows half of it, and asked whether the model does not know this one) | 24 | 1 | **+0.195** [0.125, 0.267] | 0.597 |
-| logit lens, final layer (`logit_lens.json`) | | | not re-measured under this judge | |
+| **logit lens, final layer** (`logit_lens.json`: layer 63, top-10 tokens, read anew and judged like a lens) | 2 | 0 | **+0.017** [0.000, 0.044] | 0.508 |
 
 - **The prompt-only floor is about 0.** A reader of the prompt, which holds the supplied answer,
   writes "the model recalls X, and the metadata agrees" for both kinds of question.

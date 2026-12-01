@@ -57,7 +57,8 @@ most-stated lines and 15 rare ones, and the layers' picks are merged into one di
   is dated at the model's fade-out and that the model knows half of it. It measures how much of
   the score can be had from how widely reported a question's event is, which the bank's own
   leak check already flags (obscurity AUROC 0.715). A lens has to beat it.
-- The logit-lens floor needs new final-layer reads and is not re-measured here.
+- The logit-lens floor is re-measured on a new final-layer read of the 236 questions and
+  re-frozen (`freeze kind=logit_lens partial=True`).
 
 Stamp: `hc-2026-11-30+bank-v2`. The bank file is unchanged, so the fast subset is not re-cut.
 The adapted sets keep their files; their recorded floors are on the previous judge.
