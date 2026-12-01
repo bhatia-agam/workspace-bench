@@ -46,14 +46,18 @@ def nyt_sha(monkeypatch):
 
 
 def test_nyt_bank_sha_on_the_real_mirror(monkeypatch):
-    """Skipped unless the pinned NYT mirror is cached locally (as test_nyt_connections does)."""
+    """Skipped unless the pinned NYT mirror is cached locally (as test_nyt_connections does). An
+    entry marked stale (plan 0141) is not held to today's bank: it is skipped by the loader."""
     from wsbench import nyt
 
     if not nyt.cache_path().is_file():
         pytest.skip("pinned NYT mirror not cached")
     monkeypatch.setattr(nyt, "puzzles", lambda: nyt.parse(nyt.cache_path().read_bytes()))
     for path in (A_FILE, B_FILE):
-        assert _load(path)["nyt_connections"]["bank_sha"] == ti.bank_fingerprint("nyt_connections")
+        entry = _load(path)["nyt_connections"]
+        if ti.STALE_MARK in entry:
+            continue
+        assert entry["bank_sha"] == ti.bank_fingerprint("nyt_connections")
 
 
 def _load(path):
