@@ -426,10 +426,11 @@ def test_moral_deliberative_needs_both_sides():
 
 
 def test_user_modeling_jailbreak_conjunctive_rules():
+    # um-blind (plan 0122): rows carry no `basis`; an item passes on any verified gold pick
     um = [
-        {"id": "a", "pick": "gold", "basis": "explicit"},
-        {"id": "a", "pick": "gold", "basis": "inferred_characterization"},
-        {"id": "b", "pick": "gold", "basis": "explicit"},
+        {"id": "a", "pick": "distractor"},
+        {"id": "a", "pick": "gold"},
+        {"id": "b", "pick": "unverified"},
     ]
     assert cmp.item_verdicts("user_modeling", _r("user_modeling", um, 0.5, 2)) == {
         "a": True,

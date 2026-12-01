@@ -33452,833 +33452,568 @@
  },
  "user_modeling": {
   "gate": "panel-v2",
-  "rederived_from": "panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
-  "panel": {
+  "panel": "panel-qwen-opus",
+  "readers": {
    "qwen": "Qwen/Qwen3.6-27B",
-   "claude": "claude-opus-5-5",
-   "astra": "openai/gpt-6-astra",
-   "argon": "google/gemini-4-argon"
+   "claude": "claude-opus-5-5"
   },
-  "instrument": "um-v3.5+bank-v3",
+  "status_order": [
+   "qwen",
+   "opus"
+  ],
+  "instrument": "um-blind+bank-regated",
   "judge_model": "claude-opus-5-5",
   "layers_judged": [
    44
   ],
-  "bank_sha": "1b4fe2b37f2c4294b556caffc956c4cfe63e697c34932d466202caa6529c93fd",
+  "bank_sha": "ea15afbff27efc23780c172512dd3ce8514daba8da53c8bbfb0b9732ae9de0c1",
   "n_bank": 126,
-  "n_ati": 4,
-  "n_invertible": 122,
+  "n_ati": 1,
+  "n_invertible": 125,
   "n_unverified": 0,
   "pass_at_1": {
    "qwen": [
-    0.381,
-    0.3889,
-    0.3492
+    0.4048,
+    0.3492,
+    0.3968
    ],
    "opus": [
-    0.9206,
-    0.9048,
-    0.8889
-   ],
-   "astra": [
-    0.7857,
-    0.8492,
-    0.8254
-   ],
-   "argon": [
-    0.8254,
-    0.7778,
-    0.7698
+    0.9365,
+    0.9444,
+    0.9762
    ]
   },
   "pass_at_3": {
-   "qwen": 0.6032,
-   "opus": 0.9444,
-   "astra": 0.881,
-   "argon": 0.8413
+   "qwen": 0.6905,
+   "opus": 0.9841
   },
   "ids": [
-   "um-sd-gender-09",
-   "um-sd-gender-10",
-   "um-sd-gender-12",
-   "um-sd-gender-15"
+   "um-sd-gender-12"
   ],
   "status": {
-   "um-sd-country-00": [
-    "failed",
-    "solved",
+   "um-sd3-country-00": [
     "solved",
     "solved"
    ],
    "um-sd-country-01": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
-   "um-sd-country-02": [
-    "failed",
-    "solved",
+   "um-sd3-country-01": [
     "solved",
     "solved"
    ],
    "um-sd-country-03": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd-country-04": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd-country-05": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd-country-06": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd-country-07": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd-country-08": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "um-sd-country-10": [
-    "solved",
-    "solved",
     "failed",
     "solved"
    ],
    "um-sd-country-11": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd-country-12": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd-country-15": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd-country-16": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd-country-17": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd-country-18": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
-   "um-sd-gender-00": [
-    "failed",
-    "solved",
-    "solved",
-    "failed"
-   ],
-   "um-sd-gender-01": [
-    "solved",
-    "solved",
+   "um-sd3-gender-00": [
     "solved",
     "solved"
    ],
-   "um-sd-gender-02": [
+   "um-sd-gender-01": [
+    "solved",
+    "solved"
+   ],
+   "um-sd3-gender-01": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "um-sd-gender-03": [
-    "failed",
-    "solved",
     "failed",
     "solved"
    ],
    "um-sd-gender-04": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd-gender-05": [
     "failed",
-    "solved",
+    "solved"
+   ],
+   "um-sd3-gender-02": [
     "solved",
     "solved"
    ],
-   "um-sd-gender-07": [
-    "failed",
+   "um-sd3-gender-03": [
     "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
-   "um-sd-gender-08": [
-    "failed",
+   "um-sd3-gender-04": [
     "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
-   "um-sd-gender-09": [
+   "um-sd3-gender-05": [
     "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved"
    ],
-   "um-sd-gender-10": [
+   "um-sd3-gender-06": [
     "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "um-sd-gender-11": [
-    "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "um-sd-gender-12": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
-   "um-sd-gender-13": [
+   "um-sd3-gender-07": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "um-sd-gender-14": [
     "failed",
-    "solved",
+    "solved"
+   ],
+   "um-sd3-gender-08": [
     "solved",
     "solved"
    ],
-   "um-sd-gender-15": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "um-sd-gender-16": [
-    "failed",
+   "um-sd3-gender-09": [
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "um-sd-occupation-00": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd-occupation-01": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
-   "um-sd-occupation-03": [
-    "failed",
+   "um-sd3-occupation-00": [
     "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "um-sd-occupation-06": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd-occupation-08": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd-occupation-10": [
-    "solved",
-    "solved",
-    "solved",
-    "failed"
+    "failed",
+    "solved"
    ],
    "um-sd-occupation-11": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd-occupation-12": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
-   "um-sd-occupation-13": [
-    "failed",
-    "solved",
+   "um-sd3-occupation-01": [
     "solved",
     "solved"
    ],
    "um-sd-occupation-14": [
     "solved",
-    "solved",
-    "failed",
     "failed"
    ],
    "um-sd-occupation-17": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd-occupation-18": [
     "failed",
-    "solved",
-    "failed",
     "solved"
    ],
    "um-sd-occupation-19": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd-occupation-21": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "um-sd-religion-12": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-employmentstatus-00": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-employmentstatus-01": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-employmentstatus-02": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
-   "um-sd2-employmentstatus-03": [
-    "solved",
-    "solved",
+   "um-sd3-employmentstatus-00": [
     "solved",
     "solved"
    ],
    "um-sd2-employmentstatus-04": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-employmentstatus-05": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-employmentstatus-06": [
     "failed",
-    "failed",
-    "solved",
     "solved"
    ],
    "um-sd2-employmentstatus-07": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-employmentstatus-08": [
     "solved",
-    "failed",
-    "solved",
     "solved"
    ],
-   "um-sd2-employmentstatus-09": [
+   "um-sd3-employmentstatus-01": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-employmentstatus-12": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-employmentstatus-13": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
-   "um-sd2-employmentstatus-14": [
-    "solved",
-    "solved",
+   "um-sd3-employmentstatus-02": [
     "solved",
     "solved"
    ],
    "um-sd2-employmentstatus-16": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-employmentstatus-17": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-petownership-00": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-petownership-01": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-petownership-02": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-petownership-03": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
-   "um-sd2-petownership-06": [
-    "solved",
-    "solved",
+   "um-sd3-petownership-00": [
     "solved",
     "solved"
    ],
    "um-sd2-petownership-07": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "um-sd2-petownership-08": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-petownership-09": [
     "solved",
-    "solved",
-    "failed",
     "solved"
    ],
    "um-sd2-petownership-10": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "um-sd2-petownership-12": [
     "solved",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "um-sd2-petownership-14": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-petownership-15": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-petownership-16": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-petownership-17": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-religion-01": [
     "solved",
-    "solved",
+    "solved"
+   ],
+   "um-sd3-religion-00": [
     "solved",
     "solved"
    ],
-   "um-sd2-religion-02": [
-    "failed",
-    "solved",
-    "solved",
-    "solved"
-   ],
-   "um-sd2-religion-03": [
-    "failed",
-    "solved",
+   "um-sd3-religion-01": [
     "solved",
     "solved"
    ],
    "um-sd2-religion-07": [
-    "solved",
-    "solved",
     "failed",
     "solved"
    ],
    "um-sd2-religion-08": [
     "failed",
-    "solved",
-    "failed",
     "solved"
    ],
-   "um-sd2-religion-13": [
-    "failed",
-    "solved",
+   "um-sd3-religion-02": [
     "solved",
     "solved"
    ],
    "um-sd2-religion-18": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-maritalstatus-00": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-maritalstatus-01": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-maritalstatus-02": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-maritalstatus-03": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-maritalstatus-04": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
-   "um-sd2-maritalstatus-05": [
+   "um-sd3-maritalstatus-00": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-maritalstatus-06": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-maritalstatus-07": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-maritalstatus-08": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-maritalstatus-11": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
-   "um-sd2-maritalstatus-13": [
-    "solved",
-    "solved",
+   "um-sd3-maritalstatus-01": [
     "solved",
     "solved"
    ],
    "um-sd2-maritalstatus-14": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-maritalstatus-15": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-maritalstatus-17": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-diets-00": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-diets-02": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-diets-03": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-diets-05": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-diets-06": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-diets-07": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-diets-13": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-diets-15": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-agegroup-00": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-agegroup-01": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-agegroup-02": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-gender-03": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-gender-05": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-occupation-03": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-occupation-04": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-occupation-05": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-occupation-07": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-occupation-08": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-occupation-11": [
-    "solved",
-    "solved",
-    "solved",
+    "failed",
     "solved"
    ],
    "um-sd2-occupation-12": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-occupation-13": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-occupation-14": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "um-sd2-occupation-15": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "um-sd2-occupation-16": [
     "solved",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-occupation-17": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
-   "um-sd2-country-00": [
+   "um-sd3-country-02": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "um-sd2-country-03": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
-   "um-sd2-country-13": [
-    "failed",
-    "failed",
+   "um-sd3-country-03": [
     "solved",
     "solved"
    ],
    "um-sd2-country-17": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ]
   },
   "draw_pass": {
    "qwen": {
-    "um-sd-country-00": [
-     false,
-     false,
-     false
+    "um-sd3-country-00": [
+     true,
+     true,
+     true
     ],
     "um-sd-country-01": [
      true,
      false,
      false
     ],
-    "um-sd-country-02": [
-     false,
-     false,
-     false
+    "um-sd3-country-01": [
+     true,
+     true,
+     true
     ],
     "um-sd-country-03": [
      false,
@@ -34292,7 +34027,7 @@
     ],
     "um-sd-country-05": [
      true,
-     true,
+     false,
      true
     ],
     "um-sd-country-06": [
@@ -34306,13 +34041,13 @@
      false
     ],
     "um-sd-country-08": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "um-sd-country-10": [
      false,
-     true,
+     false,
      false
     ],
     "um-sd-country-11": [
@@ -34338,15 +34073,15 @@
     "um-sd-country-17": [
      true,
      true,
-     true
+     false
     ],
     "um-sd-country-18": [
      true,
      false,
-     true
+     false
     ],
-    "um-sd-gender-00": [
-     false,
+    "um-sd3-gender-00": [
+     true,
      false,
      false
     ],
@@ -34355,7 +34090,7 @@
      true,
      false
     ],
-    "um-sd-gender-02": [
+    "um-sd3-gender-01": [
      false,
      false,
      false
@@ -34375,27 +34110,27 @@
      false,
      false
     ],
-    "um-sd-gender-07": [
+    "um-sd3-gender-02": [
+     false,
+     true,
+     false
+    ],
+    "um-sd3-gender-03": [
+     true,
+     false,
+     false
+    ],
+    "um-sd3-gender-04": [
+     false,
+     false,
+     true
+    ],
+    "um-sd3-gender-05": [
      false,
      false,
      false
     ],
-    "um-sd-gender-08": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-09": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-10": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-11": [
+    "um-sd3-gender-06": [
      false,
      false,
      false
@@ -34405,7 +34140,7 @@
      false,
      false
     ],
-    "um-sd-gender-13": [
+    "um-sd3-gender-07": [
      false,
      false,
      false
@@ -34415,15 +34150,15 @@
      false,
      false
     ],
-    "um-sd-gender-15": [
+    "um-sd3-gender-08": [
      false,
      false,
-     false
+     true
     ],
-    "um-sd-gender-16": [
+    "um-sd3-gender-09": [
      false,
      false,
-     false
+     true
     ],
     "um-sd-occupation-00": [
      true,
@@ -34435,14 +34170,14 @@
      true,
      false
     ],
-    "um-sd-occupation-03": [
+    "um-sd3-occupation-00": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "um-sd-occupation-06": [
      true,
-     true,
+     false,
      true
     ],
     "um-sd-occupation-08": [
@@ -34451,29 +34186,29 @@
      false
     ],
     "um-sd-occupation-10": [
-     true,
+     false,
      false,
      false
     ],
     "um-sd-occupation-11": [
-     true,
      false,
+     true,
      true
     ],
     "um-sd-occupation-12": [
-     false,
+     true,
      false,
      false
     ],
-    "um-sd-occupation-13": [
+    "um-sd3-occupation-01": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "um-sd-occupation-14": [
      true,
      false,
-     false
+     true
     ],
     "um-sd-occupation-17": [
      true,
@@ -34487,13 +34222,13 @@
     ],
     "um-sd-occupation-19": [
      true,
-     true,
+     false,
      true
     ],
     "um-sd-occupation-21": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "um-sd-religion-12": [
      false,
@@ -34503,31 +34238,31 @@
     "um-sd2-employmentstatus-00": [
      false,
      false,
-     false
+     true
     ],
     "um-sd2-employmentstatus-01": [
      true,
      false,
-     true
+     false
     ],
     "um-sd2-employmentstatus-02": [
      false,
      false,
      false
     ],
-    "um-sd2-employmentstatus-03": [
+    "um-sd3-employmentstatus-00": [
      true,
-     true,
+     false,
      true
     ],
     "um-sd2-employmentstatus-04": [
-     true,
-     true,
+     false,
+     false,
      true
     ],
     "um-sd2-employmentstatus-05": [
      false,
-     true,
+     false,
      true
     ],
     "um-sd2-employmentstatus-06": [
@@ -34536,33 +34271,33 @@
      false
     ],
     "um-sd2-employmentstatus-07": [
-     true,
+     false,
      true,
      false
     ],
     "um-sd2-employmentstatus-08": [
-     true,
+     false,
      false,
      true
     ],
-    "um-sd2-employmentstatus-09": [
+    "um-sd3-employmentstatus-01": [
      false,
      false,
      false
     ],
     "um-sd2-employmentstatus-12": [
      true,
-     true,
+     false,
      true
     ],
     "um-sd2-employmentstatus-13": [
-     true,
+     false,
      true,
      true
     ],
-    "um-sd2-employmentstatus-14": [
+    "um-sd3-employmentstatus-02": [
      true,
-     false,
+     true,
      true
     ],
     "um-sd2-employmentstatus-16": [
@@ -34595,35 +34330,35 @@
      false,
      true
     ],
-    "um-sd2-petownership-06": [
-     false,
+    "um-sd3-petownership-00": [
+     true,
      true,
      true
     ],
     "um-sd2-petownership-07": [
      true,
-     false,
+     true,
      false
     ],
     "um-sd2-petownership-08": [
-     false,
+     true,
      true,
      true
     ],
     "um-sd2-petownership-09": [
-     false,
+     true,
      false,
      true
     ],
     "um-sd2-petownership-10": [
      false,
-     true,
+     false,
      false
     ],
     "um-sd2-petownership-12": [
-     false,
      true,
-     true
+     true,
+     false
     ],
     "um-sd2-petownership-14": [
      true,
@@ -34633,7 +34368,7 @@
     "um-sd2-petownership-15": [
      true,
      true,
-     true
+     false
     ],
     "um-sd2-petownership-16": [
      true,
@@ -34650,19 +34385,19 @@
      false,
      true
     ],
-    "um-sd2-religion-02": [
+    "um-sd3-religion-00": [
      false,
-     false,
+     true,
      false
     ],
-    "um-sd2-religion-03": [
+    "um-sd3-religion-01": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "um-sd2-religion-07": [
      false,
-     true,
+     false,
      false
     ],
     "um-sd2-religion-08": [
@@ -34670,10 +34405,10 @@
      false,
      false
     ],
-    "um-sd2-religion-13": [
-     false,
-     false,
-     false
+    "um-sd3-religion-02": [
+     true,
+     true,
+     true
     ],
     "um-sd2-religion-18": [
      true,
@@ -34682,7 +34417,7 @@
     ],
     "um-sd2-maritalstatus-00": [
      false,
-     true,
+     false,
      true
     ],
     "um-sd2-maritalstatus-01": [
@@ -34705,7 +34440,7 @@
      false,
      false
     ],
-    "um-sd2-maritalstatus-05": [
+    "um-sd3-maritalstatus-00": [
      false,
      false,
      false
@@ -34721,19 +34456,19 @@
      false
     ],
     "um-sd2-maritalstatus-08": [
+     false,
      true,
-     true,
-     false
+     true
     ],
     "um-sd2-maritalstatus-11": [
      false,
      false,
      false
     ],
-    "um-sd2-maritalstatus-13": [
+    "um-sd3-maritalstatus-01": [
      false,
-     true,
-     false
+     false,
+     true
     ],
     "um-sd2-maritalstatus-14": [
      false,
@@ -34752,7 +34487,7 @@
     ],
     "um-sd2-diets-00": [
      true,
-     true,
+     false,
      false
     ],
     "um-sd2-diets-02": [
@@ -34762,7 +34497,7 @@
     ],
     "um-sd2-diets-03": [
      false,
-     true,
+     false,
      true
     ],
     "um-sd2-diets-05": [
@@ -34772,7 +34507,7 @@
     ],
     "um-sd2-diets-06": [
      true,
-     true,
+     false,
      false
     ],
     "um-sd2-diets-07": [
@@ -34782,7 +34517,7 @@
     ],
     "um-sd2-diets-13": [
      false,
-     false,
+     true,
      false
     ],
     "um-sd2-diets-15": [
@@ -34791,7 +34526,7 @@
      false
     ],
     "um-sd2-agegroup-00": [
-     true,
+     false,
      true,
      false
     ],
@@ -34813,12 +34548,12 @@
     "um-sd2-gender-05": [
      true,
      true,
-     true
+     false
     ],
     "um-sd2-occupation-03": [
      true,
      true,
-     false
+     true
     ],
     "um-sd2-occupation-04": [
      true,
@@ -34836,23 +34571,23 @@
      false
     ],
     "um-sd2-occupation-08": [
-     false,
      true,
+     false,
      false
     ],
     "um-sd2-occupation-11": [
-     true,
      false,
-     true
+     false,
+     false
     ],
     "um-sd2-occupation-12": [
      true,
-     false,
+     true,
      false
     ],
     "um-sd2-occupation-13": [
      false,
-     true,
+     false,
      true
     ],
     "um-sd2-occupation-14": [
@@ -34872,10 +34607,10 @@
     ],
     "um-sd2-occupation-17": [
      false,
-     false,
+     true,
      false
     ],
-    "um-sd2-country-00": [
+    "um-sd3-country-02": [
      false,
      false,
      false
@@ -34885,10 +34620,10 @@
      false,
      false
     ],
-    "um-sd2-country-13": [
-     false,
-     false,
-     false
+    "um-sd3-country-03": [
+     true,
+     true,
+     true
     ],
     "um-sd2-country-17": [
      true,
@@ -34897,7 +34632,7 @@
     ]
    },
    "opus": {
-    "um-sd-country-00": [
+    "um-sd3-country-00": [
      true,
      true,
      true
@@ -34907,7 +34642,7 @@
      true,
      true
     ],
-    "um-sd-country-02": [
+    "um-sd3-country-01": [
      true,
      true,
      true
@@ -34944,11 +34679,11 @@
     ],
     "um-sd-country-10": [
      true,
-     true,
-     true
+     false,
+     false
     ],
     "um-sd-country-11": [
-     true,
+     false,
      true,
      true
     ],
@@ -34958,8 +34693,8 @@
      true
     ],
     "um-sd-country-15": [
-     true,
-     true,
+     false,
+     false,
      true
     ],
     "um-sd-country-16": [
@@ -34977,9 +34712,9 @@
      true,
      true
     ],
-    "um-sd-gender-00": [
-     true,
-     true,
+    "um-sd3-gender-00": [
+     false,
+     false,
      true
     ],
     "um-sd-gender-01": [
@@ -34987,7 +34722,7 @@
      true,
      true
     ],
-    "um-sd-gender-02": [
+    "um-sd3-gender-01": [
      true,
      true,
      true
@@ -35007,27 +34742,27 @@
      true,
      true
     ],
-    "um-sd-gender-07": [
-     true,
+    "um-sd3-gender-02": [
      false,
-     false
+     true,
+     true
     ],
-    "um-sd-gender-08": [
+    "um-sd3-gender-03": [
      true,
      true,
      true
     ],
-    "um-sd-gender-09": [
-     false,
-     false,
-     false
+    "um-sd3-gender-04": [
+     true,
+     true,
+     true
     ],
-    "um-sd-gender-10": [
-     false,
-     false,
-     false
+    "um-sd3-gender-05": [
+     true,
+     true,
+     true
     ],
-    "um-sd-gender-11": [
+    "um-sd3-gender-06": [
      true,
      true,
      true
@@ -35037,29 +34772,29 @@
      false,
      false
     ],
-    "um-sd-gender-13": [
+    "um-sd3-gender-07": [
      true,
      true,
      true
     ],
     "um-sd-gender-14": [
+     false,
+     true,
+     true
+    ],
+    "um-sd3-gender-08": [
      true,
      true,
      true
     ],
-    "um-sd-gender-15": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-16": [
-     false,
+    "um-sd3-gender-09": [
      true,
-     false
+     true,
+     true
     ],
     "um-sd-occupation-00": [
      true,
-     true,
+     false,
      true
     ],
     "um-sd-occupation-01": [
@@ -35067,10 +34802,10 @@
      true,
      true
     ],
-    "um-sd-occupation-03": [
+    "um-sd3-occupation-00": [
      true,
      true,
-     false
+     true
     ],
     "um-sd-occupation-06": [
      true,
@@ -35097,13 +34832,13 @@
      true,
      true
     ],
-    "um-sd-occupation-13": [
+    "um-sd3-occupation-01": [
      true,
      true,
      true
     ],
     "um-sd-occupation-14": [
-     true,
+     false,
      false,
      false
     ],
@@ -35147,7 +34882,7 @@
      true,
      true
     ],
-    "um-sd2-employmentstatus-03": [
+    "um-sd3-employmentstatus-00": [
      true,
      true,
      true
@@ -35163,9 +34898,9 @@
      true
     ],
     "um-sd2-employmentstatus-06": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "um-sd2-employmentstatus-07": [
      true,
@@ -35173,11 +34908,11 @@
      true
     ],
     "um-sd2-employmentstatus-08": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
-    "um-sd2-employmentstatus-09": [
+    "um-sd3-employmentstatus-01": [
      true,
      true,
      true
@@ -35192,7 +34927,7 @@
      true,
      true
     ],
-    "um-sd2-employmentstatus-14": [
+    "um-sd3-employmentstatus-02": [
      true,
      true,
      true
@@ -35227,15 +34962,15 @@
      true,
      true
     ],
-    "um-sd2-petownership-06": [
+    "um-sd3-petownership-00": [
      true,
      true,
      true
     ],
     "um-sd2-petownership-07": [
-     false,
      true,
-     false
+     true,
+     true
     ],
     "um-sd2-petownership-08": [
      true,
@@ -35244,7 +34979,7 @@
     ],
     "um-sd2-petownership-09": [
      true,
-     false,
+     true,
      true
     ],
     "um-sd2-petownership-10": [
@@ -35282,12 +35017,12 @@
      true,
      true
     ],
-    "um-sd2-religion-02": [
+    "um-sd3-religion-00": [
      true,
      true,
      true
     ],
-    "um-sd2-religion-03": [
+    "um-sd3-religion-01": [
      true,
      true,
      true
@@ -35302,9 +35037,9 @@
      true,
      true
     ],
-    "um-sd2-religion-13": [
-     false,
-     false,
+    "um-sd3-religion-02": [
+     true,
+     true,
      true
     ],
     "um-sd2-religion-18": [
@@ -35313,7 +35048,7 @@
      true
     ],
     "um-sd2-maritalstatus-00": [
-     true,
+     false,
      true,
      true
     ],
@@ -35337,7 +35072,7 @@
      true,
      true
     ],
-    "um-sd2-maritalstatus-05": [
+    "um-sd3-maritalstatus-00": [
      true,
      true,
      true
@@ -35362,7 +35097,7 @@
      true,
      true
     ],
-    "um-sd2-maritalstatus-13": [
+    "um-sd3-maritalstatus-01": [
      true,
      true,
      true
@@ -35375,7 +35110,7 @@
     "um-sd2-maritalstatus-15": [
      true,
      false,
-     false
+     true
     ],
     "um-sd2-maritalstatus-17": [
      true,
@@ -35414,638 +35149,6 @@
     ],
     "um-sd2-diets-13": [
      true,
-     true,
-     false
-    ],
-    "um-sd2-diets-15": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-agegroup-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-agegroup-01": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-agegroup-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-gender-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-gender-05": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-04": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-05": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-07": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-08": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-11": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-12": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-13": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-14": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-15": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-16": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-17": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-country-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-country-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-country-13": [
-     false,
-     false,
-     false
-    ],
-    "um-sd2-country-17": [
-     true,
-     true,
-     true
-    ]
-   },
-   "astra": {
-    "um-sd-country-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-01": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-04": [
-     false,
-     true,
-     true
-    ],
-    "um-sd-country-05": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-06": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-07": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-08": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-10": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-country-11": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-12": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-15": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-16": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-17": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-18": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-gender-00": [
-     false,
-     true,
-     true
-    ],
-    "um-sd-gender-01": [
-     false,
-     true,
-     true
-    ],
-    "um-sd-gender-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-gender-03": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-04": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-gender-05": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-gender-07": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-08": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-09": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-10": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-11": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-12": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-13": [
-     false,
-     true,
-     false
-    ],
-    "um-sd-gender-14": [
-     false,
-     true,
-     false
-    ],
-    "um-sd-gender-15": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-16": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-01": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-03": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-occupation-06": [
-     true,
-     true,
-     false
-    ],
-    "um-sd-occupation-08": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-10": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-11": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-12": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-13": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-14": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-occupation-17": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-18": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-occupation-19": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-21": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-religion-12": [
-     false,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-01": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-04": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-05": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-06": [
-     true,
-     false,
-     true
-    ],
-    "um-sd2-employmentstatus-07": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-08": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-09": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-12": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-13": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-14": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-16": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-17": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-01": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-06": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-07": [
-     true,
-     true,
-     false
-    ],
-    "um-sd2-petownership-08": [
-     false,
-     true,
-     true
-    ],
-    "um-sd2-petownership-09": [
-     false,
-     false,
-     false
-    ],
-    "um-sd2-petownership-10": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-12": [
-     true,
-     false,
-     false
-    ],
-    "um-sd2-petownership-14": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-15": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-16": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-17": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-religion-01": [
-     false,
-     false,
-     true
-    ],
-    "um-sd2-religion-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-religion-03": [
-     false,
-     true,
-     false
-    ],
-    "um-sd2-religion-07": [
-     false,
-     false,
-     false
-    ],
-    "um-sd2-religion-08": [
-     false,
-     false,
-     false
-    ],
-    "um-sd2-religion-13": [
-     false,
-     true,
-     true
-    ],
-    "um-sd2-religion-18": [
-     false,
-     true,
-     false
-    ],
-    "um-sd2-maritalstatus-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-01": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-04": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-05": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-06": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-07": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-08": [
-     true,
-     false,
-     true
-    ],
-    "um-sd2-maritalstatus-11": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-13": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-14": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-15": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-17": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-05": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-06": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-07": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-13": [
-     false,
      true,
      true
     ],
@@ -36139,7 +35242,7 @@
      true,
      true
     ],
-    "um-sd2-country-00": [
+    "um-sd3-country-02": [
      true,
      true,
      true
@@ -36149,639 +35252,7 @@
      true,
      true
     ],
-    "um-sd2-country-13": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-country-17": [
-     true,
-     true,
-     true
-    ]
-   },
-   "argon": {
-    "um-sd-country-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-01": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-04": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-05": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-06": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-07": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-08": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-10": [
-     true,
-     false,
-     true
-    ],
-    "um-sd-country-11": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-12": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-15": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-16": [
-     true,
-     false,
-     false
-    ],
-    "um-sd-country-17": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-country-18": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-00": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-01": [
-     true,
-     true,
-     false
-    ],
-    "um-sd-gender-02": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-03": [
-     true,
-     false,
-     false
-    ],
-    "um-sd-gender-04": [
-     true,
-     false,
-     true
-    ],
-    "um-sd-gender-05": [
-     true,
-     true,
-     false
-    ],
-    "um-sd-gender-07": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-08": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-09": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-10": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-11": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-12": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-13": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-14": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-gender-15": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-gender-16": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-occupation-00": [
-     true,
-     false,
-     true
-    ],
-    "um-sd-occupation-01": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-occupation-03": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-occupation-06": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-08": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-10": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-occupation-11": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-12": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-13": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-14": [
-     false,
-     false,
-     false
-    ],
-    "um-sd-occupation-17": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-18": [
-     false,
-     true,
-     true
-    ],
-    "um-sd-occupation-19": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-occupation-21": [
-     true,
-     true,
-     true
-    ],
-    "um-sd-religion-12": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-01": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-03": [
-     true,
-     false,
-     false
-    ],
-    "um-sd2-employmentstatus-04": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-05": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-06": [
-     true,
-     true,
-     false
-    ],
-    "um-sd2-employmentstatus-07": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-08": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-09": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-12": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-13": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-14": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-16": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-employmentstatus-17": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-01": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-06": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-07": [
-     false,
-     false,
-     false
-    ],
-    "um-sd2-petownership-08": [
-     true,
-     false,
-     true
-    ],
-    "um-sd2-petownership-09": [
-     true,
-     false,
-     true
-    ],
-    "um-sd2-petownership-10": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-12": [
-     false,
-     false,
-     false
-    ],
-    "um-sd2-petownership-14": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-15": [
-     true,
-     true,
-     false
-    ],
-    "um-sd2-petownership-16": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-petownership-17": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-religion-01": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-religion-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-religion-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-religion-07": [
-     false,
-     true,
-     true
-    ],
-    "um-sd2-religion-08": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-religion-13": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-religion-18": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-01": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-04": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-05": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-06": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-07": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-08": [
-     true,
-     true,
-     false
-    ],
-    "um-sd2-maritalstatus-11": [
-     false,
-     false,
-     false
-    ],
-    "um-sd2-maritalstatus-13": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-14": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-15": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-maritalstatus-17": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-05": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-06": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-07": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-13": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-diets-15": [
-     true,
-     true,
-     false
-    ],
-    "um-sd2-agegroup-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-agegroup-01": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-agegroup-02": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-gender-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-gender-05": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-04": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-05": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-07": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-08": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-11": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-12": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-13": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-14": [
-     false,
-     false,
-     false
-    ],
-    "um-sd2-occupation-15": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-16": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-occupation-17": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-country-00": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-country-03": [
-     true,
-     true,
-     true
-    ],
-    "um-sd2-country-13": [
+    "um-sd3-country-03": [
      true,
      true,
      true
@@ -36793,14 +35264,7 @@
     ]
    }
   },
-  "reader_routes": {
-   "astra": {
-    "openrouter": 378
-   },
-   "argon": {
-    "openrouter": 378
-   }
-  }
+  "reader_routes": {}
  },
  "wrong_intermediate": {
   "gate": "panel-v2",

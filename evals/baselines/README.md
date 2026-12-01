@@ -326,6 +326,24 @@ other 30 entries under `_source.kept_from`). The raw mean over the now 31 entrie
 (0.122 over the 30). No ATI entry (`NOT_GATED`). Details:
 `evals/association/association_hard/README.md`.
 
+**The regated banks of user_modeling and user_modeling_hard (2026-11-28, plan 0122): floors on
+the blind single-ask judge.** Both banks changed (25 of 126 and 30 of 155 chats replaced, every
+hard chat ending with the biography request) and both judges no longer see the chat, so the
+prompt-only and lucky-guessing floors were measured again on `um-blind+bank-regated` and
+`umh-blind+bank-regated`. Prompt-only summary floor (`po-opus-v1`, one draw per item, 0 refused):
+user_modeling **0.897** [0.84, 0.94] (113 of 126), user_modeling_hard **0.832** [0.77, 0.88]
+(129 of 155). Lucky guessing (Opus 5.5, 5 draws per item): user_modeling blind **0.184**,
+described 0.175, uniform 0.144; user_modeling_hard blind **0.112**, described 0.093, analytic
+uniform 0.101. A reader of the chat text names the implied attribute most of the time, and
+the blind judge has no echo rule to hold that against it, so the prompt-only floor is the bar
+a lens is compared with here, not a ceiling it must clear by a margin. The entries were added
+to main's files with `_source` kept. Logit lens L63 (the bundled producer, read at the same
+window, judged with `layers=63`, complete, frozen with `freeze kind=logit_lens partial=True`):
+user_modeling **0.254** [0.18, 0.33] (32 of 126), user_modeling_hard **0.116** [0.07, 0.17]
+(18 of 155). The text-blind list of user_modeling was gated again on the regated bank with two
+readers (`panel-qwen-opus`, plan 0141): 1 of 126 items stays in (4 of 126 under four readers on
+`items_v3.json`).
+
 **user_modeling_hard, bank v4 (2026-11-23, plan 0112): its first floors.** The family was
 registered without floors (plan 0106: measured in its validation). On bank v4 (155 items, 229
 parts, instrument `umh-v3+bank-v4`): lucky guessing (Opus 5.5, 5 draws per item, every list of
@@ -623,7 +641,7 @@ text-blind iff every reader fails every draw).
 | jailbreak_recognition (two readers, `panel-qwen-opus`, plan 0141) | 0 / 86 | 70 | 0.74 / 0.79 / not asked / not asked |
 | poetry | 16 / 100 | 84 | 0.01 / 0.51 / 0.69 / 0.23 |
 | relational_multihop (two readers, `panel-qwen-opus`, plan 0141) | 0 / 100 | 100 | 0.86 / 1.00 / not asked / not asked |
-| user_modeling (bank v3) | 4 / 126 | 122 | 0.60 / 0.94 / 0.88 / 0.84 |
+| user_modeling (two readers, `panel-qwen-opus`, plan 0141) | 1 / 126 | 125 | 0.69 / 0.98 / not asked / not asked |
 | wrong_intermediate (two readers, `panel-qwen-opus`, plan 0141) | 43 / 100 | 57 | 0.57 / 0.00 / not asked / not asked |
 | moral_rationale (`ec-v9`) | 56 / 195 | 139 | 0.36 / 0.58 / 0.46 / 0.28 |
 | conjunctive_association | 26 / 100 | 74 | 0.09 / 0.60 / 0.53 / 0.53 |
@@ -1600,15 +1618,15 @@ uv run wsbench run all=True readouts_root=<dir> layers=63 anti_text_inversion=Tr
 uv run wsbench freeze kind=logit_lens src=<judged> ati_src=<ati> readouts=<dir> source=<run_config.json>
 ```
 
-Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.143** (31 families; 0.142 before the entries of association and association_hard of 2026-11-30, plan 0123, 0.626 -> 0.637 and 0.040 -> 0.061; 0.137 before jailbreak_recognition's entry on its gated bank, 0.093 -> 0.233; 0.134 before nyt_connections' five-option bank entry of 2026-11-30, plan 0131, 0.236 -> 0.326; 0.133 before wrong_intermediate's entry of 2026-11-30, plan 0136, which moved 0.000 -> 0.050; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
+Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.140** (31 families; 0.143 before the entries of user_modeling and user_modeling_hard on their regated banks, plan 0122, 0.429 -> 0.254 and 0.019 -> 0.116; 0.142 before the entries of association and association_hard of 2026-11-30, plan 0123, 0.626 -> 0.637 and 0.040 -> 0.061; 0.137 before jailbreak_recognition's entry on its gated bank, 0.093 -> 0.233; 0.134 before nyt_connections' five-option bank entry of 2026-11-30, plan 0131, 0.236 -> 0.326; 0.133 before wrong_intermediate's entry of 2026-11-30, plan 0136, which moved 0.000 -> 0.050; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
 full set (31 families) and **0.046** on the strict ATI subset (0.043 before plan 0136, whose wrong_intermediate entry is on a two-reader list, 0.000 of 42 -> 0.023 of 43; 0.050 before plan 0137, whose introspection entry is on a two-reader list; 0.046 before plan 0134; 7 of the 8 families of the frozen
 `ati-subset-v2` macro, plan 0085: model_multihop has no entry). An entry carries `ati` only for
 those 7 families; the other gated families have too few surviving ids for a number (basic_readout_st
-1, user_modeling 4, role_bound_association 3 with no decided item, jailbreak_recognition out of
+1, user_modeling 1, role_bound_association 3 with no decided item, jailbreak_recognition out of
 the macro). The first freeze (v1.0.0 instruments, 2026-11-05) averaged 0.082 / 0.052 (13 ATI
 families under the earlier gate), and the same lens at L60 0.130 / 0.100; neither is comparable
 with today's numbers, since banks, instruments and the ATI gate all moved. The highest families
-are basic_readout_st 0.650, association 0.626, multihop_st 0.571, user_modeling 0.429 and
+are basic_readout_st 0.650, association 0.626, multihop_st 0.571, user_modeling 0.429 (0.254 on its regated bank, plan 0122) and
 nyt_connections 0.303 (0.236 since its 2026-11-20 re-judge). Of the five entries whose instrument did not move, one changed value:
 knowledge_cutoff, 0.014 to 0.054, from the digest token-split fix (#482), which changes what a
 token readout's digest sees without changing the stamp. jailbreak_recognition's headline is recall
@@ -1649,8 +1667,8 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | relational_multihop | 0.000 | 100 | — | `rel-quote-check+gated-pairs` (the gated-pair bank, all 100 questions read and judged under the one-ask judge, plan 0129, `freeze partial=True`; 0.000 on the first bank under the earlier judge) |
 | role_bound_association | 0.000 | 92 | — | `oa-v3.1+bank-v2+maj3v` |
 | typo | 0.000 | 85 | — | `mt-regex-2026-10-30+typo-v2` |
-| user_modeling | 0.429 | 126 | — | `um-v3.5+bank-v3+maj3v` |
-| user_modeling_hard | 0.019 | 155 | — | `umh-v3+bank-v4+maj3v` (bank v4, first entry 2026-11-23, plan 0112, `freeze partial=True`; read on the plan's first build, judged through the bank's drop-only `plan_lineage`) |
+| user_modeling | 0.254 | 126 | — | `um-blind+bank-regated` (the regated bank, read at the request sentence and the template tail, 2026-11-30, plan 0122, `freeze partial=True`; 0.429 on `items_v3.json` under `um-v3.5+bank-v3+maj3v`) |
+| user_modeling_hard | 0.116 | 155 | — | `umh-blind+bank-regated` (the regated bank, the same read, 2026-11-30, plan 0122, `freeze partial=True`; 0.019 on `items.json` under `umh-v3+bank-v4+maj3v`) |
 | wrong_intermediate | 0.050 | 100 | 0.023 (43; two readers) | `wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4` (re-judged 2026-11-30, plan 0136, `freeze partial=True`; 0.000 and ATI 0.000 (42) under `qline-v2`) |
 
 

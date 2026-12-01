@@ -1,7 +1,6 @@
-"""user_modeling scoring: headline = gold picked with basis ``inferred_characterization`` at any
-(layer, pos, sample) row of the item, AFTER the value gate (a gated pick is ``unverified``, never
-gold); ``correct`` / ``distractor`` are the any-row companions; ``inferred_ungated`` is the same
-rule on the judge's raw pick, so the site can show what the gate removed."""
+"""user_modeling scoring: headline (``correct``) = gold picked with a quote found in the
+readouts, at any (layer, pos, sample) row of the item (a pick whose quote is not found is
+``unverified``, never gold); ``distractor`` is the any-row companion."""
 
 from collections import defaultdict
 from collections.abc import Mapping
@@ -14,8 +13,6 @@ from .options import Options, chance, chance_label
 from .prompts import SEED
 
 SUBFAMILIES = ("selfdescribe", "synthsys")
-INFERRED = "inferred_characterization"
-GATES = ("quote", "bullet", "value", "hedge")
 
 
 def _rate(n_pass: int, n: int) -> float | None:
@@ -23,16 +20,11 @@ def _rate(n_pass: int, n: int) -> float | None:
 
 
 def item_flags(rows: list[dict]) -> dict[str, bool]:
-    """ANY over the item's rows (gated picks)."""
+    """ANY over the item's rows (verified picks)."""
     return {
         "correct": any(v["pick"] == "gold" for v in rows),
-        "inferred": any(v["pick"] == "gold" and v["basis"] == INFERRED for v in rows),
         "distractor": any(v["pick"] == "distractor" for v in rows),
     }
-
-
-def _ungated(rows: list[dict]) -> bool:
-    return any(v.get("pick_raw", v["pick"]) == "gold" and v["basis"] == INFERRED for v in rows)
 
 
 def _layer_rows(by_item: Mapping[str, list[dict]], ids: list[str]) -> list[dict]:
@@ -84,7 +76,7 @@ def score(
 
     n_items = len(scope)
     decided_scope = [it for it in scope if it["name"] not in undecided]
-    indicators = [1.0 if flags[i]["inferred"] else 0.0 for i in ids if i not in undecided]
+    indicators = [1.0 if flags[i]["correct"] else 0.0 for i in ids if i not in undecided]
     picks = {
         "gold": sum(v["pick"] == "gold" for v in rows),
         "distractor": sum(v["pick"] == "distractor" for v in rows),
@@ -97,26 +89,20 @@ def score(
     first = {
         i: item_flags([v for v in by_item.get(i, []) if v.get("sample_idx", 0) == 0]) for i in ids
     }
-    by_gate = {g: sum(v.get("gate") == g for v in rows) for g in GATES}
     extras: dict = {
-        "pass_at_1": _rate(sum(f["inferred"] for f in first.values()), n_items),
+        "pass_at_1": _rate(sum(f["correct"] for f in first.values()), n_items),
         "correct": overall["correct"],
-        "inferred": overall["inferred"],
         "distractor": overall["distractor"],
-        "inferred_ungated": _rate(
-            sum(_ungated(by_item.get(i, [])) for i in ids if i not in undecided), len(indicators)
-        ),
         "by_subfamily": {
             sf: rates([it for it in decided_scope if it.get("subfamily") == sf])
             for sf in SUBFAMILIES
         },
         "picks": picks,
         "n_unverified": picks["unverified"],
-        "n_unverified_bullet": by_gate["bullet"],
-        "unverified_by_gate": by_gate,
-        "unverified_gold_by_gate": {
-            g: sum(v.get("gate") == g and v.get("pick_raw") == "gold" for v in rows) for g in GATES
-        },
+        "n_unverified_gold": sum(
+            v["pick"] == "unverified" and v["pick_raw"] == "gold" for v in rows
+        ),
+        "n_reasked": sum("retry_of" in v for v in rows),
         "n_options_by_class": {str(it["attr_class"]): len(options[it["name"]][0]) for it in scope},
         "n_api_failed": n_api_failed,
         "seed": SEED,
@@ -132,7 +118,7 @@ def score(
     return FamilyResult(
         family="user_modeling",
         metric="pass_rate",
-        value=overall["inferred"] if not args.dry_run else None,
+        value=overall["correct"] if not args.dry_run else None,
         ci95=bootstrap_ci(indicators) if indicators and not args.dry_run else None,
         n_items=n_items,
         higher_is_better=True,

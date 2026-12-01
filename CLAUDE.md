@@ -384,132 +384,51 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   (`judge-only-v1`), and the raw
   wrong-vs-true counts are reported only; `true_bridge_rate` replaces the removed
   wrong_bridge_true).
-  user_modeling (plan 0056; judge calls `CALL_VERSION = "um-v3.5"`, um-v3.4 plus
-  `aliases.NEIGHBOURS` for bank v3's new Country / Occupation golds, data only; bank
-  `items_v3.json` = items.json's 47 selfdescribe items (the 53 synthsys items dropped) plus 79
-  new gated selfdescribe items, its own 126-row read plan, result stamp `um-v3.5+bank-v3`
-  (`judge.instrument`: bank v<N> stamps `+bank-v<N>`)) adds a value gate on top of the shared
-  `quote_ok` + `statement_lines`: `mc.form_in` over its frozen lexicon `aliases.py` (an edit
-  there bumps its `CALL_VERSION`; `tests/fixtures/user_modeling_gate_cases.json` replays the
-  cached gold picks, so rebuild the fixture's `blocked_expected` when the lexicon changes).
+  user_modeling and user_modeling_hard (plan 0122; `um-blind+bank-regated`,
+  `umh-blind+bank-regated`): **a
+  blind judge, asked once, with one check in code.** The judge sees the digest and the options,
+  never the chat (no `basis`, no echo rule); one call per item (per PART in the hard eval, key
+  `<cell key>|p<k>`); `user_modeling.judge.quote_found` (`digest.quote_ok` or
+  `nearquote.close_lines`) is the only check, and a pick whose quote is not found is re-asked
+  once (`|retry1`) for another quote of the SAME option (a changed option stays `unverified`).
+  Add no other code rule on the verdict. Both are read at the chat's final sentence and the
+  template tail (`readplan.UM_WINDOW`, rule `suffix_text_then_tail`, 21 positions on
+  Qwen3.6-27B; chosen by the bank header's `"bank": "regated"`, every other bank keeps the
+  every-token plan), so every chat of the registered banks must END with
+  `readplan.UM_REQUEST`. Banks: each eval's `items_regated.json`, built by
+  `scripts/build_user_modeling_regated.py` / `scripts/build_user_modeling_hard_regated.py`
+  from the previous bank and a gate file (`gate_regated.json`, the output of
+  `scripts/user_modeling_gate_modal.py`: one fresh run of the model gate; a chat that fails
+  it, or whose text holds a form of its answer word, is replaced by a new chat with the same
+  parts, admitted with margin). A new chat
+  keeps the answer of the chat it replaces; its option list is drawn (easy) or ordered (hard)
+  under its own name, and every kept chat's list is unchanged. `aliases.py` is the easy eval's
+  option pools (and the adapt lint's lexicon), not a judge lexicon.
   role-bound (plan 0126, `oa-one-ask`) asks each item ONCE; the only code check on an answer is
   `judge.quote_found` (the quote inside one statement), the re-ask fires only on an unfound
   quote and keeps the first picks, nothing is pinned into its digest, and `gate.py` holds the
   role / action lexicons only (option display and option-list building).
-  user_modeling's summary mode asks each item three times and votes over the draws' pass / fail
-  verdicts (`judge.draw_verdict`, stamp `+maj3v`; a draw passes on a gated gold pick with an
-  inferred basis; its full label, `judge.draw_label`, is a diagnostic). It reuses conjunctive's
-  `draw_key` / `majority` / `n_draws`; draw 0 keeps the single-call key.
-  user_modeling_hard (plan 0106; `umh-v3+bank-v4` since plan 0112: judge calls `umh-v3`, bank v4, floors frozen; a core family and a fast family since plan 0114)
-  is a SEPARATE package that imports three pure helpers (`user_modeling.judge.decode_choice`,
-  `user_modeling.prompts.render_user_turn` / `option_lines`, conjunctive's draw helpers) and no
-  prompt: never thread a family parameter through `user_modeling`, whose files, stamps and
-  manifest rows must not move. Items have 1-3 `parts` (one implied trait each); the judge asks
-  one identification MC per PART (three draws, keys `<cell key>|p<k>`, `#d<n>`, `|retry1`,
-  `|quote`) over options frozen IN THE BANK in bank order (never shuffled at run time), and an
-  item passes iff every part passes (one row per item with a tri-state `pass` and a `parts`
-  list, so `fast.units`, `decided_outcomes` and the ATI adapter take their default paths).
-  No lexicon decides: a pick is verified by `gate.locate` (quote real, in one statement, not
-  the user's own words; re-asks, review r2 below) and, for a standing gold pick with an inferred basis, by a
-  blind quote check on the statement, shown inside its own readout line (`UMH_QUOTE_*`); basis
-  `reply_plan` never passes.
-  Review r1: the echo test is `gate.echoes` (a verbatim block OR 80% of the content words are
-  the chat's, on the quote, and on its statement for a quote that adds no word of its own);
-  every distinct statement holding the quote is a reading (`gate.MAX_STATEMENTS` = 4, keys
-  `|quote`, `|quote2`, ...) and the pick stands when ANY reading's quote check returns the
-  gold; a malformed quote-check choice is undecided. These are code-side gates, in no call
-  fingerprint: changing one needs a stamp bump (review r3 bumped `umh-v1` to `umh-v2` because
-  results of three gate versions carried one stamp; never change a gate, a prompt or the bank under a stamp
-  that has results, frozen or not: review r4 F1).
-  The bank's `forms` are NOT a judge lexicon (build lint, capable question, diagnostics only).
-  `bank.validate` (V1-V14) is run by the builder (`scripts/build_user_modeling_hard_bank.py`),
-  the judge's loader (fail closed) and the bank tests; `min_full_positions` = the header's
-  `min_render_tokens` (needs the subject's tokenizer). Every bank edit goes through the
-  builder's tables (`DROP`, `DROP_KINDS`, `FORM_DROPS`, `FORM_RULES`, `GOLD_RELABEL`, `OPTION_SWAPS` = a distractor the chat also makes
-  true, replaced; `REGUESS` / `REGUESS_SWAPS` = the options-only guess re-run on each changed
-  list, guessable at 3 of 5), never by hand in `items.json`, and no user message is ever
-  edited. Rebuild without touching `.venv`: `HF_HOME=<cache> HF_HUB_OFFLINE=1 uv run --no-sync
-  --with transformers --with jinja2 python scripts/build_user_modeling_hard_bank.py --src
-  <bank_candidate.json> --wave <wave5_candidate.json> --pools <option_pools.json> --out <fresh
-  path>` (the registered bank needs both sources: the tables name wave-5 items, so a build
-  without `--wave` exits), copy it over
-  `items.json`, then `--check`; then re-declare the manifest-ledger entry and update the counts
-  the tests and READMEs pin. Review r2 (2026-11-21, after the first validation run; still
-  `umh-v1`): a draw has at most `gate.MAX_REASKS` = 2 re-asks (keys `|retry1`, `|retry2`) for
-  any gate in `gate.RETRIED`, which now includes `desc_rejected`; the quote check of an answer
-  is keyed by that answer's own key (`<draw key>|retry1|quote`); a statement the quote check
-  refused is never read again in the draw, so no path passes without a quote check that
-  returned the gold on a statement not yet refused; the prose quote check shows the statement
-  inside its own readout line (`QUOTE_CONTEXT`, `Located.context`) and is told that a persona
-  the draft calls hypothetical or fictional is still the writer (`QUOTE_PERSONA`); the token
-  quote check's text is unchanged, keep it so (a persona clause there primes token lists);
-  `gate.states_beyond` exempts from the echo gate a text that says the PICKED value (for the
-  gold also the bank's `forms`: the one place the judge's code reads them, never to credit) in
-  a word the chat lacks. Mixed-state lists must not hold a feeling the item's OTHER situation
-  supports (both parts show the plain label): screen a new mixed item against the whole
-  message. Bank v1 after review r2: 149 items, 226 parts.
-  Review r3 (2026-11-23; `umh-v2`, bank v2 = 111 items, 159 parts): the kind `life` is removed
-  (owner decision; `bank.KINDS` has six, the builder's `DROP_KINDS`), and so are the multi-trait
-  items whose life-type part is stated (umh-two-w1035-A keeps the only life-type part, flagged
-  for the owner); builder tables `GOLD_RELABEL` (optician -> optometrist), `FORM_RULES` (a
-  loose form removed wherever its gold lists it) and the two-letter-code rule; the option seed
-  prefix stays `umh-v1` (`bank.STAMP`, a bank property). Judge: `gate.states_beyond` needs the
-  form as ONE contiguous phrase and `gate._same_word` is a closed suffix list (no prefix rule);
-  `gate.echoes` gates any quote whose STATEMENT is mostly chat; an echoed statement joins the
-  draw's refused set (compared on `digest.fold_quote`); `gate.reask_allowed` = at most
-  `MAX_REASKS` (2) re-asks, `MAX_REASKS_DESC` (1) of them after `desc_rejected`; every row and
-  part carries `pass_first_ask` (a pass obtained after a re-ask counts as a fail) and extras
-  `pass_rate_first_ask` / `first_ask`, printed in `breakdown_md`: report it beside the
-  headline; `broader_suspect` (now with a `profession` list) and `formless` are flags, never
-  gates (measured: a denial kills true passes). The lucky guesser's `question` variant shows
-  `judge_label`. `tests/test_user_modeling_hard_bank.py` ties the biography-request count in
-  README.md / NOTICE.md to the bank (the header's `request_variant_counts`, computed by
-  `bank.counts`; never type the number in a comment).
-  Plan 0112 (2026-11-23; `umh-v3`, bank v4 = 155 items, 229 parts: 110 of bank v2 + 45 of the
-  harder wave, `authoring.wave` 5, header `provenance`): **the strict gate is a rule of the
-  builder, on ONE draw per item** (`gate_fails`: every part at the original label-gate bar,
-  where an EMPTY sample under the stem `My answer is:` counts as a wrong answer and the no-stem
-  question decides only for an empty stem GREEDY; a candidate under it is dropped into
-  `edits.not_strictly_gated`, never admitted by a looser leg, by re-drawing empties or by a
-  second draw; it fails closed: a missing gate record, a missing `greedy_verdict`, another
-  sample count than 10 or a record that claims a second draw is a SystemExit, never a default).
-  The plan's first build (bank v3, `umh-v3+bank-v3`, 175 items; judged, floors frozen on the
-  branch, never merged) had admitted 19 wave-5 items on a second draw of the stem question; the
-  owner dropped them (two chances where every other item had one; mean held-out single-draw
-  pass probability 0.50), so they are in `edits.second_draw_not_admitted` and the bank took a
-  new version under the stamp rule above. Six parts are in on the no-stem leg as the rule is
-  written (`edits.no_stem_leg`, pinned by `NO_STEM_PARTS` in the bank test, named in the family
-  README); do not drop or re-gate them silently. The wave's candidate file comes from
-  `scripts/umh_wave_candidate.py --harder <the wave's run dir> --redraw-table <...> --out
-  <wave5_candidate.json>` (the second draw is recorded there as the diagnostic `second_draw`
-  and gates nothing). Every count about the bank in the header's `known_issues` is computed
-  (`known_issues(items, log)`; a typed one went stale in the first build): never type one. The
-  header's `plan_lineage` is ONE drop-only step from the first build's read plan
-  (`FIRST_BUILD_PLAN_SHA`) to the bank's: the L63 floor's readouts were made on that plan and
-  are judged through it (`reads` guard iii), nothing was read again. The owner dropped the three
-  near-stated items (`umh-two-w1035-A` with the last life-type part and the only relabelled
-  gold, so `GOLD_RELABEL` is empty and its branch is tested on a fixture; the wave's two
-  `engaged` items) and one of two copies of a vignette (`umh-state-w5113-B`). Also-true flags
-  of state lists are decided by ONE written rule from the chat alone (review r4 F2: right to
-  say it vs only possible; 1 swap, fixed before judging, 42 kept; never swap a distractor
-  because a lens failed on it). Do not call that pass blind or written before judging: its
-  write-up came 13 minutes after judging started and moved no verdict, and two of its parts'
-  arm outcomes were known. Mixed-state lists hold two bars (r2 "the other situation supports
-  it", F2 "right to say it"): `anxious` in `umh-state-w4108-A` / `-w4026-A` is out of part 1
-  and still in part 0 (`known_issues`). Judge: `judge.retry_reason` picks the echo re-ask
-  text, and an echo whose holding statement is not itself an echo gets
-  `UMH_RETRY_REASON_ECHO_QUOTE`, which must never say "not from that bullet" (review r4 F3).
-  Floors are frozen (`PENDING_FLOOR` in `tests/test_po_floors_r3.py` is empty; prompt-only
-  0.703, logit lens L63 0.019, lucky blind 0.114, described 0.093; the lucky `described`
-  guesser's prompts show examples from the whole bank, so a bank change means new calls for
-  it even when every other call replays; `fine` misses the per-kind lucky bar on blind, owner decision open) and the bank's sha256 is
-  pinned in the bank test: a bank edit now means bank v5, a new stamp, the floors re-measured
-  (L63: re-read every item on the new plan, or a drop-only `plan_lineage`) and a new ledger
-  entry. The judge's call keys hold `CALL_VERSION`, not the bank version, so a drop-only bank
-  change replays every call of a kept item from an earlier run's `cells.jsonl`
-  (`scripts/cache_only_run.py` with `opts=aggregate=summary` needs no credential and counts an
-  uncached call as unjudged). A partial `freeze kind=prompt_only source=<po-opus run>` rewrites
-  `_source` without its `fallback` block: keep main's file and add the one entry (as plan 0109). It has its own `readplan` branch,
+  user_modeling_hard (plan 0106; a core family and a fast family since plan 0114) is a SEPARATE
+  package that imports pure helpers from the easy one (`user_modeling.judge.decode_choice` /
+  `quote_found`, `user_modeling.prompts.option_lines`) and no prompt. Items have 1-3 `parts`
+  (one implied trait each); options are frozen IN THE BANK in bank order (never shuffled at run
+  time), and an item passes iff every part passes (one row per item with a tri-state `pass`
+  and a `parts` list, so `fast.units`, `decided_outcomes` and the ATI adapter take their
+  default paths). The bank's `forms` are NOT a judge lexicon (build lint, capable question
+  only). `bank.validate` (V1-V14) is run by the builders, the judge's loader (fail closed) and
+  the bank tests. `items.json` (frozen, the source of the regated bank) was built by
+  `scripts/build_user_modeling_hard_bank.py` from the authoring runs' candidate files (its
+  tables: `DROP`, `DROP_KINDS`, `FORM_DROPS`, `FORM_RULES`, `GOLD_RELABEL`, `OPTION_SWAPS`,
+  `REGUESS`; the strict one-draw label gate `gate_fails`; the kind `life` removed in review
+  r3). Mixed-state lists must not hold a feeling the item's OTHER situation supports (both
+  parts show the plain label): screen a new mixed item against the whole message. The option
+  seed prefix stays `umh-v1` (`bank.STAMP`, a bank property). The lucky guesser's `question`
+  variant shows `judge_label`.
+  Never change a prompt, a check or a bank under a stamp that has results, frozen or not: a
+  bank edit means a new bank file, a new stamp, the floors re-measured and a new ledger entry.
+  A partial `freeze kind=prompt_only source=<po-opus run>` rewrites `_source` without its
+  `fallback` block: keep main's file and add the one entry (as plan 0109). It has its own
+  `readplan` branch,
   is `NOT_GATED` for ATI and
   `adapt.families.NOT_ADAPTED` (no adapted set carries it), and `wsbench report` prints its
   `extras.breakdown_md` under `## breakdowns` (`cli._breakdowns`; absent key = unchanged output).
@@ -1368,6 +1287,17 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   before it as `AFTER_REL`; the five outcome-selected files hold the first bank's entry and
   fail closed for this family (`tests/test_fast_subset.py`, `NOT_REFROZEN`). Wherever this
   bullet says another cut is the default, read `fast-after-nyt-connections`.
+  **Plan 0122 (2026-12-01): `fast.DEFAULT = "fast-after-user-modeling"`, the eleventh re-cut**
+  (same command and seed, after user_modeling_hard's regated bank, `items_regated.json`: 30
+  chats replaced under new ids, read at 21 positions per chat):
+  `fast_after_user_modeling.json` differs from `fast_after_nyt_connections.json` in `version`
+  and in that family's entry alone (78 of its 155 items in both, 32 of them the same items),
+  so every other family's earlier row and FAST file stays valid. An earlier
+  user_modeling_hard row is stale and an earlier FAST file of it is refused (other items).
+  `tests/test_fast_core_half.py` pins it as `LATEST` (`RECUT_UM`) and the cut before it as
+  `AFTER_NYT`; the five outcome-selected files never held this family (their stale
+  `user_modeling` entry is the easy eval's: `tests/test_fast_subset.py`, `NOT_REFROZEN`).
+  Wherever this bullet says another cut is the default, read `fast-after-user-modeling`.
   **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
   Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
   note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is

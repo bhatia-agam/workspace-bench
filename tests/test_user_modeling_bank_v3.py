@@ -63,15 +63,28 @@ def test_new_items_are_implied_selfdescribe_items():
 
 
 def test_registered_bank_stamp_and_instrument():
+    # plan 0122: the registered bank is the regated bank under um-blind; items_v3.json stays
+    # frozen and stamps its own
     spec = registry.FAMILIES["user_modeling"]
-    assert spec.bank == Path("evals/association/user_modeling/items_v3.json")
-    assert spec.judge.prompt_version == prompts.PROMPT_VERSION == "um-v3.5+bank-v3"
-    assert judge.instrument(load_bank("user_modeling")) == "um-v3.5+bank-v3"
-    assert judge.instrument({"version": 2}) == "um-v3.5+bank-v2"
-    assert judge.instrument({}) == prompts.CALL_VERSION == "um-v3.5"
+    assert spec.bank == Path("evals/association/user_modeling/items_regated.json")
+    assert spec.judge.prompt_version == prompts.PROMPT_VERSION == "um-blind+bank-regated"
+    assert judge.instrument(load_bank("user_modeling")) == "um-blind+bank-regated"
+    assert judge.instrument(_raw(V3)) == "um-blind+bank-v3"
+    assert judge.instrument({"version": 2}) == "um-blind+bank-v2"
+    assert judge.instrument({}) == prompts.CALL_VERSION == "um-blind"
 
 
 def test_v3_reads_its_own_plan(monkeypatch):
+    # the registered bank (regated, plan 0122) is read at the request sentence and the template tail
+    registered = readplan.plan("user_modeling")
+    assert len(registered) == 126
+    assert {json.dumps(s.row()["positions"], sort_keys=True) for s in registered} == {
+        json.dumps(readplan.UM_WINDOW, sort_keys=True)
+    }
+    # frozen bank v3 keeps its every-token plan, unmoved
+    monkeypatch.setenv(
+        "WSB_BANK_FILE_USER_MODELING", "evals/association/user_modeling/items_v3.json"
+    )
     rows = readplan.plan("user_modeling")
     assert [s.id for s in rows] == [it["name"] for it in _raw(V3)["items"]]
     assert reads.plan_sha("user_modeling") == PLAN_SHA_V3

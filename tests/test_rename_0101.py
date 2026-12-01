@@ -1197,6 +1197,11 @@ FROZEN_FAST_FILES = {
     "fast-after-relational-multihop": (
         "85054d0be27457e1f1ab3727beaf88c9a262ec6b701b570783a65b30d1ba793c"
     ),
+    # plan 0131's re-cut, the default until plan 0122 re-cut it as fast-after-user-modeling for
+    # user_modeling_hard's regated bank
+    "fast-after-nyt-connections": (
+        "7a2f6269a704c44d8e1a827a8d0826bc5d266c92fca38ebc22b76b1a75bf3e35"
+    ),
 }
 # another selection than the five outcome-selected versions
 CORE_HALF_RECORDS = {
@@ -1210,6 +1215,7 @@ CORE_HALF_RECORDS = {
     "fast-after-role-bound",
     "fast-after-wrong-intermediate",
     "fast-after-relational-multihop",
+    "fast-after-nyt-connections",
 }
 
 

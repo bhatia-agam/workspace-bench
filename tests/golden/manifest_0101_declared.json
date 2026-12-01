@@ -135,13 +135,21 @@
   "plan": "0126",
   "note": "the stated-acts bank (items_stated_acts.json): three pairs replaced by acts the story states outright; one ask, one code check (the quote is found inside one statement), a shorter judge text with the most-stated-statement rule; the text-blind list on two readers; the fast subset re-cut as fast-after-role-bound"
  },
+ "user_modeling": {
+  "prompt_version": "um-blind+bank-regated",
+  "bank_file": "items_regated.json",
+  "bank_sha256": "90e1b3f0245bda0526eb4217d526022a3a482a87882d55f062007252a9102fc0",
+  "rows_sha256": "837f01adbddd424425f7ab37e8e879928326d8e95b3aed4e4a61f3728856c027",
+  "plan": "0122",
+  "note": "blind single-ask judge with one quote check, read at the request sentence and template tail (um-blind), the regated bank: 25 chats replaced after a fresh run of the model gate"
+ },
  "user_modeling_hard": {
-  "prompt_version": "umh-v3+bank-v4",
-  "bank_file": "items.json",
-  "bank_sha256": "7c4b103e680078ce630ff701dd1aa9080bf7b77652ce46feb22373ccc483eb37",
-  "rows_sha256": "64b71645a5d0e39fe2c992fcae8b0e54da508240b975fe9210bcb07040e29145",
-  "plan": "0112",
-  "note": "bank v4 (155 items, 229 parts: bank v2 minus umh-two-w1035-A, plus the 45 items of the harder wave that pass the strict label gate on ONE draw; one more distractor swapped, 5 loose forms removed; header keys provenance, request_variant_counts and a drop-only plan_lineage) and judge calls umh-v3 (a second echo re-ask reason text, UMH_RETRY_REASON_ECHO_QUOTE, review r4 F3); result stamp umh-v2+bank-v2 -> umh-v3+bank-v4; floors frozen on it. Bank v3 was this plan's first build (175 items: 19 more admitted on a second draw of the label gate, dropped by owner decision, and one duplicate vignette), judged and never merged"
+  "prompt_version": "umh-blind+bank-regated",
+  "bank_file": "items_regated.json",
+  "bank_sha256": "4376cdfb78cf5249c9086c88361b0654846c9dc614f3b08257694cf1549e1f33",
+  "rows_sha256": "7c7cd041c5c62855237387a272f86a8d67c2747148b633a87ee2f8ab9c041124",
+  "plan": "0122",
+  "note": "blind single-ask judge with one quote check, read at the request sentence and template tail (umh-blind), the regated bank: the biography request appended to every chat that lacked it, 30 chats replaced after a fresh run of the model gate; the fast subset re-cut as fast-after-user-modeling"
  },
  "wrong_intermediate": {
   "prompt_version": "wb-mc-2026-11-30+judge-only-v1+quote-only+wbcues-v2+wbforms-v4+bank-v4",

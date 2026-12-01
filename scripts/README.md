@@ -56,6 +56,9 @@ that starts a remote job says "on Modal".
 | `conjunctive/make_v6_bank.py` | Builds `items_v6.json`: adds distractors that share the third axis. |
 | `build_user_modeling_hard_bank.py` | Builds the `user_modeling_hard` bank from the authoring run's candidate files. |
 | `umh_wave_candidate.py` | Writes the harder wave's candidate file that the `user_modeling_hard` builder reads. |
+| `user_modeling_gate_modal.py` | Runs the user-modelling model gate (label gate and open probe) on the reference model, on Modal. |
+| `build_user_modeling_hard_regated.py` | Builds `items_regated.json` of `user_modeling_hard` from `items.json` and the gate file: the biography request appended, failing chats replaced. |
+| `build_user_modeling_regated.py` | Builds `items_regated.json` of `user_modeling` from `items_v3.json` and the gate file: failing chats replaced. |
 | `draft_agentic_targets.py` | Drafts `targets.json` of `agentic_misalignment`: the designed act of each scenario. |
 | `draft_agentic_twins.py` | Drafts the clean twins of `agentic_misalignment` items, for review by hand. |
 | `agentic_twin_gate_modal.py` | Builds the gate request rows for those twins and converts the sampler's output back. |
