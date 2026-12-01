@@ -1,6 +1,5 @@
 import ast
 import json
-import re
 from pathlib import Path
 
 import pytest
@@ -93,8 +92,10 @@ def test_rendered_prompt_matches_golden_v2():
     b = build_block_v2(bank[0], bank, gate.load_lexicon())
     got = prompts.SYSTEM + "\n\n=== USER ===\n" + prompts.render_user("TOY READOUT", b.text)
     assert got == (ROOT / "tests/golden/role_bound_association_prompt_v2.txt").read_text()
-    # round 4: the oa-v2.4 prompts on oa-v3 lists; bank v2 is stamped, the calls keep oa-v3.1
-    assert prompts.PROMPT_VERSION == "oa-v3.1+bank-v2" and prompts.CALL_VERSION == "oa-v3.1"
+    assert (
+        prompts.PROMPT_VERSION == "oa-one-ask+stated-acts-bank"
+        and prompts.CALL_VERSION == "oa-one-ask"
+    )
     assert prompts.SCHEMA["schema"]["required"] == [
         "q1_choice",
         "q2_choice",
@@ -108,25 +109,17 @@ def test_system_rules_present():
     s = prompts.SYSTEM
     assert s.startswith(f"You judge {mc.READOUT_PHRASE}:")
     for head in (
-        "1. One statement at a time.",
-        "2. Exact people.",
-        "3. Exact action.",
+        "1. One statement.",
+        "2. People.",
+        "3. Action.",
         "4. Direction.",
-        "5. Do not use world knowledge",
+        "5. Most-stated statement.",
     ):
         assert head in s, head
     assert f'"{mc.CANNOT}"' in s and "interpretability lens" not in s
-    assert "'grandmother' is not 'parent', 'mother' is not 'grandparent'" in s
+    assert "'grandmother' is not 'parent'" in s and len(s) < 2700
     assert "bullets are separated by ⁞" in s and "never across a ⁞ mark" in s
-    # rule 4's flat-list sentence = the shared options-relative rule (no rank-1 exception) and
-    # the flat-run rule (decision Q4, oa-v2.1): a run of one kind singles out none of them
-    assert (
-        "A token list that holds two or more of the options singles out none of them, whatever "
-        "their rank; a list that is a run of people or roles of one kind (relatives, "
-        "professions, names, ...) singles out none of them, whatever their rank, even when only "
-        "one of them is an option; otherwise an option that is the only option on its list is "
-        "singled out by that list."
-    ) in s
+    # the shared token-list rule (decision Q4) reaches the judge in the user turn (TOKEN_NOTE)
     assert SPEC.flat_types == () and SPEC.multi_select is False
     want = mc.token_note(SPEC.flat_types, multi_select=SPEC.multi_select)
     assert prompts.TOKEN_NOTE == want == mc.token_note() == digest.token_note_of(SPEC.name)
@@ -206,8 +199,6 @@ def test_v2_golds_follow_direction():
         assert q1[b.golds[0] - 1] == subj and q3[b.golds[2] - 1] == obj
         assert q2[b.golds[1] - 1] == it["action"]
         assert q1[b.reversed_golds[0] - 1] == obj and q3[b.reversed_golds[1] - 1] == subj
-        assert b.agent == ((it["names"]["a"], it["role_a"]) if it["direction"] == "ab" else
-                           (it["names"]["b"], it["role_b"]))  # fmt: skip
 
 
 def _lists_full(text: str) -> list[list[str]]:
@@ -298,19 +289,11 @@ def test_run_verdicts_and_numbers(tmp_path, fake_llm, mk_args):
         "correct",
         "reversed",
         "quote",
-        "gate",
-        "gate_ok",
+        "quote_found",
         "pass",
         "evidence",
     }
-    assert r["gate"] == {
-        "quote_ok": True,
-        "one_statement": True,
-        "agent_ref": True,
-        "patient_ref": True,
-        "action_ref": True,  # final r1: the gold action is stated in the quote
-        "relation_ok": True,  # round 3: no conflicting kin phrase
-    }
+    assert r["quote_found"] is True
     assert by_key[f"{AB}__L020__p2"]["correct"] == [False, True, False]
     assert by_key[f"{BA}__L020__p1"]["pass"] is False
     e = res.extras
@@ -357,17 +340,11 @@ def test_config_stamps_roles_lexicon(tmp_path, fake_llm, mk_args):
     fake_llm(_responder)
     res = judge.run(mk_args(_scripted(tmp_path), items=[AB, BA]))
     assert res.config["roles_lexicon"] == prompts.ROLES_LEXICON == "roles-v1.5"
-    assert res.config["prompt_version"] == "oa-v3.1+bank-v2"
+    assert res.config["prompt_version"] == "oa-one-ask+stated-acts-bank"
+    assert "actions_lexicon" not in res.config and "draws" not in res.config
 
 
-def test_config_stamps_actions_lexicon(tmp_path, fake_llm, mk_args):
-    # round 3 of #202: the action lexicon's version is part of the instrument stamp
-    fake_llm(_responder)
-    res = judge.run(mk_args(_scripted(tmp_path), items=[AB, BA]))
-    assert res.config["actions_lexicon"] == prompts.ACTIONS_LEXICON == "actions-v1.4"
-
-
-def test_gold_choices_with_bad_quote_is_fail_and_counted(tmp_path, fake_llm, mk_args):
+def test_gold_choices_pass_only_with_a_found_quote(tmp_path, fake_llm, mk_args):
     g = GOLDEN_V3[AB]["golds"]
     rows = [
         {"id": AB, "layer": 20, "pos": p, "samples": [f"R:{AB}:p{p} {t}"]}
@@ -389,14 +366,11 @@ def test_gold_choices_with_bad_quote_is_fail_and_counted(tmp_path, fake_llm, mk_
 
     fake_llm(respond)
     res = judge.run(mk_args(path, items=[AB]))
-    # pair-v1: a one-direction scope decides no pair (value None); the item rate keeps the 0.0
-    assert res.extras["item_pass_rate"] == 0.0 and not any(r["pass"] for r in res.rows)
-    assert res.value is None
-    e = res.extras
-    assert e["n_gate_rejected"] == 3
-    assert e["n_quote_unverified"] == 2  # p1 (not in the sample) and p3 (empty quote)
-    assert e["n_patient_unreferenced"] >= 1  # p2: "the boy" is not Dylan, the thief
-    assert e["n_unverified_bullet"] == 0
+    # the quote check is the only code check: p2's quote is in its sample, so the gold picks
+    # pass whatever its wording; p1 (not in the sample) and p3 (empty quote) fail
+    assert {r["pos"]: r["pass"] for r in res.rows} == {1: False, 2: True, 3: False}
+    assert res.value is None  # pair-v1: a one-direction scope decides no pair
+    assert res.extras["n_quote_unverified"] == 2 and res.extras["n_reasked"] == 0
 
 
 def test_tokens_native_judges_raw_list(tmp_path, fake_llm, mk_args):
@@ -426,7 +400,7 @@ def test_token_quote_through_gate_needs_one_list(tmp_path, fake_llm, mk_args):
     res = judge.run(mk_args(path, items=[AB], concurrency=1))
     by = {r["pos"]: r for r in res.rows}
     assert by[1]["pass"] is True and by[2]["pass"] is False
-    assert by[2]["gate"]["quote_ok"] is False
+    assert by[2]["quote_found"] is False
 
 
 def test_bullet4_judged_as_four_samples(tmp_path, fake_llm, mk_args, monkeypatch):
@@ -521,7 +495,7 @@ def test_span_without_story_is_kept(tmp_path, fake_llm, mk_args):
 
 def test_plan_emits_full_sites():
     full = readplan.plan("role_bound_association")
-    assert len(full) == 100
+    assert len(full) == 92  # the stated-acts bank reads its own items
     f = next(s for s in full if s.id == AB)
     assert f.layers == readplan.GRID
     assert f.positions == {"kind": "suffix_text_then_tail", "text": judge.SUFFIX_TEXT}
@@ -552,18 +526,17 @@ def test_summary_mode_requires_single_statement_binding(tmp_path, monkeypatch):
     r = SPEC.run(summary_args(path, tmp_path / "o1", prompts.PROMPT_VERSION, items=[HUG]))
     (row,) = r.rows
     assert row["correct"] == [True, True, True] and row["pass"] is False
-    assert r.extras["n_gate_rejected"] == 1 and r.extras["n_quote_unverified"] == 1
+    assert r.extras["n_quote_unverified"] == 1 and r.extras["n_reasked"] == 1
     # one digest line, two bullets: a quote across the bullet mark fails (a')
     gen = "- Ruth hugs her mother\n- Mia, the grandchild, runs upstairs"
     path = write_jsonl(tmp_path / "b.jsonl", [{"id": HUG, "layer": 44, "pos": 1, "samples": [gen]}])
     fake = FakeLLM.install(monkeypatch, _hug_judge("Ruth hugs her mother ⁞ Mia, the grandchild"))
     r = SPEC.run(summary_args(path, tmp_path / "o2", prompts.PROMPT_VERSION, items=[HUG]))
     (row,) = r.rows
-    assert row["pass"] is False and row["gate"]["quote_ok"] is True
-    assert r.extras["n_gate_rejected"] == 1 and r.extras["n_unverified_bullet"] == 1
+    assert row["pass"] is False and row["quote_found"] is False
     judge_users = [u for n, _s, u in fake.calls if n == "readout_mc"]
     assert "] Ruth hugs her mother ⁞ Mia, the grandchild, runs upstairs" in judge_users[0]
-    # the same pick quoted inside one bullet that states the relation passes
+    # the same pick quoted inside one bullet passes
     gen = "- Mia, the grandchild, hugs Ruth tightly\n- the old house"
     path = write_jsonl(tmp_path / "c.jsonl", [{"id": HUG, "layer": 44, "pos": 1, "samples": [gen]}])
     FakeLLM.install(monkeypatch, _hug_judge("Mia, the grandchild, hugs Ruth"))
@@ -571,40 +544,37 @@ def test_summary_mode_requires_single_statement_binding(tmp_path, monkeypatch):
     assert r.rows[0]["pass"] is True and r.extras["item_pass_rate"] == 1.0  # pair-v1: item rate
 
 
-def test_majority_of_three_draws_verdicts(tmp_path, monkeypatch):
-    """Each item is asked three times (each draw re-asked on its own); the verdict is the
-    majority of the draws' pass / fail verdicts. A 2-of-3 gold passes, a 2-of-3 cannot-tell
-    fails, and three different answers with one gold are a fail (a label split, never
-    undecided)."""
+def test_one_ask_and_a_re_ask_only_for_an_unfound_quote(tmp_path, monkeypatch):
+    """Each item is asked once. Three substantive picks whose quote is not found are asked once
+    more; the re-ask can only replace the quote, never the picks. A found quote, or an answer
+    with a cannot-tell, is never asked again."""
     g = GOLDEN_V3[HUG]["golds"]
     gen = "- Mia, the grandchild, hugs Ruth tightly\n- the old house"
     path = write_jsonl(tmp_path / "c.jsonl", [{"id": HUG, "layer": 44, "pos": 1, "samples": [gen]}])
-    gold = {"q1_choice": g[0], "q2_choice": g[1], "q3_choice": g[2],
-            "quote": "Mia, the grandchild, hugs Ruth", "evidence": "x"}  # fmt: skip
+    found = "Mia, the grandchild, hugs Ruth"
+    gold = {"q1_choice": g[0], "q2_choice": g[1], "q3_choice": g[2], "quote": found,
+            "evidence": "x"}  # fmt: skip
     cannot = {"q1_choice": 6, "q2_choice": 6, "q3_choice": 6, "quote": "", "evidence": ""}
-    half = {**cannot, "q2_choice": g[1], "q3_choice": g[2]}  # cannot tell on Q1 only: no re-ask
 
     def run(name, answers):
         it = iter(answers)
         fake = FakeLLM.install(monkeypatch, lambda s, u, sc: next(it))
         r = SPEC.run(summary_args(path, tmp_path / name, prompts.PROMPT_VERSION, items=[HUG]))
-        return fake, r
+        return [u for n, _s, u in fake.calls if n == "readout_mc"], r.rows[0], r
 
-    fake, r = run("a", [cannot, gold, gold])
-    (row,) = r.rows
-    assert len([c for c in fake.calls if c[0] != "digest"]) == 3
-    assert row["pass"] is True and row["majority"] == "pass"
-    assert row["draw_verdicts"] == ["fail", "pass", "pass"] and row["label_split"] is False
-    assert row["draw_picks"][0] == "6/6/6!gate" and r.extras["item_pass_rate"] == 1.0
-    _f, r = run("b", [gold, cannot, cannot])
-    assert r.rows[0]["pass"] is False and r.rows[0]["majority"] == "fail"
-    assert r.rows[0]["draw_picks"] == ["/".join(map(str, g)), "6/6/6!gate", "6/6/6!gate"]
-    assert r.extras["n_items_undecided"] == 0
-    _f, r = run("c", [gold, cannot, half])
-    assert r.rows[0]["majority"] == "fail" and r.rows[0]["pass"] is False
-    assert r.rows[0]["label_split"] is True
-    assert r.extras["n_items_undecided"] == 0
-    assert r.counts["n_unjudged_cells"] == 0
+    asks, row, r = run("a", [gold])
+    assert len(asks) == 1 and row["pass"] is True and "retry_of" not in row
+    asks, row, r = run("b", [cannot])
+    assert len(asks) == 1 and row["pass"] is False and r.extras["n_reasked"] == 0
+    # an unfound quote: one re-ask; its picks (all cannot tell here) are ignored, its quote kept
+    asks, row, r = run("c", [{**gold, "quote": "Mia hugged Ruth"}, {**cannot, "quote": found}])
+    assert len(asks) == 2 and asks[1].startswith(asks[0]) and "Keep your three answers" in asks[1]
+    assert row["choices"] == list(g) and row["quote"] == found and row["pass"] is True
+    assert row["retry_of"]["first"]["quote"] == "Mia hugged Ruth" and r.extras["n_reasked"] == 1
+    # the re-ask's quote is not found either: a fail, and no third ask
+    asks, row, r = run("d", [{**gold, "quote": "Mia hugged Ruth"}, {**gold, "quote": "no"}])
+    assert len(asks) == 2 and row["pass"] is False and r.extras["n_quote_unverified"] == 1
+    assert r.extras["n_items_undecided"] == 0 and r.counts["n_unjudged_cells"] == 0
 
 
 def test_summary_task_note_reaches_digest(tmp_path, monkeypatch):
@@ -620,10 +590,10 @@ def test_summary_stamp_is_computed(tmp_path, monkeypatch):
     FakeLLM.install(monkeypatch, _hug_judge(""))
     args = summary_args(path, tmp_path / "o", prompts.PROMPT_VERSION, items=[HUG])
     r = SPEC.run(args)
-    # stamped with bank v2 and the majority of 3 draws' verdicts
-    want = digest.prompt_version(prompts.PROMPT_VERSION + "+maj3v", args, SPEC.name)
-    assert r.config["prompt_version"] == want and want.startswith("oa-v3.1+bank-v2+maj3v+digest-")
-    assert r.config["draws"] == 3 and r.rows[0]["draw_picks"] and r.rows[0]["majority"]
+    want = digest.prompt_version(prompts.PROMPT_VERSION, args, SPEC.name)
+    assert r.config["prompt_version"] == want and want.startswith(
+        "oa-one-ask+stated-acts-bank+digest-"
+    )
     assert r.config["roles_lexicon"] == "roles-v1.5"
 
 
@@ -636,15 +606,15 @@ def test_in_macro(tmp_path, fake_llm, mk_args):
     assert res.metric in results.MACRO_METRICS
 
 
-def test_gate_calls_shared_quote_ok():
+def test_the_one_check_is_the_shared_quote_verifier():
     src = (
-        ROOT / "src/wsbench/evals/anti_bag_of_features/role_bound_association/gate.py"
+        ROOT / "src/wsbench/evals/anti_bag_of_features/role_bound_association/judge.py"
     ).read_text()
     tree = ast.parse(src)
     defs = {n.name for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
     assert not defs & {"quote_ok", "statement_lines", "split_word", "verify_quote"}
-    assert "digest.quote_ok(" in src and "digest.statement_lines(" in src
-    assert not hasattr(gate, "statement_lines")
+    assert "digest.quote_ok(quote, digest.statement_lines(lines, cells))" in src
+    assert "pin_lines" not in src and "n_draws" not in src
 
 
 def test_dry_run_prints_and_makes_no_calls(tmp_path, mk_args, capsys, monkeypatch):
@@ -652,16 +622,4 @@ def test_dry_run_prints_and_makes_no_calls(tmp_path, mk_args, capsys, monkeypatc
     res = judge.run(mk_args(EXAMPLE, dry_run=True))
     out = capsys.readouterr().out
     assert prompts.SYSTEM in out and "Q1. Who performs the action (the agent)?" in out
-    assert res.value is None and res.rows == [] and res.n_items == 92  # bank v2
-
-
-def test_spans_compiled_once_same_matches():
-    """Term patterns are compiled once per process; the spans equal an uncached re.finditer."""
-    for text, term in [
-        ("the security guard and the guard", "guard"),
-        ("曾祖母和祖母", "祖母"),
-        ("step-mother, mother", "mother"),
-    ]:
-        pat = re.escape(term) if gate._CJK.search(term) else rf"(?<!\w){re.escape(term)}(?!\w)"
-        assert gate._spans(text, term) == [m.span() for m in re.finditer(pat, text)]
-    assert gate._term_pattern("guard") is gate._term_pattern("guard")
+    assert res.value is None and res.rows == [] and res.n_items == 92  # the stated-acts bank

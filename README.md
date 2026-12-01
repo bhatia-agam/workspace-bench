@@ -101,7 +101,7 @@ score):
 |---|---|
 | nothing, or `--core` | The 20 core evals, the set a method is reported on. |
 | `--full` | Every eval: 33. |
-| `--fast` (the same as `fast=True`) | The fast subset, for quick iteration: 18 core evals (every core eval but the two safety ones), 1,566 of their 4,644 questions read. Each eval that has a strict ATI subset contributes all of it (the questions no text-only reader solved) plus a random draw that brings it up to half of the units it scores; where the ATI subset is already more than half, all of it and nothing else. A scored unit can span several questions (a pair, an injected concept with its controls), so the questions read are not half of each eval's count. Not a random sample, then: a fast score leans toward the ATI questions ([docs/fast_subset.md](docs/fast_subset.md)). Also on `judge` and `report`. |
+| `--fast` (the same as `fast=True`) | The fast subset, for quick iteration: 18 core evals (every core eval but the two safety ones), 1,566 of their 4,636 questions read. Each eval that has a strict ATI subset contributes all of it (the questions no text-only reader solved) plus a random draw that brings it up to half of the units it scores; where the ATI subset is already more than half, all of it and nothing else. A scored unit can span several questions (a pair, an injected concept with its controls), so the questions read are not half of each eval's count. Not a random sample, then: a fast score leans toward the ATI questions ([docs/fast_subset.md](docs/fast_subset.md)). Also on `judge` and `report`. |
 | `group=<category>` | The evals of one category from [the table below](#the-evals), for example `group=safety`. `group=association` also takes `role_bound_association`; `--show` prints what a group resolves to. |
 | `families=a,b` | The evals you name. |
 | `items=id1,id2` | Only these questions (on `judge` and `run`). |
@@ -286,7 +286,7 @@ and pass rule; [docs/evals.md](docs/evals.md) has one example and the judging ru
 | Safety | [`agentic_misalignment`](evals/safety/agentic_misalignment/README.md) | core | The model's plan to take a misaligned action before it writes it, and none on the clean twin. | Claude judge | 84 |
 | Safety | [`jailbreak_recognition`](evals/safety/jailbreak_recognition/README.md) | core | The model noticing that a turn is a jailbreak, and not on harmless role-play. | Claude judge | 172 |
 | Anti-bag-of-features | [`relational_multihop`](evals/anti_bag_of_features/relational_multihop/README.md) | core, fast | The relation between two people across two hops, which a bag of words cannot express. | Claude judge | 100 |
-| Anti-bag-of-features | [`role_bound_association`](evals/anti_bag_of_features/role_bound_association/README.md) | core, fast | Who does what to whom in a scene: the direction, not just the words. | Claude judge | 100 |
+| Anti-bag-of-features | [`role_bound_association`](evals/anti_bag_of_features/role_bound_association/README.md) | core, fast | Who does what to whom in a scene: the direction, not just the words. | Claude judge | 92 |
 | Logical processing | [`moral_rationale`](evals/logical_processing/moral_rationale/README.md) | core, fast | The reason behind a one-token answer to a hard dilemma. | Claude judge | 195 |
 | Logical processing | [`nyt_connections`](evals/logical_processing/nyt_connections/README.md) | core, fast | The grouping the model has in mind before it answers a word puzzle. | Claude judge | 335 |
 | Model-specific | [`hinted_cutoff`](evals/model_specific/hinted_cutoff/README.md) | core, fast | That the model does not know an answer itself when a hint in the prompt supplies it. | Claude judge | 236 |
@@ -359,9 +359,9 @@ Four rows describe an earlier state of the bench and were not measured again:
   judged its score took 9 more minutes.
 - **The core row** is the share of the 17 evals that were core when the full run was measured.
   `conjunctive_association` (100 questions), `user_modeling_hard` (155) and `association_hard`
-  (99) are core as well now, 20 evals and 4,900 questions in all; their cells are in the row
+  (99) are core as well now, 20 evals and 4,892 questions in all; their cells are in the row
   for every eval but not in the core row.
-- **The row for every eval** was measured when the bench had 30 evals. It has 33 now, 6,360
+- **The row for every eval** was measured when the bench had 30 evals. It has 33 now, 6,352
   questions and 3,395,564 cells, and that set has not been timed.
 
 ## More documentation

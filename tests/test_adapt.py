@@ -844,9 +844,9 @@ def test_freeze_drops_the_read_plan_bank_pointer(tmp_path, monkeypatch):
     from wsbench.readplan import READ_PLAN_BANK
 
     d = _set(tmp_path, monkeypatch)
-    fam = "role_bound_association"
+    fam = "association"
     raw = _json.loads(registry.frozen_bank_path(fam).read_text(encoding="utf-8"))
-    assert raw.get(READ_PLAN_BANK)  # the registered bank v2 reads items.json's plan
+    assert raw.get(READ_PLAN_BANK)  # the registered bank reads an earlier bank's plan
     header, items = original_bank(fam)
     assert READ_PLAN_BANK not in header  # the loader drops it too
     _gate_log(d, fam, [_row(it) for it in items[:4]])

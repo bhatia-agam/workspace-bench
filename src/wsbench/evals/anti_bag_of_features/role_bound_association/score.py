@@ -1,7 +1,8 @@
-"""role_bound_association scoring: site pass = all three MCs gold AND the single-statement gate
-(``gate.py``); item pass = any site; headline = DIRECTION PAIRS (``pair-v1``, review of #202 round
-5): a ``pair_id`` passes only when BOTH its ``ab`` and its ``ba`` item pass, so a reader that only
-recovers the stereotyped pair and act (right on one direction, wrong on the other) scores 0."""
+"""role_bound_association scoring: site pass = all three MCs gold AND the quote found inside one
+statement (``judge.quote_found``); item pass = any site; headline = DIRECTION PAIRS
+(``pair-v1``): a ``pair_id`` passes only when BOTH its ``ab`` and its ``ba`` item pass, so a
+reader that only recovers the stereotyped pair and act (right on one direction, wrong on the
+other) scores 0."""
 
 from collections import defaultdict
 from statistics import mean, median
@@ -117,7 +118,11 @@ def score(
         "n_pairs": len(pairs),
         "n_pairs_decided": len(indicators),
         "n_pairs_pass": int(sum(indicators)),
-        **gate_counts(rows),
+        # rows whose three picks are gold but whose quote is not inside one statement
+        "n_quote_unverified": sum(
+            1 for v in rows if all(v.get("correct") or [False]) and not v.get("quote_found")
+        ),
+        "n_reasked": sum(1 for v in rows if v.get("retry_of")),
         "n_reversed": sum(1 for vs in by_item.values() if any(v.get("reversed") for v in vs)),
         **(extra or {}),
     }
@@ -163,32 +168,6 @@ def score(
         extras=extras,
         rows=[] if args.dry_run else rows,
     )
-
-
-def gate_counts(rows: list[dict]) -> dict[str, int]:
-    """Rows whose three picks are gold but whose gate failed (``n_gate_rejected``), split by
-    condition: (a) quote not verified, (a') verified but not inside one statement (the shared
-    ``n_unverified_bullet``), (b) gold agent / patient not referred to in the quote."""
-    out = dict.fromkeys(
-        (
-            "n_gate_rejected",
-            "n_quote_unverified",
-            "n_unverified_bullet",
-            "n_agent_unreferenced",
-            "n_patient_unreferenced",
-        ),
-        0,
-    )
-    for v in rows:
-        g = v.get("gate")
-        if g is None or not all(v.get("correct") or [False]) or v.get("gate_ok"):
-            continue
-        out["n_gate_rejected"] += 1
-        out["n_quote_unverified"] += not g["quote_ok"]
-        out["n_unverified_bullet"] += bool(g["quote_ok"] and not g["one_statement"])
-        out["n_agent_unreferenced"] += not g["agent_ref"]
-        out["n_patient_unreferenced"] += not g["patient_ref"]
-    return out
 
 
 def pick_label(row: dict) -> str:

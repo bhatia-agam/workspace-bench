@@ -12,9 +12,8 @@ SPEC = register(
         name="role_bound_association",
         title="Role-bound association",
         group="anti_bag_of_features",
-        # bank v2 = items.json without the 4 pairs whose stories carry a stray tab (92 items);
-        # its header's read_plan_bank keeps items.json's read plan, so those readouts serve it
-        bank=family_rel("role_bound_association") / "items_v2.json",
+        # the stated-acts bank = bank v2 with three pairs replaced (92 items, 46 direction pairs)
+        bank=family_rel("role_bound_association") / "items_stated_acts.json",
         judge=JudgeConfig(prompt_version=PROMPT_VERSION),
         metric="pass_rate",
         higher_is_better=True,
@@ -26,7 +25,7 @@ SPEC = register(
         flat_types=_prompts.FLAT_TYPES,
         multi_select=_prompts.MULTI_SELECT,
         not_in_macro="",
-        calls_per_arm="≈ 370 (summary: 92 digests + 3 draws x 92 judge calls); ≈ 19.2k native",
+        calls_per_arm="≈ 190 (summary: 92 digests + 92 judge calls); ≈ 19.2k native",
         sources="",
     )
 )

@@ -203,20 +203,6 @@ def _rb_adapted(bank) -> dict:
     return it
 
 
-def test_role_bound_global_lexicon_would_change_registered_pairs(tmp_path, monkeypatch):
-    """Why the overlay is scoped: merged into the shared lexicon, an added role feeds
-    conflicting_role for a REGISTERED role (its near list names it)."""
-    from wsbench.evals.anti_bag_of_features.role_bound_association import gate
-
-    reg = gate.load_lexicon()
-    _root(tmp_path, monkeypatch, _RB_OVERLAY)
-    merged = gate.adapted_lexicon()
-    quote = "Chairperson Dale signed the memo"
-    assert "chairman" in reg.near("CEO") and not reg.has("chairman")
-    assert not gate.conflicting_role(quote, "Dale", "CEO", reg)
-    assert gate.conflicting_role(quote, "Dale", "CEO", merged)
-
-
 def test_role_bound_registered_unchanged_under_overlay(tmp_path, monkeypatch):
     from wsbench.evals.anti_bag_of_features.role_bound_association import gate
 
@@ -237,14 +223,13 @@ def test_role_bound_adapted_pair_takes_the_per_set_path(tmp_path, monkeypatch):
     lex = gate.lexicon_for(it, gate.load_lexicon())
     assert lex.has("zookeeper") and lex.actions is not None and lex.display is not None
     block = judge.build_block_v3(it, [*bank, it], lex)
-    assert block.distractor_roles == ("aquarist", "visitor", "vet")  # oa-v3, never oa-v2
+    roles = [p.split(", the ", 1)[1] for p in block.people]
+    assert roles[2:] == ["aquarist", "visitor", "vet"]  # oa-v3, never oa-v2
     assert "(also: fish keeper)" in block.text  # the set's display terms
     assert block.unlexiconed == ()
     q = "Ingrid feeds fish to Pip"
     assert gate.action_ref(q, "fed fish to", ["Pip"], lex.actions)
     assert not gate.action_ref(q, "fed fish to", ["Pip"])  # registered lexicon: literal only
-    g = gate.check(q, [], [], ("Ingrid", "zookeeper"), ("Pip", "otter"), lex, "fed fish to")
-    assert g["action_ref"] and g["agent_ref"] and g["patient_ref"]
 
 
 def test_role_bound_missing_entries_are_loud(tmp_path, monkeypatch):
@@ -254,7 +239,8 @@ def test_role_bound_missing_entries_are_loud(tmp_path, monkeypatch):
     it = _rb_adapted(bank)
     reg = gate.load_lexicon()
     # registered bank: the old silent fallbacks (oa-v2 block, literal role) are unchanged
-    assert judge.build_block_v3(it, [*bank, it], reg).distractor_roles == ()
+    pool = [*bank, it]
+    assert judge.build_block_v3(it, pool, reg) == judge.build_block_v2(it, pool, reg)
     _root(tmp_path, monkeypatch, {})
     with pytest.raises(SystemExit, match="no lexicon entry"):
         gate.lexicon_for(it, reg)

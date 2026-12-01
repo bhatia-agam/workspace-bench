@@ -51907,6 +51907,11 @@
   }
  },
  "role_bound_association": {
+  "stale": {
+   "gated_under": "oa-v3.1+bank-v2",
+   "label_now": "oa-one-ask+stated-acts-bank",
+   "why": "the judge now asks once and checks only that its quote is found, with a shorter prompt, and three pairs of the bank were replaced (plan 0126); this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",

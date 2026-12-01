@@ -1179,6 +1179,9 @@ FROZEN_FAST_FILES = {
     "fast-after-arithmetic-intermediates": (
         "8e465928ad45cc277af0e01807030b2ca0724c87232b94add533973ee486a73a"
     ),
+    # plan 0137's re-cut, the default until plan 0126 re-cut it as fast-after-role-bound for
+    # role_bound_association's stated-acts bank
+    "fast-after-introspection": "b172fd0c2c3688590a1be48e76339ee31042acbe5e68f1950c43558bd54c088d",
 }
 # another selection than the five outcome-selected versions
 CORE_HALF_RECORDS = {
@@ -1188,6 +1191,7 @@ CORE_HALF_RECORDS = {
     "fast-after-buggy-code",
     "fast-after-chain-intermediates",
     "fast-after-arithmetic-intermediates",
+    "fast-after-introspection",
 }
 
 

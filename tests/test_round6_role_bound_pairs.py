@@ -190,9 +190,11 @@ def test_standard_reads_role_bound_under_the_pair_rule():
 
 
 def test_frozen_role_bound_floors_meet_the_standard_under_the_pair_rule(real_families):
-    # re-measured on bank v2 (92 items, stamp +bank-v2) at the 2026-11-04 refreeze: live
+    # re-measured on the stated-acts bank (92 items) under the one-ask judge: live
     e = lg.floors()["role_bound_association"]
-    assert all(x["n_items"] == 92 and x["instrument"].endswith("+bank-v2") for x in e.values())
+    assert all(
+        x["n_items"] == 92 and x["instrument"] == "oa-one-ask+stated-acts-bank" for x in e.values()
+    )
     rows = lg.standard("role_bound_association", e)
     assert {r["variant"] for r in rows} == {"blind", "described", "topic"}
     assert all(r["rule"] == "family_rule" and r["pass"] for r in rows), rows

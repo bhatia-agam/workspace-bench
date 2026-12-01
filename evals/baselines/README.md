@@ -5,6 +5,19 @@ judge picks from option lists, and a strong model handed only those lists is not
 guesser (golds tend to be more specific and more answer-shaped than distractors drawn from
 other items). The floors here are what a real arm has to clear.
 
+> **role_bound_association, 2026-11-30 (plan 0126).** The family's judge moved to `oa-one-ask`
+> (one ask, the quote check as the only code check, no pinned lines, a shorter prompt with the
+> most-stated rule) and its bank to the stated-acts bank (three pairs replaced). Its floors were re-measured on
+> that bank under the new judge (old -> new): prompt-only summary 0.457 -> **0.761** [0.630, 0.891]
+> (35 of 46 pairs; `po-opus-v1`, 92 fresh Opus asks, 0 refused; only this family's entry was
+> merged into `prompt_only_summary.json`, its `_source` untouched); logit lens L63 0.000 ->
+> **0.000** (all 92 stories read again; `freeze kind=logit_lens partial=True`); lucky guessing
+> per story blind 0.133 -> 0.124, described 0.165 -> 0.117, topic 0.239 -> 0.217 (pair rule
+> 0.017 / 0.003 / 0.000; new draws on the new lists of six stories). The text-blind list of
+> this family was gated again with two readers (`panel-qwen-opus`, plan 0141): 3 of 92 stories
+> under the four readers and the earlier judge -> **2 of 92** (`oa-teacher-student-scold-ba`,
+> `oa-tourist-local-ask-ba`; 92 prompts x 3 draws each from Qwen3.6-27B and Opus, 0 refused).
+
 > **nyt_connections, 2026-11-20 (plan 0099).** The family's judge moved to `nyt-mc-2026-11-20`: a
 > candidate needs its connection stated by a readout line; a list of words alone is cannot tell
 > (the old `nyt-mc-2026-11-02` prompt also counted readouts that "group words under" a
@@ -350,7 +363,7 @@ dates.
 | multilingual_typo | 0.740 | 0.750 [0.66, 0.84] | 88 | mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4 | Opus 5.5 |
 | poetry | 0.000 | 0.000 | 100 | poetry-free-2026-11-01+noveto-a1 | Opus 5.5 |
 | relational_multihop | 0.980 | 1.000 (saturated) | 100 | rel-v3+relgate-v6 | Opus 5.5 |
-| role_bound_association | 0.540 (items, 100) | 0.457 [0.30, 0.59] (pairs) | 46 pairs | oa-v3.1+bank-v2+maj3v | Opus 5.5 |
+| role_bound_association | 0.540 (items, 100) | 0.761 [0.63, 0.89] (pairs; plan 0126, the stated-acts bank) | 46 pairs | oa-one-ask+stated-acts-bank | Opus 5.5 |
 | user_modeling (bank v3) | 0.681 (47 selfdescribe items) | 0.825 [0.76, 0.89] | 126 | um-v3.5+bank-v3+maj3v | Opus 5.5 |
 | wrong_intermediate | 0.000 | 0.000 | 100 | wb-mc-2026-10-31r+judge-only-v1+qline-v2+wbcues-v2+wbforms-v4+bank-v4 | Opus 5.5 |
 
@@ -449,7 +462,7 @@ as MC diagnostics of a regex family and are never drawn.
 | multilingual_multihop | 98 | 0.200 | 0.029 -> 0.302 | 0.080 -> 0.406 | 0.073 -> 0.424 | 0.247 | fails all three |
 | multilingual_typo | 100 | 0.200 | 0.000 -> 0.168 | 0.048 -> 0.298 | 0.070 -> 0.332 | 0.196 | fails described, topic |
 | user_modeling (bank v3; 47 selfdescribe items -> 126) | 126 | 0.144 | 0.170 -> 0.159 | 0.204 -> 0.124 | — | 0.132 | passes |
-| role_bound_association (per item; pair rule) | 92 | 0.008 (pairs 0.00006) | 0.116 -> 0.133 (0.010) | 0.148 -> 0.165 (0.017) | 0.226 -> 0.239 (0.000) | 0.011 | passes under the pair rule |
+| role_bound_association (per item; pair rule; plan 0126, the stated-acts bank) | 92 | 0.008 (pairs 0.00006) | 0.133 -> 0.124 (0.017) | 0.165 -> 0.117 (0.003) | 0.239 -> 0.217 (0.000) | 0.011 | passes under the pair rule |
 
 In the multihop_st and user_modeling rows the arrow reads refreeze -> new bank.
 
@@ -540,7 +553,7 @@ text-blind iff every reader fails every draw).
 | wrong_intermediate | 42 / 100 | 58 | 0.58 / 0.00 / 0.00 / 0.00 |
 | moral_rationale (`ec-v9`) | 56 / 195 | 139 | 0.36 / 0.58 / 0.46 / 0.28 |
 | conjunctive_association | 26 / 100 | 74 | 0.09 / 0.60 / 0.53 / 0.53 |
-| role_bound_association | 3 / 92 | 89 | 0.62 / 0.88 / 0.79 / 0.78 |
+| role_bound_association (two readers, `panel-qwen-opus`, plan 0141) | 2 / 92 | 90 | 0.85 / 0.96 / not asked / not asked |
 | multilingual_st | 0 / 99 | 99 | 0.79 / 1.00 / 0.91 / 0.99 |
 | multilingual | 0 / 100 | 100 | 1.00 / 1.00 / 1.00 / 1.00 |
 | multilingual_multihop | 0 / 89 | 89 | 0.98 / 1.00 / 0.98 / 1.00 |

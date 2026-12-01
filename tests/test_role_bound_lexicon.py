@@ -49,66 +49,22 @@ def test_item_option_terms_pairwise_disjoint():
 
 
 def test_terms_hit_own_stimulus_free():
-    """The stimulus has its role words blocked (``blocklist.roles``), so a story echo can never
-    pass the gate by a role term of its own item."""
+    """The stimulus has its role words blocked (``blocklist.roles``): no story states a role
+    term of its own item."""
     for it in BANK:
         for r in (it["role_a"], it["role_b"]):
             hits = [t for t in LEX.terms(r) if form_in(it["stimulus"], [t])]
             assert not hits, (it["id"], r, hits)
 
 
-def test_every_own_term_refers_to_its_own_role():
-    """Self-consistency: each listed term of a role names that role through the gate, even when
-    it contains another role's shorter term ("star player" vs "player", 窃贼 vs 贼)."""
-    bad = [
-        (r, t)
-        for r in LEX.roles
-        for t in LEX.terms(r)
-        if not gate.role_ref(f"the {t} did it", r, LEX)
-    ]
-    assert not bad, bad
-
-
-def test_longer_other_role_term_never_names_role():
-    """The other half: a different role's (or near role's) term that contains one of this role's
-    terms as a word never names this role ("security guard" is not "guard")."""
-    bad = []
-    for r in LEX.roles:
-        own = LEX.terms(r)
-        others = {t for s in LEX.roles if s != r for t in LEX.terms(s)}
-        others |= {t for n in LEX.near(r) for t in LEX.terms(n)}
-        for m in others:
-            contains_own = form_in(m, own) and not form_in(m, [x for x in own if len(x) >= len(m)])
-            if contains_own and gate.role_ref(f"the {m} did it", r, LEX):
-                bad.append((r, m))
-    assert not bad, bad
-
-
 def test_no_bank_name_is_a_lexicon_word():
     names = {n for it in BANK for n in it["names"].values()}
     for n in names:
-        assert gate.name_ref(f"{n} did it", n, LEX), n
         assert not form_in(n, [t for r in LEX.roles for t in LEX.terms(r)]), n
 
 
-def test_block_terms_mask_only():
-    """``block`` holds mask-only forms: none is a lexicon role's own term (it would be a no-op)
-    and each contains some role or near-role term as a word (else it masks nothing)."""
-    own = {gate._norm(t) for r in LEX.roles for t in LEX.terms(r)}
-    near = {t for r in LEX.roles for n in LEX.near(r) for t in LEX.terms(n)}
-    assert LEX.block_terms()
-    for t in LEX.block_terms():
-        assert gate._norm(t) not in own, t
-        assert form_in(gate._norm(t), [gate._norm(x) for x in own | near]), t
-
-
-def test_homeowner_plurals():
-    """'residents' / 'occupants' name the homeowner ('rescuing residents' voided a gold triple
-    on oa-firefighter-homeowner-rescue-ab), and the option shown to the judge is unchanged (a
-    plural is a spelling variant: ``role_terms_shown`` skips it)."""
+def test_homeowner_plurals_are_not_shown():
+    """A plural is a spelling variant: ``role_terms_shown`` skips 'residents' / 'occupants'."""
     from wsbench.evals.anti_bag_of_features.role_bound_association.judge import role_terms_shown
 
-    q = "Firefighter Priya, after rescuing residents from a dangerous blaze"
-    assert gate.role_ref(q, "homeowner", LEX)
-    assert gate.role_ref("the occupants fled", "homeowner", LEX)
     assert role_terms_shown("homeowner", LEX) == ["house owner", "resident", "occupant"]

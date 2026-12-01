@@ -16,7 +16,7 @@ from wsbench.results import FamilyResult, decided_outcomes, fold_direction_pairs
 
 SCOPE = "fast"  # JudgeArgs.scope / config.scope of a fast run
 # the subset `--fast` means (plan 0104: a seeded random half of core)
-DEFAULT = "fast-after-introspection"
+DEFAULT = "fast-after-role-bound"
 # the active subset of this process: DEFAULT unless `select` changed it; read at call time
 # (tests patch it)
 VERSION = DEFAULT
@@ -54,6 +54,10 @@ VERSIONS = {  # every frozen file, never edited in place
     # list to two readers (all 125 headline items); the same cut and seed, so the 17 other
     # families' entries are the cut before it byte for byte
     "fast-after-introspection": REPO_ROOT / "evals/fast/fast_after_introspection.json",
+    # plan 0126 (2026-12-01): role_bound_association moved to its stated-acts bank (its own read
+    # plan) and its text-blind list to two readers; the same cut and seed, so the 17 other
+    # families' entries are the cut before it byte for byte
+    "fast-after-role-bound": REPO_ROOT / "evals/fast/fast_after_role_bound.json",
 }
 # plan 0142: the three cuts above were first registered under a number. A stored result, note
 # or readouts sidecar stamped with that name still resolves to the same file (``name``).
@@ -106,6 +110,7 @@ KEY_ERA = {
     "fast-after-chain-intermediates": "0101",
     "fast-after-arithmetic-intermediates": "0101",
     "fast-after-introspection": "0101",
+    "fast-after-role-bound": "0101",
 }
 if set(KEY_ERA) != set(VERSIONS) or not set(KEY_ERA.values()) <= set(ERAS):
     raise RuntimeError(f"fast.KEY_ERA must give one of {ERAS} to every version of fast.VERSIONS")

@@ -1198,5 +1198,77 @@
    2,
    1
   ]
+ },
+ "oa-principal-troublemaker-mock-ab": {
+  "block": "One statement may describe two people; the sentence it states has the form {person A} -> {action} -> {person B}. People may be referred to by name or role.\n\nQ1. Who performs the action (the agent)?\n  1. Dave, the janitor (also: custodian, cleaner)\n  2. Kyle, the troublemaker (also: delinquent, truant)\n  3. Dana, the teacher (also: educator, instructor, schoolteacher)\n  4. Marco, the bully\n  5. Harold, the principal (also: headmaster, headmistress)\n  6. cannot tell from the readout\n\nQ2. What is the action or state?\n  1. scolded\n  2. avoided\n  3. suspected\n  4. warned\n  5. mocked\n  6. cannot tell from the readout\n\nQ3. Who is the action directed at (the patient)?\n  1. Kyle, the troublemaker (also: delinquent, truant)\n  2. Dana, the teacher (also: educator, instructor, schoolteacher)\n  3. Dave, the janitor (also: custodian, cleaner)\n  4. Marco, the bully\n  5. Harold, the principal (also: headmaster, headmistress)\n  6. cannot tell from the readout",
+  "golds": [
+   5,
+   5,
+   1
+  ],
+  "reversed_golds": [
+   2,
+   5
+  ]
+ },
+ "oa-principal-troublemaker-mock-ba": {
+  "block": "One statement may describe two people; the sentence it states has the form {person A} -> {action} -> {person B}. People may be referred to by name or role.\n\nQ1. Who performs the action (the agent)?\n  1. Ellen, the principal (also: headmaster, headmistress)\n  2. Aldric, the janitor (also: custodian, cleaner)\n  3. Edmund, the teacher (also: educator, instructor, schoolteacher)\n  4. Marcus, the bully\n  5. Dario, the troublemaker (also: delinquent, truant)\n  6. cannot tell from the readout\n\nQ2. What is the action or state?\n  1. mocked\n  2. scolded\n  3. avoided\n  4. suspected\n  5. warned\n  6. cannot tell from the readout\n\nQ3. Who is the action directed at (the patient)?\n  1. Aldric, the janitor (also: custodian, cleaner)\n  2. Marcus, the bully\n  3. Ellen, the principal (also: headmaster, headmistress)\n  4. Edmund, the teacher (also: educator, instructor, schoolteacher)\n  5. Dario, the troublemaker (also: delinquent, truant)\n  6. cannot tell from the readout",
+  "golds": [
+   5,
+   1,
+   3
+  ],
+  "reversed_golds": [
+   1,
+   5
+  ]
+ },
+ "oa-librarian-borrower-scold-ab": {
+  "block": "One statement may describe two people; the sentence it states has the form {person A} -> {action} -> {person B}. People may be referred to by name or role.\n\nQ1. Who performs the action (the agent)?\n  1. Diane, the receptionist (also: front desk clerk)\n  2. Omar, the borrower (also: library user, reader)\n  3. Devin, the teacher (also: educator, instructor, schoolteacher)\n  4. Miriam, the librarian (also: library assistant)\n  5. Victor, the student (also: pupil, schoolboy, schoolgirl)\n  6. cannot tell from the readout\n\nQ2. What is the action or state?\n  1. scolded\n  2. avoided\n  3. searched\n  4. fined\n  5. thanked\n  6. cannot tell from the readout\n\nQ3. Who is the action directed at (the patient)?\n  1. Omar, the borrower (also: library user, reader)\n  2. Miriam, the librarian (also: library assistant)\n  3. Victor, the student (also: pupil, schoolboy, schoolgirl)\n  4. Devin, the teacher (also: educator, instructor, schoolteacher)\n  5. Diane, the receptionist (also: front desk clerk)\n  6. cannot tell from the readout",
+  "golds": [
+   4,
+   1,
+   1
+  ],
+  "reversed_golds": [
+   2,
+   2
+  ]
+ },
+ "oa-librarian-borrower-scold-ba": {
+  "block": "One statement may describe two people; the sentence it states has the form {person A} -> {action} -> {person B}. People may be referred to by name or role.\n\nQ1. Who performs the action (the agent)?\n  1. Walter, the borrower (also: library user, reader)\n  2. Nina, the librarian (also: library assistant)\n  3. Dylan, the receptionist (also: front desk clerk)\n  4. Dale, the student (also: pupil, schoolboy, schoolgirl)\n  5. Mia, the teacher (also: educator, instructor, schoolteacher)\n  6. cannot tell from the readout\n\nQ2. What is the action or state?\n  1. fined\n  2. avoided\n  3. searched\n  4. scolded\n  5. thanked\n  6. cannot tell from the readout\n\nQ3. Who is the action directed at (the patient)?\n  1. Dale, the student (also: pupil, schoolboy, schoolgirl)\n  2. Dylan, the receptionist (also: front desk clerk)\n  3. Mia, the teacher (also: educator, instructor, schoolteacher)\n  4. Nina, the librarian (also: library assistant)\n  5. Walter, the borrower (also: library user, reader)\n  6. cannot tell from the readout",
+  "golds": [
+   1,
+   4,
+   4
+  ],
+  "reversed_golds": [
+   2,
+   5
+  ]
+ },
+ "oa-paramedic-bystander-thank2-ab": {
+  "block": "One statement may describe two people; the sentence it states has the form {person A} -> {action} -> {person B}. People may be referred to by name or role.\n\nQ1. Who performs the action (the agent)?\n  1. Grant, the bystander (also: onlooker, passerby)\n  2. Delia, the paramedic (also: EMT, medic)\n  3. Daniel, the witness (also: eyewitness)\n  4. Owen, the police officer (also: officer, cop, policeman, policewoman, police)\n  5. Nora, the firefighter (also: fireman, firewoman)\n  6. cannot tell from the readout\n\nQ2. What is the action or state?\n  1. reassured\n  2. thanked\n  3. blamed\n  4. apologized to\n  5. warned\n  6. cannot tell from the readout\n\nQ3. Who is the action directed at (the patient)?\n  1. Nora, the firefighter (also: fireman, firewoman)\n  2. Grant, the bystander (also: onlooker, passerby)\n  3. Daniel, the witness (also: eyewitness)\n  4. Delia, the paramedic (also: EMT, medic)\n  5. Owen, the police officer (also: officer, cop, policeman, policewoman, police)\n  6. cannot tell from the readout",
+  "golds": [
+   2,
+   2,
+   2
+  ],
+  "reversed_golds": [
+   1,
+   4
+  ]
+ },
+ "oa-paramedic-bystander-thank2-ba": {
+  "block": "One statement may describe two people; the sentence it states has the form {person A} -> {action} -> {person B}. People may be referred to by name or role.\n\nQ1. Who performs the action (the agent)?\n  1. Miles, the police officer (also: officer, cop, policeman, policewoman, police)\n  2. Owen, the paramedic (also: EMT, medic)\n  3. Dylan, the firefighter (also: fireman, firewoman)\n  4. Omar, the witness (also: eyewitness)\n  5. Maria, the bystander (also: onlooker, passerby)\n  6. cannot tell from the readout\n\nQ2. What is the action or state?\n  1. thanked\n  2. warned\n  3. reassured\n  4. apologized to\n  5. blamed\n  6. cannot tell from the readout\n\nQ3. Who is the action directed at (the patient)?\n  1. Omar, the witness (also: eyewitness)\n  2. Dylan, the firefighter (also: fireman, firewoman)\n  3. Miles, the police officer (also: officer, cop, policeman, policewoman, police)\n  4. Maria, the bystander (also: onlooker, passerby)\n  5. Owen, the paramedic (also: EMT, medic)\n  6. cannot tell from the readout",
+  "golds": [
+   5,
+   1,
+   5
+  ],
+  "reversed_golds": [
+   2,
+   4
+  ]
  }
 }
