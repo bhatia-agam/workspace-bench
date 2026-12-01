@@ -1365,6 +1365,17 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `AFTER_WRONG`; the five outcome-selected files hold the first bank's entry and fail closed
   for this family (`tests/test_fast_subset.py`, `NOT_REFROZEN`). Wherever this bullet says
   another cut is the default, read `fast-after-relational-multihop`.
+  **Plan 0131 (2026-12-01): `fast.DEFAULT = "fast-after-nyt-connections"`, the tenth re-cut**
+  (same command and seed, after nyt_connections' five-option bank):
+  `fast_after_nyt_connections.json` differs from `fast_after_relational_multihop.json` in
+  `version` and in that family's `bank_sha` alone (the same 45 slots in 43 puzzles), so every
+  other family's earlier row and FAST file stays valid. An earlier nyt_connections row is
+  stale (`fast.compatible`: other option lists) although the cuts read the same items
+  (`fast.same_reads`), and an earlier FAST file of it is refused by its `plan_sha` (other read
+  positions). `tests/test_fast_core_half.py` pins it as `LATEST` (`RECUT_NYT`) and the cut
+  before it as `AFTER_REL`; the five outcome-selected files hold the first bank's entry and
+  fail closed for this family (`tests/test_fast_subset.py`, `NOT_REFROZEN`). Wherever this
+  bullet says another cut is the default, read `fast-after-nyt-connections`.
   **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
   Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
   note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is

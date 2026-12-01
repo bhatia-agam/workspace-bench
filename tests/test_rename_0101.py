@@ -1190,6 +1190,11 @@ FROZEN_FAST_FILES = {
     "fast-after-wrong-intermediate": (
         "7cbfd62a928762d05cf166d50a06f541ca8554b08a70a0c741fa8de4e1caa60b"
     ),
+    # plan 0129's re-cut, the default until plan 0131 re-cut it as fast-after-nyt-connections for
+    # nyt_connections' five-option bank
+    "fast-after-relational-multihop": (
+        "85054d0be27457e1f1ab3727beaf88c9a262ec6b701b570783a65b30d1ba793c"
+    ),
 }
 # another selection than the five outcome-selected versions
 CORE_HALF_RECORDS = {
@@ -1202,6 +1207,7 @@ CORE_HALF_RECORDS = {
     "fast-after-introspection",
     "fast-after-role-bound",
     "fast-after-wrong-intermediate",
+    "fast-after-relational-multihop",
 }
 
 

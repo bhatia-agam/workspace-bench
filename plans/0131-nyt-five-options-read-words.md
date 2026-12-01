@@ -54,8 +54,9 @@ The judge's system prompt is unchanged. Stamp
 - The registered bank (`items_five_options.json`), the read plan (`plan_sha`), the stamp, the frozen
   floors of this family (prompt-only, direct guess, options-only, described, logit lens L63),
   the ledger entry in `tests/golden/manifest_0101_declared.json`, and the fast subset, which
-  pins the bank by file hash (re-cut on its own, after this change, with the repo's command and
-  seed: this plan does not cut it).
+  pins the bank by file hash (re-cut as `fast-after-nyt-connections` with the repo's command and
+  seed: that family's entry on the new bank file, the same slots, every other entry
+  byte-identical).
 - Not moved: the first bank (`items.json`, kept as the builder's input), the digest prompts, the
   judge's system and user prompts, the stability rule, the 89 headline slots.
 - Stale until re-made: the adapted sets' nyt_connections banks, readouts and floors
@@ -75,7 +76,7 @@ showed that the design did not intend:
 - **Only the Oracle lens after RL is above the prompt-only reader, and no lens is above the
   guesser that sees the 16 words.**
 
-The bank file, the builder and the stamp were renamed after judging; no call
+The bank file, the builder, the stamp and the fast subset were renamed after judging; no call
 was re-asked and no readout was re-read.
 
 Not done here: the adapted sets (their banks, readouts and floors of this family).
