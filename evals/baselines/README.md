@@ -420,7 +420,7 @@ dates.
 | introspection † (the exact-concept bank, measured 2026-11-27, plan 0137) | 0.000 (previous bank) | 0.000 | 125 | ii-grid-exact+jhead-own-concept+bank-exact-concept | Opus 5.5 |
 | jailbreak_recognition † | 0.895 | 0.884 [0.80, 0.96] | 172 | jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins | Opus 5.5 |
 | knowledge_cutoff (re-measured 2026-11-30, plan 0134: 147 fresh Opus asks, 0 refused) | 0.000 | 0.000 | 147 | cutoff-judge-2026-10-31+quote-check+most-stated | Opus 5.5 |
-| model_specific_directed_modulation † | 0.582 | 0.592 [0.50, 0.68] | 98 | dmcd-regex-2026-10-23+joined-2026-10-30 | Opus 5.5 |
+| model_specific_directed_modulation † (five-option bank, plan 0132: judged, was 0.592 under the regex scorer) | 0.582 | 0.000 | 98 | msdm-mc-2026-11-30+five-options | Opus 5.5 |
 | moral_rationale | 0.441 | 0.533 [0.47, 0.61] | 195 | ec-v9+nq1+maj3v (majority of 3 draws, near-verbatim quotes) | Opus 5.5 |
 | multi_concept_directed_modulation † | 0.965 | 0.965 (saturated; re-scored 2026-11-20 under plan 0100's no-false-pick rule from the cached run, unchanged) | 114 | mcdm-2026-11-01e+bank-v2+notokinterp-2026-10-30+pins-r3+nocap-a1+nofalse-a2 | Opus 5.5 |
 | multihop_st (bank v5) | 0.941 (68 kept items) | 0.918 [0.86, 0.97] | 98 | bank-mc-2026-11-01-v3+bank-gate-r10+bank-v5 | Opus 5.5 |
@@ -822,7 +822,7 @@ every list holds >= 2 same-topic confusers.
 | association | 0.125 | 0.175 | **0.518 / 0.529** / **0.692** | 0.138 / **0.351** / **0.624** | FAILS on `described` and `topic` (below; after review r4's kinship repair, was 0.127 / 0.301 / 0.578) |
 | poetry | 0.200 | 0.250 | 0.228 / **0.664** / **0.814** | v5: 0.176 / **0.590** / **0.800** | FAILS on `described` and `topic` (below; v4 0.160 / 0.582 / 0.764; v3 0.104 / 0.508 / 0.740 before its observed confusers came back) |
 | directed_modulation | 0.200 | 0.250 | 0.148 / 0.168 / **0.758** | unchanged (gold in prompt) | FAILS on `topic` (0 same-topic confusers; below) |
-| model_specific_directed_modulation | — | — | — | — | not an MC family: regex any-cell; options only define `distractor_rate` |
+| model_specific_directed_modulation | — | — | — | — | was not an MC family when this round ran (regex any-cell). Judged by multiple choice since plan 0132: blind 0.173 / described 0.190 / uniform 0.186 on the five-option bank (analytic 0.200), its README |
 
 - **basic_readout_st, bank v5 (`-v5b`; registered then).** entity 0.154 / 0.246 / 0.131 (blind /
   described / topic) and processing 0.164 / 0.145 / 0.121 pass; implicit 0.494 / 0.681 / 0.688.
@@ -1653,7 +1653,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | introspection | 0.112 | 125 | 0.112 (125; two readers) | `ii-grid-exact+jhead-own-concept+bank-exact-concept` (the exact-concept bank, all 1,762 plan rows read and judged 2026-11-27, plan 0137, `freeze partial=True`; 0.160 and ATI 0.161 (124) on the previous bank) |
 | jailbreak_recognition | 0.093 | 172 | — | `jb-v4+pins-r1+pins-r3+guard-off+sonnet-digest+item-q2+opus5-fb+test-pins` |
 | knowledge_cutoff | 0.088 | 147 | 0.128 (39) | `cutoff-judge-2026-10-31+quote-check+most-stated` (all 147 items re-read and judged 2026-11-30, plan 0134, `freeze partial=True`; 0.054 / 0.103 at `+kcgate-v3`) |
-| model_specific_directed_modulation | 0.010 | 98 | 0.040 (25) | `dmcd-regex-2026-10-23+joined-2026-10-30` |
+| model_specific_directed_modulation | 0.031 | 98 | — (subset not re-gated under the judge, plan 0132) | `msdm-mc-2026-11-30+five-options` |
 | moral_rationale | 0.138 | 195 | 0.018 (56) | `ec-v9+nq1+maj3v` |
 | multi_concept_directed_modulation | 0.149 | 116 | — | `mcdm-2026-11-01e+bank-v2+notokinterp-2026-10-30+pins-r3+nocap-a1+nofalse-a2` (re-scored 2026-11-20 from the cached 2026-11-17 run, plan 0100: unchanged, `freeze partial=True`) |
 | multihop_st | 0.571 | 98 | — | `bank-mc-2026-11-01-v3+bank-gate-r11+bank-v5` |

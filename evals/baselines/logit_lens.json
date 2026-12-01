@@ -6,14 +6,34 @@
   "k": 10,
   "sampling": "tokens10",
   "model": "Qwen/Qwen3.6-27B",
-  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer of the reproduce commands): every item of the regated banks of user_modeling (126) and user_modeling_hard (155) read in one run on 2026-11-30 at the request sentence and the template tail (21 positions)",
+  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU: all 98 items of model_specific_directed_modulation read in one run on 2026-11-30 from the plan 0132 branch (the five-option bank, items_five_options.json; the read plan is the first bank's, plan_sha ef00b1f9...)",
   "bench": {
-   "judged": "branch eval/user-modeling (plan 0122) on main d31b7abb: user_modeling (um-blind+bank-regated) and user_modeling_hard (umh-blind+bank-regated), summary instruments, layers=63; every digest and judge call new (Message Batches)",
-   "note": "partial freeze of two families; the readouts sidecars carry the banks' own plan_sha"
+   "judged": "plan 0132 branch on main d31b7abb (2026-11-30): model_specific_directed_modulation on its registered five-option bank (items_five_options.json, 98 items), summary instrument msdm-mc-2026-11-30+five-options, layers=63; every digest and judge call new",
+   "note": "partial freeze of one family (the judged instrument replaces the regex entry); no text-blind part until that subset is re-gated"
   },
-  "verified": "user_modeling: 2646 cells = 126 items x 21 sites, 0 missing, 0 unjudged, complete, 32 of 126 pass; user_modeling_hard: 3255 cells = 155 items x 21 sites, 0 missing, 0 unjudged, complete, 18 of 155 pass",
-  "measured": "2026-11-30",
+  "verified": "model_specific_directed_modulation: every plan item has its cells (98 items, 0 missing, 0 unjudged), complete; 3 of 98 pass, 1 wrong option, 94 cannot tell",
   "kept_from": [
+   {
+    "families": [
+     "user_modeling",
+     "user_modeling_hard"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer of the reproduce commands): every item of the regated banks of user_modeling (126) and user_modeling_hard (155) read in one run on 2026-11-30 at the request sentence and the template tail (21 positions)",
+     "bench": {
+      "judged": "branch eval/user-modeling (plan 0122) on main d31b7abb: user_modeling (um-blind+bank-regated) and user_modeling_hard (umh-blind+bank-regated), summary instruments, layers=63; every digest and judge call new (Message Batches)",
+      "note": "partial freeze of two families; the readouts sidecars carry the banks' own plan_sha"
+     },
+     "verified": "user_modeling: 2646 cells = 126 items x 21 sites, 0 missing, 0 unjudged, complete, 32 of 126 pass; user_modeling_hard: 3255 cells = 155 items x 21 sites, 0 missing, 0 unjudged, complete, 18 of 155 pass",
+     "measured": "2026-11-30"
+    }
+   },
    {
     "families": [
      "association",
@@ -337,7 +357,6 @@
     "families": [
      "basic_readout_st",
      "basic_readout",
-     "model_specific_directed_modulation",
      "moral_rationale",
      "multihop_st",
      "multihop",
@@ -2416,11 +2435,11 @@
   }
  },
  "model_specific_directed_modulation": {
-  "rate": 0.01020408163265306,
+  "rate": 0.030612244897959183,
   "saturated": false,
   "ci95": [
    0.0,
-   0.030612244897959183
+   0.07142857142857142
   ],
   "metric": "pass_rate",
   "higher_is_better": true,
@@ -2433,7 +2452,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "dmcd-regex-2026-10-23+joined-2026-10-30+digest-v5-task-extractive+sj-v10",
+  "instrument": "msdm-mc-2026-11-30+five-options+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -2491,7 +2510,7 @@
    "s2_classical_orthogonal_polynomial_family": false,
    "s3b1_aeshna_species": false,
    "s3b1_asian_hornbill_species": false,
-   "s3b1_seadragon_species": false,
+   "s3b1_seadragon_species": true,
    "s3b1_british_malting_barley_variety": false,
    "s3b1_long_ashton_cider_apple_taste_classifica": false,
    "s3b1_ukrainian_sviata_vecheria_christmas_eve_": false,
@@ -2524,7 +2543,7 @@
    "s3b2_spacecraft_mission_to_visit_titan": false,
    "s3b2_hypothalamic_neuropeptide": false,
    "s4rf2_north_american_dung_beetle_species": false,
-   "s4rf1_crowned_pigeon_species_goura": false,
+   "s4rf1_crowned_pigeon_species_goura": true,
    "s4rf4_west_african_mongoose_species": false,
    "s4rf1_argiope_species": false,
    "s4rf1_varactor_doping_profile": false,
@@ -2557,20 +2576,9 @@
    "s4rf4_fictional_penguin_character": false
   },
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-12-01T13:04:13+00:00",
   "protocol": "logit-lens-L63-v1",
-  "plan_sha": "ef00b1f9ec23cda8340e146cb34219fc56795f1585cd6856afd8682b8411e782",
-  "ati": {
-   "rate": 0.04,
-   "ci95": [
-    0.0,
-    0.12
-   ],
-   "n_items": 25,
-   "n_items_decided": 25,
-   "complete": true,
-   "instrument": "dmcd-regex-2026-10-23+joined-2026-10-30+digest-v5-task-extractive+sj-v10"
-  }
+  "plan_sha": "ef00b1f9ec23cda8340e146cb34219fc56795f1585cd6856afd8682b8411e782"
  },
  "moral_rationale": {
   "rate": 0.13846153846153847,
