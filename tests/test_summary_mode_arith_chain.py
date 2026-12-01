@@ -11,9 +11,7 @@ from summary_fakes import FakeLLM, first_lines_digest, summary_args
 from wsbench import registry
 from wsbench.evals.computational.arithmetic_intermediates import SPEC as ARITH
 from wsbench.evals.computational.arithmetic_intermediates.prompts import PROMPT_VERSION as ARITH_PV
-from wsbench.evals.computational.arithmetic_intermediates.prompts import (
-    SYSTEM_SUMMARY as ARITH_SYSTEM,
-)
+from wsbench.evals.computational.arithmetic_intermediates.prompts import SYSTEM as ARITH_SYSTEM
 from wsbench.evals.computational.chain_intermediates import SPEC as CHAIN
 from wsbench.evals.computational.chain_intermediates.prompts import (
     NATIVE_PROMPT_VERSION as CHAIN_PV,  # plan 0038: the free-recall (v1) instrument's stamp
@@ -90,34 +88,38 @@ def _arith_rows(drop: tuple[str, ...] = ()) -> list[dict]:
 
 
 def _arith_judge(system: str, user: str, schema: dict) -> dict:
-    if schema.get("name") == "arith_free_batch":  # native cells=all
-        return {"entries": [{"k": 1, "values": [], "basis": "none", "quote": ""}]}
-    assert system == ARITH_SYSTEM and "digest of the readouts" in user
+    assert system == ARITH_SYSTEM and user.startswith("Readouts:\n<<<\n")
     if "alpha" in user:  # -68 is in an evidence sample, -99 nowhere
-        return {"states_value": True, "values": [-51, -68, -99], "basis": "arithmetic", "quote": ""}
+        return {
+            "results": [
+                {"number": -51, "quote": "we get -51"},
+                {"number": -68, "quote": "also -68"},
+                {"number": -99, "quote": "is -99"},
+            ]
+        }
     if "beta" in user:  # 21 only in the summarizer's statement
-        return {"states_value": True, "values": [21], "basis": "stated_result", "quote": "is 21"}
-    return {"states_value": False, "values": [], "basis": "none", "quote": ""}
+        return {"results": [{"number": 21, "quote": "is 21"}]}
+    return {"results": []}
 
 
 def test_arith_one_call_per_item_all_positions(tmp_path, monkeypatch):
     path = _write(tmp_path / "a.jsonl", _arith_rows())
     fake = FakeLLM.install(monkeypatch, _arith_judge, digest=_all_lines)
     r = ARITH.run(_legacy_args(path, tmp_path / "o", ARITH_PV, items=ARITH_IDS))
-    assert fake.n("digest") == 3 and fake.n("arith_free") == 3
+    assert fake.n("digest") == 3 and fake.n("arith_results") == 3
     for _n, _s, user in (c for c in fake.calls if c[0] == "digest"):
         for layer in (56, 60):
             for pos in (-8, -3, -1):
                 assert f"[L{layer} pos {pos}]" in user  # forced cells=all: every position
     rows = {x["id"]: x for x in r.rows}
     assert rows["sign-062"]["pass"] is True and rows["sign-062"]["kept"] == [-51, -68]
-    assert rows["sign-062"]["cross"] == pytest.approx(1 / 23)  # the null on the same digest
-    assert rows["subsub-000"]["pass"] is False and rows["subsub-000"]["kind"] == "unverified"
+    assert rows["sign-062"]["n_quote_dropped"] == 1  # -99: its quote is in no evidence sample
+    assert rows["subsub-000"]["pass"] is False and rows["subsub-000"]["kind"] == "none"
     assert rows["addmul-000"]["pass"] is False
-    assert "summary_evidence" in rows["sign-062"] and "earliest_layer" not in rows["sign-062"]
+    assert "summary_evidence" in rows["sign-062"] and "layer" not in rows["sign-062"]
     assert r.config["aggregate"] == "summary" and r.config["cells"] == "all"
     assert r.config["prompt_version"] == f"{ARITH_PV}+digest-v5-task-extractive-joint+sj-v10"
-    assert "per_layer_hit_rate" not in r.extras and r.extras["summary"]["n_items_summarized"] == 3
+    assert r.extras["summary"]["n_items_summarized"] == 3
 
     native = ARITH.run(
         _legacy_args(
@@ -159,7 +161,7 @@ def test_arith_statement_value_fails_gate(tmp_path, monkeypatch):
             path, tmp_path / "o", ARITH_PV, items=ARITH_IDS, extra={"summ_render": "abstractive"}
         )
     )
-    beta = next(u for n, _s, u in fake.calls if n == "arith_free" and "beta" in u)
+    beta = next(u for n, _s, u in fake.calls if n == "arith_results" and "beta" in u)
     assert "the result is 21" in beta
     assert next(x for x in r.rows if x["id"] == "subsub-000")["pass"] is False
 
@@ -176,7 +178,7 @@ def test_arith_no_cells_and_unsummarized_are_undecided(tmp_path, monkeypatch):
     assert rows["addmul-000"]["pass"] is None and rows["addmul-000"]["kind"] == "missing"
     assert rows["sign-062"]["pass"] is None and rows["sign-062"]["summary_state"] == "unsummarized"
     assert rows["subsub-000"]["pass"] is False
-    assert fake.n("digest") == 2 and fake.n("arith_free") == 1
+    assert fake.n("digest") == 2 and fake.n("arith_results") == 1
     assert r.counts["n_unjudged_cells"] == 1 and r.counts["n_missing_cells"] == 1
 
 

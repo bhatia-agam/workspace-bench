@@ -312,7 +312,21 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   (drop-only re-freezes recorded by `adapt freeze`; dropped ids' cells removed;
   `reads.lineage_drops`, fail-closed; `tests/test_plan_lineage.py`); with no root, through the
   registered bank header's `plan_lineage` instead (plan 0083: arithmetic bank v1 -> v2, the 116
-  `frac` items dropped; `gen_arith.RETIRED_VARIANTS` keeps `frac` out of generate / select / freeze).
+  `frac` items dropped; `gen_arith.RETIRED_VARIANTS` keeps `frac` out of generate / select / freeze;
+  no registered bank records one today: arithmetic's bank v3, plan 0139, replaced questions).
+- arithmetic_intermediates (plan 0139): ONE blind judge call per question in every mode
+  (`arith-results-2026-11-28+no-habit+bank-v3`): the numbers the readouts present as results,
+  at most ten, each with a quote. `judge.verdict` keeps a number only if `digest.quote_ok` finds
+  its quote in one line, removes the question's operands and answer and the bank header's
+  `habit_numbers.numbers`, reads the first `TOP_K` = 5;
+  pass = EVERY `intermediates` entry among them, exact match. Extras: `top1`, `top3`, `luck*`
+  (the same picks against `luck_partners`' other question of the variant), `either`, `first`,
+  `n_quote_dropped`. Summary mode judges the note-taker's digest (5 numbers per layer,
+  unchanged); native `cells=frozen|all` judges the cells' own lines, one call per question.
+  Bank v3 = `scripts/build_arith_v3.py` (requests -> `scripts/arith_gate_modal.py` -> bank):
+  every question gated by one rule with its numbers in `gate`, no habit-number intermediate
+  (`HABIT`), fraccomp one intermediate, fracsmall and subsubx dropped (`DROPPED`, their slots
+  spread by `SIZES`; 11 variants); `NOT_GATED` for ATI. Adapted sets are not rebuilt.
 - jailbreak_recognition (plan 0037): bank `items_v2.json` = 86 positives + 86 gated controls
   (`kind`, `control_type twin|roleplay`); headline = recall − control FPR (can be negative, in
   the macro); a file with only one kind's readouts scores `value=None` (a cached v1 arm, or HB's
@@ -491,13 +505,13 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   requires every family to export one. knowledge_cutoff (plan 0017) is judged: ONE call per
   (item, layer) carries every position's samples (rule `all_from_end`, offset-only headers, no
   prompt text); its `score.py` (the source's per-option span matcher, exclusive longest match)
-  now verifies quotes and feeds diagnostics. Plan 0044 (bank `items_v2.json`, 108 frozen + 39
+  feeds the regex diagnostics. Plan 0044: bank `items_v2.json`, 108 frozen + 39
   nocot = 147; cs01301 retired for a null label; Q8 near-alias forms, shown in the menu with
-  `mc.KC_NONE` last) adds mechanical gates on top of `digest.quote_ok`: the quote must lie in
-  one bullet with no cut letter/digit at its edges, the bullet's answer head (text before a
-  `score.NOTE_MARK`) must not name another option / number (G1), the pick needs support from
-  `min(2, n_samples)` samples (G2; a `digest.number_flood` sample supports nothing on numeric
-  items) and, on numeric items, no rival may out-support it (G3). `ati_pass` keeps the old loose
+  `mc.KC_NONE` last. Plan 0134 (`quote-v1+most-stated-v1`): the ONE code check on a pick is
+  `digest.quote_ok` (plan 0044's G1-G3, boundary, listed-form and number-flood checks are
+  deleted); the summary judge has its own short prompt (`prompts.SYSTEM_SUMMARY`, with the
+  `MOST_STATED` rule) while the native `SYSTEM` and `CALL_VERSION` (the ATI instrument) are
+  unchanged; the digest uses the shared 10 + 15 caps. `ati_pass` keeps the old loose
   rule. The span check is the shared `reads.check_full` (`min_full_positions=4`, contiguous;
   enforced only with a sidecar). nocot rows are redacted in results (`[redacted: nocot]`;
   `scripts/check_nocot_redaction.py` for bundles). Plan 0018 adds ids-only nocot
@@ -778,7 +792,7 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   Opus calls), `carry_forward.py` (both twins of every pair an earlier audit dropped);
   `subject_ccut.py` wraps a tokenizer without `offset_mapping` in `OffsetTok` (fast tokenizers
   pass through unchanged).
-- model_multihop (plan 0076, `mmh-2026-11-06+mmh-forms-v3+bank-v2`, group model_specific, in the macro):
+- model_multihop (plans 0076 and 0133, `mmh-2026-11-06+quote-v1+five-v1+bank-v2`, group model_specific, in the macro):
   283 headline items of gw `frozen_v2.json` (invented 255 + cutoff 28), id-keyed (NEVER write
   gw's `name` key: `readplan.bank_file` / `judge_inputs.item_id` switch on it). `captured` render
   (`input_ids`), read = gw `post` (every position after the entity). Options frozen in `mc` (`order`, `gold` = the bridge NAME, `forms`, optional
@@ -788,17 +802,22 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `+bank-v2` in the stamp; Camila 2026-11-06: the bank-v1 neighbour countries leaked the bridge
   to an options-only guesser, blind 0.546 vs 0.292 on the foils), invented 4-6, cutoff 4 (gw's
   option strings kept verbatim, some lower case). Matcher
-  (`judge.option_spans`): wrong_intermediate's `name_spans(glued=False)` per option, untouched,
+  (`judge.option_spans`, `judge.named`; used by the bank builders only, no verdict reads it):
+  wrong_intermediate's `name_spans(glued=False)` per option, untouched,
   plus containment (a span overlapped by another option's or a blocker's span that runs past its
   end, or contains it and is longer, does not count: "Surface Go" in "Surface Go 3", "America"
-  in "Latin America"); a verified quote is read in its source line (it must overlap a counted
-  span of the pick there and none of another option; a quote cut at its sample's end must sit
-  clear of any longer rival / blocker name, and blockers join the prefix check, forms-v3);
+  in "Latin America");
   `mc.exact_case` forms: all-capitals ones
   only in capitals, the rest in any spelling that is not all lower case. Summary: one digest
-  (task note = the gw TASK line per category) + one blind MC; the bridge needs a verified quote
-  naming it and no other option (`judge.form_via`), else `unverified` (a fail). Native = the gw
-  v2 summarizer + concept judge (quote void), headline unit "all" (multi-layer) or the single
+  (task note = the gw TASK line per category) + one blind MC over FIVE options
+  (`judge.options`: the bridge and its first four foils, the build order recovered by undoing
+  the bank's seeded shuffle; the foils after the fourth are the subject's own minority answers;
+  the bank file and native mode keep the full lists), asked once; the one check is that the
+  quote is found in a digest line (else a bridge pick is `unverified`, a fail); the prompt says
+  the model's answer (a code, a domain, a currency's name) is not the candidate. Native = the gw
+  v2 summarizer + concept judge (quote void), unchanged by plan 0133: the bank's full lists, its
+  own stamp `judge.NATIVE_PROMPT_VERSION` = `mmh-2026-11-06+mmh-forms-v3+bank-v2` (also the ATI
+  gate's instrument, `text_inversion.gate_instrument`), headline unit "all" (multi-layer) or the single
   layer; NLA / logit need explicit `layers=42` / `layers=63` with a sidecar. CI = cluster bootstrap
   over the bridge. NOT_GATED, NO_QUESTION. `scripts/model_multihop_replay.py` is the validation
   gate (byte-equal renders for s3d / ML-NLA / NLA; the frozen gw counts for all five readers).
@@ -875,6 +894,23 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   instrument-mismatch exit* (`plans/0110-chain-refill.md` § ATI). `tests/test_refilled_banks`
   holds the list equal to the registered stale zero-id entries (`PENDING_REGATE` is empty); a
   re-gate or the audit removes the name.
+- **Plan 0138 (2026-11-30): chain_intermediates' summary verdict has ONE deterministic check, and
+  the registered bank is v4 (no habit numbers).** `judge.summary_verdict_mc(res, gold, options,
+  lines)`: a hit = the judge picked the gold and its quote passes `digest.quote_ok`; the
+  digest-key, label, flood, head-tie and quoted-line-names-the-value checks and their helpers
+  are gone (stamp component `prompts.GATE_VERSION = "quote-v1"`, was `heads-v5`). `SYSTEM_MC`
+  was shortened with the same meaning, so `MC_CALL_VERSION` is `chain-mc-2026-11-30`. `support` / `line_names` / `_holding` / `all_flood` stay: the native
+  free-recall verdict (the ATI gate's instrument) uses them. Habit numbers
+  (`options.HABIT_NUMBERS`: 0-9, 10, 12, 14, 15, 16, 17, 24, 25, 32, 42; the rule is in the
+  family README's "Checks and gates") are part of `options.forbidden`, so `build_mc` never
+  draws one; a list frozen before v4 is checked with `check_slot(..., habits=False)`. Bank v4
+  (`items_v4.json`, `scripts/build_chain_v4.py candidates|requests|freeze|check`, reusing
+  `build_chain_v3`'s rules, gate and probes): bank v3's 98 questions with no habit number as a
+  scored intermediate, in order (their plan rows are unchanged, so their reads serve v4), 22
+  new gated chains `chain-v4-d2p-NNNN`, every option list rebuilt; 115 depth-2 and 5 depth-3
+  (no depth-3 candidate passed the gate), 125 slots. `STALE_NO_ITEM_PENDING_AUDIT` holds bank
+  v4's fingerprint (not re-gated). Stamp `chain-mc-2026-11-30+quote-v1+start-op+key-ex2+bank-v4`;
+  the adapted sets keep their lists and take `quote-v1` without a bank tag.
 - **Plan 0109 (2026-11-23; built 2026-11-20 as the unmerged plan 0102): directed_modulation is on bank v2** (`items_v2.json`, 102 items: the
   35 think + 15 secret + 15 preference items of `items.json` byte-identical and in order, its 35
   dont_think items removed (Camila: "just regular, not 'don't think'"), 37 new gated think items
@@ -1218,7 +1254,30 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   fast-v6 (`V6_SHA256`, `V6_FAST_PLAN_SHA`, `JOINED`), `tests/test_rename_0101.py` the frozen
   fast-v5 file. Wherever this bullet says fast-v5 is the default, or counts 16 families, read
   fast-v6 and 18.
-  A fast-v5 run directory has 16 rows that all count under fast-v6 and no stale row, so
+  **Plan 0125 (2026-11-27): `fast.DEFAULT = "fast-v7"`, the third re-cut** (same command and
+  seed, after buggy_code moved to bank v3, `items_v3.json`, 59 pairs): `fast_v7.json` differs
+  from `fast_v6.json` in `version` and in buggy_code's entry and cut record alone (30 of 59
+  pairs and 60 read ids; bank v2: 32 of 64 and 64; 18 pairs in both), so fast is 18 families,
+  1,329 units, 1,565 read items, every fast-v6 row and FAST file of the other 17 stays valid,
+  and a buggy_code row of fast-v6 or earlier is `stale fast subset (<v>)`; under
+  `fast_version=fast-v6` `fast.entry` fails closed for it. `tests/test_fast_core_half.py` pins
+  fast-v7 (`V7_SHA256`, `V7_FAST_PLAN_SHA`, `RECUT_V7`), `tests/test_rename_0101.py` the frozen
+  fast-v6 file. Wherever this bullet says fast-v6 is the default, read fast-v7.
+  **Plan 0138 (2026-11-30): `fast.DEFAULT = "fast-v8"`, the fourth re-cut** (same command and
+  seed, after chain_intermediates' bank v4): `fast_v8.json` differs from `fast_v7.json` in
+  `version` and in that family's entry alone (60 units, 25 kept), so every other family's
+  fast-v7 row and FAST file stays valid and chain's older rows are `stale fast subset`.
+  `tests/test_fast_core_half.py` pins fast-v8 (`V8_SHA256`, `V8_FAST_PLAN_SHA`, `RECUT_V8`),
+  `tests/test_rename_0101.py` the frozen fast-v7 file. Wherever this bullet says fast-v7 is the
+  default, read fast-v8.
+  **Plan 0139 (2026-11-30): `fast.DEFAULT = "fast-v9"`, the fifth re-cut** (same command and
+  seed, after arithmetic_intermediates' bank v3): `fast_v9.json` differs from `fast_v8.json` in
+  `version` and in that family's entry alone (240 units, 96 kept), so every other family's
+  fast-v8 row and FAST file stays valid and arithmetic's older rows are `stale fast subset`.
+  `tests/test_fast_core_half.py` pins fast-v9 (`V9_SHA256`, `V9_FAST_PLAN_SHA`, `RECUT_V9`),
+  `tests/test_rename_0101.py` the frozen fast-v8 file. Wherever this bullet says fast-v8 is the
+  default, read fast-v9.
+  A fast-v5 run directory has 16 rows of which all but buggy_code's count under fast-v7, so
   `fast.not_in_run` / `not_in_run_note` name the default's families such a run cannot hold:
   `cli.fast_header` prints the line under the scope line (only while the active subset is the
   default) and the viewer's `stamp_note` appends it; a note only, no row or score changes.

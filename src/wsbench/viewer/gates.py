@@ -55,12 +55,6 @@ GATES: dict[str, tuple[str, str]] = {
         "A readout that lists many numbers would contain the right one by luck, so a quote from "
         "such a list is voided.",
     ),
-    "kc_gates": (
-        "Knowledge-cutoff gates G1-G3",
-        "G1: the quote is in the readouts, names the picked answer and no other option. G2: at "
-        "least two samples present the pick. G3 (numeric answers): the picked number must be "
-        "the most frequent one in the raw readouts, not just in the digest.",
-    ),
     "pair": (
         "Pair rule",
         "Questions come in pairs: the real case and a clean twin. A pair counts only if the "
@@ -140,8 +134,6 @@ def for_wsb_eval(
     for gate, names in ROW_KEY_GATES.items():
         if keys & set(names) or (gate == "quote" and "quote" in text):
             out.append(gate)
-    if eval_name == "knowledge_cutoff":
-        out.append("kc_gates")
     if eval_name in PAIR_EVALS:
         out.append("pair")
     if "regex" in text or config.get("judge_model") == "regex":

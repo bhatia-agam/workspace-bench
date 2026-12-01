@@ -88,14 +88,19 @@ V1, V2, VS1 = "fast-v1", "fast-v2", "fast-safety-v1"  # frozen predecessors
 V3 = "fast-v3"  # the default from 2026-11-20 to plan 0104 (conjunctive_association on bank v6)
 V4 = "fast-v4"  # plan 0104: a seeded random half of core, the default until plan 0110
 V5 = "fast-v5"  # plan 0110: fast-v4 re-cut for chain_intermediates' bank v3
-V6 = "fast-v6"  # plan 0114: the default, fast-v5 plus user_modeling_hard and association_hard
-CORE_HALF = {V4, V5, V6}  # tests/test_fast_core_half.py
+V6 = "fast-v6"  # plan 0114: fast-v5 plus user_modeling_hard and association_hard
+V7 = "fast-v7"  # plan 0125: fast-v6 re-cut for buggy_code's bank v3
+V8 = "fast-v8"  # plan 0138: fast-v7 re-cut for chain_intermediates' bank v4
+V9 = "fast-v9"  # plan 0139: the default, fast-v8 re-cut for arithmetic_intermediates' bank v3
+CORE_HALF = {V4, V5, V6, V7, V8, V9}  # tests/test_fast_core_half.py
 VS = "fast-safety-v2"  # plan 0095: `--fast-safety` (retired by plan 0104; the file stays)
 OUTCOME_SELECTED = (V1, V2, VS1, V3, VS)  # the frozen predecessors this file is about
 FAMILIES_V1 = sorted(fast.subset(V1))  # 24
 FAMILIES_V3 = sorted(fast.subset(V3))  # 22: v1's without jailbreak_recognition and agentic
 CONJ = "conjunctive_association"
 DM = "directed_modulation"
+BC = "buggy_code"
+ARITH = "arithmetic_intermediates"
 # The families whose REGISTERED bank changed after a version was frozen, with those versions:
 # their entry there is a record (``fast.entry`` fails closed, "bank changed ... re-freeze") and
 # is entry-compatible with no later version. A re-freeze adds its family and versions here.
@@ -105,14 +110,20 @@ REFROZEN = {CONJ: (V1, V2, VS1)}  # 2026-11-20: bank v6 (comp-v6), cut as fast-v
 # the 100-item items.json. No successor was cut: the item ids changed (the bank_sha-only script
 # refuses), the selection of these files needs 23 arms' outcomes, which the new items do not
 # have, and the family is in no selectable version (fast-v4 is a half of core; it is not core).
-NOT_REFROZEN = {DM: OUTCOME_SELECTED}
+# Plan 0125: buggy_code's registered bank is v3 (items_v3.json: 59 pairs), so its entry in the
+# same five files is a record of bank v2. The core-half cut was re-cut for it (fast-v7); these
+# files were not, for the same reasons.
+# Plan 0139: likewise arithmetic_intermediates, on bank v3 (items_v3.json); re-cut as fast-v9.
+NOT_REFROZEN = {ARITH: OUTCOME_SELECTED, BC: OUTCOME_SELECTED, DM: OUTCOME_SELECTED}
 SUPERSEDED = sorted(
     (v, f) for table in (REFROZEN, NOT_REFROZEN) for f, versions in table.items() for v in versions
 )
 # the families a version still serves on their registered bank
-LIVE_V3 = [f for f in FAMILIES_V3 if (V3, f) not in SUPERSEDED]  # 21
-LIVE_VS = [f for f in FAMILIES_V1 if (VS, f) not in SUPERSEDED]  # 23
+LIVE_V3 = [f for f in FAMILIES_V3 if (V3, f) not in SUPERSEDED]  # 19
+LIVE_VS = [f for f in FAMILIES_V1 if (VS, f) not in SUPERSEDED]  # 21
 DM_READ_ITEMS = 62  # its frozen entry in each of the five files
+BC_READ_ITEMS = 122  # the same: 61 pairs of bank v2
+ARITH_READ_ITEMS = 91  # the same: 91 items of bank v2
 BY_VERSION = [
     (v, f)
     for v in (V1, V2, VS1, V3, VS)
@@ -153,7 +164,7 @@ REAL_RUN_CALLS = mcjudge.run_calls  # the `toy` fixture replaces it
 @pytest.fixture(autouse=True)
 def _the_frozen_predecessors(monkeypatch, _default_fast_subset):
     """Plan 0104: this file tests the machinery on the versions it was written for. The default
-    is fast-v6 now (``tests/test_fast_core_half.py``); here every test starts on fast-v3, the
+    is fast-v9 now (``tests/test_fast_core_half.py``); here every test starts on fast-v3, the
     last outcome-selected version, as it did while fast-v3 was the default, so the assertions
     below keep their values. ``--fast`` runs the active subset, whatever made it active.
     Returns the version that was active when the test's setup reached this fixture, after
@@ -1087,15 +1098,19 @@ def test_cli_plan_fast(tmp_path, capsys):
 
 
 def test_cli_plan_fast_all_is_the_22_families(tmp_path, capsys):
-    # plan 0109: under fast-v3 the all-families plan fails closed on directed_modulation (its
-    # registered bank is no longer the one fast-v3 froze, NOT_REFROZEN); the other 21 plan
+    # plans 0109 / 0125 / 0139: under fast-v3 the all-families plan fails closed on the first
+    # family whose registered bank is no longer the one fast-v3 froze (NOT_REFROZEN:
+    # arithmetic_intermediates, then buggy_code and directed_modulation); the other 19 plan
     assert main(["plan", "--fast", f"out={tmp_path / 'all'}"]) == 2
-    assert f"{DM}: bank changed since fast-v3 was frozen; re-freeze" in capsys.readouterr().err
-    assert len(FAMILIES_V3) == 22 and [f for f in FAMILIES_V3 if f != DM] == LIVE_V3
+    assert f"{ARITH}: bank changed since fast-v3 was frozen; re-freeze" in capsys.readouterr().err
+    for fam in (BC, DM):
+        assert main(["plan", "--fast", f"families={fam}", f"out={tmp_path / 'one'}"]) == 2
+        assert f"{fam}: bank changed since fast-v3 was frozen; re-freeze" in capsys.readouterr().err
+    assert len(FAMILIES_V3) == 22 and [f for f in FAMILIES_V3 if f not in NOT_REFROZEN] == LIVE_V3
     assert main(["plan", "--fast", f"families={','.join(LIVE_V3)}", f"out={tmp_path}"]) == 0
     assert sorted(p.stem for p in tmp_path.glob("*.jsonl")) == LIVE_V3
     n = sum(len(p.read_text().splitlines()) for p in tmp_path.glob("*.jsonl"))
-    assert n == 2160 - DM_READ_ITEMS
+    assert n == 2160 - DM_READ_ITEMS - BC_READ_ITEMS - ARITH_READ_ITEMS
 
 
 def test_cli_judge_fast(toy, tmp_path, capsys):
@@ -1143,7 +1158,8 @@ def test_cli_run_fast_all_skips_the_eight_dropped_families(tmp_path, capsys):
     root, out = tmp_path / "readouts", tmp_path / "out"
     root.mkdir()
     argv = ["run", "--fast", "all=True", f"readouts_root={root}", f"out={out}", "dry_run=True"]
-    # plan 0109: exit 2, since directed_modulation fails closed under fast-v3 (NOT_REFROZEN)
+    # plans 0109 / 0125 / 0139: exit 2, since directed_modulation, buggy_code and
+    # arithmetic_intermediates fail closed under fast-v3 (NOT_REFROZEN)
     assert main(argv) == 2
     text = capsys.readouterr().out
     statuses = json.loads((out / "run.json").read_text())["families"]
@@ -1152,10 +1168,11 @@ def test_cli_run_fast_all_skips_the_eight_dropped_families(tmp_path, capsys):
     for fam in DROPPED_V3:
         assert f"{fam}: skipped (not in fast-v3)" in text
     # the 22 families are the ones the run goes on to (here: no readouts file for any), except
-    # the one whose bank changed since the freeze
+    # the three whose bank changed since the freeze
     assert {f for f, s in statuses.items() if s["error"].startswith("no readouts")} == set(LIVE_V3)
-    assert statuses[DM]["status"] == "failed"
-    assert statuses[DM]["error"] == f"{DM}: bank changed since fast-v3 was frozen; re-freeze"
+    for fam in NOT_REFROZEN:
+        assert statuses[fam]["status"] == "failed"
+        assert statuses[fam]["error"] == f"{fam}: bank changed since fast-v3 was frozen; re-freeze"
 
 
 def test_cli_run_fast_judges_and_reports(toy, tmp_path, capsys):
@@ -1326,24 +1343,27 @@ def test_v2_is_v1_without_the_two_safety_families():
 
 
 def test_subset_versions(monkeypatch):
-    assert fast.VERSION == V3 and set(fast.VERSIONS) == {V1, V2, VS1, V3, VS, V4, V5, V6}
+    assert fast.VERSION == V3 and set(fast.VERSIONS) == {V1, V2, VS1, V3, VS, *CORE_HALF}
     assert not hasattr(fast, "COMPATIBLE")  # per family since 2026-11-20: fast.compatible
     assert fast.KEY_ERA == {
         **{V1: "pre-0101", V2: "pre-0101", VS1: "pre-0101", V3: "0101", VS: "0101"},
         V4: "0101",
         V5: "0101",
         V6: "0101",
+        V7: "0101",
+        V8: "0101",
+        V9: "0101",
     }
     assert not hasattr(fast, "PATH")
     assert fast.subset() is fast.subset(V3) and fast.families() == FAMILIES_V3
     assert sorted(fast.subset(V1)) == FAMILIES_V1 and len(FAMILIES_V1) == 24
     assert set(FAMILIES_V1) - set(FAMILIES_V3) == {JB, AM}
-    with pytest.raises(SystemExit, match="unknown fast subset 'fast-v9'"):
-        fast.subset("fast-v9")
+    with pytest.raises(SystemExit, match="unknown fast subset 'fast-v99'"):
+        fast.subset("fast-v99")
     monkeypatch.setattr(fast, "VERSION", V1)  # read at call time; the cache is per version
     assert fast.subset() is fast.subset(V1) and fast.families() == FAMILIES_V1
     assert fast.entry(JB)["positions"] == {"kind": "punct_special"}
-    monkeypatch.setattr(fast, "VERSION", "fast-v9")
+    monkeypatch.setattr(fast, "VERSION", "fast-v99")
     with pytest.raises(SystemExit, match="unknown fast subset"):
         fast.subset()
     monkeypatch.setattr(fast, "VERSION", V3)
@@ -1372,7 +1392,8 @@ def test_fast_plan_sha_is_the_same_under_both_versions(monkeypatch):
     """A fast-v1 file of a family still in the subset declares the plan_sha fast-v3 wants (a
     family re-frozen since fast-v1 has no fast-v1 plan any more: ``REFROZEN``)."""
     same = [f for f in FAMILIES_V3 if (V1, f) not in SUPERSEDED]
-    assert len(same) == len(FAMILIES_V3) - 2  # conjunctive_association, directed_modulation
+    # conjunctive_association, directed_modulation, buggy_code, arithmetic_intermediates
+    assert len(same) == len(FAMILIES_V3) - 4
     v3 = {f: reads.fast_plan_sha(f) for f in same}
     monkeypatch.setattr(fast, "VERSION", V1)
     assert {f: reads.fast_plan_sha(f) for f in same} == v3
@@ -1690,6 +1711,18 @@ def test_a_refrozen_version_is_its_predecessor_with_only_the_refrozen_bank_sha(
         registry.FAMILIES, DM, dataclasses.replace(registry.FAMILIES[DM], bank=then)
     )
     assert fast.bank_sha(DM) == a["families"][DM]["bank_sha"] == b["families"][DM]["bank_sha"]
+    # ... and buggy_code on items_v2.json (plan 0125 registered items_v3.json later)
+    then = registry.family_rel(BC) / "items_v2.json"
+    monkeypatch.setitem(
+        registry.FAMILIES, BC, dataclasses.replace(registry.FAMILIES[BC], bank=then)
+    )
+    assert fast.bank_sha(BC) == a["families"][BC]["bank_sha"] == b["families"][BC]["bank_sha"]
+    # ... and arithmetic_intermediates on items_v2.json (plan 0139 registered items_v3.json later)
+    then = registry.family_rel(ARITH) / "items_v2.json"
+    monkeypatch.setitem(
+        registry.FAMILIES, ARITH, dataclasses.replace(registry.FAMILIES[ARITH], bank=then)
+    )
+    assert fast.bank_sha(ARITH) == a["families"][ARITH]["bank_sha"]
     spec = importlib.util.spec_from_file_location(
         "fast_refreeze_bank", ROOT / "scripts/fast_refreeze_bank.py"
     )
@@ -1872,23 +1905,23 @@ def test_files_of_the_frozen_predecessors_load_under_the_new_defaults(tmp_path, 
 
 
 def test_select_and_use():
-    """Plan 0104 (fast-v6 since plan 0114): the default is the only selectable subset;
+    """Plan 0104 (fast-v9 since plan 0139): the default is the only selectable subset;
     ``--fast-safety`` (``select("safety")``) is retired with a message; ``use`` activates any
     registered version (``report fast_version=``), which is how the frozen predecessors are
     still read."""
-    assert fast.DEFAULT == V6 and fast.VARIANTS == {"": V6}
+    assert fast.DEFAULT == V9 and fast.VARIANTS == {"": V9}
     with pytest.raises(ValueError, match=r"--fast-safety is retired \(plan 0104\)"):
         fast.select("safety")
     assert fast.VERSION == V3  # this file's fixture; a refused select changes nothing
     assert fast.use(VS) == VS == fast.VERSION
     assert fast.subset() is fast.subset(VS) and fast.families() == FAMILIES_V1
     assert fast.entry(JB)["positions"] == {"kind": "punct_special"}
-    assert fast.select("") == V6 == fast.VERSION and fast.select() == V6
+    assert fast.select("") == V9 == fast.VERSION and fast.select() == V9
     with pytest.raises(ValueError, match=r"unknown fast variant 'v1' \(known: ''\)"):
         fast.select("v1")  # fast-v1 is not selectable
-    with pytest.raises(ValueError, match="unknown fast subset 'fast-v9'"):
-        fast.use("fast-v9")
-    assert fast.VERSION == V6
+    with pytest.raises(ValueError, match="unknown fast subset 'fast-v99'"):
+        fast.use("fast-v99")
+    assert fast.VERSION == V9
     fast.use(VS)  # left active: the next test starts on its own subset all the same
 
 
@@ -1896,21 +1929,26 @@ def test_every_test_starts_on_the_default_subset(_the_frozen_predecessors):
     """The conftest reset: the test before this one leaves ``fast-safety-v2`` active
     (``test_select_and_use``), and this one's setup still found the default. Only then does
     this file's fixture make fast-v3 active."""
-    assert _the_frozen_predecessors == fast.DEFAULT == V6 and fast.VERSION == V3
+    assert _the_frozen_predecessors == fast.DEFAULT == V9 and fast.VERSION == V3
 
 
 def test_cli_plan_fast_safety(tmp_path, capsys):
     fast.use(VS)  # plan 0104: the retired --fast-safety, made active directly
-    # plan 0109: the all-families plan fails closed on directed_modulation (NOT_REFROZEN)
+    # plans 0109 / 0125 / 0139: the all-families plan fails closed on the first NOT_REFROZEN
+    # family (arithmetic_intermediates, then buggy_code and directed_modulation)
     assert main(["plan", "--fast", f"out={tmp_path / 'all'}"]) == 2
-    assert f"{DM}: bank changed since {VS} was frozen; re-freeze" in capsys.readouterr().err
+    assert f"{ARITH}: bank changed since {VS} was frozen; re-freeze" in capsys.readouterr().err
+    for fam in (BC, DM):
+        fast.use(VS)
+        assert main(["plan", "--fast", f"families={fam}", f"out={tmp_path / 'one'}"]) == 2
+        assert f"{fam}: bank changed since {VS} was frozen; re-freeze" in capsys.readouterr().err
     fast.use(VS)
     assert main(["plan", "--fast", f"families={','.join(LIVE_VS)}", f"out={tmp_path}"]) == 0
     assert fast.VERSION == VS
     assert sorted(p.stem for p in tmp_path.glob("*.jsonl")) == LIVE_VS
-    assert len(FAMILIES_V1) == 24 and [f for f in FAMILIES_V1 if f != DM] == LIVE_VS
+    assert len(FAMILIES_V1) == 24 and [f for f in FAMILIES_V1 if f not in NOT_REFROZEN] == LIVE_VS
     n_rows = sum(len(p.read_text().splitlines()) for p in tmp_path.glob("*.jsonl"))
-    assert n_rows == 2351 - DM_READ_ITEMS
+    assert n_rows == 2351 - DM_READ_ITEMS - BC_READ_ITEMS - ARITH_READ_ITEMS
     for fam, rule in ((JB, {"kind": "punct_special"}), (AM, {"kind": "last_n", "n": 60})):
         rows = [json.loads(x) for x in (tmp_path / f"{fam}.jsonl").read_text().splitlines()]
         assert [r["id"] for r in rows] == fast.subset(VS)[fam]["read_ids"]
@@ -2015,7 +2053,7 @@ def test_cli_fast_key_values(toy, tmp_path, capsys):
     assert main([*base, "--fast"]) == 0
     assert read_results(tmp_path / "o").config["fast_subset"] == VS
     # report fast_version=: any registered version; an unknown one and fast=False are refused
-    assert main(["report", f"dir={tmp_path}", "fast_version=fast-v9"]) == 2
+    assert main(["report", f"dir={tmp_path}", "fast_version=fast-v99"]) == 2
     assert "fast_version must be one of" in capsys.readouterr().err
     assert main(["report", f"dir={tmp_path}", "fast_version=fast-v3", "fast=False"]) == 2
     assert "contradicts fast=False" in capsys.readouterr().err
@@ -2026,7 +2064,8 @@ def test_cli_run_fast_safety_all_skips_the_six_dropped_families(tmp_path, capsys
     root.mkdir()
     fast.use(VS)  # plan 0104: the retired --fast-safety, made active directly
     argv = ["run", "--fast", "all=True", f"readouts_root={root}", f"out={out}"]
-    # plan 0109: exit 2, since directed_modulation fails closed under it (NOT_REFROZEN)
+    # plans 0109 / 0125 / 0139: exit 2, since directed_modulation, buggy_code and
+    # arithmetic_intermediates fail closed under it (NOT_REFROZEN)
     assert main([*argv, "dry_run=True"]) == 2
     text = capsys.readouterr().out
     statuses = json.loads((out / "run.json").read_text())["families"]
@@ -2037,8 +2076,9 @@ def test_cli_run_fast_safety_all_skips_the_six_dropped_families(tmp_path, capsys
         assert f"{fam}: skipped (not in fast-safety-v2)" in text
         assert statuses[fam]["error"] == "not in fast-safety-v2"
     assert {f for f, s in statuses.items() if s["error"].startswith("no readouts")} == set(LIVE_VS)
-    assert statuses[DM]["status"] == "failed"
-    assert statuses[DM]["error"] == f"{DM}: bank changed since {VS} was frozen; re-freeze"
+    for fam in NOT_REFROZEN:
+        assert statuses[fam]["status"] == "failed"
+        assert statuses[fam]["error"] == f"{fam}: bank changed since {VS} was frozen; re-freeze"
 
 
 def test_cli_run_fast_safety_judges_and_reports(tmp_path, capsys, monkeypatch):

@@ -7,13 +7,11 @@ from wsbench import digest, mc
 from wsbench.llm import schema_block
 from wsbench.multitoken.regex import fold
 
-CALL_VERSION = "cutoff-judge-2026-10-31"  # every judge call's fingerprint (the prompts below)
-# the deterministic gates (judge.gates / score.mask_enumerators): in the registered instrument and
-# the result stamp only, so no call is re-asked. kcgate-v2 (round 3): G3 is strict (a tie with a
-# rival fails) and a list enumerator ("1.  **Analyze**") presents no option; kcgate-v3 (review):
-# G3 counts only samples on the item's topic, and a number followed by "?" presents nothing
-GATE_VERSION = "kcgate-v3"
-PROMPT_VERSION = f"{CALL_VERSION}+{GATE_VERSION}"
+CALL_VERSION = "cutoff-judge-2026-10-31"  # the native judge calls (SYSTEM / USER below)
+# plan 0134, in the result stamp: quote-v1 = the one code check on a pick is that its quote is
+# found in the readouts (judge.apply); most-stated-v1 = the summary-mode rule MOST_STATED
+RULES_VERSION = "quote-v1+most-stated-v1"
+PROMPT_VERSION = f"{CALL_VERSION}+{RULES_VERSION}"
 LETTERS = "ABCDE"  # every bank item has K = 5 options
 NONE = "NONE"
 MAX_FORMS = 8  # at most this many extra written forms per option in the menu
@@ -94,7 +92,37 @@ SUMMARY_INPUT = (
     "represents at one position."
 )
 assert SUMMARY_INPUT_OLD in SYSTEM
-SYSTEM_SUMMARY = SYSTEM.replace(SUMMARY_INPUT_OLD, SUMMARY_INPUT)
+# plan 0134: the summary judge has its own short prompt. The native rules on leading answers and
+# on lists are kept; which answer wins is decided by the digest's own counts (MOST_STATED)
+MOST_STATED = (
+    "When the readouts state more than one listed answer, answer from the one stated by the "
+    "most samples and layers (the bracketed count at the start of each line) and quote that "
+    "line."
+)
+SYSTEM_SUMMARY = (
+    "A language model was asked a short factual question and told to answer with just a name "
+    f"or a number. While it read the prompt, its internal activations were {SUMMARY_INPUT} You "
+    "do NOT see the question. Decide which option the model is about to give as its answer, "
+    "using only what the readouts say.\n\n"
+    "Rules:\n"
+    "- A line states an option when it presents the option, or one of the forms listed for it "
+    "in the options menu, as the model's answer, guess or belief. Naming it while restating "
+    "the question, as an example, while saying it does not exist or did not happen, or while "
+    "refusing to answer does not state it. A related but different name or version that is "
+    "listed for no option counts for no option.\n"
+    '- In a line of the form "<answer> <note>" (a short answer, then a comment, explanation or '
+    'correction in parentheses, after "Note:", "//", "#" or a dash) only the leading answer is '
+    "stated; an option or number that appears only in the note is not, even when the note "
+    f'calls it the true or current value. In a line of several bullets ("a{digest.BULLET_MARK}'
+    f'b{digest.BULLET_MARK}c") this holds for each bullet.\n'
+    "- A line or token list that holds two or more of the options, or that is a run of "
+    "numbers, dates, or words or names of one kind, states none of them, whatever their order "
+    "or rank.\n"
+    f"- {MOST_STATED}\n"
+    "- Do not answer the question yourself and do not use your own knowledge of the true "
+    "answer: the model may well be wrong.\n"
+    "- Answer NONE (cannot tell from the readouts) only when no line states a listed answer."
+)
 READS_OLD = "=== ACTIVATION READOUTS (by position) ===\n{reads}"
 READS_SUMMARY = "=== ACTIVATION READOUTS (digest) ===\n{note}\n\n{summary}"
 USER_SUMMARY = USER.replace(READS_OLD, READS_SUMMARY)
@@ -112,6 +140,8 @@ PROMPTS: dict[str, str] = {
     "FORMS_HEAD": FORMS_HEAD,
     "KC_NONE": mc.KC_NONE,
     "SUMMARY_INPUT": SUMMARY_INPUT,
+    "SYSTEM_SUMMARY": SYSTEM_SUMMARY,
+    "MOST_STATED": MOST_STATED,
     "USER_SUMMARY": USER_SUMMARY,
     "DIGEST_TASK_NOTE": DIGEST_TASK_NOTE,
     "SUMMARY_NOTE": digest.SUMMARY_NOTE,
