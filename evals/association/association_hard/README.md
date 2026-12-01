@@ -16,7 +16,7 @@ floors and read plan it leaves untouched: a separate package with its own prompt
 and bank.
 
 **Status.** Bank v3 (99 items, plan 0116) is registered. A core family since 2026-11-23 (plan
-0114, the owner's decision), and so in the fast subset: `fast-after-model-specific-dm` holds 50 of the 99 items, a
+0114, the owner's decision), and so in the fast subset: `fast-after-moral-rationale` holds 50 of the 99 items, a
 seeded random half ([the fast subset](../../fast/README.md)). No ATI entry, no adapted set. The prompt-only reader solves nearly every item, so the family separates lenses
 from each other (and prose lenses from token lenses); it does not separate a lens from a reader
 of the text.

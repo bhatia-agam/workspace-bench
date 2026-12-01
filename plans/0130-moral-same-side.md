@@ -106,5 +106,10 @@ NLA 69) and not adopted: "pick the reason stated by the most samples" (Oracle le
   (`stage=mark_stale`): their gates cannot be run again.
 - Docs: the family README (how an item is scored, a "Checks and gates" table, the measured
   table), `docs/judges.md`, `docs/evals.md`, `evals/baselines/README.md`, `CLAUDE.md`.
-- Left: the fast-subset re-cut and the instrument ledger entry (made when the branches are
-  stacked); the adapted sets still carry bank-v3 lists and their text-blind entries are stale.
+- Fast subset: it pins this family's bank file and holds its text-blind items whole, so it was
+  re-cut with the same command and seed as `fast-after-moral-rationale`
+  (`scripts/fast_cut_core_half.py`). This family's entry is now the 108 text-blind items and no
+  random one (56 text-blind and 42 random before; 70 items are in both draws); the other 17
+  entries are byte-identical. The totals are 1,349 units and 1,585 read items (1,339 and 1,575
+  before). The instrument ledger entry is declared.
+- Left: the adapted sets still carry bank-v3 lists and their text-blind entries are stale.

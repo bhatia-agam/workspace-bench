@@ -76,6 +76,13 @@ def test_the_same_side_bank_is_registered_under_its_judge(monkeypatch):
     assert mr.instrument_version(load_bank(FAMILY), args) == "ec-v9"
 
 
+def test_a_set_ports_the_same_side_bank_and_records_its_number():
+    from wsbench.adapt import run as adapt_run
+
+    assert adapt_run.bank_rel(FAMILY).endswith("/items_same_side.json")
+    assert adapt_run.bank_version(FAMILY) == mr.BANK_SAME_SIDE  # the items' own bank_version
+
+
 def test_the_bank_is_bank_v3_with_every_other_side_option_replaced():
     m = _builder()
     import moral_distractors as md  # scripts/ is on the path once moral_same_side is loaded

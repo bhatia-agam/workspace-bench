@@ -1322,6 +1322,18 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   before it as `AFTER_UM`; the five outcome-selected files hold the first bank's entry and fail
   closed for this family (`tests/test_fast_subset.py`, `NOT_REFROZEN`). Wherever this bullet
   says another cut is the default, read `fast-after-model-specific-dm`.
+  **Plan 0130 (2026-12-01): `fast.DEFAULT = "fast-after-moral-rationale"`, the thirteenth
+  re-cut** (same command and seed, after moral_rationale's same-side bank,
+  `items_same_side.json`, and its text-blind list gated again: 108 of the 195 questions, 56
+  before): `fast_after_moral_rationale.json` differs from `fast_after_model_specific_dm.json`
+  in `version` and in that family's entry and cut record alone (all 108 text-blind questions
+  and no random one, 70 of them among the 98 of the cut before; 1,349 units and 1,585 read
+  items in all), so every other family's earlier row and FAST file stays valid. An earlier
+  moral_rationale row is stale and an earlier FAST file of it is refused (other items).
+  `tests/test_fast_core_half.py` pins it as `LATEST` (`RECUT_MORAL`) and the cut before it as
+  `AFTER_MSDM`; the five outcome-selected files hold bank v3's entry and fail closed for this
+  family (`tests/test_fast_subset.py`, `NOT_REFROZEN`). Wherever this bullet says another cut
+  is the default, read `fast-after-moral-rationale`.
   **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
   Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
   note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is
