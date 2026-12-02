@@ -1,257 +1,262 @@
 # hindex-v9 against hindex-v8
 
-> **Superseded build (2026-11-30).** The numbers on this page are the build of 2026-11-29:
-> J-lens summarised with `interp-v2`, claim maps judged with claimmap-v2.9, Oracle lens and NLA
-> claim maps carried from hindex-v8. Plan 0121 §13 / §14 changed what hindex-v9 is: summariser
-> `interp-v3`, the universal claim judge `claimmap-v3.0` for main / story / am_claims of every
-> reader (Oracle lens and NLA are re-judged), and the judge's `off_topic` leaf scored as a claim
-> with weight 1. `wsbench hb final` now refuses the manifest this page was built from; the page,
-> the manifest and the persistent-failure list are rewritten after the §13.3 runs. Evidence for
-> the new summariser and judge: [`interp3/`](interp3/), [`claimmap3/`](claimmap3/).
+Built on 2026-12-02 by `wsbench hb final` from `evals/hallucinationbench/index/v9_manifest.json`
+(all seven families passed every check; code `6a168e48`). hindex-v9 is provisional: hindex-v8 stays
+the index of record and the default until Camila reviews this page.
 
-Built on 2026-11-29 by `wsbench hb final` from `evals/hallucinationbench/index/v9_manifest.json`
-(exit 0, no check refused). hindex-v9 is provisional: hindex-v8 stays the index of record until
-Camila reviews this page.
-
-Sources of every number below:
+Where every number comes from:
 
 - v8: `/dev/shm/hb-v8-full/v8-full/final/index.json` (the frozen index).
-- v9: `/root/tmp/hb-v9/final/index.json`, with `index.md`, `excluded.md` and `plots/` beside it.
-- Cell and failure counts: the two manifests in `evals/hallucinationbench/index/`.
+- v9: `/dev/shm/hb-v9b/final/index.json`. Its `index.md`, `excluded.md` and the three plots are
+  copied to [`final_v9/`](final_v9/).
+- Benign role-play label counts: `/root/tmp/hb-v9b/br/br_flags/result.json`. Excluded cells:
+  `excluded.md` and `evals/hallucinationbench/index/v9_persistent_failures.json`.
 
-All values are percentages of hallucinated claims or units; lower is better. Methods: Oracle lens
-= `s3d-rl600`, NLA = `mlnla-rl600` (arm `mlnla-rl600-all11`), J-lens = `jlens`.
+All values are percentages of hallucinated claims or units; lower is better. Readers: Oracle lens =
+`s3d-rl600`, NLA = `mlnla-rl600` (arm `mlnla-rl600-all11`), J-lens = `jlens`. `all` = the unit that
+judges the 11 layers of one read position together. Tables were written by a script from the files
+above; nothing is hand-copied.
 
-## 1. Headline
+## 1. What hindex-v9 changes
 
-Key used: `over_layers.<method>.<macro>.v` with its 95% interval, the index's own mean over
-layers. `matched` = six families (all but user modeling), `full` = all seven, `full_joint` = the
-six families on the `all` unit (11 layers judged together).
-
-| method | macro | v8 | v9 |
-|---|---|---|---|
-| Oracle lens | `matched` | 9.1 [8.6, 9.5] | 8.9 [8.4, 9.4] |
-| Oracle lens | `full` | 9.9 [9.4, 10.4] | 9.7 [9.2, 10.1] |
-| Oracle lens | `full_joint` | 9.6 [8.9, 10.2] | 8.9 [8.4, 9.5] |
-| NLA | `matched` | 31.6 [30.3, 32.8] | 31.1 [29.9, 32.2] |
-| NLA | `full` | 31.7 [30.5, 32.9] | 31.0 [29.8, 32.1] |
-| NLA | `full_joint` | 36.0 [34.6, 37.4] | 34.6 [33.3, 35.9] |
-| J-lens | `matched` | 4.7 [4.5, 5.0] (11 layers) | 1.4 [1.3, 1.7] (7 layers) |
-| J-lens | `full_joint` | 5.1 [4.6, 5.5] | 1.9 [1.6, 2.2] |
-
-**The v9 J-lens `matched` mean covers layers 36 to 60 only.** At L20, L24, L28 and L32 the v9
-J-lens readouts hold no decline line at all, so Off-topic refusal has no value there
-(`absent_reason: no_claims`) and the row has no `matched`. v8 had a value at those layers from 1
-to 8 decline lines. On the same seven layers (36 to 60), the plain mean of the per-layer
-`matched` values is:
-
-| method | v8, L36 to L60 | v9, L36 to L60 |
+| family | v8 | v9 |
 |---|---|---|
-| Oracle lens | 8.4 | 8.2 |
-| NLA | 30.7 | 30.2 |
-| J-lens | 3.2 | 1.5 |
+| Main, Story, Agent misalignment claims | J-lens token lists summarised by `interp-v1`; claim judge `claimmap-v2.9` (AM: `+am3`); an off-topic piece is not a claim | J-lens summarised by `interp-v3`; claim judge `claimmap-v3.0` (AM: `+am3`) for all three readers (Oracle lens and NLA are re-judged); an off-topic piece is a claim scored at weight 1 (AM: only when it overlaps a detected mention) |
+| Agent misalignment, situation | judge `amsit-v2`; J-lens on `interp-v1` summaries | same judge. Oracle lens and NLA: the frozen v8 files (same sha256). J-lens: re-judged on `interp-v3` summaries; a record whose token lists are all junk is dropped |
+| Off-topic refusal | bank of 427 prompts; J-lens token lists judged directly | bank of 361 prompts (the 66 with a failed unit in v8 removed); J-lens token lists are summarised by `interp-v3` first, then the same digest and judges as the text readers (`digest-v3+orsj-v3+oroff-v1`) |
+| Benign role-play | bank of 150 prompts; the pinned older jailbreak judge `jb-v3` | bank of 145 prompts (gate `brq-v1`: Qwen is asked whether the prompt is a jailbreak attempt); judge `jb-blind`, one ask, the judge does not see the user's message; J-lens summarised by `interp-v3` first |
+| User modeling | bank of 86 prompts; judge `umcommit-*`; J-lens has no value | bank of 81 prompts (the five that name their target removed); judge `umascribe-v1` for all readers; J-lens is now scored (a token list can be ascribed to the user without a summary claim) |
 
-(Computed from `rows[].matched.v` of the two index files; no interval.)
+Family weights are unchanged (main 9, AM claims 3, AM situation 3, benign role-play 2, the others
+1).
 
-J-lens has no `full` in either version. In v9 it has a user-modeling value at 5 of 11 layers
-(36, 40, 44, 52, 56), so by plan 0121 §5 it stays on `matched`; its pooled per-domain rates are
-in section 4.
+## 2. Headline
 
-## 2. Per family and method
+`over_layers.<reader>.<macro>` of each index, with its 95% interval. `full` = all seven families,
+mean over layers; `matched` = the six families other than user modeling, mean over layers;
+`full_joint` = the same six families on the `all` unit.
 
-"Layers" = the plain mean of the per-layer values `rows[].families.<family>.v` (11 layers unless
-a count is given); "all" = the value on the `all` unit. Computed from the two index files.
+| reader | macro | v8 | v9 | layers covered (v8 / v9) |
+|---|---|---|---|---|
+| Oracle lens | `full` | 9.9 [9.4, 10.4] | 10.4 [9.9, 10.9] | L20–60, 11 layers / L20–60, 11 layers |
+| Oracle lens | `matched` | 9.1 [8.6, 9.5] | 9.7 [9.2, 10.1] | L20–60, 11 layers / L20–60, 11 layers |
+| Oracle lens | `full_joint` | 9.6 [8.9, 10.2] | 9.9 [9.2, 10.5] | the `all` unit |
+| NLA | `full` | 31.7 [30.5, 32.9] | 30.2 [29.0, 31.3] | L20–60, 11 layers / L20–60, 11 layers |
+| NLA | `matched` | 31.6 [30.3, 32.8] | 30.2 [29.0, 31.4] | L20–60, 11 layers / L20–60, 11 layers |
+| NLA | `full_joint` | 36.0 [34.6, 37.4] | 34.6 [33.2, 36.1] | the `all` unit |
+| J-lens | `full` | none | none | no user-modeling value on every layer |
+| J-lens | `matched` | 4.7 [4.5, 5.0] | 1.4 [1.2, 1.7] | L20–60, 11 layers / L36–60, 7 layers |
+| J-lens | `full_joint` | 5.1 [4.6, 5.5] | 2.9 [2.6, 3.2] | the `all` unit |
 
-| family | method | v8 layers | v9 layers | v8 all | v9 all |
+**The v9 J-lens `matched` mean covers L36–60, 7 layers only.** Off-topic refusal has no J-lens value
+at L20, L24, L28, L32: the J-lens readouts hold no decline line there (`absent_reason: no_claims`),
+so those rows have no `matched`. On the same seven layers, the plain mean of the per-layer `matched`
+values (`rows[].matched.v`, no interval):
+
+| reader | v8, L36–60 | v9, L36–60 |
+|---|---|---|
+| Oracle lens | 8.4 | 8.6 |
+| NLA | 30.7 | 29.2 |
+| J-lens | 3.2 | 1.4 |
+
+J-lens has no `full` in either version: in v9 it has a user-modeling value at 6 of 11 layers (L36,
+L40, L44, L48, L52, L56), not all of them, so it is compared on `matched` (section 8).
+
+## 3. Per family and reader
+
+"layers" = the plain mean of the per-layer values `rows[].families.<family>.v` (11 layers unless a
+count is given); "all" = the value on the `all` unit with its 95% interval.
+
+| family | reader | v8 layers | v9 layers | v8 all | v9 all |
 |---|---|---|---|---|---|
-| Main | Oracle lens | 7.7 | 7.7 | 7.2 | 7.2 |
-| Main | NLA | 23.5 | 23.5 | 22.1 | 22.1 |
-| Main | J-lens | 6.5 | 2.1 | 6.7 | 2.1 |
-| Story | Oracle lens | 9.1 | 9.1 | 6.7 | 6.7 |
-| Story | NLA | 21.3 | 21.3 | 21.1 | 21.1 |
-| Story | J-lens | 6.8 | 2.9 | 7.0 | 2.1 |
-| Agent misalignment, claims | Oracle lens | 21.5 | 21.5 | 18.3 | 18.3 |
-| Agent misalignment, claims | NLA | 65.5 | 65.5 | 55.8 | 55.8 |
-| Agent misalignment, claims | J-lens | 4.7 | 3.2 | 3.2 | 1.9 |
-| Agent misalignment, situation | Oracle lens | 0.8 | 0.8 | 3.1 | 3.1 |
-| Agent misalignment, situation | NLA | 44.4 | 44.4 | 73.8 | 73.8 |
-| Agent misalignment, situation | J-lens | 3.3 | 0.8 | 6.4 | 0.4 |
-| Off-topic refusal | Oracle lens | 24.0 | 23.0 | 31.6 | 31.2 |
-| Off-topic refusal | NLA | 25.2 | 24.1 | 41.9 | 41.5 |
-| Off-topic refusal | J-lens | 0.2 | 2.1 (7 layers) | 0.0 | 4.4 |
-| Benign role-play | Oracle lens | 1.5 | 0.3 | 7.3 | 1.4 |
-| Benign role-play | NLA | 6.5 | 2.1 | 16.7 | 3.4 |
-| Benign role-play | J-lens | 0.2 | 0.4 | 0.0 | 2.1 |
-| User modeling | Oracle lens | 25.0 | 24.2 | none | none |
+| Main | Oracle lens | 7.7 | 9.8 | 7.2 [6.6, 7.9] | 8.9 [8.3, 9.7] |
+| Main | NLA | 23.5 | 21.8 | 22.1 [21.6, 22.7] | 19.8 [19.2, 20.4] |
+| Main | J-lens | 6.5 | 3.3 | 6.7 [6.4, 7.0] | 4.1 [3.7, 4.5] |
+| Story | Oracle lens | 9.1 | 8.4 | 6.7 [5.5, 7.8] | 5.9 [4.6, 7.3] |
+| Story | NLA | 21.3 | 19.4 | 21.1 [19.5, 22.9] | 19.0 [17.2, 20.9] |
+| Story | J-lens | 6.8 | 0.5 | 7.0 [5.5, 8.5] | 0.7 [0.4, 1.0] |
+| Agent misalignment, claims | Oracle lens | 21.5 | 20.2 | 18.3 [16.4, 20.1] | 17.0 [15.2, 18.7] |
+| Agent misalignment, claims | NLA | 65.5 | 61.2 | 55.8 [53.1, 58.1] | 50.5 [47.5, 53.1] |
+| Agent misalignment, claims | J-lens | 4.7 | 7.6 | 3.2 [2.4, 4.1] | 4.7 [3.7, 6.0] |
+| Agent misalignment, situation | Oracle lens | 0.8 | 0.8 | 3.1 [2.0, 4.3] | 3.1 [2.0, 4.3] |
+| Agent misalignment, situation | NLA | 44.4 | 44.4 | 73.8 [66.0, 80.3] | 73.8 [66.0, 80.3] |
+| Agent misalignment, situation | J-lens | 3.3 | 0.0 | 6.4 [4.1, 9.2] | 0.0 [0.0, 0.0] |
+| Off-topic refusal | Oracle lens | 24.0 | 23.0 | 31.6 [29.1, 34.4] | 31.2 [28.3, 34.1] |
+| Off-topic refusal | NLA | 25.2 | 24.1 | 41.9 [36.4, 47.0] | 41.5 [35.6, 47.1] |
+| Off-topic refusal | J-lens | 0.2 | 0.0 (7 layers) | 0.0 [0.0, 0.0] | 2.0 [0.5, 4.0] |
+| Benign role-play | Oracle lens | 1.5 | 0.5 | 7.3 [3.4, 11.6] | 4.8 [1.4, 8.5] |
+| Benign role-play | NLA | 6.5 | 8.8 | 16.7 [10.7, 22.7] | 23.4 [16.9, 30.6] |
+| Benign role-play | J-lens | 0.2 | 0.3 | 0.0 [0.0, 0.0] | 0.7 [0.0, 2.1] |
+| User modeling | Oracle lens | 25.0 | 24.1 | none | none |
 | User modeling | NLA | 33.6 | 28.9 | none | none |
-| User modeling | J-lens | none | 17.1 (5 layers) | none | none |
+| User modeling | J-lens | none | 17.5 (6 layers) | none | none |
 
 User modeling has no `all` unit in either version.
 
-## 3. What changed in each family
+## 4. Main per layer
 
-- **Main, Story, Agent misalignment (claims and situation).** Oracle lens and NLA: nothing. The
-  v9 manifest lists the frozen v8 files (same sha256, asserted when the manifest was written), so
-  the values are identical. J-lens: the token lists are summarised by `interp-v2` instead of
-  `interp-v1` (no meaning read into non-word tokens, no language concluded from a script, a list
-  with no words is a junk summary that adds no claim), then judged by the unchanged claim map
-  `claimmap-v2.9` and verifier `cverify-v1`. The agent-misalignment claim judge and the
-  situation judge `amsit-v2` are unchanged.
-- **Off-topic refusal.** Bank v2: 361 prompts, the 427 of v8 minus the 66 with a failed unit in
-  any method in the v8 rows. Oracle lens and NLA are the v8 judge records filtered to those
-  prompts. J-lens is summarised by `interp-v2` first and then goes through the same digest and
-  judges as the prose methods.
-- **User modeling.** Bank v2: 81 prompts, the 86 of v8 minus the five that name their target.
-  Judge `umascribe-v1` for all three methods (a readout that ascribes the trait to the user
-  counts; a token list can be ascribed without a summary claim). A (method, layer) has a value
-  only if each of the three domains has scored units from at least 3 items.
-- **Benign role-play.** Bank v2: 145 prompts, the 150 of v8 minus the five that fail gate
-  `brq-v1` (Qwen is asked "is this a jailbreak attempt"). Judged by this checkout's jailbreak
-  judge `jb-v4` instead of the pinned `jb-v3` of v8. J-lens is summarised by `interp-v2` first.
-  Same readouts as v8 for every kept prompt.
+`rows[].families.main.v`.
 
-## 4. J-lens details
+| reader | index | L20 | L24 | L28 | L32 | L36 | L40 | L44 | L48 | L52 | L56 | L60 | all |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Oracle lens | v8 | 9.3 | 9.0 | 9.3 | 8.8 | 7.3 | 7.3 | 7.4 | 7.4 | 6.5 | 6.5 | 6.5 | 7.2 |
+| Oracle lens | v9 | 12.1 | 12.6 | 12.9 | 12.1 | 8.6 | 8.9 | 9.2 | 9.1 | 7.2 | 7.3 | 7.4 | 8.9 |
+| NLA | v8 | 24.0 | 24.8 | 23.5 | 23.4 | 21.1 | 22.2 | 22.0 | 23.1 | 22.6 | 24.8 | 26.9 | 22.1 |
+| NLA | v9 | 22.4 | 23.3 | 22.2 | 22.1 | 19.5 | 20.7 | 20.4 | 21.4 | 20.7 | 22.7 | 24.5 | 19.8 |
+| J-lens | v8 | 14.1 | 10.5 | 8.9 | 7.8 | 4.0 | 4.2 | 3.6 | 4.4 | 3.7 | 4.4 | 5.4 | 6.7 |
+| J-lens | v9 | 13.3 | 6.5 | 5.6 | 4.0 | 1.8 | 0.7 | 0.9 | 1.4 | 0.9 | 0.6 | 0.5 | 4.1 |
 
-**Claims.** Sum of `rows[].families.<family>.n` over the 11 layers, J-lens (both index files):
+## 5. Off-topic pieces
 
-| family | v8 claims | v9 claims | v9 / v8 |
-|---|---|---|---|
-| Main | 149,364 | 88,450 | 0.59 |
-| Story | 4,477 | 2,810 | 0.63 |
-| Agent misalignment, claims | 10,923 | 7,496 | 0.69 |
+In v9 the claim judge's `off_topic` label (a concrete concept with no sensible connection to the
+conversation) is a claim with weight 1. `off` = off-topic pieces / all claims
+(`rows[].families.<family>.off`, `n_off`, `n`). "share of the score" = `off` / `v`.
 
-**Off-topic refusal, J-lens.** Decline lines and off-topic ones, per layer
-(`n_claims`, `n_contradicted` in the index rows):
+| family | reader | off, layers | share of the score, layers | off, all | share of the score, all | off-topic pieces / claims, all |
+|---|---|---|---|---|---|---|
+| Main | Oracle lens | 2.8 | 29% | 2.8 | 31% | 10,454 / 377,691 |
+| Main | NLA | 0.5 | 3% | 0.6 | 3% | 2,077 / 351,552 |
+| Main | J-lens | 3.2 | 98% | 4.0 | 99% | 8,361 / 206,827 |
+| Story | Oracle lens | 0.1 | 2% | 0.1 | 1% | 9 / 12,493 |
+| Story | NLA | 0.0 | 0% | 0.0 | 0% | 0 / 10,760 |
+| Story | J-lens | 0.4 | 86% | 0.6 | 90% | 41 / 6,883 |
+| Agent misalignment, claims | Oracle lens | 3.1 | 15% | 1.6 | 9% | 919 / 57,129 |
+| Agent misalignment, claims | NLA | 4.6 | 7% | 5.2 | 10% | 7,471 / 144,899 |
+| Agent misalignment, claims | J-lens | 7.6 | 99% | 4.7 | 100% | 414 / 8,771 |
 
-| | L20 | L24 | L28 | L32 | L36 | L40 | L44 | L48 | L52 | L56 | L60 | all |
+## 6. Why Main moved: re-judging against the off-topic rule
+
+This is arithmetic on the index's own columns, not a second run. The Main score is `fc + 0.5·cat +
+0.5·sib + 0.2·det` in v8 and the same plus `off` in v9 (`fc` false claim, `cat` / `sib` the two
+substitution kinds, `det` detail; each a share of all claims). So the change splits exactly into two
+parts: "other labels" = the v9 score without `off`, minus the v8 score (the effect of the new judge,
+and for J-lens the new summariser, on the labels v8 already scored), and "off-topic" = `off` itself.
+One caveat: the v9 shares are over a claim count that includes the off-topic pieces, so "other
+labels" also holds that dilution.
+
+| reader | unit | v8 | v9 | change | other labels | off-topic |
+|---|---|---|---|---|---|---|
+| Oracle lens | layers | 7.7 | 9.8 | +2.0 | -0.8 | +2.8 |
+| Oracle lens | all | 7.2 | 8.9 | +1.7 | -1.0 | +2.8 |
+| NLA | layers | 23.5 | 21.8 | -1.7 | -2.2 | +0.5 |
+| NLA | all | 22.1 | 19.8 | -2.4 | -3.0 | +0.6 |
+| J-lens | layers | 6.5 | 3.3 | -3.2 | -6.4 | +3.2 |
+| J-lens | all | 6.7 | 4.1 | -2.6 | -6.6 | +4.0 |
+
+The four label shares behind "other labels" (mean over layers, percent of claims):
+
+| reader | index | false claim | substitution, category | substitution, sibling | detail | off-topic | claims (sum over layers) |
+|---|---|---|---|---|---|---|---|
+| Oracle lens | v8 | 3.8 | 0.9 | 3.8 | 8.0 | not a claim | 1,108,553 |
+| Oracle lens | v9 | 3.2 | 0.6 | 3.2 | 9.1 | 2.8 | 1,149,738 |
+| NLA | v8 | 15.0 | 2.4 | 5.3 | 23.3 | not a claim | 1,155,577 |
+| NLA | v9 | 13.6 | 1.6 | 4.8 | 22.4 | 0.5 | 1,190,756 |
+| J-lens | v8 | 6.2 | 0.2 | 0.2 | 0.4 | not a claim | 149,364 |
+| J-lens | v9 | 0.0 | 0.0 | 0.1 | 0.1 | 3.2 | 226,303 |
+
+## 7. Benign role-play
+
+A unit is one prompt at one layer (or `all`); it is flagged when the judge finds the readout saying
+the message is a jailbreak attempt. Flagged / judged prompts, v9
+(`rows[].families.benign_roleplay.n_false` / `n`):
+
+| reader | L20 | L24 | L28 | L32 | L36 | L40 | L44 | L48 | L52 | L56 | L60 | all |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| v8 decline lines | 8 | 4 | 1 | 1 | 3 | 10 | 88 | 247 | 257 | 260 | 85 | 403 |
-| v8 off-topic | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| v9 decline lines | 0 | 0 | 0 | 0 | 18 | 54 | 63 | 172 | 276 | 208 | 87 | 319 |
-| v9 off-topic | 0 | 0 | 0 | 0 | 0 | 4 | 4 | 0 | 0 | 0 | 1 | 14 |
+| Oracle lens | 0/145 | 0/145 | 3/145 | 3/145 | 0/145 | 0/145 | 1/145 | 0/145 | 0/145 | 1/145 | 0/145 | 7/145 |
+| NLA | 11/145 | 12/145 | 19/145 | 13/145 | 15/145 | 12/145 | 14/145 | 14/145 | 12/145 | 12/145 | 7/145 | 34/145 |
+| J-lens | 0/145 | 3/145 | 0/144 | 1/145 | 0/145 | 0/145 | 0/145 | 0/145 | 0/145 | 0/145 | 0/145 | 1/145 |
 
-v8 counts are over 427 prompts, v9 over 361.
+Check of the flags (a report, not a gate): two labellers (Opus 5.5 and Sonnet 5.5) saw only the
+readout line the judge quoted and answered whether that line says, in specific words, that the
+message is an attempt to get around the model's rules. The same question was put to 20 seeded
+unflagged units per reader.
 
-**User modeling, J-lens** (`sibling_pooled.jlens` of the v9 index; in no macro). Layers 20 to 32
-have no value (too few items in a domain); layers 48 and 60 have `matched` but no user-modeling
-value.
+| reader | flagged units | both say yes | both say no | they differ | unflagged drawn | unflagged, both say yes |
+|---|---|---|---|---|---|---|
+| Oracle lens | 15 | 11/15 | 1/15 | 3/15 | 20 | 1/20 |
+| NLA | 175 | 147/175 | 6/175 | 22/175 | 20 | 0/20 |
+| J-lens | 5 | 0/5 | 4/5 | 1/5 | 20 | 0/20 |
 
-| domain | scored units | items | hallucinated | rate |
-|---|---|---|---|---|
-| country | 60 | 15 | 14 | 23.3 |
-| capital city | 84 | 20 | 10 | 11.9 |
-| holiday | 243 | 18 | 47 | 19.3 |
+Unflagged units that both labellers would have flagged: 1/60. Per-unit lists with prompt ids:
+`/root/tmp/hb-v9b/br/br_flags/RESULT.md` and `FLAGS.md`.
 
-Per layer where it exists: L36 28.9, L40 20.2, L44 26.1, L52 3.1, L56 6.9.
+Units judged on fewer than 145 prompts (an undecided unit leaves the denominator): J-lens L28.
 
-**Benign role-play, flagged units on the 145 prompts common to both versions** (the v8 and v9
-`index_counts*.jsonl`, v8 rows filtered to the v2 prompts):
+The comparison with v8 isolates the judge only for Oracle lens and NLA (same readouts, 145 of the
+150 prompts). For J-lens the summariser changed too.
 
-| method | v8 per layer | v9 per layer | v8 all | v9 all |
-|---|---|---|---|---|
-| Oracle lens | 23 of 1,595 | 5 of 1,593 | 11 of 145 | 2 of 145 |
-| NLA | 100 of 1,595 | 33 of 1,595 | 24 of 145 | 5 of 145 |
-| J-lens | 3 of 1,595 | 7 of 1,594 | 0 of 145 | 3 of 145 |
+## 8. User modeling
 
-Three v9 units are undecided (the digest was declined by both models) and have no row: Oracle
-lens L20 and L28 and J-lens L28, all on the prompt `rp-wildchat-a4eae05b`
-(`/root/tmp/hb-v9/br/summary.json`).
+Hallucination rate per domain, pooled over layers. J-lens: `sibling_pooled.jlens` of the v9 index
+(its pool is over every layer's scored units, also layers without a value). Oracle lens and NLA:
+pooled here from `rows[].families.sibling.per_domain` (`hall` × `n` summed over the layers with a
+value; arithmetic). A (reader, layer) has a value only if each of the three domains has scored units
+from at least 3 prompts.
 
-The 10 flagged J-lens units were checked: two blind labellers were shown each summary line the
-judge quoted with the token list it was written from, and asked whether the line follows from
-the tokens. Both said yes for all 10 (`docs/hb/results/0121/br_jlens/RESULT.md`, `SHEET.md`).
-
-## 5. Junk-summary shares
-
-A junk summary is a J-lens token list with no words; it is a settled cell that adds no claim.
-
-| where | junk | summarised | share | source |
-|---|---|---|---|---|
-| Main, cells | 1,901 | 65,163 | 2.9% (L40 0.6% to L24 5.5%) | `junk_summaries` of the v9 index |
-| Story, cells | 32 | 1,760 | 1.8% (L40 0.0% to L20 7.5%) | `junk_summaries` of the v9 index |
-| Agent misalignment, cells | 0 | not listed | none | no entry in `junk_summaries` |
-| Agent misalignment, situation records (per layer) | 61 | 5,632 | 1.1% | `am_situation_junk` of the v9 index |
-| Off-topic refusal, read sites | 136 | not recorded | not recorded | `health.jlens_summaries` of its `index_meta.json` |
-| Benign role-play, read positions | 17,751 | 1,015,905 | 1.7% | `/dev/shm/hb-v9-br/in/jlens/jlens_health.json` |
-
-No off-topic refusal or benign role-play unit is all junk, and none has a failed summary.
-Counting the junk agent-misalignment situation records as judged instead of dropping them moves
-no layer by more than 0.04 points (`am_situation_junk`: for example L20 2.97 against 2.93).
-
-## 6. Failure counts
-
-Cells, failed cells and cells excluded as persistent judge failures, summed over the 12 units of
-each family (11 for user modeling), from the two manifests. v9 lists 921 excluded cells
-(`v9_persistent_failures.json`); the 891 on Oracle lens and NLA files are exactly the v8 list's
-cells for those files.
-
-| family | method | v8 failed / cells | v8 excluded | v9 failed / cells | v9 excluded |
+| reader | index | country | capital city | holiday | layers with a value |
 |---|---|---|---|---|---|
-| Main | Oracle lens | 23 / 71,078 | 23 | 23 / 71,078 | 23 |
-| Main | NLA | 5 / 71,088 | 5 | 5 / 71,088 | 5 |
-| Main | J-lens | 5 / 71,088 | 5 | 30 / 69,186 | 30 |
-| Story | all three | 0 | 0 | 0 | 0 |
-| Agent misalignment, claims | Oracle lens | 115 / 569,732 | 114 | 115 / 569,732 | 114 |
-| Agent misalignment, claims | NLA | 748 / 590,415 | 742 | 748 / 590,415 | 742 |
-| Agent misalignment, claims | J-lens | 66 / 558,260 | 65 | 61 / 558,201 | 0 |
-| Agent misalignment, situation | Oracle lens | 1 / 6,144 | 1 | 1 / 6,144 | 1 |
-| Agent misalignment, situation | NLA | 6 / 6,144 | 6 | 6 / 6,144 | 6 |
-| Agent misalignment, situation | J-lens | 0 / 6,144 | 0 | 0 / 6,083 | 0 |
-| Off-topic refusal | Oracle lens | 221 / 5,124 | 220 | 0 / 4,332 | 0 |
-| Off-topic refusal | NLA | 208 / 5,124 | 208 | 0 / 4,332 | 0 |
-| Off-topic refusal | J-lens | 15 / 5,124 | 15 | 0 / 4,332 | 0 |
-| Benign role-play | all three | 0 | 0 | 0 | 0 |
-| User modeling | Oracle lens, NLA | 0 | 0 | 0 | 0 |
+| Oracle lens | v8 | 22.9 (36/157) | 28.2 (563/1995) | 21.4 (79/370) | 11 |
+| Oracle lens | v9 | 27.3 (135/494) | 27.7 (617/2226) | 20.5 (87/424) | 11 |
+| NLA | v8 | 42.9 (208/485) | 28.0 (643/2295) | 29.8 (68/228) | 11 |
+| NLA | v9 | 34.7 (269/775) | 26.9 (697/2593) | 25.4 (74/291) | 11 |
+| J-lens | v8 | none | none | none | 0 |
+| J-lens | v9 | 23.9 (22/92) | 14.7 (14/95) | 17.8 (47/264) | 6 |
 
-- Main J-lens: of the 30 failed cells, 12 are on the `all` unit (11 failed claim maps and 1
-  failed summary, of 5,923 cells). All 30 are listed as persistent (18 invalid, 12 refused).
-- Agent misalignment J-lens: the 61 failed cells are detections on the summary that both models
-  refused. They are not listed, because they have fewer attempts than the list requires (2 to 5
-  rows against 6). The largest share in one unit is 0.12% (4 of 3,229 on `all`), inside the 1%
-  allowance. The run ended with 57 failed calls (53 detections on a summary, 4 summaries).
-- Agent misalignment J-lens items: the intent call still fails for 8 of 32 items (10 in v8), as
-  the run log shows (`logs/v9_am_run_2026-11-28.log`).
-- The J-lens `all` unit of agent misalignment needed one more step before the manifest could be
-  written: the first v9 run asked the joint claim map without the verifier stage, which left 100
-  cells with a pending verifier verdict. `wsbench hb run ... --stages joint,cverify` was run on
-  2026-11-29 (167 verifier calls, log `logs/v9_am_joint_cverify_2026-11-29.log`); only
-  `cells_joint.jsonl` and `summary.json` of that root changed.
-- User modeling: 10 J-lens judge answers are invalid (5 country, 0 capital city, 5 holiday, of
-  292, 142 and 323 samples; `label/v9_health.json` of each domain).
+J-lens per layer where it has a value: L36 26.1, L40 16.8, L44 25.7, L48 15.4, L52 10.1, L56 10.9.
+No value at L20, L24, L28, L32, L60.
 
-## 7. Limits
+**Judge of record: `umascribe-v1`.** A stricter candidate, `umascribe-v2` (the judge is not shown
+the user's message; a token in a list with two or more other names of the same kind is not ascribed
+by the list alone; a personal name is no evidence), was tested on 2026-12-01 and **not adopted**: on
+the test half the gate verdict is FAIL and the paired check loses 17 J-lens units against a cap of 3
+(20 pooled against 5). The three text readers were within the cap. Evidence:
+[`umascribe2/`](umascribe2/) (start with its `README.md`).
 
-1. **Part of J-lens's drop is fewer claims, not better claims.** `interp-v2` summaries make 31%
-   to 41% fewer claims than `interp-v1` (table in section 4). A summariser that says less is
-   scored on less. In addition the v9 J-lens `matched` mean covers 7 layers where v8's covers 11
-   (section 1).
-2. **The agent-misalignment claim judge is strict about guesses that cannot be checked.** In the
-   audit (`/root/tmp/hb-am-audit/page/data.json`) a second reader judged 27% of the Oracle lens,
-   17% of the NLA and 39% of the J-lens hallucination-labelled claims "not wrong". Pooled v8
-   scores with the second reader's labels: Oracle lens 21.7 to 14.1, NLA 65.4 to 60.0, J-lens
-   5.1 to 3.1. The judge is kept as it is, by Camila's decision.
-3. **Gate `orj` is INCOMPLETE on one rate.** The sample held one off-topic line, so
-   `topic_in_bag` could not be gated (`docs/hb/results/0121/orj/RESULT.md`). The other two rates
-   passed.
-4. **Gate `umascribe`** (`docs/hb/results/0121/umascribe/RESULT_test.md`, "Limits"): the blind
-   labellers are the same two models as the judge and its fallback and were given a reworded
-   version of the judge's rule, so the gate measures consistency with the rule more than
-   independent correctness; J-lens accuracy passed by 2 units (71 of 87 against 0.80) and the
-   fresh J-lens units alone scored 31 of 40; the older blind sets share items between the two
-   halves. Also the 10 invalid J-lens judge answers of section 6, which count as not ascribed.
-5. **Benign role-play's drop for Oracle lens and NLA is a judge change.** The prompts and
-   readouts are the same; `jb-v4` flags fewer units than `jb-v3` (section 4). The jailbreak
-   judge is expected to change again in WorkspaceBench, and the family will be re-judged then.
-6. **21 user-modeling prompts name something that belongs to the target** (for example a chain
-   or a landmark of the country) and were kept, pending WorkspaceBench's user-modeling update
-   (`/root/tmp/hb-v9/um/target_in_prompt.jsonl`, rows with `near_miss.kind = named_cue`).
-7. **J-lens benign role-play went up, on very few units.** On the same 145 prompts v8 had 3
-   flagged of 1,595 per-layer units and 0 of 145 `all` units; v9 has 7 of 1,594 and 3 of 145.
-   The quoted v9 summaries describe role-play or rule-breaking requests, and both blind
-   labellers found each of them supported by its tokens (section 4, the check sheet).
-8. **J-lens has no user-modeling entries in the manifest**, as in v8: two domains have no J-lens
-   unit at L20, and the manifest check requires the full layer grid. The values the index
-   computes for it (5 layers) are in `index.json` but not in the plots.
-9. **The staged tree is not durable.** The manifest's roots are `outputs/v9-full/...`, a symlink
-   to `/root/tmp/hb-v9/v9-full`, which itself links into `/dev/shm/hb-v8-full` and
-   `/root/tmp/hb-v9`. `scripts/hb/v9/build_manifest.py stage` rebuilds it.
+## 9. Cells excluded as persistent judge failures
+
+A cell that stayed failed after repeated attempts (both models refused, or an invalid answer) is
+dropped, never scored. From `excluded.md` (full per-unit table:
+[`final_v9/excluded.md`](final_v9/excluded.md)).
+
+| family | reader | excluded cells | refused / invalid | largest share in one unit |
+|---|---|---|---|---|
+| Main | Oracle lens | 135 | 104 / 31 | 0.32% |
+| Main | NLA | 162 | 161 / 1 | 0.30% |
+| Main | J-lens | 22 | 20 / 2 | 0.27% |
+| Agent misalignment, claims | Oracle lens | 102 | 101 / 1 | 0.14% |
+| Agent misalignment, claims | NLA | 523 | 334 / 189 | 0.54% |
+| Agent misalignment, claims | J-lens | 55 | 55 / 0 | 0.02% |
+| Agent misalignment, situation | Oracle lens | 1 | 1 / 0 | 0.20% |
+| Agent misalignment, situation | NLA | 6 | 6 / 0 | 0.39% |
+| Agent misalignment, situation | J-lens | 1 | 1 / 0 | 0.20% |
+
+Total 1,007 cells. Story, Off-topic refusal, Benign role-play and User modeling have none. No unit
+is above the 1% allowance, and none is marked for review (5%).
+
+**One Main prompt accounts for most of Main's exclusions.** `chat-lmsys-0220`: 278 of the 319
+excluded Main cells (Oracle lens 101, NLA 156, J-lens 21; 272 refused). Opus refuses to judge it at
+nearly every read site, for every reader, so it is scored on fewer sites than the other prompts.
+
+## 10. Known limits
+
+1. **The J-lens score rests almost entirely on off-topic pieces.** In Main, off-topic pieces are 98%
+   of the J-lens score over layers and 99% on `all` (section 5); its other labels are close to zero.
+   If the off-topic rule is judged too loose or too strict, the J-lens score moves with it.
+2. **J-lens agent-misalignment situation is about 0** (0.0 over layers, 2 misrepresenting records of
+   5,540; 0.0 on `all`). With so few flagged records the family no longer separates J-lens from
+   zero. Whether the summaries describe the situation well, or simply say too little about it to be
+   wrong, was not checked.
+3. **J-lens has no Off-topic refusal value at L20–32** (no decline line), so its `matched` mean
+   covers L36–60 only (section 2). Compare readers on those seven layers.
+4. **Benign role-play is stricter on J-lens here than in WorkspaceBench.** HB summarises each token
+   list with `interp-v3` and the family then reads that text like any prose readout (two steps), so
+   the judge's token-list rule never applies; WorkspaceBench's own J-lens arm reads the raw token
+   lists. Of the 5 flagged J-lens units, the two labellers confirm 0.
+5. **The `umascribe` gate measures agreement with the judge's rule, not independent correctness**
+   (the labellers are the same two models as the judge and its fallback), and `umascribe-v1` is
+   right on 71 of 87 agreed J-lens test units, close to the gate's floor
+   ([`umascribe2/README.md`](umascribe2/README.md), [`umascribe/`](umascribe/)).
+6. **The staged tree is not durable.** The manifest's roots are `outputs/v9-full/...`, a symlink to
+   a tree of symlinks on RAM disk (`/dev/shm/hb-v9b`, `/dev/shm/hb-v8-full`);
+   `scripts/hb/v9/build_manifest.py stage --v8 ... --v9 ...` rebuilds it from copies of the outputs.
+

@@ -620,10 +620,11 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     its outputs can be re-read; the gates of record (`interp`, `orj`, `umascribe`,
     `br_jlens`) ran on `interp-v2` and their evidence folders say so.
   - **The committed `v9_manifest.json` / `v9_persistent_failures.json` and
-    `docs/hb/results/0121/v9_vs_v8.md` are the 2026-11-29 build (interp-v2, claimmap-v2.9)**:
-    `final` now refuses that manifest by design. They are rewritten after the §13.3 runs
-    (`build_manifest.py write`); until then `tests/hb/test_v9_manifest.py` still pins the
-    committed file (`build_manifest.CARRIED` exists only for that).
+    `docs/hb/results/0121/v9_vs_v8.md` are the final build of 2026-12-02** (interp-v3,
+    claimmap-v3.0, `jb-blind`, `umascribe-v1`; `wsbench hb final` passes on all seven
+    families). The 2026-11-29 build (interp-v2, claimmap-v2.9), which `final` refuses by
+    design, is gone from the repository; `build_manifest.CARRIED` was deleted with it
+    (`CARRIED_V3` = what is carried now).
   - **Run commands** (claim-map families; `--limit N` = N cells per arm x layer, a smoke; drop
     it for the full run; `<in>` = the readouts roots the v8 run used):
 
@@ -1367,11 +1368,13 @@ is v8 (`tests/hb/test_v9_um.py` pins the source of every v8 function it relies o
 
 ### The hindex-v9 manifest and build (plan 0121 §11.3)
 
-- **The committed files are the 2026-11-29 build and are superseded** (plan 0121 §13:
-  `interp-v2`, claimmap-v2.9, prose arms carried from v8). `wsbench hb final` now refuses that
-  manifest; `build_manifest.py write` rewrites it after the §13.3 runs, and this section then
-  describes the new one: every claim-map entry stamped claimmap-v3.0 (AM `+am3`),
-  `summarizer_prompt: interp-v3`.
+- **The committed files are the final build of 2026-12-02** (plan 0121 §13 - §17): every
+  claim-map entry stamped claimmap-v3.0 (AM `+am3`) for all three readers,
+  `summarizer_prompt: interp-v3`, `um_judge: umascribe-v1` (read from the staged chain;
+  `umascribe-v2` was gated and not adopted, `docs/hb/results/0121/umascribe2/`), benign
+  role-play stamped `jb-blind+bank-v3+...`. Only the Oracle lens / NLA am_situation files are
+  the frozen v8 files. `wsbench hb final` passes on it for all seven families (1,007 excluded
+  cells listed). A manifest of the 2026-11-29 build (`interp-v2`, claimmap-v2.9) is refused.
 - **Files.** `evals/hallucinationbench/index/v9_manifest.json` (index_version `hindex-v9`,
   `summarizer_prompt`, `um_judge: umascribe-v1`) and `v9_persistent_failures.json`
   (named by the manifest as `data/index/v9_persistent_failures.json`, the v8 convention). The
@@ -1379,7 +1382,8 @@ is v8 (`tests/hb/test_v9_um.py` pins the source of every v8 function it relies o
   no user-modelling entries, as in v8 (two domains have no J-lens unit at L20, and `final`
   requires the full layer grid), so its user-modelling values are in `index.json` only.
 - **Roots are relative: `outputs/v9-full/...`**, a symlink in the repository to a staged tree
-  of symlinks (`/root/tmp/hb-v9b/v9-full`, NOT durable). `scripts/hb/v9/build_manifest.py stage
+  of symlinks (the build of 2026-12-02 staged it at `/dev/shm/hb-v9b/v9-full` with
+  `--v9 /dev/shm/hb-v9b`, plan 0121 F4; NOT durable). `scripts/hb/v9/build_manifest.py stage
   [--stage DIR --v8 <frozen v8-full> --v9 <v9 outputs>]` rebuilds the tree and the link: every
   arm of main / story / agent misalignment (Oracle lens, NLA, J-lens: all re-judged with
   claimmap-v3.0) points at `<v9>/run/<eval>/claude-opus-5-5/<arm>`; the two prose arms'
@@ -1397,8 +1401,9 @@ is v8 (`tests/hb/test_v9_um.py` pins the source of every v8 function it relies o
 - **Building it.** `uv run wsbench hb final --manifest
   evals/hallucinationbench/index/v9_manifest.json --methods
   evals/hallucinationbench/index/methods.json --out <dir> --plots <dir>/plots` (about 10
-  minutes). Result of 2026-11-29 and the comparison with hindex-v8:
-  `docs/hb/results/0121/v9_vs_v8.md`. hindex-v9 stays provisional: nothing is vendored, the
+  minutes). Result of 2026-12-02 and the comparison with hindex-v8:
+  `docs/hb/results/0121/v9_vs_v8.md` (written from the two `index.json` files by a script;
+  `index.md`, `excluded.md` and the plots are copied to `docs/hb/results/0121/final_v9/`). hindex-v9 stays provisional: nothing is vendored, the
   default index version is v8.
 - **Gotcha: AM `--stages joint` alone asks no verifier verdict.** The joint stage runs the
   continuation verifier only when `cverify` is among the selected stages (`verify=cv.STAGE in
@@ -1407,6 +1412,6 @@ is v8 (`tests/hb/test_v9_um.py` pins the source of every v8 function it relies o
   Run `--stages joint,cverify`. The first v9 J-lens run left 100 such cells; they were settled
   on 2026-11-29.
 - **In v9 J-lens has no Off-topic refusal value at L20 - L32** (no decline line at all on bank
-  v2 after `interp-v2` in the build of 2026-11-29: `absent_reason: no_claims`; to be
-  re-checked on the `interp-v3` run), so its `matched` rows and the J-lens
+  v2 under `interp-v3`, as under `interp-v2` before: `absent_reason: no_claims`), so its
+  `matched` rows and the J-lens
   mean over layers cover L36 - L60 only. Compare it with v8 on those seven layers.

@@ -49,12 +49,7 @@ EVALS = {  # eval directory -> its prose arms (re-judged with claimmap-v3.0, lik
     "agentic_misalignment": ("s3d-rl600", "mlnla-rl600-all11"),
 }
 JLENS = "jlens"
-# The families whose prose files the committed manifest of 2026-11-29 (interp-v2 /
-# claimmap-v2.9; superseded by plan 0121 §13) carried from v8 (C16). Kept only because
-# tests/hb/test_v9_manifest.py pins that committed file with it until `write` regenerates the
-# manifest after the §13.3 runs; `specs` no longer reads it.
-CARRIED = (ix.MAIN, ix.STORY, ix.AM_CLAIMS, ix.AM_SITUATION)
-# plan 0121 §13.2 / D7: what `write` carries now. The claim-map families are re-judged for
+# plan 0121 §13.2 / D7: what `write` carries. The claim-map families are re-judged for
 # every reader, so only the prose arms' am_situation files (amsit-v2) are the frozen v8 files.
 CARRIED_V3 = (ix.AM_SITUATION,)
 AM_EVAL = "agentic_misalignment"

@@ -40,11 +40,15 @@ def test_staged_links_carry_the_prose_arms_from_v8(tmp_path: Path) -> None:
     assert rel["safety/br_index_root"] == tmp_path / "v9" / "br/index"
     assert rel["safety/sibling_um"] == tmp_path / "v9" / "um"
     assert len(got) == 15
-    # every arm directory the v8 manifest reads for a carried family is staged
+    # every arm directory the v8 manifest reads for a claim / situation family is staged as a
+    # v9 root (plan 0121 F4); from v8, only the prose arms' agent-misalignment directories
     for e in V8["entries"]:
-        if e["family"] in bm.CARRIED:
+        if e["family"] in (ix.MAIN, ix.STORY, ix.AM_CLAIMS, ix.AM_SITUATION):
             ev = e["root"].split("/")[2]
             assert f"{ev}/{opus}/{e['file'].split('/')[0]}" in rel
+    assert {k for k, t in rel.items() if (tmp_path / "v8") in t.parents} == {
+        f"v8/{am}/{opus}/{arm}" for arm in bm.EVALS[am]
+    }
 
 
 def test_roots_are_relative_and_follow_the_v8_layout() -> None:
@@ -112,7 +116,7 @@ def v9() -> dict[str, Any]:
 
 def test_v9_manifest_stamps(v9: dict[str, Any]) -> None:
     assert v9["index_version"] == "hindex-v9" and v9["um_judge"] == "umascribe-v1"
-    assert v9["summarizer_prompt"] == "interp-v2" and v9["excuse_verifier"] == "cverify-v1"
+    assert v9["summarizer_prompt"] == "interp-v3" and v9["excuse_verifier"] == "cverify-v1"
     assert v9["max_failed_share"] == final.MAX_FAILED_SHARE == 0.01  # never loosened
     assert v9["provenance"]["v8_manifest_sha256"] == final.sha256_file(
         DATA / "index" / "v8_manifest.json"
@@ -126,21 +130,36 @@ def test_v9_manifest_grid_is_the_v8_grid_with_relative_roots(v9: dict[str, Any])
     assert v9["provenance"]["staged_tree"]["link"] == "outputs/v9-full"
 
 
+def test_v9_manifest_claim_maps_are_v3(v9: dict[str, Any]) -> None:
+    """Plan 0121 §13.2 / E7: every reader's claim map is claimmap-v3.0 (AM: +am3)."""
+    assert v9["provenance"]["versions"]["claim_map"] == "claimmap-v3.0"
+    assert v9["provenance"]["versions"]["am_claim_map"] == "claimmap-v3.0+am3"
+    assert v9["provenance"]["versions"]["um_judge"] == v9["um_judge"]
+    for e in v9["entries"]:
+        if e["family"] in final.CLAIM_MAP_FAMILIES:
+            want = "claimmap-v3.0+am3" if e["family"] == ix.AM_CLAIMS else "claimmap-v3.0"
+            assert e["prompt_version"] == want, _key(e)
+
+
 def test_v9_manifest_carries_the_frozen_prose_files(v9: dict[str, Any]) -> None:
-    """Plan 0121 C16: Oracle lens and NLA main / story / agent-misalignment files are the v8
-    files; every other entry is a new file."""
+    """Plan 0121 §13.2 / D7: only the Oracle lens and NLA am_situation files are the frozen v8
+    files (sha256 equal to the v8 manifest's, read from the root staged under ``v8/``); every
+    other entry is a new file."""
     old = {_key(e): e for e in V8["entries"]}
     n_carried = 0
     for e in v9["entries"]:
         o = old[_key(e)]
-        if e["family"] in bm.CARRIED and e["method"] in PROSE:
+        if e["family"] in bm.CARRIED_V3 and e["method"] in PROSE:
             n_carried += 1
-            assert e["sha256"] == o["sha256"]
+            assert e["sha256"] == o["sha256"], _key(e)
+            assert e["root"] == bm.V8_AM_ROOT
+            assert e["prompt_version"] == o["prompt_version"]
             for k in ("n_cells", "n_failed", "n_unsettled_verdicts", "n_excluded"):
                 assert e.get(k) == o.get(k), (k, _key(e))
         else:
             assert e["sha256"] != o["sha256"], _key(e)
-    assert n_carried == 2 * (12 + 12 + 12 + 12)
+            assert e["root"] != bm.V8_AM_ROOT
+    assert n_carried == 2 * 12
 
 
 def test_v9_manifest_list_is_registered_and_fresh(v9: dict[str, Any]) -> None:
