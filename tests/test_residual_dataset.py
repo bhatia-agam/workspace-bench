@@ -289,3 +289,53 @@ def test_the_shipped_map_is_keyed_at_one_commit_and_names_each_item_once():
         assert len(folders[f"full/{name}"]["items"]) == n
     # the questions the dataset leaves out on purpose are not in the map
     assert len(folders["full/knowledge_cutoff"]["items"]) == 108
+
+
+def test_another_subject_model_has_a_map_file_of_its_own(env, tmp_path, monkeypatch):
+    st, where, root = env
+    other = "b" * 40  # another model's revision; the reference map holds REV only
+    subdir = "models/someone--small/bbbbbbbbbbbb/fp32"
+    folders = {"full/toy": publish(st, root, "full/toy", [spec("a")], subdir=subdir)}
+    theirs = mapping(folders, subdir=subdir, revision=other)
+    theirs["revision"] = "their-pin"
+    models = tmp_path / "models"
+    models.mkdir()
+    (models / "small.json").write_text(json.dumps(theirs))
+    reference = mapping({"full/toy": {"items": {"a": "0" * 24}}})
+    monkeypatch.setattr(ds, "load_map", lambda: reference)
+    monkeypatch.setattr(ds, "MODEL_MAPS", models)
+    assert ds.map_for(REV) is reference  # the reference model: map.json
+    assert ds.map_for(other) == theirs and ds.map_for("c" * 40) is reference
+    # a pull for that model reads its own folder of the dataset, under its own map's pin
+    pinned = []
+    monkeypatch.setattr(ds, "hub_fetch", lambda _, rev: pinned.append(rev) or ds.local_fetch(root))
+    pull = ds.source("someone/residuals", "", "fp32", other)
+    _, counts = st.cells_for(st.Store(where.root, other), "toy", [spec("a")], Tok(), pull=pull)
+    assert counts.pulled == 4 and pinned == ["their-pin"]
+    assert pull.downloaded[0] == f"{subdir}/full/toy/index.json"
+    # no map holds the third revision: nothing to pull, as for an unpublished dtype
+    assert ds.source(str(root), "", "fp32", "c" * 40).capture is None
+
+
+def test_the_map_script_records_a_models_own_folder(tmp_path):
+    path = registry.REPO_ROOT / "scripts/residuals_map.py"
+    module = importlib.util.module_from_spec(importlib.util.spec_from_file_location("m", path))
+    module.__spec__.loader.exec_module(module)
+    part = {
+        "capture": "fp32",
+        "subdir": "models/someone--small/bbbbbbbbbbbb/fp32",
+        "model": "someone/small",
+        "model_revision": "b" * 40,
+        "bench_commit": "c0ffee",
+        "folders": {"full/a": {"items": {"x": "1" * 24}}},
+    }
+    (tmp_path / "part.json").write_text(json.dumps(part))
+    module.merge([tmp_path / "part.json"], tmp_path / "small.json", "someone/residuals", "rev")
+    got = json.loads((tmp_path / "small.json").read_text())["captures"]["fp32"]
+    assert got["subdir"] == part["subdir"] and got["model"] == "someone/small"
+    del part["subdir"]  # a part without one is the reference model's capture
+    (tmp_path / "part.json").write_text(json.dumps(part))
+    module.merge([tmp_path / "part.json"], tmp_path / "map.json", "someone/residuals", "rev")
+    assert json.loads((tmp_path / "map.json").read_text())["captures"]["fp32"]["subdir"] == (
+        "float32-capture"
+    )
