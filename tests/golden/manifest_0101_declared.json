@@ -127,6 +127,38 @@
   "plan": "0130",
   "note": "the same-side bank (items_same_side.json: bank v3's questions, every option list holding reasons for the list's own answer only) and its judge: told which answer it is asked about, asked once per item and side (the three draws and their majority removed), the quote must hold the whole reason, one code check (the quote is found in a readout line, one word of tolerance on prose) with one re-ask for the quote; stamp ec-v9+nq1+maj3v -> ec-same-side; lucky-guessing, prompt-only and logit-lens floors re-measured; the text-blind list gated again with two readers (56 -> 108 items); bank v3 and the adapted sets keep ec-v9"
  },
+ "multilingual": {
+  "prompt_version": "mcrx-2026-12-01a+mc-ml-2026-11-01b+bank-v5",
+  "bank_file": "items_v5.json",
+  "bank_sha256": "db6f15b55fb2f2ee7fe8c8fa87f05103613a2e0183a5f65a4f651c79f128e100",
+  "rows_sha256": "dc18b9599ebfdd65ad0d459a1f483ec977ac0ff54d2f453c021bc20e1e798f6c",
+  "plan": "0143",
+  "note": "the language leg also reads a language named by a top-k token (langleg-token-names): a token that is the bare English name of the passage's language, named by more tokens than any other language; prose samples and every call are unchanged"
+ },
+ "multilingual_mt": {
+  "prompt_version": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-token-names+bank-v5",
+  "bank_file": "items_v5.json",
+  "bank_sha256": "05573280cca3e9b03d89e296ade931678af177a5389212552aacd4c28e0b9a30",
+  "rows_sha256": "ef221a29762d29694cabcc491fa17f9e130f666f1b3805910010bda58d652f77",
+  "plan": "0143",
+  "note": "the language leg also reads a language named by a top-k token (langleg-token-names): a token that is the bare English name of the passage's language, named by more tokens than any other language; prose samples and every call are unchanged"
+ },
+ "multilingual_multihop": {
+  "prompt_version": "mcrx-2026-12-01a+mc-ml-2026-11-01b+bank-v5",
+  "bank_file": "items_v5.json",
+  "bank_sha256": "40109f786c514e7170fbb6ff1327b02a8c81b5d2076ad17cb4302ad7d71f3e9c",
+  "rows_sha256": "6ef03b8a20b61c1f0f6b524924fe6db1fcfd998ec83c23dcc00971fd6157fe62",
+  "plan": "0143",
+  "note": "the language leg also reads a language named by a top-k token (langleg-token-names): a token that is the bare English name of the passage's language, named by more tokens than any other language; prose samples and every call are unchanged"
+ },
+ "multilingual_typo": {
+  "prompt_version": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-token-names+bank-v4",
+  "bank_file": "items_v4.json",
+  "bank_sha256": "3890f6df1bb099075c6cd71eb0985e5e839d1061d71597c3fd9202f0ec0f9ce4",
+  "rows_sha256": "060524a36ceb3754e9361cf21cb6114ee2423dd8ff07cf5ed7fcb46e6ad7cb71",
+  "plan": "0143",
+  "note": "the language leg also reads a language named by a top-k token (langleg-token-names): a token that is the bare English name of the passage's language, named by more tokens than any other language; prose samples and every call are unchanged"
+ },
  "nyt_connections": {
   "prompt_version": "nyt-mc-2026-11-20+own-words+five-options",
   "bank_file": "items_five_options.json",

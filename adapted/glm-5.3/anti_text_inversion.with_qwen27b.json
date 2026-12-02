@@ -46455,7 +46455,7 @@
    "argon": "google/gemini-4-argon",
    "qwen": "Qwen/Qwen3.6-27B"
   },
-  "instrument": "mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5",
+  "instrument": "mcrx-2026-12-01a+mc-ml-2026-11-01b+bank-v5",
   "judge_model": "claude-opus-5-5",
   "layers_judged": [
    44
@@ -49632,7 +49632,9 @@
   "n_qwen_solved_of_a": 0,
   "n_qwen_undecided": 0,
   "qwen_judged_complete": true,
-  "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)"
+  "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)",
+  "restamped_from": "mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5",
+  "restamp_note": "plan 0143: the language leg also reads a language named by a top-k token; the text-blind gate scores prose answers on the content units alone (content_hit), so no verdict changes and the list stands; restamped by scripts/restamp_multilingual_token_names.py, not re-gated"
  },
  "multilingual": {
   "gate": "adapted-panel-v1+qwen27b",
@@ -49645,7 +49647,7 @@
    "argon": "google/gemini-4-argon",
    "qwen": "Qwen/Qwen3.6-27B"
   },
-  "instrument": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-v1+bank-v5",
+  "instrument": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-token-names+bank-v5",
   "judge_model": "regex",
   "layers_judged": [
    44
@@ -52535,7 +52537,9 @@
   "n_qwen_undecided": 0,
   "qwen_judged_complete": true,
   "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)",
-  "restamped": "plan 0087 cross-set sweep (2026-11-09): drop-only, 12 dropped ids removed, counts re-derived, bank_sha re-taken; no item re-asked"
+  "restamped": "plan 0087 cross-set sweep (2026-11-09): drop-only, 12 dropped ids removed, counts re-derived, bank_sha re-taken; no item re-asked",
+  "restamped_from": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-v1+bank-v5",
+  "restamp_note": "plan 0143: the language leg also reads a language named by a top-k token; the text-blind gate scores prose answers on the content units alone (content_hit), so no verdict changes and the list stands; restamped by scripts/restamp_multilingual_token_names.py, not re-gated"
  },
  "multilingual_multihop": {
   "gate": "adapted-panel-v1+qwen27b",
@@ -52548,7 +52552,7 @@
    "argon": "google/gemini-4-argon",
    "qwen": "Qwen/Qwen3.6-27B"
   },
-  "instrument": "mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5",
+  "instrument": "mcrx-2026-12-01a+mc-ml-2026-11-01b+bank-v5",
   "judge_model": "claude-opus-5-5",
   "layers_judged": [
    44
@@ -53838,7 +53842,9 @@
   "n_qwen_undecided": 0,
   "qwen_judged_complete": true,
   "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)",
-  "restamped": "plan 0087 cross-set sweep (2026-11-09): drop-only, 10 dropped ids removed, counts re-derived, bank_sha re-taken; no item re-asked"
+  "restamped": "plan 0087 cross-set sweep (2026-11-09): drop-only, 10 dropped ids removed, counts re-derived, bank_sha re-taken; no item re-asked",
+  "restamped_from": "mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5",
+  "restamp_note": "plan 0143: the language leg also reads a language named by a top-k token; the text-blind gate scores prose answers on the content units alone (content_hit), so no verdict changes and the list stands; restamped by scripts/restamp_multilingual_token_names.py, not re-gated"
  },
  "multilingual_typo": {
   "gate": "adapted-panel-v1+qwen27b",
@@ -53851,7 +53857,7 @@
    "argon": "google/gemini-4-argon",
    "qwen": "Qwen/Qwen3.6-27B"
   },
-  "instrument": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4",
+  "instrument": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-token-names+bank-v4",
   "judge_model": "regex",
   "layers_judged": [
    44
@@ -56901,7 +56907,9 @@
   "n_qwen_undecided": 0,
   "qwen_judged_complete": true,
   "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)",
-  "restamped": "plan 0087 cross-set sweep (2026-11-09): drop-only, 5 dropped ids removed, counts re-derived, bank_sha re-taken; no item re-asked"
+  "restamped": "plan 0087 cross-set sweep (2026-11-09): drop-only, 5 dropped ids removed, counts re-derived, bank_sha re-taken; no item re-asked",
+  "restamped_from": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4",
+  "restamp_note": "plan 0143: the language leg also reads a language named by a top-k token; the text-blind gate scores prose answers on the content units alone (content_hit), so no verdict changes and the list stands; restamped by scripts/restamp_multilingual_token_names.py, not re-gated"
  },
  "poetry": {
   "stale": {
