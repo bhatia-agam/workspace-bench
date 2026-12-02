@@ -101,7 +101,7 @@ score):
 |---|---|
 | nothing, or `--core` | The 20 core evals, the set a method is reported on. |
 | `--full` | Every eval: 33. |
-| `--fast` (the same as `fast=True`) | The fast subset, for quick iteration: 18 core evals (every core eval but the two safety ones), 1,566 of their 4,636 questions read. Each eval that has a strict ATI subset contributes all of it (the questions no text-only reader solved) plus a random draw that brings it up to half of the units it scores; where the ATI subset is already more than half, all of it and nothing else. A scored unit can span several questions (a pair, an injected concept with its controls), so the questions read are not half of each eval's count. Not a random sample, then: a fast score leans toward the ATI questions ([docs/fast_subset.md](docs/fast_subset.md)). Also on `judge` and `report`. |
+| `--fast` (the same as `fast=True`) | The fast subset, for quick iteration: 18 core evals (every core eval but the two safety ones), 1,585 of their 4,636 questions read. Each eval that has a strict ATI subset contributes all of it (the questions no text-only reader solved) plus a random draw that brings it up to half of the units it scores; where the ATI subset is already more than half, all of it and nothing else. A scored unit can span several questions (a pair, an injected concept with its controls), so the questions read are not half of each eval's count. Not a random sample, then: a fast score leans toward the ATI questions ([docs/fast_subset.md](docs/fast_subset.md)). Also on `judge` and `report`. |
 | `group=<category>` | The evals of one category from [the table below](#the-evals), for example `group=safety`. `group=association` also takes `role_bound_association`; `--show` prints what a group resolves to. |
 | `families=a,b` | The evals you name. |
 | `items=id1,id2` | Only these questions (on `judge` and `run`). |
@@ -293,7 +293,7 @@ and pass rule; [docs/evals.md](docs/evals.md) has one example and the judging ru
 | Model-specific | [`introspection`](evals/model_specific/introspection/README.md) | core, fast | A concept injected into the model's activations. | Claude judge | 1,762 |
 | Model-specific | [`knowledge_cutoff`](evals/model_specific/knowledge_cutoff/README.md) | core, fast | The stable wrong answer the model gives about things it does not know. | Claude judge | 147 |
 | Model-specific | [`model_multihop`](evals/model_specific/model_multihop/README.md) | core, fast | A bridge that only this model believes. | Claude judge | 283 |
-| Model-specific | [`model_specific_directed_modulation`](evals/model_specific/model_specific_directed_modulation/README.md) | core, fast | An obscure concept the model was told to think about. | rule (regex) | 98 |
+| Model-specific | [`model_specific_directed_modulation`](evals/model_specific/model_specific_directed_modulation/README.md) | core, fast | The model's own favourite member of a category, which the prompt never names, held in mind while copying a sentence. | Claude judge | 98 |
 | Model-specific | [`wrong_intermediate`](evals/model_specific/wrong_intermediate/README.md) | core, fast | The wrong bridge the model resolves on its way to a wrong answer. | Claude judge | 100 |
 | J-lens comparison | [`jlens_concept_pr`](evals/jlens_comparison/jlens_concept_pr/README.md) | - | Whether the concepts a lens states agree with the J-lens tokens at the same activation. In no macro. | Claude judge | 299 |
 
@@ -353,7 +353,7 @@ Four rows describe an earlier state of the bench and were not measured again:
   first is a read with `wsbench read` of the 16 evals the subset had until
   `user_modeling_hard` and `association_hard` joined it ([The fast path](#the-fast-path));
   judging it was not timed. The second was measured on the selection before that: 2,160
-  questions in 22 evals. The fast subset is now 1,566 questions in 18 evals
+  questions in 22 evals. The fast subset is now 1,585 questions in 18 evals
   ([docs/fast_subset.md](docs/fast_subset.md)) and has not been timed as a whole.
   On the earlier selection, capturing activations took 0.3 GPU-hours, and with the full run
   judged its score took 9 more minutes.
@@ -368,6 +368,7 @@ Four rows describe an earlier state of the bench and were not measured again:
 
 The index of every page is [docs/README.md](docs/README.md). The ones most often needed:
 
+- [docs/quickstart_fast.md](docs/quickstart_fast.md): one lens on the fast subset, from install to the report.
 - [docs/evals.md](docs/evals.md): every eval with an example and its judging rule.
 - [docs/producing_readouts.md](docs/producing_readouts.md): the read plan, positions, producing readouts with a bundled lens.
 - [docs/fast_path.md](docs/fast_path.md): reading a lens fast with stored activations and a served engine, on your GPUs or on Modal.
@@ -380,6 +381,8 @@ The index of every page is [docs/README.md](docs/README.md). The ones most often
 - [docs/results_contract.md](docs/results_contract.md): the fields of `results.json` and the macro row.
 - [docs/porting.md](docs/porting.md), [AGENTS.md](AGENTS.md), [adapted/README.md](adapted/README.md): running the bench on another model.
 - [docs/hallucinationbench.md](docs/hallucinationbench.md): HallucinationBench, the hallucination evals in `src/wsbench/hb` (`wsbench hb`), and its index that `report` shows.
+- [docs/adding_an_eval.md](docs/adding_an_eval.md): every file and shared table a new eval touches, and the tests that say what is missing.
+- [docs/adding_a_readout_method.md](docs/adding_a_readout_method.md): a method of your own in `wsbench produce`.
 - [docs/checks.md](docs/checks.md): the checks and how to add one.
 - [docs/open_work.md](docs/open_work.md): open work.
 - [docs/repository_layout.md](docs/repository_layout.md): what lives where.

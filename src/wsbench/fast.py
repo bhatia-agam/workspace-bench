@@ -16,7 +16,7 @@ from wsbench.results import FamilyResult, decided_outcomes, fold_direction_pairs
 
 SCOPE = "fast"  # JudgeArgs.scope / config.scope of a fast run
 # the subset `--fast` means (plan 0104: a seeded random half of core)
-DEFAULT = "fast-after-user-modeling"
+DEFAULT = "fast-after-conjunctive-association"
 # the active subset of this process: DEFAULT unless `select` changed it; read at call time
 # (tests patch it)
 VERSION = DEFAULT
@@ -77,6 +77,23 @@ VERSIONS = {  # every frozen file, never edited in place
     # under new ids, so that family is re-drawn); the same cut and seed, so the 17 other
     # families' entries are the cut before it byte for byte
     "fast-after-user-modeling": REPO_ROOT / "evals/fast/fast_after_user_modeling.json",
+    # plan 0132 (2026-12-01): model_specific_directed_modulation moved to its five-option bank
+    # and its text-blind list went from 25 to 58 items, all of them held (58 of 98, drawn
+    # again); the same cut and seed, so the 17 other families' entries are the cut before it
+    # byte for byte
+    "fast-after-model-specific-dm": REPO_ROOT / "evals/fast/fast_after_model_specific_dm.json",
+    # plan 0130 (2026-12-01): moral_rationale moved to its same-side bank (the same 195
+    # questions and read plan) and its text-blind list went from 56 to 108 items, all of them
+    # held (108 of 195, drawn again); the same cut and seed, so the 17 other families' entries
+    # are the cut before it byte for byte
+    "fast-after-moral-rationale": REPO_ROOT / "evals/fast/fast_after_moral_rationale.json",
+    # plan 0124 (2026-12-01): conjunctive_association moved to its gated bank (79 of its 100
+    # questions have a new story and id) and its text-blind list went from 26 to 20 items; its
+    # 50 questions are drawn again; the same cut and seed, so the 17 other families' entries
+    # are the cut before it byte for byte
+    "fast-after-conjunctive-association": (
+        REPO_ROOT / "evals/fast/fast_after_conjunctive_association.json"
+    ),
 }
 # plan 0142: the three cuts above were first registered under a number. A stored result, note
 # or readouts sidecar stamped with that name still resolves to the same file (``name``).
@@ -134,6 +151,9 @@ KEY_ERA = {
     "fast-after-relational-multihop": "0101",
     "fast-after-nyt-connections": "0101",
     "fast-after-user-modeling": "0101",
+    "fast-after-model-specific-dm": "0101",
+    "fast-after-moral-rationale": "0101",
+    "fast-after-conjunctive-association": "0101",
 }
 if set(KEY_ERA) != set(VERSIONS) or not set(KEY_ERA.values()) <= set(ERAS):
     raise RuntimeError(f"fast.KEY_ERA must give one of {ERAS} to every version of fast.VERSIONS")

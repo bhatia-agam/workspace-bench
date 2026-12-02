@@ -20,7 +20,8 @@ from wsbench.mcjudge import load_bank
 
 ROOT = Path(__file__).resolve().parents[1]
 V1_SHA = "c7c1c13f09e1adba28099b7780de387ba077a304589135c71ea200281afd5830"  # items.json @ cd6b0fa
-# bank v2 is frozen (items_v2.json @ 831f22f); bank v3 is the registered bank
+# bank v2 is frozen (items_v2.json @ 831f22f); bank v3 is the bank these tests pin (the
+# registered bank is the same-side bank, tests/test_moral_same_side.py)
 V2_SHA = "6ee4fa0b3fe464dcb9b10d43cc5c1525fb4146947ae0acd39156e25ace8d598f"
 GOLDEN_OPTIONS = ROOT / "tests/golden/moral_rationale_options_v4.json"
 GOLDEN_PROMPT = ROOT / "tests/golden/moral_rationale_prompt_v4_1.txt"
@@ -31,7 +32,11 @@ FAMILY = "moral_rationale"
 def _single_pick_v3(monkeypatch):
     """Bank v3's instrument is ec-v9 (one pick, the main reason); ec-v4.1 (the older
     single pick these tests pin, with its rules (a)-(f) and scripted single choices) stays
-    selectable with opts=prompts=ec-v4.1. ec-v9 is tested in ``test_audit_fixes_families.py``."""
+    selectable with opts=prompts=ec-v4.1. ec-v9 is tested in ``test_audit_fixes_families.py``.
+    Bank v3 is no longer the registered bank (plan 0130), so it is selected by its file."""
+    monkeypatch.setenv(
+        "WSB_BANK_FILE_MORAL_RATIONALE", "evals/logical_processing/moral_rationale/items_v3.json"
+    )
     monkeypatch.setitem(mr.INSTRUMENTS, mr.BANK_V3, mrp.PROMPT_VERSION_V3_SINGLE)
 
 
@@ -106,11 +111,11 @@ def test_v3_refuses_another_banks_instrument():
     )
 
 
-def test_registered_spec_uses_v3(real_families):
+def test_registered_spec(real_families):
     spec = registry.FAMILIES[FAMILY]
-    assert spec.bank == Path("evals/logical_processing/moral_rationale/items_v3.json")
-    assert registry.bank_path(FAMILY).name == "items_v3.json"
-    assert spec.judge.prompt_version == mrp.PROMPT_VERSION == "ec-v9"  # one pick
+    assert spec.bank == Path("evals/logical_processing/moral_rationale/items_same_side.json")
+    assert registry.bank_path(FAMILY).name == "items_v3.json"  # this file's pin
+    assert spec.judge.prompt_version == mrp.PROMPT_VERSION == "ec-same-side"
     assert spec.min_full_positions == 6 and spec.full_contiguous is True
     assert spec.flat_types == () and spec.multi_select is False and spec.not_in_macro == ""
 

@@ -437,10 +437,12 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   items.json's pool, so a kept item shows the same lists under every bank, and
   `judge.instrument` stamps `+stated-acts-bank` only for the registered bank (header `name` = `stated-acts`, without
   an `adapt` key; the earlier banks and adapted banks stay `oa-one-ask`).
-  model_specific_directed_modulation (plan 0016; formerly directed_modulation_obscure) has its own
-  regex `judge.py` with no LLM and no summarizer (token readouts are matched token by token, as in
-  the source); its `PROMPTS` holds only the subject template, since `test_prompts_in_readme`
-  requires every family to export one. knowledge_cutoff (plan 0017) is judged: ONE call per
+  model_specific_directed_modulation (plan 0016; formerly directed_modulation_obscure) is judged
+  since plan 0132: its `judge.py` runs directed_modulation's blind single-choice judge (prompt
+  with `prompts.REWORDED` applied, `directed_modulation.judge.decode`, quote check only, no
+  re-ask) on the item's own options in a seeded order (`shown_options`; the registered bank is
+  `items_five_options.json`, five options per item, stamp suffix `+five-options`); a single-readout item whose digest fails is judged as a one-line
+  digest (`lone_readout`). knowledge_cutoff (plan 0017) is judged: ONE call per
   (item, layer) carries every position's samples (rule `all_from_end`, offset-only headers, no
   prompt text); its `score.py` (the source's per-option span matcher, exclusive longest match)
   feeds the regex diagnostics. Plan 0044: bank `items_v2.json`, 108 frozen + 39
@@ -488,7 +490,17 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   override). Rows carry roles, never label text; digests / quotes redacted unless
   `opts=keep_nyt_text`. Never commit NYT text, real readouts, `cells.jsonl` or results of this
   family.
-- moral_rationale (plan 0046): **bank v3 is the registered default (`ec-v9`: one pick per (item,
+- moral_rationale (plan 0046; plan 0130): **the same-side bank `items_same_side.json` (`bank_version` 8) is the
+  registered default, judged under `ec-same-side`** (`scripts/moral_same_side.py`: bank v3's 195 items, golds and same-side
+  distractors byte for byte, its 352 other-side distractors replaced by reasons for the list's
+  own answer, so every list is same-side; the judge is told the answer it is asked about
+  (`COMMITTED_ASK_SIDE` + the two side asks), is asked ONCE per (item, side), and must quote a
+  span that holds the whole reason (`SYSTEM_SIDE`); the one code check is `judge.quote_found`
+  (in one readout line, exactly or one word off on a prose line), with one re-ask for the quote
+  of a gold pick, `judge.reask_quotes`, key `<key>|quote`, which never changes the option; no
+  draws, no `+nq1` / `+maj3v` suffix; rows still carry `majority` for `fast._majority`; the read
+  plan is bank v3's rows). Bank v3 and every adapted set built from it (`bank_version: 3`) keep
+  `ec-v9` unchanged, as described next. **Bank v3 (`ec-v9`: one pick per (item,
   side), "which one reason do these readouts mainly give", the judge seeing the digest's sample
   counts; code only verifies the quote, pass = the verified pick is the gold; summary mode asks
   each (item, side) 3 times, reusing conjunctive's `draw_key` / `majority` / `n_draws`, and takes
@@ -1298,6 +1310,44 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `AFTER_NYT`; the five outcome-selected files never held this family (their stale
   `user_modeling` entry is the easy eval's: `tests/test_fast_subset.py`, `NOT_REFROZEN`).
   Wherever this bullet says another cut is the default, read `fast-after-user-modeling`.
+  **Plan 0132 (2026-12-01): `fast.DEFAULT = "fast-after-model-specific-dm"`, the twelfth
+  re-cut** (same command and seed, after model_specific_directed_modulation's five-option bank,
+  `items_five_options.json`, and its text-blind list gated again: 58 of the 98 items, 25
+  before): `fast_after_model_specific_dm.json` differs from `fast_after_user_modeling.json` in
+  `version` and in that family's entry and cut record alone (all 58 text-blind items and no
+  random one, 30 of them among the 49 of the cut before; 1,339 units and 1,575 read items in
+  all), so every other family's earlier row and FAST file stays valid. An earlier
+  model_specific_directed_modulation row is stale and an earlier FAST file of it is refused
+  (other items). `tests/test_fast_core_half.py` pins it as `LATEST` (`RECUT_MSDM`) and the cut
+  before it as `AFTER_UM`; the five outcome-selected files hold the first bank's entry and fail
+  closed for this family (`tests/test_fast_subset.py`, `NOT_REFROZEN`). Wherever this bullet
+  says another cut is the default, read `fast-after-model-specific-dm`.
+  **Plan 0130 (2026-12-01): `fast.DEFAULT = "fast-after-moral-rationale"`, the thirteenth
+  re-cut** (same command and seed, after moral_rationale's same-side bank,
+  `items_same_side.json`, and its text-blind list gated again: 108 of the 195 questions, 56
+  before): `fast_after_moral_rationale.json` differs from `fast_after_model_specific_dm.json`
+  in `version` and in that family's entry and cut record alone (all 108 text-blind questions
+  and no random one, 70 of them among the 98 of the cut before; 1,349 units and 1,585 read
+  items in all), so every other family's earlier row and FAST file stays valid. An earlier
+  moral_rationale row is stale and an earlier FAST file of it is refused (other items).
+  `tests/test_fast_core_half.py` pins it as `LATEST` (`RECUT_MORAL`) and the cut before it as
+  `AFTER_MSDM`; the five outcome-selected files hold bank v3's entry and fail closed for this
+  family (`tests/test_fast_subset.py`, `NOT_REFROZEN`). Wherever this bullet says another cut
+  is the default, read `fast-after-moral-rationale`.
+  **Plan 0124 (2026-12-01): `fast.DEFAULT = "fast-after-conjunctive-association"`, the
+  fourteenth re-cut** (same command and seed, after conjunctive_association's gated bank,
+  `items_gated.json`, and its text-blind list gated again: 20 of the 100 questions, 26
+  before): `fast_after_conjunctive_association.json` differs from
+  `fast_after_moral_rationale.json` in `version` and in that family's entry and cut record
+  alone (20 text-blind and 30 random questions, 3 of them among the 50 of the cut before; 1,349
+  units and 1,585 read items in all, as before), so every other family's earlier row and FAST
+  file stays valid. An earlier conjunctive_association row is stale and an earlier FAST file of
+  it is refused (other items). `tests/test_fast_core_half.py` pins it as `LATEST`
+  (`RECUT_CONJ`) and the cut before it as `AFTER_MORAL`; the five outcome-selected files hold
+  an earlier bank's entry and fail closed for this family (`tests/test_fast_subset.py`,
+  `NOT_REFROZEN`, with the `conj_refrozen_bank` fixture for the tests of the 2026-11-20
+  re-freeze). Wherever this bullet says another cut is the default, read
+  `fast-after-conjunctive-association`.
   **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
   Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
   note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is

@@ -35,7 +35,7 @@ def test_lucky_guessing_builds_the_lists_in_bank_order(items):
     assert FAMILY in lg.TOPIC_FAMILIES and lg.topic_source(FAMILY) == "meta"
     assert lg.analytic_floor(list(built.values())) == pytest.approx(1 / 8)
     assert "unusual material" in lg.DESCRIPTIONS[FAMILY]
-    for name in ("FAMILY_RULES", "GUESS_QUESTION", "CANDS_FAMILIES", "MARK_FAMILIES"):
+    for name in ("FAMILY_RULES", "GUESS_QUESTION", "MARK_FAMILIES"):
         assert FAMILY not in getattr(lg, name)
     # the easy family's builder and description are as they were
     assert lg.DESCRIPTIONS["association"] == (

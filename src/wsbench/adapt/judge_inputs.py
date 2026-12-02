@@ -452,22 +452,22 @@ def _p_br_readout(it, _h, _reg):
 
 
 def _p_moral_version(it, _h, _reg):
-    if it.get("bank_version") != 3:
+    if it.get("bank_version") not in (3, 8):
         return (
-            f"hazard: bank_version {it.get('bank_version')!r} != 3: absent = v1 (ec-v3.1, pool "
-            "distractors, judge.py:100-106); >= 4 plans from the frozen 27B v3 rows "
-            "(readplan.py:872-877)"
+            f"hazard: bank_version {it.get('bank_version')!r} is not 3 (ec-v9) or 8 "
+            "(ec-same-side): absent = v1 (ec-v3.1, pool distractors, judge.py:100-106); 4-7 plan "
+            "from the frozen 27B v3 rows (readplan.py:872-877)"
         )
     return None
 
 
 def _p_conj_version(it, _h, _reg):
-    # 4 = the bank an adaptation ports (store.ADAPT_SOURCE_BANKS: bank v4's lists); 6 = the
-    # registered bank (v4 + shared-axis distractors, 2026-11-20). One bank holds one of them
-    if it.get("bank_version") not in (4, 6):
+    # 4 = the bank an adaptation ports (store.ADAPT_SOURCE_BANKS: bank v4's lists); 7 = the
+    # registered bank (176 options in every list). One bank holds one of them
+    if it.get("bank_version") not in (4, 7):
         return (
             f"hazard: bank_version {it.get('bank_version')!r} is neither 4 (the bank adapted "
-            "sets port) nor 6 (the registered bank); absent counts as v1, a mixed bank exits "
+            "sets port) nor 7 (the registered bank); absent counts as v1, a mixed bank exits "
             "(judge.bank_stamp)"
         )
     return None
@@ -541,24 +541,13 @@ def _p_kc_options(it, _h, _reg):
     return "hazard: " + "; ".join(probs) if probs else None
 
 
-# Registered-bank options whose empty ``option_units`` list is deliberate, as (item id, option):
-# in s3b1_sapporo_miso_ramen_topping, "butter and corn" carries every butter form, so the bare
-# "butter" distractor has none of its own. A registered item copied verbatim into an adapted
-# bank keeps it, so the msdm probe never flags it.
-KNOWN_EMPTY_OPTION_UNITS: frozenset[tuple[str, str]] = frozenset(
-    {("s3b1_sapporo_miso_ramen_topping", "butter")}
-)
-
-
 def _p_msdm_options(it, _h, _reg):
     opts = it.get("options") or []
-    units = it.get("option_units") or {}
-    iid = item_id(it)
     probs = []
     if it.get("gold") not in opts:
-        probs.append("gold not in options (exit, judge.py:78-80)")
-    if miss := [o for o in opts if not units.get(o) and (iid, o) not in KNOWN_EMPTY_OPTION_UNITS]:
-        probs.append(f"options {miss} have no option_units forms (silent never-hit)")
+        probs.append("gold not in options (exit, judge.py:70)")
+    if len(set(opts)) != len(opts):
+        probs.append("an option is listed twice (the judge shows the list as is)")
     if "name" in it:
         probs.append("item carries `name`: readplan keys it on label_of(name), the judge on id")
     return "hazard: " + "; ".join(probs) if probs else None
@@ -2037,23 +2026,21 @@ _add(
         "id",
         (
             _ID,
-            _req("topic", COPY, "model_specific_directed_modulation/judge.py:181"),
+            _req("topic", COPY, "model_specific_directed_modulation/judge.py:110"),
             _req("carrier", COPY, "readplan.py:839-842"),
             _req("user", COPY, "readplan.py:841", "must equal render_user(topic, carrier)"),
-            _req(
-                "gold", SUBJECT, "model_specific_directed_modulation/judge.py:78-80", "own default"
-            ),
+            _req("gold", SUBJECT, "model_specific_directed_modulation/judge.py:70", "own default"),
             _req(
                 "options",
                 SUBJECT,
-                "model_specific_directed_modulation/judge.py:54,79",
+                "model_specific_directed_modulation/judge.py:68-70",
+                "shown to the judge in a seeded order",
                 probe=_p_msdm_options,
             ),
-            _req("option_units", SUBJECT, "model_specific_directed_modulation/judge.py:54"),
             _q(
                 "MIN_CARRIER_TOKENS=7 (Qwen tokens)",
                 SUBJECT,
-                "model_specific_directed_modulation/judge.py:28",
+                "model_specific_directed_modulation/judge.py:34",
             ),
             _GRID,
         ),

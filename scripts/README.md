@@ -54,6 +54,7 @@ that starts a remote job says "on Modal".
 | `conjunctive/make_v4_bank.py` | Builds `items_v4.json`: wider option lists with authored same-topic confusers. |
 | `conjunctive/make_v5_bank.py` | Builds `items_v5.json`: adds equally typical confusers where guessers' picks concentrate. |
 | `conjunctive/make_v6_bank.py` | Builds `items_v6.json`: adds distractors that share the third axis. |
+| `conjunctive/make_gated_bank.py` | Builds `items_gated.json`: 176 options in every list, and only stories the subject model reads. |
 | `build_user_modeling_hard_bank.py` | Builds the `user_modeling_hard` bank from the authoring run's candidate files. |
 | `umh_wave_candidate.py` | Writes the harder wave's candidate file that the `user_modeling_hard` builder reads. |
 | `user_modeling_gate_modal.py` | Runs the user-modelling model gate (label gate and open probe) on the reference model, on Modal. |
@@ -78,6 +79,7 @@ that starts a remote job says "on Modal".
 | `moral_v5.py` | Builds `items_v5.json` of `moral_rationale`: lists a reader without readouts picks from at chance. |
 | `moral_v7.py` | Builds `items_v7.json` of `moral_rationale`: distractors taken from other models' answers. |
 | `moral_llm_harvest_modal.py` | Asks two hosted models the `moral_rationale` dilemmas for `moral_v7.py`, on Modal. |
+| `moral_same_side.py` | Builds `items_same_side.json` of `moral_rationale`, the registered bank: every option argues for the list's own answer. |
 | `moral_rejudge_cases.py` | Re-judges the audited `moral_rationale` cases under a later judge prompt. |
 | `build_nyt_connections_bank.py` | Builds the ids-only `nyt_connections` bank from the pilot bank, which stays outside the repository. |
 | `build_nyt_connections_five_options.py` | Builds `items_five_options.json` of `nyt_connections` from the first bank: five options per slot, all about the puzzle's own words; asks a Claude model for red-herring labels. |
@@ -92,6 +94,7 @@ that starts a remote job says "on Modal".
 | `build_model_multihop_bank.py` | Builds the `model_multihop` bank from the source project's frozen set. |
 | `model_multihop_replay.py` | Validation of `model_multihop`: replays the source's frozen summaries and judge answers. |
 | `dmo_control_plan.py` | Writes the control-arm plan rows of `model_specific_directed_modulation`. |
+| `build_msdm_five_options.py` | Builds `items_five_options.json` of `model_specific_directed_modulation`: the first bank with every item brought to five options. |
 | `wrong_intermediate_mc_options.py` | Builds `items_v2.json` of `wrong_intermediate`: frozen options and name forms. |
 | `qwen_sample_modal.py` | The one shared sampler of the reference model for item gates, on Modal. |
 

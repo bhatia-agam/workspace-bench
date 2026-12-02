@@ -23523,6 +23523,11 @@
   "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)"
  },
  "conjunctive_association": {
+  "stale": {
+   "gated_under": "comp-v6",
+   "label_now": "comp-one-call",
+   "why": "the judge is asked once on the whole digest with a shorter prompt, and the bank has new stories and 176 options in every list, plan 0124; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
@@ -31435,6 +31440,11 @@
   "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)"
  },
  "model_specific_directed_modulation": {
+  "stale": {
+   "gated_under": "dmcd-regex-2026-10-23",
+   "label_now": "msdm-mc-2026-11-30+five-options",
+   "why": "the regex scorer was replaced by directed_modulation's blind multiple-choice judge, plan 0132; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
@@ -34056,6 +34066,11 @@
   "subject_read": "z-ai/glm-5.3 via OpenRouter, reasoning effort low, T=1.0, top_p=1.0, max_tokens 16000 (not main's vLLM thinking-off subject path; _source.gate_deviations, plan 0088)"
  },
  "moral_rationale": {
+  "stale": {
+   "gated_under": "ec-v9",
+   "label_now": "ec-same-side",
+   "why": "the judge is now told which answer it is asked about, is asked once and must quote the whole reason, and every option list holds same-side reasons only (plan 0130); this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",

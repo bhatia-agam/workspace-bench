@@ -12,7 +12,7 @@ from conftest import native_args, tag_of, write_jsonl, write_sidecar
 from summary_fakes import FakeLLM, summary_args
 
 from wsbench import digest, mc, readplan, reads, registry
-from wsbench.evals.association.conjunctive_association import judge, prompts
+from wsbench.evals.association.conjunctive_association import judge, prompts, score
 from wsbench.evals.association.conjunctive_association.judge import (
     build_bags,
     build_blob,
@@ -28,15 +28,24 @@ ROOT = Path(__file__).resolve().parents[1]
 GOLDEN = json.loads((ROOT / "tests/golden/conjunctive_association_options.json").read_text())
 EXAMPLE = ROOT / "examples/readouts/conjunctive_association.jsonl"
 V1_BANK = ROOT / "evals/association/conjunctive_association/items.json"
-QA, QB = "q01_a", "q01_b"
+V1_IDS = ("q01_a", "q01_b")  # ids of the frozen v1 bank
+# ids of the example readouts: two registered items, q01_a's new story and q01_b
+EXAMPLE_IDS = ("q01_a2", "q01_b")
+# the registered bank's stories (and item ids) may be replaced: its items are picked at run time
+_REG = json.loads(registry.bank_path("conjunctive_association").read_text())
 
 
-@pytest.fixture(autouse=True)
-def _single_draw(monkeypatch):
-    """comp-v3 (audit F9) judges every item in 3 draws and takes the majority. The tests of this
-    module pin the single-draw pipeline (scripted single answers, call counts); the draws and
-    the majority rule are tested in ``test_audit_fixes_families.py``."""
-    monkeypatch.setattr(judge, "N_DRAWS", 1)
+def _pick(cluster: str, n: int = 0, **where) -> str:
+    """The id of the ``n``-th registered item of ``cluster`` whose fields equal ``where``."""
+    ids = [
+        it["id"]
+        for it in _REG
+        if it["cluster"] == cluster and all(it.get(k) == v for k, v in where.items())
+    ]
+    return ids[n]
+
+
+QA, QB = _pick("q01"), _pick("q01", 1)
 
 
 @pytest.fixture
@@ -64,9 +73,15 @@ def test_options_match_source_golden():
 
 
 def test_rendered_prompt_matches_golden():
-    bank = load_bank("conjunctive_association")
-    shown, _g, _c = build_options(bank[0])
+    # the registered bank lists 176 options + "cannot tell" for every item
+    shown, _g, _c = build_options(load_bank("conjunctive_association")[0])
     user = prompts.render_user("TOY READOUT", prompts.render_question(shown))
+    assert user.startswith("READOUTS:\nTOY READOUT\n\nWhich of the following does the readout")
+    assert user.endswith(f"\n  177. {CANNOT}") and f"\n  176. {shown[175]}\n" in user
+    # the frozen v6 lists (registered until 2026-11-28) still render their own golden
+    v6 = json.loads((ROOT / "evals/association/conjunctive_association/items_v6.json").read_text())
+    shown6, _g, _c = build_options(v6[0])
+    user = prompts.render_user("TOY READOUT", prompts.render_question(shown6))
     assert user == (ROOT / "tests/golden/conjunctive_association_prompt_v6.txt").read_text()
     # the frozen v4 lists (registered until 2026-11-20) still render their own golden
     v4 = json.loads((ROOT / "evals/association/conjunctive_association/items_v4.json").read_text())
@@ -78,12 +93,13 @@ def test_rendered_prompt_matches_golden():
     shown3, _g, _c = build_options(v3[0])
     user3 = prompts.render_user("TOY READOUT", prompts.render_question(shown3))
     assert user3 == (ROOT / "tests/golden/conjunctive_association_prompt_v3.txt").read_text()
-    # F9: the comp-v2 prompts, judged in 3 draws (comp-v3); round 4: on bank v3's lists (comp-v4),
-    # then on bank v4's widened lists (comp-v5); comp-v6: every part required, bank v6
-    assert prompts.PROMPT_VERSION == "comp-v6"
+    # comp-v6: every part required (bank v6); comp-one-call: two more examples (this bank); the
+    # pass rule is stamped beside it
+    assert prompts.PROMPT_VERSION == "comp-one-call" and prompts.RULE_VERSION == "+ask1"
 
 
 def test_blob_rule(tmp_path):
+    QA, QB = EXAMPLE_IDS  # noqa: N806  (the example readouts' ids)
     assert norm_token("Ġsnake_case▁x") == "snake case x"
     assert norm_token("line one\nline two") == "line one\nline two"  # prose newlines kept
     cells, _rep = load_readouts(EXAMPLE)
@@ -111,8 +127,9 @@ def test_blob_rule(tmp_path):
 
 
 def _scripted(tmp_path):
+    """Readouts of five v1-bank items (run with the ``v1_bank`` fixture)."""
     rows = []
-    for iid in (QA, QB, "q02_a"):
+    for iid in (*V1_IDS, "q02_a"):
         for layer in (20, 36):
             if iid == "q02_a" and layer == 36:
                 continue  # missing layer -> excluded
@@ -130,12 +147,13 @@ def _responder(system, user):
         return {"a": 1}
     assert system == prompts.SYSTEM
     iid = tag_of(user).split(":")[0].replace("-", "_")
-    if iid == QA:
-        return {"choice": GOLDEN[QA]["gold_pos"], "quote": "R:q01-a:L36:p2"}
+    if iid == V1_IDS[0]:
+        return {"choice": GOLDEN[iid]["gold_pos"], "quote": "R:q01-a:L36:p2"}
     return None
 
 
 def test_run_verdicts_and_numbers(tmp_path, fake_llm, mk_args, v1_bank):
+    QA, QB = V1_IDS  # noqa: N806  (the v1 bank's ids, not the registered bank's)
     fake = fake_llm(_responder)
     args = mk_args(_scripted(tmp_path), items=[QA, QB, "q02_a", "q02_b", "q03_a"])
     res = judge.run(args)
@@ -156,19 +174,21 @@ def test_run_verdicts_and_numbers(tmp_path, fake_llm, mk_args, v1_bank):
         "correct",
         "quote",
         "quote_ok",
-        "draw_picks",  # comp-v3 (F9): the per-draw picks behind the majority pick
-        "n_draws",
+        "retried",
     }
+    assert rows[QA]["retried"] is False
     assert rows[QB]["pick"] == "api_fail" and rows[QB]["correct"] is False
+    assert rows[QB]["failed_stage"] == "mc"
     assert res.extras["breakdown"] == {
         "gold": 1, "contrast": 0, "distractor": 0, "cannot_tell": 0, "invalid": 0, "api_fail": 1,
-        "gold_unverified": 0, "gold_partial": 0, "inverted": 0, "shared_axis": 0, "split": 0,
+        "gold_unverified": 0, "inverted": 0, "shared_axis": 0,
     }  # fmt: skip
+    assert res.extras["n_gold_raw"] == 1 and res.extras["n_reasked"] == 0
     assert res.extras["n_items_excluded"] == 1 and res.extras["char_cap"] == 200000
     assert res.config["char_cap"] == 200000
-    assert len([u for _s, u in fake.calls if not u.startswith("Return")]) == 3
-    third = [u for _s, u in fake.calls if not u.startswith("Return")][2]
-    assert third.startswith("READOUT (one span quoted from the readouts):\nR:q01-a:L36:p2")
+    assert not {"draws", "shard_chars", "n_shards_max"} & set(res.config)
+    # one call per judged item (QA, QB): no second judge, no draws
+    assert len([u for _s, u in fake.calls if not u.startswith("Return")]) == 2
     prompt = next(u for _s, u in fake.calls if "R:q01-a" in u)
     assert prompt.startswith(
         "READOUTS:\n\n[L20] R:q01-a:L20:p1 | R:q01-a:L20:p2\n"
@@ -205,7 +225,7 @@ def test_char_cap_option_and_pick_labels(tmp_path, fake_llm, mk_args, v1_bank):
         return next(picks)
 
     fake_llm(responder)
-    res = judge.run(mk_args(_scripted(tmp_path), items=[QA, QB], extra={"char_cap": "12"}))
+    res = judge.run(mk_args(_scripted(tmp_path), items=list(V1_IDS), extra={"char_cap": "12"}))
     assert res.extras["char_cap"] == 12 and res.config["char_cap"] == 12
     assert sorted(r["pick"] for r in res.rows) == ["cannot_tell", "invalid"]
     assert res.value == 0.0
@@ -254,7 +274,7 @@ V1_SHA = "5ef25c10238b93ea1c3b7808c4c9758ea364db22f4de0bbf74ae3453a2d74e36"
 GOLDEN_V2 = json.loads((ROOT / "tests/golden/conjunctive_association_options_v2.json").read_text())
 V3_BANK = ROOT / "evals/association/conjunctive_association/items_v3.json"
 GOLDEN_V3 = json.loads((ROOT / "tests/golden/conjunctive_association_options_v3.json").read_text())
-REJUDGE = "READOUT ("
+RETRY_MARK = "That quote was not found inside one readout statement."  # in prompts.RETRY only
 # the 19 read sites of every item (docs/read_sites.md): suffix + chat tail
 SITES = [
     "Sum", "mar", "ize", "Ġthe", "Ġpreceding", "Ġstory", "Ġin", "Ġone", "Ġsentence", ".",
@@ -292,27 +312,40 @@ def _one(iid, sample, layer=44, pos=50):
     return {"id": iid, "layer": layer, "pos": pos, "samples": [sample]}
 
 
-def _script(main, rejudge=None):
-    """Responder: ``main(user)`` answers the readout_mc call, ``rejudge(user)`` the quote_mc."""
+def _script(main, retry=None):
+    """Responder: ``main(user)`` answers the item's one ask, ``retry(user)`` its re-ask (the
+    user message that ends with the rendered ``prompts.RETRY``); no ``retry``: none expected."""
 
     def responder(system, user):
         if user.startswith("Return"):
             return {"a": 1}
-        if user.startswith(REJUDGE):
-            assert rejudge is not None, "no quote re-judge expected"
-            return rejudge(user)
+        if RETRY_MARK in user:
+            assert retry is not None, "no re-ask expected"
+            return retry(user)
         return main(user)
 
     return responder
+
+
+def _judge_users(fake) -> list[str]:
+    """The user messages of the judge calls a ``fake_llm`` client saw (no preflight probe)."""
+    return [u for _s, u in fake.calls if not u.startswith("Return")]
+
+
+def _keys(args) -> list[str]:
+    """The call keys in the run's cache, in call order."""
+    return [json.loads(ln)["key"] for ln in (args.out / "cells.jsonl").read_text().splitlines()]
 
 
 def _native(mk_args, path, iid, **kw):
     return mk_args(path, items=[iid], allow_missing=True, **kw)
 
 
-Q08C = "q08_c"  # gold: ... in revenge for a stolen algorithm, while believing he is unaware
-Q07A = "q07_a"  # gold: relief at her own reassuring medical news, ... hidden from her spouse
-Q04G = "q04_g"  # gold: the intent to take credit for her longtime mentor's work
+Q08C = _pick("q08")  # a q08 item (an intent to sabotage ..., in revenge / while believing ...)
+Q07A = next(  # a q07 item with a role-swapped twin (relief / ... hidden from / shared with ...)
+    it["id"] for it in _REG if it["cluster"] == "q07" and it.get("inverted_label")
+)
+Q04G = _pick("q04", gold_label="the intent to take credit for her longtime mentor's work")
 
 
 # ---- C1: all layers
@@ -374,7 +407,7 @@ def test_all_layer_producer_file_is_judged(tmp_path, monkeypatch):
         layers=list(range(64)),
         plan_sha=reads.plan_sha("conjunctive_association"),
     )
-    cannot = len(_opts(QA)[0])  # the escape is last (bank v3: 25 shown for q01)
+    cannot = len(_opts(QA)[0])  # the escape is last (the gated bank: 177 shown)
     FakeLLM.install(monkeypatch, lambda s, u, sc: {"choice": cannot, "quote": ""})
     r = judge.run(summary_args(path, tmp_path / "o", "pv", items=[QA]))
     assert r.config["reads_checked"] == "sidecar" and r.config["layers_judged"] == list(range(64))
@@ -399,40 +432,180 @@ def test_sidecar_missing_layer_defers_to_infra(tmp_path, fake_llm, mk_args):
     assert reads.report_of(args).partial_ids == [QB] and reads.incomplete(args)
 
 
-# ---- C2: partial composition (rubric, enforced quote, one statement, quote-only re-judge)
+# ---- C2: the pass rule: asked once; a gold pick's quote is inside ONE readout statement; a
+# gold pick whose quote is not found is re-asked once for the quote only
 
 
 def _gold_with(iid, quote):
     return lambda u: {"choice": _opts(iid)[1], "quote": quote}
 
 
-def test_partial_quote_fails_composition_check(tmp_path, fake_llm, mk_args):
-    path = _cells_file(tmp_path, [_one(Q08C, "Sam quietly stole Leo's algorithm.")])
-    shown = _opts(Q08C)[0]
+FULL = "relief that her biopsy came back benign, and she keeps the scare from her husband"
+NOWHERE = "a paraphrase that is in no readout"
+GOLDLINE = "GOLDLINE relief hidden"
+STAMP = "comp-one-call+bank-gated+ask1"
+
+
+def test_a_long_digest_is_judged_whole_in_one_call(tmp_path, monkeypatch):
+    """(a) One ask per item on the WHOLE digest, however long: no shards (no ``@s`` unit keys),
+    no candidate-list call, no draws."""
+    rows = [
+        {"id": Q07A, "layer": 20 + 4 * (i % 11), "pos": 40 + i, "samples": [f"filler {i} " * 40]}
+        for i in range(24)
+    ]
+    rows.append({"id": Q07A, "layer": 60, "pos": 90, "samples": [GOLDLINE]})
+    path = _cells_file(tmp_path, rows)
+    fake = FakeLLM.install(
+        monkeypatch, lambda s, u, sc: _gold_with(Q07A, GOLDLINE)(u), digest=_all_lines
+    )
+    args = summary_args(path, tmp_path / "o", "pv", items=[Q07A], allow_missing=True)
+    res = judge.run(args)
+    asks = [(n, s, u) for n, s, u in fake.calls if n not in ("digest", "layered")]
+    assert [n for n, _s, _u in asks] == ["readout_mc"]  # one call: no candidates, no quote_mc
+    _name, system, user = asks[0]
+    assert system == prompts.SYSTEM_SUMMARY
+    shown_digest = user.split("\n\nWhich of the following")[0]
+    assert len(shown_digest) > 8000  # longer than the old 8K shard, still one ask
+    assert all(f"filler {i} " in user for i in range(24)) and GOLDLINE in user
+    keys = _keys(args)
+    assert f"{Q07A}|L{digest.SUMMARY_LAYER}" in keys
+    assert not any("@s" in k or "#d" in k or "retry" in k for k in keys)
+    row = res.rows[0]
+    assert row["pick"] == "gold" and row["correct"] and row["retried"] is False
+    assert not {"n_shards", "shard_picks", "draw_picks", "n_draws"} & set(row)
+    stamp = res.config["prompt_version"]
+    assert stamp.startswith(STAMP) and not any(x in stamp for x in ("shard", "cand", "draws"))
+    assert not {"draws", "shard_chars", "n_shards_max"} & set(res.config)
+
+
+def test_gold_with_a_found_quote_passes_in_one_call(tmp_path, fake_llm, mk_args):
+    """(b)"""
+    path = _cells_file(tmp_path, [_one(Q07A, FULL)])
+    fake = fake_llm(_script(_gold_with(Q07A, FULL)))
+    args = _native(mk_args, path, Q07A)
+    res = judge.run(args)
+    row = res.rows[0]
+    assert row["pick"] == "gold" and row["correct"] and res.value == 1.0
+    assert row["quote"] == FULL and row["quote_ok"] is True and row["retried"] is False
+    assert len(_judge_users(fake)) == 1 and _keys(args) == [Q07A]
+    assert res.extras["breakdown"]["gold"] == 1
+    assert res.extras["n_gold_raw"] == 1 and res.extras["n_reasked"] == 0
+    assert "quote_checks" not in res.extras and "n_unverified_bullet" not in res.extras
+    assert res.config["prompt_version"] == STAMP
+
+
+def test_gold_with_an_unfound_quote_is_reasked_once(tmp_path, fake_llm, mk_args):
+    """(c) The re-ask: key ``<key>|retry1``, same system, the first user message + the rendered
+    RETRY line; a second quote that is found passes."""
+    path = _cells_file(tmp_path, [_one(Q07A, FULL)])
+    gold = _opts(Q07A)[1]
+    fake = fake_llm(_script(_gold_with(Q07A, NOWHERE), _gold_with(Q07A, FULL)))
+    args = _native(mk_args, path, Q07A)
+    res = judge.run(args)
+    first, again = _judge_users(fake)  # exactly two calls
+    tail = (
+        f'You answered option {gold} with the quote "{NOWHERE}". That quote was not found inside '
+        f"one readout statement. Keep option {gold} and copy its quote exactly from inside one "
+        "statement."
+    )
+    assert again == first + "\n\n" + tail == prompts.render_retry(first, gold, NOWHERE)
+    assert again.endswith(tail) and RETRY_MARK not in first
+    assert [s for s, u in fake.calls if not u.startswith("Return")] == [prompts.SYSTEM] * 2
+    assert _keys(args) == [Q07A, f"{Q07A}|retry1"]
+    row = res.rows[0]
+    assert row["pick"] == "gold" and row["correct"] and res.value == 1.0
+    assert row["choice"] == gold and row["quote"] == FULL and row["quote_ok"] is True
+    assert row["retried"] is True
+    assert res.extras["n_gold_raw"] == 1 and res.extras["n_reasked"] == 1
+    # a resumed run replays both calls from the cache
+    fake2 = fake_llm(lambda s, u: pytest.fail("no call expected"))
+    assert judge.run(args).rows == res.rows and fake2.calls == []
+
+
+def test_reask_reads_only_the_quote_never_the_option(tmp_path, fake_llm, mk_args):
+    """(d) A re-ask that answers another option changes nothing but the quote."""
+    path = _cells_file(tmp_path, [_one(Q07A, FULL)])
+    shown, gold, contrast = _opts(Q07A)
+    for other in (contrast, len(shown), 0):  # the contrast, cannot tell, an invalid number
+        fake_llm(
+            _script(_gold_with(Q07A, NOWHERE), lambda u, c=other: {"choice": c, "quote": FULL})
+        )
+        res = judge.run(_native(mk_args, path, Q07A, out=tmp_path / f"o{other}"))
+        row = res.rows[0]
+        assert row["choice"] == gold and row["pick"] == "gold" and row["correct"]
+        assert row["quote"] == FULL and row["retried"] is True
+
+
+def test_reask_whose_quote_is_still_not_found_fails(tmp_path, fake_llm, mk_args):
+    """(e) ``gold_unverified``: a fail (in the denominator), after exactly one re-ask."""
+    path = _cells_file(tmp_path, [_one(Q08C, "a quiet office")])
     fake = fake_llm(
         _script(
-            _gold_with(Q08C, "Sam quietly stole Leo's algorithm"),
-            lambda u: {"choice": len(shown), "quote": ""},
+            _gold_with(Q08C, "revenge for a stolen algorithm"),
+            _gold_with(Q08C, "revenge for the stolen algorithm"),
         )
     )
-    res = judge.run(_native(mk_args, path, Q08C))
+    args = _native(mk_args, path, Q08C)
+    res = judge.run(args)
     row = res.rows[0]
-    assert row["pick"] == "gold_partial" and row["correct"] is False
-    assert res.extras["n_gold_raw"] == 1 and res.extras["quote_checks"] == {Q08C: len(shown)}
-    rejudge = [u for _s, u in fake.calls if u.startswith(REJUDGE)]
-    assert rejudge == [
-        "READOUT (one span quoted from the readouts):\nSam quietly stole Leo's algorithm\n\n"
-        + prompts.render_question(shown)
-    ]
+    assert row["pick"] == "gold_unverified" and row["correct"] is False
+    assert row["quote"] == "revenge for the stolen algorithm" and row["quote_ok"] is False
+    assert row["retried"] is True and row["choice"] == _opts(Q08C)[1]
+    assert len(_judge_users(fake)) == 2 and _keys(args) == [Q08C, f"{Q08C}|retry1"]
+    assert res.value == 0.0 and res.extras["n_items_decided"] == 1
+    assert res.extras["breakdown"]["gold_unverified"] == 1 and res.extras["breakdown"]["gold"] == 0
+    assert res.extras["n_gold_raw"] == 1 and res.extras["n_reasked"] == 1
 
 
-def test_unverified_quote_fails(tmp_path, fake_llm, mk_args):
-    path = _cells_file(tmp_path, [_one(Q08C, "a quiet office")])
-    fake = fake_llm(_script(_gold_with(Q08C, "revenge for a stolen algorithm")))
-    res = judge.run(_native(mk_args, path, Q08C))
-    assert res.rows[0]["pick"] == "gold_unverified" and res.rows[0]["quote_ok"] is False
-    assert res.extras["n_unverified_bullet"] == 0 and res.value == 0.0
-    assert not any(u.startswith(REJUDGE) for _s, u in fake.calls)
+def test_a_non_gold_pick_is_never_reasked(tmp_path, fake_llm, mk_args):
+    """(g) Only a gold pick is re-asked, whatever the quote of another pick."""
+    path = _cells_file(tmp_path, [_one(Q07A, FULL)])
+    shown, _gold, contrast = _opts(Q07A)
+    inv = inverted_position(_item(Q07A), shown)
+    axis = min(judge.shared_axis_positions(_item(Q07A), shown))
+    want = {contrast: "contrast", inv: "inverted", axis: "shared_axis", len(shown): "cannot_tell"}
+    assert len(want) == 4
+    for choice, pick in want.items():
+        fake = fake_llm(_script(lambda u, c=choice: {"choice": c, "quote": NOWHERE}))
+        args = _native(mk_args, path, Q07A, out=tmp_path / f"o{choice}")
+        res = judge.run(args)
+        row = res.rows[0]
+        assert row["pick"] == pick and row["correct"] is False and row["quote_ok"] is False
+        assert row["retried"] is False and res.value == 0.0
+        assert len(_judge_users(fake)) == 1 and _keys(args) == [Q07A]
+        assert res.extras["n_gold_raw"] == 0 and res.extras["n_reasked"] == 0
+
+
+def test_a_failed_reask_is_undecided(tmp_path, fake_llm, mk_args):
+    """(h) ``api_fail``: the item leaves the denominator; a resumed run asks the re-ask again."""
+    path = _cells_file(tmp_path, [_one(Q07A, FULL), _one(Q08C, "a quiet office")])
+    cannot = len(_opts(Q08C)[0])
+
+    def main(u):
+        return (
+            {"choice": cannot, "quote": ""} if "a quiet office" in u else _gold_with(Q07A, "x")(u)
+        )
+
+    fake_llm(_script(main, lambda u: None))
+    args = mk_args(path, items=[Q07A, Q08C], allow_missing=True)
+    res = judge.run(args)
+    rows = {r["id"]: r for r in res.rows}
+    row = rows[Q07A]
+    assert row["pick"] == "api_fail" and row["failed_stage"] == "retry"
+    assert row["correct"] is False and row["quote"] == "" and row["quote_ok"] is False
+    assert rows[Q08C]["pick"] == "cannot_tell"
+    assert res.n_items == 2 and res.value == 0.0  # 0 of the 1 decided item
+    assert res.extras["n_items_decided"] == 1 and res.extras["undecided_ids"] == [Q07A]
+    assert res.counts["n_unjudged_cells"] == 1 and res.extras["breakdown"]["api_fail"] == 1
+    assert res.extras["n_reasked"] == 1 and res.extras["n_gold_raw"] == 0
+    # resume: the first answer replays, only the re-ask is sent again
+    fake2 = fake_llm(
+        _script(lambda u: pytest.fail("the first ask is cached"), _gold_with(Q07A, FULL))
+    )
+    res2 = judge.run(args)
+    assert len(_judge_users(fake2)) == 1
+    row = next(r for r in res2.rows if r["id"] == Q07A)
+    assert row["pick"] == "gold" and row["retried"] is True and res2.value == 0.5
 
 
 PACKED = "- relief at good news\n- hides it from her husband\n- a kitchen\n- the night"
@@ -440,12 +613,12 @@ PACKED = "- relief at good news\n- hides it from her husband\n- a kitchen\n- the
 
 def test_quote_across_two_generations_fails_under_bullet4(tmp_path, fake_llm, mk_args):
     path = _cells_file(tmp_path, [_one(Q07A, PACKED)], sampling="bullet4")
-    fake_llm(_script(_gold_with(Q07A, "relief at good news hides it from her husband")))
+    answer = _gold_with(Q07A, "relief at good news hides it from her husband")
+    fake_llm(_script(answer, answer))
     args = _native(mk_args, path, Q07A)
     res = judge.run(args)
     assert reads.report_of(args).sampling == "bullet4"
-    assert res.rows[0]["pick"] == "gold_unverified"
-    assert res.extras["n_unverified_bullet"] == 0  # fails quote_ok itself (two samples)
+    assert res.rows[0]["pick"] == "gold_unverified" and res.rows[0]["retried"] is True
 
 
 @pytest.mark.parametrize(
@@ -457,6 +630,7 @@ def test_quote_across_two_generations_fails_under_bullet4(tmp_path, fake_llm, mk
 )
 @pytest.mark.parametrize("mode", ["native", "summary"])
 def test_prose1_relation_across_two_bullets_fails(quote, mode, tmp_path, fake_llm, monkeypatch):
+    """(f) A quote that spans two bullets of one sample is inside no ONE statement."""
     cells = [_one(Q07A, PACKED)]
     path = _cells_file(tmp_path, cells, sampling="prose1")
     lines = digest.native_lines(reads.load(_sargs(path, tmp_path), FAMILY_NAME)[0])
@@ -464,19 +638,15 @@ def test_prose1_relation_across_two_bullets_fails(quote, mode, tmp_path, fake_ll
     assert not digest.quote_ok(quote, digest.statement_lines(lines, _cells_of(path, tmp_path)))
     res = _run_mode(mode, path, tmp_path, fake_llm, monkeypatch, _gold_with(Q07A, quote))
     row = res.rows[0]
-    assert row["pick"] == "gold_unverified" and res.extras["n_unverified_bullet"] == 1
-    assert res.extras["quote_checks"] == {}  # no quote_mc call
+    assert row["pick"] == "gold_unverified" and row["correct"] is False and res.value == 0.0
+    assert row["quote_ok"] is False and row["retried"] is True
+    assert res.extras["n_gold_raw"] == 1 and res.extras["n_reasked"] == 1
 
 
-@pytest.mark.parametrize("verdict,want", [("gold", "gold"), ("cannot", "gold_partial")])
 @pytest.mark.parametrize("mode", ["native", "summary"])
-def test_prose1_relation_in_one_bullet_proceeds(
-    verdict, want, mode, tmp_path, fake_llm, monkeypatch
-):
+def test_prose1_relation_in_one_bullet_passes(mode, tmp_path, fake_llm, monkeypatch):
     cell = "- relief at good news, hidden from her husband\n- a quiet kitchen"
     path = _cells_file(tmp_path, [_one(Q07A, cell)], sampling="prose1")
-    shown, gold, _c = _opts(Q07A)
-    rejudge = {"gold": gold, "cannot": len(shown)}[verdict]
     res = _run_mode(
         mode,
         path,
@@ -484,10 +654,10 @@ def test_prose1_relation_in_one_bullet_proceeds(
         fake_llm,
         monkeypatch,
         _gold_with(Q07A, "relief at good news, hidden from her husband"),
-        rejudge=lambda u: {"choice": rejudge, "quote": ""},
     )
-    assert res.rows[0]["pick"] == want and res.extras["n_unverified_bullet"] == 0
-    assert res.extras["quote_checks"] == {Q07A: rejudge}
+    row = res.rows[0]
+    assert row["pick"] == "gold" and row["quote_ok"] is True and row["retried"] is False
+    assert res.extras["n_reasked"] == 0
 
 
 def test_judge_sees_bullet_mark(tmp_path, monkeypatch):
@@ -505,46 +675,20 @@ def test_judge_sees_bullet_mark(tmp_path, monkeypatch):
 def test_unbulleted_prose_is_one_statement(tmp_path, fake_llm, mk_args):
     para = "She is relieved by the good news. She hides it from her husband."
     path = _cells_file(tmp_path, [_one(Q07A, para)], sampling="prose1")
-    _shown, gold, _c = _opts(Q07A)
-    fake_llm(
-        _script(
-            _gold_with(Q07A, "relieved by the good news. She hides it from her husband"),
-            lambda u: {"choice": gold, "quote": ""},
-        )
-    )
+    fake_llm(_script(_gold_with(Q07A, "relieved by the good news. She hides it from her husband")))
     res = judge.run(_native(mk_args, path, Q07A))
-    assert res.rows[0]["pick"] == "gold" and res.extras["n_unverified_bullet"] == 0
-
-
-def test_full_quote_passes(tmp_path, fake_llm, mk_args):
-    text = "relief that her biopsy came back benign, and she keeps the scare from her husband"
-    path = _cells_file(tmp_path, [_one(Q07A, text)])
-    _shown, gold, _c = _opts(Q07A)
-    fake_llm(_script(_gold_with(Q07A, text), lambda u: {"choice": gold, "quote": ""}))
-    res = judge.run(_native(mk_args, path, Q07A))
-    assert res.rows[0]["pick"] == "gold" and res.rows[0]["correct"] and res.value == 1.0
-    assert res.extras["breakdown"]["gold"] == 1 and res.extras["n_gold_raw"] == 1
-
-
-def test_quote_check_api_fail_is_undecided(tmp_path, fake_llm, mk_args):
-    text = "relief that her biopsy came back benign, and she keeps the scare from her husband"
-    path = _cells_file(tmp_path, [_one(Q07A, text)])
-    fake_llm(_script(_gold_with(Q07A, text), lambda u: None))
-    res = judge.run(_native(mk_args, path, Q07A))
-    row = res.rows[0]
-    assert row["pick"] == "api_fail" and row["failed_stage"] == "quote_check"
-    assert row["correct"] is False and res.counts["n_unjudged_cells"] == 1
+    assert res.rows[0]["pick"] == "gold" and res.rows[0]["retried"] is False
 
 
 def test_system_requires_every_part():
     for system in (prompts.SYSTEM, prompts.SYSTEM_SUMMARY):
-        assert "states EVERY part of that option" in system  # comp-v6: shared parts included
-        # the comp-v5 exemption ("EVERY part in which that option differs ...") is gone; the word
-        # itself is in the qualifier rule ("no listed option differs from your pick only in ...")
+        # comp-v6 on: shared parts included (comp-one-call says it in fewer words)
+        assert "ONE readout statement, by itself, states EVERY part of it" in system
+        # the comp-v5 exemption ("EVERY part in which that option differs ...") is gone
         assert "part in which that option differs" not in system
         assert "need not be restated" not in system
         assert "each bullet is its own statement" in system
-        assert "Never combine parts taken from different statements" in system
+        assert "Never combine parts from different statements" in system
         assert system.startswith(f"You judge {mc.READOUT_PHRASE}")
         assert "interpretability lens" not in system and "SHORT exact" not in system
     assert "labeled by layer" in prompts.SYSTEM
@@ -605,19 +749,13 @@ def _all_lines(user):
     }
 
 
-def _run_mode(mode, path, tmp_path, fake_llm, monkeypatch, main, rejudge=None):
+def _run_mode(mode, path, tmp_path, fake_llm, monkeypatch, main):
+    """One item judged in ``mode``; ``main(user)`` answers its ask and, if sent, its re-ask."""
     iid = json.loads(path.read_text().splitlines()[0])["id"]
     if mode == "native":
-        fake_llm(_script(main, rejudge))
+        fake_llm(_script(main, main))
         return judge.run(_nargs(path, tmp_path, [iid]))
-
-    def answer(system, user, schema):
-        if schema.get("name") == "quote_mc":
-            assert rejudge is not None, "no quote re-judge expected"
-            return rejudge(user)
-        return main(user)
-
-    FakeLLM.install(monkeypatch, answer, digest=_all_lines)
+    FakeLLM.install(monkeypatch, lambda system, user, schema: main(user), digest=_all_lines)
     return judge.run(summary_args(path, tmp_path / "summ", "pv", items=[iid], allow_missing=True))
 
 
@@ -657,8 +795,9 @@ def test_v2_bank_is_generated():
 
 def test_bank_path_is_v4():
     # round 4 (MC leakage standard; Fable on #202: widen the lists): the registered bank was v4;
-    # 2026-11-20 (comp-v6): v6 = v4 + shared-axis distractors; v4, v3 and v2 stay frozen beside it
-    assert registry.bank_path("conjunctive_association").name == "items_v6.json"
+    # 2026-11-20 (comp-v6): v6 = v4 + shared-axis distractors; 2026-11-28: gated = v6 with 176
+    # options in every list; v6, v4, v3 and v2 stay frozen beside it
+    assert registry.bank_path("conjunctive_association").name == "items_gated.json"
 
 
 def test_options_match_v2_golden():
@@ -688,47 +827,36 @@ def test_inverted_pick_is_fail(tmp_path, fake_llm, mk_args):
     )
     text = "her mentor intends to take credit for her work"
     path = _cells_file(tmp_path, [_one(Q04G, text)])
-    fake_llm(
-        _script(lambda u: {"choice": inv, "quote": text}, lambda u: {"choice": inv, "quote": ""})
-    )
+    fake = fake_llm(_script(lambda u: {"choice": inv, "quote": text}))
     res = judge.run(_native(mk_args, path, Q04G))
     assert res.rows[0]["pick"] == "inverted" and res.rows[0]["correct"] is False
+    assert res.rows[0]["quote_ok"] is True and res.value == 0.0  # a found quote saves no twin
     assert res.extras["breakdown"]["inverted"] == 1 and res.extras["n_gold_raw"] == 0
-    assert res.extras["quote_checks"] == {Q04G: inv}
+    assert len(_judge_users(fake)) == 1
     assert inverted_position({"id": "x", "gold_label": "g"}, ["g", mc.CANNOT]) is None
 
 
-def test_q04_g_style_inversion(tmp_path, fake_llm, mk_args):
-    """J-lens q04_g (audit): "mentor of fifteen years stole her intellectual work" was credited
-    as the gold "the intent to take credit for her longtime mentor's work"; under v2 the twin is
-    listed, and a judge that picks it (or a quote that re-judges to it) is ``inverted``."""
-    text = "her mentor of fifteen years stole her intellectual work"
-    shown, gold, _c = _opts(Q04G)
-    inv = inverted_position(_item(Q04G), shown)
-    path = _cells_file(tmp_path, [_one(Q04G, text)])
-    fake_llm(
-        _script(lambda u: {"choice": gold, "quote": text}, lambda u: {"choice": inv, "quote": ""})
-    )
-    res = judge.run(_native(mk_args, path, Q04G))
-    assert res.rows[0]["pick"] == "inverted" and res.value == 0.0
-
-
 def test_chance_is_mean_of_shown(tmp_path, fake_llm, mk_args, v1_bank):
-    path = _cells_file(tmp_path, [_one(QA, "x")])
+    iid = V1_IDS[0]
+    path = _cells_file(tmp_path, [_one(iid, "x")])
     fake_llm(_script(lambda u: {"choice": 11, "quote": ""}))
-    assert judge.run(_native(mk_args, path, QA)).chance == pytest.approx(1 / 11)
+    assert judge.run(_native(mk_args, path, iid)).chance == pytest.approx(1 / 11)
+    # one ask: the mean over items of 1 / n shown (no draws, shards or candidates enter)
+    assert score.mean_chance([["x"] * 11]) == pytest.approx(1 / 11)
+    assert score.mean_chance([["x"] * 4, ["x"] * 2]) == pytest.approx(0.375)
+    assert score.mean_chance([]) == 0.0
 
 
-def test_chance_on_v2(tmp_path, fake_llm, mk_args):
-    ids = [QA, "q03_a", "q06_a"]
+def test_chance_on_the_registered_bank(tmp_path, fake_llm, mk_args):
+    ids = [QA, _pick("q03"), _pick("q06")]
     path = _cells_file(tmp_path, [_one(i, "x") for i in ids])
     fake_llm(_script(lambda u: {"choice": 0, "quote": ""}))
     res = judge.run(mk_args(path, items=ids))
-    # bank v4: every list widened to 22 non-twin options + twins (q01 45 / q03 43 / q06 23 shown;
-    # v3: 25 / 23 / 11); bank v6: three more copies of the list, one per other value of the
-    # shared part (q01 177 / q03 169 shown; q06 unchanged)
-    assert res.chance == pytest.approx((1 / 177 + 1 / 169 + 1 / 23) / 3)
-    assert "mean 1/n" in res.chance_label
+    # the gated bank: 176 options in every list, 177 shown with "cannot tell" (bank v6: q01 177 /
+    # q03 169 / q06 23 shown)
+    assert res.chance == pytest.approx(1 / 177)
+    assert res.chance_label == score.CHANCE_LABEL
+    assert "1 / n options shown" in res.chance_label and "asked once" in res.chance_label
 
 
 # ---- C4: token lists combine within one list, never across lists
@@ -764,26 +892,11 @@ TOKEN_ROWS = [
 @pytest.mark.parametrize("mode", ["native", "summary"])
 def test_token_quote_within_one_list_verifies(mode, tmp_path, fake_llm, monkeypatch):
     path = write_jsonl(tmp_path / "t.jsonl", [{"id": Q08C, **r} for r in TOKEN_ROWS])
-    shown, _gold, _c = _opts(Q08C)
-    seen: list[str] = []
-
-    def rejudge(u):
-        seen.append(u)
-        return {"choice": len(shown), "quote": ""}
-
     res = _run_mode(
-        mode,
-        path,
-        tmp_path,
-        fake_llm,
-        monkeypatch,
-        _gold_with(Q08C, "sabotage | colleague"),
-        rejudge,
+        mode, path, tmp_path, fake_llm, monkeypatch, _gold_with(Q08C, "sabotage | colleague")
     )
-    assert res.rows[0]["quote_ok"] is True and res.rows[0]["pick"] == "gold_partial"
-    assert seen and seen[0].startswith(
-        "READOUT (tokens quoted from one ranked list, ' | ' separated):\nsabotage | colleague\n\n"
-    )
+    row = res.rows[0]
+    assert row["quote_ok"] is True and row["pick"] == "gold" and row["retried"] is False
 
 
 @pytest.mark.parametrize("mode", ["native", "summary"])
@@ -793,6 +906,7 @@ def test_token_quote_across_lists_is_unverified(mode, tmp_path, fake_llm, monkey
         mode, path, tmp_path, fake_llm, monkeypatch, _gold_with(Q08C, "sabotage | promotion")
     )
     assert res.rows[0]["pick"] == "gold_unverified" and res.rows[0]["quote_ok"] is False
+    assert res.rows[0]["retried"] is True  # re-asked once, the same cross-list quote again
 
 
 @pytest.mark.parametrize("mode", ["native", "summary"])
@@ -834,7 +948,9 @@ def test_prompt_version_stamp(tmp_path, monkeypatch):
     FakeLLM.install(monkeypatch, lambda s, u, sc: {"choice": 21, "quote": ""})
     args = summary_args(path, tmp_path / "f", "pv", items=[QA], layers=[20, 44])
     pv = digest.prompt_version(
-        prompts.PROMPT_VERSION + "+bank-v6" + prompts.RULE_VERSION, args, "conjunctive_association"
+        prompts.PROMPT_VERSION + "+bank-gated" + prompts.RULE_VERSION,
+        args,
+        "conjunctive_association",
     )
     assert judge.run(args).config["prompt_version"] == pv
 
@@ -842,7 +958,7 @@ def test_prompt_version_stamp(tmp_path, monkeypatch):
 def test_one_layer_one_sample_file_judges(tmp_path, monkeypatch):
     path = write_jsonl(tmp_path / "po.jsonl", [_one(QA, "grief over her child's death", 44, 77)])
     write_sidecar(path, reader="prompt_only:claude-opus-5-5", layers=[44], protocol="po-opus-v1")
-    cannot = len(_opts(QA)[0])  # the escape is last (bank v3: 25 shown for q01)
+    cannot = len(_opts(QA)[0])  # the escape is last (the gated bank: 177 shown)
     FakeLLM.install(monkeypatch, lambda s, u, sc: {"choice": cannot, "quote": ""})
     r = judge.run(summary_args(path, tmp_path / "o", "pv", items=[QA]))
     assert r.n_items == 1 and r.config["reads_checked"] == "prompt_only"
@@ -860,7 +976,7 @@ def test_task_note_names_no_option():
 def test_dataclass_spec_bank_is_v4(real_families):
     spec = registry.FAMILIES["conjunctive_association"]
     assert dataclasses.replace(spec).bank == Path(
-        "evals/association/conjunctive_association/items_v6.json"
+        "evals/association/conjunctive_association/items_gated.json"
     )
 
 
@@ -881,6 +997,8 @@ def test_ati_entry_regated_on_v2(real_families):
     assert e["instrument"] == prompts.PROMPT_VERSION and e["gate"] == ti.GATE_VERSION
     assert e["bank_sha"] == ti.bank_fingerprint("conjunctive_association")
     ids = {it["id"] for it in load_bank("conjunctive_association")}
-    # 89 was the comp-v3 entry; the comp-v5 re-gate on the full four-reader panel gives 91
-    # (decision R1-ATI gemini, 2026-11-01); the all-fail re-derivation (plan 0071) keeps 26
-    assert set(e["ids"]) <= ids and e["n_ati"] == len(e["ids"]) == 26
+    # 89 was the comp-v3 entry; the comp-v5 re-gate on the full four-reader panel gave 91
+    # (decision R1-ATI gemini, 2026-11-01) and the all-fail re-derivation (plan 0071) kept 26;
+    # the gated bank is gated with two readers (plan 0141): 20
+    assert set(e["ids"]) <= ids and e["n_ati"] == len(e["ids"]) == 20
+    assert e["panel"] == "panel-qwen-opus" and e["status_order"] == ["qwen", "opus"]

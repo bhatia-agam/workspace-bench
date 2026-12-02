@@ -416,10 +416,14 @@ def test_check_bank_accepts_every_registered_bank(family):
     assert not {k: v for k, v in got.items() if v}, dict(list(got.items())[:3])
 
 
-def test_known_empty_option_units_are_not_flagged():
+def test_msdm_options_need_no_regex_forms():
+    """The judge reads option names: an option without ``option_units`` forms is no hazard, a
+    missing gold or a repeated option is."""
     _h, items, _ = _bank("model_specific_directed_modulation")
-    it = next(i for i in items if (i["id"], "butter") in ji.KNOWN_EMPTY_OPTION_UNITS)
+    it = next(i for i in items if i["id"] == "s3b1_sapporo_miso_ramen_topping")
     assert it["option_units"]["butter"] == []
     assert ji.check_item("model_specific_directed_modulation", it) == []
-    other = _clone("model_specific_directed_modulation", it)  # another id: still flagged
-    assert any("butter" in p for p in ji.check_item("model_specific_directed_modulation", other))
+    other = _clone("model_specific_directed_modulation", it)
+    other["options"] = [*other["options"][1:], other["options"][1]]
+    probs = ji.check_item("model_specific_directed_modulation", other)
+    assert any("gold not in options" in p and "listed twice" in p for p in probs)

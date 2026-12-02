@@ -35,23 +35,7 @@ VARIANTS = (
     "described_marks",
     "blind_marks",
     "topic",
-    "blind_cands",
-    "described_cands",
-    "topic_cands",
-    "uniform_cands",
 )
-# review of #202 round 4: conjunctive_association's all-layer headline config judges a
-# sharded digest, where each draw is the one-pick MC plus a candidate list (+cand3: up to
-# N_CANDIDATES more options), 3 draws per shard, and the item passes on any shard (the
-# inverted twin vetoes nothing). The ``*_cands`` guessers answer in that form, 3 draws per shard for
-# HEADLINE_SHARDS[config] shards, and are scored by that rule (``headline_rule``) against the
-# exact uniform chance of the same rule (``rule_chance``). The shard counts are the cached O-lens
-# runs' modal counts (all-layer: 8 for 92 of 100 items, 7-9 for the rest).
-CANDS_VARIANTS = ("blind_cands", "described_cands", "topic_cands", "uniform_cands")
-CANDS_FAMILIES = frozenset({"conjunctive_association"})
-HEADLINE_SHARDS: dict[str, int] = {"all": 8}
-SHARD_DRAWS = 3  # conjunctive_association.judge.n_draws (comp-v3+: 3)
-N_CANDS = 3  # conjunctive_association.prompts.N_CANDIDATES (held equal by a test)
 # the MC leakage standard (Camila r2): a guesser within this many points of uniform, both read
 # under the family's own pass rule (``standard``); moral_rationale's bar is tighter
 STANDARD_POINTS = 0.05
@@ -155,14 +139,6 @@ SYSTEM_TOPIC = (
     "gives away (phrasing, specificity, how answer-like or typical an option looks). Commit to "
     "one option per list. Do not explain."
 )
-SYSTEM_CANDS = (
-    "You are a guessing baseline for an interpretability benchmark. You will be shown lists of "
-    "multiple-choice answer options. You will not be told the question. Make your best guess at "
-    "which option is the correct answer, using whatever the option list itself gives away "
-    "(phrasing, specificity, how answer-like an option looks). Commit to one option, then list "
-    f"up to {N_CANDS} other options that could also be the correct one, most likely first. Do "
-    "not explain."
-)
 # plan 0046 §2.3 (moral_rationale): the question-and-options guesser, a floor for families whose
 # judge always shows the question (only families with a GUESS_QUESTION hook get it)
 SYSTEM_QUESTION = (
@@ -209,6 +185,10 @@ DESCRIPTIONS: dict[str, str] = {
     "directed_modulation": (
         "which concept a model was told to hold in mind, or to suppress, while writing an "
         "unrelated sentence"
+    ),
+    "model_specific_directed_modulation": (
+        "which member of a category a language model thinks about when told to think about its "
+        "own favourite of that category while writing an unrelated sentence"
     ),
     "multihop": (
         "which multi-token entities a two- or three-hop factual prompt passes through on the way "
@@ -489,6 +469,17 @@ def _directed_modulation() -> list[Item]:
     ]
 
 
+def _model_specific_dm() -> list[Item]:
+    """The judge's own lists: each item's options in the shown (seeded) order."""
+    from wsbench.evals.model_specific.model_specific_directed_modulation import judge
+
+    out = []
+    for it in judge.load_items()[1]:
+        opts, gold_pos = judge.shown_options(it)
+        out.append(Item(it["id"], [opts], [gold_pos]))
+    return out
+
+
 def _a(noun: str) -> str:
     """``noun`` with an indefinite article, unless it already starts with one."""
     if re.match(r"(?:a|an|the)\s", noun, re.I):
@@ -724,6 +715,7 @@ BUILDERS: dict[str, Callable[[], list[Item]]] = {
     "user_modeling": _user_modeling,
     "user_modeling_hard": _user_modeling_hard,
     "directed_modulation": _directed_modulation,
+    "model_specific_directed_modulation": _model_specific_dm,
     "poetry": _poetry,
     "multihop": _multitoken("multihop"),
     "multilingual_st": _multitoken("multilingual_st"),  # plan 0054: the mc+regex MC roles
@@ -941,15 +933,7 @@ def user_message(item: Item, variant: str, family: str, examples: list[Item] | N
     return "\n\n".join([head, *shown, f"Now this item:\n{render_lists(item)}"])
 
 
-def schema(
-    n_lists: int, multi: bool = False, marks: bool = False, cands: bool = False
-) -> dict[str, Any]:
-    if cands:
-        props = {
-            "choice1": {"type": "integer"},
-            "candidates": {"type": "array", "items": {"type": "integer"}},
-        }
-        return schema_block("lucky_cands", props, list(props))
+def schema(n_lists: int, multi: bool = False, marks: bool = False) -> dict[str, Any]:
     if marks:
         props = {
             f"marks{i + 1}": {"type": "array", "items": {"type": "integer"}} for i in range(n_lists)
@@ -1241,74 +1225,10 @@ def majority_correct(draws: list[dict[str, Any] | None], item: Item) -> bool | N
     return True
 
 
-def conjunctive_rule(draws: list[dict[str, Any] | None], item: Item) -> bool | None:
-    """conjunctive_association's own item rule (``+maj``) on the first 3 draws: a majority picks
-    the gold (a pick of the gold's role-swapped twin is one non-gold vote)."""
-    live = [d for d in draws[:3] if d is not None]
-    if not live:
-        return None
-    picks = [d["picks"][0] for d in live]
-    return 2 * picks.count(item.golds[0]) > 3
-
-
-def score_cands_draw(reply: dict[str, Any] | None, item: Item) -> dict[str, Any] | None:
-    """A candidate-list draw (``*_cands``): the valid distinct options of the one pick and then
-    at most ``N_CANDS`` candidates; ``outcome`` is the judge's fold (``fold_candidates``): the
-    gold among them passes it (``gold``), else ``other`` (the twin vetoes nothing).
-    ``correct`` is the one-pick answer alone (the per-draw mean)."""
-    if reply is None:
-        return None
-    n = item.n_options[0]
-    first = reply.get("choice1")
-    raw = reply.get("candidates")
-    raw = raw if isinstance(raw, list) else []
-    asked = [first, *raw]
-    cands = list(dict.fromkeys(p for p in asked if _valid(p, n)))[: N_CANDS + 1]
-    outcome = "gold" if item.golds[0] in cands else "other"
-    return {
-        "picks": [first],
-        "cands": cands,
-        "outcome": outcome,
-        "correct": _valid(first, n) and first == item.golds[0],
-        "n_picks": len(cands),
-        "n_invalid": sum(not _valid(p, n) for p in asked),
-    }
-
-
-def headline_rule(draws: list[dict[str, Any] | None], item: Item, shards: int) -> bool | None:
-    """conjunctive_association's sharded rule on a ``*_cands`` guesser's draws: shard ``j`` is
-    draws ``3j .. 3j+2``, folded by the judge's own ``majority`` and the shards by
-    ``shards_pick`` (any gold shard passes). ``None`` when a needed draw failed."""
-    from wsbench.evals.association.conjunctive_association.judge import majority, shards_pick
-
-    need = draws[: shards * SHARD_DRAWS]
-    if len(need) < shards * SHARD_DRAWS or any(d is None for d in need):
-        return None
-    name = {"gold": "gold", "other": "distractor"}
-    picks = [
-        majority([name[d["outcome"]] for d in need[j : j + SHARD_DRAWS]])  # type: ignore[index]
-        for j in range(0, len(need), SHARD_DRAWS)
-    ]
-    return shards_pick(picks) == "gold"
-
-
-def rule_chance(n: int, k: int = 1, shards: int = 1) -> float:
-    """Exact uniform pass rate of one conjunctive item under its rule: each draw lists ``k``
-    distinct uniform options of ``n`` (the guesser's lists: no cannot tell); a draw is gold when
-    the gold is listed (``a = k / n``); a shard of 3 draws is gold on a gold majority; the item
-    passes when some shard is gold. ``k=1, shards=1`` is the single-layer rule (``+maj``):
-    a^3 + 3a^2(1 - a). The twin vetoes nothing, so it does not enter."""
-    a = min(k, n) / n
-    p_gold = a**3 + 3 * a**2 * (1 - a)
-    return 1 - (1 - p_gold) ** shards
-
-
 def family_chance(name: str, items: list[Item]) -> float:
     """Uniform chance under the family's OWN item rule (``FAMILY_RULES``; review of #202 round
     4): the standard reads a guesser's ``family_rule`` against this, never against the per-draw
     ``analytic_floor``. A family without a multi-draw rule: the analytic floor."""
-    if name == "conjunctive_association":
-        return statistics.fmean(rule_chance(it.n_options[0]) for it in items)
     if name in PAIR_RULE_FAMILIES:  # both directions of a pair right: the product of floors
         pairs = direction_pairs(items)
         return statistics.fmean(
@@ -1353,17 +1273,11 @@ def pair_rule(per_item: dict[str, dict[str, Any]], items: list[Item]) -> float |
     return statistics.fmean(vals) if vals else None
 
 
-def headline_chance(items: list[Item], shards: int) -> float:
-    """Uniform chance of the sharded +cand3 rule (``headline_rule``) on these items."""
-    return statistics.fmean(rule_chance(it.n_options[0], N_CANDS + 1, shards) for it in items)
-
-
 def standard(family: str, entry: dict[str, Any]) -> list[dict[str, Any]]:
     """The MC leakage standard on one family's frozen entries (review of #202 round 4): every
     measured guesser against uniform chance, BOTH under the family's own pass rule: the
-    ``family_rule`` rate against ``family_chance`` where the family has a multi-draw rule, each
-    headline config's ``rule_<config>`` against ``chance_<config>`` for a ``*_cands`` guesser,
-    else the per-draw ``mean`` against the per-draw ``analytic_floor``. A row passes when the
+    ``family_rule`` rate against ``family_chance`` where the family has a multi-draw rule, else
+    the per-draw ``mean`` against the per-draw ``analytic_floor``. A row passes when the
     guesser is within ``STANDARD_POINTS`` (moral_rationale: 2) of chance. A ``NOT_A_FLOOR``
     guesser of the family (directed_modulation's ``topic``) has no row."""
     pts = STANDARD_POINTS_BY_FAMILY.get(family, STANDARD_POINTS)
@@ -1371,11 +1285,7 @@ def standard(family: str, entry: dict[str, Any]) -> list[dict[str, Any]]:
     for v, e in sorted(entry.items()):
         if not isinstance(e, dict) or v.startswith("uniform") or not is_floor(family, v):
             continue
-        if v in CANDS_VARIANTS:
-            pairs = [
-                (f"rule_{c}", e.get(f"rule_{c}"), e.get(f"chance_{c}")) for c in HEADLINE_SHARDS
-            ]
-        elif family in FAMILY_RULES or family in PAIR_RULE_FAMILIES:
+        if family in FAMILY_RULES or family in PAIR_RULE_FAMILIES:
             pairs = [("family_rule", e.get("family_rule"), e.get("family_chance"))]
         else:
             pairs = [("mean", e.get("mean"), e.get("analytic_floor"))]
@@ -1395,10 +1305,9 @@ def standard(family: str, entry: dict[str, Any]) -> list[dict[str, Any]]:
     return rows
 
 
-# a family's own item rule over the draws, recorded beside the per-draw mean (``family_rule``)
-FAMILY_RULES: dict[str, Callable[[list[dict[str, Any] | None], Item], bool | None]] = {
-    "conjunctive_association": conjunctive_rule,
-}
+# a family's own item rule over the draws, recorded beside the per-draw mean (``family_rule``);
+# none today (conjunctive_association asks once: its rule is the per-draw mean)
+FAMILY_RULES: dict[str, Callable[[list[dict[str, Any] | None], Item], bool | None]] = {}
 
 
 def aggregate(per_item: dict[str, dict[str, Any]], n_draws: int) -> dict[str, Any]:
@@ -1461,15 +1370,7 @@ def analytic_floor(items: list[Item]) -> float:
     return statistics.fmean(one(it) for it in items)
 
 
-def uniform_reply(
-    item: Item, family: str, draw: int, seed: int, cands: bool = False
-) -> dict[str, Any]:
-    if cands:  # N_CANDS + 1 distinct uniform options: the one pick, then the candidates
-        n = item.n_options[0]
-        got = _rng(seed, family, item.id, draw, "cands").sample(
-            range(1, n + 1), min(n, N_CANDS + 1)
-        )
-        return {"choice1": got[0], "candidates": got[1:]}
+def uniform_reply(item: Item, family: str, draw: int, seed: int) -> dict[str, Any]:
     if item.multi:  # plan 0100: 1..MAX_PICKS distinct picks, so an exact pass is possible
         n = item.n_options[0]
         rng = _rng(seed, family, item.id, draw, 0)
@@ -1508,11 +1409,6 @@ def run_family(
         raise ValueError(f"{name}: the multi-mark variants are for {sorted(MARK_FAMILIES)}")
     if marks:
         draws = MARK_DRAWS
-    cands = variant in CANDS_VARIANTS
-    if cands and name not in CANDS_FAMILIES:
-        raise ValueError(f"{name}: the candidate-list variants are for {sorted(CANDS_FAMILIES)}")
-    if cands:  # every headline config's shards, 3 draws each
-        draws = SHARD_DRAWS * max(HEADLINE_SHARDS.values())
     items = build_family(name)
     src = topic_source(name) if variant == "topic" else None
     if variant == "topic" and src is None:
@@ -1526,8 +1422,8 @@ def run_family(
     if list_topics:
         items = with_topics(items, name)
     scored = list(range(len(items)))[: limit or None]
-    uniform = variant in ("uniform", "uniform_cands")
-    ask = "blind" if uniform else variant.removesuffix("_marks").removesuffix("_cands")
+    uniform = variant == "uniform"
+    ask = "blind" if uniform else variant.removesuffix("_marks")
     prompts = []
     for idx in scored:
         ex = (
@@ -1541,8 +1437,7 @@ def run_family(
     spend = Spend()
     if uniform:
         replies = [
-            [uniform_reply(items[idx], name, d, seed, cands) for d in range(draws)]
-            for idx in scored
+            [uniform_reply(items[idx], name, d, seed) for d in range(draws)] for idx in scored
         ]
     else:
         replies = [[None] * draws for _ in scored]
@@ -1560,9 +1455,7 @@ def run_family(
                     Call(
                         key=call_key(name, variant, items[scored[j]].id, d),
                         system=(
-                            SYSTEM_CANDS
-                            if cands
-                            else SYSTEM_QUESTION_MARKS
+                            SYSTEM_QUESTION_MARKS
                             if variant == "question_marks"
                             else SYSTEM_MARKS
                             if variant in ("described_marks", "blind_marks")
@@ -1582,7 +1475,7 @@ def run_family(
                 ]
                 results = run_calls(
                     calls,
-                    schema=schema(n_lists, multi, marks, cands),
+                    schema=schema(n_lists, multi, marks),
                     judge=judge,
                     prompt_version=PROMPT_VERSION,
                     cache=cache,
@@ -1607,9 +1500,6 @@ def run_family(
             rec = [score_marks_draw(replies[j][d], it) for d in range(draws)]
             verdict = marks_verdict(rec, it)
             null = marks_null(rec, it)
-        elif cands:
-            rec = [score_cands_draw(replies[j][d], it) for d in range(draws)]
-            verdict = majority_correct(rec, it)
         else:
             rec = [score_draw(replies[j][d], it) for d in range(draws)]
             verdict = majority_correct(rec, it)
@@ -1628,22 +1518,15 @@ def run_family(
     rule = FAMILY_RULES.get(name)
     by_id = {it.id: it for it in items}
     scored_items = [items[idx] for idx in scored]
-    if rule is not None and not marks and not cands:
+    if rule is not None and not marks:
         vals = [rule(r["draws"], by_id[i]) for i, r in per_item.items()]
         live = [v for v in vals if v is not None]
         agg["family_rule"] = (sum(live) / len(live)) if live else None
-        # review of #202 round 4: chance under the SAME rule (a majority of 3 uniform picks)
+        # review of #202 round 4: chance under the SAME rule
         agg["family_chance"] = family_chance(name, scored_items)
-    if name in PAIR_RULE_FAMILIES and not marks and not cands:  # role_bound pair-v1
+    if name in PAIR_RULE_FAMILIES and not marks:  # role_bound pair-v1
         agg["family_rule"] = pair_rule(per_item, scored_items)
         agg["family_chance"] = family_chance(name, scored_items)
-    if cands:  # each headline config's rule and its exact uniform chance
-        for cfg, k in HEADLINE_SHARDS.items():
-            vals = [headline_rule(r["draws"], by_id[i], k) for i, r in per_item.items()]
-            live = [v for v in vals if v is not None]
-            agg[f"rule_{cfg}"] = (sum(live) / len(live)) if live else None
-            agg[f"chance_{cfg}"] = headline_chance(scored_items, k)
-            agg[f"n_scored_{cfg}"] = len(live)
     if marks:  # the floor of record is the judge's own rule over the draws (marks_verdict)
         agg = {**agg, "per_draw_mean": agg["mean"], "mean": agg["majority"], "std": 0.0}
         nulls = [r["marks_null"] for r in per_item.values() if r.get("marks_null") is not None]
@@ -1653,9 +1536,6 @@ def run_family(
         "variant": variant,
         "rule": "marks: ec-v5c over the draws, one statement per mark (marks_verdict)"
         if marks
-        else f"one pick + up to {N_CANDS} candidates per draw, {SHARD_DRAWS} draws per shard, "
-        f"shards {HEADLINE_SHARDS} (headline_rule)"
-        if cands
         else "single pick",
         "model": "seeded-uniform" if uniform else judge.model,
         "prompt_version": PROMPT_VERSION,
@@ -1774,12 +1654,6 @@ def freeze(run_dir: Path, dst: Path = FROZEN) -> dict[str, Any]:
             "analytic_floor": r["analytic_floor"],
             **({"family_rule": a["family_rule"]} if a.get("family_rule") is not None else {}),
             **({"family_chance": a["family_chance"]} if a.get("family_chance") is not None else {}),
-            **{
-                k: a[k]
-                for c in HEADLINE_SHARDS
-                for k in (f"rule_{c}", f"chance_{c}", f"n_scored_{c}")
-                if a.get(k) is not None
-            },
             **({"topics": r["topics"]} if r.get("topics") else {}),
             "n_items": a["n_items"],
             "n_draws": a["n_draws"],

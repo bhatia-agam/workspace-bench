@@ -48,12 +48,12 @@
   "note": "the habit-free bank (items_habit_free.json) + the quote-only check + a shorter judge prompt (chain-mc-2026-11-30): the summary MC verdict keeps one deterministic check, the judge's quote found in a digest line (digest.quote_ok); the digest-key, quoted-line-names-the-value, label, number-flood and answer-head-tie checks are removed. The bank replaces the 22 questions of bank v3 whose scored intermediate is a habit number (options.HABIT_NUMBERS) with gated chains and rebuilds every option list without habit numbers (115 depth-2 + 5 depth-3, 125 lists); its own 120-row read plan, the 98 kept rows unchanged. Native instrument and its call key unchanged."
  },
  "conjunctive_association": {
-  "prompt_version": "comp-v6",
-  "bank_file": "items_v6.json",
-  "bank_sha256": "7a7f94239fa68ec41ea2003a134164e19586d08dec7efe44e36f2fed43717b8e",
-  "rows_sha256": "4dcf2d695dabe49f91415d38b2fca37fd80571ee007ab18a24ec621ed9eee59b",
-  "plan": "0103",
-  "note": "comp-v6 on bank v6: every part of an option required in one statement (a qualifier only where two listed options differ in it), shared-axis distractors with their twins (items_v4.json -> items_v6.json; same ids, stimuli and read plan); stamp comp-v5+maj -> comp-v6+bank-v6+maj"
+  "prompt_version": "comp-one-call",
+  "bank_file": "items_gated.json",
+  "bank_sha256": "6b36b80242647002c34541f7374fb851e7db1ff10b6dfc0a610fbe8bee85bd9f",
+  "rows_sha256": "ca02c26d8a61c4320cc66731ac17356e4df8d86a79d3db4b6995e335d652c66c",
+  "plan": "0124",
+  "note": "plan 0124: the whole digest judged in one ask with one code check (the quote is found inside one readout statement; shards, candidate lists, the majority of three asks and the quote-only second judge removed), a judge prompt half as long, 176 options in every list, and only stories the subject model reads (21 earlier stories kept, 79 new stories with new ids, one q08 answer replaced by another answer of its list; own read plan); the headline is the pass rate over all 100 questions (Oracle lens (RL) 0.48, prompt-only floor 0.59); stamp comp-v6+bank-v6+maj -> comp-one-call+bank-gated+ask1"
  },
  "directed_modulation": {
   "prompt_version": "dm-2026-10-31+expressed+bank-v2",
@@ -110,6 +110,22 @@
   "rows_sha256": "87eeb83d043ab6406f520eacdfdf120ab0a8185e16e651ae7cdb253756fb97b9",
   "plan": "0133",
   "note": "summary mode: five options per item, the bridge and its first four foils (judge.options; 37 later foils of 33 items, the subject's own minority answers, are not shown; items.json unchanged); the one check on the judge's answer is that its quote is found in a digest line (the name-form rule with its cut-short-name path and the prompt-echo rule removed); one bullet in SYSTEM_SUMMARY (the model's answer, a code, a domain, a currency's name, is not the candidate). Native mode is unchanged and keeps its own stamp (judge.NATIVE_PROMPT_VERSION, the ATI gate's instrument)"
+ },
+ "model_specific_directed_modulation": {
+  "prompt_version": "msdm-mc-2026-11-30+five-options",
+  "bank_file": "items_five_options.json",
+  "bank_sha256": "93fa6a50258099ee1d67abc50840c28e7544869c01b824bfc1b2dcad5e56d880",
+  "rows_sha256": "27f61e25110260830f8b69f1867d5fee30f995e9832eaed76e7631ae23309a50",
+  "plan": "0132",
+  "note": "judged by directed_modulation's blind single-choice judge (three phrases reworded; one ask, quote check only) instead of the regex scorer; stamp dmcd-regex-2026-10-23 -> msdm-mc-2026-11-30+five-options; the five-option bank (items_five_options.json: items.json with every item brought to five options, same ids, prompts and read plan); lucky-guessing, prompt-only and logit-lens floors re-measured; the text-blind list gated again with two readers (58 items); the fast subset re-cut as fast-after-model-specific-dm"
+ },
+ "moral_rationale": {
+  "prompt_version": "ec-same-side",
+  "bank_file": "items_same_side.json",
+  "bank_sha256": "a0f7e86a4ef9f9f0e4de4e3e7ff2c2c1cb116f5ef2d2bbd0c58d66f42ed4bdf4",
+  "rows_sha256": "4ab521655d8f220b34f7b0b659d3f2bc7554f9b4e97120677553964ecae342d0",
+  "plan": "0130",
+  "note": "the same-side bank (items_same_side.json: bank v3's questions, every option list holding reasons for the list's own answer only) and its judge: told which answer it is asked about, asked once per item and side (the three draws and their majority removed), the quote must hold the whole reason, one code check (the quote is found in a readout line, one word of tolerance on prose) with one re-ask for the quote; stamp ec-v9+nq1+maj3v -> ec-same-side; lucky-guessing, prompt-only and logit-lens floors re-measured; the text-blind list gated again with two readers (56 -> 108 items); bank v3 and the adapted sets keep ec-v9"
  },
  "nyt_connections": {
   "prompt_version": "nyt-mc-2026-11-20+own-words+five-options",

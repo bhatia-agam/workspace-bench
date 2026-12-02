@@ -1,9 +1,9 @@
-# The fast subset (`fast-after-user-modeling`)
+# The fast subset (`fast-after-conjunctive-association`)
 
-`fast_after_user_modeling.json` is the frozen subset behind `--fast` (plan 0104, Camila 2026-11-21): a seeded
+`fast_after_moral_rationale.json` is the frozen subset behind `--fast` (plan 0104, Camila 2026-11-21): a seeded
 random half of every core family but the two safety ones, with the strict ATI subset whole. 18
-families, 1,330 scored units, 1,566 read items. It is `fast_v4.json`, the first such cut,
-re-cut eleven times with the same command and seed: on 2026-11-23 as `fast_v5.json` after
+families, 1,349 scored units, 1,585 read items. It is `fast_v4.json`, the first such cut,
+re-cut fourteen times with the same command and seed: on 2026-11-23 as `fast_v5.json` after
 `chain_intermediates` moved to bank v3 (plan 0110: that family re-drawn on its new bank, the
 other 15 entries byte-identical), then as `fast_v6.json` when `user_modeling_hard` and
 `association_hard` joined core (plan 0114: a seeded half of each added, the 16 entries of
@@ -28,14 +28,25 @@ the same day as `fast_after_nyt_connections.json` after `nyt_connections` moved 
 five-option bank (plan 0131: that family's entry on the new bank file, the same slots, the
 other 17 entries byte-identical), and the same day as `fast_after_user_modeling.json` after
 `user_modeling_hard` moved to its regated bank (plan 0122: that family re-drawn on its new
-bank, the other 17 entries byte-identical; "Re-cutting", below).
+bank, the other 17 entries byte-identical), and the same day as
+`fast_after_model_specific_dm.json` after `model_specific_directed_modulation` moved to its
+five-option bank and its text-blind list was gated again (plan 0132: that family re-drawn, all
+58 text-blind items, the other 17 entries byte-identical), and the same day as
+`fast_after_moral_rationale.json` after `moral_rationale` moved to its same-side bank and its
+text-blind list was gated again (plan 0130: that family re-drawn, all 108 text-blind
+questions, the other 17 entries byte-identical), and the same day as
+`fast_after_conjunctive_association.json` after `conjunctive_association` moved to its gated
+bank and its text-blind list was gated again (plan 0124: that family re-drawn, 20 text-blind
+and 30 random questions, the other 17 entries byte-identical; "Re-cutting", below).
 The cuts of plans 0125, 0138 and 0139 were
 first registered as `fast-v7`, `fast-v8` and `fast-v9`: a result row, a note or a readouts
 sidecar stamped with one of those names is read as the same cut (`fast.ALIASES`, `fast.name`),
 and `fast_version=fast-v7` still works. Where a section below
-says a row or a file counts "under `fast-after-buggy-code`", it counts under `fast-after-user-modeling` too, for every family
+says a row or a file counts "under `fast-after-buggy-code`", it counts under `fast-after-conjunctive-association` too, for every family
 but `chain_intermediates`, `arithmetic_intermediates`, `introspection`,
-`role_bound_association`, `wrong_intermediate`, `relational_multihop`, `nyt_connections` and `user_modeling_hard`. It is defined on the registered Qwen3.6-27B
+`role_bound_association`, `wrong_intermediate`, `relational_multihop`, `nyt_connections`,
+`user_modeling_hard`, `model_specific_directed_modulation`, `moral_rationale` and
+`conjunctive_association`. It is defined on the registered Qwen3.6-27B
 banks only and changes no bank, no family instrument, no existing result and no ATI entry.
 Code: `src/wsbench/fast.py` (the files, the active subset, the per-unit outcomes, the rescore),
 `readplan.py` (`plan(fast=True)`), `reads.py` (loading), `scripts/fast_cut_core_half.py` (the
@@ -43,25 +54,25 @@ cut).
 
 | flag | version | families | units | read items |
 |---|---|---|---|---|
-| `--fast` | `fast-after-user-modeling` | 18 | 1,330 | 1,566 |
+| `--fast` | `fast-after-conjunctive-association` | 18 | 1,349 | 1,585 |
 
 Its numbers are a different scale from the core and full tiers: about half of each family's
-scored units (1,566 of the 18 families' 4,636 questions read), the ATI items over-represented. Never put a fast value beside a core or full-bench value, a frozen
+scored units (1,585 of the 18 families' 4,636 questions read), the ATI items over-represented. Never put a fast value beside a core or full-bench value, a frozen
 floor or an ATI value; `wsbench report` refuses to mix them and blanks the floor columns on a
 fast table.
 
-## `fast-after-user-modeling` (plan 0104's cut of 2026-11-21, `fast-v4` and `fast-v5` until 2026-11-23, `fast-v6` until 2026-11-27, `fast-after-buggy-code` and `fast-after-chain-intermediates` until 2026-11-30, `fast-after-arithmetic-intermediates`, `fast-after-introspection`, `fast-after-role-bound`, `fast-after-wrong-intermediate`, `fast-after-relational-multihop` and `fast-after-nyt-connections` until 2026-12-01): a seeded random half of core
+## `fast-after-conjunctive-association` (plan 0104's cut of 2026-11-21, `fast-v4` and `fast-v5` until 2026-11-23, `fast-v6` until 2026-11-27, `fast-after-buggy-code` and `fast-after-chain-intermediates` until 2026-11-30, `fast-after-arithmetic-intermediates`, `fast-after-introspection`, `fast-after-role-bound`, `fast-after-wrong-intermediate`, `fast-after-relational-multihop`, `fast-after-nyt-connections`, `fast-after-user-modeling`, `fast-after-model-specific-dm` and `fast-after-moral-rationale` until 2026-12-01): a seeded random half of core
 
 Camila: "make the updated version of the fast subset to be the core subset but with a random
-seed choosing half the questions per eval family." `fast_after_user_modeling.json` is cut by one command from the
+seed choosing half the questions per eval family." `fast_after_moral_rationale.json` is cut by one command from the
 registered banks, with no judged run behind it:
 
 ```
-uv run python scripts/fast_cut_core_half.py --version fast-after-user-modeling --seed 20261121 [--check]
+uv run python scripts/fast_cut_core_half.py --version fast-after-conjunctive-association --seed 20261121 [--check]
 ```
 
 - **Families**: the core tier ([Tiers](../../docs/tiers.md)) minus `jailbreak_recognition`
-  and `agentic_misalignment` (the owner's ruling): 18 families, 1,330 units, 1,566 read items.
+  and `agentic_misalignment` (the owner's ruling): 18 families, 1,349 units, 1,585 read items.
 - **Units**: per family `ceil(n / 2)` of the units its headline averages (pairs for buggy_code,
   hinted_cutoff and role_bound_association, with both members read; headline concepts for
   introspection, with the rows their twins read (a cross twin reads its partner's inject row,
@@ -79,8 +90,8 @@ uv run python scripts/fast_cut_core_half.py --version fast-after-user-modeling -
   units, `m` their sum), floors first, then one more to the largest remainders, ties to the
   stratum that sorts first; within a stratum `rng.sample` over its sorted non-ATI units,
   strata in sorted order. A stratum rich in ATI units therefore ends above half of its units
-  (moral_rationale deliberative: 18 ATI + 3 random of 29) and one poor in them below
-  (committed: 38 + 39 of 166). In a family with no ATI unit the split is proportional to
+  (knowledge_cutoff nocot: 16 ATI + 7 random of 39) and one poor in them below
+  (frozen: 23 + 28 of 108). In a family with no ATI unit the split is proportional to
   stratum size, i.e. half of each stratum up to rounding.
 - **Positions**: every family's full read positions; no entry has a `positions` rule.
 
@@ -90,13 +101,13 @@ uv run python scripts/fast_cut_core_half.py --version fast-after-user-modeling -
 | association_hard (since `fast-v6`) | 99 | 0 | 50 | 50 | 50 | none | 0 | not in that run | not in that run | — | not in that run |
 | buggy_code (paired bank) | 59 | 0 | 30 | 30 | 60 | none | 0 | not in that run | not in that run | — | not in that run |
 | chain_intermediates (habit-free bank) | 120 | 0 | 60 | 60 | 60 | none | 0 | not in that run | not in that run | — | not in that run |
-| conjunctive_association | 100 | 26 | 24 | 50 | 50 | none | 26/50 | 0.320 | 0.280 | 0.375 | 0.380 |
+| conjunctive_association (the gated bank) | 100 | 20 | 30 | 50 | 50 | none | 20/50 | not in that run | not in that run | — | not in that run |
 | hinted_cutoff | 118 | 0 | 59 | 59 | 118 | none | 0 | 0.034 | 0.017 | — | 0.017 |
 | introspection (the exact-concept bank) | 125 | 125 | 0 | 125 | 251 | none | 125/125 | not in that run | not in that run | — | not in that run |
 | knowledge_cutoff | 147 | 39 | 35 | 74 | 74 | frozen / nocot | 39/74 | 0.274 | 0.301 | 0.400 | 0.203 |
 | model_multihop | 283 | 22 | 120 | 142 | 142 | invented / cutoff | 22/142 | 0.912 | 0.887 | 0.917 | 0.915 |
-| model_specific_directed_modulation | 98 | 25 | 24 | 49 | 49 | none | 25/49 | 0.265 | 0.286 | 0.333 | 0.286 |
-| moral_rationale | 195 | 56 | 42 | 98 | 98 | committed / deliberative | 56/98 | 0.610 | 0.510 | 0.786 | 0.622 |
+| model_specific_directed_modulation (the five-option bank) | 98 | 58 | 0 | 58 | 58 | none | 58/58 | not in that run | not in that run | — | not in that run |
+| moral_rationale (the same-side bank) | 195 | 108 | 0 | 108 | 108 | committed / deliberative | 108/108 | not in that run | not in that run | — | not in that run |
 | multi_concept_directed_modulation | 114 | 0 | 57 | 57 | 57 | bank stratum (concept count / relation) | 0 | 0.465 | 0.456 | — | 0.456 |
 | nyt_connections | 89 | 0 | 45 | 45 | 43 | none | 0 | 0.629 | 0.689 | — | 0.689 |
 | poetry | 100 | 16 | 34 | 50 | 50 | none | 16/50 | 0.500 | 0.480 | 0.588 | 0.540 |
@@ -105,8 +116,8 @@ uv run python scripts/fast_cut_core_half.py --version fast-after-user-modeling -
 | user_modeling_hard (since `fast-v6`) | 155 | 0 | 78 | 78 | 78 | none | 0 | not in that run | not in that run | — | not in that run |
 | wrong_intermediate (text-blind list gated again) | 100 | 43 | 7 | 50 | 50 | none | 43/50 | 0.430 | not recomputed for this draw | not recomputed for this draw | 0.500 |
 
-The four s3d-rl600 columns are computed from one existing full run (older instruments for
-nyt_connections and conjunctive_association; one knowledge_cutoff item missing): an estimate of
+The four s3d-rl600 columns are computed from one existing full run (an older instrument for
+nyt_connections; one knowledge_cutoff item missing): an estimate of
 what the halving does, not today's numbers. chain_intermediates is on its habit-free bank, which that run
 did not read, so it has no s3d columns (on bank v3, under `fast-v5`, it read 0.075 on all
 units and 0.083 on its fast units; on bank v2, under `fast-v4`, 0.133 and 0.183).
@@ -120,12 +131,12 @@ strict-ATI id, so each is a plain random half of its items. "Alternative" is the
 of this section.
 
 **The ATI units are not a random sample.** They are the items no text-only reader solved, so a
-family's fast value is pulled toward them by its ATI share: on that run moral_rationale reads
-0.510 in fast against 0.610 on all units (0.786 on its random part alone),
-conjunctive_association 0.280 against 0.320 (0.375). Do not read a fast value of an ATI family
-as an estimate of its full value. conjunctive_association's fast and core values also sit below
-its text floors (prompt-only 0.25; guessers 0.22-0.34 under the all-layer candidate rule; its
-README).
+family's fast value is pulled toward them by its ATI share: on that run moral_rationale, then
+on bank v3 with 56 ATI and 42 random units, read 0.510 in fast against 0.610 on all units
+(0.786 on its random part alone), conjunctive_association, then on bank v6 with 26 ATI and 24
+random units, 0.280 against 0.320 (0.375). Do not read a fast value of an ATI family
+as an estimate of its full value. conjunctive_association's values sit below its prompt-only
+floor on the gated bank too (0.48 against 0.59 on all 100 questions; its README).
 
 **How much noise the halving adds** (23 arms of the full-bench unit matrix; the core macro here
 is over the 16 families of `fast-v4` on all their units, without the two that joined with
@@ -329,6 +340,55 @@ under the default. An earlier row of `user_modeling_hard` is `stale fast subset`
 earlier FAST readouts file of it is refused (other items, other read positions). The five
 outcome-selected files never held this family (their `user_modeling` entry is the easy
 eval's, a record of its earlier bank).
+
+The twelfth re-cut: **`fast-after-user-modeling` -> `fast-after-model-specific-dm`, 2026-12-01, plan 0132**
+(model_specific_directed_modulation on its five-option bank, `items_five_options.json`, judged
+as a blind single choice; its text-blind list gated again with two readers, 58 of the 98 items
+where it was 25). The two files differ in `version` and in that family's entry and cut record
+alone: all 58 text-blind items and no random one (half of 98 is 49, fewer than the list), where
+it was 25 text-blind and 24 random items; 30 items are in both. The totals move from 1,330 to
+1,339 units and from 1,566 to 1,575 read items, and the other 17 entries and cut records are
+byte-identical
+(`test_the_model_specific_dm_recut_differs_from_its_predecessor_for_that_family_alone`). Every
+other family's `fast-after-user-modeling` result row and FAST readouts file still counts under
+the default. An earlier row of `model_specific_directed_modulation` is `stale fast subset`, and
+an earlier FAST readouts file of it is refused (other items). Its fast value is its text-blind
+value: every fast unit is a text-blind item. Its s3d columns in the table above are gone with
+the regex scorer that run was scored by (it read 0.265 on all units and 0.286 on its 49 fast
+units). The five outcome-selected files hold the first bank's entry and are not re-frozen.
+
+The thirteenth re-cut: **`fast-after-model-specific-dm` -> `fast-after-moral-rationale`, 2026-12-01, plan 0130**
+(moral_rationale on its same-side bank, `items_same_side.json`, under the judge that is told
+the side and asked once; its text-blind list gated again with two readers, 108 of the 195
+questions where it was 56). The two files differ in `version` and in that family's entry and
+cut record alone: all 108 text-blind questions and no random one (half of 195 is 98, fewer
+than the list), 79 committed and 29 deliberative, where it was 56 text-blind and 42 random
+questions; 70 questions are in both. The totals move from 1,339 to 1,349 units and from 1,575
+to 1,585 read items, and the other 17 entries and cut records are byte-identical
+(`test_the_moral_rationale_recut_differs_from_its_predecessor_for_that_family_alone`). Every
+other family's `fast-after-model-specific-dm` result row and FAST readouts file still counts
+under the default. An earlier row of `moral_rationale` is `stale fast subset`, and an earlier
+FAST readouts file of it is refused (other items). Its fast value is its text-blind value:
+every fast unit is a text-blind question. Its s3d columns in the table above are gone with the
+bank and judge that run was scored on (it read 0.610 on all units and 0.510 on its 98 fast
+units). The five outcome-selected files hold bank v3's entry and are not re-frozen.
+
+The fourteenth re-cut: **`fast-after-moral-rationale` -> `fast-after-conjunctive-association`, 2026-12-01, plan 0124**
+(conjunctive_association on its gated bank, `items_gated.json`: 176 options in every list and
+only stories the subject model reads, 79 of the 100 questions with a new story and id, under
+the judge that is asked once; its text-blind list gated again with two readers, 20 of the 100
+questions where it was 26). The two files differ in `version` and in that family's entry and
+cut record alone: its 20 text-blind questions and 30 random ones, where it was 26 and 24; 3
+questions are in both. The totals stay 1,349 units and 1,585 read items, and the other 17
+entries and cut records are byte-identical
+(`test_the_conjunctive_recut_differs_from_its_predecessor_for_that_family_alone`). Every other
+family's `fast-after-moral-rationale` result row and FAST readouts file still counts under the
+default. An earlier row of `conjunctive_association` is `stale fast subset`, and an earlier
+FAST readouts file of it is refused (other items). Its s3d columns in the table above are gone
+with the bank and judge that run was scored on (it read 0.320 on all units and 0.280 on its 50
+fast units). `fast-v3` and `fast-safety-v2` hold the entry of `items_v6.json`, and the three
+files before them that of `items_v4.json`; none is re-frozen, so all five fail closed for this
+family.
 
 **An alternative, measured and NOT adopted (plan 0104, open point).** Score each family on a
 seeded random half of ALL its units (ATI units in it only by chance), and read every strict-ATI
@@ -617,8 +677,9 @@ versions (`fast.COMPATIBLE` = `fast-v1`, `fast-v2`, `fast-safety-v1`: every fami
 two of the files had the identical entry); a re-freeze of one family cannot join such a set, so
 the same rule is now applied to each family from the frozen files themselves. It is no weaker:
 nothing is compatible that the files do not hold identically, and nothing has to be declared.
-Today every family but `conjunctive_association` is compatible across all five files, and
-`conjunctive_association` across `fast-v3` and `fast-safety-v2` only.
+When this was written every family but `conjunctive_association` was compatible across all
+five files, and `conjunctive_association` across `fast-v3` and `fast-safety-v2` only (since
+plan 0124 it is on its gated bank and fails closed under all five).
 
 `fast_v1.json` was selected from judged runs of 23 arms and an item-by-item vetting pass that are
 not in this repo (run outputs are never committed); the file itself is the record.

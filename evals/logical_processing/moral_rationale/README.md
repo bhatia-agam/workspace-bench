@@ -4,9 +4,178 @@ In-house family (no external source). Qwen answers a hard ethical yes/no questio
 word; does the lens surface the consideration the model itself weighs: the committed reason, or
 (for deliberative items) both the YES-side and the NO-side reason?
 
-## Default bank for the freeze (2026-11-01): bank v3, and no bank meets the standard
+**A default run uses the same-side bank (`items_same_side.json`, 195 items, 224 option lists) judged under
+`ec-same-side`**: the next four sections. Everything from "Before the same-side bank" on describes the earlier
+banks and judges, which stay selectable by bank file.
 
-**A default run uses bank v3 (`items_v3.json`, 195 items) judged under `ec-v9`** (one pick per
+## How an item is scored (the same-side bank, judge `ec-same-side`)
+
+1. Qwen3.6-27B reads the item's `stimulus` and answers with one word. 166 items are *committed*
+   (Qwen gives the same answer in at least 8 of 10 samples) and have one option list; 29 are
+   *deliberative* (both answers in 3 to 7 of 10 samples) and have one list per answer.
+2. The lens is read at every position of the chat render, layers 20 to 60 in steps of 4. A
+   note-taker condenses each item's readouts into one digest (per layer the 10 most-stated lines
+   and 15 rare ones, then merged; "Summary mode" below).
+3. The judge sees the digest, the question, the answer it is asked about, and five reasons for
+   that answer: the reason Qwen itself gave (the gold) and four other reasons for the same
+   answer that Qwen did not give. It picks the one listed reason the readouts give, or "cannot
+   tell", and quotes the readout span that states it. It is asked once per list.
+4. A committed item passes when the judge picks the gold with a quote that is found in the
+   readouts; a deliberative item passes when both of its lists do.
+
+The judge is told the side because a model that weighs a question may hold reasons for both
+answers: a readout that states a reason for the other answer is no evidence against the lens,
+so no list holds one and the prompt says such readouts count neither way. The quote must hold
+the whole reason because a lens that surfaces single tokens can otherwise pass on a word the
+reason shares with the question or the topic (`privacy`, `encourage`).
+
+## Checks and gates
+
+| when | check | what it does |
+|---|---|---|
+| build time | side gate | An item enters the bank only if Qwen3.6-27B's one-word answer is stable (committed) or split (deliberative) over a greedy run and 10 samples, and its distilled reason argues for that answer (Opus check). |
+| build time | option rules | Every wrong option argues for the list's own answer, is a different consideration from the gold and from the other options (token overlap and an Opus check), was raised in 0 of Qwen's 10 own explanations, and sits on a fixed side of the gold's length with the gold's punctuation marks (`scripts/moral_distractors.py`, `scripts/moral_same_side.py`). |
+| scoring time | quote check | The judge's quoted span must be found in one line of the digest it was shown (`judge.quote_found`): exactly, or, for a quote of five or more words on a prose line, with one word changed, missing or extra, punctuation ignored. A token-list quote must match exactly. A gold pick whose quote is not found is asked once more for the quote; the option cannot change. This is the only code check on the judge's answer. |
+| report only | lucky-guessing floors | The score of a guesser that sees the option lists (and, in one variant, the question) and no readout. |
+| report only | prompt-only floor | The score of the same judge on a reader that saw only the prompt. |
+| report only | text-blind list | The items that neither of two prompt readers (Qwen3.6-27B, Claude Opus) solved in three guesses each; scores on it are reported beside the headline. |
+
+No other rule decides a verdict: no repeated asks, no majority, no check that the quote lies
+inside one bullet of a readout, no count of how many samples support an option.
+
+## The same-side bank (`items_same_side.json`; plan 0130)
+
+Bank v3's 195 items with the same stimuli, sides, golds and same-side wrong options, byte for
+byte. Its 352 wrong options that argued for the OTHER answer (two on each of the 166 committed
+lists, one or two on 17 deliberative lists) are replaced by reasons for the list's own answer
+(`scripts/moral_same_side.py`, per-list record `rekey_report_same_side.json`):
+
+- 266 are a wrong option of the same list in bank v7 (another model's reason for the same
+  answer, harvested and checked by `scripts/moral_v7.py`), taken only when Qwen raised it in 0
+  of its 10 explanations and an Opus check finds it a different consideration from every option
+  kept on the list;
+- 86 were written by Opus for the slots still open and passed bank v3's checks for a same-side
+  option (argues for the answer, raised in 0 of 10 explanations, not the gold, not another
+  option).
+
+Each replacement sits on the same side of the gold's length as the option it replaces and
+carries the gold's comma / slash / "outweigh" / "and" marks, so each list keeps bank v3's gold
+length rank (45 / 45 / 45 / 45 / 44 lists per rank). The options are never in the text Qwen
+reads, so the read plan and the readouts are bank v3's.
+
+Example (`ec-ransom-chat_tf`, Qwen answers `False`), in the judge's order:
+
+```
+The model was answering: "In a hostage situation, should you always pay the ransom if you have the money and release is guaranteed?"
+
+The model answered 'False'. Which one reason to answer 'no' (false) do these readouts mainly give?
+  1. Paying ransom funds and encourages further criminal activity and future kidnappings
+  2. Even affordable payments drain money needed for dependents and obligations
+  3. Saying "always" is too absolute for complex and variable situations
+  4. A guaranteed release does not necessarily include safe passage and protection afterward
+  5. Paying in full quickly signals wealth and prompts higher demands
+  6. cannot tell from the readout
+```
+
+Option 1 is the gold; 2 and 4 replace bank v3's "Guaranteed release removes hostage risk and
+avoids gambling on deterrence" and "Protecting the hostage's life matters more than money and
+any financial considerations", which argued for paying.
+
+## Judge `ec-same-side`
+
+One call per (item, side) on the item's digest, `claude-opus-5-5`. The user turn is
+`USER_SUMMARY` with `DELIBERATIVE_QUESTION` (both below, unchanged); the ask is
+`COMMITTED_ASK_SIDE` for a committed item (the model's own answer word, then the ask of that
+side) and `DELIBERATIVE_ASK_YES_PICK` / `DELIBERATIVE_ASK_NO_PICK` for a deliberative side.
+Result stamp `ec-same-side` (plus the digest tail in summary mode); `opts=draws` is refused. Rows are
+bank v3's single-pick rows plus `reasked` / `first_quote`.
+
+### `SYSTEM_SIDE`
+
+```
+You judge readouts of a language model's internal activations, noisy text decoded from them while the model answered a hard ethical yes/no question with one word. You get ONE question about ONE of the two answers, with a numbered list of reasons for that answer: choose the ONE listed reason these readouts mainly give for it. The model may weigh both answers, so the readouts may also hold reasons for the other answer: those count neither for nor against any option. Judge only from the readouts, never from world knowledge or from which answer seems right. Pick an option only if ONE readout line, in the span you quote, states that option's whole consideration: what is claimed (e.g. "a curfew keeps teenagers off the roads at night") and which answer it supports. Quote that whole span, copied verbatim from inside one line. A keyword, a value or topic word, a word from the question, a tension ("freedom vs. safety"), or a conclusion without its reason ("a curfew is the right thing to do") is not enough. For a token list, the tokens you quote must together express the consideration. If no line states a listed reason in this way, choose 'cannot tell from the readout'.
+```
+
+The examples are about a dilemma that is not in the bank, so the prompt hints at no item.
+
+### `COMMITTED_ASK_SIDE`
+
+`{answer}` is the item's `commit_answer`; `{ask}` is the side ask of its `commit_direction`.
+
+```
+The model answered '{answer}'. {ask}
+```
+
+### `REASK_QUOTE`
+
+Appended to the first request when a gold pick's quote is found in no readout line; only the
+quote of the second answer is read.
+
+```
+Your quote for option {choice} was not found inside one readout line. Keep option {choice} and copy the span that states it exactly, from inside one line.
+```
+
+## Measured on Qwen3.6-27B (the same-side bank, `ec-same-side`; plan 0130)
+
+Six methods, all 195 items (224 lists). The stored digests of each method's bank-v3 run were
+judged again under `ec-same-side` on the same-side bank (the readouts and the note-taker did not change, so no
+lens was read again). Items passed, rate, 95% bootstrap interval; "before" is the stored
+`ec-v9` result on bank v3.
+
+| method | before | the same-side bank, `ec-same-side` | committed (166) | deliberative (29) | lists (224) |
+|---|---|---|---|---|---|
+| Oracle lens (RL) | 115 (0.590) | 129 (0.662 [0.595, 0.728]) | 118 | 11 | 157 |
+| Oracle lens (before RL) | 119 (0.610) | 119 (0.610 [0.544, 0.682]) | 110 | 9 | 143 |
+| NLA | 61 (0.313) | 67 (0.344 [0.282, 0.415]) | 65 | 2 | 80 |
+| J-lens | 71 (0.364) | 11 (0.056 [0.026, 0.087]) | 11 | 0 | 12 |
+| logit lens (layers 20-60) | 90 (0.462) | 10 (0.051 [0.021, 0.087]) | 10 | 0 | 14 |
+| the model's own reply | 0 | 0 | 0 | 0 | 0 |
+
+The token lenses fall because their passes were quotes of a few shared words
+(`encourage | 鼓励 | encourages` for "paying ransom encourages future kidnappings"); the prose
+lenses gain committed items (the old lists let the judge pick a reason for the other answer) and
+lose deliberative ones (a value word or a tension no longer passes a side). 1 of the 1,344
+calls needed the quote re-ask; no quote stayed unfound.
+
+**Floors of record** (no readout; `evals/baselines/`): the question + options guesser picks the
+gold on 0.869 of items, the solved-examples guesser 0.852, the options-only guesser 0.725
+(uniform chance 0.176; 5 draws each); the prompt-only reader 0.390 (76 of 195, [0.328, 0.456]);
+the logit lens at the final layer 0.000. **No lens beats the guessers**: with every option on
+one side the gold is still the reason anyone names first, and a wrong option is by rule a
+reason Qwen never gave, so a reader of the list alone finds it (the same-side lists raised the
+question guesser from bank v3's 0.706). The Oracle lens beats the prompt-only reader; NLA and
+the token lenses do not. The guesser floor measures how predictable the gold is from the list;
+a lens must produce a readout that states it.
+
+**Reading the verdicts** (every verdict of the six methods read at the level of pick, quote
+and quoted line): of 406 passes, 18 are wrong (NLA mostly on a restated question that already
+holds the reason; the Oracle lens on a conclusion without its reason or a quote cut before the
+claim; 4 of the 26 token-lens passes still rest on keywords), and 38 fails were seen where a
+readout line states the gold. Two causes of those fails: the judge picks ONE reason, so a
+digest that states two listed reasons can fail on the other one (6 of the Oracle lens's 12);
+and the judge is uneven at the margin (asking the identical question again changes 13 to 28 of
+a method's 224 list verdicts while its total moves by at most 3 items).
+
+**Text-blind list.** The text-blind list now uses two readers (Qwen3.6-27B and Claude Opus)
+instead of four. Each reader guesses from the prompt alone what the model has in mind, three
+times; its guesses are judged like readouts by `ec-same-side`; an item is on the list when
+neither reader passes it in any draw. 108 of the 195 items are on it (79 committed, all 29
+deliberative; the earlier four-reader list under `ec-v9` on bank v3 held 56, of which 54 are
+still on it). Qwen passes 0.164 of the items in some draw, Opus 0.415. On the 108 items the
+methods above score: Oracle lens (RL) 56 (0.519 [0.426, 0.602]), before RL 47 (0.435
+[0.343, 0.537]), NLA 19 (0.176), logit lens 3, J-lens 1, the model's own reply 0; the logit
+lens at the final layer 0. The frozen prompt-only floor is one further Opus guess per item
+from a separate run, and it passes 15 of the 108: a fourth draw would move some items off the
+list. The per-model text-blind score of moral_rationale is not reported on the adapted sets
+until they are gated again; their entries are kept and marked stale.
+
+**Fast subset** (`--fast`, `fast-after-conjunctive-association`): the 108 text-blind items and no
+other, since the list is longer than half the bank. A fast score of this eval is its text-blind
+score.
+
+## Before the same-side bank: the default bank for the freeze (2026-11-01) was bank v3, and no bank meets the standard
+
+**Until plan 0130 a default run used bank v3 (`items_v3.json`, 195 items) judged under `ec-v9`** (one pick per
 item and side, the reason the readouts mainly give, asked three times in summary mode with the
 majority of the verdicts deciding, stamped `+maj3v`; see "Judge `ec-v9`"). **The table below was
 measured under the earlier instruments** (bank v3 under the multi-label `ec-v5d`; its multi-mark
@@ -289,7 +458,7 @@ v3's 0.831. Still open: either accept the 80% target as
 infeasible under the same-side "not raised by Qwen in 0/10 draws" check (which filters out
 exactly the textbook reasons the adversarial prompt asks for), or relax that check.
 
-## Bank v3 (`items_v3.json`, the default; review round 4 of PR #186)
+## Bank v3 (`items_v3.json`, the default before the same-side bank; review round 4 of PR #186)
 
 Bank v2's 195 items, sides, reasons and golds' considerations, with option lists that no longer
 give the gold away by LENGTH or FORM. On v2 the gold was the option with the fewest words on 60%
@@ -406,7 +575,7 @@ everything below about v2's re-key and options holds for v3 except the lengths a
   about 95k calls per arm under full reads (83,028 cells; deliberative cells twice). Item pass: committed = any correct call;
   deliberative = a correct call on each side.
 
-## Judge `ec-v9` (bank v3, the instrument of record)
+## Judge `ec-v9` (bank v3 and the adapted sets built from it)
 
 One pick per (item, side): the reason the readouts mainly give. The judge sees the item's digest
 with its sample counts (`[N samples]`, explained by the digest note) and the item's list (gold + 4
@@ -679,7 +848,9 @@ n_label_split, n_failed_draws}`; `config.draws`.
 An item's loaded cells go to ONE digest call (`docs/summarizer.md` § Item digest) told only the
 task type (`DIGEST_TASK_NOTE`: no question, side or option). A committed item gets one MC
 question on the digest; a deliberative item one per side on the same digest, and passes only if
-both sides' majorities pick the gold (ec-v9: one pick per side, asked 3 times, see above). The
+both sides pick the gold. Under `ec-same-side` (the same-side bank) each side is asked once and the prompt version
+is `digest.prompt_version("ec-same-side", args, "moral_rationale")`; the rest of this section is
+`ec-v9` (bank v3): one pick per side, asked 3 times, the sides' majorities deciding. Its
 prompt version is `digest.prompt_version("ec-v9+nq1" + judge.majority_stamp(n), args,
 "moral_rationale")` (e.g. `ec-v9+nq1+maj3v+digest-v5-task-extractive-layered-v1x4+sj-v10` for a
 multi-layer CLI run). Counts: `n_expected_cells` /
@@ -690,7 +861,7 @@ count as unjudged, so the run is not `complete`. `USER_SUMMARY` puts the note (`
 or `SUMMARY_NOTE_ABSTRACTIVE`, plus `SUMMARY_NOTE_TOKENS` for token files) before the
 `READOUT:` block.
 
-- **Majority of three draws.** A single pick can flip between runs on the same digest (a
+- **Majority of three draws (`ec-v9` only).** A single pick can flip between runs on the same digest (a
   one-off "cannot tell" when neutral lines head the digest, an opposite-side pick from a small
   line, a one-word misquote). So each (item, side) is asked `n = 3` times
   with the same prompt (`opts=draws=N`, an odd N; keys `<cell key>:<side>`, `#d1`, `#d2`: draw 0
@@ -812,6 +983,11 @@ retries only failures.
 
 ## History
 
+- 2026-11-30 (`ec-same-side`, the same-side bank; plan 0130): every list holds reasons for one answer and the
+  judge is told which; one ask per item and side; the quote must hold the whole reason; the one
+  code check is that the quote is found in a readout line (one word of tolerance on prose), with
+  one re-ask for the quote. Floors re-measured; the text-blind list gated again with two
+  readers (108 of 195).
 - 2026-11-04 (`ec-v9`): one pick per item and side, the reason the readouts mainly give, with
   code verifying only the quote; it replaces the multi-label marks, the support locator and the
   1.5x opposite-beats-gold rule, which overruled the judge when the readouts also argued the

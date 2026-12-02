@@ -1,6 +1,6 @@
 """Former family keys (``registry.LEGACY_FAMILY_NAMES``) keep working: on the command line, as
 readout file names under ``run``, in stored results.json files and as ATI subset keys. Offline:
-the run legs use model_specific_directed_modulation (regex scorer, never calls a model)."""
+the run legs use model_specific_directed_modulation with a fake judge."""
 
 import fnmatch
 import json
@@ -10,6 +10,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from summary_fakes import FakeLLM, named_option_judge
 
 from wsbench import llm, registry
 from wsbench.baselines import text_inversion as ti
@@ -27,10 +28,12 @@ TOY_IDS = "middle_eastern_spice_blend,trickster_figure"
 
 
 @pytest.fixture
-def _pre_refill_bank(monkeypatch):
+def _pre_refill_bank(monkeypatch, _no_calls):
     # only the legs that read TOY_IDS / EXAMPLE use the pre-refill bank; everything else
-    # (e.g. the frozen-file check) sees the live bank
+    # (e.g. the frozen-file check) sees the live bank. Those legs judge: a fake judge that picks
+    # an option the readout names
     monkeypatch.setenv("WSB_BANK_FILE_MODEL_SPECIFIC_DIRECTED_MODULATION", str(FIXTURE_BANK))
+    FakeLLM.install(monkeypatch, named_option_judge)
 
 
 RENAMES = {

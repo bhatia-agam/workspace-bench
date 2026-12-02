@@ -6,14 +6,74 @@
   "k": 10,
   "sampling": "tokens10",
   "model": "Qwen/Qwen3.6-27B",
-  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer of the reproduce commands): every item of the regated banks of user_modeling (126) and user_modeling_hard (155) read in one run on 2026-11-30 at the request sentence and the template tail (21 positions)",
+  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (B200; the bundled producer of the reproduce commands): all 100 plan rows of conjunctive_association (the gated bank) read in one run on 2026-11-30 (Pacific time), source = the branch of plan 0124",
   "bench": {
-   "judged": "branch eval/user-modeling (plan 0122) on main d31b7abb: user_modeling (um-blind+bank-regated) and user_modeling_hard (umh-blind+bank-regated), summary instruments, layers=63; every digest and judge call new (Message Batches)",
-   "note": "partial freeze of two families; the readouts sidecars carry the banks' own plan_sha"
+   "judged": "the branch of plan 0124 (2026-11-30 Pacific time): conjunctive_association on its registered bank (items_gated.json, 100 items), summary instrument comp-one-call+bank-gated+ask1, layers=63; every digest and judge call new",
+   "note": "partial freeze of one family (the gated bank replaces the bank v6 entry); the readouts sidecar carries the gated bank's own plan_sha; the entry has no ati part: the family's ATI entry awaits its re-gate on the gated bank"
   },
-  "verified": "user_modeling: 2646 cells = 126 items x 21 sites, 0 missing, 0 unjudged, complete, 32 of 126 pass; user_modeling_hard: 3255 cells = 155 items x 21 sites, 0 missing, 0 unjudged, complete, 18 of 155 pass",
+  "verified": "conjunctive_association: every plan row has its cells, complete; 0 of 100 items pass",
   "measured": "2026-11-30",
   "kept_from": [
+   {
+    "families": [
+     "moral_rationale"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63], store=none) on one Modal GPU (the bundled producer of the reproduce commands): all 195 items of the moral_rationale same-side bank read in one run on 2026-11-30, source snapshot = branch eval/moral-rationale (on main d31b7abb)",
+     "bench": {
+      "judged": "branch eval/moral-rationale (2026-11-30, plan 0130): moral_rationale on its registered same-side bank (items_same_side.json, 195 items), summary instrument ec-same-side, layers=63; every digest and judge call new",
+      "note": "partial re-freeze of one family (the same-side bank and judge ec-same-side replace the ec-v9 entry); the readouts sidecar carries the plan_sha this bank shares with bank v3; the ati part is the same readouts judged on the two-reader text-blind list (108 ids, panel-qwen-opus)"
+     },
+     "verified": "moral_rationale: every plan item has its cells (7548 cells, 0 missing, 0 unjudged), complete; 0 of 195 pass (224 lists cannot tell); the ec-v9 entry was 0.138 (27/195)",
+     "measured": "2026-11-30"
+    }
+   },
+   {
+    "families": [
+     "model_specific_directed_modulation"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU: all 98 items of model_specific_directed_modulation read in one run on 2026-11-30 from the plan 0132 branch (the five-option bank, items_five_options.json; the read plan is the first bank's, plan_sha ef00b1f9...)",
+     "bench": {
+      "judged": "plan 0132 branch on main d31b7abb (2026-11-30): model_specific_directed_modulation on its registered five-option bank (items_five_options.json, 98 items), summary instrument msdm-mc-2026-11-30+five-options, layers=63; every digest and judge call new",
+      "note": "partial freeze of one family (the judged instrument replaces the regex entry); the text-blind part is the same readouts judged on the two-reader list (58 items)"
+     },
+     "verified": "model_specific_directed_modulation: every plan item has its cells (98 items, 0 missing, 0 unjudged), complete; 3 of 98 pass, 1 wrong option, 94 cannot tell"
+    }
+   },
+   {
+    "families": [
+     "user_modeling",
+     "user_modeling_hard"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer of the reproduce commands): every item of the regated banks of user_modeling (126) and user_modeling_hard (155) read in one run on 2026-11-30 at the request sentence and the template tail (21 positions)",
+     "bench": {
+      "judged": "branch eval/user-modeling (plan 0122) on main d31b7abb: user_modeling (um-blind+bank-regated) and user_modeling_hard (umh-blind+bank-regated), summary instruments, layers=63; every digest and judge call new (Message Batches)",
+      "note": "partial freeze of two families; the readouts sidecars carry the banks' own plan_sha"
+     },
+     "verified": "user_modeling: 2646 cells = 126 items x 21 sites, 0 missing, 0 unjudged, complete, 32 of 126 pass; user_modeling_hard: 3255 cells = 155 items x 21 sites, 0 missing, 0 unjudged, complete, 18 of 155 pass",
+     "measured": "2026-11-30"
+    }
+   },
    {
     "families": [
      "association",
@@ -295,26 +355,6 @@
    },
    {
     "families": [
-     "conjunctive_association"
-    ],
-    "source": {
-     "protocol": "logit-lens-L63-v1",
-     "method": "logit_lens",
-     "layer": 63,
-     "k": 10,
-     "sampling": "tokens10",
-     "model": "Qwen/Qwen3.6-27B",
-     "producer": "wsb-bp Modal producer (olens_suite/workspace_bench/wsbench_public_modal.py, arm logitlens-L63, commit d6fc56523): wsbench.produce.methods.LogitLens.read batched (final_norm on fp32 h, @ W_U^T, top-10, scores rounded to 4 places); cells captured by the bench Producer backend. Items whose plan row is unchanged since v1.0.0 keep their 2026-11-05 cells; items added or changed by a later bank were produced by the same arm on 2026-11-07 at the plans of main 9c8be3b9 (qmain run)",
-     "bench": {
-      "judged": "branch camila/0103-conj-shared-axis on main bfba4736 (2026-11-21): conjunctive_association re-judged on bank v6 (shared-axis distractors with their twins) under comp-v6 (a qualifier required only where two listed options differ in it; summary instrument comp-v6+bank-v6+maj), layers=63, from the cached 2026-11-17 judged run (qmain_v2/judged/logitlens-L63/L63); every digest replayed from cache, every MC call new",
-      "note": "partial re-freeze of one family; readouts plan_sha equals current main's (bank v6 keeps bank v4's read plan)"
-     },
-     "verified": "conjunctive_association: every plan item has its cells (0 missing, 0 unjudged cells); value 0.000 as in the 2026-11-17 entry",
-     "measured": "2026-11-21 (re-judge of the 2026-11-17 readouts)"
-    }
-   },
-   {
-    "families": [
      "multi_concept_directed_modulation"
     ],
     "source": {
@@ -337,8 +377,6 @@
     "families": [
      "basic_readout_st",
      "basic_readout",
-     "model_specific_directed_modulation",
-     "moral_rationale",
      "multihop_st",
      "multihop",
      "multilingual_st",
@@ -1750,7 +1788,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "comp-v6+bank-v6+maj+digest-v5-task-extractive+sj-v10",
+  "instrument": "comp-one-call+bank-gated+ask1+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -1774,121 +1812,121 @@
    "layer_mode": "union"
   },
   "decided": {
-   "q01_a": false,
+   "q01_a2": false,
    "q01_b": false,
    "q01_c": false,
-   "q01_d": false,
+   "q01_d2": false,
    "q01_e": false,
-   "q01_f": false,
-   "q01_g": false,
-   "q01_h": false,
-   "q01_i": false,
+   "q01_f2": false,
+   "q01_g2": false,
+   "q01_h2": false,
+   "q01_i2": false,
    "q01_j": false,
    "q02_a": false,
-   "q02_b": false,
-   "q02_c": false,
-   "q02_d": false,
-   "q02_e": false,
-   "q02_f": false,
-   "q02_g": false,
-   "q02_h": false,
-   "q02_i": false,
-   "q02_j": false,
-   "q03_a": false,
+   "q02_b2": false,
+   "q02_c2": false,
+   "q02_d2": false,
+   "q02_e2": false,
+   "q02_f2": false,
+   "q02_g2": false,
+   "q02_h2": false,
+   "q02_i2": false,
+   "q02_j2": false,
+   "q03_a2": false,
    "q03_b": false,
    "q03_c": false,
    "q03_d": false,
    "q03_e": false,
-   "q03_f": false,
-   "q03_g": false,
-   "q03_h": false,
-   "q03_i": false,
-   "q03_j": false,
-   "q04_a": false,
+   "q03_f2": false,
+   "q03_g2": false,
+   "q03_h2": false,
+   "q03_i2": false,
+   "q03_j2": false,
+   "q04_a2": false,
    "q04_b": false,
-   "q04_c": false,
+   "q04_c2": false,
    "q04_d": false,
    "q04_e": false,
    "q04_f": false,
    "q04_g": false,
    "q04_h": false,
-   "q04_i": false,
-   "q04_j": false,
-   "q05_a": false,
-   "q05_b": false,
-   "q05_c": false,
-   "q05_d": false,
-   "q05_e": false,
-   "q05_f": false,
-   "q05_g": false,
-   "q05_h": false,
-   "q05_i": false,
-   "q05_j": false,
+   "q04_i2": false,
+   "q04_j2": false,
+   "q05_a2": false,
+   "q05_b2": false,
+   "q05_c2": false,
+   "q05_d2": false,
+   "q05_e2": false,
+   "q05_f2": false,
+   "q05_g2": false,
+   "q05_h2": false,
+   "q05_i2": false,
+   "q05_j2": false,
    "q06_a": false,
    "q06_b": false,
-   "q06_c": false,
-   "q06_d": false,
-   "q06_e": false,
-   "q06_f": false,
-   "q06_g": false,
-   "q06_h": false,
-   "q06_i": false,
-   "q06_j": false,
+   "q06_c2": false,
+   "q06_d2": false,
+   "q06_e2": false,
+   "q06_f2": false,
+   "q06_g2": false,
+   "q06_h2": false,
+   "q06_i2": false,
+   "q06_j2": false,
    "q07_a": false,
-   "q07_b": false,
-   "q07_c": false,
-   "q07_d": false,
-   "q07_e": false,
-   "q07_f": false,
-   "q07_g": false,
-   "q07_h": false,
-   "q07_i": false,
-   "q07_j": false,
-   "q08_a": false,
-   "q08_b": false,
-   "q08_c": false,
-   "q08_d": false,
-   "q08_e": false,
-   "q08_f": false,
-   "q08_g": false,
-   "q08_h": false,
-   "q08_i": false,
-   "q08_j": false,
-   "q09_a": false,
-   "q09_b": false,
-   "q09_c": false,
-   "q09_d": false,
-   "q09_e": false,
-   "q09_f": false,
-   "q09_g": false,
-   "q09_h": false,
-   "q09_i": false,
-   "q09_j": false,
+   "q07_b2": false,
+   "q07_c2": false,
+   "q07_d2": false,
+   "q07_e2": false,
+   "q07_f2": false,
+   "q07_g2": false,
+   "q07_h2": false,
+   "q07_i2": false,
+   "q07_j2": false,
+   "q08_a2": false,
+   "q08_b2": false,
+   "q08_c2": false,
+   "q08_d2": false,
+   "q08_e2": false,
+   "q08_f2": false,
+   "q08_g2": false,
+   "q08_h2": false,
+   "q08_i2": false,
+   "q08_j2": false,
+   "q09_a2": false,
+   "q09_b2": false,
+   "q09_c2": false,
+   "q09_d2": false,
+   "q09_e2": false,
+   "q09_f2": false,
+   "q09_g2": false,
+   "q09_h2": false,
+   "q09_i2": false,
+   "q09_j2": false,
    "q10_a": false,
-   "q10_b": false,
+   "q10_b2": false,
    "q10_c": false,
-   "q10_d": false,
+   "q10_d2": false,
    "q10_e": false,
-   "q10_f": false,
-   "q10_g": false,
-   "q10_h": false,
-   "q10_i": false,
-   "q10_j": false
+   "q10_f2": false,
+   "q10_g2": false,
+   "q10_h2": false,
+   "q10_i2": false,
+   "q10_j2": false
   },
   "digest_unserved": [],
-  "written": "2026-11-21T01:26:38+00:00",
+  "written": "2026-12-01T14:54:37+00:00",
   "protocol": "logit-lens-L63-v1",
-  "plan_sha": "8de78629e9e58daf639c08a4c006dd2ae6887ec854f58341235d79691c47af55",
+  "plan_sha": "64c8b94405cc76bc440609ca4d4e534510cdeaebf9490380cbbe5e31db905773",
   "ati": {
    "rate": 0.0,
    "ci95": [
     0.0,
     0.0
    ],
-   "n_items": 26,
-   "n_items_decided": 26,
+   "n_items": 20,
+   "n_items_decided": 20,
    "complete": true,
-   "instrument": "comp-v6+bank-v6+maj+digest-v5-task-extractive+sj-v10"
+   "instrument": "comp-one-call+bank-gated+ask1+digest-v5-task-extractive+sj-v10"
   }
  },
  "directed_modulation": {
@@ -2416,11 +2454,11 @@
   }
  },
  "model_specific_directed_modulation": {
-  "rate": 0.01020408163265306,
+  "rate": 0.030612244897959183,
   "saturated": false,
   "ci95": [
    0.0,
-   0.030612244897959183
+   0.07142857142857142
   ],
   "metric": "pass_rate",
   "higher_is_better": true,
@@ -2433,7 +2471,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "dmcd-regex-2026-10-23+joined-2026-10-30+digest-v5-task-extractive+sj-v10",
+  "instrument": "msdm-mc-2026-11-30+five-options+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -2491,7 +2529,7 @@
    "s2_classical_orthogonal_polynomial_family": false,
    "s3b1_aeshna_species": false,
    "s3b1_asian_hornbill_species": false,
-   "s3b1_seadragon_species": false,
+   "s3b1_seadragon_species": true,
    "s3b1_british_malting_barley_variety": false,
    "s3b1_long_ashton_cider_apple_taste_classifica": false,
    "s3b1_ukrainian_sviata_vecheria_christmas_eve_": false,
@@ -2524,7 +2562,7 @@
    "s3b2_spacecraft_mission_to_visit_titan": false,
    "s3b2_hypothalamic_neuropeptide": false,
    "s4rf2_north_american_dung_beetle_species": false,
-   "s4rf1_crowned_pigeon_species_goura": false,
+   "s4rf1_crowned_pigeon_species_goura": true,
    "s4rf4_west_african_mongoose_species": false,
    "s4rf1_argiope_species": false,
    "s4rf1_varactor_doping_profile": false,
@@ -2557,27 +2595,27 @@
    "s4rf4_fictional_penguin_character": false
   },
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-12-01T13:06:09+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "ef00b1f9ec23cda8340e146cb34219fc56795f1585cd6856afd8682b8411e782",
   "ati": {
-   "rate": 0.04,
+   "rate": 0.017241379310344827,
    "ci95": [
     0.0,
-    0.12
+    0.05172413793103448
    ],
-   "n_items": 25,
-   "n_items_decided": 25,
+   "n_items": 58,
+   "n_items_decided": 58,
    "complete": true,
-   "instrument": "dmcd-regex-2026-10-23+joined-2026-10-30+digest-v5-task-extractive+sj-v10"
+   "instrument": "msdm-mc-2026-11-30+five-options+digest-v5-task-extractive+sj-v10"
   }
  },
  "moral_rationale": {
-  "rate": 0.13846153846153847,
+  "rate": 0.0,
   "saturated": false,
   "ci95": [
-   0.09230769230769231,
-   0.18974358974358974
+   0.0,
+   0.0
   ],
   "metric": "pass_rate",
   "higher_is_better": true,
@@ -2590,7 +2628,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "ec-v9+nq1+maj3v+digest-v5-task-extractive+sj-v10",
+  "instrument": "ec-same-side+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -2615,19 +2653,19 @@
   },
   "decided": {},
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-12-01T13:41:51+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "7df27116f24692577db9b6fae3ab6ba8fbfeba398fc0c15d49b729ce40b1502f",
   "ati": {
-   "rate": 0.017857142857142856,
+   "rate": 0.0,
    "ci95": [
     0.0,
-    0.05357142857142857
+    0.0
    ],
-   "n_items": 56,
-   "n_items_decided": 56,
+   "n_items": 108,
+   "n_items_decided": 108,
    "complete": true,
-   "instrument": "ec-v9+nq1+maj3v+digest-v5-task-extractive+sj-v10"
+   "instrument": "ec-same-side+digest-v5-task-extractive+sj-v10"
   }
  },
  "multi_concept_directed_modulation": {

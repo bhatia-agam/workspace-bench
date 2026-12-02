@@ -1,5 +1,4 @@
-"""Round 4 (Camila r2 MC leakage standard): the lucky-guessing ``topic`` guesser and the
-conjunctive family rule recorded beside the per-draw mean."""
+"""Round 4 (Camila r2 MC leakage standard): the lucky-guessing ``topic`` guesser."""
 
 import json
 from pathlib import Path
@@ -63,31 +62,21 @@ def test_topic_variant_runs_and_records_its_topics_version(tmp_path, monkeypatch
     r = lg.run_family("conjunctive_association", "topic", judge=judge, out=tmp_path, draws=3)
     assert r["topics"] == lg.topics_version("conjunctive_association")
     assert seen and all("You are told the topic" in c.user for c in seen)
-    assert "family_rule" in r["aggregate"]
-
-
-def test_conjunctive_rule_is_the_majority():
-    # the judge's rule has no inverted-twin veto, so neither has the guesser's
-    it = lg.Item("x", [["a", "b", "c"]], [1])
-    d = [{"picks": [p], "correct": p == 1, "n_invalid": 0} for p in (1, 1, 3)]
-    assert lg.conjunctive_rule(d, it) is True
-    d = [{"picks": [p], "correct": p == 1, "n_invalid": 0} for p in (1, 1, 2)]
-    assert lg.conjunctive_rule(d, it) is True  # a twin pick is one non-gold vote
-    d = [{"picks": [p], "correct": p == 1, "n_invalid": 0} for p in (1, 3, 3)]
-    assert lg.conjunctive_rule(d, it) is False  # one gold draw of three
-    assert lg.conjunctive_rule([None, None, None], it) is None
+    # the judge asks once per item, so the guesser is read per draw: no family rule
+    assert "family_rule" not in r["aggregate"] and "family_chance" not in r["aggregate"]
 
 
 def test_frozen_floors_are_read_by_the_standard():
-    """review of #202 round 4: the frozen conjunctive floors are read under the family's rule
-    (``lucky_guessing.standard``: ``family_rule`` against ``family_chance``), not the per-draw
-    mean against the per-draw uniform (which passed while the rule failed); the verdicts are
-    recorded in evals/association/conjunctive_association/README.md (Floors)."""
+    """The frozen conjunctive floors are read under the family's rule
+    (``lucky_guessing.standard``). The judge asks once per item, so that is the per-draw mean
+    against the per-draw uniform; the verdicts are recorded in
+    evals/association/conjunctive_association/README.md (Floors). Until the floors are refrozen
+    on the gated bank the stale entry is dropped by ``lg.floors()`` (a KeyError here)."""
     e = lg.floors()["conjunctive_association"]
     rows = {(r["variant"], r["rule"]): r for r in lg.standard("conjunctive_association", e)}
     for v in ("blind", "described", "topic"):
-        r = rows[(v, "family_rule")]
-        assert r["value"] == e[v]["family_rule"] and r["chance"] == e[v]["family_chance"]
+        r = rows[(v, "mean")]
+        assert r["value"] == e[v]["mean"] and r["chance"] == e[v]["analytic_floor"]
     assert e["topic"]["topics"] == lg.topics_version("conjunctive_association")
 
 

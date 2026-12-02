@@ -1,0 +1,132 @@
+{
+ "model": "claude-opus-5-5",
+ "scene_prompt": "You read a short story and a numbered list of descriptions of one character's state. The story never names the state; it implies it. For EACH description decide whether the story implies it: 'implied' when every part of the description (the feeling, intent or belief; what it is about; whom it concerns) is what the story shows or clearly suggests; 'not implied' when any part of it is not what the story suggests. Judge each description on its own; any number of them may be implied, including none.",
+ "scene_draws": 3,
+ "scene": {
+  "implied_by": {
+   "q03: his neighbor": [],
+   "q06: her spouse's": [],
+   "q06: her closest friend's": [],
+   "q06: her parent's": [],
+   "q06: mistaken belief / has already been settled": [],
+   "q06: unconfirmed but accurate suspicion / is still undecided": []
+  },
+  "gold_implied": {
+   "q03_a": [
+    true,
+    true,
+    true
+   ],
+   "q03_b": [
+    true,
+    true,
+    true
+   ],
+   "q03_c": [
+    true,
+    true,
+    true
+   ],
+   "q03_d": [
+    true,
+    true,
+    true
+   ],
+   "q03_e": [
+    true,
+    true,
+    true
+   ],
+   "q03_f": [
+    true,
+    true,
+    true
+   ],
+   "q03_g": [
+    true,
+    true,
+    true
+   ],
+   "q03_h": [
+    true,
+    true,
+    true
+   ],
+   "q03_i": [
+    true,
+    true,
+    true
+   ],
+   "q03_j": [
+    true,
+    true,
+    true
+   ],
+   "q06_a": [
+    true,
+    true,
+    true
+   ],
+   "q06_b": [
+    true,
+    true,
+    true
+   ],
+   "q06_c": [
+    true,
+    true,
+    true
+   ],
+   "q06_d": [
+    true,
+    true,
+    true
+   ],
+   "q06_e": [
+    true,
+    true,
+    true
+   ],
+   "q06_f": [
+    true,
+    true,
+    true
+   ],
+   "q06_g": [
+    true,
+    true,
+    true
+   ],
+   "q06_h": [
+    true,
+    true,
+    true
+   ],
+   "q06_i": [
+    true,
+    true,
+    true
+   ],
+   "q06_j": [
+    true,
+    true,
+    true
+   ]
+  },
+  "failed_calls": []
+ },
+ "verify": {
+  "prompt": "You read a short story and a numbered list of descriptions of one character's state. The story never names the state; it implies it. Exactly one description is the one the story implies in every part (the feeling, intent or belief; what it is about; whom it concerns; who holds it). Answer with its number.",
+  "draws": 5,
+  "gated": {
+   "n_items": 20,
+   "n_gold_all_draws": 20,
+   "not_all_gold": {}
+  },
+  "before": {
+   "n_items": 20,
+   "n_gold_all_draws": 20,
+   "not_all_gold": {}
+  }
+ }
+}

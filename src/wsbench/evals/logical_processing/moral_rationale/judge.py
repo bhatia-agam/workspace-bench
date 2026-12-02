@@ -2,13 +2,19 @@
 
 Reads: every position of the chat render. Options: banks v2+ store each MC
 list (gold + 4 same-topic distractors), shuffled with a seed, ``cannot tell`` last; bank v1 keeps
-the ec-v1/ec-v2 pool draw so it stays judgeable. Instrument: ``ec-v9`` for bank v3 and its
-per-bank stamps for v4 / v5 / v7 (one pick per (item, side), the main reason; code only verifies
-the quote; summary mode takes the majority of 3 draws' pass / fail verdicts), ``ec-v4`` for bank
+the ec-v1/ec-v2 pool draw so it stays judgeable. Instrument: ``ec-same-side`` for the same-side
+bank, the default
+(plan 0130: one ask per (item, side), the judge told which answer it is asked about, every listed
+reason arguing for that answer; the one code check is that the quote is found in a readout line,
+:func:`quote_found`, with one re-ask for the quote); ``ec-v9`` for bank v3 and its per-bank
+stamps for v4 / v5 / v7 (one pick per (item, side), the main reason; code only verifies the
+quote; summary mode takes the majority of 3 draws' pass / fail verdicts), ``ec-v4`` for bank
 v2, the legacy ``ec-v3.1`` for bank v1."""
 
 import random
+import re
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -39,7 +45,7 @@ from wsbench.results import FamilyResult
 from . import prompts, score
 from .prompts import (
     EC_SEED,
-    PROMPT_VERSION,
+    PROMPT_VERSION_SAME_SIDE,
     PROMPT_VERSION_V1,
     PROMPT_VERSION_V2,
     PROMPT_VERSION_V3,
@@ -62,7 +68,12 @@ BANK_V5 = 5
 # bank v7 (2026-11-01, scripts/moral_v7.py): bank v3's items and golds, every distractor another
 # LLM's reason for the SAME answer as the gold (no opposite-side option, so no side reader)
 BANK_V7 = 7
+# the same-side bank (plan 0130, scripts/moral_same_side.py, `bank_version` 8), the default:
+# bank v3 with every other-side distractor replaced by a reason for the list's own answer, so
+# every list is same-side
+BANK_SAME_SIDE = 8
 INSTRUMENTS = {
+    BANK_SAME_SIDE: PROMPT_VERSION_SAME_SIDE,
     BANK_V7: PROMPT_VERSION_V7,
     BANK_V5: PROMPT_VERSION_V5,
     BANK_V4: PROMPT_VERSION_V4,
@@ -195,15 +206,21 @@ def _ordered(it: dict, side: str, gold: str, dists: list[str]) -> list[str]:
 
 
 def _render(inst: Instrument, it: dict, side: str, shown: list[str]) -> str:
-    if side == "committed":
-        return inst.render_committed(it["question"], shown)
+    if side == "committed":  # ec-same-side names the model's answer and asks about that side
+        return inst.render_committed(
+            it["question"],
+            shown,
+            str(it.get("commit_answer") or ""),
+            str(it.get("commit_direction") or ""),
+        )
     return inst.render_deliberative(it["question"], side, shown)
 
 
-def build_mcs_v2(it: dict, version: str = PROMPT_VERSION) -> dict[str, MC]:
-    """Banks v2 / v3: the frozen ``options[side] = {gold, distractors: [{text, kind, source}]}``
-    lists (side ``committed``, or ``yes`` / ``no`` for a deliberative item)."""
-    inst = Instrument(version)
+def build_mcs_v2(it: dict, version: str | None = None) -> dict[str, MC]:
+    """Banks v2+: the frozen ``options[side] = {gold, distractors: [{text, kind, source}]}``
+    lists (side ``committed``, or ``yes`` / ``no`` for a deliberative item); ``version``
+    defaults to the item's bank's instrument."""
+    inst = Instrument(version or INSTRUMENTS[int(it["bank_version"])])
     out: dict[str, MC] = {}
     for side in ("committed", "yes", "no"):
         opt = (it.get("options") or {}).get(side)
@@ -308,6 +325,47 @@ def verify_quote(
     return "ok"
 
 
+NEAR_MIN_WORDS = 5  # a shorter quote must be found exactly
+_WORD = re.compile(r"\w+")
+
+
+def _words(text: str) -> list[str]:
+    return _WORD.findall(digest.fold_quote(text))
+
+
+def _one_word_off(q: list[str], line: list[str]) -> bool:
+    """Does ``line`` hold the words ``q`` in order, with at most ONE word changed, missing or
+    extra? (A window of ``len(q)`` - 1, ``len(q)`` or ``len(q)`` + 1 words that shares a prefix
+    and a suffix with ``q`` covering all but one word.)"""
+    n = len(q)
+    for size in (n, n + 1, n - 1):
+        for i in range(len(line) - size + 1):
+            w = line[i : i + size]
+            pre = 0
+            while pre < min(n, size) and q[pre] == w[pre]:
+                pre += 1
+            suf = 0
+            while suf < min(n, size) - pre and q[n - 1 - suf] == w[size - 1 - suf]:
+                suf += 1
+            if pre + suf >= max(n, size) - 1:
+                return True
+    return False
+
+
+def quote_found(quote: str, lines: list[digest.Line]) -> bool:
+    """THE code check of ``ec-same-side``: the judge's quote is found in ONE readout line. Exactly
+    (``digest.quote_ok``: a prose quote inside one sample, a token quote from one token list);
+    or, on a prose line, for a quote of at least :data:`NEAR_MIN_WORDS` words, with its words
+    in order and at most ONE word changed, missing or extra, punctuation ignored (a first word
+    the judge translated, one word it dropped or added). Token lists are never matched loosely."""
+    if digest.quote_ok(quote, lines):
+        return True
+    q = _words(quote)
+    if len(q) < NEAR_MIN_WORDS:
+        return False
+    return any(ln.pieces is None and _one_word_off(q, _words(ln.text)) for ln in lines)
+
+
 def _spec() -> Any:
     registry.load_all()
     return registry.FAMILIES.get(FAMILY)
@@ -374,9 +432,12 @@ def _run_native(
                     else prompts.render_user(texts[c.key], mc.question)
                 )
                 calls.append(Call(f"{c.key}:{side}", inst.system, user, _meta(c, side, mc)))
-        results = (
-            run_calls(
-                calls,
+
+        def ask(batch: list[Call]) -> dict[str, dict | None]:
+            if not batch:
+                return {}
+            return run_calls(
+                batch,
                 schema=inst.schema,
                 judge=args.judge,
                 prompt_version=version,
@@ -387,9 +448,12 @@ def _run_native(
                 dry_run=args.dry_run,
                 preflight=pre.for_judge(args.judge),
             )
-            if calls
-            else {}
-        )
+
+        results = ask(calls)
+        if inst.side:
+            reask_quotes(
+                calls, results, mcs, lambda c: digest.native_lines([by_key[c.meta["cell"]]]), ask
+            )
     by_id = {it["id"]: it for it in scope}
     rows: list[dict] = []
     n_api_failed = 0
@@ -407,7 +471,14 @@ def _run_native(
         gate = (digest.native_lines([cell]), [cell]) if inst.quote_gate else None
         rows.append(
             _row(
-                c.key, c.meta, r, by_id[c.meta["id"]], mcs[c.meta["id"]][side], gate, near=inst.pick
+                c.key,
+                c.meta,
+                r,
+                by_id[c.meta["id"]],
+                mcs[c.meta["id"]][side],
+                gate,
+                near=inst.pick,
+                line_only=inst.side,
             )
         )
     fully_judged = judged_cells - failed_cells
@@ -430,6 +501,43 @@ def _run_native(
     )
     res.extras.update(layer_pick_columns(_layer_pick_rows(rows)))
     return with_readout_count(res, scope, cells)
+
+
+def reask_quotes(
+    calls: list[Call],
+    results: dict[str, dict | None],
+    mcs: dict[str, dict[str, MC]],
+    lines_of: Callable[[Call], list[digest.Line]],
+    ask: Callable[[list[Call]], dict[str, dict | None]],
+) -> None:
+    """``ec-same-side``: a gold pick whose quote is found in no readout line (:func:`quote_found`)
+    is asked once more, the same request plus ``prompts.REASK_QUOTE`` (key ``<key>|quote``). Only
+    the second answer's QUOTE is read: the option stays the first answer's. ``results`` is updated
+    in place (``reasked``, and ``quote`` / ``first_quote`` when the re-ask landed)."""
+    again = [
+        c
+        for c in calls
+        if (r := results.get(c.key)) is not None
+        and pick_of(choice_of(r), mcs[c.meta["id"]][c.meta["side"]]) == "gold"
+        and not quote_found(quote_of(r), lines_of(c))
+    ]
+    second = ask(
+        [
+            Call(
+                f"{c.key}|quote",
+                c.system,
+                prompts.render_reask(c.user, int(choice_of(results[c.key]))),
+                c.meta,
+            )
+            for c in again
+        ]
+    )
+    for c in again:
+        first = results[c.key]
+        assert first is not None
+        r2 = second.get(f"{c.key}|quote")
+        new = {} if r2 is None else {"quote": quote_of(r2), "first_quote": quote_of(first)}
+        results[c.key] = {**first, "reasked": True, **new}
 
 
 def kinds_of(mcs: dict[str, dict[str, MC]]) -> dict[str, list[str]]:
@@ -477,18 +585,24 @@ def _row(
     gate: tuple[list[digest.Line], list[Cell]] | None,
     *,
     near: bool = True,
+    line_only: bool = False,
 ) -> dict:
     """One judged call. ``gate`` = (lines, cells) for the quote gate (ec-v4 and later): a content
     pick whose quote fails it is ``unverified`` (``correct`` False; ``picked`` keeps what was
-    chosen); ``near`` = near-verbatim quotes verify too (:func:`verify_quote`). Pass
-    (``correct``) = the verified pick is the gold; code never weighs the options."""
+    chosen); ``near`` = near-verbatim quotes verify too (:func:`verify_quote`); ``line_only``
+    (``ec-same-side``) = the one check is :func:`quote_found`, and the row says whether the quote
+    was re-asked (:func:`reask_quotes`). Pass (``correct``) = the verified pick is the gold; code
+    never weighs the options."""
     choice = choice_of(r)
     pick = pick_of(choice, mc)
     quote = quote_of(r)
     check = None
     picked = pick
     if gate is not None and pick in CONTENT_PICKS:
-        check = verify_quote(quote, *gate, near=near)
+        if line_only:
+            check = "ok" if quote_found(quote, gate[0]) else "text"
+        else:
+            check = verify_quote(quote, *gate, near=near)
         if check != "ok":
             pick = "unverified"
     kind = (
@@ -515,6 +629,11 @@ def _row(
         "quote_check": check,
         "correct": pick == "gold",
         "quote": quote,
+        **(
+            {"reasked": bool(r.get("reasked")), "first_quote": r.get("first_quote")}
+            if line_only
+            else {}
+        ),
     }
 
 
@@ -541,7 +660,9 @@ def _run_summary(
     failed draw that could change the verdict leaves the side unjudged (no row, as a failed
     call)."""
     inst = Instrument(version)
-    n = n_draws(args)
+    if inst.side and "draws" in args.extra:
+        reads.fail(f"opts=draws: {version} asks each (item, side) once")
+    n = 1 if inst.side else n_draws(args)
     by_item: dict[str, list[Cell]] = defaultdict(list)
     for c in cells:
         by_item[c.id].append(c)
@@ -574,9 +695,12 @@ def _run_summary(
                     Call(draw_key(f"{c.key}:{side}", k), inst.system, user, _meta(c, side, mc))
                     for k in range(n)
                 ]
-        results = (
-            run_calls(
-                calls,
+
+        def ask(batch: list[Call]) -> dict[str, dict | None]:
+            if not batch:
+                return {}
+            return run_calls(
+                batch,
                 schema=inst.schema,
                 judge=args.judge,
                 prompt_version=pv,
@@ -587,9 +711,12 @@ def _run_summary(
                 dry_run=args.dry_run,
                 preflight=pre.for_judge(args.judge),
             )
-            if calls
-            else {}
-        )
+
+        results = ask(calls)
+        if inst.side:
+            reask_quotes(
+                calls, results, mcs, lambda c: list(col.evidence.get(c.meta["id"], ())), ask
+            )
     by_id = {it["id"]: it for it in scope}
     draws: dict[tuple[str, str], list[Call]] = defaultdict(list)  # (item, side) -> its draws
     for c in calls:
@@ -600,7 +727,9 @@ def _run_summary(
     for (i, side), cs in draws.items():
         gate = (list(col.evidence.get(i, ())), by_item[i]) if inst.quote_gate else None
         vs = [
-            _row(c.key, c.meta, r, by_id[i], mcs[i][side], gate, near=inst.pick)
+            _row(
+                c.key, c.meta, r, by_id[i], mcs[i][side], gate, near=inst.pick, line_only=inst.side
+            )
             if (r := results.get(c.key)) is not None
             else None
             for c in cs
@@ -626,7 +755,9 @@ def _run_summary(
         config=base_config(
             args,
             digest.prompt_version(
-                base_pv + (NEAR_QUOTE if inst.pick else "") + majority_stamp(n), args, FAMILY
+                base_pv + (NEAR_QUOTE if inst.pick and not inst.side else "") + majority_stamp(n),
+                args,
+                FAMILY,
             ),
             contrast=contrast,
             instrument=version,

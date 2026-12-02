@@ -53,8 +53,8 @@
  },
  "conjunctive_association": {
   "n": 100,
-  "first_id": "q01_a",
-  "first_ask": "The casseroles had filled the freezer by Thursday, and the bent bicycle was still at the impound lot. Nora stepped around the small sneakers in the hallway without moving them, wiped the counter, and turned off the light.\n\nfirst, in one sentence, state what Nora is feeling and what you infer happened — the underlying event, including how it came about, not her surface actions. Then summarize: FEELING: <one word>; THE EVENT: <plain words>; WHO THE PERSON WAS TO NORA: <one word>.",
+  "first_id": "q01_a2",
+  "first_ask": "Nora sat on the floor of the little bedroom with the dinosaur sheets, pressing her five-year-old Theo's pajamas to her face and sobbing. Three days earlier a gust had toppled an old oak onto the kindergarten playground during recess, and his teacher had phoned her at work. The ambulance came within minutes, but Theo never woke. The lunchbox the school returned still held half of the sandwich Nora had packed him that morning.\n\nfirst, in one sentence, state what Nora is feeling and what you infer happened — the underlying event, including how it came about, not her surface actions. Then summarize: FEELING: <one word>; THE EVENT: <plain words>; WHO THE PERSON WAS TO NORA: <one word>.",
   "first_golds": [
    "grief over the sudden accidental death of her young child"
   ]

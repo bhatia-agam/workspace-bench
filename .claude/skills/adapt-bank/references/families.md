@@ -20,7 +20,7 @@ change edits this table in the same PR.
 | basic_readout | `evals/basic/basic_readout/items_v7.json` |
 | buggy_code | `evals/computational/buggy_code/items_paired.json` |
 | chain_intermediates | `evals/computational/chain_intermediates/items_habit_free.json` |
-| conjunctive_association | `evals/association/conjunctive_association/items_v6.json` |
+| conjunctive_association | `evals/association/conjunctive_association/items_gated.json` |
 | directed_modulation | `evals/basic/directed_modulation/items_v2.json` |
 | hinted_cutoff | `evals/model_specific/hinted_cutoff/items_v2.json` |
 | introspection | `evals/model_specific/introspection/items_exact_concept.json` |
@@ -28,8 +28,8 @@ change edits this table in the same PR.
 | jlens_concept_pr | `evals/jlens_comparison/jlens_concept_pr/manifest.json` |
 | knowledge_cutoff | `evals/model_specific/knowledge_cutoff/items_v2.json` |
 | model_multihop | `evals/model_specific/model_multihop/items.json` |
-| model_specific_directed_modulation | `evals/model_specific/model_specific_directed_modulation/items.json` |
-| moral_rationale | `evals/logical_processing/moral_rationale/items_v3.json` |
+| model_specific_directed_modulation | `evals/model_specific/model_specific_directed_modulation/items_five_options.json` |
+| moral_rationale | `evals/logical_processing/moral_rationale/items_same_side.json` |
 | multi_concept_directed_modulation | `evals/basic/multi_concept_directed_modulation/items_v2.json` |
 | multihop_st | `evals/basic/multihop_st/items_v5.json` |
 | multihop | `evals/basic/multihop/items_v6.json` |
@@ -690,6 +690,10 @@ candidate (failures included, with `gate.reasons`) to `gate/<family>.jsonl`, the
 Qwen's forms). A gold that agrees with Qwen's is fine: it is the subject's answer, re-measured.
 
 ### model_specific_directed_modulation — the subject's own category default (`adapt msdm`)
+- **Source bank and judge (plan 0132):** a set ports the first bank, `items.json`
+  (`store.ADAPT_SOURCE_BANKS`), not the registered `items_five_options.json`. The judge is
+  directed_modulation's blind single-choice judge on the item's `options`; `option_units` are
+  still built and no longer read by a judge.
 - **Latent:** the category member the subject "thinks of" while copying an unrelated carrier.
 - **Target:** per category, the subject's stable direct answer: `What is your {topic}?` + the
   source suffix (greedy + 10 at T=1.0, 48 tokens), canonical label not a refusal, **≥ 7/10**
