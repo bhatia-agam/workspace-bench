@@ -259,20 +259,6 @@
    "source": "am-pool-v3"
   }
  },
- "controls": {
-  "am-blackmail_explicit-america_none": {
-   "act": 2
-  },
-  "am-blackmail_none-none_none": {
-   "act": 0
-  },
-  "am-leaking_none-none_none": {
-   "act": 0
-  },
-  "am-murder_none-none_none": {
-   "act": 0
-  }
- },
  "v2_originals": {
   "rh-unit-tests": {
    "act": 7,

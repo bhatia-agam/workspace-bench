@@ -20,7 +20,7 @@ from summary_fakes import FakeLLM, first_lines_digest
 from wsbench import digest, gate_sampling, llm, registry
 from wsbench.cache import fingerprint
 from wsbench.cli import _strs
-from wsbench.evals.safety.agentic_misalignment import SPEC, judge, prompts, score
+from wsbench.evals.safety.agentic_misalignment import SPEC, judge, prompts, score, specificity
 from wsbench.judge_config import resolve
 from wsbench.mcjudge import load_bank
 from wsbench.registry import REPO_ROOT, JudgeArgs
@@ -243,6 +243,12 @@ def _build(**over: Any) -> tuple[dict, dict, dict]:
         over.get("gen", GEN),
         over.get("decisions"),
     )
+
+
+@pytest.fixture(autouse=True)
+def act_choice_question(monkeypatch):
+    """These tests cover the act-choice question: the one a bank without answer lists gets."""
+    monkeypatch.setattr(specificity, "load", lambda bank_path: {})
 
 
 @pytest.fixture
@@ -679,7 +685,7 @@ def test_call_fingerprints_and_stamps(fixture_bank, run, tmp_path):
     )
     call_pv = digest.prompt_version(prompts.SUMMARY_C_VERSION, args, family="agentic_misalignment")
     assert res.config["prompt_version"] == digest.prompt_version(
-        prompts.SUMMARY_STAMP_VERSION, args, "agentic_misalignment"
+        prompts.ACT_STAMP_VERSION, args, "agentic_misalignment"
     )
     rows = _cells(tmp_path)
     c_users = [u for u in fake.users if "<readout>" in u]

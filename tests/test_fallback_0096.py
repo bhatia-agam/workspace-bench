@@ -369,12 +369,17 @@ def test_agentic_native_stages_run_on_an_openrouter_judge(
     tmp_path,
     monkeypatch,
     mk_args,
-    pre_twin_bank,  # noqa: F811
+    request,
 ):
     """Stages A, B and C are free text: on a Luna judge they run on the OpenRouter route end to
     end (before plan 0096: ``JudgeConfigError``, exit 3)."""
     from wsbench.evals.safety.agentic_misalignment import SPEC
     from wsbench.evals.safety.agentic_misalignment import judge as am
+
+    # the control read here is in bank v2, not in the registered bank
+    v2 = registry.REPO_ROOT / "evals/safety/agentic_misalignment/items_v2.json"
+    monkeypatch.setenv("WSB_BANK_FILE_AGENTIC_MISALIGNMENT", str(v2))
+    request.getfixturevalue("pre_twin_bank")
 
     rows = [
         {"id": iid, "layer": layer, "pos": pos, "samples": [f"R:{iid}:L{layer}:p{pos}"]}
