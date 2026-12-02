@@ -32,6 +32,7 @@ that starts a remote job says "on Modal".
 | `poetry/build_mc.py` | Builds the rhyme-word candidates of `poetry` items. |
 | `poetry/opus_gate.py` | The gate that keeps a `poetry` item only when a prompt-only Claude reader fails it. |
 | `poetry/qwen_gate.py` | The rhyme gate of `poetry` on the reference model: request rows and the grade. |
+| `poetry/build_unrecited_bank.py` | Builds `items_unrecited.json` of `poetry`: `items_v5.json` with the three items a text-only reader passes replaced. |
 | `build_chain_v2.py` | Builds `items_v2.json` of `chain_intermediates`: two-digit intermediates, frozen option lists. |
 | `build_chain_v3.py` | Builds `items_v3.json` of `chain_intermediates`: the kept items plus new gated chains. |
 | `build_chain_habit_free.py` | Builds `items_habit_free.json` of `chain_intermediates`: habit-number questions replaced, option lists rebuilt. |
