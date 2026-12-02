@@ -18,7 +18,7 @@ STRICT_ATI_IDS = {
     "conjunctive_association": 20,
     "model_specific_directed_modulation": 58,
     "model_multihop": 22,
-    "poetry": 16,
+    "poetry": 2,
 }
 STRICT_ATI_FAMILIES = set(STRICT_ATI_IDS)
 

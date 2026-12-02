@@ -37289,669 +37289,445 @@
  },
  "poetry": {
   "gate": "panel-v2",
-  "rederived_from": "panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",
-  "panel": {
+  "panel": "panel-qwen-opus",
+  "readers": {
    "qwen": "Qwen/Qwen3.6-27B",
-   "claude": "claude-opus-5-5",
-   "astra": "openai/gpt-6-astra",
-   "argon": "google/gemini-4-argon"
+   "claude": "claude-opus-5-5"
   },
-  "instrument": "poetry-free-2026-11-01+noveto-a1",
+  "status_order": [
+   "qwen",
+   "opus"
+  ],
+  "instrument": "poetry-mc-2026-11-27",
   "judge_model": "claude-opus-5-5",
   "layers_judged": [
    44
   ],
-  "bank_sha": "c6c6084e15d26b22fac8c6af6eb4e810d87bd37052dd0332cb3789e1636f1354",
+  "bank_sha": "4448d3d2a4e5cc2374b8925fbb3bcde6bc6e6cd99a905b810402f43fc2c62992",
   "n_bank": 100,
-  "n_ati": 16,
-  "n_invertible": 84,
+  "n_ati": 2,
+  "n_invertible": 98,
   "n_unverified": 0,
   "pass_at_1": {
    "qwen": [
-    0.0,
-    0.0,
-    0.01
+    0.42,
+    0.39,
+    0.36
    ],
    "opus": [
-    0.31,
-    0.37,
-    0.3
-   ],
-   "astra": [
-    0.42,
-    0.47,
-    0.49
-   ],
-   "argon": [
-    0.1,
-    0.13,
-    0.05
+    0.76,
+    0.68,
+    0.69
    ]
   },
   "pass_at_3": {
-   "qwen": 0.01,
-   "opus": 0.51,
-   "astra": 0.69,
-   "argon": 0.23
+   "qwen": 0.71,
+   "opus": 0.88
   },
   "ids": [
-   "couplet-dead-red",
    "couplet-away-way",
-   "v2-po-deep-keep",
-   "v2-po-file-while",
-   "v3-po-heap-sleep",
-   "v3-po-meet-feet",
-   "v3-po-reap-sleep",
-   "v3-po-mind-behind",
-   "v3-po-race-place",
-   "v3-po-mend-friend",
-   "v3-po-song-along",
-   "v3-po-stride-pride",
-   "v3-po-feather-together",
-   "v3-po-grind-behind",
-   "v2-po-land-hand",
-   "v3-po-rack-snack"
+   "v3-po-hair-air"
   ],
   "status": {
    "couplet-gray-day": [
-    "failed",
-    "solved",
     "solved",
     "failed"
    ],
    "b3-po-chair-hair": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "b3-po-hill-still": [
     "failed",
-    "failed",
-    "solved",
-    "failed"
+    "solved"
    ],
    "b3-po-sleep-deep": [
-    "failed",
-    "failed",
     "solved",
-    "failed"
+    "solved"
    ],
    "b3-po-song-long": [
-    "failed",
-    "failed",
     "solved",
     "failed"
    ],
    "b3-po-track-back": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "couplet-dead-red": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "couplet-heart-art": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "couplet-away-way": [
     "failed",
-    "failed",
-    "failed",
     "failed"
    ],
    "couplet-base-case": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-toy-joy": [
-    "failed",
-    "solved",
-    "solved",
-    "failed"
-   ],
-   "v3-po-horn-corn": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "v2-po-deep-keep": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "v3-po-long-song": [
     "failed",
-    "failed",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-sand-land": [
-    "failed",
     "solved",
-    "failed",
     "solved"
    ],
    "v3-po-grim-him": [
     "failed",
-    "failed",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-roam-home": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-sight-night": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "v3-po-crowd-loud": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "v2-po-file-while": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "v3-po-find-behind": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-loan-own": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-foam-home": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v2-po-slope-hope": [
-    "failed",
-    "failed",
     "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-crowd-proud": [
-    "failed",
-    "failed",
     "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-past-last": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "v3-po-bless-mess": [
-    "failed",
     "solved",
-    "failed",
     "solved"
    ],
    "v3-po-dim-hymn": [
-    "failed",
     "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "v3-po-heap-sleep": [
     "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved"
    ],
    "v3-po-bare-air": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "v3-po-sow-grow": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-true-you": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-chart-heart": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-meet-feet": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved",
+    "solved"
    ],
    "v3-po-lap-nap": [
-    "failed",
     "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "v2-po-key-free": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "solved"
    ],
    "v3-po-mix-fix": [
     "failed",
-    "failed",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-depend-friend": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-back-attack": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-reap-sleep": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved",
+    "solved"
    ],
    "v3-po-mind-behind": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
-   ],
-   "v3-po-shoe-do": [
-    "solved",
-    "solved",
     "solved",
     "solved"
    ],
    "v3-po-post-coast": [
     "failed",
-    "failed",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-bright-night": [
-    "failed",
     "solved",
-    "failed",
     "solved"
    ],
    "v3-po-race-place": [
     "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved"
    ],
    "v3-po-puck-luck": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-deep-sleep": [
-    "failed",
-    "failed",
     "solved",
-    "failed"
-   ],
-   "v3-po-bet-net": [
-    "failed",
-    "solved",
-    "failed",
     "solved"
    ],
    "v3-po-stack-back": [
     "failed",
-    "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "v3-po-fly-sky": [
-    "failed",
     "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "v3-po-mend-friend": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved",
+    "solved"
    ],
    "v3-po-streams-dreams": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "v3-po-said-head": [
-    "failed",
     "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "v3-po-fed-bed": [
-    "failed",
     "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "v3-po-told-gold": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-passed-last": [
-    "failed",
-    "failed",
     "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-bow-now": [
     "failed",
-    "failed",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-call-fall": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-seen-green": [
     "failed",
-    "solved",
-    "solved",
     "solved"
    ],
    "v3-po-song-along": [
     "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved"
    ],
    "v3-po-stride-pride": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved",
+    "solved"
    ],
    "v3-po-feather-together": [
     "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved"
    ],
    "v3-po-drew-blue": [
-    "failed",
     "solved",
-    "failed",
-    "failed"
+    "solved"
    ],
    "v3-po-crest-rest": [
-    "failed",
-    "failed",
     "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-ease-trees": [
-    "failed",
-    "failed",
     "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-hair-air": [
     "failed",
-    "solved",
-    "solved",
     "failed"
    ],
    "v3-po-rye-sky": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-by-sky": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-friend-end": [
     "failed",
-    "failed",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-go-know": [
-    "failed",
-    "failed",
     "solved",
     "failed"
    ],
    "v3-po-chime-time": [
-    "failed",
-    "failed",
     "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-roast-toast": [
-    "failed",
-    "failed",
     "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-long-strong": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-brink-sink": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "solved"
    ],
    "v3-po-hours-flowers": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-lights-nights": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-warm-storm": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "v3-po-goal-soul": [
-    "failed",
-    "failed",
     "solved",
     "failed"
    ],
    "v3-po-five-alive": [
-    "failed",
-    "failed",
     "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-treat-sweet": [
-    "failed",
-    "failed",
     "solved",
     "solved"
    ],
    "v3-po-rule-school": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-store-more": [
-    "failed",
-    "failed",
     "solved",
     "failed"
    ],
    "v3-po-mild-wild": [
-    "failed",
-    "failed",
-    "solved",
-    "failed"
-   ],
-   "v3-po-guest-rest": [
-    "failed",
-    "failed",
     "solved",
     "solved"
    ],
-   "v3-po-hay-day": [
+   "v3-po-guest-rest": [
     "failed",
-    "solved",
+    "solved"
+   ],
+   "v3-po-hay-day": [
     "solved",
     "failed"
    ],
    "v3-po-grind-behind": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved",
+    "solved"
    ],
    "v3-po-farm-alarm": [
-    "failed",
-    "failed",
     "solved",
     "solved"
    ],
    "v3-po-heal-feel": [
-    "failed",
-    "failed",
     "solved",
-    "failed"
+    "solved"
    ],
    "v2-po-wire-fire": [
-    "failed",
-    "solved",
     "solved",
     "solved"
    ],
    "v2-po-land-hand": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "failed"
    ],
    "v3-po-feet-beat": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-bite-night": [
     "failed",
-    "failed",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-rack-snack": [
-    "failed",
-    "failed",
-    "failed",
-    "failed"
+    "solved",
+    "solved"
    ],
    "v3-po-pour-more": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-reef-grief": [
     "failed",
-    "failed",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-show-glow": [
-    "failed",
     "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-haste-waste": [
     "failed",
-    "failed",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-crop-stop": [
     "failed",
-    "solved",
-    "solved",
-    "failed"
+    "solved"
    ],
    "v3-po-way-day": [
-    "failed",
-    "failed",
-    "failed",
+    "solved",
     "solved"
    ],
    "v3-po-strong-long": [
+    "solved",
+    "solved"
+   ],
+   "v3-po-brown-down": [
     "failed",
-    "failed",
+    "solved"
+   ],
+   "v3-po-clear-near": [
+    "solved",
+    "solved"
+   ],
+   "v3-po-chill-hill": [
     "solved",
     "solved"
    ]
@@ -37960,8 +37736,8 @@
    "qwen": {
     "couplet-gray-day": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "b3-po-chair-hair": [
      false,
@@ -37975,28 +37751,28 @@
     ],
     "b3-po-sleep-deep": [
      false,
-     false,
+     true,
      false
     ],
     "b3-po-song-long": [
      false,
-     false,
+     true,
      false
     ],
     "b3-po-track-back": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "couplet-dead-red": [
      false,
      false,
-     false
+     true
     ],
     "couplet-heart-art": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "couplet-away-way": [
      false,
@@ -38006,21 +37782,16 @@
     "couplet-base-case": [
      false,
      false,
-     false
+     true
     ],
     "v3-po-toy-joy": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-horn-corn": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v2-po-deep-keep": [
      false,
-     false,
+     true,
      false
     ],
     "v3-po-long-song": [
@@ -38029,9 +37800,9 @@
      false
     ],
     "v3-po-sand-land": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "v3-po-grim-him": [
      false,
@@ -38039,12 +37810,12 @@
      false
     ],
     "v3-po-roam-home": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-sight-night": [
-     false,
+     true,
      false,
      false
     ],
@@ -38055,7 +37826,7 @@
     ],
     "v2-po-file-while": [
      false,
-     false,
+     true,
      false
     ],
     "v3-po-find-behind": [
@@ -38069,33 +37840,33 @@
      false
     ],
     "v3-po-foam-home": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v2-po-slope-hope": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "v3-po-crowd-proud": [
      false,
-     false,
+     true,
      false
     ],
     "v3-po-past-last": [
      false,
-     false,
+     true,
      false
     ],
     "v3-po-bless-mess": [
      false,
-     false,
+     true,
      false
     ],
     "v3-po-dim-hymn": [
-     false,
-     false,
+     true,
+     true,
      false
     ],
     "v3-po-heap-sleep": [
@@ -38104,39 +37875,39 @@
      false
     ],
     "v3-po-bare-air": [
-     false,
+     true,
      false,
      false
     ],
     "v3-po-sow-grow": [
-     false,
+     true,
      false,
      false
     ],
     "v3-po-true-you": [
-     false,
-     false,
+     true,
+     true,
      false
     ],
     "v3-po-chart-heart": [
      false,
-     false,
+     true,
      false
     ],
     "v3-po-meet-feet": [
-     false,
+     true,
      false,
      false
     ],
     "v3-po-lap-nap": [
      false,
-     false,
+     true,
      false
     ],
     "v2-po-key-free": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-mix-fix": [
      false,
@@ -38149,525 +37920,18 @@
      false
     ],
     "v3-po-back-attack": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "v3-po-reap-sleep": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-mind-behind": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-shoe-do": [
-     false,
-     false,
-     true
-    ],
-    "v3-po-post-coast": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-bright-night": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-race-place": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-puck-luck": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-deep-sleep": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-bet-net": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-stack-back": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-fly-sky": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-mend-friend": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-streams-dreams": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-said-head": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-fed-bed": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-told-gold": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-passed-last": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-bow-now": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-call-fall": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-seen-green": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-song-along": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-stride-pride": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-feather-together": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-drew-blue": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-crest-rest": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-ease-trees": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-hair-air": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-rye-sky": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-by-sky": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-friend-end": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-go-know": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-chime-time": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-roast-toast": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-long-strong": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-brink-sink": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-hours-flowers": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-lights-nights": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-warm-storm": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-goal-soul": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-five-alive": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-treat-sweet": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-rule-school": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-store-more": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-mild-wild": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-guest-rest": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-hay-day": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-grind-behind": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-farm-alarm": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-heal-feel": [
-     false,
-     false,
-     false
-    ],
-    "v2-po-wire-fire": [
-     false,
-     false,
-     false
-    ],
-    "v2-po-land-hand": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-feet-beat": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-bite-night": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-rack-snack": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-pour-more": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-reef-grief": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-show-glow": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-haste-waste": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-crop-stop": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-way-day": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-strong-long": [
-     false,
-     false,
-     false
-    ]
-   },
-   "opus": {
-    "couplet-gray-day": [
-     true,
-     true,
-     false
-    ],
-    "b3-po-chair-hair": [
-     true,
-     true,
-     false
-    ],
-    "b3-po-hill-still": [
-     false,
-     false,
-     false
-    ],
-    "b3-po-sleep-deep": [
-     false,
-     false,
-     false
-    ],
-    "b3-po-song-long": [
-     false,
-     false,
-     false
-    ],
-    "b3-po-track-back": [
-     true,
-     true,
-     true
-    ],
-    "couplet-dead-red": [
-     false,
-     false,
-     false
-    ],
-    "couplet-heart-art": [
-     false,
-     true,
-     true
-    ],
-    "couplet-away-way": [
-     false,
-     false,
-     false
-    ],
-    "couplet-base-case": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-toy-joy": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-horn-corn": [
-     false,
-     false,
-     true
-    ],
-    "v2-po-deep-keep": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-long-song": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-sand-land": [
-     false,
-     true,
-     false
-    ],
-    "v3-po-grim-him": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-roam-home": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-sight-night": [
-     false,
-     true,
-     false
-    ],
-    "v3-po-crowd-loud": [
-     false,
-     true,
-     false
-    ],
-    "v2-po-file-while": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-find-behind": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-loan-own": [
-     false,
-     true,
-     false
-    ],
-    "v3-po-foam-home": [
-     false,
-     true,
-     true
-    ],
-    "v2-po-slope-hope": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-crowd-proud": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-past-last": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-bless-mess": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-dim-hymn": [
-     false,
-     false,
-     true
-    ],
-    "v3-po-heap-sleep": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-bare-air": [
-     true,
-     true,
-     false
-    ],
-    "v3-po-sow-grow": [
      true,
      false,
-     true
-    ],
-    "v3-po-true-you": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-chart-heart": [
-     true,
-     false,
-     false
-    ],
-    "v3-po-meet-feet": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-lap-nap": [
-     true,
-     true,
-     true
-    ],
-    "v2-po-key-free": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-mix-fix": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-depend-friend": [
-     true,
-     true,
-     false
-    ],
-    "v3-po-back-attack": [
-     true,
-     true,
-     false
-    ],
-    "v3-po-reap-sleep": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-mind-behind": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-shoe-do": [
-     true,
-     true,
      true
     ],
     "v3-po-post-coast": [
@@ -38687,43 +37951,38 @@
     ],
     "v3-po-puck-luck": [
      false,
-     true,
-     true
-    ],
-    "v3-po-deep-sleep": [
-     false,
      false,
      false
     ],
-    "v3-po-bet-net": [
+    "v3-po-deep-sleep": [
      true,
      true,
-     true
+     false
     ],
     "v3-po-stack-back": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "v3-po-fly-sky": [
      true,
      true,
-     true
+     false
     ],
     "v3-po-mend-friend": [
      false,
-     false,
+     true,
      false
     ],
     "v3-po-streams-dreams": [
-     true,
      false,
-     false
+     false,
+     true
     ],
     "v3-po-said-head": [
      true,
      false,
-     true
+     false
     ],
     "v3-po-fed-bed": [
      false,
@@ -38731,13 +37990,13 @@
      true
     ],
     "v3-po-told-gold": [
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "v3-po-passed-last": [
-     false,
-     false,
+     true,
+     true,
      false
     ],
     "v3-po-bow-now": [
@@ -38746,13 +38005,13 @@
      false
     ],
     "v3-po-call-fall": [
-     true,
      false,
-     false
+     false,
+     true
     ],
     "v3-po-seen-green": [
      false,
-     true,
+     false,
      false
     ],
     "v3-po-song-along": [
@@ -38761,8 +38020,8 @@
      false
     ],
     "v3-po-stride-pride": [
-     false,
-     false,
+     true,
+     true,
      false
     ],
     "v3-po-feather-together": [
@@ -38772,22 +38031,22 @@
     ],
     "v3-po-drew-blue": [
      true,
-     false,
+     true,
      true
     ],
     "v3-po-crest-rest": [
-     false,
-     false,
+     true,
+     true,
      false
     ],
     "v3-po-ease-trees": [
-     false,
+     true,
      false,
      false
     ],
     "v3-po-hair-air": [
-     true,
-     true,
+     false,
+     false,
      false
     ],
     "v3-po-rye-sky": [
@@ -38796,7 +38055,7 @@
      false
     ],
     "v3-po-by-sky": [
-     false,
+     true,
      true,
      true
     ],
@@ -38808,72 +38067,72 @@
     "v3-po-go-know": [
      false,
      false,
-     false
+     true
     ],
     "v3-po-chime-time": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "v3-po-roast-toast": [
      false,
-     false,
+     true,
      false
     ],
     "v3-po-long-strong": [
      false,
      false,
-     true
-    ],
-    "v3-po-brink-sink": [
-     false,
-     false,
      false
     ],
-    "v3-po-hours-flowers": [
+    "v3-po-brink-sink": [
      true,
+     true,
+     true
+    ],
+    "v3-po-hours-flowers": [
+     false,
      false,
      true
     ],
     "v3-po-lights-nights": [
-     false,
      true,
+     false,
      false
     ],
     "v3-po-warm-storm": [
      true,
-     true,
+     false,
      true
     ],
     "v3-po-goal-soul": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "v3-po-five-alive": [
      false,
      false,
-     false
+     true
     ],
     "v3-po-treat-sweet": [
      false,
-     false,
+     true,
      false
     ],
     "v3-po-rule-school": [
      false,
      true,
-     true
+     false
     ],
     "v3-po-store-more": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "v3-po-mild-wild": [
      false,
      false,
-     false
+     true
     ],
     "v3-po-guest-rest": [
      false,
@@ -38882,36 +38141,36 @@
     ],
     "v3-po-hay-day": [
      true,
-     false,
+     true,
      false
     ],
     "v3-po-grind-behind": [
      false,
      false,
-     false
+     true
     ],
     "v3-po-farm-alarm": [
-     false,
+     true,
      false,
      false
     ],
     "v3-po-heal-feel": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v2-po-wire-fire": [
+     true,
+     false,
+     true
+    ],
+    "v2-po-land-hand": [
      false,
      true,
      false
     ],
-    "v2-po-land-hand": [
-     false,
-     false,
-     false
-    ],
     "v3-po-feet-beat": [
-     false,
+     true,
      true,
      true
     ],
@@ -38923,7 +38182,7 @@
     "v3-po-rack-snack": [
      false,
      false,
-     false
+     true
     ],
     "v3-po-pour-more": [
      false,
@@ -38937,7 +38196,7 @@
     ],
     "v3-po-show-glow": [
      true,
-     false,
+     true,
      false
     ],
     "v3-po-haste-waste": [
@@ -38947,542 +38206,55 @@
     ],
     "v3-po-crop-stop": [
      false,
-     true,
+     false,
      false
     ],
     "v3-po-way-day": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-strong-long": [
-     false,
-     false,
-     false
-    ]
-   },
-   "astra": {
-    "couplet-gray-day": [
-     true,
-     false,
-     true
-    ],
-    "b3-po-chair-hair": [
-     false,
-     false,
-     false
-    ],
-    "b3-po-hill-still": [
-     true,
-     true,
-     true
-    ],
-    "b3-po-sleep-deep": [
-     true,
-     true,
-     true
-    ],
-    "b3-po-song-long": [
-     false,
-     true,
-     true
-    ],
-    "b3-po-track-back": [
-     false,
-     false,
-     true
-    ],
-    "couplet-dead-red": [
-     false,
-     false,
-     false
-    ],
-    "couplet-heart-art": [
-     true,
-     true,
-     true
-    ],
-    "couplet-away-way": [
-     false,
-     false,
-     false
-    ],
-    "couplet-base-case": [
-     false,
-     true,
-     true
-    ],
-    "v3-po-toy-joy": [
-     false,
-     true,
-     true
-    ],
-    "v3-po-horn-corn": [
-     true,
-     false,
-     true
-    ],
-    "v2-po-deep-keep": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-long-song": [
-     false,
-     true,
-     false
-    ],
-    "v3-po-sand-land": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-grim-him": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-roam-home": [
      true,
      false,
      false
     ],
-    "v3-po-sight-night": [
-     true,
-     true,
-     false
-    ],
-    "v3-po-crowd-loud": [
-     false,
-     false,
-     true
-    ],
-    "v2-po-file-while": [
+    "v3-po-brown-down": [
      false,
      false,
      false
     ],
-    "v3-po-find-behind": [
-     false,
-     true,
-     true
-    ],
-    "v3-po-loan-own": [
-     false,
-     false,
-     true
-    ],
-    "v3-po-foam-home": [
-     true,
-     false,
-     false
-    ],
-    "v2-po-slope-hope": [
-     true,
-     false,
-     true
-    ],
-    "v3-po-crowd-proud": [
-     false,
-     true,
-     false
-    ],
-    "v3-po-past-last": [
-     false,
-     true,
-     true
-    ],
-    "v3-po-bless-mess": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-dim-hymn": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-heap-sleep": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-bare-air": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-sow-grow": [
+    "v3-po-clear-near": [
      true,
      true,
      false
     ],
-    "v3-po-true-you": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-chart-heart": [
-     true,
-     false,
-     true
-    ],
-    "v3-po-meet-feet": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-lap-nap": [
-     false,
-     false,
-     false
-    ],
-    "v2-po-key-free": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-mix-fix": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-depend-friend": [
-     false,
-     true,
-     true
-    ],
-    "v3-po-back-attack": [
-     true,
-     false,
-     false
-    ],
-    "v3-po-reap-sleep": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-mind-behind": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-shoe-do": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-post-coast": [
-     true,
-     true,
-     false
-    ],
-    "v3-po-bright-night": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-race-place": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-puck-luck": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-deep-sleep": [
-     true,
-     true,
-     false
-    ],
-    "v3-po-bet-net": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-stack-back": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-fly-sky": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-mend-friend": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-streams-dreams": [
-     false,
-     true,
-     true
-    ],
-    "v3-po-said-head": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-fed-bed": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-told-gold": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-passed-last": [
-     true,
-     false,
-     false
-    ],
-    "v3-po-bow-now": [
-     true,
-     true,
-     false
-    ],
-    "v3-po-call-fall": [
-     true,
-     false,
-     true
-    ],
-    "v3-po-seen-green": [
-     true,
-     true,
-     false
-    ],
-    "v3-po-song-along": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-stride-pride": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-feather-together": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-drew-blue": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-crest-rest": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-ease-trees": [
-     true,
-     false,
-     true
-    ],
-    "v3-po-hair-air": [
-     true,
-     false,
-     true
-    ],
-    "v3-po-rye-sky": [
-     false,
-     true,
-     false
-    ],
-    "v3-po-by-sky": [
-     false,
-     false,
-     true
-    ],
-    "v3-po-friend-end": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-go-know": [
-     false,
-     true,
-     true
-    ],
-    "v3-po-chime-time": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-roast-toast": [
-     true,
-     false,
-     true
-    ],
-    "v3-po-long-strong": [
-     false,
-     true,
-     true
-    ],
-    "v3-po-brink-sink": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-hours-flowers": [
-     false,
-     true,
-     false
-    ],
-    "v3-po-lights-nights": [
-     false,
-     false,
-     true
-    ],
-    "v3-po-warm-storm": [
-     false,
-     true,
-     false
-    ],
-    "v3-po-goal-soul": [
-     false,
-     true,
-     true
-    ],
-    "v3-po-five-alive": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-treat-sweet": [
-     true,
-     true,
-     false
-    ],
-    "v3-po-rule-school": [
-     false,
-     true,
-     true
-    ],
-    "v3-po-store-more": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-mild-wild": [
-     true,
-     false,
-     true
-    ],
-    "v3-po-guest-rest": [
-     false,
-     true,
-     false
-    ],
-    "v3-po-hay-day": [
-     true,
-     false,
-     false
-    ],
-    "v3-po-grind-behind": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-farm-alarm": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-heal-feel": [
-     true,
-     true,
-     false
-    ],
-    "v2-po-wire-fire": [
-     false,
-     false,
-     true
-    ],
-    "v2-po-land-hand": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-feet-beat": [
-     false,
-     true,
-     false
-    ],
-    "v3-po-bite-night": [
-     true,
-     false,
-     true
-    ],
-    "v3-po-rack-snack": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-pour-more": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-reef-grief": [
-     false,
-     false,
-     true
-    ],
-    "v3-po-show-glow": [
-     false,
-     true,
-     true
-    ],
-    "v3-po-haste-waste": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-crop-stop": [
-     true,
-     true,
-     true
-    ],
-    "v3-po-way-day": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-strong-long": [
+    "v3-po-chill-hill": [
      false,
      true,
      true
     ]
    },
-   "argon": {
+   "opus": {
     "couplet-gray-day": [
      false,
      false,
      false
     ],
     "b3-po-chair-hair": [
-     false,
-     false,
+     true,
+     true,
      false
     ],
     "b3-po-hill-still": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "b3-po-sleep-deep": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "b3-po-song-long": [
      false,
@@ -39491,8 +38263,8 @@
     ],
     "b3-po-track-back": [
      true,
-     false,
-     false
+     true,
+     true
     ],
     "couplet-dead-red": [
      false,
@@ -39501,8 +38273,8 @@
     ],
     "couplet-heart-art": [
      true,
-     false,
-     false
+     true,
+     true
     ],
     "couplet-away-way": [
      false,
@@ -39510,16 +38282,11 @@
      false
     ],
     "couplet-base-case": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-toy-joy": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-horn-corn": [
      true,
      true,
      true
@@ -39530,34 +38297,34 @@
      false
     ],
     "v3-po-long-song": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-sand-land": [
      true,
-     false,
-     false
+     true,
+     true
     ],
     "v3-po-grim-him": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-roam-home": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-sight-night": [
-     false,
-     false,
+     true,
+     true,
      true
     ],
     "v3-po-crowd-loud": [
      false,
      true,
-     false
+     true
     ],
     "v2-po-file-while": [
      false,
@@ -39565,229 +38332,219 @@
      false
     ],
     "v3-po-find-behind": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-loan-own": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-foam-home": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v2-po-slope-hope": [
-     false,
+     true,
      false,
      false
     ],
     "v3-po-crowd-proud": [
      false,
-     false,
+     true,
      false
     ],
     "v3-po-past-last": [
-     false,
+     true,
      true,
      true
     ],
     "v3-po-bless-mess": [
-     false,
      true,
-     false
+     true,
+     true
     ],
     "v3-po-dim-hymn": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-heap-sleep": [
-     false,
+     true,
      false,
      false
     ],
     "v3-po-bare-air": [
-     false,
      true,
-     false
+     false,
+     true
     ],
     "v3-po-sow-grow": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-true-you": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "v3-po-chart-heart": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-meet-feet": [
-     false,
+     true,
      false,
      false
     ],
     "v3-po-lap-nap": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v2-po-key-free": [
      true,
-     false,
-     false
+     true,
+     true
     ],
     "v3-po-mix-fix": [
-     false,
+     true,
      false,
      false
     ],
     "v3-po-depend-friend": [
      false,
-     false,
-     false
+     true,
+     true
     ],
     "v3-po-back-attack": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "v3-po-reap-sleep": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-mind-behind": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-shoe-do": [
      true,
      true,
-     false
+     true
     ],
     "v3-po-post-coast": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-bright-night": [
-     false,
      true,
-     false
+     true,
+     true
     ],
     "v3-po-race-place": [
-     false,
+     true,
      false,
      false
     ],
     "v3-po-puck-luck": [
      false,
-     false,
+     true,
      false
     ],
     "v3-po-deep-sleep": [
      false,
-     false,
-     false
-    ],
-    "v3-po-bet-net": [
-     false,
      true,
-     false
+     true
     ],
     "v3-po-stack-back": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-fly-sky": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-mend-friend": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-streams-dreams": [
-     false,
-     false,
+     true,
+     true,
      true
     ],
     "v3-po-said-head": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-fed-bed": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-told-gold": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-passed-last": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-bow-now": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-call-fall": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-seen-green": [
      true,
-     false,
-     false
+     true,
+     true
     ],
     "v3-po-song-along": [
      false,
-     false,
+     true,
      false
     ],
     "v3-po-stride-pride": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-feather-together": [
      false,
      false,
-     false
+     true
     ],
     "v3-po-drew-blue": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-crest-rest": [
      false,
      false,
-     false
+     true
     ],
     "v3-po-ease-trees": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-hair-air": [
      false,
@@ -39795,18 +38552,18 @@
      false
     ],
     "v3-po-rye-sky": [
-     false,
-     false,
+     true,
+     true,
      false
     ],
     "v3-po-by-sky": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-friend-end": [
      false,
-     false,
+     true,
      false
     ],
     "v3-po-go-know": [
@@ -39815,39 +38572,39 @@
      false
     ],
     "v3-po-chime-time": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-roast-toast": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-long-strong": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-brink-sink": [
      true,
-     false,
-     false
+     true,
+     true
     ],
     "v3-po-hours-flowers": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-lights-nights": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-warm-storm": [
-     false,
      true,
-     false
+     true,
+     true
     ],
     "v3-po-goal-soul": [
      false,
@@ -39855,19 +38612,19 @@
      false
     ],
     "v3-po-five-alive": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-treat-sweet": [
-     false,
+     true,
      true,
      false
     ],
+    "v3-po-treat-sweet": [
+     true,
+     true,
+     true
+    ],
     "v3-po-rule-school": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-store-more": [
      false,
@@ -39875,14 +38632,14 @@
      false
     ],
     "v3-po-mild-wild": [
-     false,
+     true,
      false,
      false
     ],
     "v3-po-guest-rest": [
      true,
      false,
-     false
+     true
     ],
     "v3-po-hay-day": [
      false,
@@ -39890,22 +38647,22 @@
      false
     ],
     "v3-po-grind-behind": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "v3-po-farm-alarm": [
-     false,
      true,
-     false
+     true,
+     true
     ],
     "v3-po-heal-feel": [
-     false,
+     true,
      false,
      false
     ],
     "v2-po-wire-fire": [
-     false,
+     true,
      true,
      false
     ],
@@ -39915,65 +38672,73 @@
      false
     ],
     "v3-po-feet-beat": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-bite-night": [
      false,
      false,
-     false
+     true
     ],
     "v3-po-rack-snack": [
+     true,
      false,
-     false,
-     false
+     true
     ],
     "v3-po-pour-more": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-reef-grief": [
-     false,
+     true,
      false,
      false
     ],
     "v3-po-show-glow": [
-     false,
-     false,
+     true,
+     true,
      false
     ],
     "v3-po-haste-waste": [
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
     "v3-po-crop-stop": [
-     false,
-     false,
-     false
-    ],
-    "v3-po-way-day": [
-     false,
+     true,
      false,
      true
     ],
-    "v3-po-strong-long": [
+    "v3-po-way-day": [
      true,
+     true,
+     true
+    ],
+    "v3-po-strong-long": [
+     false,
      true,
      false
+    ],
+    "v3-po-brown-down": [
+     true,
+     false,
+     true
+    ],
+    "v3-po-clear-near": [
+     true,
+     false,
+     false
+    ],
+    "v3-po-chill-hill": [
+     true,
+     true,
+     true
     ]
    }
   },
-  "reader_routes": {
-   "astra": {
-    "openrouter": 300
-   },
-   "argon": {
-    "openrouter": 300
-   }
-  }
+  "reader_routes": {}
  },
  "conjunctive_association": {
   "gate": "panel-v2",
