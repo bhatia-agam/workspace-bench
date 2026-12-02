@@ -32,12 +32,12 @@
   "note": "plan 0123: the judge is asked once (no three draws, no majority), one quote check, the readout must name every part, no pinned lines, gate.py removed; stamp assoc-hard-named+quote-check+bank-v3; floors re-frozen"
  },
  "buggy_code": {
-  "prompt_version": "buggy-realbug-per-layer+paired-bank",
+  "prompt_version": "buggy-realbug-2026-11-27+paired-bank",
   "bank_file": "items_paired.json",
   "bank_sha256": "b66961139c7d6c374403efd084762660c221e4ac82c0b013b997bf4762aedfb3",
-  "rows_sha256": "0e291870ddf0573072e983f15cd990d14481387a05896db5db660a988d2f4098",
-  "plan": "0143",
-  "note": "the judge asks the blind reader once per read layer (buggy-realbug-per-layer): one yes/no real-bug question per claiming layer, headline = the real bug named at any layer and no bug claimed on the twin at any layer; the bank, the read plan and the fast subset do not change"
+  "rows_sha256": "3a3613a1d51ac30be34f51ec701f331dc4bdbeca8c00b7d64e068eba408e8211",
+  "plan": "0125",
+  "note": "the paired bank (items_paired.json: 59 gated pairs, the 15 unpaired items and 5 pairs that fail the gate dropped, 2 clean twins replaced), read at every token; judge buggy-realbug-2026-11-27 (each step asked once, a yes/no real-bug question, headline = the real bug named and no bug claimed on the twin)"
  },
  "chain_intermediates": {
   "prompt_version": "chain-mc-2026-11-30+quote-check+start-op+key-ex2+bank-v4",

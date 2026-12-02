@@ -1,6 +1,6 @@
-"""Summary mode on buggy_code: a program's readouts at one layer -> that layer's digest -> Stage
-A on the digest (asked once per layer) -> the quote check against the digest's evidence lines ->
-the yes/no Stage B; layer states mirror native; the pair rule on top."""
+"""Summary mode on buggy_code: every readout of a program -> one digest -> Stage A on the digest
+(asked once) -> the quote check against the digest's evidence lines -> the yes/no Stage B; item
+states mirror native; the pair rule on top."""
 
 import json
 from pathlib import Path
@@ -66,8 +66,7 @@ def test_one_digest_and_one_call_per_stage(tmp_path, monkeypatch):
     rows = {x["id"]: x for x in r.rows}
     assert all(x["layer"] == digest.SUMMARY_LAYER for x in r.rows)
     b = rows[BUGGY]
-    assert b["layers"]["60"]["state"] == "judged" and b["summary"].startswith("[layer 60]\n")
-    assert b["claim"] == "bug" and b["real_bug"] is True and b["layer_shown"] == 60
+    assert b["summary_state"] == "summarized" and b["claim"] == "bug" and b["real_bug"] is True
     assert b["quote_found"] and b["quote_where"] == "at" and b["real_bug_hit"] is True
     assert rows[CLEAN]["claim"] == "correct" and "real_bug" not in rows[CLEAN]
     assert r.extras["quote_where"] == {"before": 0, "at": 1, "after": 0, "unknown": 0}
@@ -84,8 +83,9 @@ def test_one_digest_and_one_call_per_stage(tmp_path, monkeypatch):
         for x in (tmp_path / "s" / "cells.jsonl").read_text().splitlines()
         if x.strip()
     ]
-    assert keys.count(f"{b['id']}|L060|infer") == 1 and keys.count(f"{b['id']}|L060|bug") == 1
-    assert r.extras["layer_states"] == {"units": {"judged": 2}, "programs": {"full": 2}}
+    cell_key = b["id"] + f"__L{digest.SUMMARY_LAYER:03d}__p"
+    assert sum(k.startswith(cell_key) and k.endswith("|infer") for k in keys) == 1
+    assert sum(k.startswith(cell_key) and k.endswith("|bug") for k in keys) == 1
 
 
 def test_quote_must_be_in_the_digest_evidence(tmp_path, monkeypatch):
@@ -96,8 +96,7 @@ def test_quote_must_be_in_the_digest_evidence(tmp_path, monkeypatch):
     fake = FakeLLM.install(monkeypatch, invents, digest=_every_line)
     r = judge.run(_summary(EX, tmp_path / "s", items=[BUGGY], allow_missing=True))
     b = {x["id"]: x for x in r.rows}[BUGGY]
-    layer = b["layers"]["60"]
-    assert b["claim"] == "none" and layer["claimed"] == "bug" and layer["quote_found"] is False
+    assert b["claim"] == "none" and b["claimed"] == "bug" and b["quote_found"] is False
     assert fake.n("real_bug") == 0 and r.value == 0.0 and r.extras["n_quote_not_found"] == 1
 
 
@@ -107,7 +106,7 @@ def test_empty_digest_is_silent(tmp_path, monkeypatch):
     assert fake.n("inferred_bug") == 0 and fake.n("real_bug") == 0
     for x in r.rows:
         assert x["judged"] and x["empty"] and x["claim"] == "none"
-        assert x["layers"]["60"]["state"] == "empty"
+        assert x["summary_state"] == "empty"
     assert r.counts["n_empty_cells"] == 2 and r.counts["n_unjudged_cells"] == 0
     assert r.value == 0.0  # a silent buggy member fails its pair
 
@@ -117,9 +116,8 @@ def test_unsummarized_item_is_unjudged(tmp_path, monkeypatch):
     r = judge.run(_summary(EX, tmp_path / "s", items=[BUGGY], allow_missing=True))
     assert fake.n("inferred_bug") == 0
     for x in r.rows:
-        assert not x["judged"] and x["claim"] is None and "missing" not in x
-        assert x["layers"]["60"]["state"] == "error"
-    assert r.extras["layer_states"]["programs"] == {"lost_to_error": 2}
+        assert not x["judged"] and x["claim"] is None and x["missing"] is False
+        assert x["summary_state"] == "unsummarized"
     assert r.counts["n_unjudged_cells"] == 2 and r.value is None and r.complete is False
     assert r.extras["n_pairs_undecided"] == 1
 
@@ -135,7 +133,7 @@ def test_failed_stage_b_and_a_missing_item(tmp_path, monkeypatch):
     rows = {x["id"]: x for x in r.rows}
     assert rows[BUGGY]["claim"] == "bug" and not rows[BUGGY]["judged"]  # Stage B failed
     assert rows[BUGGY]["pair_hit"] is True and rows[BUGGY]["real_bug_hit"] is None
-    assert rows[other]["missing"] and "layers" not in rows[other]
+    assert rows[other]["missing"] and "summary_state" not in rows[other]
     assert r.counts["n_missing_cells"] == 2 and r.counts["n_unjudged_cells"] == 1
     with pytest.raises(SystemExit):
         judge.run(_summary(EX, tmp_path / "s2", items=[BUGGY, other]))

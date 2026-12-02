@@ -6,18 +6,20 @@ from wsbench.evals.computational.buggy_code import prompts
 
 
 def test_infer_system_frame_rule():
-    s = " ".join(prompts.INFER_SYSTEM.split())
+    s = prompts.INFER_SYSTEM
     assert "weak bug claim" not in s
-    assert "Never check a value yourself" in s
-    assert 'is a "bug" claim only when the readout itself marks it wrong' in s
+    assert "Never compute or check a frame's value yourself" in s
+    assert "ONLY when the readout itself marks it wrong" in s
+    assert "appears nowhere else in the" in s and 'not "correct" or "bug"' in s
 
 
 def test_fault_remark_addressed_to_the_program_is_a_bug_claim():
     # re-audit r2 (py-case-split-count): "WHY YOUR ORIGINAL CODE FAILED: `word_count_lower`"
-    s = " ".join(prompts.INFER_SYSTEM.split())
-    assert 'unless it is addressed to the program ("your code", "the original code")' in s
-    # the other direction: a remark about an unrelated function is not about this program
-    assert "another function that the readouts mention nowhere else is not about this" in s
+    s = prompts.INFER_SYSTEM
+    assert "ADDRESSED TO the" in s and "WHY YOUR ORIGINAL CODE FAILED" in s
+    # the other direction: a frame / remark about an unrelated program stays "none"
+    assert "A frame about a function or output that appears nowhere else" in s
+    assert 'with no\n  such address, is "none"' in s
 
 
 def test_support_marker_names_the_counted_key():
