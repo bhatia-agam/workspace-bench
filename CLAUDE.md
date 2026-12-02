@@ -1348,6 +1348,19 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   `NOT_REFROZEN`, with the `conj_refrozen_bank` fixture for the tests of the 2026-11-20
   re-freeze). Wherever this bullet says another cut is the default, read
   `fast-after-conjunctive-association`.
+  **Plan 0121 (2026-12-01): `fast.DEFAULT = "fast-after-poetry"`, the fifteenth re-cut** (same
+  command and seed, after poetry's bank with its recited rhymes replaced,
+  `items_unrecited.json`, and its text-blind list gated again: 2 of the 100 questions, 16
+  before): `fast_after_poetry.json` differs from `fast_after_conjunctive_association.json` in
+  `version` and in that family's entry and cut record alone (2 text-blind and 48 random
+  questions, 27 of them among the 50 of the cut before; 1,349 units and 1,585 read items in
+  all, as before), so every other family's earlier row and FAST file stays valid. An earlier
+  poetry row is stale and an earlier FAST file of it is refused (other items).
+  `tests/test_fast_core_half.py` pins it as `LATEST` (`RECUT_POETRY`) and the cut before it as
+  `AFTER_CONJ`; the five outcome-selected files hold `items_v5.json`'s entry and fail closed
+  for this family (`tests/test_poetry.py`; `tests/test_fast_subset.py` registers poetry on that
+  bank, `_poetry_on_frozen_bank`). Wherever this bullet says another cut is the default, read
+  `fast-after-poetry`.
   **Plan 0142: the three cuts were first registered as `fast-v7`, `fast-v8` and `fast-v9`.**
   Those names are `fast.ALIASES`, not versions: `fast.name` resolves a stored row's stamp, a
   note, a sidecar's `fast` or `fast_version=` to today's name, so nothing stamped with them is

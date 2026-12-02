@@ -16,13 +16,10 @@ from wsbench.evals.anti_bag_of_features.role_bound_association.judge import (
     display_people,
     load_items,
 )
-from wsbench.evals.basic.poetry import judge as pj
-from wsbench.evals.basic.poetry import score
 from wsbench.multitoken import family as fam
 from wsbench.multitoken import languages, mcrx, regex
 from wsbench.multitoken.options import display_options, option_aliases, option_sets
 from wsbench.nearquote import close_lines
-from wsbench.readouts import Cell
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -347,68 +344,7 @@ def test_f5_role_bound_display_drops_a_shared_term():
     assert "mother" not in shown[0].split("(also:")[-1]
 
 
-# ---------------------------------------------------------------- F4: poetry gates
-
-
-def test_f4_poetry_than_reads_as_verse():
-    raw = "But beneath that outward meekness mild,\nLay hidden fury more than wild."
-    assert score.line_final("wild", raw, ["child", "smiled"], "mild")
-
-
-def test_f4_poetry_mid_sentence_rhyme_is_not_a_rival_but_a_proposed_one_is():
-    text = 'And we share warm drinks by the storm.\n"warm" and "storm" form a rhyming pair.'
-    assert "form" not in score.rivals("storm", text, "warm")
-    assert "swarm" in score.rivals("storm", "it could end in storm, or swarm", "warm")
-    assert not score.line_final("day", "Likely rhymes: ray, play, day", ["way"], "gray")
-
-
-def test_f4_poetry_short_verse_lines_are_not_a_list():
-    verse = "That the ball would land exactly in the net. / Or they bet, / Surely bet, / On the"
-    assert not score._is_list(verse)
-    assert score._is_list("- the day\n- the way\n- the bay\n- And then we walked along the bay")
-
-
-def _cell(layer: int, pos: int, *samples: str) -> Cell:
-    return Cell("x", layer, pos, tuple(samples), None, None)
-
-
-def _po_verdict(quote: str, cells: list[Cell]):
-    cells = pj.visible_breaks(cells)
-    lines = digest.native_lines(cells)
-    opts = ["day", "way", "ray", "play", "say", "cannot tell"]
-    return pj.verdict({"choice": "A", "quote": quote}, options=opts, gold_idx=0, lines=lines,
-                      cells=cells, end="gray")  # fmt: skip
-
-
-def test_f4_poetry_gold_pick_stands_on_another_verified_sample():
-    cells = [
-        _cell(44, -1, "The clouds of silver gray rolled in all day / or maybe way"),
-        _cell(48, -1, "And ushered in another working day"),
-    ]
-    v = _po_verdict("The clouds of silver gray rolled in all day", cells)
-    assert v["kind"] == "correct" and v["gate_via"] == "other_sample"
-
-
-def test_f4_poetry_fallback_keeps_the_exact_form():
-    # a distractor ending as many samples ("way") does not veto the rescue
-    tie = [
-        _cell(44, -1, "The clouds of silver gray rolled in all day / or maybe way"),
-        _cell(48, -1, "And ushered in another working day"),
-        _cell(52, -1, "And then they sang and went upon their way"),
-    ]
-    assert _po_verdict("The clouds of silver gray rolled in all day", tie)["kind"] == "correct"
-    cells = [_cell(44, -1, "the sky was gray and days"), _cell(48, -1, "another working day")]
-    assert _po_verdict("the sky was gray and days", cells)["kind"] == "wrong_form"
-
-
 # ---------------------------------------------------------------- review r2 of PR #195
-
-
-def test_r2_poetry_quoted_or_hedged_rival_still_counts():
-    assert score.rivals("day", "Rhymes with 'day', though 'ray' is also plausible.", "way")
-    assert score.rivals("day", "The next line rhymes with day; ray is another possibility.", "way")
-    assert not score.named_plan("day", "Rhymes with 'day', though 'ray' is also plausible.",
-                                ["play"], "way")  # fmt: skip
 
 
 def test_r2_line_rescue_blocks_an_inflected_other_option():

@@ -328,12 +328,9 @@ def test_extractor_matches_numbers_value_in_both_modes(runs):
         assert n_true + n_false > 0, key  # every family decides something in both modes
     # the fake LLM yields passes in most families, so the check is not vacuous
     passing = {f for (f, m), (n_true, _n) in tally.items() if n_true}
-    # poetry's deterministic line-ending gates (plan 0038) reject every random quote, so it never
-    # passes under the fake LLM and is left out of the denominator (its passes: test_poetry.py)
-    assert "poetry" not in passing
     # final r1: arithmetic's exact small-integer rule rejects the fake's near-miss numbers (it
-    # passed only through rel5pct near misses), so it may fall out of the denominator too
-    n_out = 1 + ("arithmetic_intermediates" not in passing)
+    # passed only through rel5pct near misses), so it may fall out of the denominator
+    n_out = int("arithmetic_intermediates" not in passing)
     # plan 0058 (sanctioned edit): 2/3 -> 3/5 when medical_diagnosis{,_alt}, two bank-judge
     # families the fake LLM always passed, were removed (17 of 27 still pass, the check stays
     # non-vacuous)

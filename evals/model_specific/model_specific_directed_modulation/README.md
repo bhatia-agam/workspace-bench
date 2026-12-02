@@ -208,7 +208,7 @@ by the regex. The per-model text-blind score of model_specific_directed_modulati
 reported on the adapted sets until they are gated again; their entries are kept and marked
 stale.
 
-**Fast subset** (`--fast`, `fast-after-conjunctive-association`): the 58 text-blind items and no
+**Fast subset** (`--fast`, `fast-after-poetry`): the 58 text-blind items and no
 other, since the list is longer than half the bank. A fast score of this eval is its text-blind
 score.
 

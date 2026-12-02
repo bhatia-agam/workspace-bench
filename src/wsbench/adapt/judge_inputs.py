@@ -1627,7 +1627,7 @@ _add(
             _req(
                 "mc.candidates",
                 SUBJECT,
-                "poetry/options.py:131-150; judge.py:368",
+                "poetry/options.py:135-157; judge.py:165",
                 "absent, or < N_DISTRACTORS left after the gold and qwen_commits are removed: "
                 "ValueError before any cell (whole run)",
                 probe=_p_poetry_distractors,
@@ -1640,7 +1640,6 @@ _add(
                 absent=SILENT,
             ),
             _req("line_one_end", BUILD, "poetry/options.py:26-33", absent=FALLBACK),
-            _i("spellings", SILENT, BUILD, "poetry/judge.py:390-391", "optional extra forms"),
             _i(
                 "gate_variant",
                 SILENT,

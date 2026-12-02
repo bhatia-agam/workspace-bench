@@ -40,7 +40,8 @@ PROMPT_ONLY_LAYER = 44
 FRAMING = "open_model"  # OPEN_MODEL_NOTE + TEMPLATE (text_inversion.FRAMINGS)
 # per-family override (plan 0064; Camila 2026-11-04: "we should not specify an open weights
 # model", hinted_cutoff only): NEUTRAL_NOTE + TEMPLATE, which makes no claim about the model
-FAMILY_FRAMING: dict[str, str] = {"hinted_cutoff": "neutral"}
+# poetry (plan 0121): the reader writes line two as verse (text_inversion.FRAMINGS["verse_line"])
+FAMILY_FRAMING: dict[str, str] = {"hinted_cutoff": "neutral", "poetry": "verse_line"}
 FALLBACK_MODEL = "claude-sonnet-5-5"  # Camila 2026-11-01 (was claude-sonnet-5)
 FALLBACK_PROTOCOL = f"{PROTOCOL}+sonnet55-fallback"
 FALLBACK_READER = f"{READER}+{FALLBACK_MODEL}-fallback"

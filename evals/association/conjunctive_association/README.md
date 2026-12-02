@@ -253,7 +253,7 @@ uv run wsbench judge family=conjunctive_association readouts=<file> out=<dir>
 `opts=aggregate=native` judges the raw readouts in one call per question;
 `opts=char_cap=<n>` caps that blob (default 200000 characters).
 
-**Fast subset** (`--fast`, `fast-after-conjunctive-association`): 50 of the 100 questions, the
+**Fast subset** (`--fast`, `fast-after-poetry`): 50 of the 100 questions, the
 20 text-blind ones and 30 drawn at random.
 
 ## Bank and provenance

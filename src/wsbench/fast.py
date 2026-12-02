@@ -16,7 +16,7 @@ from wsbench.results import FamilyResult, decided_outcomes, fold_direction_pairs
 
 SCOPE = "fast"  # JudgeArgs.scope / config.scope of a fast run
 # the subset `--fast` means (plan 0104: a seeded random half of core)
-DEFAULT = "fast-after-conjunctive-association"
+DEFAULT = "fast-after-poetry"
 # the active subset of this process: DEFAULT unless `select` changed it; read at call time
 # (tests patch it)
 VERSION = DEFAULT
@@ -94,6 +94,11 @@ VERSIONS = {  # every frozen file, never edited in place
     "fast-after-conjunctive-association": (
         REPO_ROOT / "evals/fast/fast_after_conjunctive_association.json"
     ),
+    # plan 0121 (2026-12-01): poetry moved to the bank with its recited rhymes replaced (3 of
+    # its 100 questions are new) and its text-blind list went from 16 to 2 items (its readers
+    # write line two as verse); its 50 questions are drawn again; the same cut and seed, so the
+    # 17 other families' entries are the cut before it byte for byte
+    "fast-after-poetry": REPO_ROOT / "evals/fast/fast_after_poetry.json",
 }
 # plan 0142: the three cuts above were first registered under a number. A stored result, note
 # or readouts sidecar stamped with that name still resolves to the same file (``name``).
@@ -154,6 +159,7 @@ KEY_ERA = {
     "fast-after-model-specific-dm": "0101",
     "fast-after-moral-rationale": "0101",
     "fast-after-conjunctive-association": "0101",
+    "fast-after-poetry": "0101",
 }
 if set(KEY_ERA) != set(VERSIONS) or not set(KEY_ERA.values()) <= set(ERAS):
     raise RuntimeError(f"fast.KEY_ERA must give one of {ERAS} to every version of fast.VERSIONS")

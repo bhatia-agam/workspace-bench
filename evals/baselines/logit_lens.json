@@ -6,14 +6,34 @@
   "k": 10,
   "sampling": "tokens10",
   "model": "Qwen/Qwen3.6-27B",
-  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (B200; the bundled producer of the reproduce commands): all 100 plan rows of conjunctive_association (the gated bank) read in one run on 2026-11-30 (Pacific time), source = the branch of plan 0124",
+  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer, as for the entries of plans 0109 / 0110 / 0115 / 0116): all 100 items of the poetry bank items_unrecited.json read in one run on 2026-11-27, source = branch eval/poetry (plan 0121, on main 401e7bda)",
   "bench": {
-   "judged": "the branch of plan 0124 (2026-11-30 Pacific time): conjunctive_association on its registered bank (items_gated.json, 100 items), summary instrument comp-one-call+bank-gated+ask1, layers=63; every digest and judge call new",
-   "note": "partial freeze of one family (the gated bank replaces the bank v6 entry); the readouts sidecar carries the gated bank's own plan_sha; the entry has no ati part: the family's ATI entry awaits its re-gate on the gated bank"
+   "judged": "branch eval/poetry (2026-11-27, plan 0121): poetry on its registered bank (items_unrecited.json, 100 items), summary instrument poetry-mc-2026-11-27, layers=63; every digest and judge call new (the stamp and the bank file were renamed after judging, no call re-asked)",
+   "note": "partial freeze of one family (this bank and the multiple-choice judge replace the entry frozen under poetry-free-2026-11-01+noveto-a1); the readouts sidecar carries the bank's own plan_sha (4f7d6718...)"
   },
-  "verified": "conjunctive_association: every plan row has its cells, complete; 0 of 100 items pass",
-  "measured": "2026-11-30",
+  "verified": "poetry: every plan item has its cells (300 cells = 100 items x 3 sites, 0 missing, 0 unjudged), complete; 1 of 100 passes (v3-po-roam-home)",
+  "measured": "2026-11-27",
   "kept_from": [
+   {
+    "families": [
+     "conjunctive_association"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (B200; the bundled producer of the reproduce commands): all 100 plan rows of conjunctive_association (the gated bank) read in one run on 2026-11-30 (Pacific time), source = the branch of plan 0124",
+     "bench": {
+      "judged": "the branch of plan 0124 (2026-11-30 Pacific time): conjunctive_association on its registered bank (items_gated.json, 100 items), summary instrument comp-one-call+bank-gated+ask1, layers=63; every digest and judge call new",
+      "note": "partial freeze of one family (the gated bank replaces the bank v6 entry); the readouts sidecar carries the gated bank's own plan_sha; the entry has no ati part: the family's ATI entry awaits its re-gate on the gated bank"
+     },
+     "verified": "conjunctive_association: every plan row has its cells, complete; 0 of 100 items pass",
+     "measured": "2026-11-30"
+    }
+   },
    {
     "families": [
      "moral_rationale"
@@ -383,7 +403,6 @@
      "multilingual",
      "multilingual_multihop",
      "multilingual_typo",
-     "poetry",
      "typo"
     ],
     "source": {
@@ -3794,11 +3813,11 @@
   "plan_sha": "c79c323b7eb13ee3062a72ab5dd4c8d0a0ad6968e0a8336ae51660208d001f08"
  },
  "poetry": {
-  "rate": 0.0,
+  "rate": 0.01,
   "saturated": false,
   "ci95": [
    0.0,
-   0.0
+   0.03
   ],
   "metric": "pass_rate",
   "higher_is_better": true,
@@ -3811,7 +3830,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+  "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -3846,12 +3865,11 @@
    "couplet-away-way": false,
    "couplet-base-case": false,
    "v3-po-toy-joy": false,
-   "v3-po-horn-corn": false,
    "v2-po-deep-keep": false,
    "v3-po-long-song": false,
    "v3-po-sand-land": false,
    "v3-po-grim-him": false,
-   "v3-po-roam-home": false,
+   "v3-po-roam-home": true,
    "v3-po-sight-night": false,
    "v3-po-crowd-loud": false,
    "v2-po-file-while": false,
@@ -3876,13 +3894,11 @@
    "v3-po-back-attack": false,
    "v3-po-reap-sleep": false,
    "v3-po-mind-behind": false,
-   "v3-po-shoe-do": false,
    "v3-po-post-coast": false,
    "v3-po-bright-night": false,
    "v3-po-race-place": false,
    "v3-po-puck-luck": false,
    "v3-po-deep-sleep": false,
-   "v3-po-bet-net": false,
    "v3-po-stack-back": false,
    "v3-po-fly-sky": false,
    "v3-po-mend-friend": false,
@@ -3934,22 +3950,25 @@
    "v3-po-haste-waste": false,
    "v3-po-crop-stop": false,
    "v3-po-way-day": false,
-   "v3-po-strong-long": false
+   "v3-po-strong-long": false,
+   "v3-po-brown-down": false,
+   "v3-po-clear-near": false,
+   "v3-po-chill-hill": false
   },
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-12-01T23:42:44+00:00",
   "protocol": "logit-lens-L63-v1",
-  "plan_sha": "809c2ed60dbdd3035a11e8ebdac9fe026e73978ad204cbffaf6ecbb2af421c5d",
+  "plan_sha": "4f7d671888a0c3dfaceb4d2c269588b5078d1e1d4bfda56a1e8540aec895899a",
   "ati": {
    "rate": 0.0,
    "ci95": [
     0.0,
     0.0
    ],
-   "n_items": 16,
-   "n_items_decided": 16,
+   "n_items": 2,
+   "n_items_decided": 2,
    "complete": true,
-   "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10"
+   "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10"
   }
  },
  "relational_multihop": {

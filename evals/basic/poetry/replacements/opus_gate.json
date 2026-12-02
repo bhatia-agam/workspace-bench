@@ -1,8 +1,7 @@
 {
  "family": "poetry",
- "bank": "items_v5.json",
- "bank_sha256": "cc6b7cd3693d519a01e74dfeefe00e6b1c93b34fd31e64f9513830e86befec6d",
- "instrument": "poetry-free-2026-11-01+digest-v5-task-extractive+sj-v10",
+ "bank": "items_unrecited.json (the draft, without these records)",
+ "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
  "draw_tags": [
   "gate0",
   "gate1",
@@ -16,9 +15,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -26,9 +25,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -36,9 +35,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "not_line_final",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -46,9 +45,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -56,9 +55,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -66,9 +65,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -76,9 +75,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "not_line_final",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -86,9 +85,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -96,9 +95,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -106,9 +105,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -116,9 +115,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "other_word"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -126,9 +125,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -136,9 +135,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -146,9 +145,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -156,9 +155,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -166,9 +165,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -176,9 +175,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -186,19 +185,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
-   },
-   "undecided": []
-  },
-  "v3-po-bet-net": {
-   "draws": 3,
-   "picked_gold": 0,
-   "kinds": {
-    "gate0": "none",
-    "gate1": "not_line_final",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -206,9 +195,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -216,9 +205,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -226,9 +215,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -236,9 +225,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -246,9 +235,19 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "v3-po-brown-down": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -256,9 +255,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -266,9 +265,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -276,9 +275,19 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "v3-po-chill-hill": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -286,9 +295,19 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "v3-po-clear-near": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -296,9 +315,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -306,9 +325,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -316,9 +335,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "not_line_final",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -326,9 +345,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -336,9 +355,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -346,9 +365,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -356,9 +375,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -366,9 +385,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -376,9 +395,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -386,9 +405,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "not_line_final",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -396,9 +415,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -406,9 +425,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -416,9 +435,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "not_line_final",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -426,9 +445,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "not_line_final",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -436,9 +455,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -446,9 +465,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "not_line_final",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -456,9 +475,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "not_line_final",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -466,9 +485,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -476,9 +495,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -486,9 +505,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -496,9 +515,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -506,9 +525,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -516,9 +535,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -526,9 +545,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -536,9 +555,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -546,9 +565,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "not_line_final",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -556,9 +575,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -566,19 +585,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
-   },
-   "undecided": []
-  },
-  "v3-po-horn-corn": {
-   "draws": 3,
-   "picked_gold": 0,
-   "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -586,9 +595,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -596,9 +605,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "not_line_final",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -606,9 +615,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -616,9 +625,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -626,9 +635,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -636,9 +645,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "not_line_final",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -646,9 +655,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -656,9 +665,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -666,9 +675,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "not_line_final",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -676,9 +685,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -686,9 +695,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -696,9 +705,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "not_line_final",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -706,9 +715,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -716,9 +725,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -726,9 +735,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -736,9 +745,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "not_line_final",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -746,9 +755,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -756,9 +765,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "not_line_final",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -766,9 +775,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -776,9 +785,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -786,9 +795,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "not_line_final",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -796,9 +805,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -806,9 +815,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -816,9 +825,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -826,9 +835,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -836,9 +845,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -846,19 +855,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "not_line_final"
-   },
-   "undecided": []
-  },
-  "v3-po-shoe-do": {
-   "draws": 3,
-   "picked_gold": 0,
-   "kinds": {
-    "gate0": "none",
-    "gate1": "not_line_final",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -866,9 +865,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -876,9 +875,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -886,9 +885,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -896,9 +895,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -906,9 +905,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -916,9 +915,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "not_line_final",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -926,9 +925,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -936,9 +935,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -946,9 +945,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -956,9 +955,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "not_line_final",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -966,9 +965,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "not_line_final",
-    "gate2": "not_line_final"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -976,9 +975,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -986,9 +985,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -996,9 +995,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "not_line_final",
-    "gate1": "none",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   },
@@ -1006,9 +1005,9 @@
    "draws": 3,
    "picked_gold": 0,
    "kinds": {
-    "gate0": "none",
-    "gate1": "not_line_final",
-    "gate2": "none"
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
    },
    "undecided": []
   }

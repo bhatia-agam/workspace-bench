@@ -1830,88 +1830,88 @@
  },
  "poetry": {
   "blind": {
-   "mean": 0.176,
-   "std": 0.0151657508881031,
-   "majority": 0.17,
+   "mean": 0.20400000000000001,
+   "std": 0.03049590136395381,
+   "majority": 0.2,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
-   "analytic_floor": 0.2,
+   "analytic_floor": 0.16666666666666663,
    "n_items": 100,
    "n_draws": 5,
    "n_api_fail": 0,
    "invalid_rate": 0.0,
    "n_options_per_list": [
-    5
+    6
    ],
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "poetry-mc-2026-11-01-v5",
-   "written": "2026-11-01T16:08:50+00:00"
+   "instrument": "poetry-mc-2026-11-27",
+   "written": "2026-11-28T07:04:39+00:00"
   },
   "described": {
-   "mean": 0.59,
-   "std": 0.010000000000000009,
-   "majority": 0.59,
+   "mean": 0.63,
+   "std": 0.02345207879911717,
+   "majority": 0.63,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
-   "analytic_floor": 0.2,
+   "analytic_floor": 0.16666666666666663,
    "n_items": 100,
    "n_draws": 5,
    "n_api_fail": 0,
    "invalid_rate": 0.0,
    "n_options_per_list": [
-    5
+    6
    ],
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "poetry-mc-2026-11-01-v5",
-   "written": "2026-11-01T16:09:02+00:00"
+   "instrument": "poetry-mc-2026-11-27",
+   "written": "2026-11-28T07:08:05+00:00"
   },
   "topic": {
-   "mean": 0.8,
-   "std": 0.014142135623730923,
-   "majority": 0.81,
+   "mean": 0.786,
+   "std": 0.018165902124584965,
+   "majority": 0.8,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
-   "analytic_floor": 0.2,
+   "analytic_floor": 0.16666666666666663,
    "n_items": 100,
    "n_draws": 5,
    "n_api_fail": 0,
    "invalid_rate": 0.0,
    "n_options_per_list": [
-    5
+    6
    ],
    "model": "claude-opus-5-5",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "poetry-mc-2026-11-01-v5",
-   "written": "2026-11-01T16:09:14+00:00"
+   "instrument": "poetry-mc-2026-11-27",
+   "written": "2026-11-28T07:10:11+00:00"
   },
   "uniform": {
-   "mean": 0.176,
-   "std": 0.026076809620810593,
-   "majority": 0.09,
+   "mean": 0.154,
+   "std": 0.028809720581775868,
+   "majority": 0.07,
    "exact": null,
    "any_hit": null,
    "mean_picks": null,
-   "analytic_floor": 0.2,
+   "analytic_floor": 0.16666666666666663,
    "n_items": 100,
    "n_draws": 5,
    "n_api_fail": 0,
    "invalid_rate": 0.0,
    "n_options_per_list": [
-    5
+    6
    ],
    "model": "seeded-uniform",
    "prompt_version": "lucky-2026-09-16",
    "rule": "single pick",
-   "instrument": "poetry-mc-2026-11-01-v5",
-   "written": "2026-11-01T16:09:14+00:00"
+   "instrument": "poetry-mc-2026-11-27",
+   "written": "2026-11-28T07:10:11+00:00"
   }
  },
  "nyt_connections": {

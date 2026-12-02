@@ -2,7 +2,7 @@
 this"), built ONLY from the shared prompt-only pieces -- no second protocol.
 
 An item enters v2 only if Opus 5.5 prompt-only, on 3 gating draws, never passes when judged by the
-identical instrument (digest + MC + the P4 gates + the dominance veto). The input is the
+identical instrument (the digest and the family's judge of the time). The input is the
 ``po-opus-v1`` one (``baselines.prompt_only_opus.build``: the render decoded through the last
 full-read site = the line-one newline; line two's stub is never visible), asked with the same
 open-model framing through ``text_inversion._ask_one`` (refusals final), written as one prose cell
@@ -20,9 +20,8 @@ The gate draws carry the tags ``gate0..gate2``, distinct from the ``po-opus-v1``
     python scripts/poetry/opus_gate.py rejudge --out DIR --bank B [--dry-run]  # R4c: PV changed
     python scripts/poetry/opus_gate.py rejudge --out DIR --bank B --record R.json  # frozen bank
 
-``--record`` (round 5, the free-response headline): a FROZEN bank is never rewritten; the
-re-judge's per-item record is written to its own file beside the bank instead
-(``evals/basic/poetry/opus_gate_free.json``).
+``--record``: a FROZEN bank is never rewritten; the re-judge's per-item record is written to its
+own file instead.
 """
 
 import argparse
@@ -166,8 +165,8 @@ def judge(out: Path, bank: Path, tag: str, draws: int = DRAWS) -> dict[str, dict
     return rec
 
 
-def free_record(rec: dict[str, dict[str, Any]], bank: Path, tl: list[str]) -> dict[str, Any]:
-    """The ``--record`` file: the headline instrument, the bank it was judged on (name + sha256)
+def record_doc(rec: dict[str, dict[str, Any]], bank: Path, tl: list[str]) -> dict[str, Any]:
+    """The ``--record`` file: the instrument, the bank it was judged on (name + sha256)
     and per item ``{draws, picked_gold, kinds, undecided}``; the bank file itself is untouched."""
     import hashlib
 
@@ -202,7 +201,7 @@ def rejudge(out: Path, bank: Path, *, dry_run: bool = False, tag: str = GATE_TAG
     from wsbench.banks import label_of
 
     if record_path is not None:
-        doc = free_record(rec, bank, tl)
+        doc = record_doc(rec, bank, tl)
         if not dry_run:
             record_path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n",
                                    encoding="utf-8")  # fmt: skip

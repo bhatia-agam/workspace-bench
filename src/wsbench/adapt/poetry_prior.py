@@ -252,8 +252,8 @@ def candidate_lists(gold: str, ranks: dict[str, float], iid: str, n_lists: int =
 
 
 def guess_item(iid: str, gold: str, dis: list[str]) -> Any:
-    """The lucky-guessing ``Item`` the judge's option list would give (``options.option_set``'s
-    seeded order: gold + distractors shuffled by ``poetry-mc|<id>``, cannot-tell dropped)."""
+    """The lucky-guessing ``Item`` of the judge's five words (``options.option_words``'
+    seeded order: gold + distractors shuffled by ``poetry-mc|<id>``)."""
     from wsbench import mc
     from wsbench.baselines.lucky_guessing import Item
     from wsbench.evals.basic.poetry.options import SEED
@@ -263,17 +263,17 @@ def guess_item(iid: str, gold: str, dis: list[str]) -> Any:
 
 
 def example_items(bank_items: list[dict[str, Any]]) -> list[Any]:
-    """The described guesser's solved examples: the set's shipped poetry items' option lists."""
+    """The described guesser's solved examples: the set's shipped poetry items' word lists."""
     from wsbench.baselines.lucky_guessing import Item
-    from wsbench.evals.basic.poetry.options import option_set
+    from wsbench.evals.basic.poetry.options import option_words
 
     out = []
     for it in bank_items:
         try:
-            opts, gi = option_set(it)
+            words, gi = option_words(it)
         except ValueError:
             continue
-        out.append(Item(str(it.get("id") or it.get("name")), [opts[:-1]], [gi + 1]))
+        out.append(Item(str(it.get("id") or it.get("name")), [words], [gi + 1]))
     return out
 
 

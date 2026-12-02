@@ -56904,6 +56904,11 @@
   "restamped": "plan 0087 cross-set sweep (2026-11-09): drop-only, 5 dropped ids removed, counts re-derived, bank_sha re-taken; no item re-asked"
  },
  "poetry": {
+  "stale": {
+   "gated_under": "poetry-free-2026-11-01+noveto-a1",
+   "label_now": "poetry-mc-2026-11-27",
+   "why": "the free-response judge and its pattern checks were removed and one multiple-choice judge scores every mode, plan 0121; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1+qwen27b",
   "answerer": "panel",
   "claude_slot": "opus",

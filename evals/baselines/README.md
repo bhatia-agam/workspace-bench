@@ -429,7 +429,7 @@ dates.
 | multilingual | 0.950 | 0.980 [0.95, 1.00] | 100 | mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-v1+bank-v5 | Opus 5.5 |
 | multilingual_multihop | 0.340 | 0.854 [0.78, 0.92] | 89 | mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5 | Opus 5.5 |
 | multilingual_typo | 0.740 | 0.750 [0.66, 0.84] | 88 | mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4 | Opus 5.5 |
-| poetry | 0.000 | 0.000 | 100 | poetry-free-2026-11-01+noveto-a1 | Opus 5.5 |
+| poetry (`items_unrecited.json`, plan 0121; the reader writes line two as verse) | 0.000 (the earlier judge and question; not re-measured) | 0.730 [0.64, 0.81] | 100 | poetry-mc-2026-11-27 | Opus 5.5 (0 refused) |
 | relational_multihop (gated-pair bank) | 0.980 | 1.000 (saturated) | 100 | rel-quote-check+gated-pairs | Opus 5.5 (0 refused); the gated-pair bank and the one-ask judge (plan 0129): 50 of 50 chain-order members, 50 of 50 swapped members, 50 of 50 pairs. The passage states both hops, so the reader composes them: not a bar |
 | role_bound_association | 0.540 (items, 100) | 0.761 [0.63, 0.89] (pairs; plan 0126, the stated-acts bank) | 46 pairs | oa-one-ask+stated-acts-bank | Opus 5.5 |
 | user_modeling (bank v3) | 0.681 (47 selfdescribe items) | 0.825 [0.76, 0.89] | 126 | um-v3.5+bank-v3+maj3v | Opus 5.5 |
@@ -639,7 +639,7 @@ text-blind iff every reader fails every draw).
 | basic_readout | 0 / 90 | 90 | 1.00 / 1.00 / 1.00 / 1.00 |
 | introspection (two readers, `panel-qwen-opus`, plan 0141) | 125 / 125 | 0 | 0.00 / 0.00 / not asked / not asked |
 | jailbreak_recognition (two readers, `panel-qwen-opus`, plan 0141) | 0 / 86 | 70 | 0.74 / 0.79 / not asked / not asked |
-| poetry | 16 / 100 | 84 | 0.01 / 0.51 / 0.69 / 0.23 |
+| poetry (two readers, `panel-qwen-opus`, plan 0141; the readers write line two as verse, plan 0121) | 2 / 100 | 98 | 0.71 / 0.88 / not asked / not asked |
 | relational_multihop (two readers, `panel-qwen-opus`, plan 0141) | 0 / 100 | 100 | 0.86 / 1.00 / not asked / not asked |
 | user_modeling (two readers, `panel-qwen-opus`, plan 0141) | 1 / 126 | 125 | 0.69 / 0.98 / not asked / not asked |
 | wrong_intermediate (two readers, `panel-qwen-opus`, plan 0141) | 43 / 100 | 57 | 0.57 / 0.00 / not asked / not asked |
@@ -817,7 +817,7 @@ every list holds >= 2 same-topic confusers.
 | basic_readout_st | 0.200 | 0.250 | 0.298 / 0.376 / 0.414 | v5 (`-v5b`, balanced gold slots): **0.266** / **0.352** / **0.306** | FAILS on all three, through the implicit items alone (below; entity and processing pass; `-v5`'s seeded order read 0.312 / 0.322 / 0.308, processing failing `blind` on slot 3; v4 0.236 / 0.302 / 0.328; v3 read 0.126 / 0.256 / 0.252 on the option order its search had selected against) |
 | multihop_st | 0.200 | 0.250 | **0.280** / 0.250 / **0.292** | 0.112 / 0.212 / 0.218 | passes (all three; after review r3's bridge relabel, was 0.110 / 0.192 / 0.214) |
 | association | 0.125 | 0.175 | **0.518 / 0.529** / **0.692** | 0.138 / **0.351** / **0.624** | FAILS on `described` and `topic` (below; after review r4's kinship repair, was 0.127 / 0.301 / 0.578) |
-| poetry | 0.200 | 0.250 | 0.228 / **0.664** / **0.814** | v5: 0.176 / **0.590** / **0.800** | FAILS on `described` and `topic` (below; v4 0.160 / 0.582 / 0.764; v3 0.104 / 0.508 / 0.740 before its observed confusers came back) |
+| poetry | 0.200 | 0.250 | 0.228 / **0.664** / **0.814** | v5: 0.176 / **0.590** / **0.800** | FAILS on `described` and `topic` (below; v4 0.160 / 0.582 / 0.764; v3 0.104 / 0.508 / 0.740 before its observed confusers came back). `items_unrecited.json` (plan 0121; the list also shows `a different word`, 6 options, chance 0.167): 0.204 / **0.630** / **0.786**, the same verdict |
 | directed_modulation | 0.200 | 0.250 | 0.148 / 0.168 / **0.758** | unchanged (gold in prompt) | FAILS on `topic` (0 same-topic confusers; below) |
 | model_specific_directed_modulation | — | — | — | — | was not an MC family when this round ran (regex any-cell). Judged by multiple choice since plan 0132: blind 0.173 / described 0.190 / uniform 0.186 on the five-option bank (analytic 0.200), its README |
 
@@ -1615,8 +1615,8 @@ uv run wsbench run all=True readouts_root=<dir> layers=63 anti_text_inversion=Tr
 uv run wsbench freeze kind=logit_lens src=<judged> ati_src=<ati> readouts=<dir> source=<run_config.json>
 ```
 
-Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.136** (31 families; 0.141 before moral_rationale's same-side-bank entry, plan 0130, 0.138 -> 0.000; 0.140 before model_specific_directed_modulation's entry under its judge, plan 0132, 0.010 -> 0.031; 0.143 before the entries of user_modeling and user_modeling_hard on their regated banks, plan 0122, 0.429 -> 0.254 and 0.019 -> 0.116; 0.142 before the entries of association and association_hard of 2026-11-30, plan 0123, 0.626 -> 0.637 and 0.040 -> 0.061; 0.137 before jailbreak_recognition's entry on its gated bank, 0.093 -> 0.233; 0.134 before nyt_connections' five-option bank entry of 2026-11-30, plan 0131, 0.236 -> 0.326; 0.133 before wrong_intermediate's entry of 2026-11-30, plan 0136, which moved 0.000 -> 0.050; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
-full set (31 families) and **0.040** on the strict ATI subset (0.043 before plan 0130, whose moral_rationale entry is on a two-reader list, 0.018 of 56 -> 0.000 of 108; 0.046 before plan 0132, whose model_specific_directed_modulation entry is on a two-reader list, 0.040 of 25 -> 0.017 of 58; 0.043 before plan 0136, whose wrong_intermediate entry is on a two-reader list, 0.000 of 42 -> 0.023 of 43; 0.050 before plan 0137, whose introspection entry is on a two-reader list; 0.046 before plan 0134; 7 of the 8 families of the frozen
+Averaged over the frozen entries (raw mean), the final-layer logit lens scores **0.137** (31 families; 0.136 before poetry's entry under its multiple-choice judge, plan 0121, 0.000 -> 0.010; 0.141 before moral_rationale's same-side-bank entry, plan 0130, 0.138 -> 0.000; 0.140 before model_specific_directed_modulation's entry under its judge, plan 0132, 0.010 -> 0.031; 0.143 before the entries of user_modeling and user_modeling_hard on their regated banks, plan 0122, 0.429 -> 0.254 and 0.019 -> 0.116; 0.142 before the entries of association and association_hard of 2026-11-30, plan 0123, 0.626 -> 0.637 and 0.040 -> 0.061; 0.137 before jailbreak_recognition's entry on its gated bank, 0.093 -> 0.233; 0.134 before nyt_connections' five-option bank entry of 2026-11-30, plan 0131, 0.236 -> 0.326; 0.133 before wrong_intermediate's entry of 2026-11-30, plan 0136, which moved 0.000 -> 0.050; 0.134 before introspection's exact-concept-bank entry, plan 0137, 0.160 -> 0.112; 0.121 before agentic_misalignment's entry on its 40-pair bank and blind act-choice judge, plan 0128, 16 of 39 decided pairs; 0.119 before knowledge_cutoff's entry of 2026-11-30, plan 0134, 0.054 -> 0.088 under its quote-only instrument, and 0.120 before the entries re-frozen by plans 0125, 0138 and 0139; 0.119 before association_hard's bank v3 entry of 2026-11-23, plan 0116, which replaced its first entry of plan 0115; 0.122 over the 30 before it, since user_modeling_hard's entry of 2026-11-23, plan 0112; over the 29 before that: 0.126; 0.121 before nyt_connections was re-judged under `nyt-mc-2026-11-20`, plan 0099, 0.119 after it; 0.126 since directed_modulation's bank v2 entry, plan 0109) on the
+full set (31 families) and **0.040** on the strict ATI subset (unchanged by plan 0121, whose poetry entry is on a two-reader list of 2 items, 0.000 of 16 -> 0.000 of 2; 0.043 before plan 0130, whose moral_rationale entry is on a two-reader list, 0.018 of 56 -> 0.000 of 108; 0.046 before plan 0132, whose model_specific_directed_modulation entry is on a two-reader list, 0.040 of 25 -> 0.017 of 58; 0.043 before plan 0136, whose wrong_intermediate entry is on a two-reader list, 0.000 of 42 -> 0.023 of 43; 0.050 before plan 0137, whose introspection entry is on a two-reader list; 0.046 before plan 0134; 7 of the 8 families of the frozen
 `ati-subset-v2` macro, plan 0085: model_multihop has no entry). An entry carries `ati` only for
 those 7 families; the other gated families have too few surviving ids for a number (basic_readout_st
 1, user_modeling 1, role_bound_association 3 with no decided item, jailbreak_recognition out of
@@ -1660,7 +1660,7 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | multilingual_multihop | 0.000 | 89 | — | `mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5` |
 | multilingual_typo | 0.000 | 88 | — | `mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4` |
 | nyt_connections | 0.326 | 89 | — | `nyt-mc-2026-11-20+own-words+five-options` (the five-option bank, all 335 puzzles read from "Words:" on and judged 2026-11-30, plan 0131, `freeze partial=True`; 0.236 on the first bank at the last 12 tokens) |
-| poetry | 0.000 | 100 | 0.000 (16) | `poetry-free-2026-11-01+noveto-a1` |
+| poetry | 0.010 | 100 | 0.000 (2; two readers) | `poetry-mc-2026-11-27` (plan 0121; 0.000 and ATI 0.000 (16) under the earlier judge) |
 | relational_multihop | 0.000 | 100 | — | `rel-quote-check+gated-pairs` (the gated-pair bank, all 100 questions read and judged under the one-ask judge, plan 0129, `freeze partial=True`; 0.000 on the first bank under the earlier judge) |
 | role_bound_association | 0.000 | 92 | — | `oa-v3.1+bank-v2+maj3v` |
 | typo | 0.000 | 85 | — | `mt-regex-2026-10-30+typo-v2` |
@@ -1885,7 +1885,7 @@ No family trips the unverified > 20% rule (every `n_unverified` is 0).
 | wrong_intermediate (crafted) | 100 | 42 | 58 | 0 | 0.58 | 0.00 | 0.00 | 0.00 |
 | association | 91 | 0 | 91 | 0 | 0.76 | 0.99 | 0.96 | 0.93 |
 | basic_readout_st | 100 | 1 | 99 | 0 | 0.77 | 0.97 | 0.97 | 0.94 |
-| poetry | 100 | 16 | 84 | 0 | 0.01 | 0.51 | 0.69 | 0.23 |
+| poetry (two readers, `panel-qwen-opus`; verse-form question) | 100 | 2 | 98 | 0 | 0.71 | 0.88 | not asked | not asked |
 | conjunctive_association | 100 | 26 | 74 | 0 | 0.09 | 0.60 | 0.53 | 0.53 |
 | model_multihop (pinned, `mmh_bridge`) | 283 | 22 | 261 | 0 | 0.89 | 0.16 | 0.15 | 0.36 |
 
@@ -1903,7 +1903,7 @@ these eight families:
 | conjunctive_association | 26 | n >= 20 |
 | model_specific_directed_modulation | 58 (two readers) | n >= 20 |
 | model_multihop | 22 | pinned panel entry; always in |
-| poetry | 16 | explicit exception to n >= 20 |
+| poetry | 2 | explicit exception to n >= 20 (two readers, verse-form question, plan 0121; 16 before) |
 
 - **The rule** (`results.macro`): an ATI-scoped row is averaged iff it has at least 20 gated ids
   (`ATI_MACRO_MIN_ITEMS`), or it is an `ATI_MACRO_EXCEPTIONS` row (poetry, model_multihop). An

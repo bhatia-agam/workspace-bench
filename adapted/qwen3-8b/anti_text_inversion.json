@@ -45384,6 +45384,11 @@
   "ati_reportable": false
  },
  "poetry": {
+  "stale": {
+   "gated_under": "poetry-free-2026-11-01+noveto-a1",
+   "label_now": "poetry-mc-2026-11-27",
+   "why": "the free-response judge and its pattern checks were removed and one multiple-choice judge scores every mode, plan 0121; this set's gate cannot be run again (its readers were reached through OpenRouter)"
+  },
   "gate": "adapted-panel-v1",
   "answerer": "panel",
   "claude_slot": "opus",

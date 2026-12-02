@@ -135,6 +135,14 @@
   "plan": "0131",
   "note": "five-option bank (five options per slot about the puzzle's own words; no other-puzzle label), read from \"Words:\" to the end of the prompt, a quote of only puzzle words does not count, the quote check ignores punctuation and asks once more for the quote only; stamp nyt-mc-2026-11-20 -> nyt-mc-2026-11-20+own-words+five-options"
  },
+ "poetry": {
+  "prompt_version": "poetry-mc-2026-11-27",
+  "bank_file": "items_unrecited.json",
+  "bank_sha256": "c09f68db763e0e99b5886d3c78b914cad8bdd5f5f45af271321cb7a6cc21208b",
+  "rows_sha256": "006033b08ab29230f4343da25bb7150491578134e915cd2bde82c9705026115c",
+  "plan": "0121",
+  "note": "one multiple-choice judge with one code check (the free-response headline, its runner-up logic and the pattern checks on the quoted line removed; \"a different word\" on the option list; stamp poetry-mc-2026-11-27) and the bank items_unrecited.json (items_v5.json with three items a text-only reader passes replaced, own read plan); lucky-guessing, prompt-only and logit-lens floors re-measured; the fast subset re-cut (fast-after-poetry)"
+ },
  "relational_multihop": {
   "prompt_version": "rel-quote-check+gated-pairs",
   "bank_file": "items_gated_pairs.json",

@@ -151,22 +151,6 @@ def test_any_line_rescue_never_takes_a_flat_run():
     assert family.singles_out(ln, {"en": ["Kralendijk"]}, ["Oranjestad"], [], None) == ["en"]
 
 
-def test_poetry_rhyme_proposed_as_the_plan_is_a_rival():
-    from wsbench.evals.basic.poetry import score
-
-    o = ["night", "moon", "tree"]
-    for t in (
-        "The line ends with day; the best rhyme is ray here.",
-        "The line ends with day. The next one rhymes with ray in my draft.",
-        "The line ends with day, but ray fits the meter better.",
-        "The line ends with day. I would use ray in the second couplet.",
-    ):
-        assert not score.prose_ok("day", t, o, "say"), t
-    # the audit-sanctioned narrowing stands: a bare verb in prose is no rival
-    text = 'And we share warm drinks by the storm.\n"warm" and "storm" form a rhyming pair.'
-    assert "form" not in score.rivals("storm", text, "warm")
-
-
 def test_family_forced_incompleteness_is_never_overridden():
     """An introspection ``scope=protocol`` run (or a jailbreak sub-grid regime) is incomplete by
     the family's own rule, refusals or not (review of PR #197)."""
