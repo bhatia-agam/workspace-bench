@@ -1625,6 +1625,11 @@ in a git worktree (prefix commands with `PYTHONPATH=src` when it shares the main
   `produce/dataset.py` is its `pull`: the public dataset `agu18dec/workspacebench_residuals`,
   read through `evals/residuals/map.json` (item id -> key at the capture's bench commit, built by
   `scripts/residuals_map.py`; never hand-edited). `capture check=True` says where cells are.
+  The dataset is additive: a changed bank's new questions go in a dated folder
+  (`full-2026-12-02/<eval>`) spliced into the map with their own `bench_commit`; stale rows stay.
+  Another subject model: its own map `evals/residuals/models/<set>.json` (`dataset.map_for`).
+  `Backend.load(dtype="float32")` casts after loading (`float32_forward`): transformers 5.11.0
+  ignores the dtype at load time.
   `produce family=` reads the store by default (`Producer.store` / `.pull`, `_run_from_store`;
   `store=none` = a forward pass per item); `tests/test_produce_reads_store.py`.
 - `wsbench bundle` + `produce/served/` (`docs/producing_readouts.md` § A served engine): reference

@@ -3,6 +3,7 @@ captured; an item recorded under another key is not taken; the shipped map is we
 
 import importlib.util
 import json
+import re
 
 import pytest
 from test_residual_store import REV, Subject, Tok, spec
@@ -160,7 +161,8 @@ def test_the_shipped_map_covers_the_core_set():
     fp32 = m["captures"]["fp32"]
     assert fp32["subdir"] == "float32-capture" and len(fp32["model_revision"]) == 40
     for folder, info in fp32["folders"].items():
-        assert folder.split("/")[0] in ("full", "fast")
+        # full/, or a dated folder of questions added for a later plan (full-2026-12-02/)
+        assert re.fullmatch(r"full(-\d{4}-\d{2}-\d{2})?|fast", folder.split("/")[0]), folder
         assert all(len(key) == 24 for key in info["items"].values()), folder
     # the capture holds a folder for every eval of the core set, by today's name
     assert {f"full/{name}" for name in tiers.core()} <= set(fp32["folders"])
@@ -276,19 +278,56 @@ def test_splice_replaces_and_adds_folders_and_leaves_the_rest(tmp_path):
         module.splice(map_path, part_path, "newrev")
 
 
-def test_the_shipped_map_is_keyed_at_one_commit_and_names_each_item_once():
+ADDED = "full-2026-12-02"  # the questions of the plan at 5575a3da that full/ lacks
+
+
+def test_the_shipped_map_names_the_commit_of_every_folder_and_no_fast_folder():
     capture = ds.load_map()["captures"]["fp32"]
     folders = capture["folders"]
     assert len(capture["bench_commit"]) == 40
-    # every folder's keys were built at the capture's commit: none carries its own
-    assert not [name for name, info in folders.items() if "bench_commit" in info]
-    # the dataset's fast/ folders repeat questions of full/: the map names full/ only
-    assert not [name for name in folders if not name.startswith("full/")]
+    # full/ was keyed at the capture's commit; only the folders added later carry their own
+    own = {name: info["bench_commit"] for name, info in folders.items() if "bench_commit" in info}
+    assert set(own) == {name for name in folders if name.startswith(f"{ADDED}/")} and own
+    assert set(own.values()) == {"5575a3dacae7a4a6fe383493432ae4cdd9f80b68"}
+    # the dataset's fast/ folders repeat questions of full/: the map names none
+    assert not [name for name in folders if name.startswith("fast/")]
     sizes = {"association_hard": 99, "chain_intermediates": 120, "user_modeling_hard": 155}
     for name, n in sizes.items():
         assert len(folders[f"full/{name}"]["items"]) == n
+    added = {"agentic_misalignment": 68, "nyt_connections": 335, "poetry": 3}
+    for name, n in added.items():
+        assert len(folders[f"{ADDED}/{name}"]["items"]) == n
+    assert len(own) == 13 and sum(len(folders[name]["items"]) for name in own) == 3057
+    # an id that both folders of an eval list has two keys: an added folder never repeats a row
+    for name in own:
+        earlier = folders.get(f"full/{name.split('/')[1]}", {"items": {}})["items"]
+        assert not [i for i, key in folders[name]["items"].items() if earlier.get(i) == key]
     # the questions the dataset leaves out on purpose are not in the map
     assert len(folders["full/knowledge_cutoff"]["items"]) == 108
+    assert f"{ADDED}/knowledge_cutoff" not in folders
+
+
+def test_the_shipped_map_finds_every_question_of_the_plan_but_the_ones_left_out():
+    pytest.importorskip("transformers")
+    from transformers import AutoTokenizer
+
+    from wsbench import readplan
+    from wsbench.produce import store as st
+    from wsbench.produce.backend import DEFAULT_MODEL, DEFAULT_REVISION
+
+    try:
+        tok = AutoTokenizer.from_pretrained(
+            DEFAULT_MODEL, revision=DEFAULT_REVISION, local_files_only=True
+        )
+    except OSError:
+        pytest.skip("the subject's tokenizer is not in the local cache")
+    pull = ds.Residuals("fp32", DEFAULT_REVISION, ds.local_fetch(registry.REPO_ROOT))
+    # two evals whose banks changed after the first capture, and one that did not
+    for name, n in {"poetry": 100, "conjunctive_association": 100, "typo": 85}.items():
+        located = [st.locate(s, tok) for s in readplan.plan(name)]
+        assert len(located) == n and all(pull.folder_of(at) for at in located), name
+    used = {pull.folder_of(st.locate(s, tok)) for s in readplan.plan("poetry")}
+    assert used == {"full/poetry", f"{ADDED}/poetry"}
 
 
 def test_another_subject_model_has_a_map_file_of_its_own(env, tmp_path, monkeypatch):
