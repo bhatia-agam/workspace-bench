@@ -15,3 +15,34 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+
+  # The tests that need torch: the residual store, the published-residuals pull, capture, the
+  # float32 load, `produce` and `read` from a store, the served engine's bundle, and the
+  # introspection steer. They skip in the job above, which installs the `dev` extra only.
+  # CPU-only torch, no GPU; every test runs on small stand-ins, with the hub switched off.
+  torch:
+    runs-on: ubuntu-latest
+    env:
+      HF_HUB_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv python install 3.12
+      - run: uv sync --extra dev
+      # the releases in uv.lock, torch from the CPU wheel index (no CUDA libraries)
+      - run: uv pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.14.0"
+      - run: uv pip install "safetensors==0.8.0"
+      - run: >-
+          uv run --no-sync pytest -q -rs
+          tests/test_residual_store.py
+          tests/test_residual_dataset.py
+          tests/test_produce_reads_store.py
+          tests/test_read_command.py
+          tests/test_served_bundle.py
+          tests/test_served_engine.py
+          tests/test_introspection.py
+          tests/test_introspection_ops.py
+          tests/test_adapt_inkling.py
+          tests/test_adapt_introspection.py
