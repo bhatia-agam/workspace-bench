@@ -14,6 +14,7 @@ from .store import Item, Located
 
 REPO = "agu18dec/workspacebench_residuals"
 MAP = REPO_ROOT / "evals/residuals/map.json"
+MODEL_MAPS = REPO_ROOT / "evals/residuals/models"  # one map file per other subject model
 
 # a file of the dataset, by its path inside the repository -> a local path
 Fetch = Callable[[str], Path]
@@ -23,6 +24,26 @@ def load_map(path: Path = MAP) -> dict[str, Any]:
     """The map of the published residuals: per capture dtype, the dataset folders and, per
     item, the store key it had at the benchmark commit the capture was made on."""
     return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def map_for(model_revision: str, models: Path | None = None) -> dict[str, Any]:
+    """The map that describes a capture of this model revision: `map.json` (the reference
+    model) when one of its captures is for that revision, else the file under
+    `evals/residuals/models/` that holds one. With no such file the reference map is returned,
+    and nothing can be pulled for that revision."""
+
+    def holds(mapping: dict[str, Any]) -> bool:
+        captures = mapping.get("captures", {}).values()
+        return any(c.get("model_revision") == model_revision for c in captures)
+
+    reference = load_map()
+    if holds(reference):
+        return reference
+    for path in sorted(Path(models or MODEL_MAPS).glob("*.json")):
+        mapping = json.loads(path.read_text(encoding="utf-8"))
+        if holds(mapping):
+            return mapping
+    return reference
 
 
 def hub_fetch(repo: str, revision: str, cache_dir: Path | None = None) -> Fetch:
@@ -137,10 +158,11 @@ class Residuals:
 
 def source(dataset: str, revision: str, dtype: str, model_revision: str) -> Residuals | None:
     """The pull for a `dataset=` key: a Hugging Face dataset id (at `revision`, default the
-    map's pinned one), a local folder holding a copy, or `none` for no dataset."""
+    map's pinned one), a local folder holding a copy, or `none` for no dataset. The map is the
+    one that holds this model revision (`map_for`): each subject model has its own."""
     if dataset in ("", "none"):
         return None
-    mapping = load_map()
+    mapping = map_for(model_revision)
     if Path(dataset).is_dir():
         fetch = local_fetch(Path(dataset))
     else:

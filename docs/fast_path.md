@@ -34,20 +34,22 @@ readouts files that `wsbench run` judges.
 ## What is stored
 
 The 32-bit capture of the reference model, which is what `dtype=fp32` (the default) reads,
-against the read plan at upstream commit `e0d62fcd`:
+against the read plan at upstream commit `5575a3da`:
 
 | set | evals | cells in the plan | cells stored | not stored |
 |---|---|---|---|---|
-| Every eval | 33 | 3,508,092 | 3,482,209 | 25,883 |
-| The core evals | 20 | 3,148,898 | 3,126,304 | 22,594 |
-| The fast subset | 18 | 559,889 | 546,612 | 13,277 |
+| Every eval | 33 | 2,702,938 | 2,677,055 | 25,883 |
+| The core evals | 20 | 2,407,687 | 2,385,093 | 22,594 |
+| The fast subset | 18 | 570,834 | 557,557 | 13,277 |
 
 Not stored: 39 `knowledge_cutoff` questions (22,594 cells, 13,277 of them in the fast subset),
 left out on purpose, for which `wsbench read` runs the model; and `jlens_concept_pr` (3,289
 cells), which ships no prompts and cannot be read. Every other eval is stored whole. The
-capture is 41.3 GB in `float32-capture/` and is the only one the dataset holds: `full/` has
-32 evals, `fast/` the fast subset's questions again. The store looks an item up by id and key
-and takes it from `full/`, so a read of the fast subset needs the model only for the
+capture is 56.3 GB in `float32-capture/` and is the only one the dataset holds: `full/` has
+the plan of 32 evals as it was at `e0d62fcd`, `full-2026-12-02/` the 3,057 questions of today's
+plan that `full/` lacks (13 evals), `fast/` the earlier fast subset's questions again. The
+store looks an item up by id and key
+and takes it from `full/` or `full-2026-12-02/`, so a read of the fast subset needs the model only for the
 `knowledge_cutoff` questions the dataset leaves out. `dtype=bf16` (the model as shipped, a
 16-bit forward pass) has no published capture: it says so and captures every cell.
 An eval's files are downloaded when it is first read. A question bank that changes after this

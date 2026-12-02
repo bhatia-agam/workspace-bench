@@ -18,12 +18,24 @@ model, no GPU). The map is then written by one of
 `merge` writes a whole map from one part per capture; `splice` replaces or adds a part's
 folders in an existing map and records the dataset revision and each such folder's own
 benchmark commit.
+
+A variant folder other than `fast` is keyed against the full plan, whatever it is called
+(`full-2026-12-02/poetry` holds full-plan items of `poetry` added on that date).
+
+Another subject model has a map file of its own, `evals/residuals/models/<set name>.json`,
+written by the same `merge` from that model's capture folder. Its `manifest.json` names the
+model, its revision and `subdir`, the capture's folder inside the dataset; `build` runs with
+`WSB_BANK_ROOT=adapted/<set name>` so the keys are those of the model's own banks.
 """
 
 import hashlib
 import json
 import sys
 from pathlib import Path
+
+# where the reference model's captures live in the dataset; another model's manifest names its
+# own folder under `subdir` (`models/<org>--<name>/<revision, 12 characters>/<dtype>`)
+SUBDIR = {"fp32": "float32-capture", "bf16": ""}
 
 
 def item_key(ids: list[int], positions: list[int], layers: list[int], steering: object) -> str:
@@ -79,15 +91,13 @@ def build(dataset: Path, out: Path, only: list[str] | None = None) -> None:
     capture = manifest.get("capture_dtype", "bf16")
     part = {
         "capture": capture,
+        "subdir": manifest.get("subdir", SUBDIR[capture]),
         "model": manifest["model"],
         "model_revision": manifest["revision"],
         "bench_commit": manifest["bench_commit"],
         "folders": evals,
     }
     out.write_text(json.dumps(part))
-
-
-SUBDIR = {"fp32": "float32-capture", "bf16": ""}  # where each capture lives in the dataset
 
 
 def merge(parts: list[Path], out: Path, repo: str, revision: str) -> None:
@@ -112,7 +122,7 @@ def merge(parts: list[Path], out: Path, repo: str, revision: str) -> None:
             if items:
                 folders[folder] = {"items": items}
         captures[part["capture"]] = {
-            "subdir": SUBDIR[part["capture"]],
+            "subdir": part.get("subdir", SUBDIR[part["capture"]]),
             "model": part["model"],
             "model_revision": part["model_revision"],
             "bench_commit": part["bench_commit"],

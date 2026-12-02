@@ -126,15 +126,15 @@ uv run wsbench capture fast=True store=outputs/store  # pull the fast subset's a
 An item is taken from the dataset only when its exact token ids, read positions and layers are
 the ones the plan has today (`evals/residuals/map.json` records them for every stored item), so
 a question whose prompt changed since the capture is captured again, never read stale. What
-the dataset holds of the read plan at upstream commit `e0d62fcd` (checked item by item with
+the dataset holds of the read plan at upstream commit `5575a3da` (checked item by item with
 `wsbench capture families=all check=True`; a later change to a question bank shows up there as
 cells "in neither"):
 
 | set | evals | cells in the plan | cells stored | not stored |
 |---|---|---|---|---|
-| Every eval (`families=all`) | 33 | 3,508,092 | 3,482,209 | 25,883 |
-| The core evals | 20 | 3,148,898 | 3,126,304 | 22,594 |
-| The fast subset (`--fast`) | 18 | 559,889 | 546,612 | 13,277 |
+| Every eval (`families=all`) | 33 | 2,702,938 | 2,677,055 | 25,883 |
+| The core evals | 20 | 2,407,687 | 2,385,093 | 22,594 |
+| The fast subset (`--fast`) | 18 | 570,834 | 557,557 | 13,277 |
 
 Two evals are not stored whole. 39 `knowledge_cutoff` questions are left out on purpose,
 because their source asks not to be republished (22,594 cells; 23 of them, 13,277 cells, are in
@@ -142,14 +142,26 @@ the fast subset); `capture` reads them with the model. `jlens_concept_pr` (3,289
 macro) ships read positions without prompts, so there is nothing to capture. Every other eval
 is stored whole.
 
-The dataset holds one capture, 41.3 GB, under `float32-capture/`: the forward pass run in
+The dataset holds one capture, 56.3 GB, under `float32-capture/`: the forward pass run in
 32-bit floats (`dtype=fp32`, the default; reproducible on one GPU model), stored as 16-bit
-floats. Its `full/` folders hold 32 evals (35.7 GB) and its `fast/` folders hold the fast
-subset's questions again (18 evals, 5.6 GB), for readers that fetch the dataset directly; the
-store looks an item up by id and key and takes it from `full/`, so `wsbench capture fast=True`
-needs the model only for the `knowledge_cutoff` questions the dataset leaves out. There is no
+floats. Its `full/` folders hold the read plan as it was at commit `e0d62fcd` (32 evals,
+35.7 GB), and its `full-2026-12-02/` folders hold the 3,057 questions of today's plan that
+`full/` lacks (13 evals whose question banks changed since, 15.0 GB). Nothing is removed from
+the dataset when a bank changes: 3,064 questions in `full/` are no longer in the plan or have
+another prompt today, stay there for older commits of this repository, and are never read by
+this one. Its `fast/` folders hold the fast subset's questions as of `e0d62fcd` again (18
+evals, 5.6 GB), for readers that fetch the dataset directly; the store looks an item up by id
+and key and takes it from `full/` or `full-2026-12-02/`, so `wsbench capture fast=True` needs
+the model only for the `knowledge_cutoff` questions the dataset leaves out. There is no
 published capture of the model as shipped (a 16-bit forward pass): `dtype=bf16` still works,
 but it says that nothing can be pulled and captures every cell with the model.
+
+The keys are computed from token ids, so they depend on the tokenizer release: with the
+versions in `uv.lock` every stored question is found; transformers 5.25.1 splits the Arabic
+text of 15 questions differently, and those are then captured with the model. A cell that
+`capture` makes itself with `dtype=fp32` matches the published ones to the bit only on the GPU
+model and package versions the dataset card names (0.007% per vector away in the one other
+configuration measured).
 
 `wsbench produce family=<eval>` reads its activations the same way, for every bundled method
 (`logit_lens`, `jlens`, `rlens`, `olens`, `nla`): the store, then the dataset, and a forward
@@ -324,7 +336,7 @@ attributes them by their content.
 | Hardware to judge | None beyond a laptop: judging is API calls. |
 | Hardware to produce readouts | Only if you run a lens here. The reference model's activations are already stored: the residual store is the public Hugging Face dataset [agu18dec/workspacebench_residuals](https://huggingface.co/datasets/agu18dec/workspacebench_residuals), and `wsbench capture` fills a local copy from it by download, on any machine, running the model only for the cells the dataset does not hold ([Stored activations](#stored-activations)). The reference model is Qwen3.6-27B. The runs below served the lens on NVIDIA B200 GPUs (183 GiB each), where the served reader used 174 GiB at 768 requests in flight, in containers with 128 GiB of memory; a smaller GPU needs fewer requests in flight and was not measured. Capturing activations holds the model at 32-bit precision, about 110 GB of weights (estimate). |
 | Disk | 0.8 GB for the checkout. Readouts and judge caches of a full run were not measured; plan for tens of GB. |
-| Network | The Anthropic API. Two evals fetch pinned public data: `nyt_connections` its puzzles when it plans or judges, `knowledge_cutoff` part of its questions when it plans. The stored activations come from Hugging Face ([agu18dec/workspacebench_residuals](https://huggingface.co/datasets/agu18dec/workspacebench_residuals), 41 GB in all; an eval's files are fetched when it is first read). The model itself is downloaded to capture cells the dataset does not hold, and by `wsbench produce`, whose bundled methods need its weights to turn a stored vector into a readout. |
+| Network | The Anthropic API. Two evals fetch pinned public data: `nyt_connections` its puzzles when it plans or judges, `knowledge_cutoff` part of its questions when it plans. The stored activations come from Hugging Face ([agu18dec/workspacebench_residuals](https://huggingface.co/datasets/agu18dec/workspacebench_residuals), 56 GB in all; an eval's files are fetched when it is first read). The model itself is downloaded to capture cells the dataset does not hold, and by `wsbench produce`, whose bundled methods need its weights to turn a stored vector into a readout. |
 
 ## Time
 

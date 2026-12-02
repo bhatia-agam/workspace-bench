@@ -413,6 +413,24 @@ that hold wanted rows are downloaded. The map is built by `scripts/residuals_map
 the capture's own benchmark commit on the path; a new capture or a re-upload means running it
 again. The README's "Stored activations" section has the table of what is stored.
 
+The dataset only grows. When a question bank changes, the questions the dataset lacks are
+captured and uploaded as new folders beside the old ones (`full-2026-12-02/<eval>` holds the
+questions of the plan at commit `5575a3da` that `full/` lacks), the map gains those folders
+with the commit their keys were built at, and the dataset revision pinned in the map moves
+forward. Rows of questions that left the plan stay in the dataset and are never matched.
+
+`dtype=fp32` means the forward pass runs in 32-bit floats with transformers' own torch
+linear-attention operations: `Backend.load` casts the weights after loading
+(`backend.float32_forward`), because transformers 5.11.0 keeps the checkpoint's 16-bit dtype
+when asked for float32 at load time (5.17.0, the locked release, and 5.25.1 do apply it). A
+cell captured that way reproduces the published vectors bit for bit on the GPU model and
+package versions named on the dataset card.
+
+Another subject model has a map file of its own, `evals/residuals/models/<set>.json`, and its
+vectors sit under `models/<org>--<name>/<model revision, first 12 characters>/<dtype>/` in the
+same dataset. `dataset.map_for(model_revision)` picks the map that holds the revision, so
+`capture`, `produce` and `read` with `model=` and `revision=` pull that model's vectors.
+
 In Python, `wsbench.produce.store.cells_for(store, eval, plan_rows, tokenizer, backend=...)` is
 the one call that returns cells: from the store, else from a `pull` function, else from a
 forward pass, which it writes back to the store.
