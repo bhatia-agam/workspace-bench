@@ -1,6 +1,6 @@
 # Fast subset (`--fast`)
 
-`--fast` is the fast tier of [Tiers](tiers.md): **`fast-after-conjunctive-association`**, a frozen, seeded random half of
+`--fast` is the fast tier of [Tiers](tiers.md): **`fast-after-poetry`**, a frozen, seeded random half of
 the core tier. For every core family but `jailbreak_recognition` and `agentic_misalignment` it
 holds `ceil(n / 2)` of the family's scored units, drawn at random with a recorded seed, plus
 the whole strict ATI subset, which is never sampled: 18 families, 1,349 units, 1,585 read items
@@ -8,7 +8,7 @@ the whole strict ATI subset, which is never sampled: 18 families, 1,349 units, 1
 
 | flag | version | families | units | read items |
 |---|---|---|---|---|
-| `--fast` | `fast-after-conjunctive-association` | 18 | 1,349 | 1,585 |
+| `--fast` | `fast-after-poetry` | 18 | 1,349 | 1,585 |
 
 ```bash
 uv run wsbench plan --fast out=outputs/plan-fast                         # the fast read plan
@@ -19,7 +19,7 @@ uv run wsbench report dir=outputs/judged/mylens-fast --fast
 - **Readouts.** `--fast` judges the fast items of each family's readouts file. A **full**
   file is always judgeable with `--fast` (the judge keeps the fast items itself), so existing
   full readouts need no re-read; a producer that wants the smaller read follows
-  `wsbench plan --fast` (`docs/producing_readouts.md` § Fast subset). Every `fast-after-conjunctive-association` family is read at its
+  `wsbench plan --fast` (`docs/producing_readouts.md` § Fast subset). Every `fast-after-poetry` family is read at its
   full positions. `--fast` is `fast=True` on `plan`, `produce`, `judge`, `run` and `report`.
 - **What a fast value is.** Each family is rescored on its fast units by its own rule (pairs,
   slots, class differences as in the full family); the fast macro is the mean over the 18
@@ -30,7 +30,7 @@ uv run wsbench report dir=outputs/judged/mylens-fast --fast
   so a family's fast value leans toward its ATI items by their share of its fast units
   (introspection 125 of 125, wrong_intermediate 43 of 50, moral_rationale 108 of 108,
   knowledge_cutoff 39 of 74, conjunctive_association 20 of 50,
-  model_specific_directed_modulation 58 of 58, poetry 16 of 50, model_multihop 22 of 142).
+  model_specific_directed_modulation 58 of 58, poetry 2 of 50, model_multihop 22 of 142).
   On existing full results the fast macro sits about 0.02 below the core macro for that
   reason, the seed adds a standard deviation of about 0.008, and 23 arms keep their order
   (Spearman 0.99); `evals/fast/README.md` has the tables. The random part is split over a
@@ -47,13 +47,21 @@ uv run wsbench report dir=outputs/judged/mylens-fast --fast
   `fast-after-arithmetic-intermediates` were first registered as `fast-v7`, `fast-v8` and
   `fast-v9`. A result row, note or readouts sidecar stamped with one of those names is read as
   the same cut (`fast.ALIASES`), and `fast_version=fast-v7` still works.
+- **`fast-after-conjunctive-association`** is the same cut as it stood until `poetry` moved to
+  the bank with its recited rhymes replaced, `items_unrecited.json` (3 of its 100 questions are
+  new), and its text-blind list was gated again (16 -> 2 questions): `fast-after-poetry`
+  re-drew that one family (its 2 text-blind questions and 48 random ones; 27 questions were
+  among the 50 of the cut before) and holds the other 17 entries byte for byte, so their
+  `fast-after-conjunctive-association` result rows and FAST readouts files are valid under
+  `--fast`; a `poetry` row or FAST readouts file of that cut or of an earlier version is
+  `stale fast subset (<v>)` or refused, whatever a bullet below says of the other families.
 - **`fast-after-moral-rationale`** is the same cut as it stood until
   `conjunctive_association` moved to its gated bank `items_gated.json` (79 of its 100 questions
   have a new story and id) and its text-blind list was gated again (26 -> 20 questions):
   `fast-after-conjunctive-association` re-drew that one family (its 20 text-blind questions and
   30 random ones; 3 questions were among the 50 of the cut before) and holds the other 17
   entries byte for byte, so their `fast-after-moral-rationale` result rows and FAST readouts
-  files are valid under `--fast`; a `conjunctive_association` row or FAST readouts file of that
+  files are valid under `--fast` (`poetry` apart); a `conjunctive_association` row or FAST readouts file of that
   cut or of an earlier version is `stale fast subset (<v>)` or refused, whatever a bullet below
   says of the other families.
 - **`fast-after-model-specific-dm`** is the same cut as it stood until `moral_rationale` moved
@@ -148,8 +156,8 @@ uv run wsbench report dir=outputs/judged/mylens-fast --fast
   `stale fast subset (fast-v4)`.
 - **Older versions.** `fast-v1` .. `fast-v3` (selected on 23 arms' outcomes) and
   `fast-safety-v1` / `-v2` stay frozen in the repo. Their result rows are
-  `stale fast subset (<v>)` under `fast-after-conjunctive-association`; an old fast results directory is reported as it
-  was with `wsbench report dir=<dir> fast_version=<v>`. Their FAST readouts files hold other items than `fast-after-conjunctive-association`
+  `stale fast subset (<v>)` under `fast-after-poetry`; an old fast results directory is reported as it
+  was with `wsbench report dir=<dir> fast_version=<v>`. Their FAST readouts files hold other items than `fast-after-poetry`
   reads and are refused; full readouts files are valid inputs as ever. **`--fast-safety` is
   retired** (a usage error that says so): the two safety families are core families, run with
   `wsbench run families=jailbreak_recognition,agentic_misalignment`.

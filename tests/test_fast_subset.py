@@ -56,6 +56,31 @@ def _jailbreak_on_frozen_bank(monkeypatch, _registered_set):
     reads._specs.cache_clear()
 
 
+# the families this file registers on the bank the five files froze (their text-blind list is
+# the registered bank's, so the tests that read the list skip them or put the spec back)
+ON_FROZEN_BANK_HERE = ("poetry",)
+REGISTERED_HERE: dict = {}  # family -> its registered spec, kept by the fixture below
+
+
+@pytest.fixture(autouse=True)
+def _poetry_on_frozen_bank(monkeypatch, _registered_set):
+    """The versions this file tests hold poetry on ``items_v5.json``, and the tests below use
+    poetry as their plain example family. The registered bank is the one with its recited
+    rhymes replaced since plan 0121 (the default cut holds it, ``tests/test_fast_core_half.py``;
+    under the frozen versions the family fails closed, ``tests/test_poetry.py``), so here the
+    family is registered on the bank those versions froze."""
+    spec = registry.FAMILIES["poetry"]
+    REGISTERED_HERE["poetry"] = spec
+    frozen = dataclasses.replace(spec, bank=spec.bank.with_name("items_v5.json"))
+    monkeypatch.setitem(registry.FAMILIES, "poetry", frozen)
+    caches = (reads._specs, registry._frozen_bank_str)  # per family: never one bank's for the other
+    for cache in caches:
+        cache.cache_clear()
+    yield
+    for cache in caches:
+        cache.cache_clear()
+
+
 def _rows_sha(specs) -> str:
     """sha256 of the plan rows exactly as ``wsbench plan`` writes them (every key). A row names
     its family by the CURRENT key, so the golden (recorded before plan 0101) is compared with
@@ -128,13 +153,16 @@ AFTER_MSDM = "fast-after-model-specific-dm"
 # plan 0130: the cut before it re-cut for moral_rationale's same-side bank and its text-blind
 # list of 108 items
 AFTER_MORAL = "fast-after-moral-rationale"
-# plan 0124: the default, the cut before it re-cut for conjunctive_association's gated bank and
-# its text-blind list of 20 items
-LATEST = "fast-after-conjunctive-association"
+# plan 0124: the cut before it re-cut for conjunctive_association's gated bank and its
+# text-blind list of 20 items
+AFTER_CONJ = "fast-after-conjunctive-association"
+# plan 0121: the default, the cut before it re-cut for poetry's bank with its recited rhymes
+# replaced and its text-blind list of 2 items
+LATEST = "fast-after-poetry"
 # tests/test_fast_core_half.py
 CORE_HALF = {
     V4, V5, V6, AFTER_BUGGY, AFTER_CHAIN, AFTER_ARITH, AFTER_INTRO, AFTER_ROLE, AFTER_WRONG,
-    AFTER_REL, AFTER_NYT, AFTER_UM, AFTER_MSDM, AFTER_MORAL, LATEST,
+    AFTER_REL, AFTER_NYT, AFTER_UM, AFTER_MSDM, AFTER_MORAL, AFTER_CONJ, LATEST,
 }  # fmt: skip
 VS = "fast-safety-v2"  # plan 0095: `--fast-safety` (retired by plan 0104; the file stays)
 OUTCOME_SELECTED = (V1, V2, VS1, V3, VS)  # the frozen predecessors this file is about
@@ -433,6 +461,8 @@ def test_freeze_contains_the_strict_ati_subset_whole(fam):
         pytest.skip(f"{fam}: its fast-v3 entry is a record of an earlier bank")
     if V3 in EARLIER_ATI_LIST.get(fam, ()):
         pytest.skip(f"{fam}: its fast-v3 entry holds the text-blind list before it was gated again")
+    if fam in ON_FROZEN_BANK_HERE:
+        pytest.skip(f"{fam}: registered here on the bank fast-v3 froze; its list is another bank's")
     ati = ti.subset_entry(fam, ti.FROZEN)["ids"]
     e = fast.subset()[fam]
     assert ati and set(ati) <= set(e["units"]["all"]) and set(ati) <= set(e["read_ids"])
@@ -465,9 +495,11 @@ def test_a_version_frozen_before_a_bank_change_fails_closed_for_that_family(
         readplan.plan(fam, fast=True)
 
 
-def test_strict_ati_subset_holds_each_familys_frozen_ids():
+def test_strict_ati_subset_holds_each_familys_frozen_ids(monkeypatch):
     from test_ati_freeze import STRICT_ATI_IDS
 
+    for fam, spec in REGISTERED_HERE.items():  # the lists are those of the registered banks
+        monkeypatch.setitem(registry.FAMILIES, fam, spec)
     assert ti.SUBSET_VERSION == "ati-subset-v2"
     got = {f: len(ti.subset_entry(f, ti.FROZEN)["ids"]) for f in STRICT_ATI_FAMILIES}
     assert got == STRICT_ATI_IDS
@@ -1546,6 +1578,7 @@ def test_subset_versions(monkeypatch):
         AFTER_UM: "0101",
         AFTER_MSDM: "0101",
         AFTER_MORAL: "0101",
+        AFTER_CONJ: "0101",
         LATEST: "0101",
     }
     assert not hasattr(fast, "PATH")
@@ -1572,6 +1605,8 @@ def test_subset_versions(monkeypatch):
 def test_every_version_contains_the_strict_ati_subset_whole(version, fam):
     if (version, fam) in SUPERSEDED:  # NOT_REFROZEN: the entry records an earlier bank's ids
         pytest.skip(f"{fam}: its {version} entry is a record of an earlier bank")
+    if fam in ON_FROZEN_BANK_HERE:
+        pytest.skip(f"{fam}: registered here on the bank {version} froze; its list is another's")
     ati = ti.subset_entry(fam, ti.FROZEN)["ids"]
     e = fast.subset(version)[fam]
     if version in EARLIER_ATI_LIST.get(fam, ()):
@@ -2029,7 +2064,10 @@ def test_versions_are_entry_compatible_per_family():
     # registered bank, except a family whose bank changed with no re-freeze (NOT_REFROZEN)
     for v in (V3, VS, *fast.VARIANTS.values()):
         stale = [f for f, e in fast.subset(v).items() if e["bank_sha"] != fast.bank_sha(f)]
-        assert stale == sorted(f for f, versions in NOT_REFROZEN.items() if v in versions), v
+        want = [f for f, versions in NOT_REFROZEN.items() if v in versions]
+        if v not in OUTCOME_SELECTED:  # the default cut holds poetry on its registered bank,
+            want.append("poetry")  # and this file registers it on the bank the five files froze
+        assert stale == sorted(want), v
     assert all(DM not in fast.subset(v) for v in fast.VARIANTS.values())
 
 

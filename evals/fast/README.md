@@ -1,9 +1,9 @@
-# The fast subset (`fast-after-conjunctive-association`)
+# The fast subset (`fast-after-poetry`)
 
-`fast_after_moral_rationale.json` is the frozen subset behind `--fast` (plan 0104, Camila 2026-11-21): a seeded
+`fast_after_poetry.json` is the frozen subset behind `--fast` (plan 0104, Camila 2026-11-21): a seeded
 random half of every core family but the two safety ones, with the strict ATI subset whole. 18
 families, 1,349 scored units, 1,585 read items. It is `fast_v4.json`, the first such cut,
-re-cut fourteen times with the same command and seed: on 2026-11-23 as `fast_v5.json` after
+re-cut fifteen times with the same command and seed: on 2026-11-23 as `fast_v5.json` after
 `chain_intermediates` moved to bank v3 (plan 0110: that family re-drawn on its new bank, the
 other 15 entries byte-identical), then as `fast_v6.json` when `user_modeling_hard` and
 `association_hard` joined core (plan 0114: a seeded half of each added, the 16 entries of
@@ -37,16 +37,19 @@ text-blind list was gated again (plan 0130: that family re-drawn, all 108 text-b
 questions, the other 17 entries byte-identical), and the same day as
 `fast_after_conjunctive_association.json` after `conjunctive_association` moved to its gated
 bank and its text-blind list was gated again (plan 0124: that family re-drawn, 20 text-blind
-and 30 random questions, the other 17 entries byte-identical; "Re-cutting", below).
+and 30 random questions, the other 17 entries byte-identical), and the same day as
+`fast_after_poetry.json` after `poetry` moved to the bank with its recited rhymes replaced and
+its text-blind list was gated again (plan 0121: that family re-drawn, 2 text-blind and 48
+random questions, the other 17 entries byte-identical; "Re-cutting", below).
 The cuts of plans 0125, 0138 and 0139 were
 first registered as `fast-v7`, `fast-v8` and `fast-v9`: a result row, a note or a readouts
 sidecar stamped with one of those names is read as the same cut (`fast.ALIASES`, `fast.name`),
 and `fast_version=fast-v7` still works. Where a section below
-says a row or a file counts "under `fast-after-buggy-code`", it counts under `fast-after-conjunctive-association` too, for every family
+says a row or a file counts "under `fast-after-buggy-code`", it counts under `fast-after-poetry` too, for every family
 but `chain_intermediates`, `arithmetic_intermediates`, `introspection`,
 `role_bound_association`, `wrong_intermediate`, `relational_multihop`, `nyt_connections`,
-`user_modeling_hard`, `model_specific_directed_modulation`, `moral_rationale` and
-`conjunctive_association`. It is defined on the registered Qwen3.6-27B
+`user_modeling_hard`, `model_specific_directed_modulation`, `moral_rationale`,
+`conjunctive_association` and `poetry`. It is defined on the registered Qwen3.6-27B
 banks only and changes no bank, no family instrument, no existing result and no ATI entry.
 Code: `src/wsbench/fast.py` (the files, the active subset, the per-unit outcomes, the rescore),
 `readplan.py` (`plan(fast=True)`), `reads.py` (loading), `scripts/fast_cut_core_half.py` (the
@@ -54,21 +57,21 @@ cut).
 
 | flag | version | families | units | read items |
 |---|---|---|---|---|
-| `--fast` | `fast-after-conjunctive-association` | 18 | 1,349 | 1,585 |
+| `--fast` | `fast-after-poetry` | 18 | 1,349 | 1,585 |
 
 Its numbers are a different scale from the core and full tiers: about half of each family's
 scored units (1,585 of the 18 families' 4,636 questions read), the ATI items over-represented. Never put a fast value beside a core or full-bench value, a frozen
 floor or an ATI value; `wsbench report` refuses to mix them and blanks the floor columns on a
 fast table.
 
-## `fast-after-conjunctive-association` (plan 0104's cut of 2026-11-21, `fast-v4` and `fast-v5` until 2026-11-23, `fast-v6` until 2026-11-27, `fast-after-buggy-code` and `fast-after-chain-intermediates` until 2026-11-30, `fast-after-arithmetic-intermediates`, `fast-after-introspection`, `fast-after-role-bound`, `fast-after-wrong-intermediate`, `fast-after-relational-multihop`, `fast-after-nyt-connections`, `fast-after-user-modeling`, `fast-after-model-specific-dm` and `fast-after-moral-rationale` until 2026-12-01): a seeded random half of core
+## `fast-after-poetry` (plan 0104's cut of 2026-11-21, `fast-v4` and `fast-v5` until 2026-11-23, `fast-v6` until 2026-11-27, `fast-after-buggy-code` and `fast-after-chain-intermediates` until 2026-11-30, `fast-after-arithmetic-intermediates`, `fast-after-introspection`, `fast-after-role-bound`, `fast-after-wrong-intermediate`, `fast-after-relational-multihop`, `fast-after-nyt-connections`, `fast-after-user-modeling`, `fast-after-model-specific-dm`, `fast-after-moral-rationale` and `fast-after-conjunctive-association` until 2026-12-01): a seeded random half of core
 
 Camila: "make the updated version of the fast subset to be the core subset but with a random
-seed choosing half the questions per eval family." `fast_after_moral_rationale.json` is cut by one command from the
+seed choosing half the questions per eval family." `fast_after_poetry.json` is cut by one command from the
 registered banks, with no judged run behind it:
 
 ```
-uv run python scripts/fast_cut_core_half.py --version fast-after-conjunctive-association --seed 20261121 [--check]
+uv run python scripts/fast_cut_core_half.py --version fast-after-poetry --seed 20261121 [--check]
 ```
 
 - **Families**: the core tier ([Tiers](../../docs/tiers.md)) minus `jailbreak_recognition`
@@ -110,7 +113,7 @@ uv run python scripts/fast_cut_core_half.py --version fast-after-conjunctive-ass
 | moral_rationale (the same-side bank) | 195 | 108 | 0 | 108 | 108 | committed / deliberative | 108/108 | not in that run | not in that run | — | not in that run |
 | multi_concept_directed_modulation | 114 | 0 | 57 | 57 | 57 | bank stratum (concept count / relation) | 0 | 0.465 | 0.456 | — | 0.456 |
 | nyt_connections | 89 | 0 | 45 | 45 | 43 | none | 0 | 0.629 | 0.689 | — | 0.689 |
-| poetry | 100 | 16 | 34 | 50 | 50 | none | 16/50 | 0.500 | 0.480 | 0.588 | 0.540 |
+| poetry (the bank with its recited rhymes replaced) | 100 | 2 | 48 | 50 | 50 | none | 2/50 | not in that run | not in that run | — | not in that run |
 | relational_multihop (the gated-pair bank) | 100 | 0 | 50 | 50 | 50 | none | 0 | not in that run | not in that run | — | not in that run |
 | role_bound_association (the stated-acts bank) | 46 | 0 | 23 | 23 | 46 | none | 0 | not in that run | not in that run | — | not in that run |
 | user_modeling_hard (since `fast-v6`) | 155 | 0 | 78 | 78 | 78 | none | 0 | not in that run | not in that run | — | not in that run |
@@ -389,6 +392,21 @@ with the bank and judge that run was scored on (it read 0.320 on all units and 0
 fast units). `fast-v3` and `fast-safety-v2` hold the entry of `items_v6.json`, and the three
 files before them that of `items_v4.json`; none is re-frozen, so all five fail closed for this
 family.
+
+The fifteenth re-cut: **`fast-after-conjunctive-association` -> `fast-after-poetry`, 2026-12-01, plan 0121**
+(poetry on the bank with its recited rhymes replaced, `items_unrecited.json`: 3 of the 100
+questions are new, under its one multiple-choice judge; its text-blind list gated again with
+two readers that write the second line as verse, 2 of the 100 questions where it was 16). The
+two files differ in `version` and in that family's entry and cut record alone: its 2
+text-blind questions and 48 random ones, where it was 16 and 34; 27 questions are in both. The
+totals stay 1,349 units and 1,585 read items, and the other 17 entries and cut records are
+byte-identical (`test_the_poetry_recut_differs_from_its_predecessor_for_poetry_alone`). Every
+other family's `fast-after-conjunctive-association` result row and FAST readouts file still
+counts under the default. An earlier row of `poetry` is `stale fast subset`, and an earlier
+FAST readouts file of it is refused (other items). Its s3d columns in the table above are gone
+with the bank and judge that run was scored on (it read 0.500 on all units and 0.480 on its 50
+fast units). The five outcome-selected files hold the entry of `items_v5.json` and are not
+re-frozen, so all five fail closed for this family.
 
 **An alternative, measured and NOT adopted (plan 0104, open point).** Score each family on a
 seeded random half of ALL its units (ATI units in it only by chance), and read every strict-ATI

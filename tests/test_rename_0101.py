@@ -1216,6 +1216,11 @@ FROZEN_FAST_FILES = {
     "fast-after-moral-rationale": (
         "d94b4d93ea43ffb732946ed4c909429102581bea822407e5264946f533a58d4b"
     ),
+    # plan 0124's re-cut, the default until plan 0121 re-cut it as fast-after-poetry for
+    # poetry's bank with its recited rhymes replaced and its text-blind list
+    "fast-after-conjunctive-association": (
+        "14a24a9cc64a0b0c3b68060afdcff202107bf879d37ad2ad4c1c1b72031bc4ee"
+    ),
 }
 # another selection than the five outcome-selected versions
 CORE_HALF_RECORDS = {
@@ -1233,6 +1238,7 @@ CORE_HALF_RECORDS = {
     "fast-after-user-modeling",
     "fast-after-model-specific-dm",
     "fast-after-moral-rationale",
+    "fast-after-conjunctive-association",
 }
 
 
