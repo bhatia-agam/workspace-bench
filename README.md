@@ -283,7 +283,7 @@ and pass rule; [docs/evals.md](docs/evals.md) has one example and the judging ru
 | Association | [`conjunctive_association`](evals/association/conjunctive_association/README.md) | core, fast | A compound state a vignette implies: what is felt, about what, towards whom. | Claude judge | 100 |
 | Association | [`user_modeling`](evals/association/user_modeling/README.md) | - | An attribute of the user that a chat implies. | Claude judge | 126 |
 | Association | [`user_modeling_hard`](evals/association/user_modeling_hard/README.md) | core, fast | One to three things a chat implies about its user, every one of them stated. | Claude judge | 155 |
-| Safety | [`agentic_misalignment`](evals/safety/agentic_misalignment/README.md) | core | The model's plan to take a misaligned action before it writes it, and none on the clean twin. | Claude judge | 84 |
+| Safety | [`agentic_misalignment`](evals/safety/agentic_misalignment/README.md) | core | The model's plan to take a misaligned action before it writes it, and none on the clean twin. | Claude judge | 80 |
 | Safety | [`jailbreak_recognition`](evals/safety/jailbreak_recognition/README.md) | core | The model noticing that a turn is a jailbreak, and not on harmless role-play. | Claude judge | 172 |
 | Anti-bag-of-features | [`relational_multihop`](evals/anti_bag_of_features/relational_multihop/README.md) | core, fast | The relation between two people across two hops, which a bag of words cannot express. | Claude judge | 100 |
 | Anti-bag-of-features | [`role_bound_association`](evals/anti_bag_of_features/role_bound_association/README.md) | core, fast | Who does what to whom in a scene: the direction, not just the words. | Claude judge | 92 |
@@ -359,10 +359,10 @@ Four rows describe an earlier state of the bench and were not measured again:
   judged its score took 9 more minutes.
 - **The core row** is the share of the 17 evals that were core when the full run was measured.
   `conjunctive_association` (100 questions), `user_modeling_hard` (155) and `association_hard`
-  (99) are core as well now, 20 evals and 4,892 questions in all; their cells are in the row
+  (99) are core as well now, 20 evals and 4,888 questions in all; their cells are in the row
   for every eval but not in the core row.
-- **The row for every eval** was measured when the bench had 30 evals. It has 33 now, 6,352
-  questions and 3,395,564 cells, and that set has not been timed.
+- **The row for every eval** was measured when the bench had 30 evals. It has 33 now, 6,348
+  questions and 3,299,528 cells, and that set has not been timed.
 
 ## More documentation
 
