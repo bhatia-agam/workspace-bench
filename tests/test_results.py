@@ -220,7 +220,8 @@ def _macro_row(family, metric, not_in_macro=""):
 def test_macro_admits_pair_rate():
     from wsbench.results import MACRO_METRICS, macro
 
-    assert frozenset({"pass_rate", "pair_rate", "rate_difference"}) == MACRO_METRICS
+    want = {"pass_rate", "pair_rate", "pair_specificity", "rate_difference"}
+    assert frozenset(want) == MACRO_METRICS
     m = macro([_macro_row("fam_pairs", "pair_rate")], superseded={}, held_out={}, removed={})
     assert m["families"] == ["fam_pairs"]
     m = macro([_macro_row("fam_diff", "rate_difference")], superseded={}, held_out={}, removed={})

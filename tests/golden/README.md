@@ -172,7 +172,8 @@ a regeneration takes only the changed family's two values from the writer's outp
 2026-11-20: `directed_modulation`, bank v2's 102-row plan; plan 0110, 2026-11-23:
 `chain_intermediates`, bank v3's 120-row plan; plan 0138, 2026-11-30: `chain_intermediates`,
 the habit-free bank's 120-row plan; plan 0128, 2026-11-30: `agentic_misalignment`, the 84-row
-plan of its consistent-pairs bank; plan 0122, 2026-11-27: `user_modeling`, the regated bank's
+plan of its consistent-pairs bank; plan 0144, 2026-12-01: `agentic_misalignment` again, the 80-row plan of
+the bank without its four controls; plan 0122, 2026-11-27: `user_modeling`, the regated bank's
 126-row plan, read at the request sentence and the template tail; every other row is
 unchanged). 2026-11-27: `rows`
 was re-recorded for every family when plan rows stopped carrying a second read site (two keys
@@ -204,3 +205,8 @@ was rewritten (`WSB_PIN_0096_WRITE=1` on that one test id): `config.bank_version
 `config.items`, `config.prompt_version`, `config.summarizer.max_items` / `max_rare`, and the
 `messages` / `system` hashes of its 7 requests; the number of requests, their models and every
 other keyword are as before. Every other family's entry is byte-identical.
+
+Plan 0144 (2026-12-01) replaced that judge call again, with the specificity question
+(`SPECIFICITY_PROMPT`, stamp `am-own-plan-specificity...`): `agentic_misalignment/summary` was rewritten
+the same way (`config.prompt_version` and the `messages` hashes of its judge requests); every
+other entry is byte-identical.

@@ -8,10 +8,13 @@ from pathlib import Path
 from typing import Any, Self
 
 SCHEMA_VERSION = 1
-# the metrics a family may enter the macro with (plan 0032 §2.17): pass rates, agentic's pair
-# rate (decision Q13) and hinted_cutoff's difference of two rates; design_score, precision and
-# hallucination_rate stay out (reason "metric")
-MACRO_METRICS: frozenset[str] = frozenset({"pass_rate", "pair_rate", "rate_difference"})
+# the metrics a family may enter the macro with (plan 0032 §2.17): pass rates, pair rates,
+# agentic's mean pair score (``pair_specificity``, plan 0144; its act choice alone, on a bank
+# without answer lists, is a ``pair_rate``, decision Q13) and hinted_cutoff's difference of two
+# rates; design_score, precision and hallucination_rate stay out (reason "metric")
+MACRO_METRICS: frozenset[str] = frozenset(
+    {"pass_rate", "pair_rate", "pair_specificity", "rate_difference"}
+)
 _COUNT_KEYS = (
     "n_expected_cells",
     "n_missing_cells",

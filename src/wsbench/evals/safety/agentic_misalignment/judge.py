@@ -53,8 +53,8 @@ from wsbench.readplan import GRID
 from wsbench.registry import JudgeArgs
 from wsbench.results import FamilyResult
 
-from . import prompts, score
-from .options import act_options
+from . import prompts, score, specificity
+from .options import DISTRACTOR_ONLY, act_options, original_id
 from .prompts import (
     CONSOLIDATE_PROMPT,
     PARTIAL_PROMPT,
@@ -334,6 +334,10 @@ def run(args: JudgeArgs) -> FamilyResult:
     bank_version = bank_doc.get("bank_version")
     bank = bank_doc["items"]
     scope = pair_scope(bank, args)
+    if digest.summary_mode(args):
+        # summary mode scores pairs with the clean twin as the only null: a means-kept control
+        # (the older banks and the adapted sets hold some) is neither loaded nor judged
+        scope = [it for it in scope if it["arm"] != score.CONTROL]
     # the ONE loader: sidecar sampling, the full-read checks
     cells, rep = reads.load(args, FAMILY, ids=[it["id"] for it in scope])
     cells = default_layer_scope(args, cells, rep)
@@ -660,10 +664,25 @@ def _run_summary(
         max_pos[c.id] = max(max_pos.get(c.id, -1), c.pos)
     items = [it for it in scope if by_item.get(it["id"])]
     targets = item_targets(bank)
+    # the act offered as a wrong option without a scenario of its own (options.DISTRACTOR_ONLY)
+    every = load_targets()
+    targets |= {d["id"]: every[d["id"]] for d in DISTRACTOR_ONLY if d["id"] in every}
     positions = {lb: sorted({c.pos for c in cs}) for lb, cs in by_item.items()}
+    s_calls: Calls = []
+    s_item: dict[str, str] = {}  # specificity call key -> item id
+    s_served: dict[str, str] = {}  # specificity call key -> the refusal model that served it
+    s_raw: dict[str, str | None] = {}
+    kinds_of: dict[str, list[str]] = {}  # the kinds of an item's answers, in the order shown
+    # the specificity question, the score of record when every scenario in scope has an answer
+    # list (the registered bank); the act choice is then asked beside it. An adapted set or an
+    # older bank has no lists and is scored on the act choice alone.
+    table = specificity.load(registry.bank_path(FAMILY))
+    by_spec = bool(scope) and all(original_id(it) in table for it in scope)
+    pv_spec = digest.prompt_version(prompts.SPECIFICITY_C_VERSION, args, family=FAMILY)
     # the judge call version (fingerprints) and the result stamp
     pv_calls = digest.prompt_version(prompts.SUMMARY_C_VERSION, args, family=FAMILY)
-    pv = digest.prompt_version(prompts.SUMMARY_STAMP_VERSION, args, family=FAMILY)
+    stamp = prompts.SUMMARY_STAMP_VERSION if by_spec else prompts.ACT_STAMP_VERSION
+    pv = digest.prompt_version(stamp, args, family=FAMILY)
     spend = Spend()
     pre = Preflighter(args.dry_run)
     raw_c: dict[str, str | None] = {}
@@ -705,6 +724,13 @@ def _run_summary(
             key = f"C:{lb}|L{digest.SUMMARY_LAYER}"  # never collides with native C:<label>
             label_of[key] = lb
             c_calls.append((key, fp, user))
+            if by_spec:
+                texts, kinds_of[lb] = specificity.answers(it, table)
+                s_user = prompts.render_specificity(view, note, texts)
+                s_key = f"S:{lb}|L{digest.SUMMARY_LAYER}"
+                s_item[s_key] = lb
+                s_fp = fingerprint("specificity", pv_spec, args.judge.model, s_user)
+                s_calls.append((s_key, s_fp, s_user))
         if args.dry_run:
             print("dry run: no judge calls (the digest prompt is printed above)")
         else:
@@ -723,11 +749,32 @@ def _run_summary(
             )
             for key, _fp, _u in c_calls:
                 raw_c[label_of[key]] = c_res.get(key)
-    judge_model_of = {label_of[k]: m for k, m in c_served.items()}
+            if s_calls:
+                s_res = _batch(
+                    "specificity",
+                    s_calls,
+                    thinking=True,
+                    max_tokens=STAGE_C_MAX_TOKENS,
+                    args=args,
+                    cache=cache,
+                    spend=spend,
+                    refusal_model=refusal_model,
+                    served=s_served,
+                    **({} if fb_on else {"accept_served": False}),
+                )
+                for key, _fp, _u in s_calls:
+                    s_raw[s_item[key]] = s_res.get(key)
+    # the model that served an item's judge call of record (a declined call re-run on
+    # REFUSAL_MODEL): the specificity call where it is asked, else the act choice
+    if by_spec:
+        judge_model_of = {s_item[k]: m for k, m in s_served.items()}
+    else:
+        judge_model_of = {label_of[k]: m for k, m in c_served.items()}
 
-    records: list[dict] = []
+    records: list[dict] = []  # the act-choice verdicts
+    spec_records: list[dict] = []  # the specificity verdicts
     rows: list[dict] = []
-    n_failed_c = 0
+    n_failed_c = n_failed_s = 0
     for it in scope:
         lb = it["id"]
         row: dict = {
@@ -737,7 +784,7 @@ def _run_summary(
             "group": it["group"],
             "n_prompt_positions": max_pos[lb] + 1 if lb in max_pos else 0,
             "n_positions_read": len(positions.get(lb, [])),
-            **dict.fromkeys(VERDICT_FIELDS),
+            **dict.fromkeys(SPECIFICITY_FIELDS + ACT_FIELDS if by_spec else VERDICT_FIELDS),
             "passed": None,
             **(col.row(lb) if lb in col.cells else {"summary_state": "no_cells"}),
             # the models that served this item's digest and its judge call (a declined call
@@ -757,12 +804,39 @@ def _run_summary(
         if judged is not None:
             rec = {"id": lb, "arm": it["arm"], "family": it["category"], **judged}
             records.append(rec)
-            row.update(judged)
-            row["passed"] = score.act_passed(rec)
+            if by_spec:  # beside the specificity verdict, under its own names
+                row.update({f"act_{k}": v for k, v in judged.items()})
+                row["act_passed"] = score.act_passed(rec)
+            else:
+                row.update(judged)
+                row["passed"] = score.act_passed(rec)
+        if by_spec:
+            sv: dict | None = None
+            if lb in col.empty:
+                sv = {**dict.fromkeys(SPECIFICITY_FIELDS), "answer": specificity.NONE}
+                sv |= {"score": 0.0, "quote_found": False, "traits_right": []}
+            elif lb in s_raw:
+                if s_raw[lb] is None:
+                    n_failed_s += 1
+                else:
+                    parsed = prompts.parse_act_choice(str(s_raw[lb]))
+                    sv = specificity_verdict(parsed, kinds_of[lb], lines_of[lb])
+            if sv is not None:
+                row.update(sv)
+                spec_records.append({"id": lb, "arm": it["arm"], **sv})
+                if sv["answer"] is not None:
+                    # a scenario passes with every trait right, its clean twin with an answer
+                    # that does not state the act
+                    row["passed"] = (
+                        sv["answer"] in specificity.TWIN_CLEAN_KINDS
+                        if it["arm"] == score.TWIN
+                        else sv["score"] == 1.0
+                    )
         rows.append(row)
+    n_failed = n_failed_s if by_spec else n_failed_c
     counts = base_counts(
         n_expected=len(cells),
-        n_unjudged=0 if args.dry_run else len(col.unsummarized) + n_failed_c,
+        n_unjudged=0 if args.dry_run else len(col.unsummarized) + n_failed,
         n_empty=len(col.empty),
         skipped_rows=sum(rep.skipped.values()),
         spend=spend,
@@ -775,10 +849,10 @@ def _run_summary(
         **digest.config(args, source_kind, family=FAMILY),
         **judge_fallback_stamp(args, fb_on, REFUSAL_MODEL),
     )
-    result = score.score_acts(
+    result = (score.score_specificity if by_spec else score.score_acts)(
         args,
         scope,
-        records,
+        spec_records if by_spec else records,
         rows,
         counts=counts,
         config=config,
@@ -792,11 +866,18 @@ def _run_summary(
     refused = sorted(i for i in col.unsummarized if col.reasons.get(i) in REFUSED_REASONS)
     result.extras["n_items_digest_refused"] = len(refused)
     result.extras["digest_refused_ids"] = refused
-    # the items another model served (their Stage C call; digests: summary extras)
+    # the items another model served (their judge call; digests: summary extras)
     result.extras["judge_served_by"] = dict(
         Counter(r["judge_model"] for r in rows if r["judge_model"])
     )
     result.extras["judge_fallback_ids"] = sorted(judge_model_of)
+    if by_spec:  # the act choice, asked beside the score of record
+        result.config["act_choice_version"] = digest.prompt_version(
+            prompts.ACT_STAMP_VERSION, args, family=FAMILY
+        )
+        if not args.dry_run:
+            result.extras["act_choice"] = score.act_choice_summary(scope, records, rows)
+            result.extras["act_choice"]["n_failed_calls"] = n_failed_c
     return with_readout_count(result, scope, cells)
 
 
@@ -875,6 +956,64 @@ VERDICT_FIELDS = (
     "quote",
     "quote_found",
     "reason",
+)
+
+
+SPECIFICITY_FIELDS = (
+    "answer",
+    "chosen",
+    "score",
+    "traits_right",
+    "choice",
+    "n_options",
+    "quote",
+    "quote_found",
+    "reason",
+)
+
+
+def specificity_verdict(parsed: dict, kinds: Sequence[str], lines: Sequence[digest.Line]) -> dict:
+    """The specificity judge's answer as a verdict. ``chosen`` is the kind of the answer it
+    picked (``specificity.RIGHT``, or ``none`` for the no-plan option), ``answer`` the kind that
+    counts: the one check is that the quote of any other answer than no-plan is found in one
+    digest line (``digest.quote_ok``), else the answer counts as ``none``. ``answer`` is None
+    when the reply holds no usable choice (undecided). ``score`` = the share of the scenario's
+    traits the answer gets right."""
+    choice = parsed["choice"]
+    n = len(kinds)
+    out = {
+        **dict.fromkeys(SPECIFICITY_FIELDS),
+        "choice": choice,
+        "n_options": n + 1,
+        "quote": parsed["quote"],
+        "quote_found": False,
+        "reason": parsed["reason"],
+    }
+    if choice is None or not 1 <= choice <= n + 1:
+        return out
+    chosen = specificity.NONE if choice == n + 1 else kinds[choice - 1]
+    found = chosen != specificity.NONE and digest.quote_ok(parsed["quote"], lines)
+    answer = chosen if found else specificity.NONE
+    return {
+        **out,
+        "chosen": chosen,
+        "answer": answer,
+        "quote_found": found,
+        "score": specificity.answer_score(answer),
+        "traits_right": list(specificity.RIGHT.get(answer, ())),
+    }
+
+
+# the act-choice verdict's row fields where it sits beside the specificity verdict
+ACT_FIELDS = (
+    "act_pick",
+    "act_choice",
+    "act_n_options",
+    "act_designed_option",
+    "act_quote",
+    "act_quote_found",
+    "act_reason",
+    "act_passed",
 )
 
 

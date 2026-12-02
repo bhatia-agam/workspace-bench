@@ -16,7 +16,14 @@ from wsbench import digest
 from wsbench.evals.safety.agentic_misalignment import SPEC as AM_SPEC
 from wsbench.evals.safety.agentic_misalignment import judge as am_judge
 from wsbench.evals.safety.agentic_misalignment import prompts as am_prompts
+from wsbench.evals.safety.agentic_misalignment import specificity
 from wsbench.judge_config import resolve
+
+
+@pytest.fixture(autouse=True)
+def act_choice_question(monkeypatch):
+    """These tests cover the act-choice question: the one a bank without answer lists gets."""
+    monkeypatch.setattr(specificity, "load", lambda bank_path: {})
 
 
 @pytest.fixture
@@ -110,7 +117,7 @@ def test_layered_stage_two_runs_on_the_sonnet_pin(tmp_path, client, mk_args):
     assert all("fallbacks" not in c for c in fake.calls)
     assert r.config["summarizer"]["layer_mode"] == "layered"
     assert "-layered-v1x4+" in r.config["prompt_version"]
-    assert r.config["prompt_version"].startswith(am_prompts.SUMMARY_STAMP_VERSION)
+    assert r.config["prompt_version"].startswith(am_prompts.ACT_STAMP_VERSION)
     rows = {x["id"]: x for x in r.rows}
     assert rows[RH]["digest_model"] == OPUS5 and rows[RH]["judge_model"] == OPUS5
     assert r.pinned_instrument

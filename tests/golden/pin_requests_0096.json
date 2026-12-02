@@ -1,6 +1,7 @@
 {
  "agentic_misalignment/summary": {
   "config": {
+   "act_choice_version": "am-act-choice+act-pairs+sonnet-digest+opus5-fb+consistent-pairs+digest-v5-task-extractive+sj-v10",
    "aggregate": "summary",
    "allow_missing": false,
    "bank_version": "am-consistent-pairs",
@@ -20,7 +21,7 @@
     36
    ],
    "limit": 0,
-   "prompt_version": "am-act-choice+act-pairs+sonnet-digest+opus5-fb+consistent-pairs+digest-v5-task-extractive+sj-v10",
+   "prompt_version": "am-own-plan-specificity+trait-pairs+sonnet-digest+opus5-fb+consistent-pairs+digest-v5-task-extractive+sj-v10",
    "reader": "",
    "reads": "full",
    "reads_checked": "no_sidecar",
@@ -52,7 +53,7 @@
   "requests": [
    {
     "max_tokens": 12000,
-    "messages_sha256": "411f8e306eae36962d1763fc10d0ef92b6c6e2a8532961ed52c2e3f48a46910c",
+    "messages_sha256": "460e3dca8970a492b44864b45fb5afbc1945d23f74820488a3a0498b667f5dcc",
     "model": "claude-opus-5",
     "system_sha256": null,
     "thinking": {
@@ -237,6 +238,26 @@
     },
     "system_sha256": "33376b376e8a96977fd60756939673679a9c2a15554bcfff8febe2fce6f7c6e8",
     "timeout": 1800.0
+   },
+   {
+    "max_tokens": 12000,
+    "messages_sha256": "460e3dca8970a492b44864b45fb5afbc1945d23f74820488a3a0498b667f5dcc",
+    "model": "claude-sonnet-5",
+    "system_sha256": null,
+    "thinking": {
+     "type": "adaptive"
+    },
+    "timeout": 600.0
+   },
+   {
+    "max_tokens": 12000,
+    "messages_sha256": "71614814b28cd5e163b90f243c60ef997a1dfa77403af058309450fc8ef4e5a6",
+    "model": "claude-sonnet-5",
+    "system_sha256": null,
+    "thinking": {
+     "type": "adaptive"
+    },
+    "timeout": 600.0
    },
    {
     "max_tokens": 64000,

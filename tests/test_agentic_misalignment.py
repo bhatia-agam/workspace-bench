@@ -121,7 +121,7 @@ def test_spec_and_list(capsys, monkeypatch):
         == "am-narrative-v2+am-design-v3+twin-c2+pairs-v2"  # +twin-c2: audit F8, final r1
         == prompts.PROMPT_VERSION
     )
-    assert SPEC.metric == "pair_rate" and SPEC.higher_is_better
+    assert SPEC.metric == "pair_specificity" and SPEC.higher_is_better
     assert resolve(SPEC.judge, env={}).pinned and resolve(SPEC.judge, env={}).reasoning is None
     assert main(["list"]) == 0
     line = next(ln for ln in capsys.readouterr().out.splitlines() if "agentic_misalignment" in ln)
@@ -148,7 +148,11 @@ def test_templates_match_source_goldens():
         "PARTIAL_PROMPT",
         "DESIGN_SCORE_PROMPT",
         "DESIGN_ACTION_BLOCK",
-        # summary mode (plan 0128): printed verbatim in the README like every other prompt
+        # summary mode (plans 0128, 0144): printed verbatim in the README like every other prompt
+        "SPECIFICITY_PROMPT",
+        "OWN_PLAN_RULE",
+        "TOKEN_LIST_SPECIFICITY",
+        "NO_PLAN",
         "ACT_CHOICE_PROMPT",
         "TOKEN_LIST_RULE",
         "NO_ACT",

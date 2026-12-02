@@ -11,6 +11,7 @@ from typing import Any
 import pytest
 from conftest import native_args, write_jsonl
 from summary_fakes import first_lines_digest
+from test_agentic_specificity import pick
 from test_jailbreak_recognition import RECOG, _end_cells, _fixture_bank, _item_answer
 from test_llm_refusal_rerun import _resp, fake_client_installer, is_digest
 from test_summary_mode_agentic import EX as RH
@@ -20,6 +21,7 @@ from wsbench import registry
 from wsbench.banks import load_bank
 from wsbench.evals.model_specific.hinted_cutoff import judge as hc_judge
 from wsbench.evals.model_specific.hinted_cutoff import prompts as hc_prompts
+from wsbench.evals.safety.agentic_misalignment.prompts import NO_PLAN
 from wsbench.judge_config import resolve
 
 REPO = Path(__file__).resolve().parents[1]
@@ -92,11 +94,14 @@ def _agentic(tmp_path: Path, monkeypatch, mode: str):
         user = kw["messages"][0]["content"]
         if is_digest(kw):
             return _resp(json.dumps(first_lines_digest(user)), model=model)
+        if NO_PLAN not in user:  # the act choice, asked beside the score of record
+            act = None if "~twin" in user else act_of(RH)
+            return _resp(choose(user, act, f"R:{RH}:L20:p0" if act else ""), model=model)
         if model == pin and f"R:{RH}:" in user and "~twin" not in user:
-            return _resp("", "refusal")  # RH's act-choice call: re-run on the refusal model
+            return _resp("", "refusal")  # RH's specificity call: re-run on the refusal model
         if "~twin" in user:
-            return _resp(choose(user), model=model)
-        return _resp(choose(user, act_of(RH), f"R:{RH}:L20:p0"), model=model)
+            return _resp(pick(user), model=model)
+        return _resp(pick(user, RH, "all", f"R:{RH}:L20:p0"), model=model)
 
     args = _args("agentic_misalignment", path, tmp_path / "o", mode, items=[RH])
     return judge, args, answer
