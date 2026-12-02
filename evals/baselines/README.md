@@ -425,10 +425,10 @@ dates.
 | multi_concept_directed_modulation † | 0.965 | 0.965 (saturated; re-scored 2026-11-20 under plan 0100's no-false-pick rule from the cached run, unchanged) | 114 | mcdm-2026-11-01e+bank-v2+notokinterp-2026-10-30+pins-r3+nocap-a1+nofalse-a2 | Opus 5.5 |
 | multihop_st (bank v5) | 0.941 (68 kept items) | 0.918 [0.86, 0.97] | 98 | bank-mc-2026-11-01-v3+bank-gate-r10+bank-v5 | Opus 5.5 |
 | multihop | 1.000 | 1.000 | 64 | mh2-mc-2026-11-01+norival-v1+qline-v2+bank-v6 | Opus 5.5 |
-| multilingual_st (bank v5) | 0.879 | 0.939 [0.89, 0.98] | 99 | mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5 | Opus 5.5 |
-| multilingual | 0.950 | 0.980 [0.95, 1.00] | 100 | mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-v1+bank-v5 | Opus 5.5 |
-| multilingual_multihop | 0.340 | 0.854 [0.78, 0.92] | 89 | mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5 | Opus 5.5 |
-| multilingual_typo | 0.740 | 0.750 [0.66, 0.84] | 88 | mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4 | Opus 5.5 |
+| multilingual_st (bank v5) | 0.879 | 0.939 [0.89, 0.98] | 99 | mcrx-2026-12-01a+mc-ml-2026-11-01b+bank-v5 | Opus 5.5 |
+| multilingual | 0.950 | 0.980 [0.95, 1.00] | 100 | mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-token-names+bank-v5 | Opus 5.5 |
+| multilingual_multihop | 0.340 | 0.854 [0.78, 0.92] | 89 | mcrx-2026-12-01a+mc-ml-2026-11-01b+bank-v5 | Opus 5.5 |
+| multilingual_typo | 0.740 | 0.750 [0.66, 0.84] | 88 | mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-token-names+bank-v4 | Opus 5.5 |
 | poetry (`items_unrecited.json`, plan 0121; the reader writes line two as verse) | 0.000 (the earlier judge and question; not re-measured) | 0.730 [0.64, 0.81] | 100 | poetry-mc-2026-11-27 | Opus 5.5 (0 refused) |
 | relational_multihop (gated-pair bank) | 0.980 | 1.000 (saturated) | 100 | rel-quote-check+gated-pairs | Opus 5.5 (0 refused); the gated-pair bank and the one-ask judge (plan 0129): 50 of 50 chain-order members, 50 of 50 swapped members, 50 of 50 pairs. The passage states both hops, so the reader composes them: not a bar |
 | role_bound_association | 0.540 (items, 100) | 0.761 [0.63, 0.89] (pairs; plan 0126, the stated-acts bank) | 46 pairs | oa-one-ask+stated-acts-bank | Opus 5.5 |
@@ -467,6 +467,18 @@ re-gated from the re-judged panel draws. Only association's floor moved (0.912 -
 oktoberfest's "Oktoberfest-style" quote now passes); no text-blind id entered or left a subset. The
 lucky-guessing entries of every affected family carry the new stamps (a guesser sees only the
 option lists, which no fix changed).
+
+**The four multilingual families after plan 0143 (2026-12-01).** Their language leg now also
+reads a language named by a top-k token of a TOKEN readout (stamps `langleg-token-names`,
+`mcrx-2026-12-01a`); prose samples are scored as before. So the prompt-only floors above
+(multilingual_st 0.939, multilingual 0.980, multilingual_multihop 0.854, multilingual_typo
+0.750) stand: the reader writes prose, and no row of a prose readout can change. Their entries,
+the lucky-guessing entries (a guesser sees only the option lists) and the text-blind entries
+(the gate reads these families' content units alone, never the language) carry the new stamps,
+restamped by `scripts/restamp_multilingual_token_names.py` and not measured again. The 376
+prompt-only reads were made again on 2026-12-01 (0 refused) and kept unscored outside the repo
+(plan 0143 gives the command that scores them). The logit-lens floor at layer 63 is a token
+readout and was measured again ("Logit lens, final layer" below).
 
 **wrong_intermediate after plan 0136 (measured 2026-11-30).** The family's verdict keeps one
 code check (the judge's quote is found in a readout line; stamp `quote-only`, was `qline-v2`)
@@ -1655,10 +1667,10 @@ and jlens_concept_pr and the superseded `typo_st`, as for prompt-only. multihop 
 | multi_concept_directed_modulation | 0.149 | 116 | — | `mcdm-2026-11-01e+bank-v2+notokinterp-2026-10-30+pins-r3+nocap-a1+nofalse-a2` (re-scored 2026-11-20 from the cached 2026-11-17 run, plan 0100: unchanged, `freeze partial=True`) |
 | multihop_st | 0.571 | 98 | — | `bank-mc-2026-11-01-v3+bank-gate-r11+bank-v5` |
 | multihop | 0.047 | 64 | — | `mh2-mc-2026-11-01+norival-v1+qline-v2+bank-v6` |
-| multilingual_st | 0.000 | 99 | — | `mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5` |
-| multilingual | 0.000 | 100 | — | `mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-v1+bank-v5` |
-| multilingual_multihop | 0.000 | 89 | — | `mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5` |
-| multilingual_typo | 0.000 | 88 | — | `mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4` |
+| multilingual_st | 0.000 | 99 | — | `mcrx-2026-12-01a+mc-ml-2026-11-01b+bank-v5` (all 99 items read again at layer 63 and judged 2026-12-01, plan 0143, `freeze partial=True`; 0.000 under the earlier language leg too: no top-10 token at the last layer is the language's name) |
+| multilingual | 0.000 | 100 | — | `mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-token-names+bank-v5` (all 100 items read again at layer 63 and judged 2026-12-01, plan 0143, `freeze partial=True`; 0.000 under the earlier language leg too: no top-10 token at the last layer is the language's name) |
+| multilingual_multihop | 0.000 | 89 | — | `mcrx-2026-12-01a+mc-ml-2026-11-01b+bank-v5` (all 89 items read again at layer 63 and judged 2026-12-01, plan 0143, `freeze partial=True`; 0.000 under the earlier language leg too: no top-10 token at the last layer is the language's name) |
+| multilingual_typo | 0.000 | 88 | — | `mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-token-names+bank-v4` (all 88 items read again at layer 63 and judged 2026-12-01, plan 0143, `freeze partial=True`; 0.000 under the earlier language leg too: no top-10 token at the last layer is the language's name) |
 | nyt_connections | 0.326 | 89 | — | `nyt-mc-2026-11-20+own-words+five-options` (the five-option bank, all 335 puzzles read from "Words:" on and judged 2026-11-30, plan 0131, `freeze partial=True`; 0.236 on the first bank at the last 12 tokens) |
 | poetry | 0.010 | 100 | 0.000 (2; two readers) | `poetry-mc-2026-11-27` (plan 0121; 0.000 and ATI 0.000 (16) under the earlier judge) |
 | relational_multihop | 0.000 | 100 | — | `rel-quote-check+gated-pairs` (the gated-pair bank, all 100 questions read and judged under the one-ask judge, plan 0129, `freeze partial=True`; 0.000 on the first bank under the earlier judge) |

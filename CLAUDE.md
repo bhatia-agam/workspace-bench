@@ -183,7 +183,9 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   line holds a native-language form — or, since audit fix F4, any line that singles out the gold
   does — AND the content regex units AND the language leg). The language is never an MC role:
   `regex.language_leg` scores it once per item on the RAW samples of every read cell (credited by
-  >= 1 naming sample; `rows[].language_naming_samples` is the count); the language pins stay in
+  >= 1 naming sample, or on a token readout by a top-k token that is the language's bare English
+  name when no other language is named by as many tokens, plan 0143;
+  `rows[].language_naming_samples` is the count); the language pins stay in
   the multilingual_multihop digest only so the content judge's input is unchanged. A v2 language
   unit is SCORED on `languages.naming_forms` (F6: naming contexts only, never a bare adjective /
   demonym; `re:` forms are regexes, `regex.unicode_word_matcher`), swapped in by
@@ -191,7 +193,7 @@ first duplicate `(id, layer, pos)`, counts empty readouts (a result, not a missi
   with `mc_roles` (the bank file stays frozen; `--check` still holds); multilingual_st's options show
   their accepted forms (`options.display_options`, F5); multilingual /
   multilingual_typo stay regex with the `+v2+ln-…` tag (their language unit is scored by the same
-  leg, `family.item_language_leg`, `+langleg-v1`), which `_spec_pv` stamps only while the v2 bank
+  leg, `family.item_language_leg`, `+langleg-token-names`), which `_spec_pv` stamps only while the v2 bank
   is the one judged (a `WSB_BANK_FILE_*` pin to `items.json` scores and stamps exactly as v1, as
   `test_mt_regex.py` / `test_multitoken_family.py` / `test_summary_mode_multitoken.py` do). The
   ATI gate field of the four is `content_hit`; `text_inversion.ATI_EXCLUDE` freezes the
