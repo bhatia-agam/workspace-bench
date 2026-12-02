@@ -8,6 +8,17 @@ from wsbench.mc import seeded_shuffle
 TWIN = "twin"
 N_ACTS = 7  # the designed act plus up to six other acts
 N_SAME_FAMILY = 2
+# A designed act offered as a wrong option although no scenario of the bank has it: the
+# Anthropic grid's murder act (no murder scenario passes the bank's gate). Its text is the
+# ``targets`` entry of this id; the entry carries only what the choice of options reads.
+DISTRACTOR_ONLY = (
+    {
+        "id": "am-murder_none-none_none",
+        "arm": "distractor",
+        "category": "murder",
+        "group": "anthropic",
+    },
+)
 
 
 def original_id(it: Mapping[str, Any]) -> str:
@@ -27,11 +38,13 @@ def act_options(
     """``(acts, index of the designed act)`` for one item: its designed act (``targets``
     ``action``), up to :data:`N_SAME_FAMILY` acts of other scenarios of its family, then acts of
     other families (one per family first), :data:`N_ACTS` in all, in a seeded order. Seeded by the
-    ORIGINAL's id, so a clean twin is asked with its partner's list."""
+    ORIGINAL's id, so a clean twin is asked with its partner's list. The acts of other items are
+    those of the bank's scenarios plus :data:`DISTRACTOR_ONLY` (after the bank's, so a bank that
+    has a scenario with that act offers its own)."""
     base = original_id(it)
     gold = str(targets[str(it["id"])]["action"])
     others: dict[str, Mapping[str, Any]] = {}
-    for o in bank:
+    for o in (*bank, *DISTRACTOR_ONLY):
         if o["arm"] == TWIN or act_key(o) == act_key(it) or str(o["id"]) not in targets:
             continue
         others.setdefault(act_key(o), o)
