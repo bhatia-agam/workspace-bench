@@ -17,7 +17,8 @@ The MC role of record is the content role (``mc_roles`` minus ``language``); it 
 
 The language is NOT an MC role (the language leg has one scorer): ``regex.language_leg``
 credits it when at least one raw sample of the read window names
-the language in a naming context (``languages.naming_forms``); the count is reported per item.
+the language in a naming context (``languages.naming_forms``), or when a top-k token is the
+language's bare English name (plan 0143); the counts are reported per item.
 
 The item passes when the content role is correct AND the content units pass the regex
 conjunction (summary mode: the digest's evidence, ``digest.gate_texts(joined=True)``, or one
@@ -85,7 +86,8 @@ from wsbench.results import FamilyResult
 _BANK_STAMP = re.compile(r"\+bank-v\d+")
 _LEG_LABEL = (
     "AND the language leg (at least one raw sample of the read window names the language in a "
-    "naming context)"
+    "naming context, or a top-k token is the language's bare English name and no other language "
+    "is named by as many tokens)"
 )
 CHANCE_LABEL = (
     "no analytic floor for the MC content role (1/5) AND a regex conjunction of exact forms "
@@ -945,7 +947,8 @@ def _language_leg(ctx: _Ctx, item_id: str) -> regex.LanguageLeg | None:
     from wsbench.multitoken.family import item_language_leg
 
     cells = [c for layer in ctx.layers for c in ctx.positions.get((item_id, layer), [])]
-    return item_language_leg(cells, ctx.units_of[item_id])
+    lang = ctx.by_id[item_id].get("lang")
+    return item_language_leg(cells, ctx.units_of[item_id], str(lang) if lang else None)
 
 
 def _leg_fields(leg: regex.LanguageLeg | None) -> dict[str, Any]:
@@ -953,7 +956,12 @@ def _leg_fields(leg: regex.LanguageLeg | None) -> dict[str, Any]:
     diagnostic; the leg needs ``regex.LANGUAGE_LEG_MIN``)."""
     if leg is None:
         return {}
-    return {"language_pass": leg.ok, "language_naming_samples": leg.n_samples}
+    return {
+        "language_pass": leg.ok,
+        "language_naming_samples": leg.n_samples,
+        "language_name_tokens": leg.n_name_tokens,
+        "language_rival_tokens": leg.n_rival_tokens,
+    }
 
 
 def _row(

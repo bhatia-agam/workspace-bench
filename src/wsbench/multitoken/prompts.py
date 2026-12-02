@@ -200,7 +200,10 @@ USER_SUMMARY = (
 # label) and English plurals of the content forms (regex.PLURAL_VERSION)
 # mcrx-2026-11-03e: plural-v2 (no plural of a capitalised form; -is -> -es); it changes
 # multilingual_multihop's bridge only, multilingual_st's one-word answers take no plural
-MCRX_VERSION = "mcrx-2026-11-03e"  # the mc+regex rule (pass = MC content role, units, language)
+# mcrx-2026-12-01a (plan 0143): the language leg also reads top-k tokens (langleg-token-names: a
+# token that is the bare English name of the passage's language, named by more tokens than any
+# other language); prose samples and the MC calls are unchanged
+MCRX_VERSION = "mcrx-2026-12-01a"  # the mc+regex rule (pass = MC content role, units, language)
 # the MC calls' cache fingerprint: the scorer rule version the cached answers were asked under.
 # The MC prompts themselves (system + user, both in the fingerprint) did not change in -31h, so
 # cached answers are reused; any prompt or input change (the pins) still re-asks.
@@ -258,6 +261,9 @@ V2_ANCHOR_TAG = V2_NAMING_TAG + "+anchor-v2"
 # concept and the naming may come from different samples
 # +bank-v5: items_v5.json, the leaking concept lists rebuilt by scripts/mc_options_r5.py (the MC
 # diagnostic's lists; the regex contract of record is unchanged)
+# +langleg-token-names (plan 0143) replaces +langleg-v1: on a token readout a top-k token that
+# is the bare English name of the passage's language also credits the leg, when no other
+# language is named by as many tokens; prose samples keep the naming contexts
 V2_MT_TAG = V2_NAMING_TAG + "+" + LANGUAGE_LEG_VERSION + "+bank-v5"
 # +anchor-support-v1 (round 4, ANSWERS_R2 §8; multilingual_typo joins
 # family.ANCHOR_SUPPORT_FAMILIES): one anchored naming sample, or one sample holding every unit,

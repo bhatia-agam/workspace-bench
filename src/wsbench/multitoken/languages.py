@@ -777,3 +777,38 @@ def is_frozen_language_unit(lang: str, forms: dict[str, list[str]]) -> bool:
     if lg is None or not forms or any(k not in lg.names for k in forms):
         return False
     return all(list(v) == list(lg.names[k]) for k, v in forms.items())
+
+
+# ---------------------------------------------------------------------------------------------
+# a language named by a top-k token (plan 0143)
+# ---------------------------------------------------------------------------------------------
+# A ranked token list cannot write a naming phrase ("in Greek", "Greek:"): the only way a token
+# lens names a language is the name itself as one token. :func:`token_language` reads a top-k
+# token as the language whose English name it IS: the whole token (surrounding space dropped),
+# never a word inside a longer token ("Germanic", "-Greek"), case kept for the names the table
+# lists as case-sensitive ("Polish", never the verb "polish"). Prose samples are not read this
+# way: there a bare name is mostly an adjective of something else ("a Polish village", "the
+# Korean War"), which is why prose keeps the naming forms above.
+def _token_names() -> tuple[dict[str, str], dict[str, str]]:
+    """``(exact, folded)``: an English name -> its language code, for the one-word names of the
+    table; ``exact`` holds the case-sensitive names, ``folded`` the others, casefolded."""
+    exact: dict[str, str] = {}
+    folded: dict[str, str] = {}
+    for code, lg in LANGUAGES.items():
+        for name in lg.names["en"]:
+            if " " in name:
+                continue
+            table, key = (exact, name) if name in lg.case_sensitive else (folded, name.casefold())
+            if table.setdefault(key, code) != code:
+                raise ValueError(f"English name {name!r} names two languages of the table")
+    return exact, folded
+
+
+_TOKEN_NAMES = _token_names()
+
+
+def token_language(token: str) -> str | None:
+    """The code of the language whose bare English name the top-k token ``token`` is, or None."""
+    t = token.strip()
+    exact, folded = _TOKEN_NAMES
+    return exact.get(t) or folded.get(t.casefold())

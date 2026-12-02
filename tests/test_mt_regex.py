@@ -326,7 +326,7 @@ def test_cli_dry_run_on_the_toy_file_makes_no_call(name, tmp_path, capsys, monke
     # register the v2 bank tag
     tag = {
         "typo": "+typo-v2",
-        "multilingual": "+" + V2_MT_TAG,  # + the language leg (langleg-v1)
+        "multilingual": "+" + V2_MT_TAG,  # + the language leg (langleg-token-names)
         "multilingual_typo": "+" + V2_TYPO_TAG,  # round 4: + anchored support
     }
     assert spec.scorer == "regex" and spec.judge.prompt_version == SCORER_VERSION + tag.get(
