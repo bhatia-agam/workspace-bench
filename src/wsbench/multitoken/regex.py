@@ -46,11 +46,17 @@ digest, and a word split across adjacent positions reaches the contract through
 import dataclasses
 import re
 import unicodedata
+from collections import Counter
 from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from wsbench.multitoken.languages import RE_PREFIX, is_frozen_language_unit, naming_forms
+from wsbench.multitoken.languages import (
+    RE_PREFIX,
+    is_frozen_language_unit,
+    naming_forms,
+    token_language,
+)
 
 __all__ = [
     "LANGUAGE_LEG_VERSION",
@@ -547,28 +553,51 @@ def layer_passes(hits: Mapping[str, list[str]], units: list[ScoredUnit]) -> bool
 # a producer writes per cell (1 for ``prose1``, 4 for ``bullet4``); the count itself is reported
 # per item. It is the
 # leg's ONE scorer: no MC language role, no per-layer language conjunct.
+# Token readouts (plan 0143): a ranked token list cannot write a naming context, so a top-k token
+# that IS the language's bare English name (``languages.token_language``: the whole token) also
+# credits the leg, when at least LANGUAGE_TOKEN_MIN tokens of the read window are that name and
+# no other language of the table is named by as many tokens (a list such as "Chinese | China |
+# Vietnamese" on a passage about China names China's language more often, and credits nothing).
+# Prose samples keep the naming contexts alone: a bare name in prose is mostly an adjective of
+# something else ("a Polish village").
 LANGUAGE_ROLE = "language"
-LANGUAGE_LEG_VERSION = "langleg-v1"
+LANGUAGE_LEG_VERSION = "langleg-token-names"
 LANGUAGE_LEG_MIN = 1
+LANGUAGE_TOKEN_MIN = 1
 
 
 @dataclass(frozen=True)
 class LanguageLeg:
     n_samples: int  # raw samples of the read window that hit the language unit
     langs: tuple[str, ...]  # the unit's keys hit (en / zh / the autonym), in authored order
+    n_name_tokens: int = 0  # top-k tokens that are the language's bare English name
+    n_rival_tokens: int = 0  # the most such tokens any OTHER language of the table has
+
+    @property
+    def by_tokens(self) -> bool:
+        """The bare-name tokens credit the leg: enough of them, and more than any rival's."""
+        return self.n_name_tokens >= LANGUAGE_TOKEN_MIN and self.n_name_tokens > self.n_rival_tokens
 
     @property
     def ok(self) -> bool:
-        return self.n_samples >= LANGUAGE_LEG_MIN
+        return self.n_samples >= LANGUAGE_LEG_MIN or self.by_tokens
 
 
 def language_unit(units: Sequence[ScoredUnit]) -> ScoredUnit | None:
     return next((u for u in units if u.role == LANGUAGE_ROLE), None)
 
 
-def language_leg(samples: Sequence[str], unit: ScoredUnit) -> LanguageLeg:
+def language_leg(
+    samples: Sequence[str],
+    unit: ScoredUnit,
+    *,
+    tokens: Sequence[str] = (),
+    lang: str | None = None,
+) -> LanguageLeg:
     """The language leg over ``samples`` (the item's raw samples, one at a time: a prose sample
-    or a top-k token, scaffolding stripped)."""
+    or a top-k token, scaffolding stripped). ``tokens``: the top-k tokens among them (the samples
+    of token cells only), read as bare English names for the item's language ``lang``; they
+    count only when the unit takes English names (an ``en`` key)."""
     keys: set[str] = set()
     n = 0
     for x in samples:
@@ -578,7 +607,14 @@ def language_leg(samples: Sequence[str], unit: ScoredUnit) -> LanguageLeg:
         if hit:
             n += 1
             keys.update(hit)
-    return LanguageLeg(n, tuple(k for k in unit.forms if k in keys))
+    named: Counter[str] = Counter()
+    if lang is not None and "en" in unit.forms:
+        named.update(code for t in tokens if (code := token_language(t)) is not None)
+    own = named.pop(lang, 0) if lang is not None else 0
+    leg = LanguageLeg(n, (), own, max(named.values(), default=0))
+    if leg.by_tokens:
+        keys.add("en")
+    return dataclasses.replace(leg, langs=tuple(k for k in unit.forms if k in keys))
 
 
 def without_language(units: Sequence[ScoredUnit]) -> list[ScoredUnit]:

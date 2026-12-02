@@ -544,20 +544,34 @@ def language_leg_on(name: str) -> bool:
 
 
 def item_language_leg(
-    cells: Sequence[Cell], units: list[regex.ScoredUnit]
+    cells: Sequence[Cell], units: list[regex.ScoredUnit], lang: str | None = None
 ) -> regex.LanguageLeg | None:
     """The language leg over ``cells`` (every read cell of one item), or None without a
-    language unit."""
+    language unit. ``lang`` (the item's language code) lets the top-k tokens of token cells
+    count as bare language names (``regex.language_leg``); prose cells never do."""
     unit = regex.language_unit(units)
     if unit is None:
         return None
-    return regex.language_leg([x for c in cells for x in _cell_samples(c)], unit)
+    tokens = [x for c in cells if c.tokens is not None for x in _cell_samples(c)]
+    return regex.language_leg(
+        [x for c in cells for x in _cell_samples(c)], unit, tokens=tokens, lang=lang
+    )
+
+
+def _lang_of(scope: Sequence[Mapping[str, Any]]) -> dict[str, str]:
+    """Item id -> the code of the item's language (the language leg's token rule)."""
+    return {str(it["id"]): str(it["lang"]) for it in scope if it.get("lang")}
 
 
 def _leg_row(leg: regex.LanguageLeg | None) -> dict[str, Any]:
     if leg is None:
         return {}
-    return {"language_pass": leg.ok, "language_naming_samples": leg.n_samples}
+    return {
+        "language_pass": leg.ok,
+        "language_naming_samples": leg.n_samples,
+        "language_name_tokens": leg.n_name_tokens,
+        "language_rival_tokens": leg.n_rival_tokens,
+    }
 
 
 def anchor_forms(item: Mapping[str, Any]) -> dict[str, list[str]]:
@@ -809,12 +823,13 @@ def run_regex(
             )
 
     leg_on = language_leg_on(name) and not args.dry_run
+    lang_of = _lang_of(scope)
     rows: list[dict[str, Any]] = []
     incomplete_of: dict[str, bool] = {}
     for item_id in ids:
         units = units_of[item_id]
         item_cells = [c for (i, _layer), cs in positions.items() if i == item_id for c in cs]
-        leg = item_language_leg(item_cells, units) if leg_on else None
+        leg = item_language_leg(item_cells, units, lang_of.get(item_id)) if leg_on else None
         res = regex.item_result(hits_by.get(item_id, {}), units, leg)
         item_missing = [layer for i, layer in missing if i == item_id]
         incomplete = bool(item_missing) or not hits_by.get(item_id) or args.dry_run
@@ -962,6 +977,7 @@ def _run_regex_summary(
         _print_dry_run(name, contract, scope, units_of, positions, layers, missing)
     partial = {i for i, _layer in missing}
     raw = language_leg_on(name)  # the raw-sample supplement and the language leg
+    lang_of = _lang_of(scope)
     # a token digest keeps the old rule (a token names nothing about the object)
     anchors_of = _anchors_of(name, scope) if getattr(rep, "kind", None) != "tokens" else {}
     digest_hits: dict[str, dict[str, list[str]]] = {}
@@ -977,7 +993,7 @@ def _run_regex_summary(
             # final r1: the digest's pooled conjunction (plan 0020) as before, supplemented by the
             # raw samples of each read layer (every unit within that one layer): any passes;
             # the language unit is the leg's alone (item_result drops it from both)
-            leg = item_language_leg(raw_cells, units)
+            leg = item_language_leg(raw_cells, units, lang_of.get(item_id))
             hits = dict(
                 raw_layer_hits(
                     raw_cells,

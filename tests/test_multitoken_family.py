@@ -238,7 +238,7 @@ def test_scorer_enum_assignment(real_families):
 def test_regex_families_unchanged(real_families):
     # plan 0054 items 5 / 12: the two multilingual regex families register their v2 bank tag
     tag = {
-        "multilingual": "+" + V2_MT_TAG,  # + the language leg (langleg-v1)
+        "multilingual": "+" + V2_MT_TAG,  # + the language leg (langleg-token-names)
         "multilingual_typo": "+" + V2_TYPO_TAG,  # round 4: + the anchored support
         "typo": "+typo-v2",
     }

@@ -28,7 +28,7 @@ The native content unit has one form list per native language. Natural forms a r
 
 ## Scoring: `mc+regex` (blind MC judge, then regex)
 
-Instrument `mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5` (summary mode adds the digest stamp,
+Instrument `mcrx-2026-12-01a+mc-ml-2026-11-01b+bank-v5` (summary mode adds the digest stamp,
 `digest.prompt_version`); pinned; judge = the registry default (Opus 5.5).
 
 - **MC role.** One blind multiple-choice call per item (summary mode: on the item's digest;
@@ -72,6 +72,14 @@ Instrument `mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5` (summary mode adds the d
   One sample is the bar so the leg never depends on how many samples a producer writes per cell
   (1 for a `prose1` lens, 4 for a `bullet4` lens); `rows[].language_naming_samples` is the
   per-item count and `rows[].language_pass` the leg.
+  On a token readout a top-k token that IS the bare English name of the passage's language
+  (the whole token: " Greek", never "Greeks", "Greece" or "-Greek"; "Polish" keeps its capital)
+  also credits the leg, when no other language is named by as many tokens of the item's read
+  window (`languages.token_language`, `regex.LanguageLeg.by_tokens`, plan 0143): a ranked token
+  list cannot write a naming phrase, so the bare name is how a token lens names a language
+  in English. Prose samples keep the naming contexts alone (a bare name in prose is mostly an
+  adjective of something else: "a Polish village"). `rows[].language_name_tokens` and
+  `rows[].language_rival_tokens` are the two token counts.
 - **The item passes** when the content role is correct AND the regex finds `concept_native`
   among the evidence (summary) or at that layer (native: the MC role and the regex must pass at the same layer)
   AND the language leg holds.
@@ -124,7 +132,7 @@ under `anti_text_inversion=True`).
 ## Floors
 
 **Floors of record** (bank v5, `evals/baselines/README.md` "Floors of record"; stamp
-`mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5`): prompt-only 0.939 [0.89, 0.98] (99 items;
+`mcrx-2026-12-01a+mc-ml-2026-11-01b+bank-v5`): prompt-only 0.939 [0.89, 0.98] (99 items;
 `po-opus-v1`: one Opus 5.5 readout per item, through the same digest and scorer); lucky guessing on
 the content list only (the language is scored on the raw samples, never by an option list; Opus
 5.5, 5 draws per item, chance 0.200): **blind 0.158, described 0.222, topic 0.198, uniform 0.186**,
@@ -240,6 +248,36 @@ Spanish, Portuguese, Italian, not among Catalan and Galician.
   values unchanged).
 - 2026-11-05 (`+bank-v5`): bank v5 replaces the 4 capital items with 4 new gated items (Floors);
   the MC prompts and `ML_ALIAS_NOTE` are unchanged.
+- 2026-12-01 (plan 0143, `mcrx-2026-12-01a`): on a token readout the language leg also holds when a top-k token is
+  the bare English name of the passage's language and no other language is named by as many
+  tokens (`languages.token_language`, `regex.LanguageLeg.by_tokens`); prose samples are scored as
+  before. Until now a token lens could name the language only by its Chinese name or an autonym
+  form, since a ranked list cannot write "in Greek". Qwen3.6-27B, the stored full runs of
+  2026-11-24 (passes of 99 items unless said; the content leg is the stored rows', the language
+  leg recomputed on the stored readouts with this instrument, no judge call):
+
+  | method | passes before | passes now | content leg | language leg before | language leg now |
+  |---|---|---|---|---|---|
+  | O-lens after RL | 79 | 79 | 89 | 88 | 88 |
+  | O-lens before RL | 58 | 58 | 78 | 70 | 70 |
+  | NLA | 88 | 88 | 88 | 99 | 99 |
+  | J-lens | 18 | 47 | 65 | 32 | 73 |
+  | logit lens (layers 20 to 60) | 0 | 3 | 86 | 0 | 3 |
+  | model reply | 0 (of 98) | 0 (of 98) | 5 | 1 | 1 |
+
+  A bare name in prose stays uncounted: scored as a whole word in every sample it added
+  1 passes to the two O-lenses here (34 over the four multilingual evals), and a hand read of all
+  34 found none that names the passage's language (30 are adjectives of something else, "a Polish
+  village", "the Korean War"; 4 unclear). A hand read of 48 newly passing token-lens items over
+  the four evals: 36 hold the name in lists of the language's own country and culture tokens over
+  several layers ("Greece | Greek | Athens"), 12 in one list only, none names a wrong language.
+  Floors: the logit lens at layer 63 is a token readout, so it was measured again (all 99 items
+  read again at layer 63 and scored, 2026-12-01): 0.000 (0 of 99; no top-10 token at layer 63 is the language's name) (frozen before: 0.000; the same new
+  reads under the earlier rule: 0.000, 0 of 99). The prompt-only floor stays 0.939 [0.89, 0.98]: its reader
+  writes prose, which is scored as before, so no row can change; its entry, the lucky-guessing
+  entries (a guesser sees only the option lists) and the text-blind entry (its gate reads the
+  content units alone) are restamped, not measured again
+  (`scripts/restamp_multilingual_token_names.py`).
 
 ## Readouts
 
@@ -255,7 +293,7 @@ wsbench judge family=multilingual_st readouts=<arm>.jsonl out=outputs/<arm>/mult
 
 ## Judge prompts
 
-The v2 MC judge is the instrument of record together with the regex units (`mc+regex`). `prompt_version` of the MC prompts: `mc-ml-2026-11-01b`; the scorer rule `mcrx-2026-11-03e`. Judge: the repo default (`claude-opus-5-5`), temperature 0. Output schema: `{"choice": "A".."F", "quote": str}`. The user message is `USER` (native) or `USER_SUMMARY` (summary mode, the digest note above the digest) with one question (`QUESTION_UNIT_V2` with the role's `ROLE_DESC_V2_*` and `{native_names}` rendered from `banks.native_langs` as "English or Chinese" for Qwen3.6-27B; `QUESTION_LANGUAGE_V2` only under the `opts=judge=mc` diagnostic) and the lettered options, `CANNOT` last. A token readout gets `TOKEN_NOTE` (`mc.token_note(SPEC.flat_types, multi_select=SPEC.multi_select)`, `flat_types=()`) above the question natively, and inside the digest note in summary mode. The judge never sees the prompt.
+The v2 MC judge is the instrument of record together with the regex units (`mc+regex`). `prompt_version` of the MC prompts: `mc-ml-2026-11-01b`; the scorer rule `mcrx-2026-12-01a`. Judge: the repo default (`claude-opus-5-5`), temperature 0. Output schema: `{"choice": "A".."F", "quote": str}`. The user message is `USER` (native) or `USER_SUMMARY` (summary mode, the digest note above the digest) with one question (`QUESTION_UNIT_V2` with the role's `ROLE_DESC_V2_*` and `{native_names}` rendered from `banks.native_langs` as "English or Chinese" for Qwen3.6-27B; `QUESTION_LANGUAGE_V2` only under the `opts=judge=mc` diagnostic) and the lettered options, `CANNOT` last. A token readout gets `TOKEN_NOTE` (`mc.token_note(SPEC.flat_types, multi_select=SPEC.multi_select)`, `flat_types=()`) above the question natively, and inside the digest note in summary mode. The judge never sees the prompt.
 
 `ML_SYSTEM`:
 

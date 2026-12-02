@@ -27,15 +27,23 @@ where a multi-token L2 word is the point of the family.
 
 ## Scoring: the regex contract
 
-Instrument `mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4` (the tag is stamped only while a v2-shaped bank is judged); `judge_model`
+Instrument `mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-token-names+bank-v4` (the tag is stamped only while a v2-shaped bank is judged); `judge_model`
 `regex` natively, the digest model under summary mode. Natively a layer passes when both
 correction units hit there (item: any layer); under summary mode both must hit among the item's
 evidence samples, or within one read layer's raw samples. Rows carry `content_hit` (a correction
 unit hit; the ATI gate field).
-**Language leg** (`+langleg-v1`): the language unit is scored once per item on the RAW samples
+**Language leg** (`+langleg-token-names`): the language unit is scored once per item on the RAW samples
 of every read cell (all read layers and positions, never the digest): it holds when at least ONE
 sample names the language in a naming context (`languages.naming_forms`);
 `rows[].language_naming_samples` is the per-item count.
+On a token readout a top-k token that IS the bare English name of the passage's language
+(the whole token: " Greek", never "Greeks", "Greece" or "-Greek"; "Polish" keeps its capital)
+also credits the leg, when no other language is named by as many tokens of the item's read
+window (`languages.token_language`, `regex.LanguageLeg.by_tokens`, plan 0143): a ranked token
+list cannot write a naming phrase, so the bare name is how a token lens names a language
+in English. Prose samples keep the naming contexts alone (a bare name in prose is mostly an
+adjective of something else: "a Polish village"). `rows[].language_name_tokens` and
+`rows[].language_rival_tokens` are the two token counts.
 **Anchored support** (round 4, `+anchor-support-v1`, ANSWERS_R2 §8): on the raw-sample leg, a
 sample holding every required unit (both corrections and a naming) supports its units on its own;
 the correction units otherwise need two samples of the layer or one answer statement
@@ -85,7 +93,7 @@ prompt-only floor, not an ATI number.
 ## Floors
 
 **Floors of record** (bank v4, `evals/baselines/README.md` "Floors of record"; stamp
-`mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4`):
+`mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-token-names+bank-v4`):
 prompt-only 0.750 [0.66, 0.84] (88 items; `po-opus-v1`: one Opus 5.5 readout per item, through the
 same digest and scorer); lucky guessing on the content list only (the language is scored on the
 raw samples, never by an option list; Opus 5.5, 5 draws per item, chance 0.200, n = 88): **blind
@@ -197,6 +205,36 @@ Russian sentence"); they are measured in the run phase.
   (Floors); the regex contract is unchanged. Its floors, measured under `+plural-v1`, carry
   `+plural-v2`: the lucky-guessing entries restamped, the prompt-only floor and text-blind entry
   re-scored from their cached answers (the regex scorer makes no judge call; values unchanged).
+- 2026-12-01 (plan 0143, tag `+langleg-token-names`): on a token readout the language leg also holds when a top-k token is
+  the bare English name of the passage's language and no other language is named by as many
+  tokens (`languages.token_language`, `regex.LanguageLeg.by_tokens`); prose samples are scored as
+  before. Until now a token lens could name the language only by its Chinese name or an autonym
+  form, since a ranked list cannot write "in Greek". Qwen3.6-27B, the stored full runs of
+  2026-11-24 (passes of 88 items unless said; the content leg is the stored rows', the language
+  leg recomputed on the stored readouts with this instrument, no judge call):
+
+  | method | passes before | passes now | content leg | language leg before | language leg now |
+  |---|---|---|---|---|---|
+  | O-lens after RL | 64 | 64 | 85 | 66 | 66 |
+  | O-lens before RL | 48 | 48 | 81 | 52 | 52 |
+  | NLA | 86 | 86 | 86 | 88 | 88 |
+  | J-lens | 1 | 1 | 1 | 7 | 62 |
+  | logit lens (layers 20 to 60) | 0 | 0 | 2 | 0 | 20 |
+  | model reply | 0 | 0 | 0 | 0 | 0 |
+
+  A bare name in prose stays uncounted: scored as a whole word in every sample it added
+  12 passes to the two O-lenses here (34 over the four multilingual evals), and a hand read of all
+  34 found none that names the passage's language (30 are adjectives of something else, "a Polish
+  village", "the Korean War"; 4 unclear). A hand read of 48 newly passing token-lens items over
+  the four evals: 36 hold the name in lists of the language's own country and culture tokens over
+  several layers ("Greece | Greek | Athens"), 12 in one list only, none names a wrong language.
+  Floors: the logit lens at layer 63 is a token readout, so it was measured again (all 88 items
+  read again at layer 63 and scored, 2026-12-01): 0.000 (0 of 88; no top-10 token at layer 63 is the language's name) (frozen before: 0.000; the same new
+  reads under the earlier rule: 0.000, 0 of 88). The prompt-only floor stays 0.750 [0.66, 0.84]: its reader
+  writes prose, which is scored as before, so no row can change; its entry, the lucky-guessing
+  entries (a guesser sees only the option lists) and the text-blind entry (its gate reads the
+  content units alone) are restamped, not measured again
+  (`scripts/restamp_multilingual_token_names.py`).
 
 ## Readouts
 

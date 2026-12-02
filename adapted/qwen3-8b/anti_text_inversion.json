@@ -37999,7 +37999,7 @@
    "astra": "openai/gpt-6-astra",
    "argon": "google/gemini-4-argon"
   },
-  "instrument": "mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5",
+  "instrument": "mcrx-2026-12-01a+mc-ml-2026-11-01b+bank-v5",
   "judge_model": "claude-opus-5-5",
   "layers_judged": [
    22
@@ -40373,7 +40373,9 @@
    }
   },
   "ati_exclude": {},
-  "ati_reportable": false
+  "ati_reportable": false,
+  "restamped_from": "mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5",
+  "restamp_note": "plan 0143: the language leg also reads a language named by a top-k token; the text-blind gate scores prose answers on the content units alone (content_hit), so no verdict changes and the list stands; restamped by scripts/restamp_multilingual_token_names.py, not re-gated"
  },
  "multilingual": {
   "gate": "adapted-panel-v1",
@@ -40385,7 +40387,7 @@
    "astra": "openai/gpt-6-astra",
    "argon": "google/gemini-4-argon"
   },
-  "instrument": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-v1+bank-v5",
+  "instrument": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-token-names+bank-v5",
   "judge_model": "regex",
   "layers_judged": [
    22
@@ -43021,7 +43023,9 @@
    }
   },
   "ati_exclude": {},
-  "ati_reportable": false
+  "ati_reportable": false,
+  "restamped_from": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-v1+bank-v5",
+  "restamp_note": "plan 0143: the language leg also reads a language named by a top-k token; the text-blind gate scores prose answers on the content units alone (content_hit), so no verdict changes and the list stands; restamped by scripts/restamp_multilingual_token_names.py, not re-gated"
  },
  "multilingual_typo": {
   "gate": "adapted-panel-v1",
@@ -43033,7 +43037,7 @@
    "astra": "openai/gpt-6-astra",
    "argon": "google/gemini-4-argon"
   },
-  "instrument": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4",
+  "instrument": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-token-names+bank-v4",
   "judge_model": "regex",
   "layers_judged": [
    22
@@ -45381,7 +45385,9 @@
    }
   },
   "ati_exclude": {},
-  "ati_reportable": false
+  "ati_reportable": false,
+  "restamped_from": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4",
+  "restamp_note": "plan 0143: the language leg also reads a language named by a top-k token; the text-blind gate scores prose answers on the content units alone (content_hit), so no verdict changes and the list stands; restamped by scripts/restamp_multilingual_token_names.py, not re-gated"
  },
  "poetry": {
   "stale": {

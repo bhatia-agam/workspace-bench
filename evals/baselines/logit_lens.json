@@ -6,14 +6,34 @@
   "k": 10,
   "sampling": "tokens10",
   "model": "Qwen/Qwen3.6-27B",
-  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer, as for the entries of plans 0109 / 0110 / 0115 / 0116): all 100 items of the poetry bank items_unrecited.json read in one run on 2026-11-27, source = branch eval/poetry (plan 0121, on main 401e7bda)",
+  "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (B200; the bundled producer of the reproduce commands): all 376 plan rows of multilingual (100), multilingual_st (99), multilingual_typo (88) and multilingual_multihop (89) read in one run on 2026-12-01 (Pacific time), source = upstream main at a3538064 (a plain extracted copy of the tree; the four families' banks, plans and scorer inputs are the same on 81b11465)",
   "bench": {
-   "judged": "branch eval/poetry (2026-11-27, plan 0121): poetry on its registered bank (items_unrecited.json, 100 items), summary instrument poetry-mc-2026-11-27, layers=63; every digest and judge call new (the stamp and the bank file were renamed after judging, no call re-asked)",
-   "note": "partial freeze of one family (this bank and the multiple-choice judge replace the entry frozen under poetry-free-2026-11-01+noveto-a1); the readouts sidecar carries the bank's own plan_sha (4f7d6718...)"
+   "judged": "plan 0143 (2026-12-01 Pacific time): the four multilingual families on their registered banks, layers=63, every digest and content call new and made under the instrument before plan 0143 (0 of 376 pass, as frozen before); then scored again by this branch from the same digests and content answers under the token-name language leg, with no call",
+   "note": "partial freeze of four families; at layer 63 no top-10 token of any of the 376 items is the English name of the passage's language, so the token-name leg credits none"
   },
-  "verified": "poetry: every plan item has its cells (300 cells = 100 items x 3 sites, 0 missing, 0 unjudged), complete; 1 of 100 passes (v3-po-roam-home)",
-  "measured": "2026-11-27",
+  "verified": "every plan row has its cell, 0 missing and 0 unjudged, complete, every item summarized with no partial or refused layer; 0 of 100, 99, 88 and 89 items pass",
+  "measured": "2026-12-01",
   "kept_from": [
+   {
+    "families": [
+     "poetry"
+    ],
+    "source": {
+     "protocol": "logit-lens-L63-v1",
+     "method": "logit_lens",
+     "layer": 63,
+     "k": 10,
+     "sampling": "tokens10",
+     "model": "Qwen/Qwen3.6-27B",
+     "producer": "wsbench.produce Producer (method logit_lens, layers=[63]) on one Modal GPU (the bundled producer, as for the entries of plans 0109 / 0110 / 0115 / 0116): all 100 items of the poetry bank items_unrecited.json read in one run on 2026-11-27, source = branch eval/poetry (plan 0121, on main 401e7bda)",
+     "bench": {
+      "judged": "branch eval/poetry (2026-11-27, plan 0121): poetry on its registered bank (items_unrecited.json, 100 items), summary instrument poetry-mc-2026-11-27, layers=63; every digest and judge call new (the stamp and the bank file were renamed after judging, no call re-asked)",
+      "note": "partial freeze of one family (this bank and the multiple-choice judge replace the entry frozen under poetry-free-2026-11-01+noveto-a1); the readouts sidecar carries the bank's own plan_sha (4f7d6718...)"
+     },
+     "verified": "poetry: every plan item has its cells (300 cells = 100 items x 3 sites, 0 missing, 0 unjudged), complete; 1 of 100 passes (v3-po-roam-home)",
+     "measured": "2026-11-27"
+    }
+   },
    {
     "families": [
      "conjunctive_association"
@@ -399,10 +419,6 @@
      "basic_readout",
      "multihop_st",
      "multihop",
-     "multilingual_st",
-     "multilingual",
-     "multilingual_multihop",
-     "multilingual_typo",
      "typo"
     ],
     "source": {
@@ -3125,7 +3141,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-v1+bank-v5+digest-v5-task-extractive+sj-v10",
+  "instrument": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+langleg-token-names+bank-v5+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -3251,7 +3267,7 @@
    "mlh-vi-raincoat": false
   },
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-12-02T04:11:47+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "2510a7af7c966753840e814820a39beaa9b2ebf14da6215e01b2b1b64996a6bf"
  },
@@ -3273,7 +3289,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5+digest-v5-task-extractive+sj-v10",
+  "instrument": "mcrx-2026-12-01a+mc-ml-2026-11-01b+bank-v5+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -3388,7 +3404,7 @@
    "mlmh-vi-assal-djibouti": false
   },
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-12-02T04:11:47+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "f57d844abf4eae08d2a3c6041fdd897011bd4568eeff6b9632a4295a5077e69d"
  },
@@ -3410,7 +3426,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "mcrx-2026-11-03e+mc-ml-2026-11-01b+bank-v5+digest-v5-task-extractive+sj-v10",
+  "instrument": "mcrx-2026-12-01a+mc-ml-2026-11-01b+bank-v5+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -3535,7 +3551,7 @@
    "pt-number-after-five": false
   },
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-12-02T04:11:47+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "3602a6dd3b9470ad57d129d4475d44750eb04d80637a38b35076099bba7a2454"
  },
@@ -3557,7 +3573,7 @@
    "n_empty_cells": 0
   },
   "judge_model": "claude-opus-5-5",
-  "instrument": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-v1+bank-v4+digest-v5-task-extractive+sj-v10",
+  "instrument": "mt-regex-2026-10-30+v2+ln-2026-11-03a+rawrx-v2+plural-v2+anchor-support-v1+langleg-token-names+bank-v4+digest-v5-task-extractive+sj-v10",
   "layers_judged": [
    63
   ],
@@ -3671,7 +3687,7 @@
    "mlt-vi-lo-vi-song": false
   },
   "digest_unserved": [],
-  "written": "2026-11-17T22:35:52+00:00",
+  "written": "2026-12-02T04:11:47+00:00",
   "protocol": "logit-lens-L63-v1",
   "plan_sha": "e5abae63b4ab84d77be938638d8d193c94cc02ce0fa9953922704c43529268fe"
  },

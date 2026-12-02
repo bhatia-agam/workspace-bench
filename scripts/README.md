@@ -130,6 +130,7 @@ that starts a remote job says "on Modal".
 | `ati_restamp_conj_v6.py` | Restamps the frozen entry of `conjunctive_association` for `items_v6.json`, keeping its ids. |
 | `ati_restamp_rename.py` | Moves a renamed eval's frozen entry to its new key. |
 | `ati_restamp_wi_cues.py` | Restamps the frozen entry of `wrong_intermediate` to the judge instrument with role cues. |
+| `restamp_multilingual_token_names.py` | Restamps the text-blind, lucky-guessing and prompt-only entries of the four multilingual evals to the instrument whose language leg reads a language named by a top-k token. |
 | `prompt_only_qwen_modal.py` | Prompt-only summaries from the reference model at each eval's current read positions, on Modal. |
 
 ## Per-model sets (`adapted/`)
