@@ -12,6 +12,22 @@ DEFAULT_MODEL = "Qwen/Qwen3.6-27B"
 DEFAULT_REVISION = "6a9e13bd6fc8f0983b9b99948120bc37f49c13e9"
 
 
+def float32_forward(model: Any) -> None:
+    """Make every forward of ``model`` run in float32 with transformers' own torch versions of
+    the linear-attention operations: the configuration of the published residuals, which is
+    reproducible on one GPU model. The weights are cast here because some transformers
+    releases keep the checkpoint's 16-bit dtype whatever ``from_pretrained`` is asked for; the
+    operations are set here because an installed kernel package would otherwise replace them."""
+    import sys
+
+    model.float()
+    for module in model.modules():
+        if hasattr(module, "chunk_gated_delta_rule"):
+            modeling = sys.modules[type(module).__module__]
+            module.chunk_gated_delta_rule = modeling.torch_chunk_gated_delta_rule
+            module.causal_conv1d_fn = None
+
+
 @dataclass
 class Backend:
     """A causal LM with its tokenizer. ``capture`` returns ``{layer: [n_pos, d]}`` fp32 CPU
@@ -38,6 +54,8 @@ class Backend:
         model = AutoModelForCausalLM.from_pretrained(
             model_id, dtype=getattr(torch, dtype), device_map=device, revision=revision
         )
+        if dtype == "float32":
+            float32_forward(model)
         model.eval()
         return cls(model=model, tokenizer=tok, device=device, model_id=model_id)
 

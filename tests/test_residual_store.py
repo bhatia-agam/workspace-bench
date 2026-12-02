@@ -269,3 +269,26 @@ def test_the_judge_path_imports_no_gpu_or_serving_package():
     )
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     assert out.stdout.strip() == "[]"
+
+
+def test_a_float32_load_casts_the_weights_and_uses_the_torch_operations():
+    torch = pytest.importorskip("torch")
+    from wsbench.produce import backend
+
+    class Mixer(torch.nn.Module):  # a linear-attention layer as transformers builds it
+        def __init__(self):
+            super().__init__()
+            self.proj = torch.nn.Linear(2, 2)
+            self.chunk_gated_delta_rule = "a kernel package's operation"
+            self.causal_conv1d_fn = "a kernel package's operation"
+
+    model = torch.nn.Sequential(Mixer(), torch.nn.Linear(2, 2)).to(torch.bfloat16)
+    here = sys.modules[__name__]
+    here.torch_chunk_gated_delta_rule = "the torch operation"  # where the layer's module keeps it
+    try:
+        backend.float32_forward(model)
+    finally:
+        del here.torch_chunk_gated_delta_rule
+    assert {p.dtype for p in model.parameters()} == {torch.float32}
+    assert model[0].chunk_gated_delta_rule == "the torch operation"
+    assert model[0].causal_conv1d_fn is None
