@@ -100,6 +100,22 @@ def test_specs_mark_what_is_carried_and_stamp_what_changed(monkeypatch: Any) -> 
     assert not [s for s in specs if s["family"] == ix.SIBLING and s["method"] == "jlens"]
 
 
+def test_specs_stamp_the_user_modelling_entries_with_the_judge_of_record(monkeypatch: Any) -> None:
+    monkeypatch.setattr(bm, "br_stamp", lambda base, joint: ("jb", "m"))
+    v2 = "umascribe-v2"
+    assert v2 in ix.UM_ASCRIBE_JUDGES_V9 and v2 != ix.UM_ASCRIBE_V9
+    sib = [s for s in bm.specs(V8, Path("."), v2) if s["family"] == ix.SIBLING]
+    assert sib and {s["prompt_version"] for s in sib} == {v2}
+    # the `umcommit` fallback: each entry carries the version of its units file's domain
+    sib = [s for s in bm.specs(V8, Path("."), ix.UM_COMMIT_V9) if s["family"] == ix.SIBLING]
+    files = {p.as_posix(): d for d, p in ix.um_paths(Path("")).items()}
+    assert {s["file"] for s in sib} == set(files)
+    for s in sib:
+        assert s["prompt_version"] == ix.UM_COMMIT_VERSIONS[files[s["file"]]], s["file"]
+    assert {s["prompt_version"] for s in sib} == set(ix.UM_COMMIT_VERSIONS.values())
+    assert bm.um_prompt_version(ix.UM_ASCRIBE_V9, sib[0]["file"]) == ix.UM_ASCRIBE_V9
+
+
 def test_load_list_groups_cells_by_unit(tmp_path: Path) -> None:
     p = tmp_path / "list.json"
     cell = {"family": "main", "method": "jlens", "unit": "all", "file_sha256": "h"}

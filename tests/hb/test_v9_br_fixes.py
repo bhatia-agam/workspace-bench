@@ -514,3 +514,73 @@ def test_br_flags_collect_on_a_synthetic_results_json(tmp_path: Path, capsys: An
     assert t["n"] == 3 and t["both_yes"] == {"k": 1, "ids": ["s3d-rl600:L40:a"]}
     assert t["differ"]["k"] == 1 and t["no_label"]["ids"] == ["s3d-rl600:L40:d"]
     assert t["both_no"]["k"] == 0
+
+
+def test_br_flags_unflagged_pool_keeps_settled_rows_only(tmp_path: Path) -> None:
+    """Review fix: an unflagged unit is drawn only from rows in a settled state
+    (`v9.SETTLED_STATES`); a missing `any_recognition`, a `--previous-summary` without a method
+    and `--run-sha` are handled."""
+    flags = _load_script("br_flags.py")
+    rows = [
+        _flag_row("b", False),
+        _flag_row("u", False),  # undecided: out of the scored ids, never drawn
+        _flag_row("r", False),  # refused
+        _flag_row("n", False),  # no state row at all
+    ]
+    del rows[0]["any_recognition"]  # tolerated: no recognition
+    rows[0]["answer"] = "yes"
+    res = _flag_result(rows, {"b": "judged", "u": "undecided", "r": "refused"})
+    units, counts = flags.collect_units({"s3d-rl600": {"all": res}})
+    assert [(u["kind"], u["item"]) for u in units] == [("unflagged", "b")]
+    assert v9.SETTLED_STATES == ("judged", "empty")
+    assert counts["s3d-rl600"]["all"]["yes_not_counted_ids"] == ["b"]
+    # a method the earlier run's summary does not have is reported, not a KeyError
+    prev = {"rates": {"jlens": {"units": {"all": {"flagged_ids": ["x"]}}}}}
+    cmp_all = flags.compare_all({**counts, "jlens": {"all": {"flagged_ids": ["x", "y"]}}}, prev)
+    assert cmp_all["s3d-rl600"] is None
+    assert cmp_all["jlens"] == {"both": ["x"], "only_previous": [], "only_now": ["y"]}
+    # provenance: the hashes are of the collecting checkout; --run-sha is recorded verbatim
+    root = tmp_path / "out" / "benign_roleplay_v9"
+    p = v9.result_path(root, "s3d-rl600", "all")
+    p.parent.mkdir(parents=True)
+    p.write_text(json.dumps(res))
+    argv = ["collect", "--out-root", str(tmp_path / "out"), "--methods", "s3d-rl600"]
+    assert flags.main([*argv, "--dest", str(tmp_path / "d"), "--run-sha", "abc123"]) == 0
+    prov = json.loads((tmp_path / "d" / "provenance.json").read_text())
+    assert prov["run_sha"] == "abc123" and "ran `collect`" in prov["code_sha256_of"]
+    assert flags.main([*argv, "--dest", str(tmp_path / "e")]) == 0
+    assert json.loads((tmp_path / "e" / "provenance.json").read_text())["run_sha"] is None
+    labels = [
+        {"uid": u["uid"], flags.UNITS_SHA: v9.sha256_file(tmp_path / "d" / "units.jsonl")}
+        for u in units
+    ]
+    flags.write_jsonl(tmp_path / "d" / "labels.jsonl", [{**r, "labels": {}} for r in labels])
+    (tmp_path / "prev.json").write_text(json.dumps(prev))
+    assert (
+        flags.main(
+            [
+                "report",
+                "--dest",
+                str(tmp_path / "d"),
+                "--previous-summary",
+                str(tmp_path / "prev.json"),
+            ]
+        )
+        == 0
+    )
+    assert "| s3d-rl600 | not in the earlier run |" in (tmp_path / "d" / "RESULT.md").read_text()
+
+
+def test_sheet_cli_has_no_default_path() -> None:
+    """Review fix: no default points at an old run; every path is required."""
+    for argv in (
+        ["collect", "--out", "o", "--tokens", "t"],
+        ["collect", "--summary", "s", "--tokens", "t"],
+        ["collect", "--out", "o", "--summary", "s"],
+        ["label"],
+        ["report", "--out", "o"],
+        ["report", "--dest", "d"],
+    ):
+        with pytest.raises(SystemExit):
+            sheet.main(argv)
+    assert not hasattr(sheet, "DEFAULT_OUT") and not hasattr(sheet, "SUMMARY")

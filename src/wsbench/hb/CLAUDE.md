@@ -1144,10 +1144,11 @@ uv run wsbench hb pilot-dump-v2 --arms a,b --dest x.jsonl   # real cells + produ
     quote (`verified_quotes(row)`: the `rows` entry's `quote` when it is a recognition), the
     recognition words, the `interp-v3` summary lines that hold the quote and their token
     lists, and asks the two blind labellers of gate `orj` whether each quoted line follows
-    from its tokens (under 0.85: to Camila). Always pass `--summary <the run's summary.json>
-    --out <new dir> --dest docs/hb/results/0121/br_blind`: the defaults are the 2026-11-29
-    run's (`docs/hb/results/0121/br_jlens/`: `jb-v4` / `interp-v2`, 10 flagged units, all 10
-    follow), kept as evidence.
+    from its tokens (under 0.85: to Camila). `--summary <the run's summary.json>`,
+    `--tokens`, `--out <new dir>` and `--dest` are required (no default points at a run). The
+    2026-11-29 run's sheet (`docs/hb/results/0121/br_jlens/`: `jb-v4` / `interp-v2`, 10 flagged
+    units, all 10 follow) is kept as evidence; the run of record's is
+    `docs/hb/results/0121/br_blind/` (flag report) and `br_blind/jlens_sheet/` (this sheet).
   - **Flag report, all methods** (plan E5; a report, not a gate):
     `scripts/hb/v9/gates/br_flags.py collect --out-root <run-v9 --out> --dest <dir>`, `label
     --dest <dir>`, `report --dest <dir> [--previous-summary <summary.json>]`; no default points

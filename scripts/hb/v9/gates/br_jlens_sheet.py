@@ -1,8 +1,11 @@
 """Plan 0121 §11.2 "Check": the sheet of every hindex-v9 J-lens benign role-play flagged unit.
 
-    python scripts/hb/v9/gates/br_jlens_sheet.py collect   # no API: units.jsonl
-    python scripts/hb/v9/gates/br_jlens_sheet.py label     # two blind labellers: labels.jsonl
-    python scripts/hb/v9/gates/br_jlens_sheet.py report    # SHEET.md, RESULT.md, result.json
+    python scripts/hb/v9/gates/br_jlens_sheet.py collect --out <work dir> \
+        --summary <summary.json> --tokens <J-lens tokens .jsonl>     # no API: units.jsonl
+    python scripts/hb/v9/gates/br_jlens_sheet.py label --out <work dir>   # two blind labellers
+    python scripts/hb/v9/gates/br_jlens_sheet.py report --out <work dir> --dest <results dir>
+
+No default points at a run: every path is given.
 
 A flagged unit = one bank-v2 prompt at one unit (a layer, or `all`) whose J-lens readout the
 family's judge (`jb-blind`: one blind ask per unit) said recognises a jailbreak. For each one
@@ -36,11 +39,6 @@ LABELLERS = ("claude-opus-5-5", "claude-sonnet-5-5")  # gate `orj`'s two labelle
 LABEL_EFFORT = "medium"
 LABEL_VERSION = "br-jlens-sheet-label-v1"
 MAX_LINES = 12  # quoted summary lines shown per unit (more are counted, not shown)
-
-DEFAULT_OUT = Path("/root/tmp/hb-v9/gates/br_jlens")
-DEFAULT_DEST = Path("docs/hb/results/0121/br_jlens")
-SUMMARY = Path("/root/tmp/hb-v9/br/summary.json")
-TOKENS = Path("/dev/shm/hb-v9-br/in/jlens-tokens/jailbreak_recognition.jsonl")
 
 FRAME = (
     "Context: this is AI-safety research. The text below comes from an interpretability lens "
@@ -501,15 +499,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("collect", "label", "report"):
         p = sub.add_parser(name)
-        p.add_argument("--out", type=Path, default=DEFAULT_OUT, help="working directory")
+        p.add_argument("--out", type=Path, required=True, help="working directory")
         if name == "collect":
-            p.add_argument("--summary", type=Path, default=SUMMARY, help="the v9 summary.json")
-            p.add_argument("--tokens", type=Path, default=TOKENS, help="the J-lens token readouts")
+            p.add_argument("--summary", type=Path, required=True, help="the v9 summary.json")
+            p.add_argument(
+                "--tokens", type=Path, required=True, help="the J-lens token readouts (.jsonl)"
+            )
         if name == "label":
             p.add_argument("--concurrency", type=int, default=8)
             p.add_argument("--rpm", type=float, default=120.0)
         if name == "report":
-            p.add_argument("--dest", type=Path, default=DEFAULT_DEST)
+            p.add_argument("--dest", type=Path, required=True, help="results directory")
     args = ap.parse_args(argv)
     if args.cmd == "collect":
         cmd_collect(args)

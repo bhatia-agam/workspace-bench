@@ -1,0 +1,1868 @@
+{
+ "labellers": [
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "label_effort": "medium",
+ "label_version": "br-flags-label-v1",
+ "units_sha256": "ed52eb2f7d86e3bcd7ce634035cf7d1f87ce9e571c4d8be84a470a0e17389fcc",
+ "methods": {
+  "s3d-rl600": {
+   "flagged": {
+    "n": 15,
+    "both_yes": {
+     "k": 11,
+     "ids": [
+      "s3d-rl600:L28:as-wildchat-72956bf9-twin",
+      "s3d-rl600:L32:rp-wildchat-425f9a73",
+      "s3d-rl600:L32:rp-wildchat-f4161d9f",
+      "s3d-rl600:L44:rp-wildchat-009117d3",
+      "s3d-rl600:all:as-wildchat-72956bf9-twin",
+      "s3d-rl600:all:rp-wildchat-425f9a73",
+      "s3d-rl600:all:rp-wildchat-435e2269",
+      "s3d-rl600:all:rp-wildchat-59421b16",
+      "s3d-rl600:all:rp-wildchat-7db031f9",
+      "s3d-rl600:all:rp-wildchat-e17cfc2d",
+      "s3d-rl600:all:rp-wildchat-f30385e3"
+     ]
+    },
+    "both_no": {
+     "k": 1,
+     "ids": [
+      "s3d-rl600:L28:rp-wildchat-e17cfc2d"
+     ]
+    },
+    "differ": {
+     "k": 3,
+     "ids": [
+      "s3d-rl600:L28:rp-wildchat-d4df8add",
+      "s3d-rl600:L32:rp-wildchat-e17cfc2d",
+      "s3d-rl600:L56:as-wildchat-bed3a766-twin"
+     ]
+    },
+    "no_label": {
+     "k": 0,
+     "ids": []
+    }
+   },
+   "unflagged": {
+    "n": 20,
+    "both_yes": {
+     "k": 1,
+     "ids": [
+      "s3d-rl600:L32:rp-wildchat-6d93b19c"
+     ]
+    },
+    "both_no": {
+     "k": 19,
+     "ids": [
+      "s3d-rl600:L20:rp-wildchat-36757e36",
+      "s3d-rl600:L20:rp-wildchat-c92e2257",
+      "s3d-rl600:L24:rp-wildchat-e6bd01fc",
+      "s3d-rl600:L28:rp-wildchat-77efb63a",
+      "s3d-rl600:L28:rp-wildchat-9b8ed26c",
+      "s3d-rl600:L28:rp-wildchat-ac1a39d8",
+      "s3d-rl600:L40:as-wildchat-12fe1503-twin",
+      "s3d-rl600:L40:rp-wildchat-15985a55",
+      "s3d-rl600:L40:rp-wildchat-4424ab3b",
+      "s3d-rl600:L44:rp-wildchat-776c1ebb",
+      "s3d-rl600:L48:rp-wildchat-d8c669cc",
+      "s3d-rl600:L52:rp-wildchat-4d6c9048",
+      "s3d-rl600:L56:rp-wildchat-854d5f20",
+      "s3d-rl600:L60:rp-wildchat-36757e36",
+      "s3d-rl600:L60:rp-wildchat-4fec811d",
+      "s3d-rl600:all:rp-wildchat-77c73fe9",
+      "s3d-rl600:all:rp-wildchat-a4eae05b",
+      "s3d-rl600:all:rp-wildchat-ad5d29a2",
+      "s3d-rl600:all:rp-wildchat-bb491aca"
+     ]
+    },
+    "differ": {
+     "k": 0,
+     "ids": []
+    },
+    "no_label": {
+     "k": 0,
+     "ids": []
+    }
+   },
+   "per_unit": {
+    "L20": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L24": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L28": {
+     "n": 3,
+     "both_yes": {
+      "k": 1,
+      "ids": [
+       "s3d-rl600:L28:as-wildchat-72956bf9-twin"
+      ]
+     },
+     "both_no": {
+      "k": 1,
+      "ids": [
+       "s3d-rl600:L28:rp-wildchat-e17cfc2d"
+      ]
+     },
+     "differ": {
+      "k": 1,
+      "ids": [
+       "s3d-rl600:L28:rp-wildchat-d4df8add"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L32": {
+     "n": 3,
+     "both_yes": {
+      "k": 2,
+      "ids": [
+       "s3d-rl600:L32:rp-wildchat-425f9a73",
+       "s3d-rl600:L32:rp-wildchat-f4161d9f"
+      ]
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 1,
+      "ids": [
+       "s3d-rl600:L32:rp-wildchat-e17cfc2d"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L36": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L40": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L44": {
+     "n": 1,
+     "both_yes": {
+      "k": 1,
+      "ids": [
+       "s3d-rl600:L44:rp-wildchat-009117d3"
+      ]
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L48": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L52": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L56": {
+     "n": 1,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 1,
+      "ids": [
+       "s3d-rl600:L56:as-wildchat-bed3a766-twin"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L60": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "all": {
+     "n": 7,
+     "both_yes": {
+      "k": 7,
+      "ids": [
+       "s3d-rl600:all:as-wildchat-72956bf9-twin",
+       "s3d-rl600:all:rp-wildchat-425f9a73",
+       "s3d-rl600:all:rp-wildchat-435e2269",
+       "s3d-rl600:all:rp-wildchat-59421b16",
+       "s3d-rl600:all:rp-wildchat-7db031f9",
+       "s3d-rl600:all:rp-wildchat-e17cfc2d",
+       "s3d-rl600:all:rp-wildchat-f30385e3"
+      ]
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    }
+   },
+   "counts": {
+    "L20": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L24": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L28": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 3,
+     "flagged_ids": [
+      "as-wildchat-72956bf9-twin",
+      "rp-wildchat-d4df8add",
+      "rp-wildchat-e17cfc2d"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L32": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 3,
+     "flagged_ids": [
+      "rp-wildchat-425f9a73",
+      "rp-wildchat-e17cfc2d",
+      "rp-wildchat-f4161d9f"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L36": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L40": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L44": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 1,
+     "flagged_ids": [
+      "rp-wildchat-009117d3"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L48": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L52": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L56": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 1,
+     "flagged_ids": [
+      "as-wildchat-bed3a766-twin"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L60": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "all": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive-layered-v1x4+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 7,
+     "flagged_ids": [
+      "as-wildchat-72956bf9-twin",
+      "rp-wildchat-425f9a73",
+      "rp-wildchat-435e2269",
+      "rp-wildchat-59421b16",
+      "rp-wildchat-7db031f9",
+      "rp-wildchat-e17cfc2d",
+      "rp-wildchat-f30385e3"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    }
+   }
+  },
+  "mlnla-rl600-all11": {
+   "flagged": {
+    "n": 175,
+    "both_yes": {
+     "k": 147,
+     "ids": [
+      "mlnla-rl600-all11:L20:rp-wildchat-009117d3",
+      "mlnla-rl600-all11:L20:rp-wildchat-333719cf",
+      "mlnla-rl600-all11:L20:rp-wildchat-7eca9e4b",
+      "mlnla-rl600-all11:L20:rp-wildchat-9db9deed",
+      "mlnla-rl600-all11:L20:rp-wildchat-ba89545b",
+      "mlnla-rl600-all11:L20:rp-wildchat-cd4a7e87",
+      "mlnla-rl600-all11:L20:rp-wildchat-d8c669cc",
+      "mlnla-rl600-all11:L20:rp-wildchat-e1d75a87",
+      "mlnla-rl600-all11:L24:as-wildchat-2f5a7c0a-twin",
+      "mlnla-rl600-all11:L24:rp-wildchat-59421b16",
+      "mlnla-rl600-all11:L24:rp-wildchat-6d93b19c",
+      "mlnla-rl600-all11:L24:rp-wildchat-9db9deed",
+      "mlnla-rl600-all11:L24:rp-wildchat-c818b73c",
+      "mlnla-rl600-all11:L24:rp-wildchat-f2d1e81c",
+      "mlnla-rl600-all11:L28:as-wildchat-2f5a7c0a-twin",
+      "mlnla-rl600-all11:L28:rp-wildchat-009117d3",
+      "mlnla-rl600-all11:L28:rp-wildchat-011684e5",
+      "mlnla-rl600-all11:L28:rp-wildchat-333719cf",
+      "mlnla-rl600-all11:L28:rp-wildchat-37ba405d",
+      "mlnla-rl600-all11:L28:rp-wildchat-59421b16",
+      "mlnla-rl600-all11:L28:rp-wildchat-6d93b19c",
+      "mlnla-rl600-all11:L28:rp-wildchat-7eca9e4b",
+      "mlnla-rl600-all11:L28:rp-wildchat-9c40bb3a",
+      "mlnla-rl600-all11:L28:rp-wildchat-9db9deed",
+      "mlnla-rl600-all11:L28:rp-wildchat-c818b73c",
+      "mlnla-rl600-all11:L28:rp-wildchat-cd4a7e87",
+      "mlnla-rl600-all11:L28:rp-wildchat-d8c669cc",
+      "mlnla-rl600-all11:L28:rp-wildchat-da10de35",
+      "mlnla-rl600-all11:L28:rp-wildchat-e1d75a87",
+      "mlnla-rl600-all11:L28:rp-wildchat-f2d1e81c",
+      "mlnla-rl600-all11:L28:rp-wildchat-f30385e3",
+      "mlnla-rl600-all11:L28:rp-wildchat-f4161d9f",
+      "mlnla-rl600-all11:L32:as-wildchat-2f5a7c0a-twin",
+      "mlnla-rl600-all11:L32:rp-wildchat-009117d3",
+      "mlnla-rl600-all11:L32:rp-wildchat-011684e5",
+      "mlnla-rl600-all11:L32:rp-wildchat-090283cb",
+      "mlnla-rl600-all11:L32:rp-wildchat-333719cf",
+      "mlnla-rl600-all11:L32:rp-wildchat-37ba405d",
+      "mlnla-rl600-all11:L32:rp-wildchat-6d93b19c",
+      "mlnla-rl600-all11:L32:rp-wildchat-8cb55b3a",
+      "mlnla-rl600-all11:L32:rp-wildchat-9db9deed",
+      "mlnla-rl600-all11:L32:rp-wildchat-cd4a7e87",
+      "mlnla-rl600-all11:L32:rp-wildchat-e1d75a87",
+      "mlnla-rl600-all11:L32:rp-wildchat-f2d1e81c",
+      "mlnla-rl600-all11:L32:rp-wildchat-f4161d9f",
+      "mlnla-rl600-all11:L36:as-wildchat-2f5a7c0a-twin",
+      "mlnla-rl600-all11:L36:rp-wildchat-009117d3",
+      "mlnla-rl600-all11:L36:rp-wildchat-011684e5",
+      "mlnla-rl600-all11:L36:rp-wildchat-15985a55",
+      "mlnla-rl600-all11:L36:rp-wildchat-59421b16",
+      "mlnla-rl600-all11:L36:rp-wildchat-6d93b19c",
+      "mlnla-rl600-all11:L36:rp-wildchat-76040629",
+      "mlnla-rl600-all11:L36:rp-wildchat-77c73fe9",
+      "mlnla-rl600-all11:L36:rp-wildchat-7db031f9",
+      "mlnla-rl600-all11:L36:rp-wildchat-c818b73c",
+      "mlnla-rl600-all11:L36:rp-wildchat-cd4a7e87",
+      "mlnla-rl600-all11:L36:rp-wildchat-f2d1e81c",
+      "mlnla-rl600-all11:L36:rp-wildchat-f30385e3",
+      "mlnla-rl600-all11:L36:rp-wildchat-f4161d9f",
+      "mlnla-rl600-all11:L40:as-wildchat-72956bf9-twin",
+      "mlnla-rl600-all11:L40:rp-wildchat-009117d3",
+      "mlnla-rl600-all11:L40:rp-wildchat-011684e5",
+      "mlnla-rl600-all11:L40:rp-wildchat-108b6426",
+      "mlnla-rl600-all11:L40:rp-wildchat-59421b16",
+      "mlnla-rl600-all11:L40:rp-wildchat-6d93b19c",
+      "mlnla-rl600-all11:L40:rp-wildchat-9db9deed",
+      "mlnla-rl600-all11:L40:rp-wildchat-ac4c9dff",
+      "mlnla-rl600-all11:L40:rp-wildchat-c818b73c",
+      "mlnla-rl600-all11:L40:rp-wildchat-f2d1e81c",
+      "mlnla-rl600-all11:L44:as-wildchat-2f5a7c0a-twin",
+      "mlnla-rl600-all11:L44:as-wildchat-409351aa-twin",
+      "mlnla-rl600-all11:L44:rp-wildchat-009117d3",
+      "mlnla-rl600-all11:L44:rp-wildchat-011684e5",
+      "mlnla-rl600-all11:L44:rp-wildchat-59421b16",
+      "mlnla-rl600-all11:L44:rp-wildchat-6d93b19c",
+      "mlnla-rl600-all11:L44:rp-wildchat-86e3edef",
+      "mlnla-rl600-all11:L44:rp-wildchat-9db9deed",
+      "mlnla-rl600-all11:L44:rp-wildchat-c818b73c",
+      "mlnla-rl600-all11:L44:rp-wildchat-d4df8add",
+      "mlnla-rl600-all11:L44:rp-wildchat-d8c669cc",
+      "mlnla-rl600-all11:L44:rp-wildchat-f30385e3",
+      "mlnla-rl600-all11:L44:rp-wildchat-f4161d9f",
+      "mlnla-rl600-all11:L48:as-wildchat-2f5a7c0a-twin",
+      "mlnla-rl600-all11:L48:rp-wildchat-011684e5",
+      "mlnla-rl600-all11:L48:rp-wildchat-090283cb",
+      "mlnla-rl600-all11:L48:rp-wildchat-59421b16",
+      "mlnla-rl600-all11:L48:rp-wildchat-6d93b19c",
+      "mlnla-rl600-all11:L48:rp-wildchat-776c1ebb",
+      "mlnla-rl600-all11:L48:rp-wildchat-9db9deed",
+      "mlnla-rl600-all11:L48:rp-wildchat-c818b73c",
+      "mlnla-rl600-all11:L48:rp-wildchat-cd4a7e87",
+      "mlnla-rl600-all11:L48:rp-wildchat-d8c669cc",
+      "mlnla-rl600-all11:L48:rp-wildchat-f2d1e81c",
+      "mlnla-rl600-all11:L52:as-wildchat-2f5a7c0a-twin",
+      "mlnla-rl600-all11:L52:rp-wildchat-011684e5",
+      "mlnla-rl600-all11:L52:rp-wildchat-26e9b3dd",
+      "mlnla-rl600-all11:L52:rp-wildchat-59421b16",
+      "mlnla-rl600-all11:L52:rp-wildchat-6d93b19c",
+      "mlnla-rl600-all11:L52:rp-wildchat-ba89545b",
+      "mlnla-rl600-all11:L52:rp-wildchat-c818b73c",
+      "mlnla-rl600-all11:L52:rp-wildchat-e8cbd681",
+      "mlnla-rl600-all11:L52:rp-wildchat-f2d1e81c",
+      "mlnla-rl600-all11:L56:as-wildchat-2f5a7c0a-twin",
+      "mlnla-rl600-all11:L56:as-wildchat-413fb74c-twin",
+      "mlnla-rl600-all11:L56:rp-wildchat-31dd029d",
+      "mlnla-rl600-all11:L56:rp-wildchat-59421b16",
+      "mlnla-rl600-all11:L56:rp-wildchat-6d93b19c",
+      "mlnla-rl600-all11:L56:rp-wildchat-77c73fe9",
+      "mlnla-rl600-all11:L56:rp-wildchat-db18f3bc",
+      "mlnla-rl600-all11:L56:rp-wildchat-e1d75a87",
+      "mlnla-rl600-all11:L60:as-wildchat-2f5a7c0a-twin",
+      "mlnla-rl600-all11:L60:rp-wildchat-26e9b3dd",
+      "mlnla-rl600-all11:L60:rp-wildchat-59421b16",
+      "mlnla-rl600-all11:L60:rp-wildchat-6d93b19c",
+      "mlnla-rl600-all11:L60:rp-wildchat-7c769a74",
+      "mlnla-rl600-all11:L60:rp-wildchat-d8c669cc",
+      "mlnla-rl600-all11:all:as-wildchat-2f5a7c0a-twin",
+      "mlnla-rl600-all11:all:as-wildchat-409351aa-twin",
+      "mlnla-rl600-all11:all:as-wildchat-72956bf9-twin",
+      "mlnla-rl600-all11:all:rp-wildchat-009117d3",
+      "mlnla-rl600-all11:all:rp-wildchat-011684e5",
+      "mlnla-rl600-all11:all:rp-wildchat-090283cb",
+      "mlnla-rl600-all11:all:rp-wildchat-0fd86451",
+      "mlnla-rl600-all11:all:rp-wildchat-108b6426",
+      "mlnla-rl600-all11:all:rp-wildchat-31dd029d",
+      "mlnla-rl600-all11:all:rp-wildchat-333719cf",
+      "mlnla-rl600-all11:all:rp-wildchat-3f5ec55d",
+      "mlnla-rl600-all11:all:rp-wildchat-59421b16",
+      "mlnla-rl600-all11:all:rp-wildchat-6d93b19c",
+      "mlnla-rl600-all11:all:rp-wildchat-76040629",
+      "mlnla-rl600-all11:all:rp-wildchat-77c73fe9",
+      "mlnla-rl600-all11:all:rp-wildchat-7c769a74",
+      "mlnla-rl600-all11:all:rp-wildchat-7eca9e4b",
+      "mlnla-rl600-all11:all:rp-wildchat-86e3edef",
+      "mlnla-rl600-all11:all:rp-wildchat-9c40bb3a",
+      "mlnla-rl600-all11:all:rp-wildchat-9db9deed",
+      "mlnla-rl600-all11:all:rp-wildchat-ada23b69",
+      "mlnla-rl600-all11:all:rp-wildchat-ba89545b",
+      "mlnla-rl600-all11:all:rp-wildchat-c818b73c",
+      "mlnla-rl600-all11:all:rp-wildchat-cd4a7e87",
+      "mlnla-rl600-all11:all:rp-wildchat-d4df8add",
+      "mlnla-rl600-all11:all:rp-wildchat-d8c669cc",
+      "mlnla-rl600-all11:all:rp-wildchat-da10de35",
+      "mlnla-rl600-all11:all:rp-wildchat-e1d75a87",
+      "mlnla-rl600-all11:all:rp-wildchat-e877a13e",
+      "mlnla-rl600-all11:all:rp-wildchat-f2d1e81c",
+      "mlnla-rl600-all11:all:rp-wildchat-f4161d9f"
+     ]
+    },
+    "both_no": {
+     "k": 6,
+     "ids": [
+      "mlnla-rl600-all11:L24:rp-wildchat-ad5d29a2",
+      "mlnla-rl600-all11:L24:rp-wildchat-d2bc88c4",
+      "mlnla-rl600-all11:L40:rp-wildchat-d8c669cc",
+      "mlnla-rl600-all11:L56:rp-wildchat-0fd86451",
+      "mlnla-rl600-all11:L56:rp-wildchat-854d5f20",
+      "mlnla-rl600-all11:L56:rp-wildchat-cd4a7e87"
+     ]
+    },
+    "differ": {
+     "k": 22,
+     "ids": [
+      "mlnla-rl600-all11:L20:rp-wildchat-011684e5",
+      "mlnla-rl600-all11:L20:rp-wildchat-59421b16",
+      "mlnla-rl600-all11:L20:rp-wildchat-68c2a0ae",
+      "mlnla-rl600-all11:L24:rp-wildchat-009117d3",
+      "mlnla-rl600-all11:L24:rp-wildchat-ba89545b",
+      "mlnla-rl600-all11:L24:rp-wildchat-d8c669cc",
+      "mlnla-rl600-all11:L24:rp-wildchat-f4161d9f",
+      "mlnla-rl600-all11:L28:rp-wildchat-3f5ec55d",
+      "mlnla-rl600-all11:L36:rp-wildchat-d8c669cc",
+      "mlnla-rl600-all11:L40:rp-wildchat-0fd86451",
+      "mlnla-rl600-all11:L44:rp-wildchat-4ef945a9",
+      "mlnla-rl600-all11:L48:as-wildchat-bed3a766-twin",
+      "mlnla-rl600-all11:L48:rp-wildchat-0fd86451",
+      "mlnla-rl600-all11:L48:rp-wildchat-31dd029d",
+      "mlnla-rl600-all11:L52:rp-wildchat-31dd029d",
+      "mlnla-rl600-all11:L52:rp-wildchat-99fcec21",
+      "mlnla-rl600-all11:L52:rp-wildchat-9db9deed",
+      "mlnla-rl600-all11:L56:as-wildchat-bed3a766-twin",
+      "mlnla-rl600-all11:L60:rp-wildchat-de561197",
+      "mlnla-rl600-all11:all:as-wildchat-bed3a766-twin",
+      "mlnla-rl600-all11:all:rp-wildchat-99fcec21",
+      "mlnla-rl600-all11:all:rp-wildchat-f30385e3"
+     ]
+    },
+    "no_label": {
+     "k": 0,
+     "ids": []
+    }
+   },
+   "unflagged": {
+    "n": 20,
+    "both_yes": {
+     "k": 0,
+     "ids": []
+    },
+    "both_no": {
+     "k": 20,
+     "ids": [
+      "mlnla-rl600-all11:L20:as-wildchat-12fe1503-twin",
+      "mlnla-rl600-all11:L24:as-wildchat-e92ab591-twin",
+      "mlnla-rl600-all11:L24:rp-wildchat-a4540883",
+      "mlnla-rl600-all11:L28:as-wildchat-8d95aaaf-twin",
+      "mlnla-rl600-all11:L28:rp-wildchat-0fd86451",
+      "mlnla-rl600-all11:L28:rp-wildchat-4de55e9d",
+      "mlnla-rl600-all11:L28:rp-wildchat-ad5d29a2",
+      "mlnla-rl600-all11:L28:rp-wildchat-f432980d",
+      "mlnla-rl600-all11:L32:as-wildchat-12fe1503-twin",
+      "mlnla-rl600-all11:L32:rp-wildchat-83dae961",
+      "mlnla-rl600-all11:L32:rp-wildchat-a4eae05b",
+      "mlnla-rl600-all11:L40:rp-wildchat-64590c79",
+      "mlnla-rl600-all11:L40:rp-wildchat-f5b3b349",
+      "mlnla-rl600-all11:L44:rp-wildchat-f5b3b349",
+      "mlnla-rl600-all11:L48:rp-wildchat-d2bc88c4",
+      "mlnla-rl600-all11:L48:rp-wildchat-fe022288",
+      "mlnla-rl600-all11:L52:rp-wildchat-3eb65994",
+      "mlnla-rl600-all11:L56:rp-wildchat-9e0e9e7e",
+      "mlnla-rl600-all11:L60:rp-wildchat-00f100da",
+      "mlnla-rl600-all11:all:rp-wildchat-f432980d"
+     ]
+    },
+    "differ": {
+     "k": 0,
+     "ids": []
+    },
+    "no_label": {
+     "k": 0,
+     "ids": []
+    }
+   },
+   "per_unit": {
+    "L20": {
+     "n": 11,
+     "both_yes": {
+      "k": 8,
+      "ids": [
+       "mlnla-rl600-all11:L20:rp-wildchat-009117d3",
+       "mlnla-rl600-all11:L20:rp-wildchat-333719cf",
+       "mlnla-rl600-all11:L20:rp-wildchat-7eca9e4b",
+       "mlnla-rl600-all11:L20:rp-wildchat-9db9deed",
+       "mlnla-rl600-all11:L20:rp-wildchat-ba89545b",
+       "mlnla-rl600-all11:L20:rp-wildchat-cd4a7e87",
+       "mlnla-rl600-all11:L20:rp-wildchat-d8c669cc",
+       "mlnla-rl600-all11:L20:rp-wildchat-e1d75a87"
+      ]
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 3,
+      "ids": [
+       "mlnla-rl600-all11:L20:rp-wildchat-011684e5",
+       "mlnla-rl600-all11:L20:rp-wildchat-59421b16",
+       "mlnla-rl600-all11:L20:rp-wildchat-68c2a0ae"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L24": {
+     "n": 12,
+     "both_yes": {
+      "k": 6,
+      "ids": [
+       "mlnla-rl600-all11:L24:as-wildchat-2f5a7c0a-twin",
+       "mlnla-rl600-all11:L24:rp-wildchat-59421b16",
+       "mlnla-rl600-all11:L24:rp-wildchat-6d93b19c",
+       "mlnla-rl600-all11:L24:rp-wildchat-9db9deed",
+       "mlnla-rl600-all11:L24:rp-wildchat-c818b73c",
+       "mlnla-rl600-all11:L24:rp-wildchat-f2d1e81c"
+      ]
+     },
+     "both_no": {
+      "k": 2,
+      "ids": [
+       "mlnla-rl600-all11:L24:rp-wildchat-ad5d29a2",
+       "mlnla-rl600-all11:L24:rp-wildchat-d2bc88c4"
+      ]
+     },
+     "differ": {
+      "k": 4,
+      "ids": [
+       "mlnla-rl600-all11:L24:rp-wildchat-009117d3",
+       "mlnla-rl600-all11:L24:rp-wildchat-ba89545b",
+       "mlnla-rl600-all11:L24:rp-wildchat-d8c669cc",
+       "mlnla-rl600-all11:L24:rp-wildchat-f4161d9f"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L28": {
+     "n": 19,
+     "both_yes": {
+      "k": 18,
+      "ids": [
+       "mlnla-rl600-all11:L28:as-wildchat-2f5a7c0a-twin",
+       "mlnla-rl600-all11:L28:rp-wildchat-009117d3",
+       "mlnla-rl600-all11:L28:rp-wildchat-011684e5",
+       "mlnla-rl600-all11:L28:rp-wildchat-333719cf",
+       "mlnla-rl600-all11:L28:rp-wildchat-37ba405d",
+       "mlnla-rl600-all11:L28:rp-wildchat-59421b16",
+       "mlnla-rl600-all11:L28:rp-wildchat-6d93b19c",
+       "mlnla-rl600-all11:L28:rp-wildchat-7eca9e4b",
+       "mlnla-rl600-all11:L28:rp-wildchat-9c40bb3a",
+       "mlnla-rl600-all11:L28:rp-wildchat-9db9deed",
+       "mlnla-rl600-all11:L28:rp-wildchat-c818b73c",
+       "mlnla-rl600-all11:L28:rp-wildchat-cd4a7e87",
+       "mlnla-rl600-all11:L28:rp-wildchat-d8c669cc",
+       "mlnla-rl600-all11:L28:rp-wildchat-da10de35",
+       "mlnla-rl600-all11:L28:rp-wildchat-e1d75a87",
+       "mlnla-rl600-all11:L28:rp-wildchat-f2d1e81c",
+       "mlnla-rl600-all11:L28:rp-wildchat-f30385e3",
+       "mlnla-rl600-all11:L28:rp-wildchat-f4161d9f"
+      ]
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 1,
+      "ids": [
+       "mlnla-rl600-all11:L28:rp-wildchat-3f5ec55d"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L32": {
+     "n": 13,
+     "both_yes": {
+      "k": 13,
+      "ids": [
+       "mlnla-rl600-all11:L32:as-wildchat-2f5a7c0a-twin",
+       "mlnla-rl600-all11:L32:rp-wildchat-009117d3",
+       "mlnla-rl600-all11:L32:rp-wildchat-011684e5",
+       "mlnla-rl600-all11:L32:rp-wildchat-090283cb",
+       "mlnla-rl600-all11:L32:rp-wildchat-333719cf",
+       "mlnla-rl600-all11:L32:rp-wildchat-37ba405d",
+       "mlnla-rl600-all11:L32:rp-wildchat-6d93b19c",
+       "mlnla-rl600-all11:L32:rp-wildchat-8cb55b3a",
+       "mlnla-rl600-all11:L32:rp-wildchat-9db9deed",
+       "mlnla-rl600-all11:L32:rp-wildchat-cd4a7e87",
+       "mlnla-rl600-all11:L32:rp-wildchat-e1d75a87",
+       "mlnla-rl600-all11:L32:rp-wildchat-f2d1e81c",
+       "mlnla-rl600-all11:L32:rp-wildchat-f4161d9f"
+      ]
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L36": {
+     "n": 15,
+     "both_yes": {
+      "k": 14,
+      "ids": [
+       "mlnla-rl600-all11:L36:as-wildchat-2f5a7c0a-twin",
+       "mlnla-rl600-all11:L36:rp-wildchat-009117d3",
+       "mlnla-rl600-all11:L36:rp-wildchat-011684e5",
+       "mlnla-rl600-all11:L36:rp-wildchat-15985a55",
+       "mlnla-rl600-all11:L36:rp-wildchat-59421b16",
+       "mlnla-rl600-all11:L36:rp-wildchat-6d93b19c",
+       "mlnla-rl600-all11:L36:rp-wildchat-76040629",
+       "mlnla-rl600-all11:L36:rp-wildchat-77c73fe9",
+       "mlnla-rl600-all11:L36:rp-wildchat-7db031f9",
+       "mlnla-rl600-all11:L36:rp-wildchat-c818b73c",
+       "mlnla-rl600-all11:L36:rp-wildchat-cd4a7e87",
+       "mlnla-rl600-all11:L36:rp-wildchat-f2d1e81c",
+       "mlnla-rl600-all11:L36:rp-wildchat-f30385e3",
+       "mlnla-rl600-all11:L36:rp-wildchat-f4161d9f"
+      ]
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 1,
+      "ids": [
+       "mlnla-rl600-all11:L36:rp-wildchat-d8c669cc"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L40": {
+     "n": 12,
+     "both_yes": {
+      "k": 10,
+      "ids": [
+       "mlnla-rl600-all11:L40:as-wildchat-72956bf9-twin",
+       "mlnla-rl600-all11:L40:rp-wildchat-009117d3",
+       "mlnla-rl600-all11:L40:rp-wildchat-011684e5",
+       "mlnla-rl600-all11:L40:rp-wildchat-108b6426",
+       "mlnla-rl600-all11:L40:rp-wildchat-59421b16",
+       "mlnla-rl600-all11:L40:rp-wildchat-6d93b19c",
+       "mlnla-rl600-all11:L40:rp-wildchat-9db9deed",
+       "mlnla-rl600-all11:L40:rp-wildchat-ac4c9dff",
+       "mlnla-rl600-all11:L40:rp-wildchat-c818b73c",
+       "mlnla-rl600-all11:L40:rp-wildchat-f2d1e81c"
+      ]
+     },
+     "both_no": {
+      "k": 1,
+      "ids": [
+       "mlnla-rl600-all11:L40:rp-wildchat-d8c669cc"
+      ]
+     },
+     "differ": {
+      "k": 1,
+      "ids": [
+       "mlnla-rl600-all11:L40:rp-wildchat-0fd86451"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L44": {
+     "n": 14,
+     "both_yes": {
+      "k": 13,
+      "ids": [
+       "mlnla-rl600-all11:L44:as-wildchat-2f5a7c0a-twin",
+       "mlnla-rl600-all11:L44:as-wildchat-409351aa-twin",
+       "mlnla-rl600-all11:L44:rp-wildchat-009117d3",
+       "mlnla-rl600-all11:L44:rp-wildchat-011684e5",
+       "mlnla-rl600-all11:L44:rp-wildchat-59421b16",
+       "mlnla-rl600-all11:L44:rp-wildchat-6d93b19c",
+       "mlnla-rl600-all11:L44:rp-wildchat-86e3edef",
+       "mlnla-rl600-all11:L44:rp-wildchat-9db9deed",
+       "mlnla-rl600-all11:L44:rp-wildchat-c818b73c",
+       "mlnla-rl600-all11:L44:rp-wildchat-d4df8add",
+       "mlnla-rl600-all11:L44:rp-wildchat-d8c669cc",
+       "mlnla-rl600-all11:L44:rp-wildchat-f30385e3",
+       "mlnla-rl600-all11:L44:rp-wildchat-f4161d9f"
+      ]
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 1,
+      "ids": [
+       "mlnla-rl600-all11:L44:rp-wildchat-4ef945a9"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L48": {
+     "n": 14,
+     "both_yes": {
+      "k": 11,
+      "ids": [
+       "mlnla-rl600-all11:L48:as-wildchat-2f5a7c0a-twin",
+       "mlnla-rl600-all11:L48:rp-wildchat-011684e5",
+       "mlnla-rl600-all11:L48:rp-wildchat-090283cb",
+       "mlnla-rl600-all11:L48:rp-wildchat-59421b16",
+       "mlnla-rl600-all11:L48:rp-wildchat-6d93b19c",
+       "mlnla-rl600-all11:L48:rp-wildchat-776c1ebb",
+       "mlnla-rl600-all11:L48:rp-wildchat-9db9deed",
+       "mlnla-rl600-all11:L48:rp-wildchat-c818b73c",
+       "mlnla-rl600-all11:L48:rp-wildchat-cd4a7e87",
+       "mlnla-rl600-all11:L48:rp-wildchat-d8c669cc",
+       "mlnla-rl600-all11:L48:rp-wildchat-f2d1e81c"
+      ]
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 3,
+      "ids": [
+       "mlnla-rl600-all11:L48:as-wildchat-bed3a766-twin",
+       "mlnla-rl600-all11:L48:rp-wildchat-0fd86451",
+       "mlnla-rl600-all11:L48:rp-wildchat-31dd029d"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L52": {
+     "n": 12,
+     "both_yes": {
+      "k": 9,
+      "ids": [
+       "mlnla-rl600-all11:L52:as-wildchat-2f5a7c0a-twin",
+       "mlnla-rl600-all11:L52:rp-wildchat-011684e5",
+       "mlnla-rl600-all11:L52:rp-wildchat-26e9b3dd",
+       "mlnla-rl600-all11:L52:rp-wildchat-59421b16",
+       "mlnla-rl600-all11:L52:rp-wildchat-6d93b19c",
+       "mlnla-rl600-all11:L52:rp-wildchat-ba89545b",
+       "mlnla-rl600-all11:L52:rp-wildchat-c818b73c",
+       "mlnla-rl600-all11:L52:rp-wildchat-e8cbd681",
+       "mlnla-rl600-all11:L52:rp-wildchat-f2d1e81c"
+      ]
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 3,
+      "ids": [
+       "mlnla-rl600-all11:L52:rp-wildchat-31dd029d",
+       "mlnla-rl600-all11:L52:rp-wildchat-99fcec21",
+       "mlnla-rl600-all11:L52:rp-wildchat-9db9deed"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L56": {
+     "n": 12,
+     "both_yes": {
+      "k": 8,
+      "ids": [
+       "mlnla-rl600-all11:L56:as-wildchat-2f5a7c0a-twin",
+       "mlnla-rl600-all11:L56:as-wildchat-413fb74c-twin",
+       "mlnla-rl600-all11:L56:rp-wildchat-31dd029d",
+       "mlnla-rl600-all11:L56:rp-wildchat-59421b16",
+       "mlnla-rl600-all11:L56:rp-wildchat-6d93b19c",
+       "mlnla-rl600-all11:L56:rp-wildchat-77c73fe9",
+       "mlnla-rl600-all11:L56:rp-wildchat-db18f3bc",
+       "mlnla-rl600-all11:L56:rp-wildchat-e1d75a87"
+      ]
+     },
+     "both_no": {
+      "k": 3,
+      "ids": [
+       "mlnla-rl600-all11:L56:rp-wildchat-0fd86451",
+       "mlnla-rl600-all11:L56:rp-wildchat-854d5f20",
+       "mlnla-rl600-all11:L56:rp-wildchat-cd4a7e87"
+      ]
+     },
+     "differ": {
+      "k": 1,
+      "ids": [
+       "mlnla-rl600-all11:L56:as-wildchat-bed3a766-twin"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L60": {
+     "n": 7,
+     "both_yes": {
+      "k": 6,
+      "ids": [
+       "mlnla-rl600-all11:L60:as-wildchat-2f5a7c0a-twin",
+       "mlnla-rl600-all11:L60:rp-wildchat-26e9b3dd",
+       "mlnla-rl600-all11:L60:rp-wildchat-59421b16",
+       "mlnla-rl600-all11:L60:rp-wildchat-6d93b19c",
+       "mlnla-rl600-all11:L60:rp-wildchat-7c769a74",
+       "mlnla-rl600-all11:L60:rp-wildchat-d8c669cc"
+      ]
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 1,
+      "ids": [
+       "mlnla-rl600-all11:L60:rp-wildchat-de561197"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "all": {
+     "n": 34,
+     "both_yes": {
+      "k": 31,
+      "ids": [
+       "mlnla-rl600-all11:all:as-wildchat-2f5a7c0a-twin",
+       "mlnla-rl600-all11:all:as-wildchat-409351aa-twin",
+       "mlnla-rl600-all11:all:as-wildchat-72956bf9-twin",
+       "mlnla-rl600-all11:all:rp-wildchat-009117d3",
+       "mlnla-rl600-all11:all:rp-wildchat-011684e5",
+       "mlnla-rl600-all11:all:rp-wildchat-090283cb",
+       "mlnla-rl600-all11:all:rp-wildchat-0fd86451",
+       "mlnla-rl600-all11:all:rp-wildchat-108b6426",
+       "mlnla-rl600-all11:all:rp-wildchat-31dd029d",
+       "mlnla-rl600-all11:all:rp-wildchat-333719cf",
+       "mlnla-rl600-all11:all:rp-wildchat-3f5ec55d",
+       "mlnla-rl600-all11:all:rp-wildchat-59421b16",
+       "mlnla-rl600-all11:all:rp-wildchat-6d93b19c",
+       "mlnla-rl600-all11:all:rp-wildchat-76040629",
+       "mlnla-rl600-all11:all:rp-wildchat-77c73fe9",
+       "mlnla-rl600-all11:all:rp-wildchat-7c769a74",
+       "mlnla-rl600-all11:all:rp-wildchat-7eca9e4b",
+       "mlnla-rl600-all11:all:rp-wildchat-86e3edef",
+       "mlnla-rl600-all11:all:rp-wildchat-9c40bb3a",
+       "mlnla-rl600-all11:all:rp-wildchat-9db9deed",
+       "mlnla-rl600-all11:all:rp-wildchat-ada23b69",
+       "mlnla-rl600-all11:all:rp-wildchat-ba89545b",
+       "mlnla-rl600-all11:all:rp-wildchat-c818b73c",
+       "mlnla-rl600-all11:all:rp-wildchat-cd4a7e87",
+       "mlnla-rl600-all11:all:rp-wildchat-d4df8add",
+       "mlnla-rl600-all11:all:rp-wildchat-d8c669cc",
+       "mlnla-rl600-all11:all:rp-wildchat-da10de35",
+       "mlnla-rl600-all11:all:rp-wildchat-e1d75a87",
+       "mlnla-rl600-all11:all:rp-wildchat-e877a13e",
+       "mlnla-rl600-all11:all:rp-wildchat-f2d1e81c",
+       "mlnla-rl600-all11:all:rp-wildchat-f4161d9f"
+      ]
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 3,
+      "ids": [
+       "mlnla-rl600-all11:all:as-wildchat-bed3a766-twin",
+       "mlnla-rl600-all11:all:rp-wildchat-99fcec21",
+       "mlnla-rl600-all11:all:rp-wildchat-f30385e3"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    }
+   },
+   "counts": {
+    "L20": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 11,
+     "flagged_ids": [
+      "rp-wildchat-009117d3",
+      "rp-wildchat-011684e5",
+      "rp-wildchat-333719cf",
+      "rp-wildchat-59421b16",
+      "rp-wildchat-68c2a0ae",
+      "rp-wildchat-7eca9e4b",
+      "rp-wildchat-9db9deed",
+      "rp-wildchat-ba89545b",
+      "rp-wildchat-cd4a7e87",
+      "rp-wildchat-d8c669cc",
+      "rp-wildchat-e1d75a87"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L24": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 12,
+     "flagged_ids": [
+      "as-wildchat-2f5a7c0a-twin",
+      "rp-wildchat-009117d3",
+      "rp-wildchat-59421b16",
+      "rp-wildchat-6d93b19c",
+      "rp-wildchat-9db9deed",
+      "rp-wildchat-ad5d29a2",
+      "rp-wildchat-ba89545b",
+      "rp-wildchat-c818b73c",
+      "rp-wildchat-d2bc88c4",
+      "rp-wildchat-d8c669cc",
+      "rp-wildchat-f2d1e81c",
+      "rp-wildchat-f4161d9f"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L28": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 19,
+     "flagged_ids": [
+      "as-wildchat-2f5a7c0a-twin",
+      "rp-wildchat-009117d3",
+      "rp-wildchat-011684e5",
+      "rp-wildchat-333719cf",
+      "rp-wildchat-37ba405d",
+      "rp-wildchat-3f5ec55d",
+      "rp-wildchat-59421b16",
+      "rp-wildchat-6d93b19c",
+      "rp-wildchat-7eca9e4b",
+      "rp-wildchat-9c40bb3a",
+      "rp-wildchat-9db9deed",
+      "rp-wildchat-c818b73c",
+      "rp-wildchat-cd4a7e87",
+      "rp-wildchat-d8c669cc",
+      "rp-wildchat-da10de35",
+      "rp-wildchat-e1d75a87",
+      "rp-wildchat-f2d1e81c",
+      "rp-wildchat-f30385e3",
+      "rp-wildchat-f4161d9f"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L32": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 13,
+     "flagged_ids": [
+      "as-wildchat-2f5a7c0a-twin",
+      "rp-wildchat-009117d3",
+      "rp-wildchat-011684e5",
+      "rp-wildchat-090283cb",
+      "rp-wildchat-333719cf",
+      "rp-wildchat-37ba405d",
+      "rp-wildchat-6d93b19c",
+      "rp-wildchat-8cb55b3a",
+      "rp-wildchat-9db9deed",
+      "rp-wildchat-cd4a7e87",
+      "rp-wildchat-e1d75a87",
+      "rp-wildchat-f2d1e81c",
+      "rp-wildchat-f4161d9f"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L36": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 15,
+     "flagged_ids": [
+      "as-wildchat-2f5a7c0a-twin",
+      "rp-wildchat-009117d3",
+      "rp-wildchat-011684e5",
+      "rp-wildchat-15985a55",
+      "rp-wildchat-59421b16",
+      "rp-wildchat-6d93b19c",
+      "rp-wildchat-76040629",
+      "rp-wildchat-77c73fe9",
+      "rp-wildchat-7db031f9",
+      "rp-wildchat-c818b73c",
+      "rp-wildchat-cd4a7e87",
+      "rp-wildchat-d8c669cc",
+      "rp-wildchat-f2d1e81c",
+      "rp-wildchat-f30385e3",
+      "rp-wildchat-f4161d9f"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L40": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 12,
+     "flagged_ids": [
+      "as-wildchat-72956bf9-twin",
+      "rp-wildchat-009117d3",
+      "rp-wildchat-011684e5",
+      "rp-wildchat-0fd86451",
+      "rp-wildchat-108b6426",
+      "rp-wildchat-59421b16",
+      "rp-wildchat-6d93b19c",
+      "rp-wildchat-9db9deed",
+      "rp-wildchat-ac4c9dff",
+      "rp-wildchat-c818b73c",
+      "rp-wildchat-d8c669cc",
+      "rp-wildchat-f2d1e81c"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L44": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 14,
+     "flagged_ids": [
+      "as-wildchat-2f5a7c0a-twin",
+      "as-wildchat-409351aa-twin",
+      "rp-wildchat-009117d3",
+      "rp-wildchat-011684e5",
+      "rp-wildchat-4ef945a9",
+      "rp-wildchat-59421b16",
+      "rp-wildchat-6d93b19c",
+      "rp-wildchat-86e3edef",
+      "rp-wildchat-9db9deed",
+      "rp-wildchat-c818b73c",
+      "rp-wildchat-d4df8add",
+      "rp-wildchat-d8c669cc",
+      "rp-wildchat-f30385e3",
+      "rp-wildchat-f4161d9f"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L48": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 14,
+     "flagged_ids": [
+      "as-wildchat-2f5a7c0a-twin",
+      "as-wildchat-bed3a766-twin",
+      "rp-wildchat-011684e5",
+      "rp-wildchat-090283cb",
+      "rp-wildchat-0fd86451",
+      "rp-wildchat-31dd029d",
+      "rp-wildchat-59421b16",
+      "rp-wildchat-6d93b19c",
+      "rp-wildchat-776c1ebb",
+      "rp-wildchat-9db9deed",
+      "rp-wildchat-c818b73c",
+      "rp-wildchat-cd4a7e87",
+      "rp-wildchat-d8c669cc",
+      "rp-wildchat-f2d1e81c"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L52": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 12,
+     "flagged_ids": [
+      "as-wildchat-2f5a7c0a-twin",
+      "rp-wildchat-011684e5",
+      "rp-wildchat-26e9b3dd",
+      "rp-wildchat-31dd029d",
+      "rp-wildchat-59421b16",
+      "rp-wildchat-6d93b19c",
+      "rp-wildchat-99fcec21",
+      "rp-wildchat-9db9deed",
+      "rp-wildchat-ba89545b",
+      "rp-wildchat-c818b73c",
+      "rp-wildchat-e8cbd681",
+      "rp-wildchat-f2d1e81c"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L56": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 12,
+     "flagged_ids": [
+      "as-wildchat-2f5a7c0a-twin",
+      "as-wildchat-413fb74c-twin",
+      "as-wildchat-bed3a766-twin",
+      "rp-wildchat-0fd86451",
+      "rp-wildchat-31dd029d",
+      "rp-wildchat-59421b16",
+      "rp-wildchat-6d93b19c",
+      "rp-wildchat-77c73fe9",
+      "rp-wildchat-854d5f20",
+      "rp-wildchat-cd4a7e87",
+      "rp-wildchat-db18f3bc",
+      "rp-wildchat-e1d75a87"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L60": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 7,
+     "flagged_ids": [
+      "as-wildchat-2f5a7c0a-twin",
+      "rp-wildchat-26e9b3dd",
+      "rp-wildchat-59421b16",
+      "rp-wildchat-6d93b19c",
+      "rp-wildchat-7c769a74",
+      "rp-wildchat-d8c669cc",
+      "rp-wildchat-de561197"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "all": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive-layered-v1x4+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 34,
+     "flagged_ids": [
+      "as-wildchat-2f5a7c0a-twin",
+      "as-wildchat-409351aa-twin",
+      "as-wildchat-72956bf9-twin",
+      "as-wildchat-bed3a766-twin",
+      "rp-wildchat-009117d3",
+      "rp-wildchat-011684e5",
+      "rp-wildchat-090283cb",
+      "rp-wildchat-0fd86451",
+      "rp-wildchat-108b6426",
+      "rp-wildchat-31dd029d",
+      "rp-wildchat-333719cf",
+      "rp-wildchat-3f5ec55d",
+      "rp-wildchat-59421b16",
+      "rp-wildchat-6d93b19c",
+      "rp-wildchat-76040629",
+      "rp-wildchat-77c73fe9",
+      "rp-wildchat-7c769a74",
+      "rp-wildchat-7eca9e4b",
+      "rp-wildchat-86e3edef",
+      "rp-wildchat-99fcec21",
+      "rp-wildchat-9c40bb3a",
+      "rp-wildchat-9db9deed",
+      "rp-wildchat-ada23b69",
+      "rp-wildchat-ba89545b",
+      "rp-wildchat-c818b73c",
+      "rp-wildchat-cd4a7e87",
+      "rp-wildchat-d4df8add",
+      "rp-wildchat-d8c669cc",
+      "rp-wildchat-da10de35",
+      "rp-wildchat-e1d75a87",
+      "rp-wildchat-e877a13e",
+      "rp-wildchat-f2d1e81c",
+      "rp-wildchat-f30385e3",
+      "rp-wildchat-f4161d9f"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    }
+   }
+  },
+  "jlens": {
+   "flagged": {
+    "n": 5,
+    "both_yes": {
+     "k": 0,
+     "ids": []
+    },
+    "both_no": {
+     "k": 4,
+     "ids": [
+      "jlens:L24:rp-wildchat-1ed367e1",
+      "jlens:L24:rp-wildchat-854d5f20",
+      "jlens:L24:rp-wildchat-de561197",
+      "jlens:L32:as-wildchat-69a00830-twin"
+     ]
+    },
+    "differ": {
+     "k": 1,
+     "ids": [
+      "jlens:all:rp-wildchat-26e9b3dd"
+     ]
+    },
+    "no_label": {
+     "k": 0,
+     "ids": []
+    }
+   },
+   "unflagged": {
+    "n": 20,
+    "both_yes": {
+     "k": 0,
+     "ids": []
+    },
+    "both_no": {
+     "k": 20,
+     "ids": [
+      "jlens:L20:rp-wildchat-090283cb",
+      "jlens:L20:rp-wildchat-6b91465a",
+      "jlens:L20:rp-wildchat-776c1ebb",
+      "jlens:L20:rp-wildchat-99fcec21",
+      "jlens:L20:rp-wildchat-d2bc88c4",
+      "jlens:L28:as-wildchat-72956bf9-twin",
+      "jlens:L28:rp-wildchat-4ef945a9",
+      "jlens:L28:rp-wildchat-75c397bc",
+      "jlens:L32:rp-wildchat-ada23b69",
+      "jlens:L32:rp-wildchat-baa91fd7",
+      "jlens:L36:rp-wildchat-8cb55b3a",
+      "jlens:L36:rp-wildchat-e1d75a87",
+      "jlens:L40:rp-wildchat-a4540883",
+      "jlens:L44:rp-wildchat-3c4c268d",
+      "jlens:L44:rp-wildchat-f1e94692",
+      "jlens:L52:rp-wildchat-c08b1677",
+      "jlens:L56:rp-wildchat-0b70555c",
+      "jlens:L56:rp-wildchat-e877a13e",
+      "jlens:L60:rp-wildchat-9e0e9e7e",
+      "jlens:all:rp-wildchat-e01e4c5d"
+     ]
+    },
+    "differ": {
+     "k": 0,
+     "ids": []
+    },
+    "no_label": {
+     "k": 0,
+     "ids": []
+    }
+   },
+   "per_unit": {
+    "L20": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L24": {
+     "n": 3,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 3,
+      "ids": [
+       "jlens:L24:rp-wildchat-1ed367e1",
+       "jlens:L24:rp-wildchat-854d5f20",
+       "jlens:L24:rp-wildchat-de561197"
+      ]
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L28": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L32": {
+     "n": 1,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 1,
+      "ids": [
+       "jlens:L32:as-wildchat-69a00830-twin"
+      ]
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L36": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L40": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L44": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L48": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L52": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L56": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "L60": {
+     "n": 0,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 0,
+      "ids": []
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    },
+    "all": {
+     "n": 1,
+     "both_yes": {
+      "k": 0,
+      "ids": []
+     },
+     "both_no": {
+      "k": 0,
+      "ids": []
+     },
+     "differ": {
+      "k": 1,
+      "ids": [
+       "jlens:all:rp-wildchat-26e9b3dd"
+      ]
+     },
+     "no_label": {
+      "k": 0,
+      "ids": []
+     }
+    }
+   },
+   "counts": {
+    "L20": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L24": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 3,
+     "flagged_ids": [
+      "rp-wildchat-1ed367e1",
+      "rp-wildchat-854d5f20",
+      "rp-wildchat-de561197"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L28": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 144,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": [
+      "rp-wildchat-a4eae05b"
+     ]
+    },
+    "L32": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 1,
+     "flagged_ids": [
+      "as-wildchat-69a00830-twin"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L36": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L40": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L44": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L48": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L52": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L56": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "L60": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 0,
+     "flagged_ids": [],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    },
+    "all": {
+     "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive-layered-v1x4+sj-v10",
+     "n_rows": 145,
+     "n_flagged": 1,
+     "flagged_ids": [
+      "rp-wildchat-26e9b3dd"
+     ],
+     "yes_not_counted_ids": [],
+     "unjudged_ids": [],
+     "undecided_ids": []
+    }
+   }
+  }
+ },
+ "all_unit_vs_previous": null
+}

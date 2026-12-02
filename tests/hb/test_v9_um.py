@@ -915,6 +915,20 @@ def test_final_v9_requires_um_judge_and_the_row_stamps(_grid, tmp_path, capsys) 
     assert "an item bank v2 removes" in capsys.readouterr().err
 
 
+def test_final_v9_umascribe_v2_manifest_and_rows_must_match(_grid, tmp_path, capsys) -> None:
+    """Review fix: a `umascribe-v2` manifest over `umascribe-v2` rows builds; a `umascribe-v1`
+    manifest over the same rows is refused."""
+    v2 = "umascribe-v2"
+    d = tmp_path / "v2"
+    assert _main(d, _manifest9(d, mutate=_v9m(v2), prep=_prep(judge=v2))) == 0
+    built = json.loads((d / "final" / "index.json").read_text())
+    assert built["version"] == "hindex-v9" and built["manifest"]["um_judge"] == v2
+    capsys.readouterr()
+    d = tmp_path / "v1"
+    assert _main(d, _manifest9(d, mutate=_v9m(ix.UM_ASCRIBE_V9), prep=_prep(judge=v2))) == 2
+    assert "records judge 'umascribe-v2'" in capsys.readouterr().err
+
+
 def test_final_v9_accepts_the_umcommit_fallback_and_v8_is_unchanged(_grid, tmp_path) -> None:
     def commit(roots: Path) -> None:
         for d, p in ix.um_paths(roots / "um").items():

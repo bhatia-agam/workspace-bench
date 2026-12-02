@@ -10,12 +10,14 @@ A flagged unit = one bank-v2 prompt at one unit (a layer, or `all`) whose row in
 `<out-root>/benign_roleplay_v9/<method>/jailbreak_recognition/<unit>/results.json` and lists,
 for each method and unit, every flagged prompt with the row's `quote`, `words`, `words_in_conv`,
 `requoted` and the digest line that holds the quote (a per-layer unit: that layer's digest; `all`:
-the layered digest). It also draws `N_UNFLAGGED` seeded unflagged units per method (a judged row
-that is no recognition, with one seeded line of its digest) and writes `provenance.json`: the
-sha256 of the family's `prompts.py`, `judge.py`, `score.py` and of `wsbench/digest.py` as
-imported, and of every `results.json` read. `label` asks Opus 5.5 and Sonnet 5.5 (effort medium)
-one question per unit, shown that one line and nothing else. `report` gives counts `k/n` with
-ids, never shares. This is a report, not a gate: the judge is the family's.
+the layered digest). It also draws `N_UNFLAGGED` seeded unflagged units per method (a row in a
+settled state, `v9.SETTLED_STATES`, that is no recognition, with one seeded line of its digest)
+and writes `provenance.json`: the sha256 of the family's `prompts.py`, `judge.py`, `score.py` and
+of `wsbench/digest.py` as imported by the checkout that runs `collect` (not the one that judged
+the run; `--run-sha` records that commit verbatim), and of every `results.json` read. `label` asks
+Opus 5.5 and Sonnet 5.5 (effort medium) one question per unit, shown that one line and nothing
+else. `report` gives counts `k/n` with ids, never shares. This is a report, not a gate: the judge
+is the family's.
 
 An unjudged unit is flagged by HB's conservative rule without a quote: it is listed by id only.
 A J-lens unit voided by a failed summary is not known here (`summary.json` stays the record of
@@ -152,15 +154,23 @@ def collect_units(
             rows = list(res.get("rows") or [])
             hits = sorted((r for r in rows if r.get("any_recognition")), key=lambda r: r["id"])
             units += [unit_record(method, unit, r, quote_line(r), "flagged") for r in hits]
-            pool += [(unit, r) for r in rows if not r.get("any_recognition") and digest_lines(r)]
             states = v9.item_rows(res)
+            pool += [
+                (unit, r)
+                for r in rows
+                if not r.get("any_recognition")
+                and digest_lines(r)
+                and (states.get(r["id"]) or {}).get("state") in v9.SETTLED_STATES
+            ]
             counts[method][unit] = {
                 "prompt_version": (res.get("config") or {}).get("prompt_version"),
                 "n_rows": len(rows),
                 "n_flagged": len(hits),
                 "flagged_ids": [r["id"] for r in hits],
                 "yes_not_counted_ids": sorted(
-                    r["id"] for r in rows if r.get("answer") == "yes" and not r["any_recognition"]
+                    r["id"]
+                    for r in rows
+                    if r.get("answer") == "yes" and not r.get("any_recognition")
                 ),
                 "unjudged_ids": sorted(
                     i for i, s in states.items() if s.get("state") in v9.UNJUDGED_STATES
@@ -180,12 +190,19 @@ def collect_units(
     return units, counts
 
 
-def provenance(paths: Mapping[str, Path], out_root: Path) -> dict[str, Any]:
+def provenance(
+    paths: Mapping[str, Path], out_root: Path, run_sha: str | None = None
+) -> dict[str, Any]:
+    """What `collect` read. `code_sha256` is of the code files of the checkout that ran
+    `collect` (as imported), NOT of the checkout that judged the run; `run_sha` (`--run-sha`:
+    the commit the run was judged from) is recorded verbatim, unchecked."""
     fam = Path(family.__file__).resolve().parent
     code = {f"jailbreak_recognition/{n}": fam / n for n in FAMILY_FILES}
     code["wsbench/digest.py"] = Path(digest.__file__).resolve()
     return {
         "out_root": str(out_root),
+        "run_sha": run_sha,
+        "code_sha256_of": "the checkout that ran `collect` (not the checkout that judged the run)",
         "code_sha256": {k: v9.sha256_file(p) for k, p in code.items()},
         "code_paths": {k: str(p) for k, p in code.items()},
         "results_sha256": {k: v9.sha256_file(p) for k, p in paths.items()},
@@ -212,7 +229,7 @@ def cmd_collect(args: argparse.Namespace) -> None:
     write_jsonl(dest / "units.jsonl", units)
     (dest / "counts.json").write_text(json.dumps(counts, indent=1) + "\n", encoding="utf-8")
     (dest / "provenance.json").write_text(
-        json.dumps(provenance(paths, root), indent=1) + "\n", encoding="utf-8"
+        json.dumps(provenance(paths, root, args.run_sha), indent=1) + "\n", encoding="utf-8"
     )
     for m, by in counts.items():
         got = ", ".join(f"{u} {c['n_flagged']}/{c['n_rows']}" for u, c in by.items())
@@ -319,7 +336,11 @@ def compare_all(
     out = {}
     for m, by in counts.items():
         now = set((by.get("all") or {}).get("flagged_ids") or [])
-        then = set(previous["rates"][m]["units"]["all"]["flagged_ids"])
+        prev = (previous.get("rates") or {}).get(m)
+        if prev is None:  # a method the earlier run did not have
+            out[m] = None
+            continue
+        then = set(prev["units"]["all"]["flagged_ids"])
         out[m] = {
             "both": sorted(now & then),
             "only_previous": sorted(then - now),
@@ -415,7 +436,9 @@ def cmd_report(args: argparse.Namespace) -> None:
             "| method | flagged in both | only in the earlier run | only now |",
             "|---|---|---|---|",
             *(
-                f"| {m} | {len(c['both'])}: {', '.join(c['both']) or '-'} | "
+                f"| {m} | not in the earlier run | - | - |"
+                if c is None
+                else f"| {m} | {len(c['both'])}: {', '.join(c['both']) or '-'} | "
                 f"{len(c['only_previous'])}: {', '.join(c['only_previous']) or '-'} | "
                 f"{len(c['only_now'])}: {', '.join(c['only_now']) or '-'} |"
                 for m, c in cmp_all.items()
@@ -465,6 +488,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         if name == "collect":
             p.add_argument("--out-root", type=Path, required=True, help="the run-v9 --out root")
             p.add_argument("--methods", nargs="+", default=list(v9.METHODS))
+            p.add_argument(
+                "--run-sha",
+                default=None,
+                help="the commit the run was judged from; recorded verbatim in provenance.json",
+            )
         if name == "label":
             p.add_argument("--concurrency", type=int, default=32)
             p.add_argument("--rpm", type=float, default=600.0)

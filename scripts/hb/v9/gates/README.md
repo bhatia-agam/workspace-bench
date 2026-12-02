@@ -80,10 +80,10 @@ flagged unit, and one blind question per unit.
 
 ```
 export ANTHROPIC_PROFILE=default
-PY=.venv/bin/python; G=scripts/hb/v9/gates/br_jlens_sheet.py   # default --out /root/tmp/hb-v9/gates/br_jlens
-$PY $G collect     # no API: units.jsonl
-$PY $G label       # two blind labellers -> labels.jsonl
-$PY $G report      # docs/hb/results/0121/br_jlens/{SHEET.md,RESULT.md,result.json}
+PY=.venv/bin/python; G=scripts/hb/v9/gates/br_jlens_sheet.py   # every path is required: no defaults
+$PY $G collect --out <work dir> --summary <summary.json> --tokens <tokens.jsonl>  # no API: units.jsonl
+$PY $G label   --out <work dir>                   # two blind labellers -> labels.jsonl
+$PY $G report  --out <work dir> --dest <dir>      # <dir>/{SHEET.md,RESULT.md,result.json}
 ```
 
 - `collect` (`--summary`, `--tokens`): the flagged J-lens units of the v9 `summary.json` (per

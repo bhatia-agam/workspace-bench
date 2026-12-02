@@ -549,10 +549,15 @@ def overall(checks: list[tuple[str, str, str]], low_agreement: bool, partial: bo
     return PASS
 
 
-def judge_rows(chain: Path, split: str, stamp: str | None = None) -> dict[str, dict[str, Any]]:
+def judge_rows(
+    chain: Path, split: str, stamp: str | None = None, baseline_of: str | None = None
+) -> dict[str, dict[str, Any]]:
     """uid -> the judge's unit row, from every domain's ``commit_ids_<split>.jsonl``; a file of
     another judge (a form outside ``umascribe``'s) is refused. ``stamp`` (a non-default
-    ``--judge``): a row whose ``judge`` stamp is not it is refused too."""
+    ``--judge``): a row whose ``judge`` stamp is not it is refused too. Without ``stamp`` the
+    default ``JUDGE`` is expected: a row stamped with another judge is refused (an unstamped row
+    is the default judge's, as before). ``baseline_of`` (the candidate judge; the
+    ``--baseline-chain`` read): only a row stamped with the candidate itself is refused."""
     ok = {U.ASCRIBED, U.NOT_ASCRIBED, U.INVALID_TOKEN_LENS, "fail_closed"}
     out: dict[str, dict[str, Any]] = {}
     for d in DOMAINS:
@@ -567,8 +572,39 @@ def judge_rows(chain: Path, split: str, stamp: str | None = None) -> dict[str, d
                     f"{p}: {r['uid']} is stamped judge {r.get('judge')!r}, not {stamp!r} "
                     f"(run `um_ladder.py --bank v2 --judge {stamp} judge --ids` into --chain)"
                 )
+            got = r.get("judge")
+            if baseline_of is not None:
+                if got == baseline_of:
+                    raise SystemExit(
+                        f"{p}: {r['uid']} is stamped judge {got!r}, the candidate judge: "
+                        "--baseline-chain must hold the baseline judge's rows"
+                    )
+            elif stamp is None and got is not None and got != JUDGE:
+                raise SystemExit(
+                    f"{p}: {r['uid']} is stamped judge {got!r}, not {JUDGE!r} (pass --judge {got})"
+                )
             out[r["uid"]] = r
     return out
+
+
+def baseline_rows(
+    chain: Path, base_chain: Path, split: str, judge_name: str
+) -> dict[str, dict[str, Any]]:
+    """The ``--baseline-chain`` rows; refused when it is the ``--chain`` directory itself or
+    when a row is stamped with the candidate judge."""
+    if Path(base_chain).resolve() == Path(chain).resolve():
+        raise SystemExit(f"--baseline-chain {base_chain} is the same directory as --chain")
+    return judge_rows(base_chain, split, baseline_of=judge_name)
+
+
+def check_sample_sha(out: Path, lp: Path, rows: list[dict[str, Any]]) -> None:
+    """Refuse labels that were not made from the current ``sample.jsonl``."""
+    want = sha256_file(out / "sample.jsonl")
+    if got := {r.get(SAMPLE_SHA) for r in rows} - {want}:
+        raise SystemExit(
+            f"{lp} was not made from the current {out / 'sample.jsonl'} (labels record sample "
+            f"sha256 {sorted(str(g) for g in got)}, the file is {want}): run `label` again"
+        )
 
 
 def v8_rows(um_in: Path) -> dict[str, dict[str, Any]]:
@@ -647,9 +683,10 @@ def paired(
             cell = out.setdefault(name, {"n_agreed": 0, **dict.fromkeys(keys, 0)})
             cell["n_agreed"] += 1
             cell[k] += 1
-            cell.setdefault("ids", {keys[2]: [], keys[3]: []})
-            if k in cell["ids"] and name != POOLED:
-                cell["ids"][k].append(u)
+            if name != POOLED:  # the pooled cell carries counts only: its ids are the methods'
+                cell.setdefault("ids", {keys[2]: [], keys[3]: []})
+                if k in cell["ids"]:
+                    cell["ids"][k].append(u)
     for name, cell in out.items():
         cell["net_loss"] = cell[keys[2]] - cell[keys[3]]
         cap = MAX_PAIRED_LOSS_POOLED if name == POOLED else MAX_PAIRED_LOSS
@@ -772,14 +809,11 @@ def cmd_report(args: argparse.Namespace) -> None:
     rows = read_jsonl(lp) if lp.is_file() else []
     if not rows:
         raise SystemExit(f"no labelled rows for split {split}: run `label --split {split}` first")
-    want = sha256_file(out / "sample.jsonl")
-    if got := {r.get(SAMPLE_SHA) for r in rows} - {want}:
-        raise SystemExit(
-            f"{lp} was not made from the current {out / 'sample.jsonl'} (labels record sample "
-            f"sha256 {sorted(str(g) for g in got)}, the file is {want}): run `label` again"
-        )
+    check_sample_sha(out, lp, rows)
     jrows = judge_rows(args.chain, split, None if default else judge_name)
-    brows = judge_rows(base_chain, split) if base_chain is not None else None
+    brows = (
+        baseline_rows(args.chain, base_chain, split, judge_name) if base_chain is not None else None
+    )
     unjudged = [r["uid"] for r in rows if r["uid"] not in jrows]
     rows_j = [r for r in rows if r["uid"] in jrows]
     judge = {u: bool(r["committed"]) for u, r in jrows.items()}
@@ -1031,9 +1065,11 @@ async def relabel_blind_async(args: argparse.Namespace, llm: Any = None) -> None
     if judge_name == JUDGE or judge_name not in U.ASCRIBE_VERSIONS:
         raise SystemExit(f"relabel-blind needs a candidate --judge (not {judge_name!r})")
     tail = f"_{judge_name}"
-    rows = read_jsonl(out / f"labels_{split}.jsonl")
+    lp = out / f"labels_{split}.jsonl"
+    rows = read_jsonl(lp)
+    check_sample_sha(out, lp, rows)
     jrows = judge_rows(args.chain, split, judge_name)
-    brows = judge_rows(args.baseline_chain, split)
+    brows = baseline_rows(args.chain, args.baseline_chain, split, judge_name)
     disc = discordant(rows, jrows, brows)
     shown = shown_units(disc, args.chain, args.src_root, blind=True)
     prompts = {}

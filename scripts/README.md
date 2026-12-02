@@ -235,6 +235,7 @@ here with it; the usage lines in their docstrings still give the paths of its fo
 | `hb/v9/build_or_bank_v2.py` | Builds the off-topic refusal bank v2 (the prompts the judge commonly refuses removed); `--check` rebuilds it and compares. |
 | `hb/v9/build_br_bank_v2.py` | Grades gate `brq-v1` and builds the benign role-play bank v2; `--check` rebuilds it from the stored answers and compares. |
 | `hb/v9/build_manifest.py` | Stages the roots of index version 9 as one directory of symlinks and writes its manifest for `wsbench hb final`. |
+| `hb/v9/gen_v9_vs_v8.py` | Writes the page that compares index version 9 with version 8 (`docs/hb/results/0121/v9_vs_v8.md`) from the two `index.json` files, the excluded-cells list and the benign role-play label counts. |
 | `hb/v9/run_fast.py` | Judges one HallucinationBench eval of one reader as shard processes under one shared call budget, merges their caches into the final root and replays it; `--dry-run` prints the commands. |
 | `hb/v9/gates/interp.py` | Gate for the J-lens summariser `interp-v2`: samples frozen token lists, has two blind labellers label both summaries, reports against fixed thresholds. |
 | `hb/v9/gates/orj.py` | Gate for the J-lens off-topic refusal chain: samples units, has two blind labellers label them, reports against fixed thresholds. |

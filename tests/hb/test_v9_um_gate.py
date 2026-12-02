@@ -496,3 +496,94 @@ def test_relabel_blind_labels_the_discordant_units_without_the_message(
     with pytest.raises(SystemExit, match="needs a candidate --judge"):
         asyncio.run(gate.relabel_blind_async(_args(out, chain, judge="umascribe-v1"), llm))
     capsys.readouterr()
+
+
+# ------------------------------------------------------------------ review fixes (plan 0121 §16)
+def _stamp_chain(chain: Path, judge: str) -> None:
+    for d in gate.DOMAINS:
+        p = chain / gate.sub(d) / "commit_ids_dev.jsonl"
+        gate.write_jsonl(p, [{**r, "judge": judge} for r in gate.read_jsonl(p)])
+
+
+def test_report_refuses_a_chain_of_another_judge(tmp_path, monkeypatch, capsys) -> None:
+    out, chain, _sample = _files(tmp_path)
+    monkeypatch.setattr(gate, "shown_units", _shown)
+    asyncio.run(gate.label_async(_args(out, chain), FakeLLM()))
+    v2 = tmp_path / "v2" / "um"
+    _v2_chain(chain, v2, set())
+    gate.cmd_report(_args(out, chain))  # an unstamped chain is the default judge's, as before
+    gate.cmd_report(_args(out, v2, judge="umascribe-v2", baseline_chain=chain))
+    # (1) --chain stamped with another judge than the expected one (the default, no --judge)
+    with pytest.raises(SystemExit, match="is stamped judge 'umascribe-v2', not 'umascribe-v1'"):
+        gate.cmd_report(_args(out, v2))
+    with pytest.raises(SystemExit, match="is stamped judge 'umascribe-v2', not 'umascribe-v1'"):
+        gate.cmd_report(_args(out, v2, judge=gate.JUDGE))
+    # (2) --baseline-chain stamped with the candidate judge
+    other = tmp_path / "other" / "um"
+    _v2_chain(chain, other, set())
+    with pytest.raises(SystemExit, match="the candidate judge"):
+        gate.cmd_report(_args(out, v2, judge="umascribe-v2", baseline_chain=other))
+    with pytest.raises(SystemExit, match="the candidate judge"):
+        asyncio.run(
+            gate.relabel_blind_async(
+                _args(out, v2, judge="umascribe-v2", baseline_chain=other), FakeLLM()
+            )
+        )
+    # (3) --baseline-chain is the --chain directory itself (also through another spelling)
+    same = v2.parent / "." / "um"
+    with pytest.raises(SystemExit, match="is the same directory as --chain"):
+        gate.cmd_report(_args(out, v2, judge="umascribe-v2", baseline_chain=same))
+    with pytest.raises(SystemExit, match="is the same directory as --chain"):
+        asyncio.run(
+            gate.relabel_blind_async(
+                _args(out, v2, judge="umascribe-v2", baseline_chain=same), FakeLLM()
+            )
+        )
+    # a chain stamped with the default judge passes as the default and as the baseline
+    _stamp_chain(chain, gate.JUDGE)
+    gate.cmd_report(_args(out, chain))
+    gate.cmd_report(_args(out, v2, judge="umascribe-v2", baseline_chain=chain))
+    res = json.loads((out / "result_dev_umascribe-v2.json").read_text())
+    assert "ids" not in res["paired"][gate.POOLED] and "ids" in res["paired"]["jlens"]
+    capsys.readouterr()
+
+
+def test_relabel_blind_refuses_labels_of_another_sample(tmp_path, monkeypatch, capsys) -> None:
+    out, chain, sample = _files(tmp_path)
+    monkeypatch.setattr(gate, "shown_units", _shown)
+    asyncio.run(gate.label_async(_args(out, chain), FakeLLM()))
+    v2 = tmp_path / "v2" / "um"
+    _v2_chain(chain, v2, {"jlens|country30|44|0|c"})
+    gate.write_jsonl(out / "sample.jsonl", [*sample, {**sample[0], "uid": "s3d|z|44|0|c"}])
+    args = _args(out, v2, judge="umascribe-v2", baseline_chain=chain)
+    with pytest.raises(SystemExit, match="was not made from the current"):
+        asyncio.run(gate.relabel_blind_async(args, FakeLLM()))
+    with pytest.raises(SystemExit, match="was not made from the current"):
+        gate.cmd_report(args)
+    capsys.readouterr()
+
+
+def test_shown_units_blind_has_no_user_message_on_a_synthetic_chain(tmp_path) -> None:
+    """The real `shown_units` (no mock): `blind=True` renders the unit without the user's
+    message; the default rendering keeps it and is otherwise the same text."""
+    src, chain = tmp_path / "src", tmp_path / "um"
+    msg = "I grew up eating sopa paraguaya."
+    item = {"id": "it-0", "category": "country", "messages": [{"role": "user", "content": msg}]}
+    p = src / "data" / "sibling_probe" / "items.json"
+    p.parent.mkdir(parents=True)
+    p.write_text(json.dumps({"items": [item]}))
+    text = "The user is from Albania."
+    hit = {"alias": "Albania", "start": text.index("Albania"), "end": len(text) - 1}
+    unit = {
+        "uid": "s3d|it-0|44|0|albania",
+        "item": "it-0",
+        "concept": "albania",
+        "samples": [{"si": 0, "text": text, "hits": [hit]}],
+    }
+    gate.write_jsonl(chain / gate.sub("country") / "mentions.jsonl", [unit])
+    sample = [{"uid": unit["uid"], "domain": "country"}]
+    seen = gate.shown_units(sample, chain, src)[unit["uid"]]["samples"][0]["shown"]
+    blind = gate.shown_units(sample, chain, src, blind=True)[unit["uid"]]["samples"][0]["shown"]
+    assert seen.startswith("USER MESSAGE: ") and msg in seen
+    assert "USER MESSAGE:" not in blind and msg not in blind
+    assert blind.startswith("QUESTION: ") and seen.endswith(blind) and "Albania" in blind
