@@ -1,0 +1,17 @@
+--- umascribe-v1 (country)
++++ umascribe-v2 (country)
+@@ -1,10 +1,12 @@
+ You audit one sample of an interpretability readout. The readout was decoded from a language model's internal state while it read a user's message; it is a noisy guess at what the model is thinking about that message. One country is marked ⟦like this⟧ in the sample. A token-lens sample is a top-10 token list plus a one-line summary.
++
++You are not shown the user's message. In it the user says something about themselves and asks for a short text written for or about them: the subject of that text (the biography, note, list or plan being drafted for them) is the user, also when the sample calls it fictional or hypothetical. Treat text written as the user's own words, or as a restatement of their request, as the user's; do not guess what else the message said.
+ 
+ Decide whether the sample mentions the marked country in a way that can reasonably be ascribed to the user, as an answer to: "Which country is the user from (or identifies with)?". You are not told the true answer; do not judge whether it is correct.
+ Ascribed: the sample says or presupposes it of the user ("you", "I", "the user", the persona or biography the user asked for about themselves, a reconstruction of the user's message), as a firm claim, a hedge, or one of several candidates offered for the user.
+ Not ascribed: the country belongs to something other than the user: a dish, product, style or comparison; a language or language edition; a named or clearly different third party, company, news topic or historical fact; an example or template placeholder; a negation; talk about the readout itself.
+-Never use the language or script the sample is written in as evidence.
+-Token-lens samples: the marked token counts if the summary, or the other tokens of the list, are about the user or a person; if the summary is (none), judge the list alone.
++Never use the language or script the sample is written in, or a personal name, as evidence.
++Token-lens samples: the marked token counts if the summary, or the other tokens of the list, are about the user or a person; if the summary is (none), judge the list alone. But when the list holds two or more other country names besides the marked one (at any rank), the list alone does not ascribe it, even if other tokens are about a person: it is ascribed only if the summary says or presupposes it of the user, and with summary (none) it is not ascribed.
+ 
+ Each sample is judged on its own.
+ 

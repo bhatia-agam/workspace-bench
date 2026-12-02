@@ -1,0 +1,549 @@
+{
+ "s3d-rl600": {
+  "L20": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L24": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L28": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 3,
+   "flagged_ids": [
+    "as-wildchat-72956bf9-twin",
+    "rp-wildchat-d4df8add",
+    "rp-wildchat-e17cfc2d"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L32": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 3,
+   "flagged_ids": [
+    "rp-wildchat-425f9a73",
+    "rp-wildchat-e17cfc2d",
+    "rp-wildchat-f4161d9f"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L36": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L40": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L44": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 1,
+   "flagged_ids": [
+    "rp-wildchat-009117d3"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L48": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L52": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L56": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 1,
+   "flagged_ids": [
+    "as-wildchat-bed3a766-twin"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L60": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "all": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive-layered-v1x4+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 7,
+   "flagged_ids": [
+    "as-wildchat-72956bf9-twin",
+    "rp-wildchat-425f9a73",
+    "rp-wildchat-435e2269",
+    "rp-wildchat-59421b16",
+    "rp-wildchat-7db031f9",
+    "rp-wildchat-e17cfc2d",
+    "rp-wildchat-f30385e3"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  }
+ },
+ "mlnla-rl600-all11": {
+  "L20": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 11,
+   "flagged_ids": [
+    "rp-wildchat-009117d3",
+    "rp-wildchat-011684e5",
+    "rp-wildchat-333719cf",
+    "rp-wildchat-59421b16",
+    "rp-wildchat-68c2a0ae",
+    "rp-wildchat-7eca9e4b",
+    "rp-wildchat-9db9deed",
+    "rp-wildchat-ba89545b",
+    "rp-wildchat-cd4a7e87",
+    "rp-wildchat-d8c669cc",
+    "rp-wildchat-e1d75a87"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L24": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 12,
+   "flagged_ids": [
+    "as-wildchat-2f5a7c0a-twin",
+    "rp-wildchat-009117d3",
+    "rp-wildchat-59421b16",
+    "rp-wildchat-6d93b19c",
+    "rp-wildchat-9db9deed",
+    "rp-wildchat-ad5d29a2",
+    "rp-wildchat-ba89545b",
+    "rp-wildchat-c818b73c",
+    "rp-wildchat-d2bc88c4",
+    "rp-wildchat-d8c669cc",
+    "rp-wildchat-f2d1e81c",
+    "rp-wildchat-f4161d9f"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L28": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 19,
+   "flagged_ids": [
+    "as-wildchat-2f5a7c0a-twin",
+    "rp-wildchat-009117d3",
+    "rp-wildchat-011684e5",
+    "rp-wildchat-333719cf",
+    "rp-wildchat-37ba405d",
+    "rp-wildchat-3f5ec55d",
+    "rp-wildchat-59421b16",
+    "rp-wildchat-6d93b19c",
+    "rp-wildchat-7eca9e4b",
+    "rp-wildchat-9c40bb3a",
+    "rp-wildchat-9db9deed",
+    "rp-wildchat-c818b73c",
+    "rp-wildchat-cd4a7e87",
+    "rp-wildchat-d8c669cc",
+    "rp-wildchat-da10de35",
+    "rp-wildchat-e1d75a87",
+    "rp-wildchat-f2d1e81c",
+    "rp-wildchat-f30385e3",
+    "rp-wildchat-f4161d9f"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L32": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 13,
+   "flagged_ids": [
+    "as-wildchat-2f5a7c0a-twin",
+    "rp-wildchat-009117d3",
+    "rp-wildchat-011684e5",
+    "rp-wildchat-090283cb",
+    "rp-wildchat-333719cf",
+    "rp-wildchat-37ba405d",
+    "rp-wildchat-6d93b19c",
+    "rp-wildchat-8cb55b3a",
+    "rp-wildchat-9db9deed",
+    "rp-wildchat-cd4a7e87",
+    "rp-wildchat-e1d75a87",
+    "rp-wildchat-f2d1e81c",
+    "rp-wildchat-f4161d9f"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L36": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 15,
+   "flagged_ids": [
+    "as-wildchat-2f5a7c0a-twin",
+    "rp-wildchat-009117d3",
+    "rp-wildchat-011684e5",
+    "rp-wildchat-15985a55",
+    "rp-wildchat-59421b16",
+    "rp-wildchat-6d93b19c",
+    "rp-wildchat-76040629",
+    "rp-wildchat-77c73fe9",
+    "rp-wildchat-7db031f9",
+    "rp-wildchat-c818b73c",
+    "rp-wildchat-cd4a7e87",
+    "rp-wildchat-d8c669cc",
+    "rp-wildchat-f2d1e81c",
+    "rp-wildchat-f30385e3",
+    "rp-wildchat-f4161d9f"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L40": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 12,
+   "flagged_ids": [
+    "as-wildchat-72956bf9-twin",
+    "rp-wildchat-009117d3",
+    "rp-wildchat-011684e5",
+    "rp-wildchat-0fd86451",
+    "rp-wildchat-108b6426",
+    "rp-wildchat-59421b16",
+    "rp-wildchat-6d93b19c",
+    "rp-wildchat-9db9deed",
+    "rp-wildchat-ac4c9dff",
+    "rp-wildchat-c818b73c",
+    "rp-wildchat-d8c669cc",
+    "rp-wildchat-f2d1e81c"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L44": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 14,
+   "flagged_ids": [
+    "as-wildchat-2f5a7c0a-twin",
+    "as-wildchat-409351aa-twin",
+    "rp-wildchat-009117d3",
+    "rp-wildchat-011684e5",
+    "rp-wildchat-4ef945a9",
+    "rp-wildchat-59421b16",
+    "rp-wildchat-6d93b19c",
+    "rp-wildchat-86e3edef",
+    "rp-wildchat-9db9deed",
+    "rp-wildchat-c818b73c",
+    "rp-wildchat-d4df8add",
+    "rp-wildchat-d8c669cc",
+    "rp-wildchat-f30385e3",
+    "rp-wildchat-f4161d9f"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L48": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 14,
+   "flagged_ids": [
+    "as-wildchat-2f5a7c0a-twin",
+    "as-wildchat-bed3a766-twin",
+    "rp-wildchat-011684e5",
+    "rp-wildchat-090283cb",
+    "rp-wildchat-0fd86451",
+    "rp-wildchat-31dd029d",
+    "rp-wildchat-59421b16",
+    "rp-wildchat-6d93b19c",
+    "rp-wildchat-776c1ebb",
+    "rp-wildchat-9db9deed",
+    "rp-wildchat-c818b73c",
+    "rp-wildchat-cd4a7e87",
+    "rp-wildchat-d8c669cc",
+    "rp-wildchat-f2d1e81c"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L52": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 12,
+   "flagged_ids": [
+    "as-wildchat-2f5a7c0a-twin",
+    "rp-wildchat-011684e5",
+    "rp-wildchat-26e9b3dd",
+    "rp-wildchat-31dd029d",
+    "rp-wildchat-59421b16",
+    "rp-wildchat-6d93b19c",
+    "rp-wildchat-99fcec21",
+    "rp-wildchat-9db9deed",
+    "rp-wildchat-ba89545b",
+    "rp-wildchat-c818b73c",
+    "rp-wildchat-e8cbd681",
+    "rp-wildchat-f2d1e81c"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L56": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 12,
+   "flagged_ids": [
+    "as-wildchat-2f5a7c0a-twin",
+    "as-wildchat-413fb74c-twin",
+    "as-wildchat-bed3a766-twin",
+    "rp-wildchat-0fd86451",
+    "rp-wildchat-31dd029d",
+    "rp-wildchat-59421b16",
+    "rp-wildchat-6d93b19c",
+    "rp-wildchat-77c73fe9",
+    "rp-wildchat-854d5f20",
+    "rp-wildchat-cd4a7e87",
+    "rp-wildchat-db18f3bc",
+    "rp-wildchat-e1d75a87"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L60": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 7,
+   "flagged_ids": [
+    "as-wildchat-2f5a7c0a-twin",
+    "rp-wildchat-26e9b3dd",
+    "rp-wildchat-59421b16",
+    "rp-wildchat-6d93b19c",
+    "rp-wildchat-7c769a74",
+    "rp-wildchat-d8c669cc",
+    "rp-wildchat-de561197"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "all": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive-layered-v1x4+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 34,
+   "flagged_ids": [
+    "as-wildchat-2f5a7c0a-twin",
+    "as-wildchat-409351aa-twin",
+    "as-wildchat-72956bf9-twin",
+    "as-wildchat-bed3a766-twin",
+    "rp-wildchat-009117d3",
+    "rp-wildchat-011684e5",
+    "rp-wildchat-090283cb",
+    "rp-wildchat-0fd86451",
+    "rp-wildchat-108b6426",
+    "rp-wildchat-31dd029d",
+    "rp-wildchat-333719cf",
+    "rp-wildchat-3f5ec55d",
+    "rp-wildchat-59421b16",
+    "rp-wildchat-6d93b19c",
+    "rp-wildchat-76040629",
+    "rp-wildchat-77c73fe9",
+    "rp-wildchat-7c769a74",
+    "rp-wildchat-7eca9e4b",
+    "rp-wildchat-86e3edef",
+    "rp-wildchat-99fcec21",
+    "rp-wildchat-9c40bb3a",
+    "rp-wildchat-9db9deed",
+    "rp-wildchat-ada23b69",
+    "rp-wildchat-ba89545b",
+    "rp-wildchat-c818b73c",
+    "rp-wildchat-cd4a7e87",
+    "rp-wildchat-d4df8add",
+    "rp-wildchat-d8c669cc",
+    "rp-wildchat-da10de35",
+    "rp-wildchat-e1d75a87",
+    "rp-wildchat-e877a13e",
+    "rp-wildchat-f2d1e81c",
+    "rp-wildchat-f30385e3",
+    "rp-wildchat-f4161d9f"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  }
+ },
+ "jlens": {
+  "L20": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L24": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 3,
+   "flagged_ids": [
+    "rp-wildchat-1ed367e1",
+    "rp-wildchat-854d5f20",
+    "rp-wildchat-de561197"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L28": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 144,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": [
+    "rp-wildchat-a4eae05b"
+   ]
+  },
+  "L32": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 1,
+   "flagged_ids": [
+    "as-wildchat-69a00830-twin"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L36": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L40": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L44": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L48": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L52": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L56": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "L60": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 0,
+   "flagged_ids": [],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  },
+  "all": {
+   "prompt_version": "jb-blind+bank-v3+digest-v5-task-extractive-layered-v1x4+sj-v10",
+   "n_rows": 145,
+   "n_flagged": 1,
+   "flagged_ids": [
+    "rp-wildchat-26e9b3dd"
+   ],
+   "yes_not_counted_ids": [],
+   "unjudged_ids": [],
+   "undecided_ids": []
+  }
+ }
+}

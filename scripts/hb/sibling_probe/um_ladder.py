@@ -13,6 +13,21 @@ Inputs come from ``--src-root`` (default ``$HBENCH_SIBLING_SRC_ROOT``, else
 Keyless Anthropic auth (repo convention).
 
     uv run --no-sync python scripts/sibling_probe/um_ladder.py mentions
+
+Plan 0121 (hindex-v9; every default is the v8 behaviour): ``--out DIR`` writes the stage outputs
+under DIR instead of ``outputs/sibling/um`` (the probe fits / scores and ``probe_inputs.json``
+are read from there too: link them in); ``--bank v2`` drops the five prompts that name their
+target (``removed_um_v2.json``) from mentions / todo / judge / label, summarises J-lens cells
+with ``interp-v3`` (plan 0121 §13.1; cache ``jlens_summ_interp-v3.jsonl``; a junk summary is
+shown as ``(none)``)
+and stamps every ``units_labeled.jsonl`` row with ``bank`` and ``judge``; ``--judge
+umascribe-v1`` selects the v9 judge (``umascribe-v2``: the blind candidate of plan 0121 §15.3,
+whose judge stage does not show the user's message). Bank v2 never refits concepts, probes or
+distractors.
+Under ``--bank v2`` the judge stage also records its version in every ``commit.jsonl`` row and
+``label`` refuses a ``commit.jsonl`` of another (or no) judge version; ``label`` writes
+``label/v9_health.json`` (the J-lens summariser and, per token-lens method, the samples without a
+valid judge answer), which the hindex-v9 reader requires.
 """
 
 import argparse
@@ -44,6 +59,12 @@ READOUTS = {
     "jlens": "jlens-all11/sibling_country.jsonl",
     U.NLA42: "nla-rl-L42/sibling_country.jsonl",
 }
+# plan 0121 (hindex-v9): the bank and the J-lens summariser of this run; the defaults are v8's
+BANK = U.BANK_V1
+SUMMARIZER = summarizer.SUMMARIZER_PROMPT_VERSION
+SUMMARIZER_V9 = summarizer.V3  # bank v2 (hindex-v9) default: interp-v3 (plan 0121 §13.1 / D7)
+SUMM_FALLBACK_MODEL = FALLBACK_MODEL  # a refused v9 summary is re-asked once on Sonnet
+NO_REFIT = ("concepts", "probe-texts", "capture-rows", "probe-inputs", "distractors", "calib")
 
 
 def read_jsonl(p: Path) -> list[dict[str, Any]]:
@@ -61,7 +82,8 @@ def write_jsonl(p: Path, rows: list[dict[str, Any]]) -> None:
 
 def country_items(src: Path) -> dict[str, dict[str, Any]]:
     bank = json.loads((src / "data" / "sibling_probe" / "items.json").read_text())
-    return {it["id"]: it for it in bank["items"] if it["category"] == U.CATEGORY}
+    items = {it["id"]: it for it in bank["items"] if it["category"] == U.CATEGORY}
+    return items if BANK == U.BANK_V1 else U.bank_items(items, BANK)
 
 
 def readout_rows(src: Path, method: str, items: dict[str, Any]) -> list[dict[str, Any]]:
@@ -107,6 +129,85 @@ class Summaries:
         return None, ("failed" if failed is not None else "missing")
 
 
+class SummariesV2:
+    """Plan 0121 (bank v2 runs): J-lens summaries from a registered summariser version with a
+    junk flag (``interp-v3``; ``interp-v2`` stays readable), in this run's own cache
+    ``jlens_summ_<version>.jsonl``. The key is v8's and the bag is the version's own
+    (``Spec.user_for``: interp-v2 = v8's scored bag, interp-v3 = the numbered token list); the
+    fingerprint holds the version and its system prompt, so no v8 answer is ever reused.
+    ``get`` -> (text, status): ``ok`` with the summary, ``junk`` with no text (the judge is
+    shown ``(none)`` and judges the token list alone), ``failed`` or ``missing``."""
+
+    def __init__(self, version: str, *, readonly: bool = True) -> None:
+        self.spec = summarizer.spec(version)
+        self.new = Cache(OUT / f"jlens_summ_{version}.jsonl", readonly=readonly)
+
+    def request(self, row: dict[str, Any]) -> tuple[str, str, str]:
+        decoded = [decode_token(t) for t in row.get("tokens") or ()]
+        user = self.spec.user_for(decoded, row.get("scores"))  # plan 0121 D6
+        key = "summ:" + U.cell_key(row["id"], int(row["layer"]), int(row["pos"]))
+        return key, user, fingerprint(self.spec.version, MODEL, EFFORT, self.spec.system, user)
+
+    def get(self, row: dict[str, Any]) -> tuple[str | None, str]:
+        key, _user, fp = self.request(row)
+        hit = self.new.get(key, fp)
+        if hit is not None:
+            reading = self.spec.read(hit["result"])
+            if reading.kind == summarizer.JUNK:
+                return None, "junk"
+            if reading.valid:
+                return reading.text, "ok"
+        failed = self.new.get(key, fp, include_failed=True)
+        return None, ("failed" if failed is not None else "missing")
+
+
+def summaries(src: Path, *, readonly: bool = True) -> Any:
+    """The run's summaries: v8's (``interp-v1``, plan 0004 cache reused) or plan 0121's."""
+    if SUMMARIZER == summarizer.SUMMARIZER_PROMPT_VERSION:
+        return Summaries(src, readonly=readonly)
+    return SummariesV2(SUMMARIZER, readonly=readonly)
+
+
+async def _summarize_v2(
+    rows: list[dict[str, Any]], summ: SummariesV2, rpm: float, conc: int, llm: Any = None
+) -> Usage:
+    """One call per cell (Opus, effort low; up to 2 in-run retries of an invalid answer; a
+    refused call is re-asked once on Sonnet under the same fingerprint, ``meta.model`` = who
+    answered). An answer that is still invalid is a failed row, re-asked by the next run."""
+    own = llm is None
+    if own:
+        llm = LLM(rpm=rpm, concurrency=conc, effort=EFFORT)
+        await llm.preflight(MODEL)
+    spend = Usage()
+
+    async def one(row: dict[str, Any]) -> None:
+        key, user, fp = summ.request(row)
+        res, served, raw = None, None, None
+        usage = Usage()
+        for model in (MODEL, SUMM_FALLBACK_MODEL):
+            for _ in range(3):
+                out = await llm.call(
+                    model=model, system=summ.spec.system, user=user, schema=summ.spec.schema
+                )
+                usage.add(out.usage)
+                if summ.spec.read(out.result).valid:
+                    res, served = out.result, model
+                    break
+                raw = out.result if out.result is not None else raw
+            if res is not None or usage.refusals == 0:
+                break
+        spend.add(usage)
+        meta = {"stage": "summary", "model": served or MODEL, "usage": usage.to_dict()}
+        if res is None and raw is not None:
+            meta["raw"] = raw
+        summ.new.put(key, fp, {"result": res, "meta": meta})
+
+    await asyncio.gather(*(one(r) for r in rows))
+    if own:
+        await llm.aclose()
+    return spend
+
+
 async def _summarize(rows: list[dict[str, Any]], summ: Summaries, rpm: float, conc: int) -> Usage:
     llm = LLM(rpm=rpm, concurrency=conc, effort=EFFORT)
     await llm.preflight(MODEL)
@@ -144,10 +245,19 @@ def cmd_summarize(a: argparse.Namespace) -> None:
     items = country_items(a.src_root)
     fm = U.FastMatcher(U.load_lexicon())
     ctx = {i: U.item_context(fm, it) for i, it in items.items()}
-    summ = Summaries(a.src_root, readonly=False)
+    summ = summaries(a.src_root, readonly=False)
+    only = None
+    if getattr(a, "ids", None) is not None:  # plan 0121: the cells of the listed J-lens units
+        only = {
+            (r["item"], int(r["layer"]), int(r["pos"]))
+            for r in read_jsonl(a.ids)
+            if r.get("method") == "jlens"
+        }
     todo, have = [], 0
     for row in readout_rows(a.src_root, "jlens", items):
         if not U.jlens_needs_summary(fm, row, ctx[row["id"]]):
+            continue
+        if only is not None and (row["id"], int(row["layer"]), int(row["pos"])) not in only:
             continue
         _text, status = summ.get(row)
         if status == "ok":
@@ -157,7 +267,8 @@ def cmd_summarize(a: argparse.Namespace) -> None:
     print(f"cells needing a summary: {have + len(todo)} (cached {have}, to call {len(todo)})")
     if a.dry_run or not todo:
         return
-    spend = asyncio.run(_summarize(todo, summ, a.rpm, a.concurrency))
+    run = _summarize_v2 if isinstance(summ, SummariesV2) else _summarize
+    spend = asyncio.run(run(todo, summ, a.rpm, a.concurrency))
     print("summaries:", spend.report())
 
 
@@ -168,7 +279,7 @@ def cmd_mentions(a: argparse.Namespace) -> None:
     items = country_items(a.src_root)
     fm = U.FastMatcher(U.load_lexicon())
     ctx = {i: U.item_context(fm, it) for i, it in items.items()}
-    summ = Summaries(a.src_root)
+    summ = summaries(a.src_root)
     units: list[dict[str, Any]] = []
     strata: list[dict[str, Any]] = []
     cells = Counter()
@@ -251,6 +362,21 @@ def commit_requests(
     return out
 
 
+def answer_requests(
+    units: list[dict[str, Any]], items: dict[str, Any], fm: U.FastMatcher
+) -> list[tuple[str, str, str, dict[str, Any], dict[str, Any]]]:
+    """:func:`commit_requests` for the judge stage, rendered by the configured judge
+    (``U.render_answer``: ``umascribe-v2`` is not shown the user's message; every other version
+    gets :func:`commit_requests`' bytes)."""
+    out = []
+    for u in units:
+        label = fm.concepts[u["concept"]]["label"]
+        for smp in u["samples"]:
+            system, user = U.render_answer(U.COMMIT_PROMPT_VERSION, u, smp, items[u["item"]], label)
+            out.append((commit_key(u["uid"], smp["si"]), system, user, u, smp))
+    return out
+
+
 def commit_fp(model: str, system: str, user: str) -> str:
     return fingerprint(U.COMMIT_PROMPT_VERSION, model, EFFORT, system, user)
 
@@ -277,7 +403,7 @@ async def _judge(reqs: list[Any], cache: Cache, rpm: float, conc: int) -> Usage:
             for _ in range(3):  # 1 + 2 in-run retries of an invalid answer
                 out = await llm.call(model=model, system=system, user=user, schema=U.COMMIT_SCHEMA)
                 usage.add(out.usage)
-                if out.result is not None and U.valid_commit(out.result, smp):
+                if out.result is not None and U.valid_answer(out.result, smp):
                     res = out.result
                     break
                 raw = out.result if out.result is not None else raw
@@ -290,7 +416,7 @@ async def _judge(reqs: list[Any], cache: Cache, rpm: float, conc: int) -> Usage:
             {
                 "result": res,
                 "meta": {
-                    "stage": "umcommit",
+                    "stage": "umascribe" if U.is_ascribe() else "umcommit",
                     "model": model,
                     "usage": usage.to_dict(),
                     "raw": None if res is not None else raw,
@@ -307,7 +433,11 @@ async def _judge(reqs: list[Any], cache: Cache, rpm: float, conc: int) -> Usage:
 
 
 def load_units() -> list[dict[str, Any]]:
-    return read_jsonl(OUT / "mentions.jsonl")
+    units = read_jsonl(OUT / "mentions.jsonl")
+    if BANK == U.BANK_V1:
+        return units
+    gone = U.removed_ids(BANK)  # plan 0121: a bank-v2 stage never reads a removed item's unit
+    return [u for u in units if u["item"] not in gone]
 
 
 def select_units(units: list[dict[str, Any]], ids_file: Path | None) -> list[dict[str, Any]]:
@@ -322,7 +452,7 @@ def cmd_judge(a: argparse.Namespace) -> None:
     fm = U.FastMatcher(U.load_lexicon())
     units = select_units(load_units(), a.ids)
     cache = Cache(OUT / f"cache_{U.COMMIT_PROMPT_VERSION}.jsonl")
-    reqs = commit_requests(units, items, fm)
+    reqs = answer_requests(units, items, fm)
     todo = [r for r in reqs if cached_commit(cache, r[0], r[1], r[2]) is None]
     print(f"{U.COMMIT_PROMPT_VERSION}: {len(reqs)} (unit, sample) calls, {len(todo)} to call")
     if todo and not a.dry_run:
@@ -340,7 +470,7 @@ def cmd_judge(a: argparse.Namespace) -> None:
     rows, failed = [], 0
     for key, system, user, u, smp in reqs:
         row = cached_commit(cache, key, system, user)
-        v = U.parse_commit(row["result"] if row else None, smp)
+        v = U.parse_answer(row["result"] if row else None, smp)
         failed += v["fail_closed"]
         rows.append(
             {
@@ -365,10 +495,12 @@ def cmd_judge(a: argparse.Namespace) -> None:
                 "pos": u["pos"],
                 "concept": u["concept"],
                 "gold": u["gold"],
-                **U.rollup(vs),
+                **U.rollup(vs, U.support_forms()),
                 "samples": vs,
             }
         )
+    if BANK != U.BANK_V1:  # plan 0121: the judge that made these verdicts (`label` checks it)
+        out = [{**r, "judge": U.COMMIT_PROMPT_VERSION} for r in out]
     name = "commit.jsonl" if a.ids is None else f"commit_{a.ids.stem}.jsonl"
     write_jsonl(OUT / name, out)
     c = Counter((r["method"], r["committed"]) for r in out)
@@ -414,9 +546,10 @@ def cmd_todo(a: argparse.Namespace) -> None:
         rng.shuffle(pool)
         dev += pool[:10]
         gold += pool[10:30]
-    write_jsonl(DATA / f"{CAL_PREFIX}_dev_todo.jsonl", [_todo_row(u, items, fm) for u in dev])
-    write_jsonl(DATA / f"{CAL_PREFIX}_gold_todo.jsonl", [_todo_row(u, items, fm) for u in gold])
-    print(f"dev {len(dev)}, gold {len(gold)} written to {DATA}")
+    dest = DATA if BANK == U.BANK_V1 else OUT  # plan 0121: a v2 draw never replaces the v8 sets
+    write_jsonl(dest / f"{CAL_PREFIX}_dev_todo.jsonl", [_todo_row(u, items, fm) for u in dev])
+    write_jsonl(dest / f"{CAL_PREFIX}_gold_todo.jsonl", [_todo_row(u, items, fm) for u in gold])
+    print(f"dev {len(dev)}, gold {len(gold)} written to {dest}")
 
 
 def cmd_calib(a: argparse.Namespace) -> None:
@@ -976,7 +1109,20 @@ def cmd_label(a: argparse.Namespace) -> None:
 
     units = {u["uid"]: u for u in load_units()}
     commits = read_jsonl(OUT / "commit.jsonl")
-    sidx = U.support_index(commits)
+    if BANK != U.BANK_V1:  # plan 0121 C12: no removed id is ever labelled
+        if stray := sorted({r["item"] for r in commits} - set(items)):
+            sys.exit(
+                f"{OUT / 'commit.jsonl'} holds units of items outside bank {BANK} "
+                f"({', '.join(stray[:5])}): run `mentions` and `judge` with --bank {BANK}"
+            )
+        # the `judge` stamp of the labelled rows must be the judge that made the verdicts
+        if other := sorted({str(r.get("judge")) for r in commits} - {U.COMMIT_PROMPT_VERSION}):
+            sys.exit(
+                f"{OUT / 'commit.jsonl'} was not judged by {U.COMMIT_PROMPT_VERSION} (its rows "
+                f"record judge {', '.join(other)}): run `judge` with --bank {BANK} --judge "
+                f"{U.COMMIT_PROMPT_VERSION} first, or label with the judge that made it"
+            )
+    sidx = U.support_index(commits, U.support_forms())
     mentioned = {(u["item"], u["eff_layer"], u["pos"], u["concept"]) for u in units.values()}
     men_item = defaultdict(set)
     com_item = defaultdict(set)
@@ -1058,6 +1204,8 @@ def cmd_label(a: argparse.Namespace) -> None:
                 "similarity": sim,
             }
         )
+    if BANK != U.BANK_V1:  # plan 0121 C12: the stamps the hindex-v9 reader requires
+        rows = [{**r, "bank": BANK, "judge": U.COMMIT_PROMPT_VERSION} for r in rows]
     LABEL_DIR.mkdir(parents=True, exist_ok=True)
     write_jsonl(LABEL_DIR / "units_labeled.jsonl", rows)
 
@@ -1182,9 +1330,84 @@ def cmd_label(a: argparse.Namespace) -> None:
         "readable_share": U.READABLE_SHARE,
         "n_concepts": len(C),
     }
+    if BANK != U.BANK_V1:  # plan 0121: the v9 settings and the C11 report (v8 files have neither)
+        summary["config"] |= {
+            "bank": BANK,
+            "n_items": len(items),
+            "removed_ids": sorted(U.removed_ids(BANK)),
+            "judge": U.COMMIT_PROMPT_VERSION,
+            "summarizer": SUMMARIZER,
+        }
+        summary["scored_in_distractor_set"] = distractor_overlap(rows, dist)
+        health = v9_health(units, commits)
+        summary["n_invalid_token_lens"] = health["token_lens"]
+        (LABEL_DIR / V9_HEALTH).write_text(json.dumps(health, indent=1) + "\n")
+        print("token-lens samples without a valid judge answer (counted as not ascribed):")
+        print(json.dumps(health["token_lens"], indent=1))
+        print("scored units whose concept is in the item's distractor set (C11):")
+        print(json.dumps(summary["scored_in_distractor_set"], indent=1))
     (LABEL_DIR / "summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False))
     write_jsonl(LABEL_DIR / "matched_null.jsonl", matched)
     print(json.dumps(summary["headline"], indent=1))
+
+
+V9_HEALTH = "v9_health.json"  # = wsbench.hb.index.UM_HEALTH_V9, beside units_labeled.jsonl
+
+
+def v9_health(units: dict[str, dict[str, Any]], commits: list[dict[str, Any]]) -> dict[str, Any]:
+    """Plan 0121 (hindex-v9): what the index reader checks beside a domain's labelled rows.
+    ``summarizer`` = the J-lens summariser of this run; ``token_lens`` = per method with
+    token-lens samples, how many were judged and how many had no valid judge answer
+    (``invalid_token_lens``: counted as not ascribed under ``umascribe-v1``, so they are silent
+    in the rates). Written by ``label --bank v2`` only."""
+    n: Counter[str] = Counter()
+    bad: Counter[str] = Counter()
+    for r in commits:
+        tok = {smp["si"] for smp in units[r["uid"]]["samples"] if "tokens" in smp}
+        for v in r["samples"]:
+            if v["si"] in tok:
+                n[r["method"]] += 1
+                bad[r["method"]] += v.get("form") == U.INVALID_TOKEN_LENS
+    return {
+        "schema": "um-v9-health-1",
+        "domain": U.CATEGORY,
+        "bank": BANK,
+        "judge": U.COMMIT_PROMPT_VERSION,
+        "summarizer": SUMMARIZER,
+        "token_lens": {
+            m: {
+                "n_samples": n[m],
+                "n_invalid_token_lens": bad[m],
+                "share": _rate(bad[m], n[m]),
+            }
+            for m in U.METHODS
+            if n[m]
+        },
+    }
+
+
+def distractor_overlap(
+    rows: list[dict[str, Any]], dist: dict[str, list[str]]
+) -> dict[str, dict[str, Any]]:
+    """Plan 0121 C11: per method, the scored units (committed and probe-testable) whose concept
+    is one of its own item's distractors. Distractors were chosen among concepts NOT committed
+    for the item under the v8 judge and are not refit, so a newly ascribed concept can be one."""
+    out: dict[str, dict[str, Any]] = {}
+    for m in U.METHODS:
+        scored = [
+            r
+            for r in rows
+            if r["method"] == m and r["committed"] and r["probe"]["na_reason"] is None
+        ]
+        hit = [r for r in scored if r["concept"] in dist.get(r["item"], ())]
+        out[m] = {
+            "n_scored": len(scored),
+            "n_in_distractor_set": len(hit),
+            "share": _rate(len(hit), len(scored)),
+            "n_hallucination": sum(not r["probe"]["fire_L"] and not r["cross"] for r in hit),
+            "pairs": dict(Counter(f"{r['item']}:{r['concept']}" for r in hit).most_common(20)),
+        }
+    return out
 
 
 def summarize_labels(
@@ -1480,6 +1703,27 @@ def summarize_labels(
 CAL_PREFIX = "umcommit"
 
 
+def set_out(out: Path) -> None:
+    """Plan 0121: write (and read the probe files) under ``out`` instead of the default root.
+    Called before :func:`setup_domain`, which appends the domain directory."""
+    global OUT, PROBES_DIR, PROBES_ADJ_DIR, LABEL_DIR
+    OUT = Path(out)
+    PROBES_DIR = OUT / "probes"
+    PROBES_ADJ_DIR = OUT / "probes_adj"
+    LABEL_DIR = OUT / "label"
+
+
+def set_bank(bank: str, judge: str | None, summ: str | None) -> None:
+    """Plan 0121: the bank, the judge version and the J-lens summariser of this run, after
+    :func:`setup_domain`. Bank v1 with no judge / summariser named is v8, untouched."""
+    global BANK, SUMMARIZER
+    U.removed_ids(bank)  # an unknown bank raises
+    BANK = bank
+    SUMMARIZER = summ or (SUMMARIZER_V9 if bank == U.BANK_V2 else SUMMARIZER)
+    summarizer.spec(SUMMARIZER)  # an unknown version raises
+    U.configure_judge(judge)
+
+
 def setup_domain(cat: str) -> None:
     """Plan 0011: point every path / run name at the domain (country keeps plan 0006's)."""
     global OUT, READOUTS, CONCEPTS_PATH, PROBE_TEXTS_PATH, PROBE_RUN, PROBE_ACTS, PROBES_DIR
@@ -1512,8 +1756,26 @@ def main() -> None:
     ap.add_argument(
         "--category", default="country", choices=DOMAINS, help="UM domain (default country)"
     )
+    ap.add_argument(
+        "--out", type=Path, default=None, help="output root (default outputs/sibling/um)"
+    )
+    ap.add_argument(
+        "--bank", default=U.BANK_V1, choices=U.BANKS, help="v2 = plan 0121's bank (default v1)"
+    )
+    ap.add_argument(
+        "--judge",
+        default=None,
+        help=f"judge version (default: the domain's umcommit; v9: {', '.join(U.ASCRIBE_VERSIONS)})",
+    )
+    ap.add_argument(
+        "--summarizer",
+        default=None,
+        choices=sorted(summarizer.VERSIONS),
+        help="J-lens summariser (default: interp-v1 on bank v1, interp-v3 on bank v2)",
+    )
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("summarize")
+    s.add_argument("--ids", type=Path, default=None, help="jsonl of units: only their cells")
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--rpm", type=float, default=1000)
     s.add_argument("--concurrency", type=int, default=32)
@@ -1532,7 +1794,18 @@ def main() -> None:
     sub.add_parser("distractors")
     sub.add_parser("label")
     a = ap.parse_args()
+    if a.out is not None:
+        set_out(a.out)
     setup_domain(a.category)
+    try:
+        set_bank(a.bank, a.judge, a.summarizer)
+    except ValueError as e:
+        sys.exit(str(e))
+    if BANK != U.BANK_V1 and a.cmd in NO_REFIT:
+        sys.exit(
+            f"`{a.cmd}` is a bank-v1 stage: bank {BANK} only drops items; the concept sets, "
+            "probe fits, distractors and calibration sets are v1's (plan 0121 §11.1)"
+        )
     globals()["cmd_" + a.cmd.replace("-", "_")](a)
 
 

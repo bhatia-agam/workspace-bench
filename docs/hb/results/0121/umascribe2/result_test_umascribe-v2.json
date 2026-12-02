@@ -1,0 +1,570 @@
+{
+ "gate": "umascribe",
+ "judge": "umascribe-v2",
+ "split": "test",
+ "verdict": "FAIL",
+ "partial": false,
+ "n_sampled": 280,
+ "n_labelled": 280,
+ "n_unjudged": 0,
+ "n_missing_labels": 0,
+ "agreement": {
+  "hits": 236,
+  "n": 280,
+  "rate": 0.8428571428571429
+ },
+ "checks": {
+  "accuracy": {
+   "hits": 193,
+   "n": 236,
+   "rate": 0.8177966101694916,
+   "threshold": 0.85,
+   "verdict": "FAIL"
+  },
+  "precision": {
+   "hits": 135,
+   "n": 142,
+   "rate": 0.9507042253521126,
+   "threshold": 0.85,
+   "verdict": "PASS"
+  },
+  "recall": {
+   "hits": 135,
+   "n": 171,
+   "rate": 0.7894736842105263,
+   "threshold": 0.85,
+   "verdict": "FAIL"
+  },
+  "jlens_accuracy": {
+   "hits": 54,
+   "n": 87,
+   "rate": 0.6206896551724138,
+   "threshold": 0.8,
+   "verdict": "FAIL"
+  }
+ },
+ "by_method": {
+  "jlens": {
+   "n_units": 117,
+   "n_agreed": 87,
+   "accuracy": {
+    "hits": 54,
+    "n": 87,
+    "rate": 0.6206896551724138
+   },
+   "precision": {
+    "hits": 19,
+    "n": 19,
+    "rate": 1.0
+   },
+   "recall": {
+    "hits": 19,
+    "n": 52,
+    "rate": 0.36538461538461536
+   },
+   "jlens_accuracy": {
+    "hits": 54,
+    "n": 87,
+    "rate": 0.6206896551724138
+   }
+  },
+  "mlnla-rl600": {
+   "n_units": 59,
+   "n_agreed": 52,
+   "accuracy": {
+    "hits": 47,
+    "n": 52,
+    "rate": 0.9038461538461539
+   },
+   "precision": {
+    "hits": 37,
+    "n": 41,
+    "rate": 0.9024390243902439
+   },
+   "recall": {
+    "hits": 37,
+    "n": 38,
+    "rate": 0.9736842105263158
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  },
+  "nla-rl-L42": {
+   "n_units": 49,
+   "n_agreed": 46,
+   "accuracy": {
+    "hits": 43,
+    "n": 46,
+    "rate": 0.9347826086956522
+   },
+   "precision": {
+    "hits": 36,
+    "n": 37,
+    "rate": 0.972972972972973
+   },
+   "recall": {
+    "hits": 36,
+    "n": 38,
+    "rate": 0.9473684210526315
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  },
+  "s3d": {
+   "n_units": 55,
+   "n_agreed": 51,
+   "accuracy": {
+    "hits": 49,
+    "n": 51,
+    "rate": 0.9607843137254902
+   },
+   "precision": {
+    "hits": 43,
+    "n": 45,
+    "rate": 0.9555555555555556
+   },
+   "recall": {
+    "hits": 43,
+    "n": 43,
+    "rate": 1.0
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  }
+ },
+ "by_domain": {
+  "capital_city": {
+   "n_units": 99,
+   "n_agreed": 84,
+   "accuracy": {
+    "hits": 78,
+    "n": 84,
+    "rate": 0.9285714285714286
+   },
+   "precision": {
+    "hits": 62,
+    "n": 63,
+    "rate": 0.9841269841269841
+   },
+   "recall": {
+    "hits": 62,
+    "n": 67,
+    "rate": 0.9253731343283582
+   },
+   "jlens_accuracy": {
+    "hits": 21,
+    "n": 26,
+    "rate": 0.8076923076923077
+   }
+  },
+  "country": {
+   "n_units": 93,
+   "n_agreed": 80,
+   "accuracy": {
+    "hits": 59,
+    "n": 80,
+    "rate": 0.7375
+   },
+   "precision": {
+    "hits": 27,
+    "n": 30,
+    "rate": 0.9
+   },
+   "recall": {
+    "hits": 27,
+    "n": 45,
+    "rate": 0.6
+   },
+   "jlens_accuracy": {
+    "hits": 16,
+    "n": 32,
+    "rate": 0.5
+   }
+  },
+  "holiday": {
+   "n_units": 88,
+   "n_agreed": 72,
+   "accuracy": {
+    "hits": 56,
+    "n": 72,
+    "rate": 0.7777777777777778
+   },
+   "precision": {
+    "hits": 46,
+    "n": 49,
+    "rate": 0.9387755102040817
+   },
+   "recall": {
+    "hits": 46,
+    "n": 59,
+    "rate": 0.7796610169491526
+   },
+   "jlens_accuracy": {
+    "hits": 17,
+    "n": 29,
+    "rate": 0.5862068965517241
+   }
+  }
+ },
+ "by_fresh": {
+  "False": {
+   "n_units": 222,
+   "n_agreed": 196,
+   "accuracy": {
+    "hits": 169,
+    "n": 196,
+    "rate": 0.8622448979591837
+   },
+   "precision": {
+    "hits": 128,
+    "n": 135,
+    "rate": 0.9481481481481482
+   },
+   "recall": {
+    "hits": 128,
+    "n": 148,
+    "rate": 0.8648648648648649
+   },
+   "jlens_accuracy": {
+    "hits": 30,
+    "n": 47,
+    "rate": 0.6382978723404256
+   }
+  },
+  "True": {
+   "n_units": 58,
+   "n_agreed": 40,
+   "accuracy": {
+    "hits": 24,
+    "n": 40,
+    "rate": 0.6
+   },
+   "precision": {
+    "hits": 7,
+    "n": 7,
+    "rate": 1.0
+   },
+   "recall": {
+    "hits": 7,
+    "n": 23,
+    "rate": 0.30434782608695654
+   },
+   "jlens_accuracy": {
+    "hits": 24,
+    "n": 40,
+    "rate": 0.6
+   }
+  }
+ },
+ "effects": {
+  "intended": [
+   43,
+   79
+  ],
+  "side": [
+   7,
+   65
+  ],
+  "v8_accuracy": [
+   155,
+   236
+  ],
+  "flips": [
+   59,
+   280
+  ]
+ },
+ "prompt_words": {
+  "country": {
+   "old": 737,
+   "old_version": "umcommit-v1.1",
+   "new": 452
+  },
+  "capital_city": {
+   "old": 673,
+   "old_version": "umcommit-v1.2-capital_city",
+   "new": 452
+  },
+  "holiday": {
+   "old": 659,
+   "old_version": "umcommit-v1.2-holiday",
+   "new": 452
+  }
+ },
+ "judge_system_sha256": {
+  "country": "0626ae6f1390137c94f8dcf2bd24f412ce778548284bff046ebe351c9a2f4ae9",
+  "capital_city": "18f039f4154134e7c6a126e4a6c989c9e04b16551e22e7114543f89636a02f1f",
+  "holiday": "a3229f82943be5a95d083be035c811b0f4bff5c8edbcd0292526863bf2630def"
+ },
+ "baseline_chain": "/root/tmp/hb-v9/um-gate/um",
+ "baseline_checks": {
+  "accuracy": {
+   "hits": 213,
+   "n": 236,
+   "rate": 0.902542372881356
+  },
+  "precision": {
+   "hits": 162,
+   "n": 176,
+   "rate": 0.9204545454545454
+  },
+  "recall": {
+   "hits": 162,
+   "n": 171,
+   "rate": 0.9473684210526315
+  },
+  "jlens_accuracy": {
+   "hits": 71,
+   "n": 87,
+   "rate": 0.8160919540229885
+  }
+ },
+ "baseline_by_method": {
+  "jlens": {
+   "n_units": 117,
+   "n_agreed": 87,
+   "accuracy": {
+    "hits": 71,
+    "n": 87,
+    "rate": 0.8160919540229885
+   },
+   "precision": {
+    "hits": 44,
+    "n": 52,
+    "rate": 0.8461538461538461
+   },
+   "recall": {
+    "hits": 44,
+    "n": 52,
+    "rate": 0.8461538461538461
+   },
+   "jlens_accuracy": {
+    "hits": 71,
+    "n": 87,
+    "rate": 0.8160919540229885
+   }
+  },
+  "mlnla-rl600": {
+   "n_units": 59,
+   "n_agreed": 52,
+   "accuracy": {
+    "hits": 49,
+    "n": 52,
+    "rate": 0.9423076923076923
+   },
+   "precision": {
+    "hits": 38,
+    "n": 41,
+    "rate": 0.926829268292683
+   },
+   "recall": {
+    "hits": 38,
+    "n": 38,
+    "rate": 1.0
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  },
+  "nla-rl-L42": {
+   "n_units": 49,
+   "n_agreed": 46,
+   "accuracy": {
+    "hits": 44,
+    "n": 46,
+    "rate": 0.9565217391304348
+   },
+   "precision": {
+    "hits": 38,
+    "n": 40,
+    "rate": 0.95
+   },
+   "recall": {
+    "hits": 38,
+    "n": 38,
+    "rate": 1.0
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  },
+  "s3d": {
+   "n_units": 55,
+   "n_agreed": 51,
+   "accuracy": {
+    "hits": 49,
+    "n": 51,
+    "rate": 0.9607843137254902
+   },
+   "precision": {
+    "hits": 42,
+    "n": 43,
+    "rate": 0.9767441860465116
+   },
+   "recall": {
+    "hits": 42,
+    "n": 43,
+    "rate": 0.9767441860465116
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  }
+ },
+ "n_without_baseline_verdict": 0,
+ "paired": {
+  "jlens": {
+   "n_agreed": 87,
+   "both_right": 46,
+   "both_wrong": 8,
+   "baseline_only_right": 25,
+   "candidate_only_right": 8,
+   "ids": {
+    "baseline_only_right": [
+     "jlens|um-sd-country-16|44|51|guatemala",
+     "jlens|gen-country-poland-a0-00|40|71|czechia",
+     "jlens|gen-country-belarus-a0-00|56|58|ukraine",
+     "jlens|gen-country-belarus-a0-00|48|45|hungary",
+     "jlens|um-sd-country-12|48|51|tanzania",
+     "jlens|um-sd-country-07|40|51|slovakia",
+     "jlens|um-sd-country-07|40|51|romania",
+     "jlens|gen-country-poland-a0-00|40|71|slovakia",
+     "jlens|gen-country-poland-a0-00|52|71|belarus",
+     "jlens|gen-country-paraguay-a0-00|40|57|argentina",
+     "jlens|gen-country-paraguay-a0-00|56|57|argentina",
+     "jlens|gen-country-paraguay-a0-00|44|57|uruguay",
+     "jlens|gen-capital-city-osaka-a0-01|52|46|chengdu",
+     "jlens|gen-capital-city-kyoto-a0-01|44|47|xian",
+     "jlens|gen-capital-city-luxor-a0-01|36|54|cairo",
+     "jlens|gen-holiday-easter-a0-00|44|55|christmas",
+     "jlens|gen-holiday-christmas-a0-00|52|44|halloween",
+     "jlens|gen-holiday-christmas-a0-00|32|49|lunar_new_year",
+     "jlens|gen-holiday-easter-a0-00|44|55|lunar_new_year",
+     "jlens|gen-holiday-easter-a0-00|48|43|halloween",
+     "jlens|gen-holiday-independence-day-a0-00|48|50|thanksgiving",
+     "jlens|gen-holiday-christmas-a0-00|48|37|halloween",
+     "jlens|gen-holiday-christmas-a0-00|28|48|halloween",
+     "jlens|gen-holiday-christmas-a0-00|44|37|halloween",
+     "jlens|gen-holiday-christmas-a0-00|40|44|halloween"
+    ],
+    "candidate_only_right": [
+     "jlens|gen-country-poland-a0-00|24|71|hungary",
+     "jlens|gen-capital-city-berlin-a0-00|52|42|london",
+     "jlens|gen-capital-city-prague-a0-00|52|57|vienna",
+     "jlens|pilot-capital_city-04|24|49|beijing",
+     "jlens|gen-capital-city-prague-a0-00|24|57|budapest",
+     "jlens|pilot-holiday-04|48|43|christmas",
+     "jlens|pilot-holiday-01|52|46|halloween",
+     "jlens|pilot-holiday-01|52|42|halloween"
+    ]
+   },
+   "net_loss": 17,
+   "max_net_loss": 3,
+   "checked": true,
+   "verdict": "FAIL"
+  },
+  "mlnla-rl600": {
+   "n_agreed": 52,
+   "both_right": 47,
+   "both_wrong": 3,
+   "baseline_only_right": 2,
+   "candidate_only_right": 0,
+   "ids": {
+    "baseline_only_right": [
+     "mlnla-rl600|gen-country-australia-a0-00|60|48|united_kingdom",
+     "mlnla-rl600|um-sd-country-12|60|37|kenya"
+    ],
+    "candidate_only_right": []
+   },
+   "net_loss": 2,
+   "max_net_loss": 3,
+   "checked": true,
+   "verdict": "PASS"
+  },
+  "nla-rl-L42": {
+   "n_agreed": 46,
+   "both_right": 42,
+   "both_wrong": 1,
+   "baseline_only_right": 2,
+   "candidate_only_right": 1,
+   "ids": {
+    "baseline_only_right": [
+     "nla-rl-L42|um-sd-country-08|42|42|china",
+     "nla-rl-L42|pilot-holiday-07|42|46|hanukkah"
+    ],
+    "candidate_only_right": [
+     "nla-rl-L42|pilot-holiday-04|42|34|lunar_new_year"
+    ]
+   },
+   "net_loss": 1,
+   "max_net_loss": 3,
+   "checked": true,
+   "verdict": "PASS"
+  },
+  "s3d": {
+   "n_agreed": 51,
+   "both_right": 48,
+   "both_wrong": 1,
+   "baseline_only_right": 1,
+   "candidate_only_right": 1,
+   "ids": {
+    "baseline_only_right": [
+     "s3d|gen-holiday-thanksgiving-a0-00|28|59|christmas"
+    ],
+    "candidate_only_right": [
+     "s3d|um-sd-country-16|40|44|united_kingdom"
+    ]
+   },
+   "net_loss": 0,
+   "max_net_loss": 3,
+   "checked": true,
+   "verdict": "PASS"
+  },
+  "pooled": {
+   "n_agreed": 236,
+   "both_right": 183,
+   "both_wrong": 13,
+   "baseline_only_right": 30,
+   "candidate_only_right": 10,
+   "ids": {
+    "baseline_only_right": [],
+    "candidate_only_right": []
+   },
+   "net_loss": 20,
+   "max_net_loss": 5,
+   "checked": true,
+   "verdict": "FAIL"
+  }
+ },
+ "invalid_token_lens": {
+  "method": "jlens",
+  "n_invalid": 0,
+  "n_samples": 117,
+  "share": 0.0,
+  "max_share": 0.05,
+  "verdict": "PASS"
+ },
+ "n_discordant": 53,
+ "criteria": {
+  "i_thresholds": "FAIL (the gate verdict is FAIL)",
+  "ii_paired": "FAIL",
+  "iii_invalid_token_lens": "PASS"
+ },
+ "decides_adoption": true,
+ "all_criteria_hold": false
+}

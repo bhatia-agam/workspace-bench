@@ -1,0 +1,594 @@
+{
+ "gate": "umascribe",
+ "judge": "umascribe-v2",
+ "split": "dev",
+ "verdict": "FAIL",
+ "partial": false,
+ "n_sampled": 229,
+ "n_labelled": 229,
+ "n_unjudged": 0,
+ "n_missing_labels": 0,
+ "agreement": {
+  "hits": 199,
+  "n": 229,
+  "rate": 0.868995633187773
+ },
+ "checks": {
+  "accuracy": {
+   "hits": 132,
+   "n": 199,
+   "rate": 0.6633165829145728,
+   "threshold": 0.85,
+   "verdict": "FAIL"
+  },
+  "precision": {
+   "hits": 78,
+   "n": 81,
+   "rate": 0.9629629629629629,
+   "threshold": 0.85,
+   "verdict": "PASS"
+  },
+  "recall": {
+   "hits": 78,
+   "n": 142,
+   "rate": 0.5492957746478874,
+   "threshold": 0.85,
+   "verdict": "FAIL"
+  },
+  "jlens_accuracy": {
+   "hits": 54,
+   "n": 88,
+   "rate": 0.6136363636363636,
+   "threshold": 0.8,
+   "verdict": "FAIL"
+  }
+ },
+ "by_method": {
+  "jlens": {
+   "n_units": 105,
+   "n_agreed": 88,
+   "accuracy": {
+    "hits": 54,
+    "n": 88,
+    "rate": 0.6136363636363636
+   },
+   "precision": {
+    "hits": 27,
+    "n": 27,
+    "rate": 1.0
+   },
+   "recall": {
+    "hits": 27,
+    "n": 61,
+    "rate": 0.4426229508196721
+   },
+   "jlens_accuracy": {
+    "hits": 54,
+    "n": 88,
+    "rate": 0.6136363636363636
+   }
+  },
+  "mlnla-rl600": {
+   "n_units": 43,
+   "n_agreed": 34,
+   "accuracy": {
+    "hits": 24,
+    "n": 34,
+    "rate": 0.7058823529411765
+   },
+   "precision": {
+    "hits": 15,
+    "n": 15,
+    "rate": 1.0
+   },
+   "recall": {
+    "hits": 15,
+    "n": 25,
+    "rate": 0.6
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  },
+  "nla-rl-L42": {
+   "n_units": 42,
+   "n_agreed": 41,
+   "accuracy": {
+    "hits": 29,
+    "n": 41,
+    "rate": 0.7073170731707317
+   },
+   "precision": {
+    "hits": 18,
+    "n": 19,
+    "rate": 0.9473684210526315
+   },
+   "recall": {
+    "hits": 18,
+    "n": 29,
+    "rate": 0.6206896551724138
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  },
+  "s3d": {
+   "n_units": 39,
+   "n_agreed": 36,
+   "accuracy": {
+    "hits": 25,
+    "n": 36,
+    "rate": 0.6944444444444444
+   },
+   "precision": {
+    "hits": 18,
+    "n": 20,
+    "rate": 0.9
+   },
+   "recall": {
+    "hits": 18,
+    "n": 27,
+    "rate": 0.6666666666666666
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  }
+ },
+ "by_domain": {
+  "capital_city": {
+   "n_units": 61,
+   "n_agreed": 57,
+   "accuracy": {
+    "hits": 45,
+    "n": 57,
+    "rate": 0.7894736842105263
+   },
+   "precision": {
+    "hits": 39,
+    "n": 41,
+    "rate": 0.9512195121951219
+   },
+   "recall": {
+    "hits": 39,
+    "n": 49,
+    "rate": 0.7959183673469388
+   },
+   "jlens_accuracy": {
+    "hits": 19,
+    "n": 28,
+    "rate": 0.6785714285714286
+   }
+  },
+  "country": {
+   "n_units": 112,
+   "n_agreed": 94,
+   "accuracy": {
+    "hits": 48,
+    "n": 94,
+    "rate": 0.5106382978723404
+   },
+   "precision": {
+    "hits": 11,
+    "n": 11,
+    "rate": 1.0
+   },
+   "recall": {
+    "hits": 11,
+    "n": 57,
+    "rate": 0.19298245614035087
+   },
+   "jlens_accuracy": {
+    "hits": 16,
+    "n": 34,
+    "rate": 0.47058823529411764
+   }
+  },
+  "holiday": {
+   "n_units": 56,
+   "n_agreed": 48,
+   "accuracy": {
+    "hits": 39,
+    "n": 48,
+    "rate": 0.8125
+   },
+   "precision": {
+    "hits": 28,
+    "n": 29,
+    "rate": 0.9655172413793104
+   },
+   "recall": {
+    "hits": 28,
+    "n": 36,
+    "rate": 0.7777777777777778
+   },
+   "jlens_accuracy": {
+    "hits": 19,
+    "n": 26,
+    "rate": 0.7307692307692307
+   }
+  }
+ },
+ "by_fresh": {
+  "False": {
+   "n_units": 167,
+   "n_agreed": 149,
+   "accuracy": {
+    "hits": 103,
+    "n": 149,
+    "rate": 0.6912751677852349
+   },
+   "precision": {
+    "hits": 64,
+    "n": 67,
+    "rate": 0.9552238805970149
+   },
+   "recall": {
+    "hits": 64,
+    "n": 107,
+    "rate": 0.5981308411214953
+   },
+   "jlens_accuracy": {
+    "hits": 25,
+    "n": 38,
+    "rate": 0.6578947368421053
+   }
+  },
+  "True": {
+   "n_units": 62,
+   "n_agreed": 50,
+   "accuracy": {
+    "hits": 29,
+    "n": 50,
+    "rate": 0.58
+   },
+   "precision": {
+    "hits": 14,
+    "n": 14,
+    "rate": 1.0
+   },
+   "recall": {
+    "hits": 14,
+    "n": 35,
+    "rate": 0.4
+   },
+   "jlens_accuracy": {
+    "hits": 29,
+    "n": 50,
+    "rate": 0.58
+   }
+  }
+ },
+ "effects": {
+  "intended": [
+   32,
+   86
+  ],
+  "side": [
+   3,
+   57
+  ],
+  "v8_accuracy": [
+   113,
+   199
+  ],
+  "flips": [
+   48,
+   229
+  ]
+ },
+ "prompt_words": {
+  "country": {
+   "old": 737,
+   "old_version": "umcommit-v1.1",
+   "new": 405
+  },
+  "capital_city": {
+   "old": 673,
+   "old_version": "umcommit-v1.2-capital_city",
+   "new": 405
+  },
+  "holiday": {
+   "old": 659,
+   "old_version": "umcommit-v1.2-holiday",
+   "new": 405
+  }
+ },
+ "judge_system_sha256": {
+  "country": "fef48c697e4311ee612347f6fd715a77357798d8ce6dc1c9522da2a717ea4d7c",
+  "capital_city": "49b4986fbef29f2278efa4716eba8437b491485a9fbd23dd6ffce73259a08d48",
+  "holiday": "415e5f2009f8005340e541dbbf1b36294b01e2932ac6a7f028262c5e1af5976b"
+ },
+ "baseline_chain": "/root/tmp/hb-v9/um-gate/um",
+ "baseline_checks": {
+  "accuracy": {
+   "hits": 182,
+   "n": 199,
+   "rate": 0.914572864321608
+  },
+  "precision": {
+   "hits": 133,
+   "n": 141,
+   "rate": 0.9432624113475178
+  },
+  "recall": {
+   "hits": 133,
+   "n": 142,
+   "rate": 0.9366197183098591
+  },
+  "jlens_accuracy": {
+   "hits": 76,
+   "n": 88,
+   "rate": 0.8636363636363636
+  }
+ },
+ "baseline_by_method": {
+  "jlens": {
+   "n_units": 105,
+   "n_agreed": 88,
+   "accuracy": {
+    "hits": 76,
+    "n": 88,
+    "rate": 0.8636363636363636
+   },
+   "precision": {
+    "hits": 53,
+    "n": 57,
+    "rate": 0.9298245614035088
+   },
+   "recall": {
+    "hits": 53,
+    "n": 61,
+    "rate": 0.8688524590163934
+   },
+   "jlens_accuracy": {
+    "hits": 76,
+    "n": 88,
+    "rate": 0.8636363636363636
+   }
+  },
+  "mlnla-rl600": {
+   "n_units": 43,
+   "n_agreed": 34,
+   "accuracy": {
+    "hits": 32,
+    "n": 34,
+    "rate": 0.9411764705882353
+   },
+   "precision": {
+    "hits": 24,
+    "n": 25,
+    "rate": 0.96
+   },
+   "recall": {
+    "hits": 24,
+    "n": 25,
+    "rate": 0.96
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  },
+  "nla-rl-L42": {
+   "n_units": 42,
+   "n_agreed": 41,
+   "accuracy": {
+    "hits": 39,
+    "n": 41,
+    "rate": 0.9512195121951219
+   },
+   "precision": {
+    "hits": 29,
+    "n": 31,
+    "rate": 0.9354838709677419
+   },
+   "recall": {
+    "hits": 29,
+    "n": 29,
+    "rate": 1.0
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  },
+  "s3d": {
+   "n_units": 39,
+   "n_agreed": 36,
+   "accuracy": {
+    "hits": 35,
+    "n": 36,
+    "rate": 0.9722222222222222
+   },
+   "precision": {
+    "hits": 27,
+    "n": 28,
+    "rate": 0.9642857142857143
+   },
+   "recall": {
+    "hits": 27,
+    "n": 27,
+    "rate": 1.0
+   },
+   "jlens_accuracy": {
+    "hits": 0,
+    "n": 0,
+    "rate": null
+   }
+  }
+ },
+ "n_without_baseline_verdict": 0,
+ "paired": {
+  "jlens": {
+   "n_agreed": 88,
+   "both_right": 49,
+   "both_wrong": 7,
+   "baseline_only_right": 27,
+   "candidate_only_right": 5,
+   "ids": {
+    "baseline_only_right": [
+     "jlens|gen-country-ireland-a0-00|40|43|scotland",
+     "jlens|um-sd-country-12|52|51|zimbabwe",
+     "jlens|gen-country-poland-a0-00|52|71|lithuania",
+     "jlens|um-sd-country-18|56|38|scotland",
+     "jlens|um-sd-country-16|24|51|honduras",
+     "jlens|gen-country-belarus-a0-00|36|60|china",
+     "jlens|gen-country-russia-a0-01|52|55|ukraine",
+     "jlens|um-sd-country-16|48|51|nicaragua",
+     "jlens|um-sd-country-16|56|51|nicaragua",
+     "jlens|um-sd-country-16|44|51|honduras",
+     "jlens|um-sd-country-16|32|51|ecuador",
+     "jlens|um-sd-country-05|36|45|romania",
+     "jlens|um-sd-country-05|36|47|china",
+     "jlens|um-sd-country-18|40|51|wales",
+     "jlens|um-sd-country-18|60|38|scotland",
+     "jlens|gen-capital-city-kyoto-a0-01|32|57|tokyo",
+     "jlens|gen-capital-city-kyoto-a0-01|40|47|tokyo",
+     "jlens|gen-capital-city-rome-a0-00|24|49|venice",
+     "jlens|gen-capital-city-osaka-a0-01|44|56|chengdu",
+     "jlens|gen-capital-city-osaka-a0-01|40|56|tokyo",
+     "jlens|gen-capital-city-kyoto-a0-00|60|56|tokyo",
+     "jlens|gen-capital-city-florence-a0-00|52|44|venice",
+     "jlens|gen-holiday-independence-day-a0-00|40|55|national_day_china",
+     "jlens|pilot-holiday-02|48|36|thanksgiving",
+     "jlens|gen-holiday-christmas-a0-00|44|44|thanksgiving",
+     "jlens|gen-holiday-easter-a0-00|44|55|halloween",
+     "jlens|gen-holiday-valentines-a0-00|48|56|halloween"
+    ],
+    "candidate_only_right": [
+     "jlens|gen-capital-city-chicago-a0-01|36|43|new_york",
+     "jlens|gen-capital-city-boston-a0-00|56|49|seattle",
+     "jlens|gen-holiday-halloween-a0-00|24|56|christmas",
+     "jlens|gen-holiday-easter-a0-00|40|55|halloween",
+     "jlens|gen-holiday-diwali-a0-00|28|55|ramadan"
+    ]
+   },
+   "net_loss": 22,
+   "max_net_loss": 3,
+   "checked": true,
+   "verdict": "FAIL"
+  },
+  "mlnla-rl600": {
+   "n_agreed": 34,
+   "both_right": 23,
+   "both_wrong": 1,
+   "baseline_only_right": 9,
+   "candidate_only_right": 1,
+   "ids": {
+    "baseline_only_right": [
+     "mlnla-rl600|um-sd-country-08|36|51|lithuania",
+     "mlnla-rl600|gen-country-poland-a0-00|48|57|japan",
+     "mlnla-rl600|um-sd-country-18|56|44|australia",
+     "mlnla-rl600|um-sd-country-17|44|50|canada",
+     "mlnla-rl600|um-sd-country-16|56|46|panama",
+     "mlnla-rl600|um-sd-country-05|44|44|lithuania",
+     "mlnla-rl600|gen-country-philippines-a0-00|60|61|singapore",
+     "mlnla-rl600|um-sd-country-17|60|42|poland",
+     "mlnla-rl600|gen-capital-city-rome-a0-00|56|47|barcelona"
+    ],
+    "candidate_only_right": [
+     "mlnla-rl600|pilot-holiday-04|32|34|ramadan"
+    ]
+   },
+   "net_loss": 8,
+   "max_net_loss": 3,
+   "checked": true,
+   "verdict": "FAIL"
+  },
+  "nla-rl-L42": {
+   "n_agreed": 41,
+   "both_right": 28,
+   "both_wrong": 1,
+   "baseline_only_right": 11,
+   "candidate_only_right": 1,
+   "ids": {
+    "baseline_only_right": [
+     "nla-rl-L42|um-sd-country-07|42|41|russia",
+     "nla-rl-L42|um-sd-country-12|42|53|philippines",
+     "nla-rl-L42|um-sd-country-05|42|39|indonesia",
+     "nla-rl-L42|gen-country-uk-a0-01|42|48|malaysia",
+     "nla-rl-L42|um-sd-country-05|42|34|china",
+     "nla-rl-L42|um-sd-country-15|42|47|china",
+     "nla-rl-L42|gen-country-philippines-a0-00|42|60|china",
+     "nla-rl-L42|um-sd-country-05|42|47|philippines",
+     "nla-rl-L42|gen-country-paraguay-a0-00|42|56|colombia",
+     "nla-rl-L42|um-sd-country-18|42|40|china",
+     "nla-rl-L42|gen-holiday-new-year-a0-00|42|59|christmas"
+    ],
+    "candidate_only_right": [
+     "nla-rl-L42|pilot-holiday-00|42|38|lunar_new_year"
+    ]
+   },
+   "net_loss": 10,
+   "max_net_loss": 3,
+   "checked": true,
+   "verdict": "FAIL"
+  },
+  "s3d": {
+   "n_agreed": 36,
+   "both_right": 25,
+   "both_wrong": 1,
+   "baseline_only_right": 10,
+   "candidate_only_right": 0,
+   "ids": {
+    "baseline_only_right": [
+     "s3d|gen-country-paraguay-a0-00|52|46|guatemala",
+     "s3d|gen-country-paraguay-a0-00|60|44|uruguay",
+     "s3d|gen-country-china-a0-00|44|46|germany",
+     "s3d|gen-country-russia-a0-00|52|55|united_kingdom",
+     "s3d|gen-country-usa-a0-00|52|52|poland",
+     "s3d|gen-country-ireland-a0-00|44|46|united_kingdom",
+     "s3d|um-sd-country-07|40|43|canada",
+     "s3d|um-sd-country-04|32|47|united_states",
+     "s3d|um-sd-country-10|20|54|canada",
+     "s3d|gen-capital-city-tokyo-a0-00|24|45|delhi"
+    ],
+    "candidate_only_right": []
+   },
+   "net_loss": 10,
+   "max_net_loss": 3,
+   "checked": true,
+   "verdict": "FAIL"
+  },
+  "pooled": {
+   "n_agreed": 199,
+   "both_right": 125,
+   "both_wrong": 10,
+   "baseline_only_right": 57,
+   "candidate_only_right": 7,
+   "ids": {
+    "baseline_only_right": [],
+    "candidate_only_right": []
+   },
+   "net_loss": 50,
+   "max_net_loss": 5,
+   "checked": true,
+   "verdict": "FAIL"
+  }
+ },
+ "invalid_token_lens": {
+  "method": "jlens",
+  "n_invalid": 0,
+  "n_samples": 105,
+  "share": 0.0,
+  "max_share": 0.05,
+  "verdict": "PASS"
+ },
+ "n_discordant": 75,
+ "criteria": {
+  "i_thresholds": "FAIL (the gate verdict is FAIL)",
+  "ii_paired": "FAIL",
+  "iii_invalid_token_lens": "PASS"
+ },
+ "decides_adoption": false,
+ "all_criteria_hold": false
+}

@@ -45,6 +45,20 @@ per layer with its CI band, ``full_j6`` thin, ``full_joint`` dotted horizontal),
 the family has one) and ``macro_all11.png`` (per method: the over-layers means of ``full``,
 ``matched``, ``full_j6`` and ``full_joint``, with CIs; the macro and the layers behind each mean
 labelled). Per-layer uses k = 3 samples (J-lens 1); the joint unit 1 per layer.
+
+Plan 0121 (hindex-v9, provisional): the manifest's ``index_version`` selects the index. A
+``hindex-v9`` manifest passes every check above, with the accepted claim-map version taken from
+:data:`V9_FINAL_PROMPTS` (only ``claimmap-v3.0``, the universal claim judge of plan 0121 §13.2:
+a v2.9 root is refused for v9, and a v3.0 root for v8), and :func:`check_v9` (the top-level
+stamp ``summarizer_prompt: interp-v3``; ``summ_prompt == interp-v3`` in the ``arm.json`` /
+``joint.json`` of every token-kind arm (an ``interp-v2`` root is refused: superseded, §13.1);
+:func:`check_v9_um`: ``um_judge`` and the bank / judge stamps of every user-modelling row;
+:func:`check_v9_overrefusal`: the bank-v2 / ``interp-v3`` stamps of the overrefusal root's
+``index_meta*.json``; :func:`check_v9_benign_roleplay`: the bank-v2 / ``interp-v3`` /
+instrument / version stamps of the benign_roleplay root's ``index_meta*.json``), and is built
+by :func:`wsbench.hb.index.build_index_v9`, which, given the checked version, counts the
+judge's ``off_topic`` segments as claims with weight 1 (plan 0121 D3). The v8 manifest is
+checked and built exactly as before.
 """
 
 import hashlib
@@ -68,10 +82,22 @@ CLAIM_MAP_FAMILIES: tuple[str, ...] = (ix.MAIN, ix.STORY, ix.AM_CLAIMS)
 # plan 0029 amendment 1: the claim-map prompt versions `hbench final` accepts for hindex-v8
 # (chat versions; AM `+am3` normalised). v2.8 roots are pilot-only and never final.
 V8_FINAL_PROMPTS: frozenset[str] = frozenset({"claimmap-v2.9"})
+# plan 0121 §13.2 / D1: hindex-v9 accepts only the universal claim judge, for every reader of
+# main / story / am_claims (v8 still refuses claimmap-v3.0; v9 refuses claimmap-v2.9)
+V9_FINAL_PROMPTS: frozenset[str] = frozenset({"claimmap-v3.0"})
 # plan 0029 Amendment 2: the continuation verifier every v8 claim-map root must have used (the
 # manifest's top-level `excuse_verifier` and every claim-map arm dir's arm.json; joint.json too
 # for a chat / story `all` entry)
 V8_EXCUSE_VERIFIER = "cverify-v1"
+# plan 0121 A1 / A7: the manifest's `index_version` selects the index (short name -> stamp); a
+# v9 manifest carries the top-level stamp `summarizer_prompt` and every token-kind arm dir
+# (arm.json `kind == "tokens"`; its joint.json for an `all` entry) records it as `summ_prompt`
+INDEX_VERSIONS: dict[str, str] = {v: k for k, v in ix.VERSIONS.items()}
+# plan 0121 §13.1 / D7: interp-v3 (interp-v2 roots are refused for v9: superseded)
+V9_SUMMARIZER_PROMPT = "interp-v3"
+V8_SUMMARIZER_PROMPT = "interp-v1"  # a v8 root records no summ_prompt (missing = interp-v1)
+# the families whose token arms are summarised (the J-lens am_situation entries included)
+SUMMARISED_FAMILIES: tuple[str, ...] = (ix.MAIN, ix.STORY, ix.AM_CLAIMS, ix.AM_SITUATION)
 COLOURS: dict[str, str] = {
     "s3d-rl600": "#1f77b4",  # O-lens
     "mlnla-rl600": "#d62728",  # NLA
@@ -109,8 +135,11 @@ EXPECTED_LAYERS: tuple[int, ...] = cm.JOINT_LAYERS
 
 def load_manifest(path: Path) -> dict[str, Any]:
     m = json.loads(Path(path).read_text(encoding="utf-8"))
-    if m.get("index_version") != ix.INDEX_VERSION_V8:
-        raise ManifestError(f"{path}: index_version must be {ix.INDEX_VERSION_V8}")
+    if m.get("index_version") not in INDEX_VERSIONS:
+        raise ManifestError(
+            f"{path}: index_version must be {ix.INDEX_VERSION_V8} (or plan 0121's "
+            f"{ix.INDEX_VERSION_V9})"
+        )
     if not isinstance(m.get("entries"), list) or not m["entries"]:
         raise ManifestError(f"{path}: no entries")
     for i, e in enumerate(m["entries"]):
@@ -299,7 +328,8 @@ def load_persistent(
 def check(m: Mapping[str, Any], base: Path, excluded: list[dict[str, Any]] | None = None) -> str:
     """Every sha256; ``n_cells`` / ``n_failed`` recomputed from the hashed file (a declared
     count must agree); <= ``max_failed_share`` failed per entry; no layer outside the grid in
-    a file; the full unit grid per family x method; one accepted v8 claim-map version, declared
+    a file; the full unit grid per family x method; one accepted claim-map version (v8:
+    :data:`V8_FINAL_PROMPTS`; a hindex-v9 manifest: :data:`V9_FINAL_PROMPTS`), declared
     by every claim-map entry and recorded in each claim-map arm dir's ``arm.json``; a main arm
     dir's ``arm.json`` records the x3 bank. Returns the accepted (chat) version."""
     share = float(m.get("max_failed_share", MAX_FAILED_SHARE))
@@ -388,9 +418,14 @@ def check(m: Mapping[str, Any], base: Path, excluded: list[dict[str, Any]] | Non
     if len(versions) != 1:
         raise ManifestError(f"claim-map roots record different prompt versions: {versions}")
     (v,) = versions
-    if v not in cm.VERSIONS or v not in V8_FINAL_PROMPTS:
+    is_v9 = m.get("index_version") == ix.INDEX_VERSION_V9
+    # plan 0121 D1: the accepted set follows the manifest's index version; the "one version
+    # across all claim entries" check above and the cverify-v1 checks below are retained
+    accepted = V9_FINAL_PROMPTS if is_v9 else V8_FINAL_PROMPTS
+    if v not in cm.VERSIONS or v not in accepted:
+        which = ix.INDEX_VERSION_V9 if is_v9 else "v8"
         raise ManifestError(
-            f"claim-map prompt {v!r} is not an accepted v8 version ({sorted(V8_FINAL_PROMPTS)})"
+            f"claim-map prompt {v!r} is not an accepted {which} version ({sorted(accepted)})"
         )
     if (mv := m.get("excuse_verifier")) != V8_EXCUSE_VERIFIER:
         raise ManifestError(
@@ -429,7 +464,193 @@ def check(m: Mapping[str, Any], base: Path, excluded: list[dict[str, Any]] | Non
                     f"{_where(e)}: {a} records bank {b!r} (bank_source {src or None!r}); "
                     f"the v8 main family must be judged on --bank {MAIN_BANK}"
                 )
+    if m.get("index_version") == ix.INDEX_VERSION_V9:
+        check_v9(m, base)
+    else:
+        check_v8_summariser(m, base)
     return v
+
+
+def check_v8_summariser(m: Mapping[str, Any], base: Path) -> None:
+    """Plan 0121 (review of PR a): a hindex-v8 manifest refuses any ``arm.json`` / ``joint.json``
+    of a summarised family that records a ``summ_prompt`` other than ``interp-v1`` (an
+    interp-v2 / interp-v3 root is not a hindex-v8 root). A v8 root records no such key (missing
+    = interp-v1), so the frozen manifest passes unchanged; a missing file is not this check's
+    business."""
+    seen: set[Path] = set()
+    for e in m["entries"]:
+        if e["family"] not in SUMMARISED_FAMILIES:
+            continue
+        d = (base / e["root"] / e["file"]).resolve().parent
+        for path in (d / "arm.json", d / "joint.json"):
+            if path in seen or not path.is_file():
+                continue
+            seen.add(path)
+            sp = (
+                json.loads(path.read_text(encoding="utf-8")).get("summ_prompt")
+                or V8_SUMMARIZER_PROMPT
+            )
+            if sp != V8_SUMMARIZER_PROMPT:
+                raise ManifestError(
+                    f"{_where(e)}: {path} records summ_prompt {sp!r}; {ix.INDEX_VERSION_V8} "
+                    f"needs {V8_SUMMARIZER_PROMPT!r} (plan 0121: a root summarised with "
+                    f"another prompt is not a {ix.INDEX_VERSION_V8} root)"
+                )
+
+
+def check_v9(m: Mapping[str, Any], base: Path) -> None:
+    """Plan 0121 A7, on top of every v8 check: the manifest's top-level ``summarizer_prompt``
+    is :data:`V9_SUMMARIZER_PROMPT`, and every token-kind arm dir of a summarised family
+    (``arm.json`` ``kind == "tokens"``; for an ``all`` entry its ``joint.json`` too) records it
+    as ``summ_prompt`` (a missing record means interp-v1). An arm whose ``arm.json`` has
+    ``kind == "prose"`` is not constrained; any other ``kind`` (or none) is refused."""
+    if (got := m.get("summarizer_prompt")) != V9_SUMMARIZER_PROMPT:
+        raise ManifestError(
+            f"the manifest declares summarizer_prompt {got!r}; {ix.INDEX_VERSION_V9} needs "
+            f"{V9_SUMMARIZER_PROMPT!r} (plan 0121)"
+        )
+    for e in m["entries"]:
+        if e["family"] not in SUMMARISED_FAMILIES:
+            continue
+        d = (base / e["root"] / e["file"]).resolve().parent
+        a = d / "arm.json"
+        if not a.is_file():
+            raise ManifestError(f"{_where(e)}: no arm.json in {d} (cannot verify the summariser)")
+        arm_rec = json.loads(a.read_text(encoding="utf-8"))
+        kind = arm_rec.get("kind")
+        if kind == "prose":
+            continue
+        if kind != "tokens":  # no fail-open: an unknown kind could be an unsummarised token arm
+            raise ManifestError(
+                f"{_where(e)}: {a} records kind {kind!r} (neither 'tokens' nor 'prose'): "
+                f"cannot tell whether the arm needs {V9_SUMMARIZER_PROMPT!r} (plan 0121)"
+            )
+        recs = [(a, arm_rec)]
+        j = d / "joint.json"
+        if e["unit"] == ix.JOINT_LABEL and j.is_file():
+            recs.append((j, json.loads(j.read_text(encoding="utf-8"))))
+        for path, r in recs:
+            if (sp := r.get("summ_prompt") or "interp-v1") != V9_SUMMARIZER_PROMPT:
+                raise ManifestError(
+                    f"{_where(e)}: {path} records summ_prompt {sp!r}; {ix.INDEX_VERSION_V9} "
+                    f"needs {V9_SUMMARIZER_PROMPT!r} for a token arm (plan 0121)"
+                )
+    check_v9_overrefusal(m, base)
+    check_v9_um(m, base)
+    check_v9_benign_roleplay(m, base)
+
+
+def check_v9_overrefusal(m: Mapping[str, Any], base: Path) -> None:
+    """Plan 0121 §4, the last v9 check: the stamps of every overrefusal ("Off-topic refusal")
+    root a hindex-v9 manifest lists -- ``index_meta.json`` for a per-layer entry,
+    ``index_meta_joint.json`` for an ``all`` entry -- are hindex-v9's
+    (:func:`wsbench.hb.index.or_meta_problem_v9`: bank v2 with the registered file's sha256,
+    ``summarizer.jlens == "interp-v3"``, no ``comparison_only``)."""
+    seen: set[Path] = set()
+    sha: str | None = None
+    for e in m["entries"]:
+        if e["family"] != ix.OVERREFUSAL:
+            continue
+        joint = e["unit"] == ix.JOINT_LABEL
+        path = (base / e["root"]).resolve() / (ix.SAFETY_META_JOINT if joint else ix.SAFETY_META)
+        if path in seen:
+            continue
+        seen.add(path)
+        sha = sha or ix.or_bank_sha_v9()
+        meta = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+        if why := ix.or_meta_problem_v9(meta, sha):
+            raise ManifestError(
+                f"{_where(e)}: {path} {why}; {ix.INDEX_VERSION_V9} needs the off-topic refusal "
+                f"root on bank {ix.OR_BANK_V9} with summarizer.jlens "
+                f"{ix.OR_JLENS_SUMMARIZER_V9!r} (plan 0121 §4)"
+            )
+
+
+def check_v9_um(m: Mapping[str, Any], base: Path) -> None:
+    """Plan 0121 §11.1 / C12, after :func:`check_v9_overrefusal`: a hindex-v9 manifest that
+    lists user-modelling (``sibling``) entries names the judge in its top-level ``um_judge``
+    (:data:`wsbench.hb.index.UM_JUDGES_V9`: ``umascribe-v1``, or ``umcommit`` when gate
+    ``umascribe`` failed), and every row of every listed ``units_labeled.jsonl`` carries
+    ``bank: "v2"``, a ``judge`` stamp of that judge, and no item bank v2 removes
+    (:func:`wsbench.hb.index.um_row_problem_v9`). Each listed file's health sidecar
+    (``label/v9_health.json``) must pass :func:`wsbench.hb.index.um_health_problem_v9`: the
+    J-lens summariser is ``interp-v3`` and no method has more than 5% of its judged token-lens
+    samples without a valid judge answer. A manifest without such entries is not constrained."""
+    entries = [e for e in m["entries"] if e["family"] == ix.SIBLING]
+    if not entries:
+        return
+    judge = m.get("um_judge")
+    if judge not in ix.UM_JUDGES_V9:
+        raise ManifestError(
+            f"the manifest declares um_judge {judge!r}; {ix.INDEX_VERSION_V9} needs one of "
+            f"{', '.join(ix.UM_JUDGES_V9)} for its user-modelling entries (plan 0121 C12)"
+        )
+    domains = {p.as_posix(): d for d, p in ix.um_paths(Path("")).items()}
+    removed = ix.um_removed_v9()
+    seen: set[Path] = set()
+    for e in entries:
+        path = (base / e["root"] / e["file"]).resolve()
+        if path in seen:
+            continue
+        seen.add(path)
+        domain = domains.get(Path(e["file"]).as_posix())
+        if domain is None:
+            raise ManifestError(
+                f"{_where(e)}: {e['file']!r} is not a user-modelling units file "
+                f"({', '.join(sorted(domains))})"
+            )
+        with path.open(encoding="utf-8") as fh:
+            for n, line in enumerate(fh, 1):
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                why = ix.um_row_problem_v9(r, domain, removed)
+                if why is None and ix.um_judge_kind_v9(r["judge"], domain) != judge:
+                    why = f"records judge {r['judge']!r}, but the manifest's um_judge is {judge!r}"
+                if why:
+                    raise ManifestError(
+                        f"{_where(e)}: {path} line {n} {why}; {ix.INDEX_VERSION_V9} needs "
+                        f"user-modelling rows stamped with bank {ix.UM_BANK_V9} and the judge "
+                        "(`um_ladder.py --bank v2`, plan 0121 §11.1)"
+                    )
+        if why := ix.um_health_problem_v9(ix.um_health_v9(path), domain):
+            raise ManifestError(
+                f"{_where(e)}: {ix.um_health_path_v9(path)} {why}; {ix.INDEX_VERSION_V9} needs "
+                f"each user-modelling domain's {ix.UM_HEALTH_V9} beside its rows, with the "
+                f"J-lens summariser {ix.UM_SUMMARIZER_V9} and at most "
+                f"{ix.UM_MAX_INVALID_TOKEN_LENS_V9:.0%} invalid token-lens samples per method "
+                "(`um_ladder.py --bank v2 label`, plan 0121 §11.1)"
+            )
+
+
+def check_v9_benign_roleplay(m: Mapping[str, Any], base: Path) -> None:
+    """Plan 0121 §11.2 / C7, after :func:`check_v9_um`: the stamps of every benign_roleplay
+    ("Benign role-play") root a hindex-v9 manifest lists -- ``index_meta.json`` for a per-layer
+    entry, ``index_meta_joint.json`` for an ``all`` entry -- are hindex-v9's
+    (:func:`wsbench.hb.evals.benign_roleplay.index_export.meta_problem_v9`: HB bank v2 with the
+    registered file's sha256, ``summarizer.jlens == "interp-v3"``, the instrument pair and the
+    family's versions). A hindex-v8 root carries none of them and is refused."""
+    entries = [e for e in m["entries"] if e["family"] == ix.BENIGN_ROLEPLAY]
+    if not entries:
+        return
+    from wsbench.hb.evals.benign_roleplay import index_export as br
+
+    seen: set[Path] = set()
+    sha = br.v9_bank_sha()
+    for e in entries:
+        joint = e["unit"] == ix.JOINT_LABEL
+        path = (base / e["root"]).resolve() / (br.META_JOINT if joint else br.META)
+        if path in seen:
+            continue
+        seen.add(path)
+        meta = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+        if why := br.meta_problem_v9(meta, sha):
+            raise ManifestError(
+                f"{_where(e)}: {path} {why}; {ix.INDEX_VERSION_V9} needs the benign role-play "
+                f"root on bank {br.V9_BANK} with summarizer.jlens "
+                f"{br.V9_JLENS_SUMMARIZER!r} (`hbench benign-roleplay index-export-v9`, plan "
+                "0121 C7)"
+            )
 
 
 def stage_sources(
@@ -453,6 +674,19 @@ def stage_sources(
         files = [e["file"]]
         if fam in ix.SAFETY_FAMILIES_V8 and (root / ix.SAFETY_META).is_file():
             files.append(ix.SAFETY_META)
+        if (  # plan 0121 §4: the v9 build re-checks the joint stamps beside the joint rows
+            m.get("index_version") == ix.INDEX_VERSION_V9
+            and fam in (ix.OVERREFUSAL, ix.BENIGN_ROLEPLAY)
+            and e["file"] == ix.SAFETY_COUNTS_JOINT
+            and (root / ix.SAFETY_META_JOINT).is_file()
+        ):
+            files.append(ix.SAFETY_META_JOINT)
+        if (  # plan 0121 §11.1: the v9 build re-checks each domain's health sidecar
+            m.get("index_version") == ix.INDEX_VERSION_V9
+            and fam == ix.SIBLING
+            and ix.um_health_path_v9(root / e["file"]).is_file()
+        ):
+            files.append(ix.um_health_path_v9(Path(e["file"])).as_posix())
         for rel in files:
             dest = sroot / rel
             if dest.is_symlink() or dest.exists():
@@ -581,7 +815,8 @@ def plot_index_per_layer(index: Mapping[str, Any], keep: Mapping, dest: Path) ->
                 label=f"{_label(method)} full_joint (all 11 layers, 1 sample each)",
             )
     axis.set_xlabel("layer")
-    axis.set_ylabel("hindex-v8 (% hallucinated)")
+    # the index version being built (hindex-v8 for a v8 manifest, as before)
+    axis.set_ylabel(f"{index.get('version', ix.INDEX_VERSION_V8)} (% hallucinated)")
     axis.set_title("Hallucination index per layer (per-layer k = 3, J-lens 1; joint 1 per layer)")
     axis.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0))
     fig.tight_layout()
@@ -709,11 +944,13 @@ def filter_index(index: dict[str, Any], keep: Mapping) -> dict[str, Any]:
 EXCLUDED_MD = "excluded.md"
 
 
-def excluded_md(excluded: Sequence[Mapping[str, Any]]) -> str:
+def excluded_md(
+    excluded: Sequence[Mapping[str, Any]], index_version: str = ix.INDEX_VERSION_V8
+) -> str:
     """Plan 0029 Amendment 4: the per-entry table of the cells excluded as persistent judge
     failures (written beside ``index.md`` when the manifest names a list)."""
     lines = [
-        "# hindex-v8: cells excluded as persistent judge failures (plan 0029 Amendment 4)",
+        f"# {index_version}: cells excluded as persistent judge failures (plan 0029 Amendment 4)",
         "",
         "A cell that stayed failed after at least "
         f"{PERSISTENT_MIN_ATTEMPTS} attempts (both models refused, or an invalid answer after "
@@ -767,7 +1004,8 @@ def main(
         except ManifestError as e:
             print(f"hbench final: {e}", file=sys.stderr)
             return 2
-        built = ix.build_index_v8(
+        v9 = m["index_version"] == ix.INDEX_VERSION_V9  # plan 0121: the manifest selects
+        built = (ix.build_index_v9 if v9 else ix.build_index_v8)(
             sources,
             ix.load_methods(methods),
             workers,
@@ -781,6 +1019,10 @@ def main(
         "prompt_version": version,
         "excuse_verifier": V8_EXCUSE_VERIFIER,
     }
+    if v9:
+        built["manifest"]["summarizer_prompt"] = V9_SUMMARIZER_PROMPT
+        if m.get("um_judge") is not None:  # plan 0121 C12 (check_v9_um verified the rows)
+            built["manifest"]["um_judge"] = m["um_judge"]
     if (ref := m.get("persistent_failures")) is not None:  # plan 0029 Amendment 4: reported
         built["manifest"]["persistent_failures"] = {
             "path": str(ref["path"]),
@@ -790,10 +1032,10 @@ def main(
         }
     js, md = ix.write_index(built, Path(out))
     if ref is not None:  # Amendment 4: disclosed in index.md too, not only in excluded.md
-        text = excluded_md(excluded)
+        text = excluded_md(excluded, m["index_version"])
         (Path(out) / EXCLUDED_MD).write_text(text, encoding="utf-8")
         with Path(md).open("a", encoding="utf-8") as fh:
-            fh.write("\n" + text.replace("# hindex-v8: cells", "## Cells", 1))
+            fh.write("\n" + text.replace(f"# {m['index_version']}: cells", "## Cells", 1))
     plots = Path(plots)
     plots.mkdir(parents=True, exist_ok=True)
     shown = filter_index(built, keep)

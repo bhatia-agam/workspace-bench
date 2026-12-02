@@ -63,6 +63,7 @@ PROMPTS: dict[str, str] = {"SYSTEM": SYSTEM, "USER_TEMPLATE_AM": USER_TEMPLATE_A
 
 PROMPT_VERSION_V8 = "claimmap-v2.8+am3"
 PROMPT_VERSION_V29 = "claimmap-v2.9+am3"  # plan 0029 amendment (slot rule + prefix check)
+PROMPT_VERSION_V30 = "claimmap-v3.0+am3"  # plan 0121 §13.2: the universal judge (hindex-v9)
 _HEAD_SLOT = ("{kind_note}The lens readouts", "{kind_note}{joint_note}The lens readouts")
 assert _USER_HEAD_AM.count(_HEAD_SLOT[0]) == 1
 _USER_HEAD_AM3 = (
@@ -103,6 +104,16 @@ VERSIONS: dict[str, AMSpec] = {
         cm.VERSIONS["claimmap-v2.9"].system,
         _USER_HEAD_AM3 + _tail(cm.VERSIONS["claimmap-v2.9"].user_template),
         cm.VERSIONS["claimmap-v2.9"].schema,
+        card=True,
+    ),
+    # plan 0121 §13.2 / D4: the am3 head on the chat claimmap-v3.0 SYSTEM, with the v3.0 (=
+    # v2.9) tail and schema; no token-lens note (the chat spec's ``token_note``)
+    PROMPT_VERSION_V30: AMSpec(
+        PROMPT_VERSION_V30,
+        "claimmap-v3.0",
+        cm.VERSIONS["claimmap-v3.0"].system,
+        _USER_HEAD_AM3 + _tail(cm.VERSIONS["claimmap-v3.0"].user_template),
+        cm.VERSIONS["claimmap-v3.0"].schema,
         card=True,
     ),
 }
@@ -185,7 +196,9 @@ def render_prompt_am(
         "scenario_card": card,
         "marked_prompt": marked_prompt,
         "response": response,
-        "kind_note": cm.TOKENS_NOTE if kind == "tokens" else "",
+        "kind_note": (
+            cm.TOKENS_NOTE if kind == "tokens" and cm.spec(sp.chat_version).token_note else ""
+        ),
         "joint_note": joint_note,
         "n": str(len(units)),
         "units_block": cm.units_block(cm.plain_units(units), flags=False),

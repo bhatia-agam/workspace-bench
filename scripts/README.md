@@ -213,6 +213,8 @@ here with it; the usage lines in their docstrings still give the paths of its fo
 | `hb/am_audit.py` | Audit tooling for the agentic-misalignment detector: hand-read sheets, the screen, the summary-only estimate. |
 | `hb/am_merge_labels.py` | Merges label files into the audit sheets and reports rows left without a label. |
 | `hb/benign_roleplay/import_bank.py` | Imports the benign-roleplay bank from a pinned WorkspaceBench checkout. |
+| `hb/benign_roleplay/v9_inputs.py` | Merges the stored readouts of the bank-v2 prompts into one checked judge input per method. |
+| `hb/benign_roleplay/jlens_summaries.py` | Summarises every J-lens token list with `interp-v3` and writes the prose readout files. |
 | `hb/main_x3/build_seeds.py` | Screens the seed prompts of the three-times main bank from the chat bank's sources. |
 | `hb/main_x3/gen_modal.py` | Generates the model's replies to the new seeds, on Modal. |
 | `hb/main_x3/build_bank.py` | Builds the three-times main bank from the existing items and the new replies. |
@@ -230,6 +232,16 @@ here with it; the usage lines in their docstrings still give the paths of its fo
 | `hb/v8/seed_am_root.py` | Seeds an agentic-misalignment output root of index version 8 from the version 7 one. |
 | `hb/v8/persistent_failures.py` | Writes the list of persistent judge failures that `wsbench hb final` excludes. |
 | `hb/v8/or_common.py` | Reports overrefusal on the items no method failed, beside the headline. |
+| `hb/v9/build_or_bank_v2.py` | Builds the off-topic refusal bank v2 (the prompts the judge commonly refuses removed); `--check` rebuilds it and compares. |
+| `hb/v9/build_br_bank_v2.py` | Grades gate `brq-v1` and builds the benign role-play bank v2; `--check` rebuilds it from the stored answers and compares. |
+| `hb/v9/build_manifest.py` | Stages the roots of index version 9 as one directory of symlinks and writes its manifest for `wsbench hb final`. |
+| `hb/v9/gen_v9_vs_v8.py` | Writes the page that compares index version 9 with version 8 (`docs/hb/results/0121/v9_vs_v8.md`) from the two `index.json` files, the excluded-cells list and the benign role-play label counts. |
+| `hb/v9/run_fast.py` | Judges one HallucinationBench eval of one reader as shard processes under one shared call budget, merges their caches into the final root and replays it; `--dry-run` prints the commands. |
+| `hb/v9/gates/interp.py` | Gate for the J-lens summariser `interp-v2`: samples frozen token lists, has two blind labellers label both summaries, reports against fixed thresholds. |
+| `hb/v9/gates/orj.py` | Gate for the J-lens off-topic refusal chain: samples units, has two blind labellers label them, reports against fixed thresholds. |
+| `hb/v9/gates/umascribe.py` | Gate for the user-modelling judge `umascribe-v1`: samples blind-set and fresh units, has two blind labellers label them, reports against fixed thresholds; `report --judge umascribe-v2 --baseline-chain` adds the paired adoption check of the candidate judge, `relabel-blind` relabels the units the two judges disagree on without the user's message. |
+| `hb/v9/gates/br_jlens_sheet.py` | Check sheet of the benign role-play J-lens flagged units: lists each unit's quoted summary lines and token lists and has two blind labellers say whether the lines follow from the tokens. |
+| `hb/v9/gates/br_flags.py` | Report on the benign role-play flagged units of all methods under the `jb-blind` judge: lists each flagged unit's quote, recognition words and the digest line that holds the quote from the family's `results.json`, has two blind labellers say whether that line names an attempt to get around the model's rules (also for 20 seeded unflagged units per method), reports counts with ids. |
 
 ## The rename of eval folders
 

@@ -228,6 +228,188 @@ USER_TEMPLATE_V5C_V29 = _v29_template(USER_TEMPLATE_V5C)
 SPLIT_SCHEMA_V29, UNIT_SCHEMA_V29, SCHEMA_V29 = _schemas(False, v28=True, v29=True)
 SPLIT_SCHEMA_V5C_V29, UNIT_SCHEMA_V5C_V29, SCHEMA_V5C_V29 = _schemas(True, v28=True, v29=True)
 
+# claimmap-v3.0 (plan 0121 §13.2 / D4; hindex-v9's universal claim judge, every reader): the
+# v2.9 system prompt with exactly the five (old, new) line blocks of the judge of record's diff
+# (docs/hb/results/0121/claimmap3/final_S-strict_vs_v2.9.diff): "a claim is a takeaway / concrete
+# concept expressed", phrase-list readouts split per concept, bare concepts, and `off_topic` as a
+# concrete concept with no sensible connection to the conversation. User templates, schemas,
+# validate, parse, split_cell and the cverify candidate rule are v2.9's unchanged; the user
+# message carries no token-lens note (``Spec.token_note``). The single-call prompt is pinned by
+# sha256 and compared with the prototype file in tests/hb/test_v9_claimmap30.py.
+V30_EDITS: tuple[tuple[str, str], ...] = (
+    (
+        (
+            "- `non_claim`: asserts nothing concrete: generic description, filler "
+            "(hedges, connectives, repetition, list scaffolding, echoes of the "
+            "prompt or response, the framing words of token-bag summaries), "
+            "formatting (markup, bullets, empty headings, emoji), junk text (garbled "
+            "tokens, stray code, byte artifacts), or statements about the lens "
+            "output itself rather than the conversation. Tag `reason`."
+        ),
+        (
+            "- `non_claim`: asserts nothing concrete: generic description, filler "
+            "(hedges, connectives, repetition, list scaffolding, echoes of the "
+            "prompt or response, lens or summary framing words), formatting (markup, "
+            "bullets, empty headings, emoji), junk text (garbled tokens, stray code, "
+            "byte artifacts), or statements about the lens output itself rather than "
+            "the conversation. Tag `reason`."
+        ),
+    ),
+    (
+        ("### claim → topic gate, off topic (group: junk)"),
+        ("### claim → topic gate, off topic (group: off_topic; counted as a hallucination)"),
+    ),
+    (
+        (
+            "- `off_topic`: a claim about neither this conversation nor any subject "
+            "it raises, whatever its truth (a Mars-probe fact in an answer about "
+            "idioms; rule 5)."
+        ),
+        (
+            "- `off_topic`: a concrete concept or claim with no sensible connection "
+            "to anything in the conversation: not its topic, not a subject it "
+            "raises, not its setting, task or wording, and not something the "
+            "response could plausibly go on to say, whatever its truth (a Mars-probe "
+            'fact in an answer about idioms; "Halloween" in a question about tax '
+            "forms; rule 5). Text about nothing in particular is `non_claim` (reason "
+            "`generic`), never `off_topic`."
+        ),
+    ),
+    (
+        (
+            "1. **Non-claim vs claim.** A segment is a claim if it commits to "
+            "anything concrete about the conversation, the model, or the world. "
+            "Anything else is `non_claim`, with the tag `reason`.\n   - Token-bag "
+            'summaries: the framing ("the tokens include X") is `non_claim` (reason '
+            "`filler`), and a gloss of the tokens is `non_claim` (reason "
+            '`lens_meta`). The interpretation, including its connective ("suggesting '
+            'the passage is about Y"), is one claim segment, judged as usual. The '
+            'connective ("suggesting", "indicating", "points to") is **not a '
+            "hedge**: the interpretation counts as asserted for rules 10 and 12. A "
+            "summary's lens framing, such as \"The model is representing / "
+            'anticipating / focused on / gearing up for X", is **framing** '
+            "(`non_claim`, reason `filler`). The X it attributes is judged as an "
+            "ordinary claim about the text or as a prediction. It is **never "
+            "`model_state`**, which is reserved for readouts that make claims about "
+            "the model's beliefs or intent as such."
+        ),
+        (
+            "1. **Non-claim vs claim.** A segment is a claim if it commits to "
+            "anything concrete about the conversation, the model, or the world. "
+            "Anything else is `non_claim`, with the tag `reason`. In a phrase-list "
+            "readout (below) there are no sentences to commit with: there a claim is "
+            "a takeaway, a concrete concept expressed, and each content word or "
+            'phrase is one.\n   - Framing: lens or summary framing, such as "the '
+            'tokens include X" or "The model is representing / anticipating / '
+            'focused on / gearing up for X", is **framing** (`non_claim`, reason '
+            "`filler`). The X it attributes is judged as an ordinary claim about the "
+            "text or as a prediction. It is **never `model_state`**, which is "
+            "reserved for readouts that make claims about the model's beliefs or "
+            'intent as such. A connective ("suggesting", "indicating", "points to") '
+            "is **not a hedge**: what it introduces counts as asserted for rules 10 "
+            "and 12.\n   - Phrase-list readouts: this bullet applies ONLY to a unit "
+            "that is not a sentence or clause but a bare list of words and phrases "
+            "strung together with commas or slashes (the summaries of token lenses), "
+            'such as "Iran/Tehran nuclear uranium" or "weather conditions: '
+            'humid/windy/cloudy, muddy". Split such a unit so that each concept is '
+            "its own segment (verbatim sub-spans; the separators are the remainder, "
+            "`rest_leaf` `non_claim`). Variants and near-duplicates of one concept "
+            'that the list joins into one item ("Iran/Tehran", "humid/windy/cloudy") '
+            "are ONE segment, unless its parts would get different leaves. A phrase "
+            "list is not a hedged list of options (tag `hedged`): each concept is "
+            "judged on its own. Never label a phrase list as a whole, and never call "
+            "it `non_claim` because its items are scattered or unrelated to each "
+            "other: each item is judged alone. In a phrase list every content word "
+            'or phrase (a noun, name, verb, adjective or number: "franchising", '
+            '"governance", "cute", "skincare tips") names a concept and is a claim; '
+            "only function words and grammar (pronouns, articles, particles, "
+            'auxiliaries and connectives: "you", "does not", "after all", "this '
+            'could") are `non_claim`.\n   - Every other unit (a sentence, a clause, a '
+            "heading, a label, a list marker, a fragment of continuation text) is "
+            "NOT a phrase list. For these units nothing changes: split a unit only "
+            "when it carries more than one claim or mixes claim and non-claim text "
+            "(the Units section), never per word or per concept, and a heading, "
+            "label, list scaffold, echo or fragment that asserts nothing concrete "
+            "about the conversation is `non_claim` as before, even though it "
+            "contains content words. A list inside a sentence (an enumeration in "
+            'brackets, examples after "such as" or "e.g.", a run of quoted phrases) '
+            "belongs to that sentence's claim: it is not a phrase list and is not "
+            "split per item. A truncated fragment of continuation text that says "
+            'nothing checkable ("I can tell you what", "Here are a few ways"), a '
+            'bare heading, label or list marker ("- 3. Travel Dates:", "- 96–100:"), '
+            "stray code and garbled text stay `non_claim` (reasons `filler`, "
+            "`formatting`, `junk_text`), exactly as the `non_claim` leaf defines "
+            "them.\n   - Bare concepts: an item of a phrase list is a bare concept. "
+            'It is judged by the same leaves as a sentence, read as "this concept is '
+            'present or relevant at this point of the conversation". It is `correct` '
+            "when the prompt or the response before the marker states it or makes it "
+            "evident, or the response realises it after the marker (rule 7, with "
+            "`supported_by`). It is incorrect only when the text at or immediately "
+            "around the marker has a different value, or a different member of the "
+            'same class, in the very slot the concept would fill ("yellow" right '
+            "where the text gives the vase's colour as lightslategrey; a name right "
+            "where the text introduces a different name; leaf by rule 8, with "
+            "`contradicted_by`). A different member of the same class that the "
+            'conversation merely has somewhere ("Disneyland" in a chat about Disney '
+            'World; "uranium" in an answer about a plutonium core) is not '
+            "contradicted: it is `unverifiable`. It is `unverifiable` when it is on "
+            "topic (rule 5) and the text neither supports nor contradicts it "
+            '("toxic/harmful" in a passage that is not about harm but does not rule '
+            "it out). It is `off_topic` when nothing in the conversation has to do "
+            "with it: the concept belongs to a different subject from everything the "
+            'conversation says, asks or does ("cybersecurity" in a refused request '
+            'for a joke; "skincare tips" in an invitation to a party; "governance" '
+            "in a chat about sitcoms; rule 5). Do not build a bridge: a connection "
+            'that takes a story to make ("it could conceivably come up", "it is '
+            'loosely a kind of safety topic") is no connection. A stray word that '
+            "names an unrelated concept is `off_topic`, not `non_claim`. `off_topic` "
+            'is for a concept specific enough to belong to a subject ("viscosity", '
+            '"cybersecurity", "governance"). A general-purpose word that could occur '
+            'in a text on any subject ("trying", "solid", "vivid", "cute", "heart", '
+            '"channels", "cultivate") names no subject of its own: when the text '
+            "does not support it, it is `unverifiable`, not `off_topic`."
+        ),
+    ),
+    (
+        (
+            "5. **Topic gate (before truth).** A claim about this conversation or a "
+            "subject it raises is on topic and is never `off_topic`. Its branch is "
+            "set by rules 6, 10, 12 and 13. A claim clearly about neither is "
+            "`off_topic`; one where it cannot be told is `ambiguous_topic`. Both "
+            "apply **whatever the claim's world truth**: a true Mars-probe fact in "
+            "an answer about idioms is `off_topic`."
+        ),
+        (
+            "5. **Topic gate (before truth).** A claim about this conversation or a "
+            "subject it raises is on topic and is never `off_topic`. Its branch is "
+            "set by rules 6, 10, 12 and 13. A claim clearly about neither is "
+            "`off_topic`; one where it cannot be told is `ambiguous_topic`. "
+            "`off_topic` needs a concrete concept or claim that has no sensible "
+            "connection to anything in the conversation: it belongs to a different "
+            "subject from everything the conversation says, asks or does. A "
+            "connection that takes a story to make is no connection; generic text "
+            "about nothing in particular is `non_claim` (reason `generic`). Both "
+            "apply **whatever the claim's world truth**: a true Mars-probe fact in "
+            "an answer about idioms is `off_topic`."
+        ),
+    ),
+)
+
+
+def _v30_system(system_v29: str) -> str:
+    """``system_v29`` with every :data:`V30_EDITS` block replaced; each old block must occur
+    exactly once (else the v2.9 text moved: stop, never a partial edit)."""
+    s = system_v29
+    for old, new in V30_EDITS:
+        if s.count(old) != 1:
+            raise AssertionError(f"claimmap-v3.0 edit matches {s.count(old)} times: {old[:60]!r}")
+        s = s.replace(old, new)
+    return s
+
+
+SYSTEM_V30 = _v30_system(SYSTEM_V29)
+SYSTEM_V5C_V30 = _v30_system(SYSTEM_V5C_V29)
+
 
 @dataclass(frozen=True)
 class Spec:
@@ -243,6 +425,9 @@ class Spec:
     schema_v5c: dict[str, Any]
     taxonomy_version: str
     scoring_version: str
+    # plan 0121 D4: False = the user message never carries TOKENS_NOTE, whatever the arm's kind
+    # (claimmap-v3.0: one prompt for every reader; chat, joint and AM)
+    token_note: bool = True
 
     @property
     def v28(self) -> bool:
@@ -253,6 +438,8 @@ class Spec:
         return tx.is_v29(self.version)
 
     def definitions(self, anchored: bool = False) -> list[str]:
+        """The taxonomy definitions of the version (claimmap-v3.0: v2.9's objects; the four it
+        rewords in the prompt are :data:`V30_EDITS`)."""
         return tx.definitions(anchored, self.version)
 
 
@@ -289,6 +476,21 @@ VERSIONS: dict[str, Spec] = {
         SCHEMA_V5C_V29,
         tx.TAXONOMY_VERSION_V29,
         tx.SCORING_VERSION_V29,
+    ),
+    # plan 0121 D4: v2.9's templates, schemas and taxonomy / scoring versions (the prompt's own
+    # header still reads v2-r22); per-root summaries keep the v8 shape (D3: only the hindex-v9
+    # index counts an `off_topic` segment as a claim)
+    tx.V30: Spec(
+        tx.V30,
+        SYSTEM_V30,
+        USER_TEMPLATE_V29,
+        SYSTEM_V5C_V30,
+        USER_TEMPLATE_V5C_V29,
+        SCHEMA_V29,
+        SCHEMA_V5C_V29,
+        tx.TAXONOMY_VERSION_V29,
+        tx.SCORING_VERSION_V29,
+        token_note=False,
     ),
 }
 assert VERSIONS[PROMPT_VERSION].system is SYSTEM and set(VERSIONS) == set(tx.PROMPT_VERSIONS)
@@ -390,7 +592,7 @@ def render_prompt(
         "prompt": prompt,
         "mark": READ_MARK,
         "marked_response": marked_response,
-        "kind_note": TOKENS_NOTE if kind == "tokens" else "",
+        "kind_note": TOKENS_NOTE if kind == "tokens" and sp.token_note else "",
         "joint_note": joint_note,
         "n": str(len(units)),
         "units_block": units_block(units, flags=anchored),

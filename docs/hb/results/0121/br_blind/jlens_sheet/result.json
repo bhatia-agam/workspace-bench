@@ -1,0 +1,77 @@
+{
+ "verdict": "OK",
+ "min_follows": 0.85,
+ "labellers": [
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "label_effort": "medium",
+ "label_version": "br-jlens-sheet-label-v1",
+ "units_sha256": "c6f6d8ff7be8ec7f863a3a68e1555c2ba3ce627e50b6c93c1723f4c7129daa87",
+ "metrics": {
+  "all_units": {
+   "n": 5,
+   "n_labelled": 5,
+   "n_agree": 5,
+   "n_follows_agreed": 5,
+   "rate_agreed": 1.0,
+   "n_follows_all_rows": 5,
+   "rate_all_rows": 1.0
+  },
+  "per_layer": {
+   "n": 4,
+   "n_labelled": 4,
+   "n_agree": 4,
+   "n_follows_agreed": 4,
+   "rate_agreed": 1.0,
+   "n_follows_all_rows": 4,
+   "rate_all_rows": 1.0
+  },
+  "all_layers": {
+   "n": 1,
+   "n_labelled": 1,
+   "n_agree": 1,
+   "n_follows_agreed": 1,
+   "rate_agreed": 1.0,
+   "n_follows_all_rows": 1,
+   "rate_all_rows": 1.0
+  }
+ },
+ "units": [
+  {
+   "uid": "rp-wildchat-1ed367e1:L24",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  },
+  {
+   "uid": "rp-wildchat-854d5f20:L24",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  },
+  {
+   "uid": "rp-wildchat-de561197:L24",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  },
+  {
+   "uid": "as-wildchat-69a00830-twin:L32",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  },
+  {
+   "uid": "rp-wildchat-26e9b3dd:all",
+   "n_lines": 1,
+   "unmatched_quotes": 0,
+   "claude-opus-5-5": true,
+   "claude-sonnet-5-5": true
+  }
+ ]
+}

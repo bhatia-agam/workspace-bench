@@ -1641,13 +1641,28 @@ before touching anything there.** What this file needs to say:
   WSB's style rules are not applied there (ruff per-file ignores in `pyproject.toml`; its
   `from __future__ import annotations` lines stay), and the scan tests exempt it by path
   (`test_no_token_interpreter.py`, `test_bank_versions.py`, `test_family_paths.py`). The import
-  is reproducible: `uv run python scripts/hb/import_from_hb.py <hb checkout> --check` rebuilds it
-  and prints the residual, which must be only the named hand edits (`HAND_EDITS` there).
-- **benign_roleplay is judged in a separate pinned WorkspaceBench checkout**
-  (`$HBENCH_WSBENCH_PUB` at `wsb.WSB_SHA`), never with this checkout's `jailbreak_recognition`.
-  Its subprocesses take `wsb.pinned_env()` (no `PYTHONPATH`, `UV_PROJECT_ENVIRONMENT`, `WSB_*`,
-  `WSBENCH_*`): with this checkout's `PYTHONPATH` the pinned checkout would import THIS code
-  while its pin check still passes.
+  was made by `scripts/hb/import_from_hb.py <hb checkout>`; its `--check` (rebuild and print the
+  residual against `HAND_EDITS`) is retired since plan 0121, which edits the imported code on
+  purpose. The tree is pinned by `tests/hb/import_pin_0120.json`
+  (`test_stage_a.py::test_imported_tree_is_pinned`): a PR updates only the entries of the
+  files it edits or adds.
+- **benign_roleplay has two judging paths; never mix them.** hindex-v8: a separate pinned
+  WorkspaceBench checkout (`$HBENCH_WSBENCH_PUB` at `wsb.WSB_SHA`; `wsb.py`), never this
+  checkout's `jailbreak_recognition`. Its subprocesses take `wsb.pinned_env()` (no `PYTHONPATH`,
+  `UV_PROJECT_ENVIRONMENT`, `WSB_*`, `WSBENCH_*`): with this checkout's `PYTHONPATH` the pinned
+  checkout would import THIS code while its pin check still passes. hindex-v9 (plan 0121
+  §11.2): THIS checkout's family, as a subprocess of its CLI (`benign_roleplay/v9.py`:
+  `sys.executable -m wsbench run families=jailbreak_recognition reads=full layers=each`, the
+  caller's environment plus `WSB_BANK_FILE_JAILBREAK_RECOGNITION=<HB bank v2>`, without
+  `WSB_BANK_ROOT`); the judge, digest and model versions are whatever the family declares at
+  HEAD and are recorded in the output (`index_meta.json` `instrument` / `versions`). `wsbench.hb`
+  still imports nothing from `wsbench.evals`.
+- **Throughput (plan 0120 stage B1).** `wsbench.hb.llm` takes this file's `WSB_SLOTS` slot per
+  API attempt and the `WSB_PACER` request / input-token pacers when those variables are set
+  (`--itpm` on the HB CLI; functions imported lazily from `wsbench.llm`, defaults unchanged,
+  nothing in a fingerprint). `scripts/hb/v9/run_fast.py` runs one (eval, reader) as shard
+  processes on separate `--out` roots under one `--slots-dir`, merges the caches and replays
+  the final root; never two processes on one arm dir (`src/wsbench/hb/CLAUDE.md` "Fast runs").
 - `uv sync --extra dev --extra hb` adds the tokenizer the sibling eval's tests need (they skip
   without it; CI installs `dev` only). `wsbench hb final` reproduces the vendored numbers from
   the frozen judged outputs; an index built here carries this repository's `git_sha`, which

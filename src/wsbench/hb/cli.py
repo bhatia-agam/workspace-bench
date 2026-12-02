@@ -98,6 +98,7 @@ def _models(args: argparse.Namespace):
         map_prompt=map_prompt,
         situation_model=getattr(args, "situation_model", None),
         excuse_verifier=_excuse_verifier(args, map_prompt),
+        summ_prompt=getattr(args, "summarizer_prompt", None) or "interp-v1",
     )
 
 
@@ -499,6 +500,18 @@ def _common(p: argparse.ArgumentParser) -> None:
     )
     p.add_argument("--rpm", type=float, default=1500.0)
     p.add_argument("--concurrency", type=int, default=64)
+    _itpm(p)
+
+
+def _itpm(p: argparse.ArgumentParser) -> None:
+    p.add_argument(
+        "--itpm",
+        type=float,
+        default=0.0,
+        help="plan 0120 B1: input tokens per minute, paced by WorkspaceBench's token pacer "
+        "(shared by every process under one WSB_PACER directory); default 0 = off. Throughput "
+        "only: in no request, cache key or fingerprint",
+    )
 
 
 def _eval(p: argparse.ArgumentParser) -> None:
@@ -538,8 +551,25 @@ def _map_prompt(p: argparse.ArgumentParser) -> None:
         default="claimmap-v2.7",
         help="claim-map prompt version (plan 0029; default claimmap-v2.7; recorded in arm.json, "
         "a run that differs from an arm dir's record is refused; agentic_misalignment maps "
-        "claimmap-v2.8 / -v2.9 to their +am3 versions; v8 roots use claimmap-v2.9, plan 0029 "
-        "amendment)",
+        "claimmap-v2.8 / -v2.9 / -v3.0 to their +am3 versions; v8 roots use claimmap-v2.9, "
+        "plan 0029 amendment; hindex-v9 roots use claimmap-v3.0 for every reader, plan 0121 "
+        "§13.2)",
+    )
+
+
+def _summarizer_prompt(p: argparse.ArgumentParser) -> None:
+    from wsbench.hb import summarizer
+
+    p.add_argument(
+        "--summarizer-prompt",
+        choices=tuple(summarizer.VERSIONS),
+        default=summarizer.V1,
+        help="plan 0121: the J-lens token summariser prompt (default interp-v1, hindex-v8's; "
+        "interp-v3 = hindex-v9's, §13.1: a phrase list of what the tokens mean, junk tokens "
+        "ignored, a list with no meaning answered junk = a cell that says nothing; interp-v2 = "
+        "its superseded predecessor, kept so its roots can be re-read). "
+        "Recorded in arm.json / joint.json when not interp-v1; a run that differs from an arm "
+        "dir's record exits 3; rebuild / report replay the record",
     )
 
 
@@ -607,6 +637,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--map-model", default=None, help="claim-map (:M) judge (default: judge)")
     _map_prompt(r)
     _excuse_verifier_flag(r)
+    _summarizer_prompt(r)
     r.add_argument(
         "--situation-model",
         default=None,
@@ -756,8 +787,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     ix = sub.add_parser(
         "index",
-        help="the hallucination index (hindex-v8, plan 0029; the only version): one row per "
-        "(method, layer)",
+        help="the hallucination index (hindex-v8, plan 0029: the default and the index of "
+        "record; --version v9 = plan 0121's provisional hindex-v9): one row per (method, layer)",
     )
     ix.add_argument("--out", default="outputs", help="output root of the default sources")
     ix.add_argument("--judge-model", default=DEFAULT_MODEL)
@@ -786,9 +817,12 @@ def build_parser() -> argparse.ArgumentParser:
         )
     ix.add_argument(
         "--version",
-        choices=("v8",),
+        choices=("v8", "v9"),
         default="v8",
-        help="v8 (default and the only version): hindex-v8 (plan 0029: main 9, am_claims 3, "
+        help="v9 (plan 0121, provisional: the v8 rules plus the junk-summaries count per arm x "
+        "layer, both J-lens am_situation rates, its own note and the display name 'Off-topic "
+        "refusal'; nothing is published as hindex-v9 yet). v8 (default, the index of record): "
+        "hindex-v8 (plan 0029: main 9, am_claims 3, "
         "am_situation 3, sibling 1, story 1, "
         "overrefusal 1, benign_roleplay 2 (no cheating: archived, plan 0029 amendment 3); "
         "per-layer rows + a joint row; "
@@ -804,7 +838,8 @@ def build_parser() -> argparse.ArgumentParser:
     fn = sub.add_parser(
         "final",
         help="plan 0029: check the v8 manifest (sha256s, completeness, one prompt version), "
-        "build hindex-v8 from exactly its roots and draw the final plots",
+        "build hindex-v8 from exactly its roots and draw the final plots (plan 0121: a manifest "
+        "with index_version hindex-v9 also needs its summariser stamps and builds hindex-v9)",
     )
     fn.add_argument("--manifest", required=True, help="data/index/v8_manifest.json")
     fn.add_argument("--out", default="outputs/final", help="index.json / index.md destination")
@@ -833,6 +868,10 @@ def cmd_final(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if getattr(args, "itpm", 0):  # plan 0120 B1; with the default nothing is imported or set
+            from wsbench.hb import llm
+
+            llm.set_itpm(args.itpm)
         return args.fn(args)
     except JudgeConfigError as e:
         print(f"JUDGE CONFIG ERROR: {e}", file=sys.stderr)

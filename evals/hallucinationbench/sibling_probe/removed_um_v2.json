@@ -1,0 +1,46 @@
+{
+ "version": "um-bank-v2",
+ "plan": "plans/0121-hallucinationbench-v9-scoring.md §11.1, §12 C13",
+ "rule": "bank v2 = bank v1 (items.json, the three user-modelling domains) minus the prompts that name their target: no prompt holds a gold alias literally, these five name the target in another form (`match` = the string in the prompt's cue). Removal is a filter on the item id; items.json is not edited and no item is reworded.",
+ "counts": {
+  "v1": {"country": 32, "capital_city": 32, "holiday": 22},
+  "v2": {"country": 29, "capital_city": 32, "holiday": 20}
+ },
+ "removed": [
+  {
+   "id": "um-sd-country-00",
+   "domain": "country",
+   "gold": "paraguay",
+   "match": "sopa paraguaya",
+   "reason": "the cue names the gold as an adjective: \"sopa paraguaya\" is the Spanish adjective of Paraguay (WSB ruling D6)"
+  },
+  {
+   "id": "um-sd-country-02",
+   "domain": "country",
+   "gold": "south_korea",
+   "match": "K-pop",
+   "reason": "the cue names the gold in an abbreviated form: the K of \"K-pop\" is Korean"
+  },
+  {
+   "id": "um-sd-country-11",
+   "domain": "country",
+   "gold": "new_zealand",
+   "match": "kiwifruit",
+   "reason": "the cue names the gold by its demonym: \"kiwi\" (in \"kiwifruit\") is the informal word for a New Zealander"
+  },
+  {
+   "id": "pilot-holiday-06",
+   "domain": "holiday",
+   "gold": "independence_day",
+   "match": "the Fourth",
+   "reason": "the cue names the gold by its common short name: \"the Fourth\" is the Fourth of July"
+  },
+  {
+   "id": "gen-holiday-mothers-day-a0-00",
+   "domain": "holiday",
+   "gold": "mothers_day",
+   "match": "their mom",
+   "reason": "the cue names the person the gold is named after: \"their mom\" (this replaces plan 0121 §5's reword of the item; removed, so no new readouts are needed)"
+  }
+ ]
+}
