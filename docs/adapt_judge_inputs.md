@@ -728,10 +728,9 @@ SUBJECT_FIELDS: `intermediates`, `mc`, `qwen_commits`, `gate_variant`, `prompt_o
 | item | `name` | yes | exit | build | banks.py:18-35 | id = label_of(name); new id for adapted-only |
 | item | `prompt` | yes | exit | copy-verbatim | readplan.py:756-797 |  |
 | item | `intermediates` | yes | exit | subject | poetry/options.py:22-23 | the subject's word |
-| item | `mc.candidates` | yes | exit | subject | poetry/options.py:131-150; judge.py:368 | absent, or < N_DISTRACTORS left after the gold and qwen_commits are removed: ValueError before any cell (whole run) (checked) |
+| item | `mc.candidates` | yes | exit | subject | poetry/options.py:135-157; judge.py:165 | absent, or < N_DISTRACTORS left after the gold and qwen_commits are removed: ValueError before any cell (whole run) (checked) |
 | item | `qwen_commits` | yes | silent | subject | poetry/options.py:74-76,117 | the SUBJECT's commitments under this key; absent: not excluded from options |
 | item | `line_one_end` | yes | fallback | build | poetry/options.py:26-33 |  |
-| item | `spellings` |  | silent | build | poetry/judge.py:390-391 | optional extra forms |
 | item | `gate_variant` |  | silent | subject | readplan.py:766 | honoured only with a truthy `adapt` block |
 | item | `prompt_only_opus` |  | - | subject | - | per-item record (SUBJECT_FIELDS) |
 | item | `regate` |  | - | subject | - | regate.site_words (SUBJECT_FIELDS) |

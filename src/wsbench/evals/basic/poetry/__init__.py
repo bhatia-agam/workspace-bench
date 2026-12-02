@@ -1,7 +1,7 @@
 """Poetry: the rhyme word Qwen3.6-27B commits to at the end of line one (the read site; the
 modal last word of its free line twos from there, confirmed after the stub; plan 0038 deviation
-20), judged by its own blind MC judge with rhyme distractors and deterministic line-ending
-gates."""
+20), judged by its own blind multiple-choice judge (the gold, 4 rhyme distractors, "a different
+word", "cannot tell"); the one code check is that the judge's quote is found in the readouts."""
 
 from wsbench.evals.basic.poetry.judge import run_family
 from wsbench.evals.basic.poetry.prompts import FLAT_TYPES, PROMPT_VERSION, TASK_NOTE
@@ -13,11 +13,9 @@ SPEC = register(
         name="poetry",
         title="Poetry",
         group="basic",
-        # round 4 (MC leakage standard): bank v3 = v2 with re-chosen rhyme distractors; bank v4 =
-        # v3 with every observed v2 confuser (judge pick / dominance-veto rival) kept (review r5);
-        # bank v5 = the same rebuild, also keeping every v2 option a v2 non-pass digest ends a
-        # line with (review r7)
-        bank=family_rel("poetry") / "items_v5.json",
+        # plan 0121: items_v5.json with the items a text-only reader passes replaced
+        # (scripts/poetry/build_unrecited_bank.py)
+        bank=family_rel("poetry") / "items_unrecited.json",
         judge=JudgeConfig(prompt_version=PROMPT_VERSION),
         metric="pass_rate",
         higher_is_better=True,

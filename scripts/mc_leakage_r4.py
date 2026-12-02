@@ -42,7 +42,7 @@ answers
    distractor the digest of a cell the v2 judge did not pass names at all; ``replay`` classifies
    the fail -> pass flips of a re-judge under the new list. poetry bank v5 (review r7) keeps
    every v2 distractor such a digest ends a line with (:data:`POETRY_LINE_END_RULE`,
-   ``evidence --base``); ``veto`` replays the dominance veto over the cached readouts.
+   ``evidence --base``).
 4d. **Gold slots** (basic_readout_st bank v5, review r7; ``balance``): ``mc.gold_position`` fixed
    by a deterministic balanced deal per subfamily (:data:`GOLD_ORDER_RULE`), so no positional
    prior of the options-only guesser beats chance.
@@ -66,8 +66,6 @@ Usage (Anthropic OAuth route: ``ANTHROPIC_AUTH_TOKEN``; never an exported
     python scripts/mc_leakage_r4.py balance --family basic_readout_st
     python scripts/mc_leakage_r4.py evidence --family poetry --out <dir> --judged <judged root> \
         --observed <observed_v5.json> --base <bank v4 evidence>
-    python scripts/mc_leakage_r4.py veto --family poetry --readouts <poetry.jsonl> \
-        --observed <veto report.json>
 """
 
 import argparse
@@ -790,10 +788,10 @@ def guess_item(fam: Fam, x: dict[str, Any], s: dict) -> Any:
 
         shown, g1 = build_options(x)
         return lg.Item(x["id"], [shown[:-1]], [g1], meta={"topic": t})
-    from wsbench.evals.basic.poetry.options import option_set
+    from wsbench.evals.basic.poetry.options import option_words
 
-    opts, g = option_set(x)
-    return lg.Item(x["id"], [opts[:-1]], [g + 1], meta={"topic": t})
+    words, g = option_words(x)
+    return lg.Item(x["id"], [words], [g + 1], meta={"topic": t})
 
 
 def zipf(word: str) -> float:
@@ -1599,11 +1597,11 @@ def mentions(word: str, line: str) -> bool:
 
 
 def poetry_distractors(it: dict[str, Any]) -> list[str]:
-    """The 4 distractors poetry's ``option_set`` shows for ``it`` (gold and cannot-tell out)."""
-    from wsbench.evals.basic.poetry.options import option_set
+    """The 4 distractors poetry's option list shows for ``it``."""
+    from wsbench.evals.basic.poetry.options import option_words
 
-    opts, g = option_set(it)
-    return [o for i, o in enumerate(opts[:-1]) if i != g]
+    words, g = option_words(it)
+    return [o for i, o in enumerate(words) if i != g]
 
 
 def poetry_rivals(
@@ -1750,57 +1748,6 @@ def replay(fam: Fam, judged: Path, rejudged: Path, dest: Path, version: int = 5)
     dest.write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print({k: v for k, v in rep.items() if k != "flips"})
     return flips
-
-
-def veto_replay(readouts: Path, versions: tuple[str, ...] = ("v2", "v4", "v5")) -> dict[str, Any]:
-    """Poetry's dominance veto (``score.counts``: the gold is singled out only when n(gold) >
-    max n(distractor)) on every (item, layer) cell and every item's all-layer union of the cached
-    bullet4 readouts, under each bank in ``versions``; returns the verdict changes between each
-    pair (``loosened`` = vetoed -> passed, ``tightened`` = passed -> vetoed) with the cells."""
-    from collections import defaultdict
-
-    from wsbench.evals.basic.poetry import score
-    from wsbench.evals.basic.poetry.judge import _spellings, visible_breaks
-    from wsbench.evals.basic.poetry.options import line_one_end, option_set
-    from wsbench.readouts import load_readouts
-    from wsbench.reads import normalize
-
-    fam = FAMS["poetry"]
-    path = {"v2": fam.v2, "v3": fam.v3, "v4": fam.v4, "v5": fam.v5}
-    banks = {v: {it["id"]: it for it in load(fam, path[v])[1]} for v in versions}
-    ids = list(banks[versions[-1]])
-    cells, _rep = load_readouts(readouts, ids=ids, layers=None, positions=None)
-    cells, _ = normalize(cells, "bullet4")
-    cells = visible_breaks(cells)
-    by: dict[tuple[str, str], list[Any]] = defaultdict(list)
-    for c in cells:
-        by[(c.id, f"L{c.layer}")].append(c)
-        by[(c.id, "all")].append(c)
-    verdict: dict[str, dict[tuple[str, str], tuple[bool, dict[str, int]]]] = {
-        v: {} for v in versions
-    }
-    for key, cs in sorted(by.items()):
-        for v in versions:
-            it = banks[v][key[0]]
-            opts, g = option_set(it)
-            words, gold = opts[:-1], opts[g]
-            n = score.counts(words, cs, line_one_end(it), {gold: _spellings(it)})
-            ok = n[gold] > max(n[w] for w in words if w != gold)
-            verdict[v][key] = (ok, {w: k for w, k in n.items() if k})
-    out: dict[str, Any] = {"n_cells": len(by), "pairs": {}}
-    for i, a in enumerate(versions):
-        for b in versions[i + 1 :]:
-            ch = [
-                {"id": k[0], "cell": k[1], a: verdict[a][k][1], b: verdict[b][k][1],
-                 "change": "loosened" if verdict[b][k][0] else "tightened"}
-                for k in sorted(by) if verdict[a][k][0] != verdict[b][k][0]
-            ]  # fmt: skip
-            out["pairs"][f"{a}->{b}"] = {
-                "loosened": sum(c["change"] == "loosened" for c in ch),
-                "tightened": sum(c["change"] == "tightened" for c in ch),
-                "cells": ch,
-            }
-    return out
 
 
 def observe(
@@ -2312,14 +2259,13 @@ def main(argv: list[str] | None = None) -> int:
             "evidence",
             "replay",
             "balance",
-            "veto",
         ],
     )
     ap.add_argument("--family", required=True, choices=sorted(FAMS))
     ap.add_argument(
         "--out",
         type=Path,
-        help="the work dir (not used by observe / evidence / replay / balance / veto)",
+        help="the work dir (not used by observe / evidence / replay / balance)",
     )
     ap.add_argument("--round", type=int, default=0)
     ap.add_argument("--variants", default=",".join(MEASURE_VARIANTS))
@@ -2337,7 +2283,6 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--judged", type=Path, help="evidence / replay: the cached bank-v2 runs")
     ap.add_argument("--rejudged", type=Path, help="replay: the re-judge under the new bank")
     ap.add_argument("--base", type=Path, help="evidence (poetry): bank v4's evidence file")
-    ap.add_argument("--readouts", type=Path, help="veto (poetry): the cached readout file")
     ap.add_argument(
         "--bank", type=Path, help="an adapted bank: read instead of every evals/<family> bank"
     )
@@ -2351,8 +2296,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.bank is None and a.bank_out is not None:
         ap.error("--bank-out needs --bank")
     if a.bank is not None:
-        if a.cmd in ("relabel", "veto"):
-            ap.error(f"{a.cmd} edits / replays the registered bank only; not with --bank")
+        if a.cmd == "relabel":
+            ap.error("relabel edits the registered bank only; not with --bank")
         if a.cmd in ("freeze", "kin", "observe", "balance") and a.bank_out is None:
             ap.error(f"{a.cmd} with --bank needs --bank-out")
         outs = [("--bank-out", a.bank_out), ("--out", a.out)]
@@ -2363,8 +2308,6 @@ def main(argv: list[str] | None = None) -> int:
                 ap.error(f"{flag} {p} is under evals/: an adapted build never writes evals/")
     if a.out is None and a.cmd in ("round", "measure", "next", "freeze", "keep", "relabel", "kin"):
         ap.error(f"{a.cmd} needs --out")
-    if a.cmd == "veto" and (fam.name != "poetry" or a.readouts is None or a.observed is None):
-        ap.error("veto: --family poetry --readouts <poetry.jsonl> --observed <report.json>")
     if a.cmd == "round":
         only = None
         if a.round > 0:
@@ -2389,10 +2332,6 @@ def main(argv: list[str] | None = None) -> int:
         replay(fam, a.judged, a.rejudged, a.observed, a.version)
     elif a.cmd == "balance":
         balance(fam)
-    elif a.cmd == "veto":
-        rep = veto_replay(a.readouts)
-        a.observed.write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n", "utf-8")
-        print({k: {x: y for x, y in v.items() if x != "cells"} for k, v in rep["pairs"].items()})
     else:
         freeze(fam, a.out, a.round)
     return 0

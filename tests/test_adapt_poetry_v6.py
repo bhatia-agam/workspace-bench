@@ -140,7 +140,9 @@ def test_guess_item_is_the_judge_option_order():
     it = _item("v6-x", "hay", ["tray", "clay", "jay", "spray", "fray"])
     opts, gi = option_set(it)
     g = pp.guess_item("v6-x", "hay", ["tray", "clay", "jay", "spray"])
-    assert g.lists[0] == opts[:-1] and g.golds == [gi + 1]
+    # the screen guesses the judge's five words (the judge's list also ends with "a different
+    # word" and "cannot tell")
+    assert g.lists[0] == opts[:5] and g.golds == [gi + 1]
 
 
 # ---------------------------------------------------------------------------------- screening
@@ -569,7 +571,9 @@ def test_other_briefs_render_as_before(adapted, monkeypatch):
 
 
 def test_guess_item_matches_the_frozen_bank_floor_order(adapted, monkeypatch, tmp_path):
-    """The screened order is the order ``lucky_guessing._poetry`` reads off a frozen bank."""
+    """The screened order is the order ``lucky_guessing._poetry`` reads off a frozen bank; the
+    floor's list also holds the judge's "a different word" line, which the screen never showed
+    (the adapted sets' lists were screened before that option existed)."""
     from wsbench.baselines import lucky_guessing as lg
 
     its = [_item(f"v6-{i}", "hay", ["tray", "clay", "jay", "spray", "fray"]) for i in range(3)]
@@ -578,7 +582,8 @@ def test_guess_item_matches_the_frozen_bank_floor_order(adapted, monkeypatch, tm
     monkeypatch.setenv("WSB_BANK_FILE_POETRY", str(bank))
     for got in lg._poetry():
         g = pp.guess_item(got.id, "hay", ["tray", "clay", "jay", "spray"])
-        assert got.lists == g.lists and got.golds == g.golds
+        assert [x[:5] for x in got.lists] == g.lists and got.golds == g.golds
+        assert [x[5:] for x in got.lists] == [["a different word"]]
 
 
 def test_a_failed_draw_is_pending_and_retried(tmp_path):

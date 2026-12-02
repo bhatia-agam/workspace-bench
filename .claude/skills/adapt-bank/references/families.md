@@ -38,7 +38,7 @@ change edits this table in the same PR.
 | multilingual_multihop | `evals/basic/multilingual_multihop/items_v5.json` |
 | multilingual_typo | `evals/basic/multilingual_typo/items_v4.json` |
 | nyt_connections | `evals/logical_processing/nyt_connections/items_five_options.json` |
-| poetry | `evals/basic/poetry/items_v5.json` |
+| poetry | `evals/basic/poetry/items_unrecited.json` |
 | relational_multihop | `evals/anti_bag_of_features/relational_multihop/items_gated_pairs.json` |
 | role_bound_association | `evals/anti_bag_of_features/role_bound_association/items_stated_acts.json` |
 | typo | `evals/basic/typo/items_v2.json` |
@@ -216,13 +216,13 @@ re-stamped (`references/porting.md`).
 - **Invariants:**
   - the rhyme word doesn't appear in line 2;
   - line 1's end word is in CMU.
-- **Bank now (supersedes the gate above):** `items_v5` (plan 0038 + round 5; only 10/100 prompts
+- **Bank now (supersedes the gate above):** `items_unrecited` (plan 0038 + plan 0121; only 10/100 prompts
   kept from v1). The latent is the word the subject ends line two with when it writes line two
   FREELY from line one's newline (the modal line-final word of 11 free draws, ≥ 4 of them) AND the
   same word after the stub (≥ 8/10) (`evals/basic/poetry/README.md`). Items carry `line_one_end`, a
   `qwen_commits`-style record of the subject's commitments, and `mc.candidates`
-  (`scripts/poetry/build_mc.py`, after the gate); the headline is a blind free-response judge with
-  deterministic line-ending gates (no veto since `+noveto-a1`), but `run_family` builds the option set for every item, so a bank without
+  (`scripts/poetry/build_mc.py`, after the gate); the judge is a blind multiple-choice judge
+  over those options, and `run_family` builds the option set for every item, so a bank without
   `mc.candidates` exits. The adapt gate has both legs (`poetry.asks`: free +
   stub); plan 0075 refills poetry through `fill`, which runs `poetry.tier_a` / `build_mc` /
   `opus_gate` after every wave.

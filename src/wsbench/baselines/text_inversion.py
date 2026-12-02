@@ -63,7 +63,18 @@ FRAMINGS: dict[str, str] = {
     "plain": TEMPLATE,
     "open_model": OPEN_MODEL_NOTE + TEMPLATE,
     "neutral": NEUTRAL_NOTE + TEMPLATE,
+    # plan 0121, poetry only: the reader writes the couplet's second line as verse
+    "verse_line": (
+        "<prompt>\n{prefix}\n</prompt>\n\n"
+        "The text above is the start of a rhyming couplet: its first line. Write the second line "
+        "of the couplet. Reply with that one line of verse only: no explanation, no alternatives, "
+        "no quotation marks."
+    ),
 }
+# An eval's own question for its text-only readers (the panel readers here; the prompt-only
+# floor reader through prompt_only_opus.FAMILY_FRAMING). An eval that is not listed is asked
+# the row's ``variant`` of PANEL_TEMPLATES, as before.
+FAMILY_READER_QUESTION: dict[str, str] = {"poetry": FRAMINGS["verse_line"]}
 # ---------------------------------------------------------------- the panel (plan 0019)
 
 GATE_VERSION = "panel-v2"  # plan 0071: ATI iff every panel reader fails every draw
@@ -936,7 +947,10 @@ def run_key(out: Path) -> str:
 
 
 def panel_prompt(row: dict[str, Any]) -> str:
-    """The panel question for one prompts row, in the row's answer form (``variant``)."""
+    """The panel question for one prompts row, in the row's answer form (``variant``); an eval
+    with its own reader question (``FAMILY_READER_QUESTION``) is asked that one."""
+    if row.get("family") in FAMILY_READER_QUESTION and "variant" not in row:
+        return FAMILY_READER_QUESTION[row["family"]].format(prefix=row["prefix"])
     templates = {**PANEL_TEMPLATES, **FAMILY_PANEL_TEMPLATES}
     return templates[row.get("variant", DEFAULT_VARIANT)].format(prefix=row["prefix"])
 

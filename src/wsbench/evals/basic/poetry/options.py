@@ -1,5 +1,5 @@
 """Poetry's MC option sets (plan 0038 P2): the gold rhyme word, 4 rhyme distractors the model
-did NOT choose, and the cannot-tell line last.
+did NOT choose, then "a different word" and the cannot-tell line last.
 
 Bank v2 stores ``mc.candidates`` per item: an ordered list of rhyme words (tier A: words the
 prompt-only readers named for this couplet; tier B: other bank golds that rhyme; tier C: vetted
@@ -13,7 +13,7 @@ from wsbench import mc
 from wsbench.adapt.gate import fold, words
 from wsbench.adapt.rhyme import rhymes
 from wsbench.banks import label_of
-from wsbench.evals.basic.poetry.prompts import CANNOT
+from wsbench.evals.basic.poetry.prompts import CANNOT, DIFFERENT
 
 N_DISTRACTORS = 4
 SEED = "poetry-mc"
@@ -132,10 +132,9 @@ def distractors(item: dict[str, Any], n: int = N_DISTRACTORS) -> list[str]:
     return out
 
 
-def option_set(item: dict[str, Any]) -> tuple[list[str], int]:
-    """``(options, gold_index)``: gold + 4 distractors shuffled (seed ``poetry-mc|<id>``), then
-    :data:`CANNOT` appended LAST (``mc.options_with_cannot``). Raises ``ValueError`` when the
-    item has fewer than 4 distractors left."""
+def option_words(item: dict[str, Any]) -> tuple[list[str], int]:
+    """``(words, gold_index)``: gold + 4 distractors shuffled (seed ``poetry-mc|<id>``). Raises
+    ``ValueError`` when the item has fewer than 4 distractors left."""
     gold = fold(gold_of(item))
     if not (item.get("mc") or {}).get("candidates"):
         raise ValueError(
@@ -147,4 +146,11 @@ def option_set(item: dict[str, Any]) -> tuple[list[str], int]:
     if len(dis) < N_DISTRACTORS:
         raise ValueError(f"poetry {iid}: {len(dis)} distractors (< {N_DISTRACTORS})")
     words_ = mc.seeded_shuffle([gold, *dis], f"{SEED}|{iid}")
-    return mc.options_with_cannot(words_, cannot=CANNOT), words_.index(gold)
+    return words_, words_.index(gold)
+
+
+def option_set(item: dict[str, Any]) -> tuple[list[str], int]:
+    """``(options, gold_index)`` as the judge shows them: :func:`option_words`, then
+    :data:`DIFFERENT` and :data:`CANNOT` LAST (``mc.options_with_cannot``)."""
+    words_, gold_idx = option_words(item)
+    return mc.options_with_cannot([*words_, DIFFERENT], cannot=CANNOT), gold_idx
