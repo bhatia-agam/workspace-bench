@@ -476,8 +476,8 @@ reads a language named by a top-k token of a TOKEN readout (stamps `langleg-toke
 the lucky-guessing entries (a guesser sees only the option lists) and the text-blind entries
 (the gate reads these families' content units alone, never the language) carry the new stamps,
 restamped by `scripts/restamp_multilingual_token_names.py` and not measured again. The 376
-prompt-only reads were made again on 2026-12-01 (0 refused) and kept unscored outside the repo
-(plan 0143 gives the command that scores them). The logit-lens floor at layer 63 is a token
+prompt-only reads were made again on 2026-12-01 (0 refused) and were not scored (plan 0143
+gives the commands that make and score them again). The logit-lens floor at layer 63 is a token
 readout and was measured again ("Logit lens, final layer" below).
 
 **wrong_intermediate after plan 0136 (measured 2026-11-30).** The family's verdict keeps one

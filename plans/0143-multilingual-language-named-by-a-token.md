@@ -47,7 +47,7 @@ the hand read called deserved (mlmh-tr-paslanmaz-sheffield: "Turkish" in 5 token
 No judge call, no new read: the content legs are the stored rows', and the language leg is
 recomputed on the stored readouts with this branch's code. With the earlier rule the recomputed
 leg equals the stored one in all 2,236 rows. Result files in the repo's format and the hand-read
-table are kept outside the repo (PR text).
+table are kept outside the repo.
 
 | method | multilingual (100) | multilingual_st (99) | multilingual_typo (88) | multilingual_multihop (89) |
 |---|---|---|---|---|
@@ -88,13 +88,12 @@ J-lens), not the language.
 - **Prompt-only** (`evals/baselines/prompt_only_summary.json`): unchanged, 0.980 / 0.939 / 0.750
   / 0.854 (multilingual / multilingual_st / multilingual_typo / multilingual_multihop). The
   reader writes prose, and prose samples are scored as before, so no row can change; the four
-  entries are restamped. The 376 prompt-only reads were made again on 2026-12-01 with the repo's
-  commands (`wsbench baseline kind=prompt_only_opus stage=build / ask / readouts`; 0 refused, 0
-  failed) and are kept unscored (Modal volume `wsb-multilingual-floors-bare-name`, `po/`; a copy
-  under `/workspace/agam/bench/token-list-rule-test/floors/vol/po/`). To score them later (376
-  digests and 188 multiple-choice calls): `wsbench run
-  families=multilingual,multilingual_st,multilingual_typo,multilingual_multihop
-  readouts_root=<po>/readouts out=<po>/judged allow_missing=True`.
+  entries are restamped. The 376 prompt-only reads were made again on 2026-12-01 (0 refused, 0
+  failed) and were not scored. To make and score them again (376 reads, then 376 digests and 188
+  multiple-choice calls), with `F=multilingual,multilingual_st,multilingual_typo,multilingual_multihop`:
+  `wsbench baseline kind=prompt_only_opus stage=build out=$PO families=$F`, the same with
+  `stage=ask`, then `wsbench baseline kind=prompt_only_opus stage=readouts out=$PO`, then
+  `wsbench run families=$F readouts_root=$PO/readouts out=$PO/judged allow_missing=True`.
 - **Lucky guessing and text-blind**: restamped, not measured again
   (`scripts/restamp_multilingual_token_names.py`, with the prompt-only entries: 46 entries in
   the registered files and seven adapted sets' text-blind files). A lucky guesser sees only the
