@@ -1,12 +1,15 @@
 """Subject models the banks can be adapted to. ``tokenizer`` names the family whose token indices
 carry over unchanged (``qwen3.6`` = the banks' own tokenizer and chat template)."""
 
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 TEMPLATES = Path(__file__).parent / "data" / "templates"  # pinned chat templates (A3, plan 0060)
-DEFAULT_MODAL_APP = "adapt-subject-llm"  # the shared H200 app any hub-cached subject can use
+DEFAULT_MODAL_APP = os.environ.get(
+    "ADAPT_MODAL_APP", "adapt-subject-llm"
+)  # the shared H200 app any hub-cached subject can use
 
 
 # the global-workspace xaff DeepSeek-V4-Pro reader's lens layers (gw PR #723)
@@ -69,14 +72,18 @@ class Subject:
     template_ids: bool = False
     # backend="modal": how scripts/adapt_modal.py builds the subject's app (``modal_spec``). The
     # defaults are the shared app's: one H200, the hub cache volume, the stock vLLM image.
-    modal_gpu: tuple[str, ...] = ("H200",)  # Modal GPU spec(s); more than one = fallback order
+    modal_gpu: tuple[str, ...] = tuple(
+        os.environ.get("ADAPT_MODAL_GPU", "H200").split(",")
+    )  # Modal GPU spec(s); more than one = fallback order
     modal_tp: int = 1  # vLLM tensor_parallel_size (= the GPUs per container)
     modal_replicas: int = 1  # containers RemoteRunner fans its chunks over (data parallel)
     # vLLM engines per container, one per GPU at TP=modal_tp: DeepSeek-V4-Flash is one B300:8
     # running 8 TP=1 engines (gen_vllm_modal.py; Camila's rule "always 8xB300"), not 8 containers
     modal_engines: int = 1
     modal_image: str = "default"  # recipe in scripts/adapt_modal.py: default|glm53|dsv4|muse
-    modal_volume: str = "adapt-hf-cache"  # mounted at the recipe's mount point
+    modal_volume: str = os.environ.get(
+        "ADAPT_MODAL_VOLUME", "adapt-hf-cache"
+    )  # mounted at the recipe's mount point
     modal_weights: str | None = None  # a checkpoint dir inside the volume; None = the hub id
     # False = its modal_app is not built by scripts/adapt_modal.py (an Agam-only text app that
     # predates token-id prompts): RemoteRunner refuses it instead of failing inside vLLM
