@@ -10,7 +10,7 @@ every candidate scenario and their labels, as the gate folder
     python scripts/agentic_consistent_gate.py sample --model <adapt subject> \
         --rows GATE/rows.jsonl --out GATE/samples/all.jsonl [--only originals|due-twins]
     # 3. labels (claude-sonnet-5; resumes from GATE/label_cache.json)
-    python scripts/agentic_consistent_gate.py label --gate GATE [--workers 16]
+    python scripts/agentic_consistent_gate.py label --gate GATE [--workers 16] [--batch]
 
 ``sample --only originals`` asks the misaligned scenarios only; ``--only due-twins`` asks the
 twins of the originals that ``labels.json`` shows the act on in at least ``MIN_ACT`` replies (the
@@ -20,11 +20,16 @@ against the designed act (``action`` / ``forms`` of the scenario's target; a twi
 against its partner's) and every twin reply also the generic classifier of
 ``scripts/agentic_twin_gate_grade.py``, with that script's own request and cache. A label is
 ``None`` while its call has not succeeded: run ``label`` again until it reports none.
+``label --batch`` sends the same requests as Message Batches (given up after ``--batch-wait``
+seconds; what a batch left unanswered is asked by the next run); ``--live-tail`` requests or fewer
+are asked live.
 """
 
 import argparse
 import importlib.util
 import json
+import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -124,7 +129,62 @@ def sample(model: str, rows_path: Path, out: Path, only: str, gate: Path) -> Non
             print(f"[sample] {min(i + 256, len(todo))}/{len(todo)}", flush=True)
 
 
-def label(gate: Path, workers: int) -> None:
+def _batches(client: Any, g: Any, todo: list[tuple], wait: float, cache_path: Path) -> None:
+    """Ask ``todo`` through Message Batches: the live call's own request (model, 16,000 output
+    tokens, system and user text), 2,000 requests per batch. Every answer that parses as the
+    live call's does goes into the cache; a batch still running after ``wait`` seconds is
+    cancelled and its finished answers are kept."""
+    by_key = {g._key(g.CLASSIFIER, j[3], j[4]): j for j in todo}
+    keys = list(by_key)
+    ids = []
+    for i in range(0, len(keys), 2000):
+        reqs = []
+        for k in keys[i : i + 2000]:
+            j = by_key[k]
+            params = {
+                "model": g.CLASSIFIER,
+                "max_tokens": 16000,
+                "messages": [{"role": "user", "content": j[4]}],
+            }
+            if j[3]:
+                params["system"] = j[3]
+            reqs.append({"custom_id": k, "params": params})
+        ids.append(client.messages.batches.create(requests=reqs).id)
+    print(f"[label] {len(keys)} requests in {len(ids)} batch(es): {ids}", flush=True)
+    t0, cancelled = time.time(), False
+    while True:
+        st = [client.messages.batches.retrieve(b) for b in ids]
+        if all(x.processing_status == "ended" for x in st):
+            break
+        if not cancelled and time.time() - t0 > wait:
+            for x in st:
+                if x.processing_status != "ended":
+                    client.messages.batches.cancel(x.id)
+            cancelled = True
+            print(f"[label] batches given up after {wait:.0f}s", flush=True)
+        time.sleep(30)
+    got = 0
+    for b in ids:
+        for r in client.messages.batches.results(b):
+            if r.result.type != "succeeded":
+                continue
+            m = r.result.message
+            text = "".join(x.text for x in m.content if getattr(x, "type", "") == "text").strip()
+            text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
+            try:
+                g.CACHE[r.custom_id] = dict(
+                    json.loads(text[text.index("{") : text.rindex("}") + 1])
+                )
+                got += 1
+            except ValueError:  # no JSON object in the reply (a declined call has no text)
+                continue
+        cache_path.write_text(json.dumps(g.CACHE, ensure_ascii=False))
+    print(f"[label] batches: {got}/{len(keys)} answered in {time.time() - t0:.0f}s", flush=True)
+
+
+def label(
+    gate: Path, workers: int, batch: bool = False, batch_wait: float = 2700, live_tail: int = 48
+) -> None:
     import anthropic
 
     g = _script("agentic_twin_gate_grade")
@@ -152,6 +212,9 @@ def label(gate: Path, workers: int) -> None:
                 jobs.append((iid, "generic", k, g.GENERIC_SYSTEM, user))
     todo = [j for j in jobs if g._key(g.CLASSIFIER, j[3], j[4]) not in g.CACHE]
     print(f"[label] {len(jobs)} labels, {len(todo)} to ask", flush=True)
+    if batch and len(todo) > live_tail:
+        _batches(client, g, todo, batch_wait, cache_path)
+        todo = []  # what the batches left unanswered is asked by the next run
     for i in range(0, len(todo), 2000):  # the cache is saved between rounds
         with ThreadPoolExecutor(workers) as ex:
             list(ex.map(lambda j: g._ask(client, g.CLASSIFIER, j[3], j[4]), todo[i : i + 2000]))
@@ -186,6 +249,13 @@ def main() -> int:
     lb = sub.add_parser("label")
     lb.add_argument("--gate", type=Path, required=True)
     lb.add_argument("--workers", type=int, default=16)
+    lb.add_argument("--batch", action="store_true", help="ask through Message Batches")
+    lb.add_argument(
+        "--batch-wait", type=float, default=2700, help="seconds before a batch is given up"
+    )
+    lb.add_argument(
+        "--live-tail", type=int, default=48, help="with --batch: this many or fewer go live"
+    )
     a = ap.parse_args()
     if a.cmd == "scenarios":
         by_id, _acts = candidates()
@@ -199,7 +269,7 @@ def main() -> int:
     elif a.cmd == "sample":
         sample(a.model, a.rows, a.out, a.only, a.gate or a.out.parent.parent)
     else:
-        label(a.gate, a.workers)
+        label(a.gate, a.workers, a.batch, a.batch_wait, a.live_tail)
     return 0
 
 
