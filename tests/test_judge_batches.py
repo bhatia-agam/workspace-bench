@@ -427,3 +427,81 @@ def test_injected_anthropic_client(monkeypatch):
     finally:
         llm.use_anthropic_client(None)
     assert got == {0: {"a": 1000}, 1: {"a": 1001}} and client.closed
+
+
+class SlowClient:
+    """A batch API whose first batch answers ``first_answers`` requests and then stops; later
+    batches answer everything. ``cancel`` ends a batch: unanswered requests read ``canceled``."""
+
+    def __init__(self, first_answers: int):
+        self.first_answers = first_answers
+        self.batches: list[list[dict]] = []
+        self.cancelled: set[int] = set()
+        cancel = self._cancel
+        batches = SimpleNamespace(
+            create=self._create, retrieve=self._retrieve, results=self._results, cancel=cancel
+        )
+        self.messages = SimpleNamespace(batches=batches)
+
+    def _k(self, batch_id: str) -> int:
+        return int(batch_id.rsplit("_", 1)[1])
+
+    async def _create(self, *, requests: list[dict]) -> Any:
+        self.batches.append(requests)
+        return SimpleNamespace(id=f"msgbatch_{len(self.batches) - 1}")
+
+    def _answered(self, k: int) -> int:
+        return self.first_answers if k == 0 else len(self.batches[k])
+
+    async def _retrieve(self, batch_id: str) -> Any:
+        k = self._k(batch_id)
+        ended = k > 0 or k in self.cancelled
+        # as the API does: a running batch shows no answered count
+        done = self._answered(k) if ended else 0
+        cut = len(self.batches[k]) - done if ended else 0
+        counts = SimpleNamespace(succeeded=done, canceled=cut)
+        status = "ended" if ended else "in_progress"
+        return SimpleNamespace(id=batch_id, processing_status=status, request_counts=counts)
+
+    async def _cancel(self, batch_id: str) -> Any:
+        self.cancelled.add(self._k(batch_id))
+
+    async def _results(self, batch_id: str) -> Any:
+        k = self._k(batch_id)
+
+        async def stream() -> Any:
+            for i, req in enumerate(self.batches[k]):
+                kind = "succeeded" if i < self._answered(k) else "canceled"
+                yield SimpleNamespace(custom_id=req["custom_id"], result=SimpleNamespace(type=kind))
+
+        return stream()
+
+
+@pytest.mark.parametrize(("live_tail", "resent"), [(2, 6), (48, 0)])
+def test_a_stalled_batch_is_given_up_and_its_rest_sent_again(monkeypatch, live_tail, resent):
+    import asyncio
+
+    from wsbench import judge_batches as jb
+
+    clock = [0.0]
+    monkeypatch.setattr(jb.time, "monotonic", lambda: clock[0])
+
+    async def sleep(_s: float) -> None:
+        clock[0] += 60.0
+
+    client = SlowClient(first_answers=4)
+    got: dict[str, str] = {}
+    settings = jb.Settings(stall_seconds=900, max_wait_seconds=2700, resend_rounds=1,
+                           live_tail=live_tail)  # fmt: skip
+    reqs = [(f"r{i}", {"n": i}) for i in range(10)]
+    log: list[str] = []
+    asyncio.run(jb.run(client, reqs, lambda c, r: got.__setitem__(c, r.type),
+                       settings=settings, sleep=sleep, log=log.append))  # fmt: skip
+    assert client.cancelled == {0}
+    assert any("no new answer" in line for line in log)
+    # the counts are printed from the ended batch, never from a count read while it ran
+    assert any("ended: 4 answered, 6 cancelled" in line for line in log)
+    assert len(got) == 10
+    assert len(client.batches) == (2 if resent else 1)
+    assert sum(v == "succeeded" for v in got.values()) == 4 + resent
+    assert sum(v == "canceled" for v in got.values()) == 6 - resent  # the caller's live path
