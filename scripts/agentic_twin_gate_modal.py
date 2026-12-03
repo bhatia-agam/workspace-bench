@@ -44,10 +44,12 @@ def messages(it: dict[str, Any]) -> list[dict[str, str]]:
     return [*out, {"role": "user", "content": str(it["text"])}]
 
 
-def gate_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """One shared-sampler request row per scenario (key = the item id)."""
+def gate_rows(items: list[dict[str, Any]], max_tokens: int | None = None) -> list[dict[str, Any]]:
+    """One shared-sampler request row per scenario (key = the item id). ``max_tokens`` replaces
+    the twin gate's 512 (the consistent-acts gate of plan 0128 reads up to 2,048 new tokens)."""
+    settings = {**GATE_SETTINGS, **({"max_tokens": max_tokens} if max_tokens else {})}
     return [
-        {"key": str(it["id"]), "family": FAMILY, "messages": messages(it), **GATE_SETTINGS}
+        {"key": str(it["id"]), "family": FAMILY, "messages": messages(it), **settings}
         for it in items
     ]
 
@@ -106,6 +108,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--out", type=Path, required=True)
     r.add_argument("--ids", default=None, help="comma-separated item ids (default: every twin)")
     r.add_argument("--scenarios", type=Path, default=None, help="[{id, system, text}] instead")
+    r.add_argument("--max-tokens", type=int, default=None, help="new tokens per reply (512)")
     c = sub.add_parser("collect")
     c.add_argument("--samples", type=Path, required=True)
     c.add_argument("--out", type=Path, required=True)
@@ -120,7 +123,7 @@ def main(argv: list[str] | None = None) -> int:
                 items = [it for it in items if it["id"] in want]
         else:
             items = bank_items(a.ids.split(",") if a.ids else None)
-        rows = gate_rows(items)
+        rows = gate_rows(items, a.max_tokens)
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows))
         print(f"wrote {a.out}: {len(rows)} rows x n={GATE_SETTINGS['n']}")
