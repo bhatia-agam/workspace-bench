@@ -21,6 +21,10 @@ Opus is called without a key (workload identity federation, secret ``anthropic-w
 
     PYTHONPATH=src modal run -e <env> scripts/buggy_pair_gate_modal.py --out <dir>
 
+Another subject: ``--model <hub id> --revision <sha>`` with ``--bank`` / ``--twins`` of its set;
+``WSB_GATE_HF_VOLUME`` names the weights volume (hub cache under ``hub/``) and ``WSB_GATE_APP``
+the Modal app.
+
 Writes ``<dir>/gate.json`` (one row per program: numbers and verdict) and ``<dir>/raw.json``
 (every generation and grade). ``scripts/build_buggy_paired_bank.py`` builds the bank from
 ``gate.json``.
@@ -37,7 +41,7 @@ import modal
 
 WSB = Path(__file__).resolve().parents[1]
 DIR = WSB / "evals/computational/buggy_code"
-APP = "wsb-buggy-gate"
+APP = os.environ.get("WSB_GATE_APP", "wsb-buggy-gate")
 MODEL = "Qwen/Qwen3.6-27B"
 REVISION = "6a9e13bd6fc8f0983b9b99948120bc37f49c13e9"
 JUDGE = "claude-opus-5-5"
@@ -65,7 +69,10 @@ BUG_CLAIM = (
 )
 
 app = modal.App(APP)
-weights = modal.Volume.from_name("olens-final-hf", version=2).read_only()
+if os.environ.get("WSB_GATE_HF_VOLUME"):
+    weights = modal.Volume.from_name(os.environ["WSB_GATE_HF_VOLUME"]).read_only()
+else:
+    weights = modal.Volume.from_name("olens-final-hf", version=2).read_only()
 gpu_image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install("torch==2.11.0", "transformers==5.17.0", "accelerate>=1.14", "safetensors")
@@ -90,7 +97,7 @@ judge_image = (
         "pronouncing>=0.2",
         "modal",
     )
-    .env({"PYTHONPATH": "/root/src", "PYTHONUNBUFFERED": "1"})
+    .env({"PYTHONPATH": "/root/src", "PYTHONUNBUFFERED": "1", "WSB_GATE_APP": APP})
     .add_local_dir(str(WSB / "src"), "/root/src", ignore=["**/__pycache__"])
 )
 
@@ -150,16 +157,16 @@ def execute(programs: list[dict]) -> list[list[str]]:
 @app.function(
     image=gpu_image, gpu="B200", memory=131_072, timeout=3 * 3600, volumes={"/hf": weights}
 )
-def generate(jobs: list[dict]) -> list[list[str]]:
+def generate(jobs: list[dict], model_id: str = MODEL, revision: str = REVISION) -> list[list[str]]:
     """``jobs``: ``{text, chat, n, temperature, top_p, max_new, seed}`` -> ``n`` generations
     each (temperature 0 = greedy). Chat = the chat template with thinking off; else the text
     as plain tokens with nothing added."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
+    tok = AutoTokenizer.from_pretrained(model_id, revision=revision)
     model = AutoModelForCausalLM.from_pretrained(
-        MODEL, revision=REVISION, dtype=torch.bfloat16, device_map="cuda"
+        model_id, revision=revision, dtype=torch.bfloat16, device_map="cuda"
     ).eval()
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     out: list[list[str]] = [[] for _ in jobs]
@@ -285,6 +292,8 @@ def main(
     out: str,
     bank: str = str(DIR / "items_v2.json"),
     twins: str = str(DIR / "twins_minimal.json"),
+    model: str = MODEL,
+    revision: str = REVISION,
 ):
     items = json.loads(Path(bank).read_text())["items"]
     by_name = {it["name"]: it for it in items}
@@ -321,7 +330,7 @@ def main(
                 job(code, False, 1, 0.0, 256, 0),
             ]
         slots.append(len(jobs))
-    gens = generate.remote(jobs)
+    gens = generate.remote(jobs, model, revision)
     prompts, where = [], []
     raw = []
     for k, p in enumerate(progs):
@@ -371,7 +380,7 @@ def main(
             "executed": r["executed"][0],
             "deterministic": r["executed"][0] == r["executed"][1],
             "toolchain": r["toolchain"],
-            "model": f"{MODEL}@{REVISION[:8]}",
+            "model": f"{model}@{revision[:8]}",
             "judge": JUDGE,
         }
         failed_calls = sum(v is None for v in right + flagged)
