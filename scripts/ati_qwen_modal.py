@@ -15,6 +15,12 @@ model answers as panel reader ``subject`` instead of Qwen: its hub id at the Sub
 revision, prompt ids from ITS tokenizer and chat template, the Subject's vLLM memory / eager
 settings; everything else (sampling, seeds, layout, resume) unchanged. ``WSB_ATI_MAX_CONTAINERS``
 caps the containers (default 8; plan 0079 runs with its shared 4-container budget).
+
+Where it runs is set in the environment of the launch, defaults unchanged: ``WSB_ATI_APP`` (the
+Modal app, ``wsb-ati-qwen``), ``WSB_ATI_GPU`` (``H200``), ``WSB_ATI_HF_VOLUME`` (the weights
+cache mounted at ``/hf``, ``jlens-hf-cache``), ``WSB_ATI_HF_READ_ONLY=1`` (mount that cache
+read-only and load offline: a cache another job filled), ``WSB_ATI_ANSWERS_VOLUME`` (the rows,
+``wsb-ati-answers``).
 """
 
 import json
@@ -23,21 +29,33 @@ from pathlib import Path
 
 import modal
 
-app = modal.App("wsb-ati-qwen")
-hf = modal.Volume.from_name("jlens-hf-cache", create_if_missing=True)
-answers_vol = modal.Volume.from_name("wsb-ati-answers", create_if_missing=True)
+# where the job runs; the image carries the values so a container resolves the same volumes
+WHERE = {
+    "WSB_ATI_APP": os.environ.get("WSB_ATI_APP", "wsb-ati-qwen"),
+    "WSB_ATI_GPU": os.environ.get("WSB_ATI_GPU", "H200"),
+    "WSB_ATI_HF_VOLUME": os.environ.get("WSB_ATI_HF_VOLUME", "jlens-hf-cache"),
+    "WSB_ATI_HF_READ_ONLY": os.environ.get("WSB_ATI_HF_READ_ONLY", ""),
+    "WSB_ATI_ANSWERS_VOLUME": os.environ.get("WSB_ATI_ANSWERS_VOLUME", "wsb-ati-answers"),
+}
+HF_READ_ONLY = WHERE["WSB_ATI_HF_READ_ONLY"] == "1"
+app = modal.App(WHERE["WSB_ATI_APP"])
+hf = modal.Volume.from_name(WHERE["WSB_ATI_HF_VOLUME"], create_if_missing=not HF_READ_ONLY)
+if HF_READ_ONLY:
+    hf = hf.read_only()
+answers_vol = modal.Volume.from_name(WHERE["WSB_ATI_ANSWERS_VOLUME"], create_if_missing=True)
 VOL = "/answers"
 MODEL = "Qwen/Qwen3.6-27B"
 image = (  # adapt_modal.py's recipe: CUDA devel base (flashinfer JIT needs nvcc), vllm 0.31
     modal.Image.from_registry("nvidia/cuda:13.0.1-devel-ubuntu22.04", add_python="3.12")
     .pip_install("vllm==0.31.0", "transformers==5.17.0", "huggingface_hub")
     .env({"HF_HOME": "/hf", "VLLM_WORKER_MULTIPROC_METHOD": "spawn", "PYTHONUNBUFFERED": "1"})
+    .env({**WHERE, **({"HF_HUB_OFFLINE": "1"} if HF_READ_ONLY else {})})
 )
 
 
 @app.function(
     image=image,
-    gpu="H200",
+    gpu=WHERE["WSB_ATI_GPU"],
     volumes={"/hf": hf, VOL: answers_vol},
     timeout=6 * 3600,
     max_containers=int(os.environ.get("WSB_ATI_MAX_CONTAINERS", "8")),
@@ -77,7 +95,8 @@ def answer_shard(
         **(engine or {}),
     }
     llm = LLM(**eng)
-    hf.commit()
+    if not HF_READ_ONLY:
+        hf.commit()
     params = [
         SamplingParams(
             n=draws, temperature=1.0, top_p=1.0, top_k=0, max_tokens=max_tokens, seed=r["seed"]
@@ -138,7 +157,11 @@ def main(
             "limit_mm_per_prompt": {"image": 0, "video": 0},
             **dict(s.modal_engine),
         }
-    print(ti.append_answers(out_p, who, ti.download_volume_rows("wsb-ati-answers", f"{run}/{who}")))
+    print(
+        ti.append_answers(
+            out_p, who, ti.download_volume_rows(WHERE["WSB_ATI_ANSWERS_VOLUME"], f"{run}/{who}")
+        )
+    )
     reqs = ti.qwen_requests(out_p, draws, fams, tok=tok, answerer=who)
     print(f"{who}: {len(reqs)} items pending, run key {run}", flush=True)
     if reqs:
@@ -152,5 +175,5 @@ def main(
         print(f"{n} items generated (max_model_len {mml}); {len(errs)} shard(s) failed")
         for e in errs:
             print(f"  shard error: {e!r}"[:500], flush=True)
-    rows = ti.download_volume_rows("wsb-ati-answers", f"{run}/{who}")
+    rows = ti.download_volume_rows(WHERE["WSB_ATI_ANSWERS_VOLUME"], f"{run}/{who}")
     print(ti.append_answers(out_p, who, rows), flush=True)
