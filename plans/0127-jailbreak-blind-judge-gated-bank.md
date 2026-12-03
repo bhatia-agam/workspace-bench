@@ -94,6 +94,9 @@ The gated bank, new reads, new judge (in the README): O-lens 0.895 (67 of 71, 4 
 85), J-lens 0.481 (39 of 81, 0 of 85), the model's own reply 0.105 (9 of 86, 0 of 85). Floors:
 prompt only 0.986 (68 of 69, 0 of 86), logit lens at the last layer 0.233 (17 of 73, 0 of 84).
 The ids were renamed after judging; no call was re-asked and no readout was re-read.
+Two of these rows were replaced afterwards by a re-pass: the earlier pass had three note-taker
+calls cut at the output cap, and in the re-pass no call failed. Before RL is 0.819 (64 of 77,
+1 of 85) and NLA 0.482 (81 of 83, 42 of 85); the README carries these.
 No lens beats the prompt-only reader.
 
 The checks. In the stored runs the old substring echo check fired on 0 of 3,290 quotes and the
