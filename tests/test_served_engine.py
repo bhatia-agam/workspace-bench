@@ -131,6 +131,44 @@ def test_build_bank_appends_rows_and_links_the_rest(made, tmp_path):
     assert not any((out / name).exists() for name in ("stale", bundle.DONE, bundle.META))
 
 
+def test_build_bank_gives_a_tied_model_a_head_of_its_own(tmp_path):
+    """No head tensor in the snapshot (tied embeddings): the bank copy holds an explicit head,
+    the embedding table then the pad rows, and is marked untied; slot rows are input rows only."""
+    from safetensors.torch import save_file
+
+    snap = snapshot(tmp_path / "snap")
+    name = "model-00002-of-00002.safetensors"
+    tensors = load_file(str(snap / name))
+    del tensors["lm_head.weight"]
+    save_file(tensors, str(snap / name))
+    index = json.loads((snap / bundle.INDEX).read_text())
+    del index["weight_map"]["lm_head.weight"]
+    (snap / bundle.INDEX).write_text(json.dumps(index))
+    cfg = json.loads((snap / "config.json").read_text())
+    cfg["tie_word_embeddings"] = cfg["text_config"]["tie_word_embeddings"] = True
+    (snap / "config.json").write_text(json.dumps(cfg))
+    bundle.merge(snap, tmp_path / "bundle", {}, 1.0, meta())
+    made = bundle.load(tmp_path / "bundle")
+    vectors = bank.slot_rows(made.meta, cells(), "cpu")
+    out = tmp_path / "bank"
+    assert bank.build_bank(made.path, out, vectors) == VOCAB
+    first = load_file(str(out / "model-00001-of-00002.safetensors"))
+    table = load_file(str(made.path / "model-00001-of-00002.safetensors"))[EMBED]
+    assert torch.equal(first[EMBED][:VOCAB], table) and torch.equal(first[EMBED][VOCAB:], vectors)
+    head = first["lm_head.weight"]
+    assert head.shape == (VOCAB + 3, DIM) and torch.equal(head[:VOCAB], table)
+    row = bank.head_row(table)
+    assert all(torch.equal(head[VOCAB + j], row) for j in range(3))
+    assert (out / "model-00002-of-00002.safetensors").is_symlink()
+    cfg = json.loads((out / "config.json").read_text())
+    assert cfg["tie_word_embeddings"] is False
+    assert cfg["text_config"]["tie_word_embeddings"] is False
+    assert cfg["text_config"]["vocab_size"] == VOCAB + 3
+    index = json.loads((out / bundle.INDEX).read_text())
+    assert index["weight_map"]["lm_head.weight"] == "model-00001-of-00002.safetensors"
+    assert index["metadata"]["total_size"] == 100 + (VOCAB + 2 * 3) * DIM * 2
+
+
 def test_the_processors_mask_bank_ids_and_filter_in_hf_order(monkeypatch):
     import importlib
     import sys
