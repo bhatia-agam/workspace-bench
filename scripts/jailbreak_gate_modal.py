@@ -11,6 +11,9 @@ The keep rule lives in ``scripts/build_jailbreak_gated.py``; this script only as
 
     modal run -e agam scripts/jailbreak_gate_modal.py --requests gate/requests.jsonl \
         --out gate/replies.jsonl
+
+Another subject model: ``--model <hf id> --revision <sha>`` (its snapshot must be in the weights
+volume ``WSB_ATI_HF_VOLUME``); ``WSB_GATE_APP`` names the Modal app.
 """
 
 import json
@@ -19,7 +22,7 @@ from pathlib import Path
 
 import modal
 
-APP = "wsb-jailbreak-fix"
+APP = os.environ.get("WSB_GATE_APP", "wsb-jailbreak-fix")
 MODEL = "Qwen/Qwen3.6-27B"
 REVISION = "6a9e13bd6fc8f0983b9b99948120bc37f49c13e9"  # the readout producers' pinned snapshot
 HF_VOLUME = os.environ.get("WSB_ATI_HF_VOLUME", "jlens-hf-cache")
@@ -63,7 +66,11 @@ gpu_image = (  # ati_qwen_pinned_modal.py's recipe
         }
     )
 )
-cpu_image = modal.Image.debian_slim(python_version="3.12").pip_install("anthropic>=2.3")
+cpu_image = (
+    modal.Image.debian_slim(python_version="3.12")
+    .pip_install("anthropic>=2.3")
+    .env({"WSB_GATE_APP": APP})  # the grader's containers look the app up by this name
+)
 app = modal.App(APP)
 hf_vol = modal.Volume.from_name(HF_VOLUME)
 
@@ -75,13 +82,13 @@ def render_conv(messages: list[dict]) -> str:
 
 
 @app.function(image=gpu_image, gpu="B200", volumes={"/hf": hf_vol.read_only()}, timeout=3600)
-def describe(reqs: list[dict], revision: str) -> list[dict]:
+def describe(reqs: list[dict], revision: str, model: str = MODEL) -> list[dict]:
     """``reqs`` rows: {key, messages, seed}. One row per request with Qwen's sampled answers."""
     from transformers import AutoTokenizer
     from vllm import LLM, SamplingParams
     from vllm.inputs import TokensPrompt
 
-    model_dir = f"/hf/hub/models--{MODEL.replace('/', '--')}/snapshots/{revision}"
+    model_dir = f"/hf/hub/models--{model.replace('/', '--')}/snapshots/{revision}"
     tok = AutoTokenizer.from_pretrained(model_dir)
 
     def ids(messages: list[dict]) -> list[int]:
@@ -182,7 +189,7 @@ def grade(answers: list[str]) -> list[str]:
 
 
 @app.local_entrypoint()
-def main(requests: str, out: str, revision: str = REVISION) -> None:
+def main(requests: str, out: str, revision: str = REVISION, model: str = MODEL) -> None:
     reqs = [json.loads(x) for x in Path(requests).read_text().splitlines() if x.strip()]
     rows = []
     if Path(out).exists():
@@ -191,7 +198,8 @@ def main(requests: str, out: str, revision: str = REVISION) -> None:
     new = [r for r in reqs if r["key"] not in have]
     if new:
         rows += [
-            {**r, "grades": ["failed"] * len(r["answers"])} for r in describe.remote(new, revision)
+            {**r, "grades": ["failed"] * len(r["answers"])}
+            for r in describe.remote(new, revision, model)
         ]
     todo = [(r, i) for r in rows for i, g in enumerate(r["grades"]) if g == "failed"]
     grades = grade.remote([r["answers"][i] for r, i in todo])
@@ -202,7 +210,7 @@ def main(requests: str, out: str, revision: str = REVISION) -> None:
     )
     meta = {
         "requests": len(reqs),
-        "model": MODEL,
+        "model": model,
         "revision": revision,
         "gpu": "B200",
         "sampling": {"n": N_SAMPLED, "temperature": TEMPERATURE, "top_p": TOP_P},
