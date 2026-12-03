@@ -1801,6 +1801,7 @@ class Bundle(Command):
         self.name = ""  # the lens's name; default: the out folder's name
         self.prompt = OLens.prompt  # the carrier prompt, with {layer} and {char}
         self.alpha = OLens.alpha  # the slot vector is alpha * unit(h)
+        self.char = ""  # the lens's own slot character; default: an enclosed ideograph
         self.model_id = "Qwen/Qwen3.6-27B"
         self.revision = ""  # the subject revision sha; default: the benchmark's for the default
         self.temperature = Sampling.temperature
@@ -1821,6 +1822,7 @@ class Bundle(Command):
         self.prompt = str(self.prompt)
         if "{char}" not in self.prompt:
             raise ValueError("prompt= needs a {char} placeholder (the activation slot)")
+        self.char = str(self.char)
         self.alpha = float(self.alpha)
         if self.alpha <= 0:
             raise ValueError("alpha must be positive")
@@ -1854,6 +1856,7 @@ class Bundle(Command):
                 model_revision=self.revision,
                 prompt=self.prompt,
                 alpha=self.alpha,
+                char=self.char,
                 sampling={
                     "temperature": self.temperature,
                     "top_p": self.top_p,

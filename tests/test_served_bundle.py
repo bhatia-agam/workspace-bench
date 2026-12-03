@@ -209,7 +209,7 @@ def test_load_says_what_is_wrong_with_a_folder(tmp_path):
 
 # ---------------------------------------------------------------- the command
 
-KEYS = ["adapter", "model", "out", "name", "prompt", "alpha", "revision", "model_id"]
+KEYS = ["adapter", "model", "out", "name", "prompt", "alpha", "char", "revision", "model_id"]
 KEYS += ["temperature", "top_p", "top_k", "max_new_tokens", "samples", "bullet"]
 PATHS = ["adapter=a", "model=m", "out=o"]
 

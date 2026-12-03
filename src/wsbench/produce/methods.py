@@ -172,12 +172,13 @@ class Sampling:
     k: int = 1  # samples per cell
 
 
-def carrier_prompt(tok: Any, prompt: str, layer: int) -> tuple[list[int], int]:
+def carrier_prompt(tok: Any, prompt: str, layer: int, char: str = "") -> tuple[list[int], int]:
     """The O-lens carrier prompt's ids and its slot index, choosing an enclosed-ideograph char
     that survives as one token inside the full chat render (as the in-house renderer does).
-    Needs the tokenizer only."""
-    for code in range(0x3200, 0x3400):
-        char = chr(code)
+    ``char``: the lens's own slot character, tried first (a tokenizer with no single-token
+    enclosed ideograph, e.g. OLMo-3's, needs it). Needs the tokenizer only."""
+    own = [char] if char else []
+    for char in own + [chr(code) for code in range(0x3200, 0x3400)]:
         ids = tok(char, add_special_tokens=False)["input_ids"]
         if len(ids) != 1:
             continue
@@ -191,7 +192,7 @@ def carrier_prompt(tok: Any, prompt: str, layer: int) -> tuple[list[int], int]:
         slots = [i for i, t in enumerate(rendered) if t == ids[0]]
         if len(slots) == 1:
             return rendered, slots[0]
-    raise ValueError("no enclosed ideograph survives as a single token in the carrier prompt")
+    raise ValueError("no slot character survives as a single token in the carrier prompt")
 
 
 @dataclass
