@@ -1324,7 +1324,7 @@ def decisive_items(entry: dict[str, Any]) -> list[str]:
         s = dict(zip(order, st, strict=True))
         frontier = [s[a] for a in order[1:]]
         member = {
-            panel_verdict(s["qwen"], [*frontier, *combo]) == "ati"
+            panel_verdict(s[order[0]], [*frontier, *combo]) == "ati"
             for combo in itertools.product(STATUSES, repeat=len(missing))
         }
         if len(member) > 1:
@@ -1769,25 +1769,49 @@ def legacy_source(answerer: str, draws: int) -> dict[str, Any]:
     }
 
 
+def _current_full_panel(entry: Any, fam: str, gate_version: str = GATE_VERSION) -> bool:
+    """``entry`` was gated on the full panel under ``gate_version`` and still matches the
+    family's instrument and bank (an adapted set's entry marked ``STALE_MARK`` does not)."""
+    return (
+        isinstance(entry, dict)
+        and entry.get("gate") == gate_version
+        and STALE_MARK not in entry
+        and isinstance(entry.get("panel"), dict)
+        and all(a in entry["panel"] for a in FRONTIER_OTHERS)
+        and entry.get("instrument") == gate_instrument(fam)
+        and entry.get("bank_sha") == bank_fingerprint(fam)
+    )
+
+
 def _keep_current_full_panel(dst: Path, fams: Iterable[str]) -> None:
     """Refuse a two-reader gate of a family whose entry in ``dst`` was gated on the full panel
     and still matches the family's instrument and bank: fewer readers can only lengthen the
     list, so the stricter entry stays."""
     prior = json.loads(dst.read_text(encoding="utf-8")) if dst.exists() else {}
     for fam in fams:
-        entry = _by_family(prior, fam)
-        if (
-            isinstance(entry, dict)
-            and entry.get("gate") == GATE_VERSION
-            and isinstance(entry.get("panel"), dict)
-            and all(a in entry["panel"] for a in FRONTIER_OTHERS)
-            and entry.get("instrument") == gate_instrument(fam)
-            and entry.get("bank_sha") == bank_fingerprint(fam)
-        ):
+        if _current_full_panel(_by_family(prior, fam), fam):
             raise ValueError(
                 f"gate: {fam} has a current four-reader entry in {dst.name}; "
                 f"{TWO_READER_PANEL} never replaces it"
             )
+
+
+def _frontier(
+    frontier: Iterable[str] | None, panel_label: str | None, *, two_reader: bool
+) -> tuple[tuple[str, ...], str | None]:
+    """The non-Claude frontier readers of a gate call, checked and in canonical order, and its
+    panel label: no reader and no label is the two-reader panel where ``two_reader`` allows."""
+    front = FRONTIER_OTHERS if frontier is None else tuple(frontier)
+    if bad_f := sorted(set(front) - set(FRONTIER_OTHERS)):
+        raise ValueError(f"gate: frontier= {bad_f} are not frontier readers {FRONTIER_OTHERS}")
+    if len(set(front)) != len(front):
+        raise ValueError(f"gate: frontier= {list(front)} repeats a reader")
+    front = tuple(a for a in FRONTIER_OTHERS if a in front)  # canonical order
+    if panel_label == TWO_READER_PANEL and front:
+        raise ValueError(f"gate: {TWO_READER_PANEL} has no hosted reader (frontier= must be empty)")
+    if not front and two_reader and not panel_label:
+        panel_label = TWO_READER_PANEL
+    return front, panel_label
 
 
 def gate(
@@ -1845,16 +1869,7 @@ def gate(
         raise ValueError(
             "gate: roots= / candidates= / supersede= / frontier= need the panel layout"
         )
-    front = FRONTIER_OTHERS if frontier is None else tuple(frontier)
-    if bad_f := sorted(set(front) - set(FRONTIER_OTHERS)):
-        raise ValueError(f"gate: frontier= {bad_f} are not frontier readers {FRONTIER_OTHERS}")
-    if len(set(front)) != len(front):
-        raise ValueError(f"gate: frontier= {list(front)} repeats a reader")
-    front = tuple(a for a in FRONTIER_OTHERS if a in front)  # canonical order
-    if panel_label == TWO_READER_PANEL and front:
-        raise ValueError(f"gate: {TWO_READER_PANEL} has no hosted reader (frontier= must be empty)")
-    if not front and fams and not panel_label:
-        panel_label = TWO_READER_PANEL
+    front, panel_label = _frontier(frontier, panel_label, two_reader=bool(fams))
     if panel_label == TWO_READER_PANEL and dst is not None and not candidates:
         _keep_current_full_panel(dst, fams or [])
     if front != FRONTIER_OTHERS and not (fams and panel_label):
@@ -2027,12 +2042,22 @@ def gate_adapted(
     dst: Path | None = None,
     *,
     families: Iterable[str] | None = None,
+    frontier: Iterable[str] | None = None,
+    panel_label: str | None = None,
 ) -> dict[str, Any]:
     """An adapted set's ATI subset (plan 0079 §6): the registered panel gate (``_gate_panel``,
     every family-level rule and exclusion unchanged) with the set's own model as the ``subject``
     reader in the Qwen slot and the bench's all-fail verdict (``panel_verdict``). Writes
     ``dst`` (default ``adapted/<m>/anti_text_inversion.json``); with ``families`` only those are
-    re-gated and merged into the existing file."""
+    re-gated and merged into the existing file. ``frontier`` / ``panel_label`` are ``gate``'s:
+    ``frontier=[]`` with no label is the two-reader panel (``TWO_READER_PANEL``, plan 0141), the
+    subject and the Claude slot, an entry that names the panel, its ``readers`` and its
+    ``status_order``. As in ``gate``, it never replaces a four-reader entry that is still
+    current for the family's instrument and bank (``_current_full_panel``): naming such a family
+    is an error, and a gate of the whole set keeps its entry. It does replace an entry marked
+    ``STALE_MARK`` and one whose instrument or bank moved. The file's ``_source`` describes the
+    two readers once no four-reader entry is left in it; until then it stays as written and
+    gains the ``two_reader_panel`` note."""
     from wsbench import registry
 
     registry.load_all()
@@ -2044,26 +2069,49 @@ def gate_adapted(
     excluded = sorted(set(fams) & (set(NOT_GATED) | set(RETIRED_FAMILIES)))
     if excluded:
         raise ValueError(f"gate_adapted: {excluded} are not gateable (NOT_GATED / retired)")
+    front, panel_label = _frontier(frontier, panel_label, two_reader=True)
+    if (front != FRONTIER_OTHERS) != bool(panel_label):
+        raise ValueError(
+            "gate_adapted: panel_label= labels a reduced frontier (which readers were used and "
+            "why the others are missing), and a reduced frontier needs one"
+        )
+    two = panel_label == TWO_READER_PANEL
+    held = json.loads(dst.read_text(encoding="utf-8")) if dst.exists() else {}
     # plan 0088: a file gated off main's code path (its _source records gate_deviations) is
     # never rewritten here: this _source would restate main's subject path and drop the record
-    if dst.exists() and json.loads(dst.read_text(encoding="utf-8")).get("_source", {}).get(
-        "gate_deviations"
-    ):
+    if held.get("_source", {}).get("gate_deviations"):
         raise SystemExit(
             f"gate_adapted: {dst} records gate_deviations (plan 0088); re-gate into a new file "
             "(dst=) and carry the deviations, macro exceptions and family entries over by hand"
         )
-    frozen, not_gated = _gate_panel(
-        [out],
-        draws,
-        fams,
-        None,
-        candidates=False,
-        supersede={},
-        subject=SUBJECT,
-        gate_version=ADAPTED_GATE_VERSION,
-        subject_model=report["hf_id"],
-    )
+    kept = {}
+    if two:  # the stricter entry stays, as in ``gate`` (``_keep_current_full_panel``)
+        current = [
+            f for f in fams if _current_full_panel(_by_family(held, f), f, ADAPTED_GATE_VERSION)
+        ]
+        if current and families:
+            raise ValueError(
+                f"gate_adapted: {current} have a current four-reader entry in {dst.name}; "
+                f"{TWO_READER_PANEL} never replaces it"
+            )
+        for fam in current:
+            print(f"  {fam}: current four-reader entry kept")
+        kept = {f: _by_family(held, f) for f in current}
+    frozen, not_gated = {}, {}
+    if todo := [f for f in fams if f not in kept]:
+        frozen, not_gated = _gate_panel(
+            [out],
+            draws,
+            todo,
+            None,
+            candidates=False,
+            supersede={},
+            frontier=front,
+            panel_label=panel_label,
+            subject=SUBJECT,
+            gate_version=ADAPTED_GATE_VERSION,
+            subject_model=report["hf_id"],
+        )
     prompts = out / "prompts.jsonl"
     rows = load_jsonl(prompts) if prompts.exists() else []
     used = sorted({r.get("variant", DEFAULT_VARIANT) for r in rows}) or None
@@ -2072,15 +2120,16 @@ def gate_adapted(
     base = {
         k: v
         for k, v in panel_source(draws, used).items()
-        if k not in ("family_templates", "subset_version")
+        if k not in ("family_templates", "subset_version", "two_reader_panel")
     }
+    hosted = "" if two else ", astra, argon"
     source = {
         **base,
         "gate": ADAPTED_GATE_VERSION,
         "set": report["model"],
         "panel": {
             SUBJECT: report["hf_id"],
-            **{k: v for k, v in PANEL.items() if k != "qwen"},
+            **{k: v for k, v in PANEL.items() if k != "qwen" and (k in front or k == "opus")},
             "claude_fallback": CLAUDE_SLOTS["sonnet"],
         },
         "prefix": "item render (wsbench.produce.render, the SUBJECT's tokenizer, special tokens "
@@ -2093,19 +2142,29 @@ def gate_adapted(
         "(arithmetic: every position at native layers, frozen cell judged)",
         "rule": "per answerer: solved = some draw passes the family's scorer of record, failed "
         "= every draw decided and failing. ATI iff the subject AND every frontier reader "
-        "(Claude slot, astra, argon) failed (all readers fail, plan 0071's rule); invertible "
+        f"(Claude slot{hosted}) failed (all readers fail, plan 0071's rule); invertible "
         "iff any reader solved; else unverified (not in the subset). Policy refusals are "
         "undecided, never retried",
-        "status_order": "status[id] = [subject, claude slot, astra, argon]",
+        "status_order": f"status[id] = [subject, claude slot{hosted}]",
         "scope": f"adapted/{report['model']} (WSB_BANK_ROOT); bank_sha guards each entry",
     }
     if not families:  # a gated family the set cannot gate is skipped, never "no entry"
         for fam in gated_families():
             if fam not in fams and fam not in RETIRED_FAMILIES:
                 not_gated.setdefault(fam, "no bank or no gated item in this adapted set")
-    prior = json.loads(dst.read_text(encoding="utf-8")) if (families and dst.exists()) else {}
+    prior = held if families else kept
     old_ng = {k: v for k, v in prior.get("_not_gated", {}).items() if k not in frozen}
     entries = {k: v for k, v in prior.items() if not k.startswith("_") and k not in not_gated}
+    entries.update(frozen)
+    if two:
+        # the readers of the file: its own text while a four-reader entry is left in it
+        note = (
+            f"an entry whose panel is {TWO_READER_PANEL!r} was gated on the subject and the "
+            "Claude slot only (plan 0141: the hosted readers cannot be reached); the same rule "
+            "over those two readers, its status in its own status_order"
+        )
+        four = any(isinstance(e.get("panel"), dict) for e in entries.values())
+        source = {**(held.get("_source", source) if four else source), "two_reader_panel": note}
     # a registered family no adapted set carries (plan 0106) is not this set's to explain
     from wsbench.adapt.families import NOT_ADAPTED
 
@@ -2114,7 +2173,6 @@ def gate_adapted(
         "_source": source,
         "_not_gated": {**carried, **old_ng, **not_gated},
         **entries,
-        **frozen,
     }
     dst.write_text(json.dumps(merged, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return frozen
