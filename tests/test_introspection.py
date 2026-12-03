@@ -860,7 +860,7 @@ def test_produce_refuses_unknown_steering_type(tmp_path):
         pass
     import numpy as np
 
-    want = np.load(REPO / spec.extra["steering"]["vector_file"])[
+    want = np.load(registry.repo_path(spec.extra["steering"]["vector_file"]))[
         spec.extra["steering"]["vector_row"]
     ]
     assert np.array_equal(

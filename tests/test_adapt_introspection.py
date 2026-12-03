@@ -819,7 +819,7 @@ def test_non_finite_or_zero_concept_rows_refused(adapted, subject, job, result, 
 
 def test_gaussian_recipe_reproduces_the_shipped_27b_rows(bank):
     pytest.importorskip("torch")
-    shipped = np.load(registry.REPO_ROOT / bank["vectors"]["gaussian"]["path"], mmap_mode="r")
+    shipped = np.load(registry.repo_path(bank["vectors"]["gaussian"]["path"]), mmap_mode="r")
     seeds = [it["vector"]["seed"] for it in bank["items"] if it["kind"] == "gaussian"][:3]
     np.testing.assert_array_equal(REAL_GAUSSIAN_ROWS(seeds, 5120), np.asarray(shipped[:3]))
 
