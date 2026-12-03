@@ -454,6 +454,73 @@ def _backoff(attempt: int, status: int | None) -> float:
     return min(cap, 2.0 * 2**attempt) * (0.5 + random.random())
 
 
+# Waiting out the rate limit. A 429 is one of the transient failures above: after `_ATTEMPTS` tries
+# (about ten minutes of backoff) the call fails. With ``$WSB_RATE_LIMIT_WAIT_SECONDS`` set, a 429
+# does not use up one of the call's attempts: the call sleeps (the response's ``retry-after``
+# when it gives one, else 20 to 60 s, both with jitter) and tries again until its 429 waits add up
+# to that many seconds; only then do 429s count as attempts again. Unset or 0: as before.
+RATE_WAIT_ENV = "WSB_RATE_LIMIT_WAIT_SECONDS"
+RATE_WAIT_MAX_STEP = 120.0  # the longest single sleep, whatever ``retry-after`` says
+
+
+def rate_limit_wait() -> float:
+    raw = os.environ.get(RATE_WAIT_ENV, "").strip()
+    try:
+        return max(0.0, float(raw)) if raw else 0.0
+    except ValueError:
+        raise JudgeConfigError(f"{RATE_WAIT_ENV}={raw!r}: expected seconds") from None
+
+
+def _retry_after(e: BaseException) -> float | None:
+    """Seconds from the error response's ``retry-after`` header, if it carries a number."""
+    headers = getattr(getattr(e, "response", None), "headers", None)
+    try:
+        raw = headers.get("retry-after") if headers is not None else None
+        return float(raw) if raw is not None else None
+    except (TypeError, ValueError, AttributeError):
+        return None
+
+
+class _Attempts:
+    """``for attempt in _Attempts(n)``: n attempts; ``spare()`` hands the current one back, so
+    the loop runs it again (a wait on the rate limit is not an attempt)."""
+
+    def __init__(self, n: int) -> None:
+        self.n, self.i, self._spare = n, -1, False
+
+    def __iter__(self) -> "_Attempts":
+        return self
+
+    def __next__(self) -> int:
+        if self._spare:
+            self._spare = False
+            return self.i
+        self.i += 1
+        if self.i >= self.n:
+            raise StopIteration
+        return self.i
+
+    def spare(self) -> None:
+        self._spare = True
+
+
+async def _rate_wait(e: BaseException, waited: list[float]) -> bool:
+    """Sleep once on a 429 when ``$WSB_RATE_LIMIT_WAIT_SECONDS`` still has room for this call
+    (``waited[0]`` = its 429 sleeps so far); False = no room or not configured."""
+    limit = rate_limit_wait()
+    if limit <= 0 or waited[0] >= limit:
+        return False
+    hint = _retry_after(e)
+    if hint is not None:
+        base = min(RATE_WAIT_MAX_STEP, max(1.0, hint))
+    else:
+        base = 20.0 + 40.0 * random.random()
+    delay = min(base * (0.75 + 0.5 * random.random()), max(1.0, limit - waited[0]))
+    waited[0] += delay
+    await _sleep(delay)
+    return True
+
+
 OAUTH_PREFIX = "oauth:"  # api_key() marks an OAuth bearer token (ANTHROPIC_AUTH_TOKEN) with this
 
 _ANTHROPIC_CLIENT: Callable[[], Any] | None = None
@@ -925,7 +992,8 @@ async def _one(
     user = user.encode("utf-8", "replace").decode("utf-8")
     n_attempts = _ATTEMPTS if attempts is None else max(1, min(attempts, _ATTEMPTS))
     await _pace_tokens((len(system) + len(user)) // 3)  # once per call, not per retry
-    for attempt in range(n_attempts):
+    tries, rate_waited = _Attempts(n_attempts), [0.0]
+    for attempt in tries:
         await _pace(rpm)
         try:
             async with _slot():
@@ -985,6 +1053,10 @@ async def _one(
                 return REFUSED_JSON if mark_refusals else None
             if name in _FATAL or status in (401, 402, 403):  # bad key, no credits, no access
                 raise JudgeConfigError(f"{name}: {str(e)[:300]}") from e
+            if status == 429 and await _rate_wait(e, rate_waited):
+                spend.retries += 1
+                tries.spare()
+                continue
             transient = (
                 status in _TRANSIENT
                 or "Timeout" in name
@@ -1665,7 +1737,8 @@ async def _one_text(
         "openai": _openai_text_once,
     }[route_]
     await _pace_tokens(len(user) // 3)  # once per call, not per retry
-    for attempt in range(_ATTEMPTS):
+    tries, rate_waited = _Attempts(_ATTEMPTS), [0.0]
+    for attempt in tries:
         await _pace(rpm)
         try:
             async with _slot():
@@ -1700,6 +1773,10 @@ async def _one_text(
                 return REFUSED if mark_refusals else None
             if (name in _FATAL and not stream_error) or status in (401, 402, 403):
                 raise JudgeConfigError(f"{name}: {str(e)[:300]}") from e
+            if status == 429 and await _rate_wait(e, rate_waited):
+                spend.retries += 1
+                tries.spare()
+                continue
             transient = (
                 status in _TRANSIENT
                 or "Timeout" in name
