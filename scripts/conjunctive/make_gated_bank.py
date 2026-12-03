@@ -40,6 +40,10 @@ instead, and ``--answers F`` reads the replies (a JSON list, one per request) fr
 
     python scripts/conjunctive/make_gated_bank.py scene|verify [--requests F | --answers F]
     python scripts/conjunctive/make_gated_bank.py build [--check]
+    python scripts/conjunctive/make_gated_bank.py build --stories F --out F   # another subject
+
+``--stories`` is another subject model's gate record (``scripts/conjunctive/model_gate.py``);
+an answer it lists under ``none`` (no candidate story passed that model's gate) is left out.
 """
 
 from __future__ import annotations
@@ -246,7 +250,7 @@ def scene(a: argparse.Namespace) -> None:
     print(json.dumps({"implied_by": rec["implied_by"], "failed": rec["failed_calls"]}, indent=1))
 
 
-def build(v6: list[dict], doc: dict) -> list[dict]:
+def build(v6: list[dict], doc: dict, stories_path: Path = STORIES) -> list[dict]:
     problems = lint(v6)
     sc = doc.get("scene") or {}
     if not sc or sc.get("failed_calls"):
@@ -254,9 +258,11 @@ def build(v6: list[dict], doc: dict) -> list[dict]:
     problems += [f"{v} is implied by {ids}" for v, ids in sc.get("implied_by", {}).items() if ids]
     if problems:
         raise ValueError("; ".join(problems))
-    stories = json.loads(STORIES.read_text(encoding="utf-8"))
+    stories = json.loads(stories_path.read_text(encoding="utf-8"))
     out = []
     for it in v6:
+        if it["id"] in stories.get("none", {}):
+            continue
         new = dict(it)
         c = it["cluster"]
         if c in ("q03", "q06"):
@@ -419,6 +425,8 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="fail if the committed bank is stale")
     ap.add_argument("--requests", default="", help="write the stage's requests here and stop")
     ap.add_argument("--answers", default="", help="read the stage's replies from here")
+    ap.add_argument("--stories", default=str(STORIES), help="build: the gate record to apply")
+    ap.add_argument("--out", default=str(GATED), help="build: the bank file to write")
     a = ap.parse_args()
     if a.stage == "scene":
         scene(a)
@@ -426,13 +434,14 @@ def main() -> int:
     if a.stage == "verify":
         verify(a)
         return 0
-    text = render(build(_v6(), _doc()))
+    text = render(build(_v6(), _doc(), Path(a.stories)))
+    gated = Path(a.out)
     if a.check:
-        ok = GATED.exists() and GATED.read_text(encoding="utf-8") == text
+        ok = gated.exists() and gated.read_text(encoding="utf-8") == text
         print("items_gated.json is up to date" if ok else "items_gated.json is STALE")
         return 0 if ok else 1
-    GATED.write_text(text, encoding="utf-8")
-    print(f"wrote {GATED.relative_to(ROOT)}")
+    gated.write_text(text, encoding="utf-8")
+    print(f"wrote {gated.relative_to(ROOT) if gated.is_relative_to(ROOT) else gated}")
     return 0
 
 
