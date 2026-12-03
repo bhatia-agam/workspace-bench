@@ -34,7 +34,8 @@ own model's replies and habit numbers:
 ``--habit`` is a JSON file ``{"rule": text, "largest_share": {number: {"first_pick": share,
 "in_first_five": share}}}`` measured on that model's lenses; ``--also`` banks add their questions
 to the candidates, ahead of the generated ones; ``--tiers bank t1 t2`` also draws candidates from
-the adapted-set generator's easier operand ranges, after the bank's own; ``--short`` lets a
+the adapted-set generator's easier operand ranges, after the bank's own (for a variant the
+source bank holds no question of, the ranges of the ``--also`` banks); ``--short`` lets a
 variant keep fewer questions than its size when the model passes too few.
 """
 
@@ -139,6 +140,9 @@ def candidates(header: dict, items: list[dict]) -> list[dict]:
     with the generator's rules (``gen_arith.build``), never an expression v2 holds, never a
     habit number, in a fixed order."""
     ranges = gen_arith.ranges_from_bank(items)
+    if ALSO:  # a variant the source bank holds no question of: its ranges in the --also banks
+        also = [it for p in ALSO for it in json.loads(p.read_text(encoding="utf-8"))["items"]]
+        ranges = {**gen_arith.ranges_from_bank(also), **ranges}
     seen = {it["expr"] for it in items}
     last = dict.fromkeys(header["variants"], 0)
     for it in items:
