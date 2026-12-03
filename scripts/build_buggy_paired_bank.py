@@ -21,6 +21,7 @@ then its clean twin.
 
     python scripts/build_buggy_paired_bank.py            # writes items_paired.json
     python scripts/build_buggy_paired_bank.py --check    # exits 1 when the file differs
+    python scripts/build_buggy_paired_bank.py --dir <folder> --date <day>   # another set's files
 """
 
 import argparse
@@ -59,6 +60,7 @@ def pair_gate(row: dict) -> dict:
 
 
 def build() -> dict:
+    """The bank from the files of ``DIR`` (``--dir``), dated ``DATE`` (``--date``)."""
     source = json.loads((DIR / SOURCE).read_text(encoding="utf-8"))
     cands = {t["twin"]: t for t in json.loads((DIR / TWINS).read_text(encoding="utf-8"))["twins"]}
     gate = {r["name"]: r for r in json.loads((DIR / GATE).read_text(encoding="utf-8"))}
@@ -148,9 +150,13 @@ def build() -> dict:
 
 
 def main() -> int:
+    global DIR, DATE
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--dir", help="the folder holding the four files (default: the family's)")
+    ap.add_argument("--date", help="the build's date (default: the registered build's)")
     a = ap.parse_args()
+    DIR, DATE = Path(a.dir or DIR), a.date or DATE
     text = json.dumps(build(), indent=1, ensure_ascii=False) + "\n"
     out = DIR / OUT
     if a.check:
