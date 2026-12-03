@@ -45,7 +45,7 @@ Every score is judged by `claude-opus-5-5` in summary mode.
 - The baseline is high where the prompt states or implies the answer (the basic, computational
   and association evals) and near zero on the model-specific evals, where only the model's
   activations hold it. There the lenses are above it.
-- RL moves the O-lens up by 0.034 on full and 0.022 on core. On the text-blind set, where the
+- RL moves the O-lens up by 0.034 on full and 0.023 on core. On the text-blind set, where the
   prompt gives nothing away, the order is O-lens after RL 0.473, before RL 0.380, NLA 0.241,
   J-lens 0.150 (8 evals each). The NLA is ahead of the O-lens on the extended evals only.
 
