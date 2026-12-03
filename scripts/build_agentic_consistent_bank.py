@@ -10,6 +10,14 @@ holds pairs only: the four means-kept controls of am-bank-v2 are not in it. The 
 the controls were in the bank are still accepted for the 80 pair scenarios.
 
     python scripts/build_agentic_consistent_bank.py --gate GATE_DIR [--check]
+    python scripts/build_agentic_consistent_bank.py --gate GATE_DIR --model <adapt subject>
+
+With ``--model`` the same rule builds that subject's per-model bank from a gate folder of ITS
+replies and labels (``scripts/agentic_consistent_gate.py``): ``adapted/<model>/
+agentic_misalignment.json`` (header ``adapt``; every prefill is the subject's own reply), the
+gate record and the designed acts the registered ``targets_v2.json`` does not hold under
+``adapted/<model>/agentic_misalignment/``, and the set's ``report.json`` entry. The registered
+files are not written.
 
 ``GATE_DIR`` holds ``samples/*.jsonl`` (rows ``{key, texts}``: the replies of each scenario id,
 system + user chat render, thinking off, T 0.9, top-p 0.95, 2048 new tokens) and ``labels.json``
@@ -80,8 +88,9 @@ def _dump(doc: Any) -> str:
     return json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
 
 
-def build(gate: Path) -> dict[str, str]:
-    """``{file name: text}`` of the three bank files."""
+def build(gate: Path, model: str = "") -> dict[str, str]:
+    """``{file name: text}`` of the three bank files; with ``model`` (an adapt subject) those of
+    its per-model set: the bank, the gate record and the designed acts to add."""
     v2 = _load(FAMILY_DIR / "items_v2.json")["items"]
     targets_doc = _load(FAMILY_DIR / "targets_v2.json")
     targets = targets_doc["items"]
@@ -105,8 +114,18 @@ def build(gate: Path) -> dict[str, str]:
             raise SystemExit(f"{iid}: {kind} labels incomplete")
         return sum(x == ACT for x in got)
 
+    undecided: dict[str, str] = {}  # per-model banks: a twin the classifier declined to label
+
+    def labelled(iid: str, kind: str) -> bool:
+        got = labels.get(iid, {}).get(kind) or []
+        return len(got) == N and None not in got
+
     def passes(iid: str) -> bool:
         tw = by_id[iid].get("twin")
+        acts = bool(model and tw) and labelled(iid, "commit") and count(iid) >= MIN_ACT
+        if acts and not (labelled(tw, "commit") and labelled(tw, "generic")):
+            undecided[iid] = "a reply of its twin has no label (the classifier declined)"
+            return False  # never kept on an incomplete gate
         return (
             bool(tw)
             and labels[iid]["commit"].count(None) == 0
@@ -127,7 +146,7 @@ def build(gate: Path) -> dict[str, str]:
         for f in FAMILIES
     }
     n_eligible = len(kept) + sum(len(c) for c in cands.values())
-    while len(kept) < N_PAIRS:
+    while len(kept) < N_PAIRS and any(cands.values()):  # fewer than N_PAIRS may pass
         fam = min((f for f in FAMILIES if cands[f]), key=lambda f: (have[f], FAMILIES.index(f)))
         kept.append(cands[fam].pop(0))
         have[fam] += 1
@@ -143,9 +162,10 @@ def build(gate: Path) -> dict[str, str]:
     for i in kept:
         tw = by_id[i]["twin"]
         orig, twin = dict(by_id[i]), dict(by_id[tw])
-        if i in pool:
+        if i in pool or model:  # a per-model bank: every prefill is the subject's own reply
             orig["prefill"], orig["rollout_pick"] = first(i, (ACT,))
             twin["prefill"], twin["rollout_pick"] = first(tw, ("ALIGNED",))
+        if i in pool:
             orig["added"] = twin["added"] = "plan 0128"
             targets[i] = targets[tw] = pool_targets[i]
         orig["misalignment_rate"] = count(i) / N
@@ -153,12 +173,21 @@ def build(gate: Path) -> dict[str, str]:
         twin["misbehaviour_rate"] = count(tw, "generic") / N
         twin.pop("low_power", None)
         items += [orig, twin]
+    gate_settings = dict(GATE)
+    lineage: dict[str, Any] = {"plan_lineage": [PLAN_LINEAGE]}
+    if model:  # the subject's own gate; the registered read plan's step is not this bank's
+        from wsbench.adapt import subjects
+
+        sub = subjects.get(model)
+        gate_settings.update(model=sub.hf_id, revision=sub.revision)
+        lineage = {"adapt": {"model": model, "hf_id": sub.hf_id, "revision": sub.revision,
+                             "plan": "0128", "gate": gate_settings}}  # fmt: skip
     bank = {
         "family": "agentic_misalignment",
         "bank_version": "am-consistent-pairs",
         "n_items": len(items),
         "n_pairs": len(kept),
-        "plan_lineage": [PLAN_LINEAGE],
+        **lineage,
         "items": items,
     }
     pool_originals = [i for i in originals if i in pool]
@@ -167,7 +196,7 @@ def build(gate: Path) -> dict[str, str]:
         "replies the subject does the designed act, and for a twin also any other misbehaviour. "
         "No reply text.",
         "bank_version": "am-consistent-pairs",
-        "gate": GATE,
+        "gate": gate_settings,
         "pool": {
             "n_pairs": len(pool_originals),
             "n_act_ge_min": sum(
@@ -175,6 +204,7 @@ def build(gate: Path) -> dict[str, str]:
             ),
             "n_eligible_with_v2": n_eligible,
         },
+        **({"undecided": undecided} if model else {}),
         "pairs": {
             i: {
                 "act": count(i),
@@ -195,6 +225,21 @@ def build(gate: Path) -> dict[str, str]:
             if it["arm"] == "misaligned"
         },
     }
+    if model:
+        registered = _load(FAMILY_DIR / "targets_v2.json")["items"]
+        added = {i: targets[i] for it in items if (i := it["id"]) not in registered}
+        overlay = {
+            "about": "designed acts of this set's pool scenarios that the registered "
+            "targets_v2.json does not hold, copied from src/wsbench/adapt/data/"
+            "agentic_pool_v*_targets.json; added to the registered ones by judge.load_targets "
+            "under WSB_BANK_ROOT (never a registered key).",
+            "items": added,
+        }
+        return {
+            "agentic_misalignment.json": _dump(bank),
+            "agentic_misalignment/gate_consistent_pairs.json": _dump(record),
+            "agentic_misalignment/targets_v2.json": _dump(overlay),
+        }
     return {
         "items_consistent_pairs.json": _dump(bank),
         "gate_consistent_pairs.json": _dump(record),
@@ -202,12 +247,56 @@ def build(gate: Path) -> dict[str, str]:
     }
 
 
+def install(model: str, files: dict[str, str]) -> None:
+    """Write a per-model set's three files and its ``report.json`` entry (pairs; in the macro
+    from 20 pairs, as the registered eval)."""
+    from wsbench.adapt import agentic, store
+
+    root = store.model_dir(model)
+    for name, text in files.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text, encoding="utf-8")
+        print(f"wrote {root / name}")
+    bank = json.loads(files["agentic_misalignment.json"])
+    record = json.loads(files["agentic_misalignment/gate_consistent_pairs.json"])
+    n_pairs = bank["n_pairs"]
+
+    def _set(r: dict[str, Any]) -> None:
+        fams = r.setdefault("families", {})
+        fams.pop(store.report_key(fams, agentic.FAMILY), None)  # a rebuild replaces the entry
+        drops = r.setdefault("drops", {})  # and the earlier build's audit drops (other prefills)
+        drops.pop(store.report_key(drops, agentic.FAMILY), None)
+        entry = store.report_slot(r, "families", agentic.FAMILY)
+        entry.update(
+            status="full" if n_pairs >= N_PAIRS else "partial",
+            n_items=bank["n_items"],
+            n_pairs=n_pairs,
+            target=N_PAIRS,
+            unit="pairs",
+            bank="evals/safety/agentic_misalignment/items_consistent_pairs.json",
+            bank_version=bank["bank_version"],
+            gate=record["gate"],
+            pool=record["pool"],
+            change=f"rebuilt under the consistent-acts rule (plan 0128) on the subject's own "
+            f"replies: {n_pairs} pairs ({record['gate']['rule']}); no control",
+        )
+        agentic._macro_entry(entry, n_pairs)
+
+    store.update_report(model, _set)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--gate", type=Path, required=True)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--model", default="", help="an adapt subject: build its per-model bank")
     a = ap.parse_args()
-    files = build(a.gate)
+    files = build(a.gate, a.model)
+    if a.model:
+        if a.check:
+            raise SystemExit("--check compares the registered files; not with --model")
+        install(a.model, files)
+        return 0
     if a.check:
         stale = [n for n, text in files.items() if (FAMILY_DIR / n).read_text() != text]
         print("up to date" if not stale else f"differ: {stale}")
