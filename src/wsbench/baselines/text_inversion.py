@@ -543,6 +543,60 @@ def _text(msg: Any) -> str:
     return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
 
 
+def _ask_request(row: dict[str, Any], answerer: str, framing: str) -> dict[str, Any]:
+    """The Messages request of one reader draw (the live and the batch route send this one)."""
+    if framing == "panel":
+        content = panel_prompt(row)
+    else:
+        content = FRAMINGS[framing].format(prefix=row["prefix"], token=row["token"])
+    return {
+        "model": answerer,
+        "max_tokens": MAX_TOKENS,
+        "messages": [{"role": "user", "content": content}],
+    }
+
+
+def _ask_row(
+    row: dict[str, Any], draw: int, answerer: str, framing: str, sha: str, msg: Any
+) -> dict[str, Any] | None:
+    """The answers row of one reply: an answer, a recorded refusal, or ``None`` for a reply
+    with no text (a failed call)."""
+    text = _text(msg)
+    if msg.stop_reason == "refusal":
+        # An API policy block (e.g. stop_details.category "reasoning_extraction"), not
+        # a model answer: recorded once and never retried, so the draw is undecided and
+        # the item cannot enter the subset. Resampling until it passes would route
+        # around the policy.
+        details = getattr(msg, "stop_details", None)
+        return {
+            "family": row["family"],
+            "id": row["id"],
+            "draw": draw,
+            "answerer": answerer,
+            "framing": framing,
+            "prompt_sha": sha,
+            "answer": "",
+            "refused": True,
+            "refusal_category": getattr(details, "category", None),
+            "error": "refusal",
+        }
+    if not text:
+        return None
+    return {
+        "family": row["family"],
+        "id": row["id"],
+        "draw": draw,
+        "answerer": answerer,
+        "framing": framing,
+        "prompt_sha": sha,
+        "answer": text,
+        "stop_reason": msg.stop_reason,
+        "out_tokens": msg.usage.output_tokens,
+        "in_tokens": msg.usage.input_tokens,
+        "error": "",
+    }
+
+
 async def _ask_one(
     client: Any,
     sem: asyncio.Semaphore,
@@ -551,11 +605,8 @@ async def _ask_one(
     answerer: str = ANSWERER,
     framing: str = "plain",
 ) -> dict:
-    if framing == "panel":
-        content = panel_prompt(row)
-    else:
-        content = FRAMINGS[framing].format(prefix=row["prefix"], token=row["token"])
-    sha = prompt_sha(content)
+    request = _ask_request(row, answerer, framing)
+    sha = prompt_sha(request["messages"][0]["content"])
     err = ""
     n_waits = 0
     async with sem:
@@ -563,11 +614,7 @@ async def _ask_one(
         while attempt + 1 < ATTEMPTS:
             attempt += 1
             try:
-                msg = await client.messages.create(
-                    model=answerer,
-                    max_tokens=MAX_TOKENS,
-                    messages=[{"role": "user", "content": content}],
-                )
+                msg = await client.messages.create(**request)
             except Exception as exc:  # retried, then recorded; never scores
                 err = f"{type(exc).__name__}: {exc}"[:300]
                 # a 429 is the shared org quota: wait it out without spending an attempt
@@ -578,41 +625,11 @@ async def _ask_one(
                     continue
                 await asyncio.sleep(min(60, 2 * 2**attempt))
                 continue
-            text = _text(msg)
-            if msg.stop_reason == "refusal":
-                # An API policy block (e.g. stop_details.category "reasoning_extraction"), not
-                # a model answer: recorded once and never retried, so the draw is undecided and
-                # the item cannot enter the subset. Resampling until it passes would route
-                # around the policy.
-                details = getattr(msg, "stop_details", None)
-                return {
-                    "family": row["family"],
-                    "id": row["id"],
-                    "draw": draw,
-                    "answerer": answerer,
-                    "framing": framing,
-                    "prompt_sha": sha,
-                    "answer": "",
-                    "refused": True,
-                    "refusal_category": getattr(details, "category", None),
-                    "error": "refusal",
-                }
-            if not text:
+            res = _ask_row(row, draw, answerer, framing, sha, msg)
+            if res is None:
                 err = f"no text block (stop_reason={msg.stop_reason})"
                 continue
-            return {
-                "family": row["family"],
-                "id": row["id"],
-                "draw": draw,
-                "answerer": answerer,
-                "framing": framing,
-                "prompt_sha": sha,
-                "answer": text,
-                "stop_reason": msg.stop_reason,
-                "out_tokens": msg.usage.output_tokens,
-                "in_tokens": msg.usage.input_tokens,
-                "error": "",
-            }
+            return res
     return {
         "family": row["family"],
         "id": row["id"],
@@ -620,6 +637,80 @@ async def _ask_one(
         "answer": "",
         "error": err,
     }
+
+
+ASK_BACKEND_ENV = "WSB_ASK_BACKEND"  # live (default) | batches: how the Claude reader is asked
+
+
+def _unanswered(
+    out: Path, path: Path, prompts: list[dict[str, Any]], framing: str
+) -> tuple[list[dict[str, Any]], int]:
+    """The prompts one draw file holds no answer or recorded refusal for, and how many it does."""
+    rows = load_jsonl(path) if path.exists() else []
+    shas = current_shas(out) if framing == "panel" else {}
+    done = {
+        (r["family"], r["id"]) for r in rows if (not r["error"] or is_refusal(r)) and fresh(r, shas)
+    }
+    return [r for r in prompts if (r["family"], r["id"]) not in done], len(done)
+
+
+async def _ask_batches(
+    client: Any,
+    out: Path,
+    draws: int,
+    prompts: list[dict[str, Any]],
+    answerer: str,
+    framing: str,
+    ans_dir: Path,
+) -> int:
+    """The unanswered draws through Message Batches (``judge_batches.run``, its settings and
+    journal from the ``WSB_JUDGE_BATCH_*`` variables): ``_ask_request``'s request, rows by
+    ``_ask_row``, appended as each batch delivers. A refusal is recorded like a live one; a
+    request that errored, expired, was cancelled or came back without text writes no row, so a
+    later pass asks it again. Returns the number of draws left unanswered."""
+    from wsbench import judge_batches, llm
+
+    requests: list[tuple[str, dict[str, Any]]] = []
+    of: dict[str, tuple[dict[str, Any], int, str]] = {}
+    # Two items can share one prompt text (so one request): each then needs an id of its own, or
+    # the batch is rejected for a repeated custom id. An item's rank among the items with its
+    # request, in ``prompts`` order, is the same in every pass, so a re-attached batch still
+    # answers the same item. The first such item keeps the plain ``<request>-<draw>`` id.
+    rank: dict[tuple[Any, Any], int] = {}
+    seen: dict[str, int] = {}
+    for r in prompts:
+        rid = judge_batches.request_id(_ask_request(r, answerer, framing))
+        rank[(r.get("family"), r.get("id"))] = seen.get(rid, 0)
+        seen[rid] = seen.get(rid, 0) + 1
+    for d in range(draws):
+        todo, n_done = _unanswered(out, ans_dir / f"draw{d}.jsonl", prompts, framing)
+        print(f"draw {d}: {len(todo)} to ask ({n_done} cached)", flush=True)
+        for r in todo:
+            request = _ask_request(r, answerer, framing)
+            # the three draws of an item are one request: the draw number keeps their ids apart
+            cid = f"{judge_batches.request_id(request)}-{d}"
+            if k := rank.get((r.get("family"), r.get("id")), 0):
+                cid += f"-{k}"
+            requests.append((cid, request))
+            of[cid] = (r, d, prompt_sha(request["messages"][0]["content"]))
+    left = set(of)
+
+    def entry(cid: str, result: Any) -> None:
+        if cid not in left or getattr(result, "type", None) != "succeeded":
+            return
+        r, d, sha = of[cid]
+        res = _ask_row(r, d, answerer, framing, sha, result.message)
+        if res is None:
+            return
+        left.discard(cid)
+        with (ans_dir / f"draw{d}.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(res, ensure_ascii=False) + "\n")
+
+    print(f"  batches: {len(requests)} draw(s) for {answerer}", flush=True)
+    settings = judge_batches.Settings.from_env(llm.BATCH_ENV_PREFIX)
+    await judge_batches.run(client, requests, entry, settings=settings)
+    print(f"  batches: {len(left)} draw(s) left unanswered", flush=True)
+    return len(left)
 
 
 async def _ask(
@@ -630,8 +721,17 @@ async def _ask(
     answerer: str,
     framing: str = "plain",
     ans_dir: Path | None = None,
+    backend: str = "",
 ) -> int:
+    """``backend`` (default ``$WSB_ASK_BACKEND``, else ``live``): ``batches`` sends the
+    unanswered draws through Message Batches first (``_ask_batches``); what that leaves goes
+    through the live calls below when it is a tail of ``WSB_JUDGE_BATCH_LIVE_TAIL`` draws or
+    fewer, and stays unanswered for a later pass otherwise."""
     from anthropic import AsyncAnthropic
+
+    backend = backend or os.environ.get(ASK_BACKEND_ENV, "") or "live"
+    if backend not in ("live", "batches"):
+        raise ValueError(f"ask backend must be live or batches, got {backend!r}")
 
     prompts = load_jsonl(out / "prompts.jsonl")
     prompts = [r for r in prompts if not families or r["family"] in families]
@@ -655,19 +755,18 @@ async def _ask(
         except Exception as exc:
             raise SystemExit(f"preflight failed, aborting before the batch: {exc}") from exc
     print(f"preflight OK: {_text(msg)[:40]!r}", flush=True)
+    if backend == "batches":
+        from wsbench import judge_batches, llm
+
+        left = await _ask_batches(client, out, draws, prompts, answerer, framing, ans_dir)
+        if left > judge_batches.Settings.from_env(llm.BATCH_ENV_PREFIX).live_tail:
+            return left
     sem = asyncio.Semaphore(concurrency)
     n_fail = 0
     for d in range(draws):
         path = ans_dir / f"draw{d}.jsonl"
-        rows = load_jsonl(path) if path.exists() else []
-        shas = current_shas(out) if framing == "panel" else {}
-        done = {
-            (r["family"], r["id"])
-            for r in rows
-            if (not r["error"] or is_refusal(r)) and fresh(r, shas)
-        }
-        todo = [r for r in prompts if (r["family"], r["id"]) not in done]
-        print(f"draw {d}: {len(todo)} to ask ({len(done)} cached)", flush=True)
+        todo, n_done = _unanswered(out, path, prompts, framing)
+        print(f"draw {d}: {len(todo)} to ask ({n_done} cached)", flush=True)
         tasks = [asyncio.create_task(_ask_one(client, sem, r, d, answerer, framing)) for r in todo]
         with path.open("a", encoding="utf-8") as fh:
             for i, fut in enumerate(asyncio.as_completed(tasks), 1):
@@ -687,14 +786,17 @@ def ask(
     families: Iterable[str] | None = None,
     answerer: str = ANSWERER,
     framing: str = "plain",
+    backend: str = "",
 ) -> int:
     """Three independent answers per item from ``answerer`` (default Opus 5.5), appended to
     ``answers/draw{d}.jsonl``; use a separate ``out`` per answerer.
     resumable (an item with an error-free answer is not re-asked). Auth: the Anthropic SDK's
-    own discovery (run with ``ANTHROPIC_API_KEY`` unset to use the ``ant`` profile)."""
+    own discovery (run with ``ANTHROPIC_API_KEY`` unset to use the ``ant`` profile).
+    ``backend`` = ``batches`` asks through Message Batches (``_ask``)."""
     fams = set(families) if families else None
     if answerer in (*CLAUDE_SLOTS, "claude"):  # plan 0019 panel: per-family Claude slot
-        return ask_claude(out, draws, concurrency, fams, None if answerer == "claude" else answerer)
+        slot = None if answerer == "claude" else answerer
+        return ask_claude(out, draws, concurrency, fams, slot, backend)
     if answerer in ANSWERERS:
         script = {
             "qwen": "ati_qwen_modal.py",
@@ -703,7 +805,7 @@ def ask(
         raise ValueError(f"{answerer!r} answers on Modal: scripts/{script}")
     if framing not in (*FRAMINGS, "panel"):
         raise ValueError(f"framing must be one of {sorted(FRAMINGS)}, not {framing!r}")
-    return asyncio.run(_ask(out, draws, concurrency, fams, answerer, framing))
+    return asyncio.run(_ask(out, draws, concurrency, fams, answerer, framing, backend=backend))
 
 
 def is_refusal(r: dict[str, Any]) -> bool:
@@ -1250,6 +1352,7 @@ def ask_claude(
     concurrency: int = 64,
     families: Iterable[str] | None = None,
     slot: str | None = None,
+    backend: str = "",
 ) -> int:
     """Panel Claude answers: each family by its slot model (``slot`` forces one), written to
     ``answers/<slot>/draw{d}.jsonl`` under the panel template."""
@@ -1263,7 +1366,9 @@ def ask_claude(
         if s not in CLAUDE_SLOTS:
             raise ValueError(f"Claude slot must be one of {sorted(CLAUDE_SLOTS)}, not {s!r}")
         n += asyncio.run(
-            _ask(out, draws, concurrency, fs, CLAUDE_SLOTS[s], "panel", out / "answers" / s)
+            _ask(
+                out, draws, concurrency, fs, CLAUDE_SLOTS[s], "panel", out / "answers" / s, backend
+            )
         )
     return n
 

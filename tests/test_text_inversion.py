@@ -1006,3 +1006,140 @@ def test_gated_ids_are_the_judged_bank(real_families, monkeypatch):
     monkeypatch.setenv("WSB_BANK_FILE_USER_MODELING", "evals/association/user_modeling/items.json")
     v1 = [s.id for s in readplan.plan("user_modeling") if ti.ati_scored(s)]
     assert len(v1) == 100 and ti.gated_ids("user_modeling") == v1  # its own plan: all 100
+
+
+class _BatchClient:
+    """``AsyncAnthropic``-shaped for the reader draws: live ``messages.create`` and
+    ``messages.batches``; ``outcome(user text)`` is ``answer`` / ``refusal`` / ``errored``."""
+
+    def __init__(self, outcome):
+        self.outcome = outcome
+        self.live: list[dict] = []
+        self.created: list[list[dict]] = []
+        batches = SimpleNamespace(create=self._create, retrieve=self._retrieve, results=self._res)
+        self.messages = SimpleNamespace(create=self._live, batches=batches)
+
+    @staticmethod
+    def _msg(kind: str):
+        return SimpleNamespace(
+            stop_reason="refusal" if kind == "refusal" else "end_turn",
+            stop_details=SimpleNamespace(category="reasoning_extraction"),
+            content=() if kind == "refusal" else (SimpleNamespace(type="text", text="a guess"),),
+            usage=SimpleNamespace(output_tokens=3, input_tokens=5),
+        )
+
+    async def _live(self, **kw):
+        self.live.append(kw)
+        return self._msg("answer")
+
+    async def _create(self, *, requests):
+        self.created.append(requests)
+        return SimpleNamespace(id=f"msgbatch_{len(self.created)}", processing_status="in_progress")
+
+    async def _retrieve(self, batch_id):
+        return SimpleNamespace(id=batch_id, processing_status="ended")
+
+    async def _res(self, batch_id):
+        async def stream():
+            for req in self.created[int(batch_id.rsplit("_", 1)[1]) - 1]:
+                kind = self.outcome(req["params"]["messages"][0]["content"])
+                result = (
+                    SimpleNamespace(type="errored")
+                    if kind == "errored"
+                    else SimpleNamespace(type="succeeded", message=self._msg(kind))
+                )
+                yield SimpleNamespace(custom_id=req["custom_id"], result=result)
+
+        return stream()
+
+
+def test_reader_draws_through_message_batches(tmp_path, monkeypatch):
+    """``ask_backend=batches``: the live route's request and rows; a refusal is recorded and
+    final, a failed request writes no row and is asked again, a small rest goes live."""
+    import asyncio
+
+    import anthropic
+
+    out = tmp_path / "o"
+    out.mkdir()
+    rows = [{"family": "fam", "id": i, "prefix": f"item-{i}", "token": "x"} for i in "abc"]
+    (out / "prompts.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    kinds = {"item-a": "refusal", "item-b": "answer", "item-c": "errored"}
+    client = _BatchClient(lambda user: next(k for t, k in kinds.items() if t in user))
+    monkeypatch.setattr(anthropic, "AsyncAnthropic", lambda **kw: client)
+    monkeypatch.setenv("WSB_JUDGE_BATCH_DIR", str(tmp_path / "journal"))
+    monkeypatch.setenv("WSB_JUDGE_BATCH_LIVE_TAIL", "0")
+
+    def answers(d):
+        return {r["id"]: r for r in ti.load_jsonl(out / "answers" / "opus" / f"draw{d}.jsonl")}
+
+    assert ti.ask(out, 2, 4, ["fam"], "opus", backend="batches") == 2  # c, both draws
+    sent = client.created[0]
+    assert len(sent) == 6 and len({r["custom_id"] for r in sent}) == 6
+    model = ti.CLAUDE_SLOTS["opus"]
+    assert [r["params"] for r in sent[:3]] == [ti._ask_request(r, model, "panel") for r in rows]
+    assert len(client.live) == 1 and client.live[0]["max_tokens"] == 64  # the preflight only
+    live = [
+        asyncio.run(ti._ask_one(client, asyncio.Semaphore(1), r, 0, model, "panel")) for r in rows
+    ]
+    for d in range(2):
+        got = answers(d)
+        assert set(got) == {"a", "b"}  # nothing written for the failed request
+        assert got["b"] == {**live[1], "draw": d} and got["a"]["refused"] is True
+    refusal = asyncio.run(
+        ti._ask_one(
+            SimpleNamespace(messages=SimpleNamespace(create=_refuse)),
+            asyncio.Semaphore(1),
+            rows[0],
+            0,
+            model,
+            "panel",
+        )
+    )
+    assert answers(0)["a"] == refusal
+    # a later pass asks only what has no row: never the refused draw; a small rest goes live
+    monkeypatch.setenv("WSB_JUDGE_BATCH_LIVE_TAIL", "48")
+    n_live = len(client.live)
+    assert ti.ask(out, 2, 4, ["fam"], "opus", backend="batches") == 0
+    assert [len(b) for b in client.created] == [6, 2]
+    asked_live = [k["messages"][0]["content"] for k in client.live[n_live + 1 :]]
+    assert len(asked_live) == 2 and all("item-c" in u for u in asked_live)
+    assert set(answers(1)) == {"a", "b", "c"}
+    with pytest.raises(ValueError, match="live or batches"):
+        ti.ask(out, 2, 4, ["fam"], "opus", backend="other")
+
+
+async def _refuse(**_kw):
+    return _BatchClient._msg("refusal")
+
+
+def test_reader_batch_ids_for_items_with_the_same_prompt(tmp_path, monkeypatch):
+    """Two items with identical prompt text are two batch requests with ids of their own (a
+    batch rejects a repeated custom id), each gets its own answer row, and an item's id is
+    the same in a later pass whatever else is still unanswered."""
+    import anthropic
+
+    out = tmp_path / "o"
+    out.mkdir()
+    rows = [{"family": "fam", "id": i, "prefix": "same text", "token": "x"} for i in ("a", "b")]
+    rows.append({"family": "fam", "id": "c", "prefix": "other text", "token": "x"})
+    (out / "prompts.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    client = _BatchClient(lambda user: "answer")
+    monkeypatch.setattr(anthropic, "AsyncAnthropic", lambda **kw: client)
+    monkeypatch.setenv("WSB_JUDGE_BATCH_DIR", str(tmp_path / "journal"))
+    monkeypatch.setenv("WSB_JUDGE_BATCH_LIVE_TAIL", "0")
+    assert ti.ask(out, 2, 4, ["fam"], "opus", backend="batches") == 0
+    sent = client.created[0]
+    ids = [r["custom_id"] for r in sent]
+    assert len(sent) == 6 and len(set(ids)) == 6
+    assert sent[0]["params"] == sent[1]["params"]  # a and b: one request, two ids
+    assert ids[1] == ids[0] + "-1" and ids[2].count("-") == 1  # only the repeat is marked
+    for d in range(2):
+        got = {r["id"] for r in ti.load_jsonl(out / "answers" / "opus" / f"draw{d}.jsonl")}
+        assert got == {"a", "b", "c"}
+    # b alone unanswered: it keeps the id it had beside a
+    path = out / "answers" / "opus" / "draw0.jsonl"
+    kept = [r for r in ti.load_jsonl(path) if r["id"] != "b"]
+    path.write_text("".join(json.dumps(r) + "\n" for r in kept))
+    assert ti.ask(out, 2, 4, ["fam"], "opus", backend="batches") == 0
+    assert [r["custom_id"] for r in client.created[1]] == [ids[1]]
