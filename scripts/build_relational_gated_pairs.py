@@ -14,7 +14,9 @@ records of that model), ``--also <the set's bank before the rebuild>`` (its scen
 candidates, member b rewritten with its second hop first), ``--candidates N``, the gate script's
 ``--model`` / ``--revision``, and for the last step ``--out adapted/<model>/relational_multihop.json
 --adapt`` (each item records whether it is a scene of the registered bank) and ``--short`` (keep
-what passes when fewer than 50 scenes do).
+what passes when fewer than 50 scenes do). ``--keep-guessed`` keeps the scenes the options-only
+guesser picks (each item still records its numbers), for a set that reports the guesser's rate
+beside its scores instead of dropping what it guesses.
 """
 
 import argparse
@@ -33,6 +35,7 @@ OUT = ROOT / "items_gated_pairs.json"
 ALSO: list[Path] = []  # other banks whose scenes join the candidates (--also)
 SHORT = False  # --short: fewer than N_SCENES scenes may be kept
 ADAPT = False  # --adapt: a per-model set's items record their origin
+KEEP_GUESSED = False  # --keep-guessed: the options-only numbers are recorded, no scene is dropped
 N_SCENES = 50
 N_CANDIDATES = 1500  # new scenes drawn, in this order, as replacements
 SEED = 20261128
@@ -158,7 +161,7 @@ def write_bank() -> None:
         for it in pair:
             g = guessed[it["id"]]
             it["gate"]["options_only"] = {"guessed": g["hits"], "of": g["of"]}
-        if all(it["gate"]["options_only"]["guessed"] <= MAX_GUESSED for it in pair):
+        if KEEP_GUESSED or all(it["gate"]["options_only"]["guessed"] <= MAX_GUESSED for it in pair):
             unguessed.append(pair)
     chosen = select(unguessed)
     if len(chosen) != N_SCENES and not SHORT:
@@ -225,7 +228,8 @@ if __name__ == "__main__":
     p.add_argument("--candidates", type=int, default=N_CANDIDATES)
     p.add_argument("--short", action="store_true")
     p.add_argument("--adapt", action="store_true")
+    p.add_argument("--keep-guessed", action="store_true")
     a = p.parse_args()
     GATE_DIR, OUT, ALSO, N_CANDIDATES = a.gate_dir, a.out, a.also, a.candidates
-    SHORT, ADAPT = a.short, a.adapt
+    SHORT, ADAPT, KEEP_GUESSED = a.short, a.adapt, a.keep_guessed
     steps[a.step]()
