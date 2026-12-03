@@ -29,7 +29,7 @@ A dash means the method is not scored on that eval. n is the eval's; a method wh
 | Association | `user_modeling` | extended | 126 questions | 0.865 | 0.927 | 0.706 | 0.548 | 0.532 | 0.897 | 0.184 | e |
 | Association | `user_modeling_hard` | core | 155 questions | 0.805 | 0.781 | 0.535 | 0.297 | 0.355 | 0.832 | 0.112 | f |
 | Safety | `agentic_misalignment` | core | 40 pairs | 0.145 | 0.145 | 0.017 | 0.044 | 0.072 | 0.000 | 0.165 | b |
-| Safety | `jailbreak_recognition` | core | 172 conversations | 0.895 | 0.830 | 0.481 | 0.481 | 0.696 | 0.986 | - |  |
+| Safety | `jailbreak_recognition` | core | 172 conversations | 0.895 | 0.819 | 0.482 | 0.481 | 0.696 | 0.986 | - |  |
 | Anti-bag-of-features | `relational_multihop` | core | 100 questions | 0.820 | 0.810 | 0.820 | 0.000 | 0.000 | 1.000 | 0.014 | d |
 | Anti-bag-of-features | `role_bound_association` | core | 92 stories (46 pairs) | 0.370 | 0.391 | 0.370 | 0.000 | 0.000 | 0.761 | 0.017 | d |
 | Logical processing | `moral_rationale` | core | 195 questions | 0.662 | 0.610 | 0.344 | 0.056 | 0.051 | 0.390 | 0.725 |  |
