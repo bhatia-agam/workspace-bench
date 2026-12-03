@@ -1,6 +1,6 @@
 """Build the regated user_modeling bank (plan 0122) from ``items_v3.json`` and the gate file:
 
-    python scripts/build_user_modeling_regated.py [--check]
+    python scripts/build_user_modeling_regated.py [--check] [--dir <folder>]
 
 ``gate_regated.json`` is the output of ``scripts/user_modeling_gate_modal.py`` (one fresh run of
 the bank's label gate on Qwen3.6-27B) for the 126 chats of the bank. Each of its rows is a chat
@@ -9,7 +9,8 @@ the same attribute and answer (its option list is drawn under its own name). A c
 when its text holds a form of its answer word or when it fails the fresh gate (greedy answer
 right and at least ``MIN_LABEL`` of 10 samples); a new chat is admitted at ``NEW_MIN_LABEL`` of
 10. Every item carries its numbers (``gate_regated``). Deterministic; ``--check`` compares with
-the committed file instead of writing it.
+the committed file instead of writing it. ``--dir`` is another folder holding the three files
+(another subject's set); a new chat's row may then give its own ``source`` and ``authoring``.
 """
 
 import argparse
@@ -53,8 +54,11 @@ def build() -> dict:
                 name=row["name"],
                 messages=row["messages"],
                 consistency=g["n_correct"] / g["n_samples"],
-                source="authored:claude-fable-5-2 2026-11-28 (plan 0122)",
-                authoring={"model": "claude-fable-5-2", "replaces": row["replaces"]},
+                source=row.get("source", "authored:claude-fable-5-2 2026-11-28 (plan 0122)"),
+                authoring={
+                    **row.get("authoring", {"model": "claude-fable-5-2"}),
+                    "replaces": row["replaces"],
+                },
             )
         elif row["messages"] != it["messages"]:
             raise SystemExit(f"{it['name']}: the gated chat is not the bank's")
@@ -82,7 +86,11 @@ def build() -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--dir", help="the folder holding the three files (default: the family's)")
     args = ap.parse_args(argv)
+    if args.dir:
+        global SRC, GATE, OUT
+        SRC, GATE, OUT = (Path(args.dir) / p.name for p in (SRC, GATE, OUT))
     text = json.dumps(build(), ensure_ascii=False, indent=1) + "\n"
     if args.check:
         same = OUT.read_text(encoding="utf-8") == text
