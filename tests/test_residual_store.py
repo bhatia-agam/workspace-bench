@@ -84,6 +84,20 @@ def test_a_full_store_is_read_with_zero_forward_passes(store):
     assert len(cells3) == 8
 
 
+def test_an_item_without_a_read_position_is_written_with_no_rows(store):
+    """``capture`` gives an item whose read position is not found a 0 x 1 placeholder: the pack
+    is still written, the item's entry has no rows, and the other items keep their vectors."""
+    import torch
+
+    st, where = store
+    full = st.Item("a", "ka", [(2, 1, "x"), (5, 1, "x")], torch.tensor([[1.0, 2.0], [3.0, 4.0]]))
+    empty = st.Item("b", "kb", [], torch.zeros(0, 1))
+    where.write("toy", [empty, full])
+    found, refused = where.find("toy", {"a": "ka", "b": "kb"})
+    assert refused == [] and found["b"].rows == [] and found["b"].acts is None
+    assert found["a"].rows == full.rows and torch.equal(found["a"].acts.float(), full.acts)
+
+
 def test_only_the_missing_items_are_captured(store):
     st, where = store
     subject = Subject()
