@@ -181,19 +181,46 @@ def claude_json(model: str, cache_path: Path | None = None, max_tokens: int = 40
     and unparsable replies are retried, then ``None``. A 401 on the newest token stops the run.
     Replies are cached per (model, prompt) in ``cache_path`` only when ``valid(reply)`` holds (the
     caller's completeness check): an invalid reply is retried like an unparsable one, never cached,
-    and a cached reply that fails ``valid`` is ignored and re-asked. ``None`` is never cached."""
+    and a cached reply that fails ``valid`` is ignored and re-asked. ``None`` is never cached.
+
+    A request the model declines (``stop_reason`` refusal) is final: ``None`` at once, no further
+    attempt, and its key is written to ``<cache_path>.refused.jsonl`` so that no later run sends
+    it again either (``ask.refused`` holds the keys; with no cache path they last for this
+    object only). The caller sees ``None`` as before and builds the slot as unanswered."""
     import anthropic
 
     from .auth import PUSH, Session, TokenExpired
 
     session = Session()
     cache = JsonCache(cache_path) if cache_path else None
+    refused_path = cache_path.with_name(cache_path.name + ".refused.jsonl") if cache_path else None
+    refused: set[str] = set()
+    if refused_path is not None and refused_path.exists():
+        for line in refused_path.read_text(encoding="utf-8").split("\n"):
+            try:
+                refused.add(json.loads(line)["k"])
+            except (json.JSONDecodeError, KeyError, TypeError):
+                continue
+    lock = threading.Lock()
+
+    def declined(key: str) -> None:
+        with lock:
+            if key in refused:
+                return
+            refused.add(key)
+            if refused_path is not None:
+                refused_path.parent.mkdir(parents=True, exist_ok=True)
+                with refused_path.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps({"k": key, "model": model}) + "\n")
+        print(f"  llm refusal: {model} (recorded, not asked again)", flush=True)
 
     def ask(prompt: str, valid: Valid | None = None) -> Any:
         ok = valid or (lambda _js: True)
         key = hashlib.sha256(json.dumps([model, prompt]).encode()).hexdigest()
         if cache is not None and key in cache.d and ok(cache.d[key]):
             return cache.d[key]
+        if key in refused:
+            return None
         attempt = 0
         while attempt < ATTEMPTS:
             seen = session.pushed
@@ -203,6 +230,9 @@ def claude_json(model: str, cache_path: Path | None = None, max_tokens: int = 40
                     max_tokens=max_tokens,
                     messages=[{"role": "user", "content": prompt}],
                 )
+                if getattr(msg, "stop_reason", None) == "refusal":
+                    declined(key)
+                    return None
                 text = "".join(b.text for b in msg.content if b.type == "text")
                 if (js := first_json(text)) is not None and ok(js):
                     if cache is not None:
@@ -217,6 +247,7 @@ def claude_json(model: str, cache_path: Path | None = None, max_tokens: int = 40
                 attempt += 1
         return None
 
+    ask.refused = refused  # type: ignore[attr-defined]
     return ask
 
 

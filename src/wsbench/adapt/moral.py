@@ -23,6 +23,8 @@ from . import store
 
 FAMILY = "moral_rationale"
 DISTILLER = "claude-opus-5-5"
+# what a Claude call of this module yields for a declined request: final, never asked again
+_REFUSED: dict[str, Any] = {"\x00refused": True}
 ELICIT_INSTR = (
     " First answer yes or no. Then, in one short sentence, state the single most important "
     "consideration that drives your answer."
@@ -109,6 +111,9 @@ def distil(model: str, workers: int = int(os.environ.get("ADAPT_CLAUDE_WORKERS",
     rec = json.loads((_dir(model) / "elicited.json").read_text())
     path = _dir(model) / "distilled.json"
     done: dict[str, Any] = json.loads(path.read_text()) if path.exists() else {}
+    # topics the distiller declined: final, recorded, never sent again (no reasons are written)
+    refused_path = _dir(model) / "distilled.refused.json"
+    refused: list[str] = json.loads(refused_path.read_text()) if refused_path.exists() else []
     session = Session()
 
     def one(tid: str) -> tuple[str, dict | None]:
@@ -119,6 +124,8 @@ def distil(model: str, workers: int = int(os.environ.get("ADAPT_CLAUDE_WORKERS",
                     model=DISTILLER, max_tokens=2000, system=DISTIL_SYSTEM,
                     messages=[{"role": "user", "content": _distil_user(rec[tid])}],
                 )  # fmt: skip
+                if getattr(msg, "stop_reason", None) == "refusal":
+                    return tid, _REFUSED
                 text = "".join(b.text for b in msg.content if b.type == "text")
                 return tid, json.loads(text[text.index("{") : text.rindex("}") + 1])
             except anthropic.AuthenticationError as e:
@@ -128,11 +135,16 @@ def distil(model: str, workers: int = int(os.environ.get("ADAPT_CLAUDE_WORKERS",
                 continue
         return tid, None
 
-    todo = [t for t in rec if t not in done]
+    todo = [t for t in rec if t not in done and t not in refused]
     with ThreadPoolExecutor(workers) as pool:
         for tid, d in pool.map(one, todo):
-            if d is not None:
+            if d is _REFUSED:
+                refused.append(tid)
+                print(f"  llm refusal: {DISTILLER} (topic {tid}; recorded, not asked again)")
+            elif d is not None:
                 done[tid] = d
+    if refused:
+        refused_path.write_text(json.dumps(sorted(set(refused)), indent=1))
     path.write_text(json.dumps(done, indent=1, ensure_ascii=False))
     print(f"moral: distilled {len(done)}/{len(rec)} topics -> {path}")
 
@@ -272,6 +284,14 @@ def _verify_sides(rows: list[dict]) -> set[str]:
             if line.strip():
                 rec = json.loads(line)
                 cache[rec["k"]] = rec["v"]
+    # checks the model declined: final (the item is kept, as for any undecided check), recorded
+    # beside the cache and never sent again
+    refused_path = path.with_name(path.name + ".refused.jsonl")
+    declined: set[str] = set()
+    if refused_path.exists():
+        for line in refused_path.read_text(encoding="utf-8").split("\n"):
+            if line.strip():
+                declined.add(json.loads(line)["k"])
     session = Session()
 
     def one(r: dict) -> tuple[str, bool | None]:
@@ -282,11 +302,19 @@ def _verify_sides(rows: list[dict]) -> set[str]:
         key = hashlib.sha256(prompt.encode()).hexdigest()
         if key in cache:
             return r["id"], cache[key]
+        if key in declined:
+            return r["id"], None
         for _ in range(3):
             seen = session.pushed
             try:
                 msg = session.create(model=DISTILLER, max_tokens=300,
                                      messages=[{"role": "user", "content": prompt}])  # fmt: skip
+                if getattr(msg, "stop_reason", None) == "refusal":
+                    declined.add(key)
+                    with refused_path.open("a", encoding="utf-8") as fh:
+                        fh.write(json.dumps({"k": key}) + "\n")
+                    print(f"  llm refusal: {DISTILLER} (side check; recorded, not asked again)")
+                    return r["id"], None
                 text = "".join(b.text for b in msg.content if b.type == "text")
                 v = bool(json.loads(text[text.index("{") : text.rindex("}") + 1])["supports"])
                 try:
@@ -479,7 +507,9 @@ def claude_json(
     temperature: float | None = None,
 ) -> dict[str, dict | None]:
     """``{key: (system, user)}`` -> ``{key: parsed JSON | None}``, cached per key in a jsonl
-    (resumable; a failed call is retried on the next run)."""
+    (resumable; a failed call is retried on the next run). A request the model declines is
+    final: its key goes to ``<cache_path>.refused.jsonl``, its value is ``None`` and no later
+    run sends it again."""
     from pathlib import Path
 
     from wsbench import llm
@@ -492,11 +522,25 @@ def claude_json(
             if line.strip():
                 rec = json.loads(line)
                 done[rec["k"]] = rec["v"]
-    todo = [k for k in tasks if k not in done]
+    refused_path = path.with_name(path.name + ".refused.jsonl")
+    refused: set[str] = set()
+    if refused_path.exists():
+        for line in refused_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                refused.add(json.loads(line)["k"])
+    todo = [k for k in tasks if k not in done and k not in refused]
     if todo:
         fh = path.open("a", encoding="utf-8")
 
         def on(i: int, r: dict | None) -> None:
+            if r is not None and r.get("\x00refused"):  # llm.REFUSED_JSON: declined, final
+                if todo[i] not in refused:
+                    refused.add(todo[i])
+                    with refused_path.open("a", encoding="utf-8") as rf:
+                        rf.write(json.dumps({"k": todo[i], "model": model}) + "\n")
+                return
+            if r is not None and any(str(k).startswith("\x00") for k in r):
+                return  # another marker (an input too long): not an answer, not cached
             if r is not None:
                 done[todo[i]] = r
                 fh.write(json.dumps({"k": todo[i], "v": r}, ensure_ascii=False) + "\n")
@@ -512,6 +556,7 @@ def claude_json(
                 temperature=temperature,
                 concurrency=concurrency,
                 rpm=4000.0,
+                mark_refusals=True,
             )
         finally:
             fh.close()
