@@ -129,7 +129,15 @@ else:
 gpu_image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install("torch==2.11.0", "transformers==5.17.0", "accelerate>=1.14", "safetensors")
-    .env({"HF_HOME": "/hf", "HF_HUB_OFFLINE": "1", "PYTHONUNBUFFERED": "1"})
+    .env(
+        {
+            "HF_HOME": "/hf",
+            "HF_HUB_OFFLINE": "1",
+            "PYTHONUNBUFFERED": "1",
+            "PYTHONPATH": "/root/src",  # wsbench.adapt.template (the subject's BOS)
+        }
+    )
+    .add_local_dir(str(WSB / "src"), "/root/src", ignore=["**/__pycache__"])
 )
 exec_image = (
     modal.Image.debian_slim(python_version="3.12")
@@ -213,11 +221,15 @@ def execute(programs: list[dict]) -> list[list[str]]:
 def generate(jobs: list[dict], model_id: str = MODEL, revision: str = REVISION) -> list[list[str]]:
     """``jobs``: ``{text, chat, n, temperature, top_p, max_new, seed}`` -> ``n`` generations
     each (temperature 0 = greedy). Chat = the chat template with thinking off; else the text
-    as plain tokens with nothing added."""
+    as plain tokens, led by the subject's BOS exactly as the read plan's bare render is
+    (``wsbench.produce.render``: Gemma-4 ``<bos>``; Qwen and OLMo: nothing added)."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
+    from wsbench.adapt.template import bos_prefix
+
     tok = AutoTokenizer.from_pretrained(model_id, revision=revision)
+    lead = bos_prefix(tok)
     model = AutoModelForCausalLM.from_pretrained(
         model_id, revision=revision, dtype=torch.bfloat16, device_map="cuda"
     ).eval()
@@ -240,7 +252,7 @@ def generate(jobs: list[dict], model_id: str = MODEL, revision: str = REVISION) 
                 )
                 ids = tok(ids, add_special_tokens=False).input_ids
             else:
-                ids = tok(j["text"], add_special_tokens=False).input_ids
+                ids = lead + tok(j["text"], add_special_tokens=False).input_ids
             rows += [(k, ids)] * j["n"]
         torch.manual_seed(seed)
         for a in range(0, len(rows), 64):
