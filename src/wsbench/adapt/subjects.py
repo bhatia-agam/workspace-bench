@@ -490,6 +490,32 @@ SUBJECTS: dict[str, Subject] = {
     ]
 }
 
+
+def _own_app_from_env() -> None:
+    """``ADAPT_SUBJECT_MODAL="<key>:app=<name>,gpu=<a>|<b>,volume=<name>"`` (several, ";"
+    separated) replaces the Modal app name, GPU order and weights volume of a subject that has
+    its own app (the ``ADAPT_MODAL_*`` variables only reach the shared-app defaults). Unset:
+    nothing changes."""
+    import dataclasses
+
+    fields = {"app": "modal_app", "gpu": "modal_gpu", "volume": "modal_volume"}
+    for part in filter(None, os.environ.get("ADAPT_SUBJECT_MODAL", "").split(";")):
+        key, _, rest = part.partition(":")
+        if key not in SUBJECTS:
+            raise SystemExit(f"ADAPT_SUBJECT_MODAL: {key!r} is not in wsbench/adapt/subjects.py")
+        change: dict[str, Any] = {}
+        for pair in filter(None, rest.split(",")):
+            name, _, value = pair.partition("=")
+            if name not in fields or not value:
+                raise SystemExit(
+                    f"ADAPT_SUBJECT_MODAL: expected app=, gpu= or volume=, got {pair!r}"
+                )
+            change[fields[name]] = tuple(value.split("|")) if name == "gpu" else value
+        SUBJECTS[key] = dataclasses.replace(SUBJECTS[key], **change)
+
+
+_own_app_from_env()
+
 ORIGINAL_LAYERS = 64  # Qwen3.6-27B, the model every bank and read grid was built on
 
 
