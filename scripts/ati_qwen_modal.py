@@ -45,9 +45,16 @@ if HF_READ_ONLY:
 answers_vol = modal.Volume.from_name(WHERE["WSB_ATI_ANSWERS_VOLUME"], create_if_missing=True)
 VOL = "/answers"
 MODEL = "Qwen/Qwen3.6-27B"
+# The engine packages of the GPU image. A subject that a later release serves names its own in
+# WSB_GATE_PIP (comma list; NVIDIA Dory: "vllm==0.33.0,huggingface_hub"); unset = the pinned stack.
+GATE_PIP = [x for x in os.environ.get("WSB_GATE_PIP", "").split(",") if x] or [
+    "vllm==0.31.0",
+    "transformers==5.17.0",
+    "huggingface_hub",
+]
 image = (  # adapt_modal.py's recipe: CUDA devel base (flashinfer JIT needs nvcc), vllm 0.31
     modal.Image.from_registry("nvidia/cuda:13.0.1-devel-ubuntu22.04", add_python="3.12")
-    .pip_install("vllm==0.31.0", "transformers==5.17.0", "huggingface_hub")
+    .pip_install(*GATE_PIP)
     .env({"HF_HOME": "/hf", "VLLM_WORKER_MULTIPROC_METHOD": "spawn", "PYTHONUNBUFFERED": "1"})
     .env({**WHERE, **({"HF_HUB_OFFLINE": "1"} if HF_READ_ONLY else {})})
 )

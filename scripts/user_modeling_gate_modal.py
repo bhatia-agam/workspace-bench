@@ -122,9 +122,16 @@ SCHEMA = {
 
 app = modal.App(APP)
 hf_vol = modal.Volume.from_name(os.environ.get("WSB_ATI_HF_VOLUME", "jlens-hf-cache"))
+# The engine packages of the GPU image. A subject that a later release serves names its own in
+# WSB_GATE_PIP (comma list; NVIDIA Dory: "vllm==0.33.0,huggingface_hub"); unset = the pinned stack.
+GATE_PIP = [x for x in os.environ.get("WSB_GATE_PIP", "").split(",") if x] or [
+    "vllm==0.31.0",
+    "transformers==5.17.0",
+    "huggingface_hub",
+]
 gpu_image = (
     modal.Image.from_registry("nvidia/cuda:13.0.1-devel-ubuntu22.04", add_python="3.12")
-    .pip_install("vllm==0.31.0", "transformers==5.17.0", "huggingface_hub")
+    .pip_install(*GATE_PIP)
     .env(
         {
             "HF_HOME": "/hf",
@@ -157,7 +164,13 @@ def generate(chats: list[dict], model: str = MODEL, revision: str = REVISION) ->
     from vllm.inputs import TokensPrompt
 
     model_dir = f"/hf/hub/models--{model.replace('/', '--')}/snapshots/{revision}"
-    tok = AutoTokenizer.from_pretrained(model_dir)
+    try:
+        tok = AutoTokenizer.from_pretrained(model_dir)
+    except Exception:
+        # a model type this transformers cannot configure (Dory): a plain tokenizer.json
+        from transformers import PreTrainedTokenizerFast
+
+        tok = PreTrainedTokenizerFast.from_pretrained(model_dir)
     llm = LLM(model_dir, max_model_len=4096, gpu_memory_utilization=0.90, seed=0)
 
     def ids(messages: list[dict], stem: str = "") -> list[int]:

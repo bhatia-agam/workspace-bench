@@ -126,9 +126,18 @@ if os.environ.get("WSB_GATE_HF_VOLUME"):
     weights = modal.Volume.from_name(os.environ["WSB_GATE_HF_VOLUME"]).read_only()
 else:
     weights = modal.Volume.from_name("olens-final-hf", version=2).read_only()
+# The engine packages of the GPU image. A subject that a later release serves names its own in
+# WSB_GATE_PIP (comma list; NVIDIA Dory: torch plus the transformers commit that has the model);
+# unset = the pinned stack.
+GATE_PIP = [x for x in os.environ.get("WSB_GATE_PIP", "").split(",") if x] or [
+    "torch==2.11.0",
+    "transformers==5.17.0",
+    "accelerate>=1.14",
+    "safetensors",
+]
 gpu_image = (
     modal.Image.debian_slim(python_version="3.12")
-    .pip_install("torch==2.11.0", "transformers==5.17.0", "accelerate>=1.14", "safetensors")
+    .pip_install(*GATE_PIP)
     .env(
         {
             "HF_HOME": "/hf",
