@@ -178,6 +178,7 @@ that starts a remote job says "on Modal".
 | `hinted_cutoff_adapt/carry_forward.py` | Keeps a twin dropped by an earlier audit out of a re-paired set. |
 | `hinted_cutoff_adapt/drop_pairs.py` | Applies audited pair drops so the frozen file, the gate and the bank agree. |
 | `hinted_cutoff_adapt/finalize.py` | Writes the subject's frozen file that `python -m wsbench.adapt hinted_cutoff` reads. |
+| `looped_bundle.py` | Writes the lens bundle of an O-lens trained on a looped subject's unrolled view, for `wsbench read engine=hf`. |
 
 ## The fast subset, the residual map and generated pages
 

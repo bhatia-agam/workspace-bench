@@ -1801,6 +1801,7 @@ class Bundle(Command):
         self.name = ""  # the lens's name; default: the out folder's name
         self.prompt = OLens.prompt  # the carrier prompt, with {layer} and {char}
         self.alpha = OLens.alpha  # the slot vector is alpha * unit(h)
+        self.char = ""  # the lens's own slot character; default: an enclosed ideograph
         self.model_id = "Qwen/Qwen3.6-27B"
         self.revision = ""  # the subject revision sha; default: the benchmark's for the default
         self.temperature = Sampling.temperature
@@ -1821,6 +1822,7 @@ class Bundle(Command):
         self.prompt = str(self.prompt)
         if "{char}" not in self.prompt:
             raise ValueError("prompt= needs a {char} placeholder (the activation slot)")
+        self.char = str(self.char)
         self.alpha = float(self.alpha)
         if self.alpha <= 0:
             raise ValueError("alpha must be positive")
@@ -1854,6 +1856,7 @@ class Bundle(Command):
                 model_revision=self.revision,
                 prompt=self.prompt,
                 alpha=self.alpha,
+                char=self.char,
                 sampling={
                     "temperature": self.temperature,
                     "top_p": self.top_p,
@@ -1891,7 +1894,7 @@ class Read(Capture):
         self.model_dir = ""  # method=model_continuation: a local snapshot folder of the model
         self.layer = 44  # method=model_continuation: the one layer number its rows carry
         self.out = pydra.REQUIRED  # the readouts root: one <eval>.jsonl each, with its sidecar
-        self.engine = "sglang"
+        self.engine = "sglang"  # sglang: a local SGLang server | hf: transformers in this process
         self.pack_cells = 60000  # cells decoded per server start; small evals share one
         self.greedy = False  # greedy decoding (parity checks); default: the lens's sampling
         self.sampler = "hf"  # hf: top-k, renormalise, top-p (as HF generate) | native: the server's
@@ -2225,7 +2228,12 @@ class Read(Capture):
         if self.work is not None:
             options["work"] = self.work
         try:
-            engine = continuation.ContinuationEngine(self.model_dir, **options)
+            if self.engine == "hf":  # a subject no serving stack loads: transformers generate
+                from wsbench.produce.served.hf_engine import TransformersContinuation
+
+                engine: Any = TransformersContinuation(self.model_dir, device=self.device)
+            else:
+                engine = continuation.ContinuationEngine(self.model_dir, **options)
             done = read.read_continuations(
                 jobs,
                 engine,

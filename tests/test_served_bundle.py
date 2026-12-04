@@ -162,6 +162,42 @@ def test_from_adapter_uses_the_methods_own_carrier(snap):
     assert ids[slot] == SLOT_ID and olens._carrier(1) is olens._slots[1]
 
 
+class OwnSlotTok(Tok):
+    """No enclosed ideograph is one token; the lens's own slot character is."""
+
+    def ids(self, ch):
+        if ch == "\u2591":
+            return [SLOT_ID]
+        return [SLOT_ID - 2, SLOT_ID - 1] if ord(ch) >= 0x3200 else [ord(ch) % 200]
+
+
+def test_the_carrier_tries_the_lens_own_slot_character_first(snap, tmp_path):
+    from wsbench.produce.methods import carrier_prompt
+
+    with pytest.raises(ValueError, match="no slot character"):
+        carrier_prompt(OwnSlotTok(), OLens.prompt, 1)
+    ids, slot = carrier_prompt(OwnSlotTok(), OLens.prompt, 1, "\u2591")
+    assert ids[slot] == SLOT_ID and ids.count(SLOT_ID) == 1
+    # a tokenizer that has the ideographs gives the same carrier with and without char=
+    assert carrier_prompt(Tok(), OLens.prompt, 1, "") == carrier_prompt(Tok(), OLens.prompt, 1)
+    made = bundle.from_adapter(
+        snap,
+        adapter(tmp_path / "ad"),
+        tmp_path / "b",
+        name="toy",
+        model="toy/model",
+        model_revision=REV,
+        prompt=OLens.prompt,
+        alpha=16000.0,
+        sampling=meta()["sampling"],
+        tokenizer=OwnSlotTok(),
+        char="\u2591",
+    )
+    for layer in (0, 1):
+        p = made.meta["prompts"][str(layer)]
+        assert p["ids"][p["slot"]] == SLOT_ID and p["ids"].count(SLOT_ID) == 1
+
+
 def test_stop_ids_fall_back_to_the_tokenizer(snap):
     (snap / "generation_config.json").unlink()
     assert bundle.stop_ids(snap, Tok()) == [EOS]
@@ -209,7 +245,7 @@ def test_load_says_what_is_wrong_with_a_folder(tmp_path):
 
 # ---------------------------------------------------------------- the command
 
-KEYS = ["adapter", "model", "out", "name", "prompt", "alpha", "revision", "model_id"]
+KEYS = ["adapter", "model", "out", "name", "prompt", "alpha", "char", "revision", "model_id"]
 KEYS += ["temperature", "top_p", "top_k", "max_new_tokens", "samples", "bullet"]
 PATHS = ["adapter=a", "model=m", "out=o"]
 

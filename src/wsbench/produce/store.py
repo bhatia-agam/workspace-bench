@@ -176,7 +176,8 @@ class Store:
         folder.mkdir(parents=True, exist_ok=True)
         name = hashlib.sha256("".join(f"{i.id}:{i.key};" for i in items).encode()).hexdigest()[:16]
         stem = folder / name
-        acts = torch.cat([i.acts.to(torch.bfloat16) for i in items])
+        # an item without a read position has no row and no vector (its placeholder is 0 x 1)
+        acts = torch.cat([i.acts.to(torch.bfloat16) for i in items if i.rows])
         tmp = stem.with_name(f"{name}.{os.getpid()}.tmp")
         save_file({"acts": acts.contiguous()}, str(tmp))
         os.replace(tmp, stem.with_suffix(".safetensors"))
@@ -274,9 +275,9 @@ class Subject:
     @property
     def tokenizer(self) -> Any:
         if self._tokenizer is None:
-            from transformers import AutoTokenizer
+            from .backend import load_tokenizer
 
-            self._tokenizer = AutoTokenizer.from_pretrained(self.model, revision=self.revision)
+            self._tokenizer = load_tokenizer(self.model, self.revision)
         return self._tokenizer
 
     @property

@@ -771,3 +771,24 @@ def test_refused_stage_a_position_is_uninformative_not_blocking(tmp_path, fake_t
     n_calls = len(fake.calls)
     judge.run(args)  # everything cached, the refusal included
     assert len(fake.calls) == n_calls
+
+
+def test_default_layer_scope_under_a_per_model_set_is_the_subjects_grid(tmp_path, monkeypatch):
+    """Under ``WSB_BANK_ROOT`` the plan's layers are the depth remap of the grid and of the one
+    layer past it: the default scope keeps the remapped grid and leaves the extra layer out."""
+    from wsbench.adapt.subjects import remap_layers
+    from wsbench.readplan import GRID
+
+    monkeypatch.delenv("WSB_BANK_ROOT", raising=False)
+    assert judge.plan_layer_sets() == (set(GRID), set(judge.PLAN_EXTRA_LAYERS))
+    (tmp_path / "report.json").write_text(json.dumps({"n_layers": 32}))
+    monkeypatch.setenv("WSB_BANK_ROOT", str(tmp_path))
+    grid, extra = judge.plan_layer_sets()
+    assert grid == set(remap_layers(list(GRID), 32)) and max(grid) < 32
+    assert len(extra) == 1 and not extra & grid and max(extra) > max(grid)
+    cells = [SimpleNamespace(layer=la) for la in sorted(grid | extra)]
+    rep = SimpleNamespace(layers_requested=None)
+    kept = judge.default_layer_scope(SimpleNamespace(layers=None), cells, rep)
+    assert {c.layer for c in kept} == grid and rep.layers_requested == sorted(grid)
+    # layers given by hand are honoured as given
+    assert judge.default_layer_scope(SimpleNamespace(layers=[1]), cells, rep) == cells

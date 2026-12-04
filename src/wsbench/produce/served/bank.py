@@ -10,6 +10,8 @@ from typing import Any
 from wsbench.produce.served.bundle import DONE, INDEX, META, weight_map
 from wsbench.produce.store import Cell
 
+HEAD = "lm_head.weight"  # the head tensor a bank copy of a tied model is given
+
 
 def slot_rows(meta: dict[str, Any], cells: list[Cell], device: str, chunk: int = 4096) -> Any:
     """[n, d] bf16 on the CPU: each cell's slot embedding ``norm_L * h / ||h||``, computed on
@@ -41,6 +43,12 @@ def _bump_vocab(cfg: dict[str, Any], extra: int) -> None:
             holder["vocab_size"] = int(holder["vocab_size"]) + extra
 
 
+def _untie(cfg: dict[str, Any]) -> None:
+    for holder in (cfg, cfg.get("text_config")):
+        if isinstance(holder, dict):
+            holder["tie_word_embeddings"] = False
+
+
 def build_bank(merged: Path, out_dir: Path, vectors: Any) -> int:
     """``out_dir`` = the bundle's model with ``vectors`` [B, d] appended as vocabulary rows.
     Returns the base vocabulary size: bank row j is token id ``base + j``. Unchanged files are
@@ -53,9 +61,14 @@ def build_bank(merged: Path, out_dir: Path, vectors: Any) -> int:
     wmap = weight_map(merged)
     embed = [k for k in wmap if k.endswith("embed_tokens.weight")]
     head = [k for k in wmap if k.endswith("lm_head.weight")]
-    if len(embed) != 1 or len(head) != 1:
+    if len(embed) != 1 or len(head) > 1:
         raise ValueError(f"need exactly one embedding and one head tensor, got {embed} / {head}")
-    rewritten = {wmap[embed[0]], wmap[head[0]]}
+    # A model with tied embeddings stores no head tensor. Its bank copy gets one of its own
+    # (the embedding table, then the pad rows) and is marked untied, so that an appended slot
+    # row is an input row only and never an output row.
+    tied = not head
+    head = head or [HEAD]
+    rewritten = {wmap[embed[0]]} if tied else {wmap[embed[0]], wmap[head[0]]}
     for f in merged.iterdir():
         if f.is_file() and f.name not in rewritten | {"config.json", INDEX, META, DONE}:
             os.symlink(f.resolve(), out_dir / f.name)
@@ -68,6 +81,9 @@ def build_bank(merged: Path, out_dir: Path, vectors: Any) -> int:
             rows = vectors.to(table.dtype)
             tensors[embed[0]] = torch.cat([table, rows])
             added += rows.numel() * rows.element_size()
+            if tied:
+                tensors[head[0]] = table.clone()
+                added += table.numel() * table.element_size()
         if head[0] in tensors:
             table = tensors[head[0]]
             pad = head_row(table).unsqueeze(0).expand(n, -1).contiguous()
@@ -77,10 +93,14 @@ def build_bank(merged: Path, out_dir: Path, vectors: Any) -> int:
         del tensors
     cfg = json.loads((merged / "config.json").read_text())
     _bump_vocab(cfg, n)
+    if tied:
+        _untie(cfg)
     (out_dir / "config.json").write_text(json.dumps(cfg, indent=1))
     if (merged / INDEX).exists():
         index = json.loads((merged / INDEX).read_text())
         if "total_size" in index.get("metadata", {}):
             index["metadata"]["total_size"] += added
+        if tied:
+            index["weight_map"][head[0]] = wmap[embed[0]]
         (out_dir / INDEX).write_text(json.dumps(index))
     return base
