@@ -97,9 +97,9 @@ def enforce_ban(checks: dict[str, Any]) -> None:
 
 
 def load_tokenizer(path: Path) -> Any:
-    from transformers import AutoTokenizer
+    from wsbench.produce.backend import load_tokenizer as load
 
-    return AutoTokenizer.from_pretrained(str(path))
+    return load(str(path))
 
 
 def http_client() -> Any:
@@ -273,10 +273,15 @@ class SGLangEngine:
 
 
 def load(name: str, bundle: Bundle, **options: Any) -> Engine:
-    """A loaded engine for the bundle, by name. Only "sglang" exists here."""
+    """A loaded engine for the bundle, by name: "sglang" (the served engine) or "hf" (the
+    bundle's model in this process, `hf_engine.TransformersEngine`)."""
     if name == "sglang":
         return SGLangEngine(bundle, **options)
+    if name == "hf":
+        from wsbench.produce.served.hf_engine import TransformersEngine
+
+        return TransformersEngine(bundle, **options)
     raise ValueError(
-        f"unknown engine {name!r} (known: sglang). To add one, write a class with the members "
-        "of `Engine` (its `decode` turns cells into readout strings) and return it here."
+        f"unknown engine {name!r} (known: sglang, hf). To add one, write a class with the "
+        "members of `Engine` (its `decode` turns cells into readout strings) and return it here."
     )

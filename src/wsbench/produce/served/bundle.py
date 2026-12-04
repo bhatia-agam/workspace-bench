@@ -286,9 +286,9 @@ def from_adapter(
         raise BundleError(f"{out_dir} already holds a bundle: delete it or pick another folder")
     scaling = lora_scaling(adapter)
     if tokenizer is None:
-        from transformers import AutoTokenizer
+        from wsbench.produce.backend import load_tokenizer
 
-        tokenizer = AutoTokenizer.from_pretrained(str(snapshot))
+        tokenizer = load_tokenizer(str(snapshot))
     prompts = {}
     for layer in range(int(_config(snapshot, "num_hidden_layers"))):
         ids, slot = carrier_prompt(tokenizer, prompt, layer, char)

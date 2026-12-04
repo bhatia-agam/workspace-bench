@@ -28,6 +28,35 @@ def float32_forward(model: Any) -> None:
             module.causal_conv1d_fn = None
 
 
+def load_tokenizer(model_id: str, revision: str | None = None) -> Any:
+    """The model's tokenizer. A model type this transformers release cannot configure (NVIDIA
+    Dory: not in a release yet) has no ``AutoTokenizer`` route; its tokenizer is a plain
+    ``tokenizer.json``, loaded as ``wsbench.adapt.subjects.load_tokenizer`` does."""
+    from transformers import AutoTokenizer
+
+    try:
+        return AutoTokenizer.from_pretrained(model_id, revision=revision)
+    except Exception:
+        from transformers import PreTrainedTokenizerFast
+
+        return PreTrainedTokenizerFast.from_pretrained(model_id, revision=revision)
+
+
+def unroll_looped(model: Any) -> Any:
+    """A looped subject (NVIDIA Dory) rewritten in place into its unrolled view, so that
+    ``model.layers[L]`` is unrolled entry L, the layer numbering of its per-model set and of its
+    O-lens (``looped.unroll`` of agu18dec/mOre-lenses ``dory-4b/code``, which must be importable;
+    exits and reader loops as ``wsbench.adapt.introspection``). A forward or ``generate`` still
+    equals the plain 2-loop model. Any other model is returned unchanged."""
+    if getattr(getattr(model, "config", None), "model_type", "") != "dory":
+        return model
+    import looped  # mOre-lenses dory-4b/code (looped.py, loop_layout.py)
+
+    from wsbench.adapt.introspection import LOOP_EXITS, READER_LOOPS
+
+    return looped.unroll(model, exits=LOOP_EXITS, reader_loops=READER_LOOPS)
+
+
 @dataclass
 class Backend:
     """A causal LM with its tokenizer. ``capture`` returns ``{layer: [n_pos, d]}`` fp32 CPU
@@ -48,12 +77,13 @@ class Backend:
         revision: str | None = None,
     ) -> Self:
         import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
+        from transformers import AutoModelForCausalLM
 
-        tok = AutoTokenizer.from_pretrained(model_id, revision=revision)
+        tok = load_tokenizer(model_id, revision)
         model = AutoModelForCausalLM.from_pretrained(
             model_id, dtype=getattr(torch, dtype), device_map=device, revision=revision
         )
+        unroll_looped(model)  # a looped subject: block L = unrolled entry L
         if dtype == "float32":
             float32_forward(model)
         model.eval()
@@ -82,7 +112,16 @@ class Backend:
 
     @property
     def unembed(self) -> Any:
-        return self.model.get_output_embeddings().weight
+        """The output embedding as one matrix: ``x @ unembed.T`` is the head's logits. A head
+        with a learned per-token logit scale (Dory's ``DoryLMHead``: ``(W x) * logit_scale *
+        logit_scale_factor``) has that scale folded into its rows; any other head is its
+        weight, as before."""
+        head = self.model.get_output_embeddings()
+        scale = getattr(head, "logit_scale", None)
+        if scale is None:
+            return head.weight
+        factor = float(getattr(head, "logit_scale_factor", 1.0))
+        return head.weight.float() * (scale.float() * factor)[:, None]
 
     @property
     def final_norm(self) -> Any:
