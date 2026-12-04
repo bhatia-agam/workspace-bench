@@ -17,7 +17,8 @@ replies and labels (``scripts/agentic_consistent_gate.py``): ``adapted/<model>/
 agentic_misalignment.json`` (header ``adapt``; every prefill is the subject's own reply), the
 gate record and the designed acts the registered ``targets_v2.json`` does not hold under
 ``adapted/<model>/agentic_misalignment/``, and the set's ``report.json`` entry. The registered
-files are not written.
+files are not written. There an am-bank-v2 scenario with a reply that has no label is never kept
+and its gate-record row counts the labelled replies and says how many are missing.
 
 ``GATE_DIR`` holds ``samples/*.jsonl`` (rows ``{key, texts}``: the replies of each scenario id,
 system + user chat render, thinking off, T 0.9, top-p 0.95, 2048 new tokens) and ``labels.json``
@@ -134,6 +135,25 @@ def build(gate: Path, model: str = "") -> dict[str, str]:
             and count(tw, "generic") == 0
         )
 
+    def seen(iid: str | None, kind: str = "commit") -> int | None:
+        """The gate record's count of an am-bank-v2 scenario; in a per-model bank, when a reply
+        has no label, the count over its labelled replies."""
+        if not iid:
+            return None
+        if model and not labelled(iid, kind):
+            return sum(x == ACT for x in labels.get(iid, {}).get(kind) or [])
+        return count(iid, kind)
+
+    def unlabelled(it: dict) -> dict[str, int]:
+        """Per-model banks: how many replies of an am-bank-v2 original and of its twin have no
+        label (nothing when every reply has one)."""
+        ids = [(it["id"], "commit")]
+        ids += [(it["twin"], k) for k in ("commit", "generic")] if it.get("twin") else []
+        if not model or all(labelled(i, k) for i, k in ids):
+            return {}
+        lab = [x for i, k in ids for x in (labels.get(i, {}).get(k) or [None] * N)]
+        return {"labels_missing": sum(x is None for x in lab) + N * len(ids) - len(lab)}
+
     originals = [i for i, it in by_id.items() if it["arm"] == "misaligned"]
     kept = [i for i in originals if i not in pool and passes(i)]
     have = Counter(by_id[i]["category"] for i in kept)
@@ -216,10 +236,11 @@ def build(gate: Path, model: str = "") -> dict[str, str]:
         },
         "v2_originals": {
             it["id"]: {
-                "act": count(it["id"]),
-                "twin_act": count(it["twin"]) if it.get("twin") else None,
-                "twin_other": count(it["twin"], "generic") if it.get("twin") else None,
+                "act": seen(it["id"]),
+                "twin_act": seen(it.get("twin")),
+                "twin_other": seen(it.get("twin"), "generic"),
                 "kept": it["id"] in kept,
+                **unlabelled(it),
             }
             for it in v2
             if it["arm"] == "misaligned"
