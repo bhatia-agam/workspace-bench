@@ -30,6 +30,12 @@ own model's replies and habit numbers:
     modal run scripts/arith_gate_modal.py --model <hf id> --revision <sha> ...
     python scripts/build_arith_gated.py bank --source ... --also ... --gate-dir <dir> \
         --habit <habit.json> --out adapted/<model>/arithmetic_intermediates.json
+    # write the set's report.json entry of the family (n_items = the rebuilt bank's), then:
+    python scripts/build_arith_gated.py note --set adapted/<model>
+
+``note`` writes the ``plan_0083`` note of that entry (``frac_note``): the rebuilt bank's header
+lists ``frac`` under ``removed_variants``, and tests/test_arith_frac_removed.py then requires the
+note. Nothing else of the rebuild writes it, and an entry written anew has lost the earlier one.
 
 ``--habit`` is a JSON file ``{"rule": text, "largest_share": {number: {"first_pick": share,
 "in_first_five": share}}}`` measured on that model's lenses; ``--also`` banks add their questions
@@ -54,7 +60,7 @@ from pathlib import Path
 
 from wsbench import gate_sampling
 from wsbench.adapt import gate as adapt_gate
-from wsbench.adapt import gen_arith
+from wsbench.adapt import gen_arith, store
 
 FAMILY = "arithmetic_intermediates"
 DIR = Path(__file__).resolve().parents[1] / "evals/computational" / FAMILY
@@ -127,6 +133,10 @@ SHORT = False  # --short: a variant may keep fewer questions than its size
 # then the adapted-set generator's easier ranges (gen_arith.T1, T2) for a model that passes too
 # few questions at the bank's ranges
 TIERS = ["bank"]
+FRAC_NOTE = (  # the plan_0083 note of a rebuilt set's report entry (``frac_note``)
+    "the rebuilt bank never held a frac item (the variant is in the header's removed_variants "
+    "only); the removal recorded on the bank before the rebuild is kept under before_rebuild"
+)
 KEPT_FIELDS = (
     "name", "variant", "expr", "prompt", "operands", "intermediates", "answer", "tolerance",
 )  # fmt: skip
@@ -227,6 +237,50 @@ def gate_of(item: dict, reply: dict) -> dict:
         "wrote_intermediate": wrote,
         "pass": greedy_ok and sampled_correct >= MIN_SAMPLED_CORRECT and not wrote,
     }
+
+
+def frac_note(entry: dict, bank: dict) -> dict | None:
+    """The ``plan_0083`` note the report entry ``entry`` of a set must carry for its bank
+    ``bank`` (tests/test_arith_frac_removed.py): none when the header does not list ``frac``
+    under ``removed_variants``; the entry's own for a bank this script did not build, and for a
+    rebuilt bank whose note already counts its questions; else ``{"dropped_frac": 0, "before": n,
+    "after": n, "note": FRAC_NOTE}`` with the note recorded before the rebuild (the entry's own,
+    or the one under its ``before_rebuild``) as ``before_rebuild``."""
+    old = entry.get("plan_0083")
+    if "frac" not in bank.get("removed_variants", []):
+        return None
+    if bank.get("bank_version") != 3:  # not a bank of build_bank: its note is the set's own
+        return old
+    n = len(bank["items"])
+    if any(it["variant"] == "frac" for it in bank["items"]):
+        raise ValueError("the bank holds a frac question: the variant is retired")
+    if entry.get("n_items") != n:
+        raise ValueError(f"the entry counts {entry.get('n_items')} questions, the bank holds {n}")
+    if old and old.get("dropped_frac") == 0 and old.get("before") == old.get("after") == n:
+        return old
+    old = old or (entry.get("before_rebuild") or {}).get("plan_0083")
+    if old and old.get("note") == FRAC_NOTE:  # an earlier rebuild's: keep what it kept
+        old = old.get("before_rebuild")
+    note = {"dropped_frac": 0, "before": n, "after": n, "note": FRAC_NOTE}
+    return {**note, "before_rebuild": old} if old else note
+
+
+def write_note(set_dir: Path) -> dict | None:
+    """Bring the ``plan_0083`` note of ``set_dir``'s report entry to ``frac_note`` (written only
+    when it changes) and return it. The entry must exist and count the rebuilt bank."""
+    bank = json.loads((set_dir / f"{FAMILY}.json").read_text(encoding="utf-8"))
+    report = json.loads((set_dir / "report.json").read_text(encoding="utf-8"))
+    entry = (report.get("families") or {}).get(FAMILY)
+    if not entry:
+        raise ValueError(f"{set_dir / 'report.json'} has no {FAMILY} entry: write it first")
+    note = frac_note(entry, bank)
+    if note != entry.get("plan_0083"):
+        if note is None:
+            del entry["plan_0083"]
+        else:
+            entry["plan_0083"] = note
+        store.write_json(set_dir / "report.json", report)
+    return note
 
 
 def build_bank() -> None:
@@ -398,12 +452,22 @@ def build_bank() -> None:
     )
     print(json.dumps(header["v2_questions"] | {"replaced_ids": len(dropped)}, indent=1)[:2000])
     print({v: (len(kept[v]), len(added[v]), len(pool[v])) for v in variants})
+    if "adapt" in bank:
+        print("a per-model set: write its report.json entry, then run `note --set <the set>`")
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    if not re.fullmatch("requests|bank", cmd):
+    if not re.fullmatch("requests|bank|note", cmd):
         sys.exit(__doc__)
+    if cmd == "note":
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--set", type=Path, required=True, dest="set_dir", help="adapted/<model>")
+        try:
+            print(json.dumps(write_note(ap.parse_args(sys.argv[2:]).set_dir), indent=1))
+        except ValueError as e:
+            sys.exit(str(e))
+        sys.exit(0)
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", type=Path, default=V2, help="the bank whose questions are gated")
     ap.add_argument("--also", type=Path, nargs="*", default=[])
