@@ -37,6 +37,11 @@ to the candidates, ahead of the generated ones; ``--tiers bank t1 t2`` also draw
 the adapted-set generator's easier operand ranges, after the bank's own (for a variant the
 source bank holds no question of, the ranges of the ``--also`` banks); ``--short`` lets a
 variant keep fewer questions than its size when the model passes too few.
+``--min-prompt-tokens N`` is the shortest render kept (default 34, the registered minimum of a
+full read): a subject whose chat template is shorter than Qwen's renders the same prompts in
+fewer tokens, its set records the span as ``adapt.min_grid_positions``, and the rebuilt bank
+records its own shortest render there. A source bank whose items carry no pre-registered cell
+(``cell.pos`` null, ``pos_qwen`` kept: a subject read at every position) keeps that shape.
 """
 
 import argparse
@@ -60,6 +65,9 @@ SEED = 20261128
 CANDIDATES_PER_VARIANT = 100
 MIN_SAMPLED_CORRECT = 8
 MIN_PROMPT_TOKENS = 34  # EvalSpec.min_full_positions: the shortest render a full read accepts
+DEFAULT_MIN_PROMPT_TOKENS = (
+    MIN_PROMPT_TOKENS  # --min-prompt-tokens lowers it for a shorter template
+)
 TWO_INTERMEDIATES = ("fracint", "mulmid")  # both products / both quotients are forced
 # Two variants are dropped (Agam, 2026-11-27); their 76 questions go to the eight variants
 # below the three hard ones, 9 or 10 each.
@@ -231,6 +239,14 @@ def build_bank() -> None:
     }
     meta = json.loads((GATE_DIR / "replies.meta.json").read_text())
     variants = {v: spec for v, spec in bank["variants"].items() if v not in DROPPED}
+    # a set read at every position (wsbench.adapt: Subject.arith_all_positions): every item of
+    # the source bank has cell.pos null and the 27B's offset under pos_qwen
+    no_cell = all(
+        isinstance(it.get("cell"), dict)
+        and it["cell"].get("pos") is None
+        and "pos_qwen" in it["cell"]
+        for it in bank["items"]
+    )
     pool: dict[str, list[dict]] = {v: [] for v in variants}  # gated candidates, request order
     kept: dict[str, list[dict]] = {v: [] for v in variants}
     dropped: dict[str, str] = {}
@@ -243,6 +259,8 @@ def build_bank() -> None:
             continue
         it["intermediates"] = intermediates(it)
         it["cell"] = dict(variants[it["variant"]]["cell"])
+        if no_cell:  # as the source bank's items: no pre-registered cell on this subject
+            it["cell"] = {**it["cell"], "pos": None, "pos_qwen": it["cell"]["pos"]}
         it["role"] = variants[it["variant"]]["role"]
         it["gate"] = gate_of(it, replies[r["key"]])
         ok = it["gate"]["pass"] and replies[r["key"]]["n_prompt_tokens"] >= MIN_PROMPT_TOKENS
@@ -300,7 +318,13 @@ def build_bank() -> None:
         "read": "every position of the rendered prompt (bare prompt through the chat template "
         "with an empty think block) at the 11 grid layers 20..60; "
         "cell = the variant's pre-registered (layer, offset from the end of the render) read by "
-        "opts=cells=frozen,aggregate=native",
+        "opts=cells=frozen,aggregate=native"
+        + (
+            "; this subject has no pre-registered cell (cell.pos null, the 27B's offset kept as "
+            "pos_qwen): judge with opts=cells=all"
+            if no_cell
+            else ""
+        ),
         "intermediates": "one hidden intermediate per question, except fracint and mulmid, whose "
         "two quotients / products are both forced by the expression and both required; fraccomp "
         "scores a + b only",
@@ -334,6 +358,12 @@ def build_bank() -> None:
     }
     if "adapt" in bank:  # a per-model set: its record, and the date of this build
         header["adapt"] = {**bank["adapt"], "frozen": str(dt.date.today())}
+        shortest = min(
+            (replies[it["name"]]["n_prompt_tokens"] for it in items),
+            default=DEFAULT_MIN_PROMPT_TOKENS,
+        )
+        if shortest < DEFAULT_MIN_PROMPT_TOKENS:  # the span a full read of this set accepts
+            header["adapt"]["min_grid_positions"] = shortest
     for it in items:
         it["gate"] = {k: v for k, v in it["gate"].items() if k != "pass"}
     GATED.write_text(
@@ -357,9 +387,11 @@ if __name__ == "__main__":
     ap.add_argument("--candidates", type=int, default=CANDIDATES_PER_VARIANT)
     ap.add_argument("--short", action="store_true")
     ap.add_argument("--tiers", nargs="*", choices=("bank", "t1", "t2"), default=TIERS)
+    ap.add_argument("--min-prompt-tokens", type=int, default=MIN_PROMPT_TOKENS)
     a = ap.parse_args(sys.argv[2:])
     V2, GATED, GATE_DIR, ALSO, SHORT = a.source, a.out, a.gate_dir, a.also, a.short
     CANDIDATES_PER_VARIANT, TIERS = a.candidates, a.tiers
+    MIN_PROMPT_TOKENS = a.min_prompt_tokens
     if a.habit:
         measured = json.loads(a.habit.read_text(encoding="utf-8"))
         HABIT_RULE = measured["rule"]
