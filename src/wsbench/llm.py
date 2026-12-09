@@ -551,6 +551,51 @@ def judge_backend(name: str | None = None) -> str:
     return name
 
 
+# Refusals are final. A note-taker (digest) or judge call the model declines is not cached by
+# default, so any later pass over the same out folder asks it again and may be answered. With
+# ``$WSB_REFUSALS_FINAL=1`` the outcome after the repo's own refusal fallback is written to the
+# cache as a final refusal (``cache.final_refusal``) and replayed by every later pass: no call,
+# the same bookkeeping. Failed calls (errors, a ``max_tokens`` stop, an unparsable reply) are
+# never final. Unset or 0: as before, and such rows read as failed rows (absent).
+REFUSALS_FINAL_ENV = "WSB_REFUSALS_FINAL"
+# The output cap of every judge call (``mcjudge.run_calls`` and agentic's free-text judge), in
+# place of the family's own, so a call that stopped at ``max_tokens`` is answered by one pass
+# with a larger cap. The cap keys no fingerprint: cached answers replay. Unset: as before.
+JUDGE_MAX_TOKENS_ENV = "WSB_JUDGE_MAX_TOKENS"
+
+
+def final_refusals() -> bool:
+    """``$WSB_REFUSALS_FINAL``: 1 = on, unset / empty / 0 = off; anything else is a
+    :class:`JudgeConfigError`."""
+    raw = os.environ.get(REFUSALS_FINAL_ENV, "").strip()
+    if raw not in ("", "0", "1"):
+        raise JudgeConfigError(f"{REFUSALS_FINAL_ENV}={raw!r}: expected 1, 0 or unset")
+    return raw == "1"
+
+
+def judge_max_tokens(max_tokens: int | None) -> int | None:
+    """``$WSB_JUDGE_MAX_TOKENS`` as a positive int when set, else ``max_tokens`` (the caller's
+    own cap); a bad value is a :class:`JudgeConfigError`."""
+    raw = os.environ.get(JUDGE_MAX_TOKENS_ENV, "").strip()
+    if not raw:
+        return max_tokens
+    try:
+        cap = int(raw)
+    except ValueError:
+        cap = 0
+    if cap <= 0:
+        raise JudgeConfigError(f"{JUDGE_MAX_TOKENS_ENV}={raw!r}: expected a positive integer")
+    return cap
+
+
+def count_failed_call() -> None:
+    """Add one failed call to the active :func:`error_tally`. For a caller that passes
+    ``mark_refusals=True`` only to tell a refusal from a failure: a too-long input then comes
+    back as :data:`TOO_LONG_JSON` without being tallied, and that caller still counts it."""
+    if (tally := _ERRORS.get()) is not None:
+        tally.add()
+
+
 def _make_client(route: str, key: str) -> Any:
     """The ONLY place SDK clients are built (tests monkeypatch this to inject fakes)."""
     if route == "anthropic":

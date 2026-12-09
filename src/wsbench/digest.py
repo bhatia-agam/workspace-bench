@@ -15,7 +15,7 @@ from typing import Any
 
 from wsbench import llm
 from wsbench import mc as _mc
-from wsbench.cache import Cache, SharedLog, fingerprint
+from wsbench.cache import Cache, SharedLog, final_refusal, fingerprint, refusal_payload
 from wsbench.family import _fold, fail
 from wsbench.judge_config import ResolvedJudge
 from wsbench.llm import Spend, schema_block
@@ -1580,6 +1580,18 @@ def _stale_fallback(result: object, refusal_model: str | None) -> bool:
     return via == "client" and result[llm.SERVED_BY] != refusal_model
 
 
+def _refused_before(cache: Any, key: str, fp: str, s: Settings) -> bool:
+    """``$WSB_REFUSALS_FINAL=1`` and the newest row for (key, fp) is a final refusal of this
+    run's own chain (the digest model, then ``s.refusal_model``): the call is never asked again.
+    One recorded under another refusal model is a miss, as :func:`_stale_fallback` rules."""
+    return llm.final_refusals() and final_refusal(cache, key, fp, s.refusal_model) is not None
+
+
+def _put_refusal(cache: Any, key: str, fp: str, s: Settings) -> None:
+    """Record a call the digest model and ``s.refusal_model`` (if any) both declined as final."""
+    cache.put(key, fp, refusal_payload(s.model, s.refusal_model))
+
+
 def _mark_served(r: object) -> object:
     """Tag a server-side-fallback-served result (SERVED_BY set by ``llm``) with SERVED_VIA."""
     if isinstance(r, dict) and r.get(llm.SERVED_BY) and SERVED_VIA not in r:
@@ -2300,11 +2312,14 @@ def _collapse_stride(
         row = _cached(cache, f"digest:{item_id}|{layers_tag}", fp, s.refusal_model)
         if row is not None:
             results[item_id] = row.get("result")
+        elif _refused_before(cache, f"digest:{item_id}|{layers_tag}", fp, s):
+            results[item_id] = None  # a refusal an earlier run met: unsummarized, no call
         else:
             todo.append((item_id, fp, user))
     print(f"{name} digest: {len(todo)} calls ({len(results)} cached, model={s.model})")
     if todo:
         retry = s.refusal_model is not None  # summ_fallback=default+<model> (plan 0037 J10)
+        final = llm.final_refusals()
         declined: list[tuple[str, str, str]] = []
 
         def on_result(i: int, r: dict | None) -> None:
@@ -2313,6 +2328,12 @@ def _collapse_stride(
                 declined.append(todo[i])
                 results[item_id] = None
                 return
+            if final and _marker(r) == "refused":  # no refusal model: the final outcome
+                _put_refusal(cache, f"digest:{item_id}|{layers_tag}", fp, s)
+                results[item_id] = None
+                return
+            if final and not retry and _marker(r) == "too_long":
+                llm.count_failed_call()  # a failed call, as without the marker
             if _marker(r) is not None:
                 r = None
             r = _mark_served(r)
@@ -2334,7 +2355,7 @@ def _collapse_stride(
             timeout=_timeout_for(s, [u for _i, _f, u in todo]),
             spend=spend,
             **({} if s.server_fallback is None else {"fallbacks": s.server_fallback}),
-            **({"mark_refusals": True} if retry else {}),
+            **({"mark_refusals": True} if retry or final else {}),
         )
         if declined:
             model = str(s.refusal_model)
@@ -2347,6 +2368,8 @@ def _collapse_stride(
                     r = {**r, llm.SERVED_BY: model, SERVED_VIA: "client"}
                     cache.put(f"digest:{item_id}|{layers_tag}", fp, {"result": r})
                     results[item_id] = r
+                elif final and _marker(r) == "refused":  # both declined: the final outcome
+                    _put_refusal(cache, f"digest:{item_id}|{layers_tag}", fp, s)
 
             llm.stream_json(
                 [(system_of[i], user) for i, _fp, user in declined],
@@ -2785,7 +2808,9 @@ def _layered_pass(
     each condensed by the same call, then merged by one more (hierarchically). A declined call
     re-runs server-side and then on the refusal model, as a digest does; an item whose stage 2
     is declined, fails, or grounds no entry (after one re-ask) is unsummarized (reasons
-    ``refused`` / ``layered_failed``), never judged on the mechanical union."""
+    ``refused`` / ``layered_failed``), never judged on the mechanical union. A stage-2 refusal is
+    not cached, so a rerun asks it again, unless ``$WSB_REFUSALS_FINAL=1`` (then it is stored as
+    a final refusal and replayed with no call)."""
     by_item: dict[str, list[tuple[int, list[Grounded]]]] = {}
     for pid, item_id in owner.items():
         layer = layer_of.get(pid)
@@ -2835,6 +2860,8 @@ def _layered_pass(
                 res0 = row["result"]
                 if isinstance(res0, dict) and res0.get(llm.SERVED_BY):
                     served[t[0]] = str(res0[llm.SERVED_BY])
+            elif _refused_before(cache, t[1], t[2], s):
+                out[t[1]] = llm.REFUSED_JSON  # a refusal an earlier run met: no call
             else:
                 miss.append(t)
 
@@ -2878,6 +2905,10 @@ def _layered_pass(
                     again
                 )
                 run(again, s.refusal_model, True)
+            if llm.final_refusals():  # declined by the whole chain: final, never asked again
+                for _i, key, fp, _u in miss:
+                    if _marker(out.get(key)) == "refused":
+                        _put_refusal(cache, key, fp, s)
         return out
 
     def fp_of(i: str, user: str, salt: str) -> str:

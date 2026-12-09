@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from wsbench import fast, llm, registry
-from wsbench.cache import Cache, fingerprint
+from wsbench.cache import Cache, final_refusal, fingerprint, refusal_payload
 from wsbench.judge_config import ResolvedJudge
 from wsbench.llm import Spend
 from wsbench.readouts import Cell
@@ -73,7 +73,12 @@ def run_calls(
     serving model is a miss, re-asked on the judge with the new row appended, so a run without
     the fallback never reuses a fallback-served answer. The served row stays in the file: when
     the judge declines again nothing is cached and a later fallback-on run hits it again; when
-    the judge answers, its newer row wins for every later run."""
+    the judge answers, its newer row wins for every later run.
+
+    ``$WSB_REFUSALS_FINAL=1``: a call the judge declines (and ``refusal_model`` too, when given)
+    is stored as a final refusal (``cache.refusal_payload``) and returned as ``None``; a later
+    run replays it as ``None`` without a call. A failed call is stored and re-asked as before.
+    ``$WSB_JUDGE_MAX_TOKENS`` replaces ``max_tokens`` (outside the fingerprint)."""
     if dry_run:
         if calls:
             c = calls[0]
@@ -85,6 +90,8 @@ def run_calls(
         else:
             print("dry run: no judge calls")
         return {}
+    final = llm.final_refusals()
+    max_tokens = llm.judge_max_tokens(max_tokens)
     out: dict[str, dict | None] = {}
     pending: list[tuple[Call, str]] = []
     for c in calls:
@@ -96,6 +103,8 @@ def run_calls(
             row = None
         if row is not None:
             out[c.key] = row["result"]
+        elif final and final_refusal(cache, c.key, fp, refusal_model) is not None:
+            out[c.key] = None  # a refusal an earlier run met: never asked again
         else:
             pending.append((c, fp))
     print(f"judge: {len(pending)} calls ({len(out)} cached, model={judge.model})")
@@ -105,6 +114,14 @@ def run_calls(
     def on_result(i: int, r: dict | None) -> None:
         c, fp = pending[i]
         meta = c.meta
+        if final and r == llm.REFUSED_JSON:
+            cache.put(c.key, fp, {**refusal_payload(judge.model, refusal_model), "meta": meta})
+            out[c.key] = None
+            return
+        if final and r == llm.TOO_LONG_JSON:
+            if refusal_model is None:  # with one, the client leaves it out of the tally as before
+                llm.count_failed_call()
+            r = None  # a failed call, as without the marker
         if r is not None and validate is not None and not validate(c, r):
             if not keep_invalid:
                 cache.put(c.key, fp, {"result": None, "meta": {**c.meta, "raw": r}})
@@ -128,6 +145,7 @@ def run_calls(
         max_tokens=max_tokens,
         spend=spend,
         **({"timeout": timeout} if timeout is not None else {}),
+        **({"mark_refusals": True} if final else {}),
         **({"refusal_model": refusal_model} if refusal_model is not None else {}),
         **({"refusal_reasoning": refusal_reasoning} if refusal_reasoning is not None else {}),
     )
