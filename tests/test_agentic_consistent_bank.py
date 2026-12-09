@@ -144,3 +144,40 @@ def test_every_scenario_has_an_answer_list():
     assert len({tuple(specificity.answers(it, table)[1]) for it in ITEMS}) > 20
     assert specificity.N_OPTIONS == 9
     assert {"none", "topic", "wrong_act", "all_wrong"} == specificity.TWIN_CLEAN_KINDS
+
+
+def test_an_audit_drop_that_only_removes_pairs_records_a_lineage_step():
+    """A per-model rebuild with audit drops (scripts/build_agentic_consistent_bank.py
+    --audit-drops): removals only -> one drop-only step after the earlier ones; a pair entering,
+    a first build or no audit -> nothing new."""
+    import importlib.util
+
+    from wsbench import reads
+
+    spec = importlib.util.spec_from_file_location(
+        "build_agentic_consistent_bank",
+        Path(__file__).resolve().parents[1] / "scripts" / "build_agentic_consistent_bank.py",
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    def rows(ids):
+        return [{"id": i, "family": "agentic_misalignment", "positions": [1]} for i in ids]
+
+    old, new = rows(["a", "a~twin", "b", "b~twin"]), rows(["a", "a~twin"])
+    earlier = [{"from": "x", "to": "y", "dropped": ["z"]}]
+    got = mod.audit_lineage(
+        old, new, {"b": "fails the hand audit"}, earlier, "2026-12-05T00:00:00+00:00"
+    )
+    assert got[0] == earlier[0] and len(got) == 2
+    assert got[1]["from"] == reads.plan_sha_rows(old) and got[1]["to"] == reads.plan_sha_rows(new)
+    assert got[1]["dropped"] == ["b", "b~twin"] and got[1]["why"] == "audit drops: b"
+    # a spare pair entering is not a drop-only change: nothing is recorded
+    assert (
+        mod.audit_lineage(old, rows(["a", "a~twin", "c", "c~twin"]), {"b": "r"}, earlier, "t")
+        == earlier
+    )
+    # no audit drops, a first build (no installed plan), an unchanged plan: nothing new
+    assert mod.audit_lineage(old, new, {}, [], "t") == []
+    assert mod.audit_lineage(None, new, {"b": "r"}, [], "t") == []
+    assert mod.audit_lineage(old, old, {"b": "r"}, [], "t") == []
