@@ -55,10 +55,14 @@ class SamplingPlan:
 def hf_top_k_top_p(logits: Any, top_k: int, top_p: float) -> Any:
     """HF's TopKLogitsWarper then TopPLogitsWarper, in place, for [batch, vocab] logits: keep
     the ``top_k`` largest, softmax over them, drop the tail whose cumulative mass (counted from
-    the smallest) is at most ``1 - top_p``; the largest token always stays."""
+    the smallest) is at most ``1 - top_p``; the largest token always stays. ``top_k`` 0 (or
+    less) is HF's "no top-k": every token is kept before top-p; with ``top_p`` 1.0 as well the
+    logits are returned as they are (a lens sampled from the whole distribution)."""
     import torch
 
-    k = min(int(top_k), logits.shape[-1])
+    k = min(int(top_k), logits.shape[-1]) if int(top_k) > 0 else logits.shape[-1]
+    if k == logits.shape[-1] and float(top_p) >= 1.0:
+        return logits
     vals, idx = torch.topk(logits, k, dim=-1)  # sorted, largest first
     probs = torch.softmax(vals.float(), dim=-1)
     tail = torch.flip(torch.cumsum(torch.flip(probs, dims=[-1]), dim=-1), dims=[-1])

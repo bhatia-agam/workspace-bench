@@ -3,7 +3,14 @@ by `generate` with the cell's slot vector as an input embedding. For a subject n
 loads: a looped model (NVIDIA Dory) is read through its unrolled view
 (`produce.backend.unroll_looped`), where the lens's layer numbers are unrolled entries and a
 `generate` is the plain 2-loop model. Sampling is HF's own (temperature, top-k, renormalise,
-top-p), so `sampler="hf"` is what it does. Not seeded. `WSB_HF_BATCH`: rows per `generate`."""
+top-p), so `sampler="hf"` is what it does. Not seeded. `WSB_HF_BATCH`: rows per `generate`.
+
+A lens whose READER is another model than the subject (`lens.json` "bridge": `served.bridge`):
+the model loaded is the reader the bundle names under "weights", each stored cell of the
+subject goes through the bundle's bridge to the reader's embedding width, and the plan's items
+are located with the SUBJECT's tokenizer (the engine then has no `tok`; it decodes readouts
+with the reader's own). `WSB_HF_CACHED_LOOP=1`: generate with `streams.sample` (one prefill,
+then cached steps) for a model without a `sharded` row, as a row's `cached_loop` does."""
 
 import os
 import time
@@ -251,7 +258,18 @@ class TransformersEngine:
             raise NotImplementedError("engine=hf has no token ban; this bundle lists ban_ids")
         self.bundle, self.sampler, self.greedy, self.device = bundle, sampler, greedy, device
         self.batch = batch or batch_rows()
-        self.tok = load_tokenizer(bundle.path)
+        from wsbench.produce.served import bridge as bridge_mod
+
+        bridge_mod.slot_check(bundle.meta, bundle.path)  # the card's slot token and neighbours
+        # the tokenizer the readouts are decoded with: the bundle folder's (the model that
+        # writes them). For a lens without a bridge that model is the subject, and the same
+        # tokenizer locates the plan's items (`tok`). A reader behind a bridge is another
+        # model: the plan is then located with the subject's own tokenizer (`tok` is None, so
+        # `wsbench read` loads the one of `model=`), and only the readouts use the reader's
+        self.out_tok = load_tokenizer(bundle.path)
+        spec = bundle.meta.get("bridge")
+        self.bridge = bridge_mod.Bridge(bundle.path, spec, device) if spec else None
+        self.tok = None if self.bridge is not None else self.out_tok
         # a lens that reads several vectors per cell (`prompts[layer]["slots"]`: [[layer of the
         # vector, prompt index of its marker], ...]): the layers whose vectors `read_evals`
         # attaches to every cell as `cell.slots` (EMBEDDING = the token embedding)
@@ -278,6 +296,13 @@ class TransformersEngine:
 
             t0 = time.time()
             self._model = load_model(self.bundle.path, self.device)
+            if self.bridge is not None:
+                width = int(self._model.get_input_embeddings().weight.shape[-1])
+                if width != self.bridge.d_out:
+                    raise ValueError(
+                        f"the bridge writes {self.bridge.d_out}-wide vectors, the reader's "
+                        f"embeddings are {width} wide"
+                    )
             self.version = f"transformers {transformers.__version__}"
             x = self.stats.extra
             x["server_start_seconds"] = round(
@@ -309,6 +334,15 @@ class TransformersEngine:
             raise NotImplementedError(f"engine=hf has no injection site {site!r}")
         e[:, slot, :] = vectors.to(e.dtype)
         return nullcontext()
+
+    def slot_vectors(self, h: Any, layer: int, norm: float) -> Any:
+        """What is written at the slot for stored cells ``h`` ([rows, d]) of ``layer``:
+        ``norm * unit(h)``, or for a lens with a bridge (`served.bridge`) the bridge's map of
+        the cell into the reader's embedding width."""
+        if self.bridge is not None:
+            return self.bridge.vectors(h, layer, norm)
+        unit = h / h.norm(dim=-1, keepdim=True).clamp_min(1e-9)
+        return float(norm) * unit
 
     def decode(self, cells: list[Cell]) -> list[list[str]]:
         meta, k = self.bundle.meta, self.bundle.k
@@ -362,6 +396,8 @@ class TransformersEngine:
         )
         # a subject whose row says so generates with `streams.sample` (one prefill + cached steps)
         loop = subject is not None and subject.cached_loop and streams.own_loop()
+        # ... or any model, by setting (a reader that is no `sharded` subject has no row)
+        loop = loop or (os.environ.get("WSB_HF_CACHED_LOOP") == "1" and streams.own_loop())
 
         def shape(layer: int) -> Any:
             q = meta["prompts"][str(layer)]
@@ -397,8 +433,8 @@ class TransformersEngine:
                         ]
                     )
                     h = h.float().to(self.device)
-                    unit = h / h.norm(dim=-1, keepdim=True).clamp_min(1e-9)
-                    held.enter_context(self.inject(model, e, float(p["norm"]) * unit, int(at)))
+                    vectors = self.slot_vectors(h, int(source), float(p["norm"]))
+                    held.enter_context(self.inject(model, e, vectors, int(at)))
                 if loop:  # prompts of one length: one prefill, then cached steps
                     warp = (
                         None if plan.greedy else hf_filter(plan.temperature, plan.top_k, plan.top_p)
@@ -426,7 +462,7 @@ class TransformersEngine:
         self.tokens = ordered
         self.checks = token_checks(ordered, meta)
         prefix = list(meta["prefix_ids"])
-        dec = self.tok.batch_decode([prefix + row for row in ordered], skip_special_tokens=True)
+        dec = self.out_tok.batch_decode([prefix + row for row in ordered], skip_special_tokens=True)
         t2 = time.time()
         self.stats.rows += len(ordered)
         self.stats.tokens += sum(len(row) for row in ordered)

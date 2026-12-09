@@ -182,6 +182,7 @@ that starts a remote job says "on Modal".
 | `looped_slots_bundle.py` | Writes the lens bundle of an O-lens that reads several vectors per site, for `wsbench read engine=hf`. |
 | `unmerged_bundle.py` | Writes the lens bundle of an O-lens whose adapter is not folded into the subject's weights and whose subject is not copied, for `wsbench read engine=hf`. |
 | `multi_stream_bundle.py` | Writes the lens bundle of an O-lens trained on a multi-stream subject, the slot vector written into the streams at a block's input, for `wsbench read engine=hf`. |
+| `reader_bridge_bundle.py` | Writes the lens bundle of an O-lens whose reader is another model than the subject, behind a bridge, for `wsbench read engine=hf`. |
 
 ## The fast subset, the residual map and generated pages
 

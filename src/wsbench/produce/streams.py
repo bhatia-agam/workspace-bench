@@ -260,8 +260,19 @@ def _deepseek_v4_head(config: Any) -> tuple[Any, Any]:
     )
 
 
-# config.json `model_type` -> fresh (stream collapse, final norm) modules of that model class
-HEAD_MODULES: dict[str, Callable[[Any], tuple[Any, Any]]] = {"deepseek_v4": _deepseek_v4_head}
+def _deepseek_v3_head(config: Any) -> tuple[Any, Any]:
+    from transformers.models.deepseek_v3 import modeling_deepseek_v3 as m
+
+    # one plain residual stream: no collapse module, the final norm alone
+    return None, m.DeepseekV3RMSNorm(config.hidden_size, eps=config.rms_norm_eps)
+
+
+# config.json `model_type` -> fresh (stream collapse, final norm) modules of that model class;
+# the collapse is None for a subject with one plain residual stream
+HEAD_MODULES: dict[str, Callable[[Any], tuple[Any, Any]]] = {
+    "deepseek_v4": _deepseek_v4_head,
+    "deepseek_v3": _deepseek_v3_head,
+}
 
 
 class Head:
@@ -289,9 +300,10 @@ def is_head(folder: str | Path) -> bool:
 
 
 def save_head(model: Any, folder: str | Path, files: str | Path | None = None) -> Path:
-    """Write the head path of a loaded multi-stream ``model`` to ``folder``: `head.safetensors`
-    (the collapse module's and the final norm's tensors and the unembedding, each in its own
-    dtype) and the model's config.json; ``files``: a folder whose tokenizer files are copied
+    """Write the head path of a loaded `sharded` ``model`` to ``folder``: `head.safetensors`
+    (the collapse module's tensors when the model has several streams, the final norm's
+    tensors and the unembedding, each in its own dtype) and the model's config.json; ``files``:
+    a folder whose tokenizer files are copied
     beside them. `produce.Backend.load(folder)` then gives a backend for the token lenses."""
     from safetensors.torch import save_file
 
@@ -299,8 +311,11 @@ def save_head(model: Any, folder: str | Path, files: str | Path | None = None) -
     from .backend import Backend
 
     b = Backend(model=model, tokenizer=None, device="cpu", model_id="")
-    mod = sharded.collapse_module(model)
-    tensors = {f"collapse.{k}": v.detach().cpu() for k, v in mod.state_dict().items()}
+    row = sharded.SUBJECTS.get(str(getattr(model.config, "model_type", "")))
+    tensors = {}
+    if row is None or row.streams:  # several streams: the model's own collapse module
+        mod = sharded.collapse_module(model)
+        tensors = {f"collapse.{k}": v.detach().cpu() for k, v in mod.state_dict().items()}
     tensors |= {f"norm.{k}": v.detach().cpu() for k, v in b.final_norm.state_dict().items()}
     tensors["unembed"] = b.unembed.detach().cpu()
     folder = Path(folder)
@@ -334,6 +349,8 @@ def load_head(folder: str | Path, device: str = "cuda") -> Head:
     collapse, norm = build(config)
     tensors = load_file(str(folder / HEAD_FILE))
     for prefix, mod in (("collapse.", collapse), ("norm.", norm)):
+        if mod is None:  # one plain residual stream: nothing to collapse
+            continue
         state = {k[len(prefix) :]: v for k, v in tensors.items() if k.startswith(prefix)}
         mod.load_state_dict(state, strict=True)
         for key, p in mod.named_parameters():
