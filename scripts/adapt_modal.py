@@ -156,6 +156,16 @@ RECIPE = RECIPES[SPEC["image"]]
 
 
 def _image(recipe: str) -> modal.Image:
+    """The recipe's image, then the commands of ``ADAPT_MODAL_IMAGE_RUN`` (";" separated) as a
+    last build step, e.g. ``python -m flashinfer download-kernels``: the prebuilt attention
+    kernels, which the workers of a tensor-parallel engine otherwise fetch and compile all at
+    once at the first warm-up. Unset: the recipe's image as it is."""
+    image = _recipe_image(recipe)
+    extra = [c.strip() for c in os.environ.get("ADAPT_MODAL_IMAGE_RUN", "").split(";") if c.strip()]
+    return image.run_commands(*extra) if extra and modal.is_local() else image
+
+
+def _recipe_image(recipe: str) -> modal.Image:
     env = {
         **RECIPES[recipe]["env"],
         "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
