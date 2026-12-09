@@ -47,7 +47,16 @@ def load_model(path: Path, device: str) -> Any:
     weights = (
         str(json.loads(meta.read_text()).get("weights") or path) if meta.exists() else str(path)
     )
-    if sharded.wants(weights):  # a subject spread over every visible GPU (`produce.sharded`)
+    subject = sharded.setting(weights)
+    if subject is not None and subject.shared:  # lens adapters on the process's one loaded model
+        from wsbench.produce import streams
+
+        model = sharded.load(weights)
+        if (Path(path) / ADAPTER).is_dir():
+            model = streams.mount(model, Path(path) / ADAPTER)
+        model.eval()
+        return model
+    if subject is not None:  # a subject spread over every visible GPU (`produce.sharded`)
         model = sharded.load(weights, fresh=True)  # the adapter is mounted on this copy
     else:
         prepare_looped(weights)
@@ -286,6 +295,16 @@ class TransformersEngine:
         from contextlib import nullcontext
 
         site = str(self.bundle.meta.get("inject", "embedding"))
+        if site == "block_input":
+            # the vector goes into the hidden state at the input of decoder block
+            # `inject_block` (every stream of a multi-stream subject), on the prefill; the
+            # prompt itself is fed as token ids
+            from wsbench.produce import streams
+            from wsbench.produce.backend import Backend
+
+            blocks = Backend(model=model, tokenizer=None, device=self.device, model_id="").blocks
+            block = blocks[int(self.bundle.meta["inject_block"])]
+            return streams.slot_write(block, slot, vectors, once=True)
         if site != "embedding":
             raise NotImplementedError(f"engine=hf has no injection site {site!r}")
         e[:, slot, :] = vectors.to(e.dtype)
@@ -330,16 +349,43 @@ class TransformersEngine:
             key=lambda r: (cells[r[0]].layer, r[0]),
         )
         tokens: dict[tuple[int, int], list[int]] = {}
+        from wsbench.produce import sharded, streams
+
+        # a lens whose vector does not enter as an embedding leaves the prompt as it is: it is
+        # fed as token ids (a model with blocks routed by token id needs them), and the prompt
+        # then comes back in front of `generate`'s new tokens. Its rows may share a batch
+        # across layers when their prompts have one length, slot and norm (they differ in the
+        # layer's number only), so a batch is full whatever the cells per layer
+        by_ids = str(meta.get("inject", "embedding")) != "embedding"
+        subject = sharded.SUBJECTS.get(
+            str(getattr(getattr(model, "config", None), "model_type", ""))
+        )
+        # a subject whose row says so generates with `streams.sample` (one prefill + cached steps)
+        loop = subject is not None and subject.cached_loop and streams.own_loop()
+
+        def shape(layer: int) -> Any:
+            q = meta["prompts"][str(layer)]
+            return (len(q["ids"]), int(q["slot"]), float(q["norm"])) if by_ids else layer
+
         lo = 0
         while lo < len(rows):
             layer = cells[rows[lo][0]].layer
             hi = lo
-            while hi < len(rows) and hi - lo < self.batch and cells[rows[hi][0]].layer == layer:
+            while (
+                hi < len(rows)
+                and hi - lo < self.batch
+                and shape(cells[rows[hi][0]].layer) == shape(layer)
+            ):
                 hi += 1
             part = rows[lo:hi]
             p = meta["prompts"][str(layer)]
             ids = torch.tensor([p["ids"]], device=self.device)
+            if by_ids:  # each row's own prompt
+                each = [meta["prompts"][str(cells[ci].layer)]["ids"] for ci, _ in part]
+                prompt_ids = torch.tensor(each, device=self.device)
             with torch.no_grad(), ExitStack() as held:
+                # the subject's own attention function for generation, if its row names one
+                held.enter_context(streams.generation(model))
                 e = embed(ids).repeat(len(part), 1, 1)
                 # one vector at one marker, or (a multi-vector lens) one per marker: the cell's
                 # own layer is its stored vector, every other one comes from `cell.slots`
@@ -353,16 +399,25 @@ class TransformersEngine:
                     h = h.float().to(self.device)
                     unit = h / h.norm(dim=-1, keepdim=True).clamp_min(1e-9)
                     held.enter_context(self.inject(model, e, float(p["norm"]) * unit, int(at)))
-                if compacting():
+                if loop:  # prompts of one length: one prefill, then cached steps
+                    warp = (
+                        None if plan.greedy else hf_filter(plan.temperature, plan.top_k, plan.top_p)
+                    )
+                    feed = {"ids": prompt_ids} if by_ids else {"embeds": e}
+                    got = streams.sample(
+                        model, max_new=plan.max_new, stop=stop, warp=warp, **feed
+                    ).tolist()
+                elif compacting() and not by_ids:
                     got = generate_compact(model, e, plan, every=compacting(), pad=stop[0])
                 else:
-                    got = model.generate(
-                        inputs_embeds=e,
+                    new = model.generate(
+                        **({"input_ids": prompt_ids} if by_ids else {"inputs_embeds": e}),
                         attention_mask=torch.ones(
                             len(part), ids.shape[1], device=self.device, dtype=torch.long
                         ),
                         **kwargs,
-                    ).tolist()
+                    )
+                    got = (new[:, ids.shape[1] :] if by_ids else new).tolist()
             for key, row in zip(part, got, strict=True):
                 end = next((i for i, t in enumerate(row) if t in stop), None)
                 tokens[key] = row if end is None else row[: end + 1]  # the stop token ends a row
@@ -416,15 +471,29 @@ class TransformersContinuation:
         self.stop_ids = [int(eot)]
         self.tokens: list[list[int]] = []
         self._model: Any = None
+        from wsbench.produce import sharded
+
+        subject = sharded.setting(str(self.model)) if self.model.exists() else None
+        # one length per batch: `read` then splits the prompts over shards by length
+        self.shard_by_length = subject is not None and subject.equal_length
 
     def decode(self, prompts: Sequence[Sequence[int]]) -> list[str]:
         import torch
+
+        from wsbench.produce import sharded, streams
 
         if not prompts:
             return []
         if self._model is None:
             self._model = load_model(self.model, self.device)
         model = self._model
+        # a subject whose attention ignores the mask (`sharded` `equal_length`): a batch holds
+        # prompts of one length only, never a padded row
+        subject = sharded.setting(str(self.model))
+        equal = subject is not None and subject.equal_length
+        loop = equal and subject.cached_loop and streams.own_loop()
+        if subject is not None:
+            self.device = sharded.input_device(model)
         out: list[list[int]] = [[] for _ in prompts]
         # prompts sorted by length; a batch holds neighbours and is left-padded to its longest
         # row (masked), so most rows carry little or no padding
@@ -435,15 +504,28 @@ class TransformersContinuation:
             n = len(prompts[order[lo]])
             # a long prompt holds more key/value state per row: fewer rows per batch
             step = max(1, min(self.batch, (self.batch * 512) // max(n + self.max_new_tokens, 1)))
+            if subject is not None and subject.prefill_square:  # a score per pair of tokens
+                step = max(1, min(step, subject.prefill_square // (n * n)))
             part = order[lo : lo + step]
             # no row is padded by more than an eighth of its own length (16 tokens at least)
-            limit = len(prompts[part[0]]) + max(16, len(prompts[part[0]]) // 8)
+            limit = n if equal else len(prompts[part[0]]) + max(16, len(prompts[part[0]]) // 8)
             part = [i for i in part if len(prompts[i]) <= limit]
             width = len(prompts[part[-1]])
             rows = [[pad] * (width - len(prompts[i])) + list(prompts[i]) for i in part]
             mask = [[0] * (width - len(prompts[i])) + [1] * len(prompts[i]) for i in part]
             x = torch.tensor(rows, device=self.device)
-            with torch.no_grad():
+            if loop:  # prompts of one length: one prefill, then cached steps
+                warp = None if self.greedy else hf_filter(1.0, self.top_k, self.top_p)
+                with torch.no_grad(), streams.plain(model), streams.generation(model):
+                    new = streams.sample(
+                        model, x, max_new=self.max_new_tokens, stop=self.stop_ids, warp=warp
+                    )
+                for i, tokens in zip(part, new.tolist(), strict=True):
+                    out[i] = tokens
+                lo += len(part)
+                continue
+            # the unmodified model: no lens adapter, also when one is mounted on a shared model
+            with torch.no_grad(), streams.plain(model), streams.generation(model):
                 gen = model.generate(
                     input_ids=x,
                     attention_mask=torch.tensor(mask, device=self.device),
