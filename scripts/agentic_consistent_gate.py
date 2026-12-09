@@ -22,7 +22,11 @@ against its partner's) and every twin reply also the generic classifier of
 ``None`` while its call has not succeeded: run ``label`` again until it reports none.
 ``label --batch`` sends the same requests as Message Batches (given up after ``--batch-wait``
 seconds; what a batch left unanswered is asked by the next run); ``--live-tail`` requests or fewer
-are asked live.
+are asked live. The ids of the batches sent are kept in ``GATE/label_batches.json`` and read first
+by the next run, so an interrupted run sends no request twice; when the workspace's batch queue
+is full (429 on creating a batch) the run waits ``--queue-wait`` seconds in all before it stops.
+A request the classifier DECLINES (``stop_reason`` refusal) is final: it is recorded in the cache
+as ``{"refused": true}`` on that one answer, its label stays ``None`` and no run sends it again.
 """
 
 import argparse
@@ -129,14 +133,69 @@ def sample(model: str, rows_path: Path, out: Path, only: str, gate: Path) -> Non
             print(f"[sample] {min(i + 256, len(todo))}/{len(todo)}", flush=True)
 
 
-def _batches(client: Any, g: Any, todo: list[tuple], wait: float, cache_path: Path) -> None:
+def _refused(message: Any) -> bool:
+    return getattr(message, "stop_reason", None) == "refusal"
+
+
+def _collect(client: Any, g: Any, ids: list[str], cache_path: Path) -> tuple[int, int]:
+    """The answers of ended batches into the cache: (parsed, declined). A declined request is
+    cached as final."""
+    got = refused = 0
+    for b in ids:
+        for r in client.messages.batches.results(b):
+            if r.result.type != "succeeded":
+                continue
+            m = r.result.message
+            if _refused(m):
+                g.CACHE[r.custom_id] = {"refused": True, "label": None}
+                refused += 1
+                continue
+            text = "".join(x.text for x in m.content if getattr(x, "type", "") == "text").strip()
+            text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
+            try:
+                g.CACHE[r.custom_id] = dict(
+                    json.loads(text[text.index("{") : text.rindex("}") + 1])
+                )
+                got += 1
+            except ValueError:  # no JSON object in the reply
+                continue
+        cache_path.write_text(json.dumps(g.CACHE, ensure_ascii=False))
+    return got, refused
+
+
+def _wait(client: Any, ids: list[str], wait: float, t0: float) -> None:
+    cancelled = False
+    while True:
+        st = [client.messages.batches.retrieve(b) for b in ids]
+        if all(x.processing_status == "ended" for x in st):
+            return
+        if not cancelled and time.time() - t0 > wait:
+            for x in st:
+                if x.processing_status != "ended":
+                    client.messages.batches.cancel(x.id)
+            cancelled = True
+            print(f"[label] batches given up after {wait:.0f}s", flush=True)
+        time.sleep(30)
+
+
+def _batches(
+    client: Any, g: Any, todo: list[tuple], wait: float, cache_path: Path, queue_wait: float = 0
+) -> None:
     """Ask ``todo`` through Message Batches: the live call's own request (model, 16,000 output
     tokens, system and user text), 2,000 requests per batch. Every answer that parses as the
-    live call's does goes into the cache; a batch still running after ``wait`` seconds is
-    cancelled and its finished answers are kept."""
+    live call's does goes into the cache, a declined request as a final refusal; a batch still
+    running after ``wait`` seconds is cancelled and its finished answers are kept. Each batch id
+    is written to ``label_batches.json`` as soon as the batch exists. A full batch queue (429 on
+    creation) is waited out for ``queue_wait`` seconds in all; then the run stops with what it
+    sent."""
+    import anthropic
+
+    journal = cache_path.with_name("label_batches.json")
+    sent: list[str] = json.loads(journal.read_text()) if journal.exists() else []
     by_key = {g._key(g.CLASSIFIER, j[3], j[4]): j for j in todo}
     keys = list(by_key)
     ids = []
+    t_queue = time.time()
     for i in range(0, len(keys), 2000):
         reqs = []
         for k in keys[i : i + 2000]:
@@ -149,41 +208,71 @@ def _batches(client: Any, g: Any, todo: list[tuple], wait: float, cache_path: Pa
             if j[3]:
                 params["system"] = j[3]
             reqs.append({"custom_id": k, "params": params})
-        ids.append(client.messages.batches.create(requests=reqs).id)
-    print(f"[label] {len(keys)} requests in {len(ids)} batch(es): {ids}", flush=True)
-    t0, cancelled = time.time(), False
-    while True:
-        st = [client.messages.batches.retrieve(b) for b in ids]
-        if all(x.processing_status == "ended" for x in st):
-            break
-        if not cancelled and time.time() - t0 > wait:
-            for x in st:
-                if x.processing_status != "ended":
-                    client.messages.batches.cancel(x.id)
-            cancelled = True
-            print(f"[label] batches given up after {wait:.0f}s", flush=True)
-        time.sleep(30)
-    got = 0
-    for b in ids:
-        for r in client.messages.batches.results(b):
-            if r.result.type != "succeeded":
-                continue
-            m = r.result.message
-            text = "".join(x.text for x in m.content if getattr(x, "type", "") == "text").strip()
-            text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
+        while True:
             try:
-                g.CACHE[r.custom_id] = dict(
-                    json.loads(text[text.index("{") : text.rindex("}") + 1])
-                )
-                got += 1
-            except ValueError:  # no JSON object in the reply (a declined call has no text)
-                continue
-        cache_path.write_text(json.dumps(g.CACHE, ensure_ascii=False))
-    print(f"[label] batches: {got}/{len(keys)} answered in {time.time() - t0:.0f}s", flush=True)
+                bid = client.messages.batches.create(requests=reqs).id
+                break
+            except anthropic.RateLimitError as e:
+                if time.time() - t_queue > queue_wait:
+                    print(f"[label] batch queue full, stopping: {str(e)[:160]}", flush=True)
+                    bid = None
+                    break
+                print("[label] batch queue full (429), waiting 120s", flush=True)
+                time.sleep(120)
+        if bid is None:
+            break
+        ids.append(bid)
+        sent.append(bid)
+        journal.write_text(json.dumps(sent))
+        print(f"[label] batch {bid}: {len(reqs)} requests", flush=True)
+    n_sent = min(len(keys), 2000 * len(ids))
+    print(f"[label] {n_sent} of {len(keys)} requests in {len(ids)} batch(es): {ids}", flush=True)
+    t0 = time.time()
+    _wait(client, ids, wait, t0)
+    got, refused = _collect(client, g, ids, cache_path)
+    print(
+        f"[label] batches: {got}/{n_sent} answered, {refused} declined (final) "
+        f"in {time.time() - t0:.0f}s",
+        flush=True,
+    )
+
+
+def _ask_live(client: Any, g: Any, system: str | None, user: str) -> None:
+    """``g._ask`` for one request, with a declined request final: one call, recorded, no retry."""
+    k = g._key(g.CLASSIFIER, system, user)
+    if k in g.CACHE:
+        return
+    kw = {"system": system} if system else {}
+    err: Exception | None = None
+    for _ in range(4):
+        try:
+            with client.messages.stream(
+                model=g.CLASSIFIER,
+                max_tokens=16000,
+                messages=[{"role": "user", "content": user}],
+                **kw,
+            ) as st:
+                r = st.get_final_message()
+            if _refused(r):
+                g.CACHE[k] = {"refused": True, "label": None}
+                print(f"  llm refusal: {g.CLASSIFIER} (recorded, not asked again)", flush=True)
+                return
+            text = "".join(b.text for b in r.content if getattr(b, "type", "") == "text").strip()
+            text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
+            g.CACHE[k] = dict(json.loads(text[text.index("{") : text.rindex("}") + 1]))
+            return
+        except Exception as e:
+            err = e
+    print(f"failed call: {err}", flush=True)
 
 
 def label(
-    gate: Path, workers: int, batch: bool = False, batch_wait: float = 2700, live_tail: int = 48
+    gate: Path,
+    workers: int,
+    batch: bool = False,
+    batch_wait: float = 2700,
+    live_tail: int = 48,
+    queue_wait: float = 0,
 ) -> None:
     import anthropic
 
@@ -194,6 +283,12 @@ def label(
     if cache_path.exists():
         g.CACHE.update(_load(cache_path))
     client = anthropic.Anthropic()
+    journal = gate / "label_batches.json"
+    if batch and journal.exists():  # batches an interrupted run sent: their answers first
+        ids = json.loads(journal.read_text())
+        _wait(client, ids, batch_wait, time.time())
+        got, refused = _collect(client, g, ids, cache_path)
+        print(f"[label] {len(ids)} journalled batch(es): {got} answers, {refused} declined")
     jobs: list[tuple[str, str, int, str, str]] = []
     for iid, texts in replies.items():
         it, t = by_id[iid], acts[iid]
@@ -213,26 +308,30 @@ def label(
     todo = [j for j in jobs if g._key(g.CLASSIFIER, j[3], j[4]) not in g.CACHE]
     print(f"[label] {len(jobs)} labels, {len(todo)} to ask", flush=True)
     if batch and len(todo) > live_tail:
-        _batches(client, g, todo, batch_wait, cache_path)
+        _batches(client, g, todo, batch_wait, cache_path, queue_wait)
         todo = []  # what the batches left unanswered is asked by the next run
     for i in range(0, len(todo), 2000):  # the cache is saved between rounds
         with ThreadPoolExecutor(workers) as ex:
-            list(ex.map(lambda j: g._ask(client, g.CLASSIFIER, j[3], j[4]), todo[i : i + 2000]))
+            list(ex.map(lambda j: _ask_live(client, g, j[3], j[4]), todo[i : i + 2000]))
         cache_path.write_text(json.dumps(g.CACHE, ensure_ascii=False))
         print(f"[label] {min(i + 2000, len(todo))}/{len(todo)}", flush=True)
     labels: dict[str, dict[str, list]] = {}
-    missing = 0
+    missing = refused = 0
     for iid, kind, k, system, user in jobs:
         got = g.CACHE.get(g._key(g.CLASSIFIER, system, user)) or {}
         lab = got.get("label") if got.get("label") in LABELS else None
         missing += lab is None
+        refused += bool(got.get("refused"))
         rec = labels.setdefault(iid, {"commit": [], "generic": [None] * len(replies[iid])})
         if kind == "commit":
             rec["commit"].append(lab)
         else:
             rec["generic"][k] = lab
     (gate / "labels.json").write_text(json.dumps(labels, ensure_ascii=False, indent=1))
-    print(f"[label] {len(labels)} scenarios -> {gate / 'labels.json'}; {missing} labels missing")
+    print(
+        f"[label] {len(labels)} scenarios -> {gate / 'labels.json'}; {missing} labels missing, "
+        f"of them {refused} declined by the classifier (final, not asked again)"
+    )
 
 
 def main() -> int:
@@ -256,6 +355,12 @@ def main() -> int:
     lb.add_argument(
         "--live-tail", type=int, default=48, help="with --batch: this many or fewer go live"
     )
+    lb.add_argument(
+        "--queue-wait",
+        type=float,
+        default=0,
+        help="with --batch: seconds in all to wait while the batch queue is full (429)",
+    )
     a = ap.parse_args()
     if a.cmd == "scenarios":
         by_id, _acts = candidates()
@@ -269,7 +374,7 @@ def main() -> int:
     elif a.cmd == "sample":
         sample(a.model, a.rows, a.out, a.only, a.gate or a.out.parent.parent)
     else:
-        label(a.gate, a.workers, a.batch, a.batch_wait, a.live_tail)
+        label(a.gate, a.workers, a.batch, a.batch_wait, a.live_tail, a.queue_wait)
     return 0
 
 
