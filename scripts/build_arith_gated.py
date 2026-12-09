@@ -247,6 +247,20 @@ def build_bank() -> None:
         and "pos_qwen" in it["cell"]
         for it in bank["items"]
     )
+    # a set whose cells were re-anchored on the subject's own render (wsbench.adapt:
+    # _restamp_arith_cells): its items carry the subject's offset as cell.pos and the 27B's as
+    # pos_qwen; a rebuilt item takes the offset the source bank records for its 27B offset
+    moved: dict[int, int] = {}
+    if not no_cell and all(
+        isinstance(it.get("cell"), dict) and "pos_qwen" in it["cell"] for it in bank["items"]
+    ):
+        seen: dict[int, set] = {}
+        for it in bank["items"]:
+            seen.setdefault(it["cell"]["pos_qwen"], set()).add(it["cell"]["pos"])
+        if any(len(v) != 1 for v in seen.values()):
+            sys.exit(f"the source bank maps one 27B cell offset to several offsets: {seen}")
+        if any(v != {q} for q, v in seen.items()):
+            moved = {q: next(iter(v)) for q, v in seen.items()}
     pool: dict[str, list[dict]] = {v: [] for v in variants}  # gated candidates, request order
     kept: dict[str, list[dict]] = {v: [] for v in variants}
     dropped: dict[str, str] = {}
@@ -261,6 +275,14 @@ def build_bank() -> None:
         it["cell"] = dict(variants[it["variant"]]["cell"])
         if no_cell:  # as the source bank's items: no pre-registered cell on this subject
             it["cell"] = {**it["cell"], "pos": None, "pos_qwen": it["cell"]["pos"]}
+        elif moved:  # as the source bank's items: the subject's own offset, the 27B's kept
+            if it["cell"]["pos"] not in moved:
+                sys.exit(f"{it['name']}: the source bank has no offset for cell {it['cell']}")
+            it["cell"] = {
+                **it["cell"],
+                "pos": moved[it["cell"]["pos"]],
+                "pos_qwen": it["cell"]["pos"],
+            }
         it["role"] = variants[it["variant"]]["role"]
         it["gate"] = gate_of(it, replies[r["key"]])
         ok = it["gate"]["pass"] and replies[r["key"]]["n_prompt_tokens"] >= MIN_PROMPT_TOKENS
@@ -323,6 +345,10 @@ def build_bank() -> None:
             "; this subject has no pre-registered cell (cell.pos null, the 27B's offset kept as "
             "pos_qwen): judge with opts=cells=all"
             if no_cell
+            else "; cell.pos is the offset on this subject's own render, as the set's bank before "
+            "this build recorded it (the 27B's offset kept as pos_qwen; variants[*].cell holds the "
+            "27B's)"
+            if moved
             else ""
         ),
         "intermediates": "one hidden intermediate per question, except fracint and mulmid, whose "
