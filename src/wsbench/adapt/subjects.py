@@ -492,13 +492,15 @@ SUBJECTS: dict[str, Subject] = {
 
 
 def _own_app_from_env() -> None:
-    """``ADAPT_SUBJECT_MODAL="<key>:app=<name>,gpu=<a>|<b>,volume=<name>"`` (several, ";"
-    separated) replaces the Modal app name, GPU order and weights volume of a subject that has
-    its own app (the ``ADAPT_MODAL_*`` variables only reach the shared-app defaults). Unset:
-    nothing changes."""
+    """``ADAPT_SUBJECT_MODAL="<key>:app=<name>,gpu=<a>|<b>,volume=<name>,weights=<dir>"``
+    (several, ";" separated) replaces the Modal app name, GPU order, weights volume and the
+    checkpoint folder on that volume (relative to its mount) of a subject that has its own app
+    (the ``ADAPT_MODAL_*`` variables only reach the shared-app defaults). Unset: nothing
+    changes."""
     import dataclasses
 
-    fields = {"app": "modal_app", "gpu": "modal_gpu", "volume": "modal_volume"}
+    fields = {"app": "modal_app", "gpu": "modal_gpu", "volume": "modal_volume",
+              "weights": "modal_weights"}  # fmt: skip
     for part in filter(None, os.environ.get("ADAPT_SUBJECT_MODAL", "").split(";")):
         key, _, rest = part.partition(":")
         if key not in SUBJECTS:
@@ -508,7 +510,7 @@ def _own_app_from_env() -> None:
             name, _, value = pair.partition("=")
             if name not in fields or not value:
                 raise SystemExit(
-                    f"ADAPT_SUBJECT_MODAL: expected app=, gpu= or volume=, got {pair!r}"
+                    f"ADAPT_SUBJECT_MODAL: expected app=, gpu=, volume= or weights=, got {pair!r}"
                 )
             change[fields[name]] = tuple(value.split("|")) if name == "gpu" else value
         SUBJECTS[key] = dataclasses.replace(SUBJECTS[key], **change)
