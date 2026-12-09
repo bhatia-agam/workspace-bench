@@ -538,6 +538,40 @@ BACKEND_ENV = "WSB_JUDGE_BACKEND"  # live (default) | batches; subprocesses inhe
 BATCH_ENV_PREFIX = "WSB_JUDGE_BATCH"  # _DIR, _MAX_REQUESTS, ...: judge_batches.Settings.from_env
 
 
+# which kind of round a call belongs to: "judge" unless the note-taker says "digest" (below)
+_ROUND_ROLE: contextvars.ContextVar[str] = contextvars.ContextVar("wsb_round_role", default="judge")
+
+
+@contextlib.contextmanager
+def round_role(role: str) -> Iterator[None]:
+    """Mark the calls made inside as rounds of ``role`` ("digest": the note-taker's calls; every
+    other call is a "judge" round) for :func:`batches_round`."""
+    token = _ROUND_ROLE.set(role)
+    try:
+        yield
+    finally:
+        _ROUND_ROLE.reset(token)
+
+
+def batches_round(model: str, n_requests: int, min_requests: int, role: str | None = None) -> bool:
+    """Whether a round of ``n_requests`` calls to ``model`` goes out as Message Batches (under
+    ``judge_backend=batches``). ``$WSB_JUDGE_BATCH_LIVE_MODELS="<model>[@<role>][:<n>],..."``
+    keeps a named model's rounds on the live route: all of them, with ``@judge`` / ``@digest``
+    only its rounds of that role (a digest round is a note-taker round, :func:`round_role`), and
+    with ``:<n>`` only those of fewer than n requests (a model whose batch queue is late while
+    the live route is healthy; judge calls are short and note-taker calls long, so the two can
+    be routed apart). Every other model, and the variable unset, keep the ``min_requests``
+    rule."""
+    role = role or _ROUND_ROLE.get()
+    need = min_requests
+    for part in os.environ.get("WSB_JUDGE_BATCH_LIVE_MODELS", "").split(","):
+        head, _, bound = part.strip().partition(":")
+        name, _, only = head.partition("@")
+        if name and name == model and (not only or only == role):
+            need = max(need, int(bound)) if bound else n_requests + 1
+    return n_requests >= need
+
+
 def set_backend(name: str) -> None:
     """Choose how structured Anthropic calls travel, for this process and its children."""
     os.environ[BACKEND_ENV] = judge_backend(name)
@@ -1275,11 +1309,15 @@ async def stream_json_async(
         from wsbench import judge_batches
 
         settings = judge_batches.Settings.from_env(BATCH_ENV_PREFIX)
-        if len(prompts) >= settings.min_requests:
+        to_batches = batches_round(model, len(prompts), settings.min_requests)
+        # a round $WSB_JUDGE_BATCH_LIVE_MODELS moved to the live route may still have batches
+        # queued by an earlier run: release them (cancel, keep what they answered), then live
+        released = not to_batches and len(prompts) >= settings.min_requests and settings.journal_dir
+        if to_batches or released:
             batch = _BatchRound(
                 client,
                 prompts,
-                settings,
+                judge_batches.release(settings) if released else settings,
                 schema=schema,
                 model=model,
                 max_tokens=max_tokens,

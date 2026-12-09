@@ -58,6 +58,9 @@ class Settings:
     resend_rounds: int = 0
     live_tail: int = 100
     journal_dir: str | None = None
+    # False: nothing new is submitted. The round only collects from batches an earlier run left
+    # in the journal (``release``) and hands every other request back to the caller's live path.
+    submit: bool = True
 
     def __post_init__(self) -> None:
         if not 1 <= self.max_requests <= API_MAX_REQUESTS:
@@ -231,6 +234,19 @@ async def run(
         return
 
 
+def release(settings: Settings) -> Settings:
+    """Settings for a round that the caller now runs LIVE although an earlier run may have left
+    batches for it in the journal: every such batch is cancelled at once, what it had answered
+    is delivered (nothing already answered is asked or paid again), nothing is re-sent, and the
+    rest goes back to the caller's live path."""
+    import dataclasses
+
+    return dataclasses.replace(
+        settings, submit=False, max_wait_seconds=1e-9, stall_seconds=0.0, resend_rounds=0,
+        live_tail=API_MAX_REQUESTS * 1000,
+    )  # fmt: skip
+
+
 async def _once(
     client: Any,
     requests: list[tuple[str, dict[str, Any]]],
@@ -262,7 +278,13 @@ async def _once(
             log(f"  batches: re-attached to {batch_id} for {len(mine)} request(s)")
             jobs.append((batch_id, mine))
             attached |= mine
-    for chunk in chunks([r for r in requests if r[0] not in attached], settings):
+    if not settings.submit:  # a released round: what no queued batch holds goes to the caller
+        for cid, _p in requests:
+            if cid not in attached:
+                on_entry(cid, None)
+    for chunk in chunks(
+        [r for r in requests if r[0] not in attached] if settings.submit else [], settings
+    ):
         body = [{"custom_id": cid, "params": params} for cid, params in chunk]
         batch = await _retrying(lambda b=body: client.messages.batches.create(requests=b), sleep)
         ids = [cid for cid, _p in chunk]

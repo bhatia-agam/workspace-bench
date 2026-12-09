@@ -505,3 +505,34 @@ def test_a_stalled_batch_is_given_up_and_its_rest_sent_again(monkeypatch, live_t
     assert len(client.batches) == (2 if resent else 1)
     assert sum(v == "succeeded" for v in got.values()) == 4 + resent
     assert sum(v == "canceled" for v in got.values()) == 6 - resent  # the caller's live path
+
+
+def test_a_released_round_cancels_its_queued_batch_keeps_its_answers_and_submits_nothing(tmp_path):
+    """A round moved to the live route ($WSB_JUDGE_BATCH_LIVE_MODELS) whose earlier run left a
+    batch in the journal: the batch is cancelled at once, its 4 answers are delivered, the 6
+    unanswered requests and a request no batch holds go back to the caller, nothing is created."""
+    import asyncio
+
+    from wsbench import judge_batches as jb
+
+    client = SlowClient(first_answers=4)
+    reqs = [(f"r{i}", {"n": i}) for i in range(10)]
+    journal = jb.Journal(tmp_path)
+    client.batches.append([{"custom_id": c, "params": p} for c, p in reqs])
+    journal.created("msgbatch_0", [c for c, _p in reqs])
+    settings = jb.release(
+        jb.Settings(max_wait_seconds=21600, resend_rounds=1, journal_dir=str(tmp_path))
+    )
+    got: dict[str, str] = {}
+    log: list[str] = []
+
+    async def sleep(_s: float) -> None:
+        return None
+
+    asyncio.run(jb.run(client, [*reqs, ("new", {"n": 99})],
+                       lambda c, r: got.__setitem__(c, getattr(r, "type", None)),
+                       settings=settings, sleep=sleep, log=log.append))  # fmt: skip
+    assert client.cancelled == {0} and len(client.batches) == 1  # cancelled, nothing submitted
+    assert sum(v == "succeeded" for v in got.values()) == 4
+    assert sum(v == "canceled" for v in got.values()) == 6 and got["new"] is None
+    assert journal.undelivered() == {}
