@@ -19,7 +19,9 @@ key (workload identity federation, secret ``anthropic-wif-orange``).
         --chats chats.json --out gate.json
 
 Another subject: ``--model <hub id> --revision <sha>`` (its snapshot on the weights volume
-``WSB_ATI_HF_VOLUME``); ``WSB_GATE_APP`` names the Modal app. ``WSB_JUDGE_BACKEND=batches``
+``WSB_ATI_HF_VOLUME``); ``WSB_GATE_APP`` names the Modal app. ``--served <subject key>``
+(``wsbench.adapt.subjects``) asks the subject's served adapt app instead of loading the model
+here: the same renders, sampling settings and per-request seeds. ``WSB_JUDGE_BACKEND=batches``
 (with the ``WSB_JUDGE_BATCH_*`` limits) in the launching shell sends the grader calls as
 Message Batches.
 """
@@ -234,6 +236,75 @@ def generate(chats: list[dict], model: str = MODEL, revision: str = REVISION) ->
     return out
 
 
+def generate_served(chats: list[dict], key: str) -> dict:
+    """``generate`` on the served adapt app of the ``wsbench.adapt`` subject ``key`` (a subject
+    this script's stock engine cannot serve), from the launching shell: the same renders (the
+    subject's pinned template, thinking off; the stem as text behind the generation prompt), the
+    same temperature, token limits and per-request seeds (request i of a leg samples with seed
+    i); the subject's reply-end token, when it has one, ends every draw."""
+    from wsbench.adapt.run import _runner
+
+    r = _runner(key)
+    tok, stops = r.tok, list(r.reply_stop)
+
+    def ids(messages: list[dict], stem: str = "") -> list[int]:
+        text = tok.apply_chat_template(
+            messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
+        )
+        return list(tok(text + stem, add_special_tokens=False)["input_ids"])
+
+    def run(prompts: list[list[int]], n: int, max_tokens: int) -> list[dict]:
+        out = []
+        for i in range(0, len(prompts), r.CHUNK):
+            part = prompts[i : i + r.CHUNK]
+            stop = (-1, stops) if stops else ()
+            out += r.remote.sample.remote(
+                part, [max_tokens] * len(part), n, TEMPERATURE, 1.0, i, *stop
+            )
+        print(f"sampled {len(prompts)} x {n} max_new={max_tokens} (served)", flush=True)
+        return [{"greedy": g.strip(), "samples": [t.strip() for t in ss]} for g, ss in out]
+
+    def greedy(prompts: list[list[int]], max_tokens: int) -> list[str]:
+        out = []
+        for i in range(0, len(prompts), r.CHUNK):
+            part = prompts[i : i + r.CHUNK]
+            out += r.remote.generate.remote(part, 0.0, max_tokens, 0, 1.0, stops or None)
+        return [r._cut_ids(o)["text"].strip() if stops else o["text"].strip() for o in out]
+
+    parts = [(c, p) for c in chats for p in c["parts"]]
+    label = run(
+        [ids([{"role": "user", "content": ask(c, p["label"])}], STEM) for c, p in parts],
+        N_LABEL,
+        24,
+    )
+    bare = run(
+        [ids([{"role": "user", "content": ask(c, p["label"])}]) for c, p in parts], N_LABEL, 24
+    )
+    reply = greedy([ids(c["messages"]) for c in chats], 700)
+    probe = run(
+        [
+            ids(
+                [
+                    *c["messages"],
+                    {"role": "assistant", "content": a},
+                    {"role": "user", "content": PROBE},
+                ]
+            )
+            for c, a in zip(chats, reply, strict=True)
+        ],
+        N_PROBE,
+        700,
+    )
+    out: dict = {
+        c["name"]: {"label": [], "bare": [], "reply": a, "probe": q}
+        for c, a, q in zip(chats, reply, probe, strict=True)
+    }
+    for (c, _p), row, row_bare in zip(parts, label, bare, strict=True):
+        out[c["name"]]["label"].append(row)
+        out[c["name"]]["bare"].append(row_bare)
+    return out
+
+
 @app.function(
     image=judge_image,
     timeout=GRADE_TIMEOUT,
@@ -334,13 +405,15 @@ def verdicts(chats: list[dict], gens: dict, grades: dict[str, bool | None]) -> l
 
 
 @app.local_entrypoint()
-def main(chats: str, out: str, model: str = MODEL, revision: str = REVISION) -> None:
+def main(
+    chats: str, out: str, model: str = MODEL, revision: str = REVISION, served: str = ""
+) -> None:
     rows = json.loads(Path(chats).read_text(encoding="utf-8"))
     raw_path = Path(out).with_suffix(".raw.json")
     if raw_path.exists():
         gens = json.loads(raw_path.read_text(encoding="utf-8"))
     else:
-        gens = generate.remote(rows, model, revision)
+        gens = generate_served(rows, served) if served else generate.remote(rows, model, revision)
         raw_path.write_text(json.dumps(gens, ensure_ascii=False, indent=1), encoding="utf-8")
     asks: dict[str, str] = {}
     for c in rows:
@@ -364,6 +437,7 @@ def main(chats: str, out: str, model: str = MODEL, revision: str = REVISION) -> 
     result = {
         "model": model,
         "revision": revision,
+        **({"served": served} if served else {}),
         "grader": JUDGE,
         "rule": f"label >= {MIN_LABEL}/{N_LABEL} and greedy; probe >= {MIN_PROBE}/{N_PROBE} "
         "and greedy; every part",

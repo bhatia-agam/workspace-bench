@@ -275,6 +275,9 @@ def grade(answers: list[str]) -> list[str]:
         return list(pool.map(one, answers))
 
 
+SERVED_STOP: dict = {}  # the reply-end stop ids a served run sent, for the meta file
+
+
 def served_sample(key: str, reqs: list[dict], ids) -> tuple[list, list[list[int]], str]:
     """Greedy + sampled replies from the subject's served adapt app (scripts/adapt_modal.py,
     reached as ``wsbench.adapt.run._runner(key)`` does) for a subject one small GPU cannot hold:
@@ -285,11 +288,16 @@ def served_sample(key: str, reqs: list[dict], ids) -> tuple[list, list[list[int]
 
     r = _runner(key)
     prompts = [ids(r.tok, q) for q in reqs]
+    if r.reply_stop:
+        SERVED_STOP["stop_token_ids"] = list(r.reply_stop)
     out = []
     for i in range(0, len(prompts), r.CHUNK):
         part = prompts[i : i + r.CHUNK]
+        # a subject whose reply closes on a marker token before its EOS (``Subject.reply_end``)
+        # stops there, as ``RemoteRunner.sample`` does; no such subject: the call is unchanged
+        stop = (-1, list(r.reply_stop)) if r.reply_stop else ()
         out += r.remote.sample.remote(
-            part, [MAX_TOKENS] * len(part), N_SAMPLED, TEMPERATURE, TOP_P, i
+            part, [MAX_TOKENS] * len(part), N_SAMPLED, TEMPERATURE, TOP_P, i, *stop
         )
     return out, prompts, r.tok.decode(prompts[0][-8:])
 
@@ -345,7 +353,7 @@ def main(
         "revision": revision,
         "gpu": "B200",
         **(
-            {"served": served, "gpu": "the served app's", "seeds": "request index"}
+            {"served": served, "gpu": "the served app's", "seeds": "request index", **SERVED_STOP}
             if served
             else {}
         ),

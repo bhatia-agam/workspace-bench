@@ -16,6 +16,13 @@ revision, prompt ids from ITS tokenizer and chat template, the Subject's vLLM me
 settings; everything else (sampling, seeds, layout, resume) unchanged. ``WSB_ATI_MAX_CONTAINERS``
 caps the containers (default 8; plan 0079 runs with its shared 4-container budget).
 
+``--served`` (with ``--subject <key>``): the subject's served adapt app answers
+(``wsbench.adapt.run._runner``) instead of an engine loaded here, for a subject this script's
+stock engine cannot serve: the same token ids, temperature 1.0, top-p 1.0, token limit and
+layout; one call per draw with seed = the draw's number (the app seeds a call, not an item),
+the subject's reply-end token ends an answer, rows go straight to ``<out>/answers/subject``
+(no answers volume), each with ``"route": "served"``.
+
 Where it runs is set in the environment of the launch, defaults unchanged: ``WSB_ATI_APP`` (the
 Modal app, ``wsb-ati-qwen``), ``WSB_ATI_GPU`` (``H200``), ``WSB_ATI_HF_VOLUME`` (the weights
 cache mounted at ``/hf``, ``jlens-hf-cache``), ``WSB_ATI_HF_READ_ONLY=1`` (mount that cache
@@ -133,6 +140,47 @@ def answer_shard(
     return len(todo)
 
 
+def served_rows(key: str, reqs: list[dict], max_tokens: int, draws: int) -> list[dict]:
+    """``answer_shard``'s rows from the served adapt app of the subject ``key``: draw d of every
+    item is one ``generate`` call with seed d. An item whose prompt and ``max_tokens`` do not
+    fit the app's context is not asked (named on stdout; it stays pending)."""
+    from wsbench.adapt.run import _runner
+    from wsbench.adapt.subjects import get
+    from wsbench.baselines import text_inversion as ti
+
+    r = _runner(key)
+    room = get(key).max_model_len - max_tokens
+    long = [q for q in reqs if len(q["ids"]) > room]
+    if long:
+        ids = ", ".join(f"{q['family']}:{q['id']}" for q in long[:20])
+        print(f"{len(long)} item(s) longer than {room} prompt tokens are not asked: {ids}")
+    todo = [q for q in reqs if len(q["ids"]) <= room]
+    rows = []
+    for d in range(draws):
+        outs = r.generate([q["ids"] for q in todo], 1.0, max_tokens, d, 1.0)
+        for q, o in zip(todo, outs, strict=True):
+            text, n = o["text"].strip(), len(o.get("ids") or [])
+            why = "length" if n >= max_tokens else "stop"
+            rows.append(
+                {
+                    "family": q["family"],
+                    "id": q["id"],
+                    "draw": d,
+                    "answerer": ti.SUBJECT,
+                    "answer": text,
+                    "stop_reason": why,
+                    "in_tokens": len(q["ids"]),
+                    "out_tokens": n,
+                    "seed": d,
+                    "prompt_sha": q["prompt_sha"],
+                    "route": "served",
+                    "error": "" if text else f"empty (finish_reason={why})",
+                }
+            )
+        print(f"draw {d}: {len(todo)} answers (served)", flush=True)
+    return rows
+
+
 @app.local_entrypoint()
 def main(
     out: str = "outputs/baselines/text_inversion",
@@ -141,6 +189,7 @@ def main(
     draws: int = 3,
     max_tokens: int = 4096,
     subject: str = "",
+    served: bool = False,
 ) -> None:
     from wsbench.baselines import text_inversion as ti
 
@@ -164,6 +213,14 @@ def main(
             "limit_mm_per_prompt": {"image": 0, "video": 0},
             **dict(s.modal_engine),
         }
+    if served:  # the subject's served adapt app answers; no engine here, no answers volume
+        if not subject:
+            raise SystemExit("--served needs --subject <key>")
+        reqs = ti.qwen_requests(out_p, draws, fams, tok=tok, answerer=who)
+        print(f"{who}: {len(reqs)} items pending (served)", flush=True)
+        if reqs:
+            print(ti.append_answers(out_p, who, served_rows(subject, reqs, max_tokens, draws)))
+        return
     print(
         ti.append_answers(
             out_p, who, ti.download_volume_rows(WHERE["WSB_ATI_ANSWERS_VOLUME"], f"{run}/{who}")
