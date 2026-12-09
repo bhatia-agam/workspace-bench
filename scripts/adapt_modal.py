@@ -153,14 +153,30 @@ DORY_VLLM = "vllm==0.33.0"  # DoryForCausalLM + DoryConfig are registered from 0
 FLASHINFER_JIT = "0.7.2.post1+cu130"
 FLASHINFER_INDEX = "https://flashinfer.ai/whl/cu130"
 RECIPE = RECIPES[SPEC["image"]]
+# ``ADAPT_MODAL_VOLUME_READ_ONLY=1`` at deploy time: the weights volume is mounted read-only and
+# never created, and HF_HOME is a folder inside the container (a checkpoint folder on a volume
+# that is not ours to write). Baked into the image env, so the container sees it too.
+READ_ONLY_ENV = "ADAPT_MODAL_VOLUME_READ_ONLY"
+VOLUME_READ_ONLY = os.environ.get(READ_ONLY_ENV, "") == "1"
 
 
 def _image(recipe: str) -> modal.Image:
+    """The recipe's image, then the commands of ``ADAPT_MODAL_IMAGE_RUN`` (";" separated) as a
+    last build step, e.g. ``python -m flashinfer download-kernels``: the prebuilt attention
+    kernels, which the workers of a tensor-parallel engine otherwise fetch and compile all at
+    once at the first warm-up. Unset: the recipe's image as it is."""
+    image = _recipe_image(recipe)
+    extra = [c.strip() for c in os.environ.get("ADAPT_MODAL_IMAGE_RUN", "").split(";") if c.strip()]
+    return image.run_commands(*extra) if extra and modal.is_local() else image
+
+
+def _recipe_image(recipe: str) -> modal.Image:
     env = {
         **RECIPES[recipe]["env"],
         "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
         "TOKENIZERS_PARALLELISM": "false",
         SPEC_ENV: json.dumps(SPEC, sort_keys=True),
+        **({READ_ONLY_ENV: "1", "HF_HOME": "/tmp/hf_home"} if VOLUME_READ_ONLY else {}),
     }
     if recipe == "glm53":
         # a CUDA devel base: flashinfer JIT-compiles its sampler with nvcc at engine warm-up
@@ -582,6 +598,7 @@ def start_engines(n: int, kwargs: dict, into: list, make=_vllm_engine, run=_vllm
 
 app = modal.App(SPEC["app"])
 HUB_CACHE = SPEC["image"] == "default" or bool(RECIPE.get("hub_cache"))  # the shared hub cache
+HUB_CACHE = HUB_CACHE and not VOLUME_READ_ONLY
 volume = modal.Volume.from_name(SPEC["volume"], create_if_missing=HUB_CACHE)
 _cls_options = dict(RECIPE["resources"])
 if SPEC["replicas"] > 1:  # the containers RemoteRunner fans out over
