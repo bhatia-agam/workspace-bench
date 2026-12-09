@@ -95,6 +95,33 @@ def unroll_looped(model: Any) -> Any:
     return looped.unroll(model, exits=LOOP_EXITS, reader_loops=READER_LOOPS)
 
 
+def prepare_looped(model_id: str, revision: str | None = None) -> None:
+    """Before a load: a looped subject whose unrolled view is installed on the loader. Thinking
+    Machines Inkling-2 (``model_type`` "inkling2_loop"): ``looped_inkling.install`` of
+    agu18dec/mOre-lenses ``inkling-2-mini/code`` (which must be importable) makes every load of
+    the checkpoint in this process the unrolled view, one entry per block visit (6 input blocks,
+    the 12 loop blocks once per pass, 6 output blocks), lets ``AutoModelForCausalLM`` load the
+    multimodal checkpoint, and makes a PEFT adapter load exact; the O-lens adapters are keyed on
+    that view. Any other model: nothing happens."""
+    from transformers import PretrainedConfig
+
+    try:
+        config, _ = PretrainedConfig.get_config_dict(model_id, revision=revision)
+    except Exception:
+        return
+    if config.get("model_type") != "inkling2_loop":
+        return
+    import looped_inkling  # mOre-lenses inkling-2-mini/code (looped_inkling.py, loop_layout.py)
+
+    loop = (config.get("text_config") or {}).get("loop_config") or {}
+    n = int((config.get("text_config") or {}).get("num_hidden_layers", 24))
+    start, end = int(loop.get("core_start", 6)), int(loop.get("core_end", 18))
+    looped_inkling.install((start, end - start, n - end), int(loop.get("num_passes", 3)))
+
+
+EMBEDDING = -1  # `capture` layer number of the input embedding (a multi-vector lens's `emb` slot)
+
+
 @dataclass
 class Backend:
     """A causal LM with its tokenizer. ``capture`` returns ``{layer: [n_pos, d]}`` fp32 CPU
@@ -118,6 +145,7 @@ class Backend:
         from transformers import AutoModelForCausalLM
 
         tok = load_tokenizer(model_id, revision)
+        prepare_looped(model_id, revision)
         model = AutoModelForCausalLM.from_pretrained(
             model_id, dtype=getattr(torch, dtype), device_map=device, revision=revision
         )
@@ -134,6 +162,7 @@ class Backend:
             "model.layers",
             "model.language_model.layers",
             "base_model.model.model.layers",
+            "base_model.model.model.language_model.layers",
         ):
             obj = m
             try:
@@ -243,6 +272,10 @@ class Backend:
 
         blocks = self.blocks
         for layer in layers:
+            if layer == EMBEDDING:  # the token embedding the first block reads
+                embed = self.model.get_input_embeddings()
+                handles.append(embed.register_forward_hook(make(layer)))
+                continue
             if not 0 <= layer < len(blocks):
                 raise ValueError(f"layer {layer} out of range for a {len(blocks)}-block model")
             handles.append(blocks[layer].register_forward_hook(make(layer)))
