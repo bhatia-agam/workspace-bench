@@ -25,7 +25,9 @@ PROMPT = (
 
 def screen(family: str, items: list[dict]) -> dict[str, list[str]]:
     """``{item_id: problems}`` for items a readout using the everyday name could never pass under
-    the family's own regex scorer (``multitoken.regex``). Cached per item content."""
+    the family's own regex scorer (``multitoken.regex``). Cached per item content. A request the
+    model declines is final: the item is kept (as for any undecided screen), its key goes to
+    ``natural.jsonl.refused.jsonl`` beside the cache and no later run sends it again."""
     from wsbench.multitoken.regex import contract_for, layer_unit_hits, scored_units
 
     from .auth import PUSH, Session, TokenExpired
@@ -40,6 +42,12 @@ def screen(family: str, items: list[dict]) -> dict[str, list[str]]:
             if line.strip():
                 rec = json.loads(line)
                 cache[rec["k"]] = rec["v"]
+    refused_path = path.with_name(path.name + ".refused.jsonl")
+    refused: set[str] = set()
+    if refused_path.exists():
+        for line in refused_path.read_text(encoding="utf-8").split("\n"):
+            if line.strip():
+                refused.add(json.loads(line)["k"])
     lock, session = threading.Lock(), Session()
 
     def names_for(it: dict) -> dict[str, str] | None:
@@ -53,6 +61,8 @@ def screen(family: str, items: list[dict]) -> dict[str, list[str]]:
         with lock:
             if key in cache:
                 return cache[key]
+            if key in refused:
+                return None
         import anthropic
 
         for _ in range(3):
@@ -60,6 +70,16 @@ def screen(family: str, items: list[dict]) -> dict[str, list[str]]:
             try:
                 msg = session.create(model=MODEL, max_tokens=400,
                                      messages=[{"role": "user", "content": prompt}])  # fmt: skip
+                if getattr(msg, "stop_reason", None) == "refusal":
+                    with lock:
+                        refused.add(key)
+                        try:
+                            with refused_path.open("a", encoding="utf-8") as fh:
+                                fh.write(json.dumps({"k": key}) + "\n")
+                        except OSError:
+                            pass  # as the cache: the refusal then lasts for this run only
+                    print(f"  llm refusal: {MODEL} (natural name; recorded, not asked again)")
+                    return None
                 text = "".join(b.text for b in msg.content if b.type == "text")
                 names = json.loads(text[text.index("{") : text.rindex("}") + 1]).get("names") or {}
                 break

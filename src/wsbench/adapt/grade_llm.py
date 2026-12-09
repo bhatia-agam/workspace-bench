@@ -116,7 +116,11 @@ def request(ask: Ask, answer: str) -> tuple[str | None, str, str]:
 def grader(model: str) -> Callable[[Ask, list[str]], list[bool | None]]:
     """``model`` is a Claude id; the client is ``auth.client()`` (the judges' keyless OAuth token).
     A refused or unparsable grade is ``None``: undecided, never a pass; a 401 stops the run.
-    Grades are cached per (question, golds, answer), so repeated samples cost one call."""
+    Grades are cached per (question, golds, answer), so repeated samples cost one call.
+
+    A grade the model declines (``stop_reason`` refusal; on the fallback model where the rubric
+    has one) is final: undecided at once, no further attempt, and its key is written to
+    ``<grade cache>.refused.jsonl`` so that no later run sends it again (``grade.refused``)."""
     import threading
 
     import anthropic
@@ -136,12 +140,20 @@ def grader(model: str) -> Callable[[Ask, list[str]], list[bool | None]]:
             if line.strip():
                 rec = json.loads(line)
                 cache[rec["k"]] = rec["v"]
+    refused_path = path.with_name(path.name + ".refused.jsonl")
+    declined: set[str] = set()
+    if refused_path.exists():
+        for line in refused_path.read_text(encoding="utf-8").split("\n"):
+            if line.strip():
+                declined.add(json.loads(line)["k"])
 
     def one(ask: Ask, answer: str) -> bool | None:
         key = cache_key(ask, answer)  # the rubric is part of the key
         with lock:
             if key in cache:
                 return cache[key]
+            if key in declined:
+                return None
         verdict, by = _call(ask, answer)
         with lock:
             cache[key] = verdict
@@ -178,6 +190,17 @@ def grader(model: str) -> Callable[[Ask, list[str]], list[bool | None]]:
                 if refused and fallback is not None and use != fallback:
                     use, attempt = fallback, 0  # re-ask on the fallback model (B1)
                     continue
+                if refused:  # final: undecided, recorded, never asked again
+                    key = cache_key(ask, answer)
+                    with lock:
+                        declined.add(key)
+                        try:
+                            with refused_path.open("a", encoding="utf-8") as fh:
+                                fh.write(json.dumps({"k": key, "by": use}) + "\n")
+                        except OSError as e:
+                            print(f"[grade-cache] write failed ({e}); continuing unrecorded")
+                    print(f"  llm refusal: {use} (grade; recorded, not asked again)")
+                    return None, use
                 text = "".join(b.text for b in msg.content if b.type == "text").strip()
                 return bool(json.loads(text[text.index("{") : text.rindex("}") + 1])[field]), use
             except anthropic.AuthenticationError as e:
@@ -193,4 +216,5 @@ def grader(model: str) -> Callable[[Ask, list[str]], list[bool | None]]:
 
     grade.cache = cache  # type: ignore[attr-defined]
     grade.served_by = served_by  # type: ignore[attr-defined]
+    grade.refused = declined  # type: ignore[attr-defined]
     return grade

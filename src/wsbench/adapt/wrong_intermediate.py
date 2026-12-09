@@ -834,12 +834,29 @@ def adj_user(e: dict, ev: dict) -> str:
     )
 
 
-def _claude_json(model: str) -> Callable[[str, str], dict | None]:
+def _claude_json(model: str, refused_path: Path | None = None) -> Callable[[str, str], dict | None]:
+    """``(system, user) -> parsed JSON | None``: a failed call or an unparsable reply is retried,
+    then ``None``. A request the model declines (``stop_reason`` refusal) is final: ``None`` at
+    once (an undecided audit, never clean), and its key is written to ``refused_path`` so that
+    no later run sends it again (``ask.refused`` holds the keys; with no path they last for this
+    object only)."""
+    import hashlib
+    import threading
+
     from .auth import Session
 
     session = Session()
+    refused: set[str] = set()
+    if refused_path is not None and refused_path.exists():
+        for line in refused_path.read_text(encoding="utf-8").split("\n"):
+            if line.strip():
+                refused.add(json.loads(line)["k"])
+    lock = threading.Lock()
 
     def ask(system: str, user: str) -> dict | None:
+        key = hashlib.sha256(json.dumps([model, system, user]).encode()).hexdigest()
+        if key in refused:
+            return None
         for _ in range(4):
             try:
                 r = session.create(
@@ -848,12 +865,21 @@ def _claude_json(model: str) -> Callable[[str, str], dict | None]:
                     system=system,
                     messages=[{"role": "user", "content": user}],
                 )
+                if getattr(r, "stop_reason", None) == "refusal":
+                    with lock:
+                        refused.add(key)
+                        if refused_path is not None:
+                            with refused_path.open("a", encoding="utf-8") as fh:
+                                fh.write(json.dumps({"k": key}) + "\n")
+                    print(f"  llm refusal: {model} (audit; recorded, not asked again)")
+                    return None
                 txt = "".join(b.text for b in r.content if b.type == "text")
                 return json.loads(txt[txt.index("{") : txt.rindex("}") + 1])
             except Exception:  # retried; an undecided audit is never clean
                 continue
         return None
 
+    ask.refused = refused  # type: ignore[attr-defined]
     return ask
 
 
@@ -864,7 +890,8 @@ def adjudicate(
     workers: int = 16,
 ) -> list[dict]:
     """Stage 4: the registered Claude audit of every gate passer (resumable; a failed call is
-    retried next run, never clean)."""
+    retried next run, never clean; an audit the model declines is final: recorded in
+    ``adjudicated.jsonl.refused.jsonl``, no verdict, not sent again)."""
     from concurrent.futures import ThreadPoolExecutor
 
     path = work_dir(model) / "adjudicated.jsonl"
@@ -874,7 +901,7 @@ def adjudicate(
         for r in _read_jsonl(work_dir(model) / "gated.jsonl")
         if r["gate"]["pass"] and r["id"] not in done
     ]
-    ask = ask or _claude_json(llm)
+    ask = ask or _claude_json(llm, path.with_name(path.name + ".refused.jsonl"))
 
     def one(r: dict) -> dict:
         v = ask(ADJ_SYS, adj_user(r["e1"], r["evidence"]))

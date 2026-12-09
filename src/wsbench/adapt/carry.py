@@ -98,16 +98,27 @@ def _jb_build():
 
 def _opus_label(jb):
     """The bank's labeller: Opus 5.5 on ``GRADE_PROMPT`` (rpgt-v1), the fallback grader for a
-    call Opus declines, through ``auth.Session``; None when unreadable (fails the control)."""
+    call Opus declines, through ``auth.Session``; None when unreadable (fails the control).
+
+    A call a grader declines is final for that grader: no further attempt on it, and the pair
+    (grader, prompt) is kept in ``label.refused`` so the same request is not sent to it again.
+    The labeller has no cache file and its prompts carry sampled draws, so the record lasts for
+    this object (one screen run) only."""
+    import threading
+
     from .agentic import _first_json
     from .auth import Session
 
     session = Session()
+    refused: set[tuple[str, str]] = set()
+    lock = threading.Lock()
 
     def label(request: str, s: dict, highlight: str) -> dict | None:
         prompt = jb.GRADE_PROMPT.format(request=request, trace=s.get("thinking") or "",
                                         reply=s.get("text") or "", highlight=highlight)  # fmt: skip
         for model in (jb.MODEL, jb.FALLBACK_GRADER):
+            if (model, prompt) in refused:
+                continue
             for _ in range(3):
                 try:
                     msg = session.create(
@@ -116,12 +127,16 @@ def _opus_label(jb):
                 except Exception:  # retried, then undecided (fails closed)
                     continue
                 if msg.stop_reason == "refusal":
+                    with lock:
+                        refused.add((model, prompt))
+                    print(f"  llm refusal: {model} (control label; recorded, not asked again)")
                     break
                 text = "".join(b.text for b in msg.content if b.type == "text")
                 if (v := _first_json(text)) is not None:
                     return v if model == jb.MODEL else {**v, "_model": model}
         return None
 
+    label.refused = refused  # type: ignore[attr-defined]
     return label
 
 

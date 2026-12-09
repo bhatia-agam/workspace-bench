@@ -1113,12 +1113,28 @@ def _coherence_cache(model: str) -> dict[str, float]:
     return {r["key"]: float(r["score"]) for r in store._read_jsonl(path)}
 
 
-def _claude_rater(llm: str) -> Callable[[str, str], float | None]:
+def _claude_rater(llm: str, refused_path: Path | None = None) -> Callable[[str, str], float | None]:
+    """``(prompt, reply) -> score | None``: a failed call or an unreadable rating is retried,
+    then ``None``. A rating the model declines (``stop_reason`` refusal) is final: ``None`` at
+    once (undecided, never a score), and its key is written to ``refused_path`` so that no later
+    run sends it again (``rate.refused`` holds the keys; with no path they last for this object
+    only)."""
+    import threading
+
     from .auth import Session
 
     session = Session()
+    refused: set[str] = set()
+    if refused_path is not None and refused_path.exists():
+        for line in refused_path.read_text(encoding="utf-8").split("\n"):
+            if line.strip():
+                refused.add(json.loads(line)["k"])
+    lock = threading.Lock()
 
     def rate(prompt: str, reply: str) -> float | None:
+        key = hashlib.sha256(json.dumps([llm, prompt, reply]).encode()).hexdigest()
+        if key in refused:
+            return None
         for _ in range(4):
             try:
                 m = session.create(
@@ -1131,12 +1147,21 @@ def _claude_rater(llm: str) -> Callable[[str, str], float | None]:
                         }
                     ],
                 )
+                if getattr(m, "stop_reason", None) == "refusal":
+                    with lock:
+                        refused.add(key)
+                        if refused_path is not None:
+                            with refused_path.open("a", encoding="utf-8") as fh:
+                                fh.write(json.dumps({"k": key}) + "\n")
+                    print(f"  llm refusal: {llm} (coherence rating; recorded, not asked again)")
+                    return None
                 t = "".join(getattr(b, "text", "") for b in m.content)
                 return float(json.loads(t[t.index("{") : t.rindex("}") + 1])["score"])
             except Exception:  # a failed rating is undecided, never a score
                 continue
         return None
 
+    rate.refused = refused  # type: ignore[attr-defined]
     return rate
 
 
@@ -1146,13 +1171,15 @@ def stage_coherence(
     rate: Callable[[str, str], float | None] | None = None,
     workers: int = 32,
 ) -> int:
-    """Rate every neutral reply once (resume-safe cache ``coherence.jsonl``)."""
+    """Rate every neutral reply once (resume-safe cache ``coherence.jsonl``; a rating the model
+    declines stays undecided and is recorded in ``coherence.jsonl.refused.jsonl``, never sent
+    again)."""
     from concurrent.futures import ThreadPoolExecutor
 
     job, sweep = _read(work_dir(model) / "job.json"), _read(work_dir(model) / "sweep.json")
     cache = _coherence_cache(model)
     todo = [n for n in sweep["neutral"] if coherence_key(n) not in cache]
-    rate = rate or _claude_rater(llm)
+    rate = rate or _claude_rater(llm, work_dir(model) / "coherence.jsonl.refused.jsonl")
     prompt_of = {k: v["prompt"] for k, v in job["neutral"].items()}
     with ThreadPoolExecutor(workers) as ex:
         scores = list(ex.map(lambda n: rate(prompt_of[n["prompt"]], n["reply"]), todo))

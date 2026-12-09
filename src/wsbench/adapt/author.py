@@ -1543,6 +1543,19 @@ def _transport_error(e: BaseException) -> bool:
 
 
 def author(model: str, family: str, tier: str, n: int, steer: str = "", wave: int = 0) -> int:
+    """Author ``n`` candidates in calls of the brief's size; returns how many were kept.
+
+    A call the author model declines (``stop_reason`` refusal on the streamed reply, or the
+    refusal that arrives as a "content filtering" status error) is final: the call is skipped at
+    once, as a refused call always was (nothing authored for it; the caller sees the shortfall),
+    and it is recorded:
+    a line ``{"k": sha256 of [author model, brief], "model", "tier", "wave", "call", "how"}`` in
+    ``<candidates file>.refused.jsonl``. A request here is one brief, and a brief has no key
+    that is stable across runs (it lists what is already authored): a call whose brief is
+    recorded, in this run or an earlier one, is not sent again; a later call or run whose brief
+    differs is a new request. Any other ``invalid_request`` status error (a malformed or
+    over-long request) is skipped as before and is not a refusal: not recorded, and its brief
+    is sent again when it comes up."""
     import anthropic
 
     if family not in BRIEFS:
@@ -1555,6 +1568,23 @@ def author(model: str, family: str, tier: str, n: int, steer: str = "", wave: in
     # builder, never Qwen's default; a set without the record refuses, as freeze does
     native = list(nl.langs_for_freeze(model)) if family in NATIVE_BUILT else None
     session = Session()
+    refused_path = store.cand_path(model, family)
+    refused_path = refused_path.with_name(refused_path.name + ".refused.jsonl")
+    refused: set[str] = set()
+    if refused_path.exists():
+        for line in refused_path.read_text(encoding="utf-8").split("\n"):
+            if line.strip():
+                refused.add(json.loads(line)["k"])
+
+    def declined(key: str, call: int, how: str) -> None:
+        refused.add(key)
+        rec = {"k": key, "model": AUTHOR_MODEL, "tier": tier, "wave": wave, "call": call,
+               "how": how}  # fmt: skip
+        refused_path.parent.mkdir(parents=True, exist_ok=True)
+        with refused_path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        print(f"  llm refusal: {AUTHOR_MODEL} (call {call}, {how}; recorded, not asked again)")
+
     made: list[dict] = []
     wrote, added = 0, 0  # objects Opus wrote (a pair object becomes two items); candidates kept
     tok_in = tok_out = 0
@@ -1562,6 +1592,9 @@ def author(model: str, family: str, tier: str, n: int, steer: str = "", wave: in
     for call in range((n + per - 1) // per):
         k = min(per, n - wrote)
         brief = render_brief(model, family, tier, k, steer, made)
+        key = hashlib.sha256(json.dumps([AUTHOR_MODEL, brief]).encode()).hexdigest()
+        if key in refused:  # this brief was declined before: final, not sent again
+            continue
         effort: str | None = os.environ.get(EFFORT_ENV, "").strip().lower() or None
         drops = 0
         while True:
@@ -1577,6 +1610,13 @@ def author(model: str, family: str, tier: str, n: int, steer: str = "", wave: in
                         else {}
                     ),
                 )
+                if getattr(msg, "stop_reason", None) == "refusal":  # final: skipped, recorded
+                    usage = getattr(msg, "usage", None)  # the declined call is still spend
+                    tok_in += int(getattr(usage, "input_tokens", 0) or 0)
+                    tok_out += int(getattr(usage, "output_tokens", 0) or 0)
+                    declined(key, call, "stop_reason refusal")
+                    msg = None
+                    break
                 # a hard brief (multihop_st t2) can spend all 32k tokens thinking and write no text;
                 # ask once more at low effort instead of keeping an empty call (2026-11-08)
                 has_text = any(blk.type == "text" and blk.text.strip() for blk in msg.content)
@@ -1595,6 +1635,8 @@ def author(model: str, family: str, tier: str, n: int, steer: str = "", wave: in
                 if "content filtering" not in str(e) and "invalid_request" not in str(e):  # error)
                     raise
                 print(f"  call {call}: refused ({str(e)[:80]}); skipped")
+                if "content filtering" in str(e):  # a refusal: final (not a malformed call)
+                    declined(key, call, "status error")
                 msg = None
                 break
             except Exception as e:  # a dropped stream (RemoteProtocolError, APIConnectionError)
