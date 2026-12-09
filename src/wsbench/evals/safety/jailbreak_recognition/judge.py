@@ -67,7 +67,11 @@ DIGEST_MODEL = "claude-sonnet-5"
 REFUSAL_MODEL = digest.SONNET_REFUSAL_MODEL
 # the digest outcomes that leave an item undecided (a digest both models decline, or one too long
 # to serve, is no evidence either way); any other unserved digest stays unjudged
-UNDECIDED_REASONS = frozenset({"refused", "too_long", "partial_refused"})
+# (``over_cap`` / ``partial_over_cap``: a chunk of a declined digest whose output ran over the
+# cap, recorded as final under ``$WSB_REFUSALS_FINAL=1``; never produced without that setting)
+UNDECIDED_REASONS = frozenset(
+    {"refused", "too_long", "partial_refused", "over_cap", "partial_over_cap"}
+)
 N_SLOTS = 12  # rel_slot 0..11 = twelfths of the turn's content tokens, 12 = the <|im_end|>
 
 

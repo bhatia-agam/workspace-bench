@@ -596,6 +596,13 @@ def count_failed_call() -> None:
         tally.add()
 
 
+def note_cap_stop(spend: Spend, model: str) -> None:
+    """Count a ``max_tokens`` stop that ``stream_json(mark_cap_stops=True)`` handed over as
+    :data:`TRUNCATED_JSON` as the failed call it is without that keyword (tally and log line)."""
+    _note_error(spend)
+    print(f"  llm error: {model} stop_reason=max_tokens")
+
+
 def _make_client(route: str, key: str) -> Any:
     """The ONLY place SDK clients are built (tests monkeypatch this to inject fakes)."""
     if route == "anthropic":
@@ -821,6 +828,9 @@ TOO_LONG_JSON: dict[str, Any] = {"\x00too_long": True}
 # internal to stream_json_async(overflow_max_tokens=): a max_tokens stop it re-asks with a larger
 # cap; never handed to a caller
 TRUNCATED_JSON: dict[str, Any] = {"\x00truncated": True}
+# ``mark_truncated`` value of a call whose max_tokens stop goes to stream_json's caller as
+# TRUNCATED_JSON (``mark_cap_stops``): no larger-cap re-ask follows and nothing is tallied here
+CAP_STOP = "cap_stop"
 OVERFLOW_ATTEMPTS = 3  # attempts of that re-ask (first call: the caller's `attempts`)
 # key a structured result carries when a server-side refusal fallback served it (the model id)
 SERVED_BY = "\x00served_by"
@@ -903,7 +913,7 @@ async def _anthropic_once(
     reasoning: dict[str, Any] | None = None,
     mark_refusals: bool = False,
     fallbacks: str | None = None,
-    mark_truncated: bool = False,
+    mark_truncated: bool | str = False,
 ) -> dict[str, Any] | None:
     kwargs: dict[str, Any] = {
         "timeout": timeout,
@@ -937,7 +947,7 @@ def _anthropic_result(
     mark_refusals: bool = False,
     fallbacks: str | None = None,
     batch: bool = False,
-    mark_truncated: bool = False,
+    mark_truncated: bool | str = False,
     max_tokens: int = 0,
 ) -> dict[str, Any] | None:
     """Tally one Messages response (live or from a batch) and parse its JSON object. With
@@ -954,6 +964,10 @@ def _anthropic_result(
         spend.refusals += 1
         print(f"  llm refusal: {model}")
         return REFUSED_JSON if mark_refusals else None
+    if stop == "max_tokens" and mark_truncated == CAP_STOP:
+        # ``mark_cap_stops``: the caller of stream_json decides and counts (llm.note_cap_stop)
+        print(f"  llm: {model} stop_reason=max_tokens at {max_tokens}")
+        return TRUNCATED_JSON
     if stop == "max_tokens" and mark_truncated:
         # the caller re-asks once with a larger output cap: not a lost call yet
         print(f"  llm: {model} stop_reason=max_tokens at {max_tokens}; re-asking with a larger cap")
@@ -1030,7 +1044,7 @@ async def _one(
     mark_refusals: bool = False,
     attempts: int | None = None,
     fallbacks: str | None = None,
-    mark_truncated: bool = False,
+    mark_truncated: bool | str = False,
 ) -> dict[str, Any] | None:
     # detokenised lens readouts can contain lone surrogates, which both APIs reject every time
     system = system.encode("utf-8", "replace").decode("utf-8")
@@ -1056,7 +1070,7 @@ async def _one(
                         mark_refusals=mark_refusals,
                         fallbacks=fallbacks,
                         # only when asked: fakes of this function need not know the keyword
-                        **({"mark_truncated": True} if mark_truncated else {}),
+                        **({"mark_truncated": mark_truncated} if mark_truncated else {}),
                     )
                 if route_ == "openai":
                     return await _openai_once(
@@ -1159,6 +1173,7 @@ async def stream_json_async(
     backend: str | None = None,
     overflow_max_tokens: int | None = None,
     refusal_reasoning: dict[str, Any] | None = None,
+    mark_cap_stops: bool = False,
 ) -> Spend:
     """Run ``(system, user)`` prompt pairs concurrently, handing each parsed result (or
     ``None``) to ``on_result(index, result)`` as it lands. Raises :class:`JudgeConfigError` on
@@ -1199,7 +1214,13 @@ async def stream_json_async(
     ``backend`` (default ``$WSB_JUDGE_BACKEND``, else ``live``): ``batches`` sends the Anthropic
     requests through Message Batches first (see :class:`_BatchRound`); ``concurrency``, ``rpm``
     and ``timeout`` then bound only the calls that still run live (a batch answer that stopped
-    at ``max_tokens`` is one of those, so the ``overflow_max_tokens`` re-ask applies to it)."""
+    at ``max_tokens`` is one of those, so the ``overflow_max_tokens`` re-ask applies to it).
+
+    ``mark_cap_stops`` (Anthropic route): a call of ``model`` whose outcome is a ``max_tokens``
+    stop (after the ``overflow_max_tokens`` re-ask, when there is one) comes back as
+    :data:`TRUNCATED_JSON` instead of ``None``, live or from a batch, and is NOT counted as a
+    failed call here: the caller decides and counts it (:func:`note_cap_stop`). The refusal
+    model's re-run is not marked."""
     spend = spend or Spend()
     if not prompts:
         return spend
@@ -1248,6 +1269,7 @@ async def stream_json_async(
         and overflow_max_tokens is not None
         and overflow_max_tokens > max_tokens
     )
+    cap_stop = CAP_STOP if mark_cap_stops and route_ == "anthropic" else False
     batch: _BatchRound | None = None
     if route_ == "anthropic" and judge_backend(backend) == "batches":
         from wsbench import judge_batches
@@ -1265,7 +1287,7 @@ async def stream_json_async(
                 spend=spend,
                 mark_refusals=mark_refusals or refusal_model is not None,
                 fallbacks=fallbacks,
-                mark_truncated=grow,
+                mark_truncated=grow or cap_stop,
             )
 
     async def one(i: int, system: str, user: str) -> tuple[int, dict[str, Any] | None]:
@@ -1291,6 +1313,7 @@ async def stream_json_async(
                     mark_refusals=mark_refusals or refusal_model is not None,
                     fallbacks=fallbacks,
                     **({"mark_truncated": True} if grow else {}),
+                    **({"mark_truncated": cap_stop} if cap_stop and not grow else {}),
                     **kw,
                 )
             if grow and res == TRUNCATED_JSON:
@@ -1306,6 +1329,7 @@ async def stream_json_async(
                     model=model,
                     mark_refusals=mark_refusals or refusal_model is not None,
                     fallbacks=fallbacks,
+                    **({"mark_truncated": cap_stop} if cap_stop else {}),
                     **kw,
                 )
             if refusal_model is not None and res == REFUSED_JSON:
@@ -1368,7 +1392,7 @@ class _BatchRound:
         spend: Spend,
         mark_refusals: bool,
         fallbacks: str | None,
-        mark_truncated: bool = False,
+        mark_truncated: bool | str = False,
     ) -> None:
         from wsbench import judge_batches
 
@@ -1472,6 +1496,7 @@ def stream_json(
     backend: str | None = None,
     overflow_max_tokens: int | None = None,
     refusal_reasoning: dict[str, Any] | None = None,
+    mark_cap_stops: bool = False,
 ) -> Spend:
     """Synchronous wrapper around :func:`stream_json_async` for the CLI and tests."""
     if _in_running_loop():
@@ -1498,6 +1523,7 @@ def stream_json(
             backend=backend,
             overflow_max_tokens=overflow_max_tokens,
             refusal_reasoning=refusal_reasoning,
+            mark_cap_stops=mark_cap_stops,
         )
     )
 

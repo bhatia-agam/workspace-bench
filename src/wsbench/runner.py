@@ -305,7 +305,14 @@ def finalize_reads(args: JudgeArgs, result: FamilyResult) -> None:
         # rows): a summary row whose ONLY shortfall is final digest refusals is measured on its
         # decided items; results.macro then leaves it out as "not measurable" above 20%
         result.complete = True
-        result.extras["complete_with_digest_refusals"] = n
+        summ = summ if isinstance(summ, dict) else result.extras
+        # the part of n left undecided by a final over-cap chunk ($WSB_REFUSALS_FINAL=1) is no
+        # refusal: it gets its own key (absent, and the first key as before, when there is none)
+        over = sum(int(summ.get(k) or 0) for k in ("n_items_over_cap", "n_items_partial_over_cap"))
+        if over:
+            result.extras["complete_with_digest_over_cap"] = over
+        if n - over or not over:
+            result.extras["complete_with_digest_refusals"] = n - over
 
 
 def refusals_only(args: JudgeArgs, result: FamilyResult) -> int:
@@ -323,6 +330,7 @@ def refusals_only(args: JudgeArgs, result: FamilyResult) -> int:
         int(summ.get(k) or 0)
         for k in ("n_digest_refused", "n_digest_too_long", "n_items_partial_undecided")
     )
+    refused += int(summ.get("n_items_over_cap") or 0)  # final over-cap chunks: also undecided
     undecided = result.extras.get("n_items_undecided")
     c = result.counts
     ok = (

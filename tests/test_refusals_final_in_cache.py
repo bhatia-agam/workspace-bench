@@ -593,9 +593,11 @@ def test_refused_digest_whose_smaller_chunk_reask_stops_at_the_cap(
     tmp_path, monkeypatch, backend, on
 ):
     """Both models decline a bundle (final through the cached level, as on main); the repo's
-    re-ask of it as a chunk then stops at the output cap. That stop is a failed call: every
-    pass asks the chunk again and counts one failed call, the fallback is not asked again, and
-    the item stays without a digest among the failures. The setting does not change that."""
+    re-ask of it as a chunk then stops at the output cap. Without the setting that stop is a
+    failed call: every pass asks the chunk again and counts one failed call, the fallback is not
+    asked again, and the item stays without a digest among the failures. With the setting the
+    stop is that chunk's final outcome (``tests/test_digest_chunk_over_output_cap.py``): no
+    failed call, the item undecided, no later call."""
     _setting(monkeypatch, on)
     items, path = _jb(tmp_path, monkeypatch)
     jb0 = items[0]["id"]
@@ -613,9 +615,14 @@ def test_refused_digest_whose_smaller_chunk_reask_stops_at_the_cap(
         fake = _install(monkeypatch, answer)
         with llm.error_tally() as tally:
             res = jb_judge.run(_pinned_summary_args(path, tmp_path / "o"))
+        assert _kinds(fake).count(("digest", OPUS5)) == (1 if n_pass == 0 else 0)
+        if on:
+            assert tally.n == 0 and res.extras["n_api_failed"] == 0
+            assert res.extras["n_items_undecided"] == 1
+            assert fake.calls == [] or n_pass == 0
+            continue
         assert tally.n == 1 and res.extras["n_api_failed"] == 1 and not res.complete
         assert res.extras["n_items_undecided"] == 0
-        assert _kinds(fake).count(("digest", OPUS5)) == (1 if n_pass == 0 else 0)
         if n_pass:
             assert _kinds(fake) == [("digest", SONNET)]
 
