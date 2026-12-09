@@ -40,7 +40,17 @@ Further row fields, for a subject that needs them (defaults change nothing):
   batches of one prompt length without padding, which is every lens batch, and the
   continuation's batches of an `equal_length` subject;
 - `generate_attention`: an attention function for generation that computes what the model's
-  own does at less cost (`streams.generation`); captures run the model's own.
+  own does at less cost (`streams.generation`); captures run the model's own;
+- `matmul`: `"bf16"` = the quantized weights stay in memory as shipped (FP8, FP4 experts) and
+  EVERY quantized matmul is computed in bf16 on its dequantized weight, dequantized for that
+  call and dropped after it (`bf16_matmul`): the arithmetic of a `dequantize` load at the
+  memory of the checkpoint, for a checkpoint whose dequantized weights do not fit the GPUs.
+  The quantized kernels are never called (they quantize the activations too, and a row's
+  result can depend on the rows beside it);
+- `when`: `config.json` fields and the values they must have for the row to be the model's.
+  Rows with `when` live in `VARIANTS` and are tried first (`row_for`), so two checkpoints of one
+  `model_type` can load differently; the `SUBJECTS` row is the one for every other checkpoint
+  of the type.
 
 GLM-5.3-Flash (zai-org/GLM-5.3-Flash: 320B mixture of experts, FP8 as shipped, 45 blocks,
 hidden 4096, four hyper-connection streams): loaded as `scripts/adapt_introspection_mp_modal.py`
@@ -66,7 +76,13 @@ O-lens (agu18dec/mOre-lenses `deepseek-v4-flash`) was trained and read; so for t
 `bf16` capture means the FP8 checkpoint dequantized to bf16. Layer L is the output of block L
 with all four streams side by side (`flat`, 16,384 wide): the O-lens reads every stream, and
 the model's own collapse is a gated sum that depends on the streams (`DeepseekV4HyperHead`),
-not their mean, so a stream mean could serve neither."""
+not their mean, so a stream mean could serve neither.
+
+DeepSeek-V4-Pro (deepseek-ai/DeepSeek-V4-Pro-0813: the same model type, 61 blocks, hidden
+7168, 893 GB of FP8 / FP4 files, about 3.2 TB dequantized): a `VARIANTS` row, chosen by the
+hidden size. Weights as shipped, `matmul="bf16"`, the eager experts loop: the capture kind its
+O-lens was trained on (a native checkpoint in memory, every quantized matmul in bf16 on the
+dequantized weight). Cells are `flat`, 28,672 wide, as for V4-Flash."""
 
 import json
 from dataclasses import dataclass
@@ -88,6 +104,10 @@ class Sharded:
     prefill_square: int = 0  # most rows x tokens^2 of one prefill (0 = no such limit)
     cached_loop: bool = False  # `streams.sample` instead of `generate` for one-length batches
     generate_attention: str = ""  # the attention function while generating
+    matmul: str = (
+        ""  # "bf16": weights as shipped, each quantized matmul in bf16, dequantized per call
+    )
+    when: tuple[tuple[str, Any], ...] = ()  # config.json fields a `VARIANTS` row is for
 
 
 SUBJECTS: dict[str, Sharded] = {
@@ -129,7 +149,36 @@ SUBJECTS: dict[str, Sharded] = {
         generate_attention="eager_shared_kv",
     ),
 }
+# rows for some checkpoints of a model type that has a row above, each chosen by its `when`
+VARIANTS: dict[str, tuple[Sharded, ...]] = {
+    "deepseek_v4": (
+        # 893 GB as shipped, about 3.2 TB dequantized: held as shipped; the experts run their
+        # eager loop (one expert at a time), whose matmuls `bf16_matmul` computes in bf16
+        Sharded(
+            "DeepseekV4ForCausalLM",
+            streams="flat",
+            load_kwargs=(("attn_implementation", "eager"), ("experts_implementation", "eager")),
+            equal_length=True,
+            prefill_square=100_000_000,
+            matmul="bf16",
+            when=(("hidden_size", 7168),),
+        ),
+    ),
+}
 STREAMS = ("", "mean", "flat")
+MATMULS = ("", "bf16")
+
+
+def row_for(config: Any) -> Sharded | None:
+    """The row of a model's config (a `config.json` dict or a config object): the first
+    `VARIANTS` row of its model type whose `when` fields all hold, else the type's `SUBJECTS`
+    row, else None."""
+    get = config.get if isinstance(config, dict) else (lambda k, d=None: getattr(config, k, d))
+    kind = str(get("model_type", "") or "")
+    for variant in VARIANTS.get(kind, ()):
+        if all(get(k, None) == v for k, v in variant.when):
+            return variant
+    return SUBJECTS.get(kind)
 
 
 def _config_file(model_id: str, revision: str | None) -> Path | None:
@@ -150,7 +199,7 @@ def setting(model_id: str, revision: str | None = None) -> Sharded | None:
     if path is None:
         return None
     try:
-        return SUBJECTS.get(json.loads(path.read_text()).get("model_type"))
+        return row_for(json.loads(path.read_text()))
     except (OSError, ValueError):
         return None
 
@@ -228,8 +277,152 @@ def _load(model_id: str, revision: str | None = None) -> Any:
     model.eval()
     for p in model.parameters():
         p.requires_grad_(False)
+    if row.matmul:
+        print(
+            f"[sharded] {model_id}: quantized matmuls in {row.matmul}: {bf16_matmul(model)}",
+            flush=True,
+        )
     token_sequential_with_kernels(model)
     return model
+
+
+# ---------------------------------------------------------------- weights as shipped, bf16 matmul
+
+_TABLES: dict[tuple[str, str], Any] = {}
+
+
+def _table(kind: str, device: Any) -> Any:
+    """Decode tables in bf16, one row per byte value: `fp8` (an e4m3 byte's value), `fp4` (the
+    two e2m1 values of a byte, low nibble first), `e8m0` (a scale byte b = 2 ** (b - 127)).
+    Every entry is exact in bf16."""
+    import torch
+
+    key = (kind, str(device))
+    if key not in _TABLES:
+        byte = torch.arange(256, dtype=torch.uint8)
+        if kind == "fp8":
+            t = byte.view(torch.float8_e4m3fn).to(torch.float32)
+        elif kind == "fp4":
+            e2m1 = torch.tensor(
+                [
+                    0.0,
+                    0.5,
+                    1.0,
+                    1.5,
+                    2.0,
+                    3.0,
+                    4.0,
+                    6.0,
+                    -0.0,
+                    -0.5,
+                    -1.0,
+                    -1.5,
+                    -2.0,
+                    -3.0,
+                    -4.0,
+                    -6.0,
+                ]
+            )
+            t = torch.stack([e2m1[(byte & 0xF).long()], e2m1[(byte >> 4).long()]], dim=-1)
+        else:
+            t = torch.ldexp(torch.ones(256), byte.to(torch.int32) - 127)
+        _TABLES[key] = t.to(torch.bfloat16).to(device)
+    return _TABLES[key]
+
+
+def dequantized(weight: Any, scale: Any) -> Any:
+    """A quantized weight ``[..., rows, cols]`` (FP8 e4m3 bytes, or FP4: two e2m1 values per
+    byte, so half the columns) times its grid of scales ``[..., rows / m, cols / n]``, in bf16:
+    the values transformers' own `Fp8Dequantize` gives a `dequantize` load (the block size is
+    read off the scale grid, as there). With power-of-two scales (`ue8m0`) the result is exact:
+    table lookups and a multiplication by a power of two; any other scale is multiplied in
+    float32 and then rounded to bf16, as transformers does."""
+    import torch
+
+    fp4 = getattr(torch, "float4_e2m1fn_x2", None)
+    raw = weight.contiguous().view(torch.uint8).to(torch.int32)
+    if weight.dtype == torch.int8 or (fp4 is not None and weight.dtype == fp4):
+        q = _table("fp4", weight.device)[raw].reshape(*weight.shape[:-1], 2 * weight.shape[-1])
+    elif weight.element_size() == 1:
+        q = _table("fp8", weight.device)[raw]
+    else:
+        raise TypeError(f"not a quantized weight: {weight.dtype}")
+    rows, cols = q.shape[-2:]
+    grid = scale.shape[-2:] if scale.dim() >= 2 else (1, 1)
+    if rows % grid[0] or cols % grid[1]:
+        raise ValueError(
+            f"weight ({rows}, {cols}) is not divisible by its scale grid {tuple(grid)}"
+        )
+    blocks = q.reshape(-1, grid[0], rows // grid[0], grid[1], cols // grid[1])
+    if scale.element_size() == 1:  # one exponent byte per block
+        s = _table("e8m0", weight.device)[scale.contiguous().view(torch.uint8).to(torch.int32)]
+        out = blocks * s.reshape(-1, grid[0], 1, grid[1], 1)
+    else:
+        s = scale.to(torch.float32).reshape(-1, grid[0], 1, grid[1], 1)
+        out = (blocks.to(torch.float32) * s).to(torch.bfloat16)
+    return out.reshape(q.shape)
+
+
+def _linear_bf16(self: Any, x: Any) -> Any:
+    from torch.nn import functional as nnf
+
+    return nnf.linear(x, dequantized(self.weight, self.weight_scale_inv), self.bias)
+
+
+def _grouped_bf16(self: Any, x: Any) -> Any:
+    """transformers' grouped linear on a full-precision weight (`FP8GroupedLinear.forward`)."""
+    import torch
+
+    shape, d = x.shape[:-2], x.shape[-1]
+    w = dequantized(self.weight, self.weight_scale_inv).view(self.n_groups, -1, d).transpose(1, 2)
+    y = torch.bmm(x.reshape(-1, self.n_groups, d).transpose(0, 1), w).transpose(0, 1)
+    y = y.reshape(*shape, self.n_groups, -1)
+    if self.has_bias:
+        y.add_(self.bias.view(self.n_groups, -1))
+    return y
+
+
+def _expert_bf16(self: Any, x: Any, weight: Any, scale: Any, activation_scale: Any = None) -> Any:
+    from torch.nn import functional as nnf
+
+    return nnf.linear(x, dequantized(weight, scale), None)
+
+
+def bf16_matmul(model: Any) -> dict[str, int]:
+    """Make every quantized matmul of a model loaded AS SHIPPED a bf16 matmul on the
+    dequantized weight (`dequantized`, made for the call and dropped after it): each
+    `FP8Linear`, each `FP8GroupedLinear`, and each `FP8Experts`, which is put on its own eager
+    loop (one expert at a time, each of its two projections through the same route) whatever
+    experts implementation the config names. The stored weights are not touched. Returns the
+    modules changed per class; a model without quantized modules is refused (the row would
+    promise a kind of capture the load did not give)."""
+    import inspect
+    import types
+
+    from transformers.integrations import finegrained_fp8 as fp8
+
+    counts = {"FP8Linear": 0, "FP8GroupedLinear": 0, "FP8Experts": 0}
+    for module in model.modules():
+        if isinstance(module, fp8.FP8Linear):
+            if module.weight.element_size() > 1:  # held in full precision already
+                continue
+            grouped = isinstance(module, fp8.FP8GroupedLinear)
+            module.forward = types.MethodType(_grouped_bf16 if grouped else _linear_bf16, module)
+            counts["FP8GroupedLinear" if grouped else "FP8Linear"] += 1
+        elif isinstance(module, fp8.FP8Experts):
+            if getattr(module, "activation_scheme", "dynamic") == "static":
+                raise NotImplementedError("bf16_matmul: experts with static activation scales")
+            # the class's forward is a dispatcher on the config's experts implementation, wrapped
+            # once per experts module that was built; under every wrap is the eager loop
+            eager = inspect.unwrap(type(module).forward)
+            if "self.linear(" not in inspect.getsource(eager):
+                raise RuntimeError("bf16_matmul: the experts class has no eager loop to run")
+            module.linear = types.MethodType(_expert_bf16, module)
+            module.forward = types.MethodType(eager, module)
+            counts["FP8Experts"] += 1
+    if not any(counts.values()):
+        raise RuntimeError("bf16_matmul: the loaded model holds no quantized module")
+    return counts
 
 
 def token_sequential_with_kernels(model: Any) -> int:
