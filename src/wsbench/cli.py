@@ -1893,6 +1893,9 @@ class Read(Capture):
         self.method = "lens"
         self.model_dir = ""  # method=model_continuation: a local snapshot folder of the model
         self.layer = 44  # method=model_continuation: the one layer number its rows carry
+        # method=model_continuation: the tokens that end a row, as a comma list of token
+        # strings (e.g. "<|endoftext|>,<|im_end|>"); empty = end-of-text alone
+        self.end_tokens = ""
         self.out = pydra.REQUIRED  # the readouts root: one <eval>.jsonl each, with its sidecar
         self.engine = "sglang"  # sglang: a local SGLang server | hf: transformers in this process
         self.pack_cells = 60000  # cells decoded per server start; small evals share one
@@ -1931,9 +1934,12 @@ class Read(Capture):
         if self.method not in ("lens", "model_continuation"):
             raise ValueError(f"method is lens or model_continuation, got {self.method!r}")
         self.layer = _int(self.layer)
+        self.end_tokens = str(self.end_tokens or "")
         if self.method == "lens":
             if not self.lens or self.model_dir:
                 raise ValueError("method=lens needs lens=<bundle folder> (and no model_dir=)")
+            if self.end_tokens:
+                raise ValueError("end_tokens= goes with method=model_continuation")
             self.lens = _path(self.lens)
         else:
             if not self.model_dir or self.lens:
@@ -2227,6 +2233,8 @@ class Read(Capture):
             options["server_args"] = shlex.split(self.server_args)
         if self.work is not None:
             options["work"] = self.work
+        if self.end_tokens:
+            options["end_of_text"] = self.end_tokens
         try:
             if self.engine == "hf":  # a subject no serving stack loads: transformers generate
                 from wsbench.produce.served.hf_engine import TransformersContinuation

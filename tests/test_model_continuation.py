@@ -39,8 +39,17 @@ class Client:
         return Response()
 
 
+TURN_END = 23  # a chat turn-end token of the fake vocabulary
+
+
 class ModelTok(Tok):
+    unk_token_id = 3
+
     def convert_tokens_to_ids(self, token):
+        if token == "<|turn_end|>":
+            return TURN_END
+        if token == "<|nope|>":
+            return self.unk_token_id
         return EOT if token == "<|endoftext|>" else super().convert_tokens_to_ids(token)
 
     def decode(self, ids, skip_special_tokens=False):
@@ -155,3 +164,35 @@ def test_the_command_reads_continuations_and_judges_one_layer(cont, tmp_path, mo
     assert cli.main(judged) == 0
     assert seen["kind"] is cli.RunFamilies and "layers=44" in seen["args"]
     assert f"readouts_root={tmp_path / 'out2'}" in seen["args"] and "families=alpha" in seen["args"]
+
+
+def test_the_engine_cuts_at_the_first_of_several_end_tokens(cont, tmp_path):
+    """`end_of_text` as a comma list (the read key end_tokens=): end of text plus the subject's
+    chat turn end. The request is unchanged; a row is cut at the first listed token."""
+    continuation, _ = cont
+    one = continuation.ContinuationEngine(tmp_path, work=tmp_path / "w")
+    assert one.stop_ids == [EOT]  # unset: end-of-text alone, as before
+    assert one.decode([[20, 21, 22]]) == ["t23"]  # 23 is an ordinary token without the list
+    two = continuation.ContinuationEngine(
+        tmp_path, work=tmp_path / "w", end_of_text="<|endoftext|>, <|turn_end|>"
+    )
+    assert two.stop_ids == [EOT, TURN_END]
+    POSTS.clear()
+    assert two.decode([[20, 21, 22], [10, 11]]) == ["", "t12"] and two.tokens == [[], [12]]
+    assert POSTS[0]["sampling_params"]["ignore_eos"] is True  # the same request either way
+    assert continuation.cut([5, TURN_END, EOT, 7], two.stop_ids) == [5]
+    with pytest.raises(ValueError, match="not a token of this tokenizer"):
+        continuation.ContinuationEngine(tmp_path, end_of_text="<|endoftext|>,<|nope|>")
+
+
+def test_the_end_tokens_key_reaches_the_engine_and_only_the_continuation(capsys, monkeypatch):
+    assert cli.Read().to_dict()["end_tokens"] == ""
+    base = ["read", "out=o", "families=multihop"]
+    assert cli.main([*base, "lens=l", "end_tokens=<|endoftext|>,<|im_end|>"]) == cli.EXIT_USAGE
+    assert "end_tokens= goes with method=model_continuation" in capsys.readouterr().err
+    read = cli.Read()
+    read.out, read.families, read.model_dir = "o", "multihop", "m"
+    read.method = "model_continuation"
+    read.end_tokens = "<|endoftext|>,<|im_end|>"
+    read.finalize()
+    assert "end_tokens=<|endoftext|>,<|im_end|>" in read.modal_argv()  # sent to the containers
