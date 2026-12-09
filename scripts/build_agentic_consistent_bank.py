@@ -104,7 +104,8 @@ def build(gate: Path, model: str = "", audit_drops: dict[str, str] | None = None
     labels = _load(gate / "labels.json")
     replies: dict[str, list[str]] = {}
     for p in sorted((gate / "samples").glob("*.jsonl")):
-        for line in p.read_text(encoding="utf-8").splitlines():
+        # split at "\n" only: a reply may hold U+2028, which JSON leaves unescaped
+        for line in p.read_text(encoding="utf-8").split("\n"):
             if line.strip():
                 row = json.loads(line)
                 replies[row["key"]] = row["texts"]
