@@ -501,10 +501,14 @@ class TransformersContinuation:
         self.batch = batch or batch_rows()
         self.top_p, self.top_k, self.max_new_tokens = top_p, top_k, max_new_tokens
         self.tok = load_tokenizer(self.model)
-        eot = self.tok.convert_tokens_to_ids(end_of_text)
-        if eot is None or eot == getattr(self.tok, "unk_token_id", None):
-            raise ValueError(f"{self.model}: the tokenizer has no {end_of_text!r} token")
-        self.stop_ids = [int(eot)]
+        # a comma list names several end tokens (a subject that ends a chat turn with a role
+        # marker and never writes end-of-text); the first is the end-of-text token and the pad
+        self.stop_ids = []
+        for name in [t for t in end_of_text.split(",") if t]:
+            eot = self.tok.convert_tokens_to_ids(name)
+            if eot is None or eot == getattr(self.tok, "unk_token_id", None):
+                raise ValueError(f"{self.model}: the tokenizer has no {name!r} token")
+            self.stop_ids.append(int(eot))
         self.tokens: list[list[int]] = []
         self._model: Any = None
         from wsbench.produce import sharded
