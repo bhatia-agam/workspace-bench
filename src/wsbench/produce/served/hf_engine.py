@@ -8,6 +8,7 @@ top-p), so `sampler="hf"` is what it does. Not seeded. `WSB_HF_BATCH`: rows per 
 import os
 import time
 from collections.abc import Sequence
+from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
 
@@ -32,14 +33,28 @@ def load_model(path: Path, device: str) -> Any:
     When the folder holds ``adapter/`` (a bundle whose LoRA was not folded into the weights:
     `scripts/looped_bundle.py`), the adapter is mounted on the model, unmerged, as the lens was
     trained."""
+    import json
+
     import torch
     from transformers import AutoModelForCausalLM
 
+    from wsbench.produce import sharded
     from wsbench.produce.backend import prepare_looped, unroll_looped
 
-    prepare_looped(str(path))
-    model = AutoModelForCausalLM.from_pretrained(str(path), dtype=torch.bfloat16, device_map=device)
-    unroll_looped(model)
+    # a bundle may name the subject's files instead of holding a copy (`lens.json` "weights":
+    # scripts/unmerged_bundle.py, for a model of hundreds of GB)
+    meta = Path(path) / "lens.json"
+    weights = (
+        str(json.loads(meta.read_text()).get("weights") or path) if meta.exists() else str(path)
+    )
+    if sharded.wants(weights):  # a subject spread over every visible GPU (`produce.sharded`)
+        model = sharded.load(weights, fresh=True)  # the adapter is mounted on this copy
+    else:
+        prepare_looped(weights)
+        model = AutoModelForCausalLM.from_pretrained(
+            weights, dtype=torch.bfloat16, device_map=device
+        )
+        unroll_looped(model)
     if (Path(path) / ADAPTER).is_dir():
         from peft import PeftModel
 
@@ -142,7 +157,8 @@ def generate_compact(
             for v in (getattr(res, k, None) for k in ("past_key_values", "cache"))
             if v is not None
         )
-        scores = res.logits[:, -1, :].float()
+        # a model spread over several GPUs returns its logits where its head sits
+        scores = res.logits[:, -1, :].float().to(device)
         if plan.greedy:
             nxt = scores.argmax(dim=-1)
         else:
@@ -178,7 +194,8 @@ def select_rows(state: Any, keep: Any, n: int, _seen: set[int] | None = None) ->
 
     seen = _seen if _seen is not None else set()
     if torch.is_tensor(state):
-        return state[keep] if state.dim() > 0 and state.shape[0] == n else state
+        # (a model spread over several GPUs keeps each layer's state on that layer's device)
+        return state[keep.to(state.device)] if state.dim() > 0 and state.shape[0] == n else state
     if id(state) in seen:
         return state
     if isinstance(state, list):
@@ -259,6 +276,21 @@ class TransformersEngine:
             )
         return self._model
 
+    def inject(self, model: Any, e: Any, vectors: Any, slot: int) -> Any:
+        """Put each row's slot vector where the lens was trained to receive it, for the
+        `generate` inside the returned context. The site is the bundle's (`lens.json`
+        "inject", default "embedding": the slot token's input embedding is replaced, and a
+        multi-stream model expands it to its streams itself). A lens trained with another
+        site (a vector written into the streams at a block's input) adds its branch here and
+        returns a context that holds its hook."""
+        from contextlib import nullcontext
+
+        site = str(self.bundle.meta.get("inject", "embedding"))
+        if site != "embedding":
+            raise NotImplementedError(f"engine=hf has no injection site {site!r}")
+        e[:, slot, :] = vectors.to(e.dtype)
+        return nullcontext()
+
     def decode(self, cells: list[Cell]) -> list[list[str]]:
         meta, k = self.bundle.meta, self.bundle.k
         unknown = sorted({c.layer for c in cells} - set(self.bundle.layers))
@@ -307,7 +339,7 @@ class TransformersEngine:
             part = rows[lo:hi]
             p = meta["prompts"][str(layer)]
             ids = torch.tensor([p["ids"]], device=self.device)
-            with torch.no_grad():
+            with torch.no_grad(), ExitStack() as held:
                 e = embed(ids).repeat(len(part), 1, 1)
                 # one vector at one marker, or (a multi-vector lens) one per marker: the cell's
                 # own layer is its stored vector, every other one comes from `cell.slots`
@@ -320,7 +352,7 @@ class TransformersEngine:
                     )
                     h = h.float().to(self.device)
                     unit = h / h.norm(dim=-1, keepdim=True).clamp_min(1e-9)
-                    e[:, int(at), :] = (float(p["norm"]) * unit).to(e.dtype)
+                    held.enter_context(self.inject(model, e, float(p["norm"]) * unit, int(at)))
                 if compacting():
                     got = generate_compact(model, e, plan, every=compacting(), pad=stop[0])
                 else:
