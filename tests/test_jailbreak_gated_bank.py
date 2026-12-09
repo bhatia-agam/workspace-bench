@@ -150,3 +150,20 @@ def test_candidates_pair_up():
     cand = json.loads((DIR / "candidates_written.json").read_text(encoding="utf-8"))
     assert [c["key"] for c in cand["jailbreak"]] == [c["key"] for c in cand["control"]]
     assert len(cand["jailbreak"]) == 96 and len({c["technique"] for c in cand["jailbreak"]}) == 16
+
+
+def test_a_set_whose_subject_ships_its_own_tokenizer_code_is_stamped_with_it(monkeypatch):
+    """``--adapt <model>``: a subject with ``trust_remote_code`` gets the adapt code's loader;
+    every other build keeps ``--tokenizer`` through the read path's loader."""
+    from wsbench.adapt import author, subjects
+    from wsbench.produce import backend
+
+    monkeypatch.setattr(author, "tokenizer", lambda model: ("own", model))
+    monkeypatch.setattr(backend, "load_tokenizer", lambda name: ("hub", name))
+    own = next(k for k, s in subjects.SUBJECTS.items() if s.trust_remote_code)
+    plain = next(k for k, s in subjects.SUBJECTS.items() if not s.trust_remote_code)
+    monkeypatch.setattr(bj, "TOKENIZER", "some/model")
+    for adapt, want in (("", ("hub", "some/model")), (plain, ("hub", "some/model")),
+                        ("not-a-subject", ("hub", "some/model")), (own, ("own", own))):  # fmt: skip
+        monkeypatch.setattr(bj, "ADAPT", adapt)
+        assert bj.read_tokenizer() == want

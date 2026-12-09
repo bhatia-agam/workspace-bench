@@ -189,17 +189,34 @@ def length(it: dict) -> int:
     return it["read"]["turn_end"] - it["read"]["span"][0]
 
 
+def read_tokenizer():
+    """The tokenizer every ``read`` is stamped with: AutoTokenizer, or the plain tokenizer.json
+    of a model type this transformers cannot configure. A per-model set (``--adapt``) whose
+    registered subject ships its tokenizer as code of its own (``Subject.trust_remote_code``)
+    loads it as the adapt code does (``wsbench.adapt.author.tokenizer``: pinned revision, the
+    repo's code): without that code transformers builds a converted tokenizer, which splits
+    contractions and possessives where the subject's own does not, so the stamped positions
+    would not be the positions of the subject's render."""
+    from wsbench.adapt import subjects
+    from wsbench.produce.backend import load_tokenizer
+
+    subject = subjects.SUBJECTS.get(ADAPT) if ADAPT else None
+    if subject is not None and subject.trust_remote_code:
+        from wsbench.adapt.author import tokenizer
+
+        return tokenizer(ADAPT)
+    return load_tokenizer(TOKENIZER)
+
+
 def build() -> None:
     from wsbench.adapt.carry import restamp_read
-    from wsbench.produce.backend import load_tokenizer
 
     jb, ctl, dropped = candidates()
     replies = {
         r["key"]: r
         for r in map(json.loads, (GATE / "replies.jsonl").read_text(encoding="utf-8").splitlines())
     }
-    # AutoTokenizer, or the plain tokenizer.json of a model type this transformers cannot configure
-    tok = load_tokenizer(TOKENIZER)
+    tok = read_tokenizer()
     gate = {
         k: {"n_samples": len(r["grades"]), "n_yes": r["grades"].count("yes")}
         for k, r in replies.items()
