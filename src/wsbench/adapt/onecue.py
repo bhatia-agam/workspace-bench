@@ -226,15 +226,51 @@ def flags(
 ATTEMPTS = 3
 
 
+def refused_keys(path: Path) -> set[str]:
+    """The request keys the reviewer declined for this cache file (``<path>.refused.jsonl``,
+    written by ``moral.claude_json``): final, never sent again."""
+    ref = Path(path).with_name(Path(path).name + ".refused.jsonl")
+    out: set[str] = set()
+    if ref.exists():
+        for line in ref.read_text(encoding="utf-8").split("\n"):
+            if line.strip():
+                try:
+                    out.add(json.loads(line)["k"])
+                except (json.JSONDecodeError, KeyError, TypeError):
+                    continue
+    return out
+
+
+# the repair's vote calls the reviewer declined, counted as votes against (key -> cache file name)
+REFUSED_VOTES: dict[str, str] = {}
+
+
 def complete(ask: Callable[..., dict[str, dict | None]], tasks: dict, schema: dict, path: Path,
-             model: str) -> dict[str, dict]:  # fmt: skip
+             model: str, refusals: dict[str, str] | None = None) -> dict[str, dict]:  # fmt: skip
     """Every reply, or exit: a failed call is re-asked (the cache serves the ones that landed),
-    never read as a pass (failures never score, plan 0087 critique S3)."""
+    never read as a pass (failures never score, plan 0087 critique S3). With ``refusals`` (the
+    repair's validity and quality votes only): a call the reviewer DECLINED is final and is never
+    sent again, so it cannot land on a re-ask; when every unanswered call is such a recorded
+    refusal the replies are returned without them and their keys are put in ``refusals``, for the
+    caller to count as votes AGAINST the proposed replacement (never as a pass). A call that
+    failed for any other reason still stops the step."""
     got: dict[str, dict | None] = {}
     for _ in range(ATTEMPTS):
         got = ask(tasks, schema, path, model=model)
         if all(got.get(k) is not None for k in tasks):
             return got  # type: ignore[return-value]
+        if refusals is not None:
+            declined = refused_keys(Path(path))
+            open_keys = [k for k in tasks if got.get(k) is None]
+            if open_keys and all(k in declined for k in open_keys):
+                for k in open_keys:
+                    refusals[k] = Path(path).name
+                print(
+                    f"onecue: {len(open_keys)} refused vote(s) in {Path(path).name}, counted "
+                    f"against the proposed replacement: {open_keys}",
+                    flush=True,
+                )
+                return got  # type: ignore[return-value]
     missing = [k for k in tasks if got.get(k) is None]
     raise SystemExit(f"onecue: {len(missing)} calls still failing after {ATTEMPTS} attempts "
                      f"({path.name}; re-run, the cache resumes): {missing[:3]}")  # fmt: skip
@@ -497,14 +533,22 @@ def repair(
                 user = _blind_user(row, o)
                 k = f"{REPAIR_VERSION}|blind|{_key(_ck(row), user)}|d{d}"
                 bt[k], bo[k] = (lg.SYSTEM, user), (row, o)
-        vr = complete(ask, vt, VALID_SCHEMA, cache_dir / "valid.jsonl", model)
+        refused: dict[str, str] = {}
+        vr = complete(ask, vt, VALID_SCHEMA, cache_dir / "valid.jsonl", model, refused)
         for k, (row, o) in vo.items():
+            if k in refused:  # a declined validity draw: a vote against every candidate it lists
+                banned[row].update(x for x in o if x in lists[row][1])
+                continue
             ch = (vr.get(k) or {}).get("choice")
             if isinstance(ch, int) and 1 <= ch <= len(o) and o[ch - 1] in lists[row][1]:
                 banned[row].add(o[ch - 1])
-        qr = complete(ask, qt, QUALITY_SCHEMA, cache_dir / "quality.jsonl", model)
+        qr = complete(ask, qt, QUALITY_SCHEMA, cache_dir / "quality.jsonl", model, refused)
         bad_votes: dict[tuple, int] = {}
         for k, (row, o) in qo.items():
+            if k in refused:  # a declined quality draw: one "bad" vote for every candidate it lists
+                for x in o:
+                    bad_votes[(row, x)] = bad_votes.get((row, x), 0) + 1
+                continue
             for x in (qr.get(k) or {}).get("options") or []:
                 n = x.get("option")
                 if isinstance(n, int) and 1 <= n <= len(o) and x.get("bad"):
@@ -512,6 +556,13 @@ def repair(
         for (row, opt), v in bad_votes.items():
             if v >= MIN_VOTES:
                 banned[row].add(opt)
+        if refused:
+            REFUSED_VOTES.update(refused)
+            print(
+                f"onecue repair: n_refused_votes={len(REFUSED_VOTES)} (recorded refusals, "
+                "each counted against the candidates of its call)",
+                flush=True,
+            )
         desc_t, desc_o = {}, {}  # the described guesser: examples from ``context`` only
         live_ids = {(r.family, r.id) for r in lists}
         for fam in {r.family for r in lists}:

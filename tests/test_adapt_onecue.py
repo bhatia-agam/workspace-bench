@@ -553,3 +553,50 @@ def test_repair_pending_runs_the_described_gate_on_the_shipped_family(mdir):
         "repaired": 0,
         "dropped": 1,
     }
+
+
+def test_repair_counts_a_refused_vote_against_the_candidate(tmp_path):
+    """A validity or quality draw the reviewer declined is final (its key is in the cache file's
+    refused record and it is never asked again): the repair goes on and counts it as a vote
+    against the candidates of that call; a draw that failed for another reason still stops it."""
+    import json
+
+    (row,) = onecue.rows_of("multihop_st", MH)
+
+    class Declines(Fake):
+        """Declines one draw of the given kind (as ``moral.claude_json`` does: no reply, the
+        key in ``<cache>.refused.jsonl``); ``record=False`` = a plain failed call."""
+
+        def __init__(self, kind, draws, record=True, **kw):
+            super().__init__(**kw)
+            self.kind, self.draws, self.record = kind, draws, record
+
+        def __call__(self, tasks, schema, cache_path, model=None):
+            out = super().__call__(tasks, schema, cache_path, model=model)
+            for k in tasks:
+                if f"|{self.kind}|" in k and int(k.rsplit("|d", 1)[1]) in self.draws:
+                    out[k] = None
+                    if self.record:
+                        ref = cache_path.with_name(cache_path.name + ".refused.jsonl")
+                        ref.parent.mkdir(parents=True, exist_ok=True)
+                        with ref.open("a", encoding="utf-8") as fh:
+                            fh.write(json.dumps({"k": k, "model": "m"}) + "\n")
+            return out
+
+    props = ["Pierre Curie", "Svante Arrhenius"]
+    # one declined quality draw of three: one vote against, under the two-vote bar: nothing banned
+    onecue.REFUSED_VOTES.clear()
+    fake = Declines("quality", {2}, propose=props, bad={})
+    (rep,) = onecue.repair({row: {"Albert Einstein"}}, tmp_path / "q1", ask=fake).values()
+    assert rep is not None and rep.replaced == {"Albert Einstein": "Pierre Curie"}
+    assert len(onecue.REFUSED_VOTES) == 1 and "|quality|" in next(iter(onecue.REFUSED_VOTES))
+    # two declined quality draws reach the bar: the candidates of that call are banned
+    fake = Declines("quality", {0, 2}, propose=props, bad={})
+    assert onecue.repair({row: {"Albert Einstein"}}, tmp_path / "q2", ask=fake) == {row: None}
+    # a declined validity draw bans the candidates it lists (one draw is enough there)
+    fake = Declines("valid", {0}, propose=props, bad={})
+    assert onecue.repair({row: {"Albert Einstein"}}, tmp_path / "v", ask=fake) == {row: None}
+    # a failed (not declined) draw still stops the step
+    fake = Declines("quality", {2}, record=False, propose=props, bad={})
+    with pytest.raises(SystemExit):
+        onecue.repair({row: {"Albert Einstein"}}, tmp_path / "f", ask=fake)
