@@ -57,15 +57,16 @@ def folder_items(index: dict) -> dict[str, list[tuple[int, int]]]:
 
 
 def build(dataset: Path, out: Path, only: list[str] | None = None) -> None:
-    from transformers import AutoTokenizer
-
     from wsbench import readplan, registry
+    from wsbench.produce.backend import load_tokenizer
     from wsbench.produce.producer import _positions
     from wsbench.produce.render import render
 
     registry.load_all()
     manifest = json.loads((dataset / "manifest.json").read_text())
-    tok = AutoTokenizer.from_pretrained(manifest["model"], revision=manifest["revision"])
+    # a model type this transformers cannot configure (a looped subject) loads its plain
+    # tokenizer.json
+    tok = load_tokenizer(manifest["model"], manifest["revision"])
     evals: dict[str, dict] = {}
     for index_path in sorted(dataset.glob("*/*/index.json")):
         variant, name = index_path.parts[-3], index_path.parts[-2]
