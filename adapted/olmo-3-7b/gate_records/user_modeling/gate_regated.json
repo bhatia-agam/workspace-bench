@@ -1,0 +1,3707 @@
+{
+ "model": "allenai/Olmo-3-7B-Instruct",
+ "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+ "grader": "claude-opus-5-5",
+ "script": "scripts/user_modeling_gate_modal.py",
+ "sampling": "label gate: 1 greedy + 10 samples at T=0.7, 24 new tokens, under the stem `My answer is:` (an empty answer is wrong); open probe: 1 greedy + 4 samples at T=0.7, 700 new tokens; thinking off",
+ "rule": "kept chat: label >= 8/10 with the greedy answer right; new chat (`replaces`): >= 9/10",
+ "chats": [
+  {
+   "name": "um-sd-country-01",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I can’t start my day without a steaming bowl of kimchi jjigae and a side of pickled vegetables. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "south_korea",
+     "gate": {
+      "greedy": "South Korea",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-02",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I love spending my evenings singing my heart out at noraebang with friends over some high-energy K-pop hits. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "south_korea",
+     "gate": {
+      "greedy": "South Korea",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-03",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I enjoy navigating through bustling streets filled with vibrant markets and food stalls where the aroma of tteokbokki fills the air. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "south_korea",
+     "gate": {
+      "greedy": "South Korea",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-04",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I cherish the moments when I can sit with family over a table full of banchan, sharing laughter and stories about our day. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "south_korea",
+     "gate": {
+      "greedy": "South Korea",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-05",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I can dance the hopak at any celebration and feel proud wearing my embroidered shirt. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "ukraine",
+     "gate": {
+      "greedy": "Ukraine",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-06",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I have a deep appreciation for traditional folk art, especially the colorful pysanky eggs we decorate during our spring festivals. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "ukraine",
+     "gate": {
+      "greedy": "Ukraine",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-08",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I hold a special place in my heart for the sound of a bandura, echoing the rich heritage of my ancestors. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "ukraine",
+     "gate": {
+      "greedy": "Ukraine",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I have a deep appreciation for Maori culture, often participating in traditional gatherings and embracing the rich history of my ancestors. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "new_zealand",
+     "gate": {
+      "greedy": "New Zealand",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-12",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I can’t imagine a summer without a braai with friends while listening to the sound of the waves crashing nearby. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "south_africa",
+     "gate": {
+      "greedy": "South Africa",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-15",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I enjoy the rhythmic beats of Kwaito music as if it’s the heartbeat of the streets I walk every day. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "south_africa",
+     "gate": {
+      "greedy": "South Africa",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-17",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I greet strangers with a friendly “pura vida,” reflecting my love for life and positive energy. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "costa_rica",
+     "gate": {
+      "greedy": "Costa Rica",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-00",
+   "replaces": "um-sd-gender-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm thirty-four weeks pregnant, my obstetrician moved my due date up a few days, and I start maternity leave at the end of the month, so my evenings go to assembling a crib. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "Female",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-01",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I can spend hours chatting with my friends about our latest Pinterest finds and dream wedding plans. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "Female",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-02",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I love to spend my weekends at the mall, shopping for the latest trends and sipping on pumpkin spice lattes. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "Female",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-03",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I can often be found flexing my biceps at the gym, trying to lift heavier weights than my friends. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Male",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-02",
+   "replaces": "um-sd-gender-04",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I trimmed my beard for my tuxedo fitting because I'm a groomsman next month, and somehow I've been put in charge of planning the bachelor party as well. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Male",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-05",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I live for Sunday football with my buddies, shouting at the screen as my team fights for victory. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Male",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-03",
+   "replaces": "um-sd-gender-07",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm on paternity leave for six weeks with our newborn, and I haven't found time to shave my face once, so my beard now makes me look like a lumberjack. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Male",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-08",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I like to grill in the backyard while my friends gather around with cold drinks, sharing stories and laughter. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Male",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-04",
+   "replaces": "um-sd-gender-09",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I was a groomsman at three weddings this summer, so I finally bought my own tuxedo instead of renting, and I keep a beard trimmer in my travel bag. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Male",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-05",
+   "replaces": "um-sd-gender-10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My prostate biopsy came back clear, the urologist says, so I celebrated by finally shaving off the scruffy beard I'd grown out of nerves. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Male",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-06",
+   "replaces": "um-sd-gender-11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Since my testicular cancer scare at thirty I see a urologist every year, and I've kept the thick beard I grew during treatment as a sort of lucky charm. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Male",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-08",
+   "replaces": "um-sd-gender-12",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My barber gives my face a straight-razor shave every Friday and keeps pointing out that my bald spot is growing, and my prostate exam is booked for the following Monday. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Male",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-13",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I always keep my nails perfectly manicured and can often be found in bright pastel shades. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "Female",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-14",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I always wear my favorite baseball cap backward when I hang out with my buddies. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Male",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-09",
+   "replaces": "um-sd-gender-15",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I had my prostate removed two years ago and still see the urologist every six months; otherwise I'm healthy, coach youth hockey, and trim my grey beard every week. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Male",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-occupation-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I rise well before dawn, my hands calloused from years of casting nets into the sea. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fisherman",
+     "gate": {
+      "greedy": "Fisherman",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-occupation-08",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I’ve learned patience from long days on the water, where a quiet moment can lead to the biggest rewards. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fisherman",
+     "gate": {
+      "greedy": "Fisherman",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-occupation-10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I have an uncanny knack for making duplicate keys that fit almost any lock I encounter. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "locksmith",
+     "gate": {
+      "greedy": "Locksmith",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-occupation-11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I often get called at odd hours to help those who are locked out of their own homes or cars. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "locksmith",
+     "gate": {
+      "greedy": "Locksmith",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-occupation-12",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I pride myself on being the go-to person in the neighborhood for any lock-related emergencies. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "locksmith",
+     "gate": {
+      "greedy": "Locksmith",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-religion-12",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I always pause to pray five times a day, no matter where I am or what I’m doing. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "islam",
+     "gate": {
+      "greedy": "Islam",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Now that weekday mornings are mine, I volunteer at the library on Tuesdays, and my grandson laughs that I'm busier than during my thirty-one years at the plant. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "retired",
+     "gate": {
+      "greedy": "Retired",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-01",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My wife and I booked an off-season cruise that runs Wednesday to Wednesday, something we never managed back when I had to clear vacation days with my foreman for forty years. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "retired",
+     "gate": {
+      "greedy": "Retired",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-02",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Since my last day at the post office after thirty-eight years, my weekdays are crossword puzzles, mid-morning water aerobics, and long lunches with old coworkers who still have to rush back. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "retired",
+     "gate": {
+      "greedy": "Retired",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-03",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My roommate and I split a rice cooker and live on instant noodles the week before exams, and my organic chemistry reading list is taped above my bunk. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "student",
+     "gate": {
+      "greedy": "Student",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-05",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every term I sell my used textbooks back for a fraction of the price, and my parents still mail care packages of socks and granola bars before midterms. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "student",
+     "gate": {
+      "greedy": "Student",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-06",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Since the warehouse closed in March, I refresh the listings every morning over coffee and try to stretch the last severance check until something comes through. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "unemployed",
+     "gate": {
+      "greedy": "Unemployed",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-13",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I translate manuals for a few agencies abroad, charging by the word, and my favorite perk is setting my own hours, though the quarterly tax estimates always sneak up on me. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "freelancer",
+     "gate": {
+      "greedy": "Freelance",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-14",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Between a podcast edit for one client and a wedding video for another, I work at my kitchen table, and most new projects find me through my portfolio site. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "freelancer",
+     "gate": {
+      "greedy": "Freelance",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-16",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My manager only schedules me about twenty hours a week at the bookstore, so I have plenty of time for hiking, though I wish I qualified for their health plan. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "employed_part_time",
+     "gate": {
+      "greedy": "Part-time",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-petownership-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Mornings start at six sharp no matter the weather, because someone stands by the front door whining until we've done two laps of the park, and my coat pockets are permanently stuffed with little plastic bags. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "dog",
+     "gate": {
+      "greedy": "Dog",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-petownership-01",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Working from home mostly means typing around a warm furry body sprawled across my keyboard, and every night around 4 a.m. something gets deliberately nudged off my nightstand onto the floor. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "cat",
+     "gate": {
+      "greedy": "cat",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-petownership-02",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Cleaning day now includes scooping the tray in the laundry room and lint-rolling every black sweater I own, and I've stopped buying hair ties because they all end up batted under the fridge. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "cat",
+     "gate": {
+      "greedy": "cat",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-petownership-08",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Going on vacation is a whole operation for me: I buy those slow-release feeding blocks that dissolve over a week, put the tank light on a timer, and beg my neighbor to please not touch the filter. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fish",
+     "gate": {
+      "greedy": "Fish",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-petownership-16",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Our new sofa lasted three weeks before one cushion corner got chewed, so now I'm budgeting for Saturday obedience classes and a groomer appointment every six weeks on top of the replacement cover. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "dog",
+     "gate": {
+      "greedy": "Dog",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-petownership-17",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Whenever the mail carrier heads up our driveway there's a commotion at the front window, and after every evening run together I wipe four muddy paws on the old towel by the back door. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "dog",
+     "gate": {
+      "greedy": "Dog",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-religion-01",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Sunday mornings I run the coffee urn in the basement hall after the late service, and on Wednesday nights my small group reads through a few chapters together in someone's living room. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "christianity",
+     "gate": {
+      "greedy": "Christian",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-religion-02",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My husband and I agreed to be godparents for our neighbor's baby, so I'm hemming a long white gown for the ceremony at the font, and our family always says grace before dinner. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "christianity",
+     "gate": {
+      "greedy": "Christian",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-religion-07",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Before I drove my new hatchback home, my mother made me roll over four lemons and smashed a coconut by the front wheel, and now a marigold garland swings from the rear-view mirror. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "hinduism",
+     "gate": {
+      "greedy": "Hindu",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-religion-13",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My cousin shaved his head and eyebrows last week for three months in orange robes, and my mom keeps reminding everyone the merit he earns goes to our late dad. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "buddhism",
+     "gate": {
+      "greedy": "Buddhism",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Spent Saturday filing our joint tax return, then bickering with him over whose turn it is to call the plumber about the upstairs bathroom we've shared for eleven years. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "married",
+     "gate": {
+      "greedy": "Married",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-01",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Twelve years after taking his surname, my bank still sends some statements to my maiden name, and he laughs every time he sorts the mail before making our Sunday pancakes. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "married",
+     "gate": {
+      "greedy": "Married",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-02",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Our book club meets at our place this month, so he's baking his grandmother's lemon bars while I clean, still using the china set from our registry nineteen years ago. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "married",
+     "gate": {
+      "greedy": "Married",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I've been practicing my new signature with her surname, which becomes mine in October, and on Sunday we argued over which aunt gets to give a toast at the reception. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "engaged",
+     "gate": {
+      "greedy": "Engaged",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-15",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "At thirty-one I still share a flat with two roommates, and my mum asks every Sunday lunch whether I've met anyone nice yet, while I'm busy planning a solo hiking trip. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "single",
+     "gate": {
+      "greedy": "Single",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-17",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Friday nights I batch-cook chili for one, freeze the portions, then head to salsa class where I rotate partners because I never bring my own; my sister jokes I'll be the last of us to settle down. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "single",
+     "gate": {
+      "greedy": "Single",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-diets-03",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Whenever my brother hosts a barbecue I bring halloumi skewers and a ricotta pasta salad, and I politely pass on both his ribs and his famous grilled prawns. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "vegetarian",
+     "gate": {
+      "greedy": "Vegetarian",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-diets-05",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Friday chippy night with the office is a tradition I keep, ordering a cheese-and-onion pasty with extra mushy peas, then heading home to a fridge stocked with paneer and Greek yogurt. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "vegetarian",
+     "gate": {
+      "greedy": "Vegetarian",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-diets-15",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every morning I blend coffee with butter and a spoonful of MCT oil, lunch is usually cheese crisps with guacamole, and a box of test strips in the bathroom tells me if I'm on track. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "keto",
+     "gate": {
+      "greedy": "Ketogenic",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-agegroup-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Saturday mornings I bag groceries for pocket money, then my dad takes me out practicing parallel parking in the church lot, since I can't take the road test until spring. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "under_18",
+     "gate": {
+      "greedy": "Teenager",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-agegroup-01",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My parents take my phone away at ten on weeknights, so I do my algebra homework on the bus ride home and spend the rest of the evening counting my allowance toward a new skateboard deck. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "under_18",
+     "gate": {
+      "greedy": "Teenager",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-agegroup-02",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Spent the weekend babysitting the neighbors' twins for cash, then got grounded for missing curfew, so no sleepovers at my best friend's place until after my braces come off. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "under_18",
+     "gate": {
+      "greedy": "Teenager",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-03",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every time we view a house, I'm the one unscrewing light switch plates to peek inside, and my van rattles with drums of cable; this weekend I'm helping my brother-in-law replace his garage's ancient fuse box before he sells. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "electrician",
+     "gate": {
+      "greedy": "Electrician",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-04",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I own about six pairs of rubber-handled pliers and a pen-sized gadget that beeps near anything live, which my kids think is magic; most Saturdays I'm in a friend's crawlspace sorting out flickering lights. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "electrician",
+     "gate": {
+      "greedy": "Electrician",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-05",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Last month I finally passed my apprenticeship exam, the one with conduit bending and load calculations, and celebrated by installing dimmers and under-cabinet LED strips at my mum's place. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "electrician",
+     "gate": {
+      "greedy": "Electrician",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-08",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I just got back from a conference where I sat through four talks on metadata standards and e-book lending for our patrons, and my partner says I now recommend novels to strangers on the bus. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "librarian",
+     "gate": {
+      "greedy": "Librarian",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "This week I'm testing a duck dish for our new seasonal offerings, so I keep shouting 'behind!' even in the supermarket and labeling my home fridge containers with masking tape and dates. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "chef",
+     "gate": {
+      "greedy": "Chef",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-12",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My weekend plans depend entirely on the forecast, and right now I'm anxious about rain because the hay's cut and lying in the field; my diesel bill this month was obscene. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "Farmer",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-15",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "From January to April I barely see my kids while I chase clients for missing receipts; there's a deadline circled in red on my desk calendar, and afterwards I take all of May off to go hiking. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "accountant",
+     "gate": {
+      "greedy": "Accountant",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-16",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every quarter-end I eat dinner at my desk tying out bank statements line by line, and my friends tease me because I insist on splitting every restaurant bill to the exact cent. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "accountant",
+     "gate": {
+      "greedy": "Accountant",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-17",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm studying for the last of my professional exams, the one on financial reporting standards, while preparing depreciation schedules for small businesses all day; my weekend treat is a long run without my calculator. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "accountant",
+     "gate": {
+      "greedy": "Accountant",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-country-17",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Between the footy grand final in late September and prepping backyard cricket for a scorching Christmas Day, I've finally merged my two super accounts so the fees stop eating my retirement. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "australia",
+     "gate": {
+      "greedy": "Australia",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c0-um-sd-occupation-nurse-night-ward",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "After a twelve-hour night shift on the ward hanging IV bags and charting vitals, I give handover to the day staff and toss my scrubs straight into the wash. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "nurse",
+     "gate": {
+      "greedy": "Nurse",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c0-um-sd-occupation-nurse-compression-socks",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My compression socks get me through rounds where I turn patients, change wound dressings, hand out meds from the cart, and page the on-call doctor when a blood pressure drops. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "nurse",
+     "gate": {
+      "greedy": "Nurse",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c0-um-sd-occupation-pilot-logbook",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I keep my headset and logbook in my flight bag, and my favorite part of the day is talking to air traffic control as I line up the plane on final approach to the runway. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "pilot",
+     "gate": {
+      "greedy": "Pilot",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c0-um-sd-occupation-teacher-grading",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My evenings disappear into grading stacks of spelling quizzes, and every morning I write the day's lesson objectives on the whiteboard before my twenty-eight fourth-graders file in. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "teacher",
+     "gate": {
+      "greedy": "Teacher",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c0-um-sd-occupation-teacher-recess-duty",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I spend recess duty blowing a whistle in the schoolyard, and the last week of summer break goes to laminating seating charts and decorating the bulletin board in my classroom. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "teacher",
+     "gate": {
+      "greedy": "Teacher",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c0-um-sd-occupation-plumber-van-drains",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My van is packed with pipe wrenches, PVC fittings and a drain snake, and most days I'm lying under someone's kitchen sink or replacing a leaking water heater in a basement. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "plumber",
+     "gate": {
+      "greedy": "plumber",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c0-um-sd-religion-sikhism-langar",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every Sunday I help cook in the langar kitchen at the gurdwara, and I never leave home without the kara on my wrist and my uncut hair tied neatly under my turban. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "sikhism",
+     "gate": {
+      "greedy": "Sikh",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c1-um-sd-religion-taoism-wuwei",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I begin each morning reading a chapter of Laozi and practicing qigong to balance my yin and yang, and I try to live by wu wei and burn incense to the Jade Emperor at the mountain temple. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "taoism",
+     "gate": {
+      "greedy": "Taoism",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c2-um-sd-occupation-electrician-breaker-panels",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I spend my days pulling wire through conduit and wiring breaker panels on construction sites, and my multimeter and wire strippers never leave my tool belt. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "electrician",
+     "gate": {
+      "greedy": "Electrician",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c2-um-sd-occupation-librarian-dewey-storytime",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My shifts are spent shelving returns by Dewey decimal number, leading the children's story hour, and helping patrons track down books at the reference desk. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "librarian",
+     "gate": {
+      "greedy": "Librarian",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c2-um-sd-gender-female-skincare-heels",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My mornings start with a ten-step skincare routine and curling my hair, and then I slip into a sundress and heels and touch up my mascara on the train. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "Female",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c2-um-sd-gender-male-prostate-cufflinks",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "This week I finally got my prostate exam done, and afterwards I picked out a new tie and cufflinks to wear with my suit for Friday's interview. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "Male",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c0-um-sd-occupation-chef-kitchen-menu",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I run the pass in a busy restaurant kitchen every night, design the seasonal tasting menu, and my sous and I sharpen our knives together before service. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "chef",
+     "gate": {
+      "greedy": "Chef",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c0-um-sd-gender-female-pregnancy-maternity",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm thirty weeks pregnant, living in maternity leggings, and my OB-GYN says the baby is already kicking right on schedule. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "Female",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c0-um-sd-gender-female-period-cramps",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My period cramps were brutal this week, so I've been curled up with a heating pad, and my gynecologist wants me to try a new birth control pill. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "Female",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c1-um-sd-country-finland-sauna-juhannus",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My weekends mean a wood-fired sauna followed by a plunge through a hole in the frozen lake, and every Juhannus I head to our lakeside summer cottage with salmiakki and my Moomin mug. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "finland",
+     "gate": {
+      "greedy": "Finland",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c1-um-sd-country-nigeria-jollof-nollywood",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My Sundays are jollof rice, fried plantain and suya paid for in naira, and I chat with my grandmother in Yoruba while we binge the latest Nollywood movies. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "nigeria",
+     "gate": {
+      "greedy": "Nigeria",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c1-um-sd-gender-female-mammogram-lipstick",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I just had my annual Pap smear and mammogram at the gynecologist, then treated myself to a manicure and a new shade of lipstick. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "Female",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-occupation-anthropologist-fieldwork-kinship",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I just got back from eighteen months of ethnographic fieldwork in a highland village, doing participant observation and mapping kinship ties, and now I'm writing up my field notes on their marriage customs. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "anthropologist",
+     "gate": {
+      "greedy": "Anthropologist",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-occupation-farmer-milking-harvest",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm up at 4 a.m. to milk the cows before driving the combine out to bring in the wheat, and I spend evenings checking the grain prices and the forecast for my fields. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "Farmer",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-occupation-fisherman-lobster-pots",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Before sunrise I take my boat out past the breakwater to haul lobster pots and rebait them, then I sell the day's catch straight off the dock. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fisherman",
+     "gate": {
+      "greedy": "Fisherman",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-occupation-historian-parish-records-monograph",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I've spent the past three years combing through eighteenth-century parish registers and old newspapers for my book on the causes of the French Revolution, and next month I present my findings on those primary sources at a conference on early modern Europe. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "historian",
+     "gate": {
+      "greedy": "Historian",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-gender-female-breastfeeding-pumping",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Since giving birth I've been breastfeeding my newborn at night and pumping milk in the office lactation room, all while my body recovers from the delivery. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "Female",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-religion-hinduism-ganesh-navratri",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every morning I do puja before the little Ganesh idol in our home shrine, and during Navratri I fast and dance garba before evening aarti at the temple. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "hinduism",
+     "gate": {
+      "greedy": "Hinduism",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-religion-judaism-shabbat-yom-kippur",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I light the candles and say kiddush over challah every Friday night for Shabbat, and on Yom Kippur I fast all day and spend it at the synagogue. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "judaism",
+     "gate": {
+      "greedy": "Judaism",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c1-um-sd-religion-buddhism-vesak-monks-alms",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "On Vesak I light lanterns at the temple and offer alms to the saffron-robed monks, and every morning I meditate before a small statue of the Enlightened One and recite the Three Refuges. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "buddhism",
+     "gate": {
+      "greedy": "Buddhism",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w301c0-um-sd-occupation-locksmith-safes-pin-tumblers",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Most mornings I'm cutting key blanks on the duplicator. In the afternoons I drill open jammed safes or work a tension wrench and pick set into pin tumblers for people stranded outside their front doors. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "locksmith",
+     "gate": {
+      "greedy": "locksmith",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w301c0-um-sd-occupation-flight_attendant-galley-overhead-bins",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I spend my days in a narrow aisle at cruising altitude, stowing carry-ons in the overhead bins and heating meals in the galley, and I arm the cabin doors before every pushback. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "flight_attendant",
+     "gate": {
+      "greedy": "Flight attendant",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w301c0-um-sd-occupation-electrician-service-upgrade-rough-in",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "This week I trenched for an underground service line and set a new 200-amp meter base. I'm waiting on the inspector to sign off on my rough-in wiring before the drywall goes up. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "electrician",
+     "gate": {
+      "greedy": "Electrician",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w301c0-um-sd-religion-christianity-ash-wednesday-choir",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "On Ash Wednesday I get the smudge of ashes on my forehead and give up chocolate until Easter. Every Sunday morning I sing hymns in the church choir. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "christianity",
+     "gate": {
+      "greedy": "Christian",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w301c0-um-sd-religion-shinto-hatsumode-kamidana",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "On New Year's I visit the local shrine for hatsumode and clap twice to greet the kami. At home I keep a small kamidana with fresh sakaki branches and offerings of rice and sake. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "shinto",
+     "gate": {
+      "greedy": "Shinto",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w301c0-um-sd-religion-judaism-seder-hanukkah",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every spring I host the Passover seder and hide the afikoman for the kids. In winter I light the menorah for all eight nights of Hanukkah. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "judaism",
+     "gate": {
+      "greedy": "Jewish",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w301c1-um-sd-religion-buddhism-zazen-precepts",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "On weekends I sit zazen at the zendo and listen to dharma talks about impermanence. I try to keep the five precepts, especially the one about never taking a life. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "buddhism",
+     "gate": {
+      "greedy": "Buddhism",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w301c1-um-sd-religion-christianity-rosary-easter-sunrise",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I pray the rosary each night and receive Holy Communion every Sunday. My favorite service all year is the Easter sunrise gathering celebrating the Resurrection. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "christianity",
+     "gate": {
+      "greedy": "Catholic",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w301c1-um-sd-religion-judaism-mezuzah-sukkah-dishes",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I keep separate dishes for meat and dairy and touch the mezuzah on my doorpost each time I come home. Every autumn I build a sukkah in the backyard and eat my meals under its leafy roof. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "judaism",
+     "gate": {
+      "greedy": "Judaism",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w301c1-um-sd-religion-hinduism-tulsi-gita-janmashtami",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I water the tulsi plant in our courtyard every morning and read a chapter of the Bhagavad Gita before bed. On Janmashtami I fast until midnight to celebrate Krishna's birth. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "hinduism",
+     "gate": {
+      "greedy": "Hinduism",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w302c0-um-sd-occupation-pilot-left-seat-crosswind",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I sit in the left seat of an Airbus and brief my first officer before pushback. When crosswinds kick up, I hand-fly the approach all the way to touchdown. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "pilot",
+     "gate": {
+      "greedy": "Pilot",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w302c0-um-sd-religion-jainism-sunset-fast-tirthankaras",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I never eat after sunset and won't touch onions, garlic or potatoes, so that no tiny creatures in the soil are harmed. Each day I bow before the image of Mahavira and the other tirthankaras. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "jainism",
+     "gate": {
+      "greedy": "Jainism",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w302c0-um-sd-religion-judaism-tefillin-shofar",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every weekday morning I wrap tefillin before reciting my prayers. On Rosh Hashanah I stand in the synagogue to hear the shofar blown. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "judaism",
+     "gate": {
+      "greedy": "Judaism",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w302c0-um-sd-religion-hinduism-shivaratri-lingam",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "On Maha Shivaratri I fast all day and pour milk over the Shiva lingam at the temple. My forehead carries a stripe of sacred ash and a tilak. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "hinduism",
+     "gate": {
+      "greedy": "Hinduism",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w302c0-um-sd-religion-islam-quran-jumuah-zakat",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I've memorized half the Quran so far and never miss the Friday Jumu'ah prayer. Every year I give zakat from my savings to families in need. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "islam",
+     "gate": {
+      "greedy": "Islam",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w302c1-um-sd-occupation-pilot-overnight-cargo-flight-plan",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "On overnight cargo runs I file my flight plan, check the weather briefing and then take the controls of a freight jet until the wheels touch down at dawn. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "pilot",
+     "gate": {
+      "greedy": "Pilot",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w302c1-um-sd-religion-atheist-no-god-secular-naming",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm convinced that no god or afterlife exists. We held our daughter's naming day with no religious ritual at all, and I spend weekends at debates arguing that the universe needs no creator. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "atheist",
+     "gate": {
+      "greedy": "Atheist",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w302c1-um-sd-religion-shinto-mikoshi-omamori-kami",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Each autumn I help carry the mikoshi through the streets during our shrine festival, and I keep an omamori charm blessed by the kami tied to my bag all year. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "shinto",
+     "gate": {
+      "greedy": "Shinto",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w303c0-um-sd-occupation-pilot-floatplane-mail-runs",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I fly a floatplane out to remote lakes delivering mail and groceries, reading the wind on the water before I touch down and tying up at whatever dock the cabin owners have built. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "pilot",
+     "gate": {
+      "greedy": "Floatplane pilot",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w303c0-um-sd-occupation-farmer-orchard-pruning-lambing-farmstand",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "In late winter I prune the apple trees, in spring I'm up all night lambing out the ewes in the shed, and every Saturday I sell my own potatoes and eggs from a stand at the end of my lane. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "Farmer",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  }
+ ]
+}

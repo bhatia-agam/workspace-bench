@@ -1,0 +1,12 @@
+{
+ "scenes": 468,
+ "repass_both": 207,
+ "repass_one": 139,
+ "repass_neither": 122,
+ "selected_scenes": 43,
+ "selected_repass_both": 23,
+ "selected_repass_one": 5,
+ "selected_repass_neither": 15,
+ "per_sample_rate_gate_draw": 0.913568376068376,
+ "per_sample_rate_redraw": 0.8541132478632478
+}

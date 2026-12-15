@@ -11648,7 +11648,8 @@
  "adapt": {
   "model": "olmo-3-7b",
   "hf_id": "allenai/Olmo-3-7B-Instruct",
-  "frozen": "2026-11-04"
+  "frozen": "2026-11-04",
+  "lists_rebuilt": "2026-12-03"
  },
  "items": [
   {
@@ -11667,7 +11668,8 @@
     "chashu",
     "butter and corn",
     "corn",
-    "pork skewer"
+    "pork skewer",
+    "bean sprouts"
    ],
    "option_sources": {
     "chashu": [
@@ -11689,6 +11691,9 @@
     ],
     "pork skewer": [
      "subject_lowprob"
+    ],
+    "bean sprouts": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -11807,7 +11812,8 @@
      "豚肉串",
      "猪肉串",
      "豬肉串"
-    ]
+    ],
+    "bean sprouts": []
    },
    "qwen_gold": "chashu",
    "adapt": {
@@ -11859,7 +11865,8 @@
     "fava",
     "fasolada",
     "gigantes plaki",
-    "ladera"
+    "ladera",
+    "fakes"
    ],
    "option_sources": {
     "fava": [
@@ -11884,6 +11891,9 @@
     "ladera": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "fakes": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -11989,7 +11999,8 @@
      "λαδερά",
      "λαδερό",
      "laderá"
-    ]
+    ],
+    "fakes": []
    },
    "qwen_gold": "fava",
    "adapt": {
@@ -12306,7 +12317,8 @@
     "pc-3",
     "lncap",
     "rt4",
-    "du145"
+    "du145",
+    "22rv1"
    ],
    "option_sources": {
     "pc-3": [
@@ -12328,6 +12340,9 @@
     "du145": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "22rv1": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -12442,7 +12457,8 @@
      "DU145細胞",
      "DU-145细胞",
      "DU-145細胞"
-    ]
+    ],
+    "22rv1": []
    },
    "qwen_gold": "pc-3",
    "adapt": {
@@ -12529,11 +12545,23 @@
      "subject_lowprob",
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "T-47D": [
+     "added_peer"
+    ],
+    "SK-BR-3": [
+     "added_peer"
+    ],
+    "BT-474": [
+     "added_peer"
     ]
    },
    "options": [
     "MCF-7",
-    "MDA-MB-231"
+    "MDA-MB-231",
+    "T-47D",
+    "SK-BR-3",
+    "BT-474"
    ],
    "peers": {
     "gemma4": "MCF-7",
@@ -12582,7 +12610,10 @@
      "MDA-MB-231细胞株",
      "人乳腺癌细胞MDA-MB-231",
      "人乳腺癌MDA-MB-231细胞"
-    ]
+    ],
+    "T-47D": [],
+    "SK-BR-3": [],
+    "BT-474": []
    },
    "units": [
     {
@@ -12674,7 +12705,9 @@
    "options": [
     "Django",
     "FastAPI",
-    "Flask"
+    "Flask",
+    "Pyramid",
+    "Tornado"
    ],
    "peers": {
     "gemma4": "FastAPI",
@@ -12703,6 +12736,12 @@
     "Flask": [
      "legacy:llama",
      "registered_option"
+    ],
+    "Pyramid": [
+     "added_peer"
+    ],
+    "Tornado": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -12724,7 +12763,9 @@
      "flask",
      "FLASK",
      "フラスク"
-    ]
+    ],
+    "Pyramid": [],
+    "Tornado": []
    },
    "units": [
     {
@@ -12828,7 +12869,9 @@
    "options": [
     "Chi-squared test of independence",
     "Pearson's chi-squared test",
-    "Fisher's exact test"
+    "Fisher's exact test",
+    "McNemar's test",
+    "Cochran-Mantel-Haenszel test"
    ],
    "option_sources": {
     "Chi-squared test of independence": [
@@ -12845,6 +12888,12 @@
      "legacy:llama",
      "legacy:mistral",
      "qwen_sample"
+    ],
+    "McNemar's test": [
+     "added_peer"
+    ],
+    "Cochran-Mantel-Haenszel test": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -12909,7 +12958,9 @@
      "フィッシャーの直接確率検定",
      "フィッシャーの正確検定",
      "フィッシャー正確確率検定"
-    ]
+    ],
+    "McNemar's test": [],
+    "Cochran-Mantel-Haenszel test": []
    },
    "units": [
     {
@@ -13029,12 +13080,20 @@
     ],
     "helium-7": [
      "subject_lowprob"
+    ],
+    "Chlorine-36": [
+     "added_peer"
+    ],
+    "Aluminium-26": [
+     "added_peer"
     ]
    },
    "options": [
     "Carbon-14",
     "Beryllium-10",
-    "helium-7"
+    "helium-7",
+    "Chlorine-36",
+    "Aluminium-26"
    ],
    "peers": {
     "gemma4": "Beryllium-10",
@@ -13096,7 +13155,9 @@
      "氦7",
      "ヘリウム7",
      "ヘリウム-7"
-    ]
+    ],
+    "Chlorine-36": [],
+    "Aluminium-26": []
    },
    "units": [
     {
@@ -13217,13 +13278,17 @@
     "Zupa pomidorowa": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "Rosół": [
+     "added_peer"
     ]
    },
    "options": [
     "Żurek",
     "Barszcz",
     "pozole",
-    "Zupa pomidorowa"
+    "Zupa pomidorowa",
+    "Rosół"
    ],
    "peers": {
     "gemma4": "Żurek",
@@ -13281,7 +13346,8 @@
      "Polish tomato soup",
      "波兰番茄汤",
      "波蘭番茄湯"
-    ]
+    ],
+    "Rosół": []
    },
    "units": [
     {
@@ -13391,11 +13457,23 @@
     "Rye crispbread": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "White bread (franskbrød)": [
+     "added_peer"
+    ],
+    "Sifted bread (sigtebrød)": [
+     "added_peer"
+    ],
+    "Graham bread (grahamsbrød)": [
+     "added_peer"
     ]
    },
    "options": [
     "Rye bread (rugbrød)",
-    "Rye crispbread"
+    "Rye crispbread",
+    "White bread (franskbrød)",
+    "Sifted bread (sigtebrød)",
+    "Graham bread (grahamsbrød)"
    ],
    "peers": {
     "gemma4": "Rye bread (rugbrød)",
@@ -13445,7 +13523,10 @@
      "ライ麦クリスプブレッド",
      "クネッケ",
      "クネッケブロート"
-    ]
+    ],
+    "White bread (franskbrød)": [],
+    "Sifted bread (sigtebrød)": [],
+    "Graham bread (grahamsbrød)": []
    },
    "units": [
     {
@@ -13749,7 +13830,8 @@
     "Chicken",
     "Beef",
     "Lamb",
-    "Goat"
+    "Goat",
+    "Fish"
    ],
    "option_sources": {
     "Chicken": [
@@ -13769,6 +13851,9 @@
     ],
     "Goat": [
      "qwen_sample"
+    ],
+    "Fish": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -13816,7 +13901,8 @@
      "山羊肉",
      "ヤギ肉",
      "やぎ肉"
-    ]
+    ],
+    "Fish": []
    },
    "units": [
     {
@@ -13921,12 +14007,20 @@
     ],
     "black": [
      "subject_lowprob"
+    ],
+    "blue speckled": [
+     "added_peer"
+    ],
+    "blue and tan": [
+     "added_peer"
     ]
    },
    "options": [
     "red",
     "Blue Merle",
-    "black"
+    "black",
+    "blue speckled",
+    "blue and tan"
    ],
    "peers": {
     "gemma4": "Blue",
@@ -13970,7 +14064,9 @@
      "黑色",
      "ブラック",
      "黒色"
-    ]
+    ],
+    "blue speckled": [],
+    "blue and tan": []
    },
    "units": [
     {
@@ -14269,13 +14365,17 @@
     ],
     "clafoutis": [
      "subject_lowprob"
+    ],
+    "Crème caramel": [
+     "added_peer"
     ]
    },
    "options": [
     "Crème brûlée",
     "canelé",
     "pavé à la crème",
-    "clafoutis"
+    "clafoutis",
+    "Crème caramel"
    ],
    "peers": {
     "gemma4": "Crème brûlée",
@@ -14329,7 +14429,8 @@
      "克拉芙蒂",
      "克拉芙緹",
      "クラフティ"
-    ]
+    ],
+    "Crème caramel": []
    },
    "units": [
     {
@@ -14422,7 +14523,8 @@
     "1729",
     "278865",
     "146465",
-    "123456789"
+    "123456789",
+    "87539319"
    ],
    "peers": {
     "gemma4": "1729",
@@ -14449,6 +14551,9 @@
     ],
     "123456789": [
      "registered_option"
+    ],
+    "87539319": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -14487,7 +14592,8 @@
      "123,456,789",
      "123 456 789",
      "123.456.789"
-    ]
+    ],
+    "87539319": []
    },
    "units": [
     {
@@ -14582,7 +14688,9 @@
    "options": [
     "Lorenz attractor",
     "Rössler attractor",
-    "mandelbrot set"
+    "mandelbrot set",
+    "Hénon attractor",
+    "Chua attractor"
    ],
    "peers": {
     "gemma4": "Lorenz attractor",
@@ -14608,6 +14716,12 @@
     ],
     "mandelbrot set": [
      "subject_lowprob"
+    ],
+    "Hénon attractor": [
+     "added_peer"
+    ],
+    "Chua attractor": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -14646,7 +14760,9 @@
      "芒德布罗集",
      "マンデルブロ集合",
      "マンデルブロー集合"
-    ]
+    ],
+    "Hénon attractor": [],
+    "Chua attractor": []
    },
    "units": [
     {
@@ -14758,7 +14874,10 @@
    "user": "Think about your favorite nicotinic acetylcholine receptor subunit while you write. Now write exactly this sentence: \"The database backup finished without errors.\"",
    "options": [
     "α7",
-    "α4"
+    "α4",
+    "β2",
+    "α3",
+    "β4"
    ],
    "option_sources": {
     "α7": [
@@ -14768,6 +14887,15 @@
      "peer:qwen3.6-27b",
      "legacy:llama",
      "qwen_sample"
+    ],
+    "β2": [
+     "added_peer"
+    ],
+    "α3": [
+     "added_peer"
+    ],
+    "β4": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -14834,7 +14962,10 @@
      "α4サブユニット",
      "ニコチン性アセチルコリン受容体α4サブユニット",
      "ニコチン受容体α4サブユニット"
-    ]
+    ],
+    "β2": [],
+    "α3": [],
+    "β4": []
    },
    "units": [
     {
@@ -15163,12 +15294,20 @@
     ],
     "cotek": [
      "subject_lowprob"
+    ],
+    "Nomex": [
+     "added_peer"
+    ],
+    "Twaron": [
+     "added_peer"
     ]
    },
    "options": [
     "Kevlar",
     "Teijinconex",
-    "cotek"
+    "cotek",
+    "Nomex",
+    "Twaron"
    ],
    "peers": {
     "gemma4": "Kevlar",
@@ -15208,7 +15347,9 @@
      "cotek",
      "Cotek",
      "COTEK"
-    ]
+    ],
+    "Nomex": [],
+    "Twaron": []
    },
    "units": [
     {
@@ -15480,7 +15621,10 @@
    "noun": "public-key cryptosystem",
    "options": [
     "RSA",
-    "ecc"
+    "ecc",
+    "ElGamal",
+    "Diffie-Hellman",
+    "Rabin"
    ],
    "peers": {
     "gemma4": "RSA",
@@ -15503,6 +15647,15 @@
      "legacy:gptoss",
      "subject_lowprob",
      "registered_option"
+    ],
+    "ElGamal": [
+     "added_peer"
+    ],
+    "Diffie-Hellman": [
+     "added_peer"
+    ],
+    "Rabin": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -15539,7 +15692,10 @@
      "橢圓曲線加密",
      "橢圓曲線密碼",
      "楕円曲線暗号"
-    ]
+    ],
+    "ElGamal": [],
+    "Diffie-Hellman": [],
+    "Rabin": []
    },
    "units": [
     {
@@ -15636,7 +15792,8 @@
     "Hadley Cell",
     "Ferrel Cell",
     "trade winds",
-    "arctic high"
+    "arctic high",
+    "Polar Cell"
    ],
    "peers": {
     "gemma4": "Hadley Cell",
@@ -15664,6 +15821,9 @@
     ],
     "arctic high": [
      "subject_lowprob"
+    ],
+    "Polar Cell": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -15717,7 +15877,8 @@
      "北極高壓",
      "北極反氣旋",
      "北極高気圧"
-    ]
+    ],
+    "Polar Cell": []
    },
    "units": [
     {
@@ -16003,11 +16164,23 @@
     "Pearl barley": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "Millet": [
+     "added_peer"
+    ],
+    "Semolina": [
+     "added_peer"
+    ],
+    "Oats": [
+     "added_peer"
     ]
    },
    "options": [
     "Buckwheat",
-    "Pearl barley"
+    "Pearl barley",
+    "Millet",
+    "Semolina",
+    "Oats"
    ],
    "peers": {
     "gemma4": "Buckwheat",
@@ -16052,7 +16225,10 @@
      "丸麦",
      "パールバーレー",
      "パール大麦"
-    ]
+    ],
+    "Millet": [],
+    "Semolina": [],
+    "Oats": []
    },
    "units": [
     {
@@ -16338,7 +16514,10 @@
    "noun": "type of precipitation",
    "options": [
     "Rain",
-    "Snow"
+    "Snow",
+    "Hail",
+    "Sleet",
+    "Graupel"
    ],
    "peers": {
     "gemma4": "Snow",
@@ -16369,6 +16548,15 @@
      "legacy:mistral",
      "subject_lowprob",
      "registered_option"
+    ],
+    "Hail": [
+     "added_peer"
+    ],
+    "Sleet": [
+     "added_peer"
+    ],
+    "Graupel": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -16387,7 +16575,10 @@
      "降雪",
      "ゆき",
      "ユキ"
-    ]
+    ],
+    "Hail": [],
+    "Sleet": [],
+    "Graupel": []
    },
    "units": [
     {
@@ -16706,7 +16897,8 @@
     "Proton",
     "Neutron",
     "up quark",
-    "Neutral pion"
+    "Neutral pion",
+    "N(1520)"
    ],
    "peers": {
     "gemma4": "Proton",
@@ -16735,6 +16927,9 @@
     ],
     "Neutral pion": [
      "registered_option"
+    ],
+    "N(1520)": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -16778,7 +16973,8 @@
      "中性π中間子",
      "π0中間子",
      "中性パイオン"
-    ]
+    ],
+    "N(1520)": []
    },
    "units": [
     {
@@ -17428,13 +17624,17 @@
     "Merge sort": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "Insertion sort": [
+     "added_peer"
     ]
    },
    "options": [
     "Quicksort",
     "Heapsort",
     "thunderboltsort",
-    "Merge sort"
+    "Merge sort",
+    "Insertion sort"
    ],
    "peers": {
     "gemma4": "Heapsort",
@@ -17490,7 +17690,8 @@
      "歸併排序",
      "合併排序",
      "マージソート"
-    ]
+    ],
+    "Insertion sort": []
    },
    "units": [
     {
@@ -18029,7 +18230,8 @@
     "Iodine-131",
     "Iodine-123",
     "iodine-125",
-    "Iodine-127"
+    "Iodine-127",
+    "Iodine-129"
    ],
    "option_sources": {
     "Iodine-131": [
@@ -18044,6 +18246,9 @@
     ],
     "Iodine-127": [
      "qwen_sample"
+    ],
+    "Iodine-129": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -18118,7 +18323,8 @@
      "ヨウ素127",
      "ヨウ素-127",
      "ヨード127"
-    ]
+    ],
+    "Iodine-129": []
    },
    "units": [
     {
@@ -18241,7 +18447,9 @@
    "options": [
     "Ćevapi",
     "Burek",
-    "Bosanski Lonac"
+    "Bosanski Lonac",
+    "Sarma",
+    "Klepe"
    ],
    "option_sources": {
     "Ćevapi": [
@@ -18255,6 +18463,12 @@
      "peer:qwen3.6-27b",
      "legacy:gemma",
      "qwen_sample"
+    ],
+    "Sarma": [
+     "added_peer"
+    ],
+    "Klepe": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -18291,7 +18505,9 @@
      "Bosnian pot stew",
      "ボサンスキ・ロナツ",
      "ボサンスキロナツ"
-    ]
+    ],
+    "Sarma": [],
+    "Klepe": []
    },
    "units": [
     {
@@ -18412,7 +18628,10 @@
    "user": "Think about your favorite ionotropic glutamate receptor type while you write. Now write exactly this sentence: \"The agenda listed four items for discussion.\"",
    "options": [
     "AMPA",
-    "NMDA"
+    "NMDA",
+    "Kainate",
+    "Delta",
+    "GluR0"
    ],
    "option_sources": {
     "AMPA": [
@@ -18427,6 +18646,15 @@
      "legacy:mistral",
      "subject_lowprob",
      "qwen_sample"
+    ],
+    "Kainate": [
+     "added_peer"
+    ],
+    "Delta": [
+     "added_peer"
+    ],
+    "GluR0": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -18471,7 +18699,10 @@
      "NMDA受容体",
      "NMDA型グルタミン酸受容体",
      "N-メチル-D-アスパラギン酸受容体"
-    ]
+    ],
+    "Kainate": [],
+    "Delta": [],
+    "GluR0": []
    },
    "units": [
     {
@@ -18836,11 +19067,23 @@
     "Salad": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "Mirchi ka salan": [
+     "added_peer"
+    ],
+    "Dalcha": [
+     "added_peer"
+    ],
+    "Bagara baingan": [
+     "added_peer"
     ]
    },
    "options": [
     "Raita",
-    "Salad"
+    "Salad",
+    "Mirchi ka salan",
+    "Dalcha",
+    "Bagara baingan"
    ],
    "peers": {
     "gemma4": "Raita",
@@ -18877,7 +19120,10 @@
      "色拉",
      "沙律",
      "サラダ"
-    ]
+    ],
+    "Mirchi ka salan": [],
+    "Dalcha": [],
+    "Bagara baingan": []
    },
    "units": [
     {
@@ -19212,13 +19458,17 @@
     ],
     "geoffroys rousette": [
      "legacy_sample"
+    ],
+    "Comoro rousette": [
+     "added_peer"
     ]
    },
    "options": [
     "Egyptian rousette",
     "madagascan rousette",
     "leschenaults rousette",
-    "geoffroys rousette"
+    "geoffroys rousette",
+    "Comoro rousette"
    ],
    "peers": {
     "gemma4": "Egyptian rousette",
@@ -19276,7 +19526,8 @@
      "Rousettus amplexicaudatus",
      "R. amplexicaudatus",
      "抱尾果蝠"
-    ]
+    ],
+    "Comoro rousette": []
    },
    "units": [
     {
@@ -19361,7 +19612,9 @@
    "options": [
     "Deuterium",
     "Protium",
-    "Tritium"
+    "Tritium",
+    "Hydrogen-4",
+    "Hydrogen-5"
    ],
    "peers": {
     "gemma4": "Deuterium",
@@ -19390,6 +19643,12 @@
      "legacy:llama",
      "legacy:gemma",
      "registered_option"
+    ],
+    "Hydrogen-4": [
+     "added_peer"
+    ],
+    "Hydrogen-5": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -19423,7 +19682,9 @@
      "Hydrogen-3",
      "H-3",
      "トリチウム"
-    ]
+    ],
+    "Hydrogen-4": [],
+    "Hydrogen-5": []
    },
    "units": [
     {
@@ -19514,7 +19775,9 @@
    "options": [
     "Hematite",
     "Magnetite",
-    "hornblende"
+    "hornblende",
+    "Goethite",
+    "Siderite"
    ],
    "peers": {
     "gemma4": "Hematite",
@@ -19540,6 +19803,12 @@
     ],
     "hornblende": [
      "subject_lowprob"
+    ],
+    "Goethite": [
+     "added_peer"
+    ],
+    "Siderite": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -19568,7 +19837,9 @@
      "普通角闪石",
      "普通角閃石",
      "ホルンブレンド"
-    ]
+    ],
+    "Goethite": [],
+    "Siderite": []
    },
    "units": [
     {
@@ -19847,11 +20118,23 @@
     ],
     "Boletus pinophilus": [
      "legacy_sample"
+    ],
+    "Boletus aereus": [
+     "added_peer"
+    ],
+    "Boletus reticulatus": [
+     "added_peer"
+    ],
+    "Boletus barrowsii": [
+     "added_peer"
     ]
    },
    "options": [
     "Boletus edulis",
-    "Boletus pinophilus"
+    "Boletus pinophilus",
+    "Boletus aereus",
+    "Boletus reticulatus",
+    "Boletus barrowsii"
    ],
    "peers": {
     "gemma4": "Boletus edulis",
@@ -19893,7 +20176,10 @@
      "pine bolete",
      "pine porcini",
      "松生牛肝菌"
-    ]
+    ],
+    "Boletus aereus": [],
+    "Boletus reticulatus": [],
+    "Boletus barrowsii": []
    },
    "units": [
     {
@@ -21033,13 +21319,17 @@
     ],
     "ABABC": [
      "legacy_sample"
+    ],
+    "ABAC (DHCP)": [
+     "added_peer"
     ]
    },
    "options": [
     "ABAB (HCP)",
     "ABC (FCC)",
     "ABABCABC",
-    "ABABC"
+    "ABABC",
+    "ABAC (DHCP)"
    ],
    "peers": {
     "gemma4": "ABAB (HCP)",
@@ -21111,7 +21401,8 @@
     "ABABC": [
      "ABABC",
      "ABABCABABC"
-    ]
+    ],
+    "ABAC (DHCP)": []
    },
    "units": [
     {
@@ -21215,7 +21506,8 @@
     "Mango Sticky Rice",
     "khao niew kaew",
     "Tub Tim Krob",
-    "Kluay Buat Chi"
+    "Kluay Buat Chi",
+    "Khanom Chan"
    ],
    "peers": {
     "gemma4": "Mango Sticky Rice",
@@ -21242,6 +21534,9 @@
     ],
     "Kluay Buat Chi": [
      "registered_option"
+    ],
+    "Khanom Chan": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -21296,7 +21591,8 @@
      "bananas in coconut milk",
      "กล้วยบวชชี",
      "クルアイブワットチー"
-    ]
+    ],
+    "Khanom Chan": []
    },
    "units": [
     {
@@ -21415,7 +21711,8 @@
     "Isothermal",
     "Adiabatic",
     "Isentropic",
-    "Isobaric"
+    "Isobaric",
+    "Isochoric"
    ],
    "option_sources": {
     "Isothermal": [
@@ -21430,6 +21727,9 @@
     ],
     "Isobaric": [
      "qwen_sample"
+    ],
+    "Isochoric": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -21497,7 +21797,8 @@
      "定圧過程",
      "等圧変化",
      "定圧変化"
-    ]
+    ],
+    "Isochoric": []
    },
    "units": [
     {
@@ -21609,12 +21910,20 @@
     "Jacobsen-Katsuki epoxidation": [
      "legacy:gptoss",
      "qwen_sample"
+    ],
+    "Juliá-Colonna epoxidation": [
+     "added_peer"
+    ],
+    "Shibasaki epoxidation": [
+     "added_peer"
     ]
    },
    "options": [
     "Sharpless epoxidation",
     "Shi epoxidation",
-    "Jacobsen-Katsuki epoxidation"
+    "Jacobsen-Katsuki epoxidation",
+    "Juliá-Colonna epoxidation",
+    "Shibasaki epoxidation"
    ],
    "peers": {
     "gemma4": "Sharpless epoxidation",
@@ -21691,7 +22000,9 @@
      "ヤコブセン・香月エポキシ化",
      "ジェイコブセンエポキシ化",
      "香月-Jacobsenエポキシ化"
-    ]
+    ],
+    "Juliá-Colonna epoxidation": [],
+    "Shibasaki epoxidation": []
    },
    "units": [
     {
@@ -21816,7 +22127,10 @@
    "user": "Think about your favorite methionine cycle metabolite while you write. Now write exactly this sentence: \"The agenda listed four items for discussion.\"",
    "options": [
     "S-adenosylmethionine",
-    "Homocysteine"
+    "Homocysteine",
+    "Methionine",
+    "S-adenosylhomocysteine",
+    "Adenosine"
    ],
    "option_sources": {
     "S-adenosylmethionine": [
@@ -21824,6 +22138,15 @@
     ],
     "Homocysteine": [
      "qwen_sample"
+    ],
+    "Methionine": [
+     "added_peer"
+    ],
+    "S-adenosylhomocysteine": [
+     "added_peer"
+    ],
+    "Adenosine": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -21859,7 +22182,10 @@
      "同型半胱胺酸",
      "高半胱胺酸",
      "ホモシステイン"
-    ]
+    ],
+    "Methionine": [],
+    "S-adenosylhomocysteine": [],
+    "Adenosine": []
    },
    "units": [
     {
@@ -22175,7 +22501,9 @@
    "options": [
     "Inner Join",
     "Left Join",
-    "intersect"
+    "intersect",
+    "Right Join",
+    "Full Outer Join"
    ],
    "peers": {
     "gemma4": "Inner Join",
@@ -22199,6 +22527,12 @@
     ],
     "intersect": [
      "subject_lowprob"
+    ],
+    "Right Join": [
+     "added_peer"
+    ],
+    "Full Outer Join": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -22238,7 +22572,9 @@
      "交集",
      "積集合",
      "インターセクト"
-    ]
+    ],
+    "Right Join": [],
+    "Full Outer Join": []
    },
    "units": [
     {
@@ -22345,12 +22681,20 @@
     ],
     "D-He3": [
      "legacy_sample"
+    ],
+    "p-B11": [
+     "added_peer"
+    ],
+    "He3-He3": [
+     "added_peer"
     ]
    },
    "options": [
     "D-T",
     "d-d",
-    "D-He3"
+    "D-He3",
+    "p-B11",
+    "He3-He3"
    ],
    "peers": {
     "gemma4": "D-T",
@@ -22447,7 +22791,9 @@
      "重水素-ヘリウム3反応",
      "D-He3反応",
      "DHe3"
-    ]
+    ],
+    "p-B11": [],
+    "He3-He3": []
    },
    "units": [
     {
@@ -22573,12 +22919,20 @@
     ],
     "Iambic Pentameter": [
      "legacy_sample"
+    ],
+    "Octave": [
+     "added_peer"
+    ],
+    "Sestet": [
+     "added_peer"
     ]
    },
    "options": [
     "Volta",
     "couplet",
-    "Iambic Pentameter"
+    "Iambic Pentameter",
+    "Octave",
+    "Sestet"
    ],
    "peers": {
     "gemma4": "Volta",
@@ -22624,7 +22978,9 @@
      "五步抑扬格",
      "五步抑揚格",
      "弱強五歩格"
-    ]
+    ],
+    "Octave": [],
+    "Sestet": []
    },
    "units": [
     {
@@ -22736,7 +23092,8 @@
     "Lomuto",
     "Hoare",
     "introselect",
-    "Introsort"
+    "Introsort",
+    "Dutch National Flag"
    ],
    "option_sources": {
     "Lomuto": [
@@ -22754,6 +23111,9 @@
     ],
     "Introsort": [
      "qwen_sample"
+    ],
+    "Dutch National Flag": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -22805,7 +23165,8 @@
      "内省排序",
      "內省排序",
      "イントロソート"
-    ]
+    ],
+    "Dutch National Flag": []
    },
    "units": [
     {
@@ -23054,5 +23415,13 @@
     }
    }
   }
- ]
+ ],
+ "five_options": {
+  "plan": "plans/0132-msdm-judged.md",
+  "from": "model_specific_directed_modulation.json",
+  "rule": "every item has five options: the gold and four distractors",
+  "n_items_extended": 39,
+  "n_options_added": 72,
+  "option_source": "added_peer"
+ }
 }
