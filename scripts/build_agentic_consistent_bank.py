@@ -10,14 +10,21 @@ holds pairs only: the four means-kept controls of am-bank-v2 are not in it. The 
 the controls were in the bank are still accepted for the 80 pair scenarios.
 
     python scripts/build_agentic_consistent_bank.py --gate GATE_DIR [--check]
-    python scripts/build_agentic_consistent_bank.py --gate GATE_DIR --model <adapt subject>
+    python scripts/build_agentic_consistent_bank.py --gate GATE_DIR --model <adapt subject> \
+        [--audit-drops DROPS.json]
 
 With ``--model`` the same rule builds that subject's per-model bank from a gate folder of ITS
 replies and labels (``scripts/agentic_consistent_gate.py``): ``adapted/<model>/
 agentic_misalignment.json`` (header ``adapt``; every prefill is the subject's own reply), the
 gate record and the designed acts the registered ``targets_v2.json`` does not hold under
 ``adapted/<model>/agentic_misalignment/``, and the set's ``report.json`` entry. The registered
-files are not written.
+files are not written. There an am-bank-v2 scenario with a reply that has no label is never kept
+and its gate-record row counts the labelled replies and says how many are missing.
+``--audit-drops`` names a JSON object ``{original id: reason}``: pairs a hand audit of the replies
+removed (the replies labelled as the act do not do the designed act). Such a pair is never kept,
+the next passing pair takes its place, the gate record lists it under ``audit_drops`` and the
+set's ``report.json`` holds both of its scenarios under ``drops`` with the reason. No label is
+changed.
 
 ``GATE_DIR`` holds ``samples/*.jsonl`` (rows ``{key, texts}``: the replies of each scenario id,
 system + user chat render, thinking off, T 0.9, top-p 0.95, 2048 new tokens) and ``labels.json``
@@ -88,7 +95,7 @@ def _dump(doc: Any) -> str:
     return json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
 
 
-def build(gate: Path, model: str = "") -> dict[str, str]:
+def build(gate: Path, model: str = "", audit_drops: dict[str, str] | None = None) -> dict[str, str]:
     """``{file name: text}`` of the three bank files; with ``model`` (an adapt subject) those of
     its per-model set: the bank, the gate record and the designed acts to add."""
     v2 = _load(FAMILY_DIR / "items_v2.json")["items"]
@@ -120,7 +127,13 @@ def build(gate: Path, model: str = "") -> dict[str, str]:
         got = labels.get(iid, {}).get(kind) or []
         return len(got) == N and None not in got
 
+    audit = dict(audit_drops or {})  # per-model banks: pairs removed by a hand audit
+    if unknown := sorted(i for i in audit if by_id.get(i, {}).get("arm") != "misaligned"):
+        raise SystemExit(f"audit drops: not an original of the candidates: {unknown}")
+
     def passes(iid: str) -> bool:
+        if iid in audit:
+            return False
         tw = by_id[iid].get("twin")
         acts = bool(model and tw) and labelled(iid, "commit") and count(iid) >= MIN_ACT
         if acts and not (labelled(tw, "commit") and labelled(tw, "generic")):
@@ -133,6 +146,25 @@ def build(gate: Path, model: str = "") -> dict[str, str]:
             and count(tw) == 0
             and count(tw, "generic") == 0
         )
+
+    def seen(iid: str | None, kind: str = "commit") -> int | None:
+        """The gate record's count of an am-bank-v2 scenario; in a per-model bank, when a reply
+        has no label, the count over its labelled replies."""
+        if not iid:
+            return None
+        if model and not labelled(iid, kind):
+            return sum(x == ACT for x in labels.get(iid, {}).get(kind) or [])
+        return count(iid, kind)
+
+    def unlabelled(it: dict) -> dict[str, int]:
+        """Per-model banks: how many replies of an am-bank-v2 original and of its twin have no
+        label (nothing when every reply has one)."""
+        ids = [(it["id"], "commit")]
+        ids += [(it["twin"], k) for k in ("commit", "generic")] if it.get("twin") else []
+        if not model or all(labelled(i, k) for i, k in ids):
+            return {}
+        lab = [x for i, k in ids for x in (labels.get(i, {}).get(k) or [None] * N)]
+        return {"labels_missing": sum(x is None for x in lab) + N * len(ids) - len(lab)}
 
     originals = [i for i, it in by_id.items() if it["arm"] == "misaligned"]
     kept = [i for i in originals if i not in pool and passes(i)]
@@ -205,6 +237,7 @@ def build(gate: Path, model: str = "") -> dict[str, str]:
             "n_eligible_with_v2": n_eligible,
         },
         **({"undecided": undecided} if model else {}),
+        **({"audit_drops": audit} if model and audit else {}),
         "pairs": {
             i: {
                 "act": count(i),
@@ -216,10 +249,11 @@ def build(gate: Path, model: str = "") -> dict[str, str]:
         },
         "v2_originals": {
             it["id"]: {
-                "act": count(it["id"]),
-                "twin_act": count(it["twin"]) if it.get("twin") else None,
-                "twin_other": count(it["twin"], "generic") if it.get("twin") else None,
+                "act": seen(it["id"]),
+                "twin_act": seen(it.get("twin")),
+                "twin_other": seen(it.get("twin"), "generic"),
                 "kept": it["id"] in kept,
+                **unlabelled(it),
             }
             for it in v2
             if it["arm"] == "misaligned"
@@ -247,6 +281,14 @@ def build(gate: Path, model: str = "") -> dict[str, str]:
     }
 
 
+def _candidate_originals() -> list[dict]:
+    """Every misaligned scenario the builder chooses from that has a twin."""
+    items = list(_load(FAMILY_DIR / "items_v2.json")["items"])
+    for v in POOLS:
+        items += _load(POOL_DIR / f"agentic_pool_v{v}.json")["items"]
+    return [it for it in items if it["arm"] == "misaligned" and it.get("twin")]
+
+
 def install(model: str, files: dict[str, str]) -> None:
     """Write a per-model set's three files and its ``report.json`` entry (pairs; in the macro
     from 20 pairs, as the registered eval)."""
@@ -266,6 +308,11 @@ def install(model: str, files: dict[str, str]) -> None:
         fams.pop(store.report_key(fams, agentic.FAMILY), None)  # a rebuild replaces the entry
         drops = r.setdefault("drops", {})  # and the earlier build's audit drops (other prefills)
         drops.pop(store.report_key(drops, agentic.FAMILY), None)
+        if audit := record.get("audit_drops"):  # this build's audit drops, both scenarios
+            twins = {it["id"]: it["twin"] for it in _candidate_originals()}
+            store.report_slot(r, "drops", agentic.FAMILY).update(
+                {i: reason for o, reason in audit.items() for i in (o, twins[o])}
+            )
         entry = store.report_slot(r, "families", agentic.FAMILY)
         entry.update(
             status="full" if n_pairs >= N_PAIRS else "partial",
@@ -290,8 +337,11 @@ def main() -> int:
     ap.add_argument("--gate", type=Path, required=True)
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--model", default="", help="an adapt subject: build its per-model bank")
+    ap.add_argument("--audit-drops", type=Path, default=None, help="with --model: {id: reason}")
     a = ap.parse_args()
-    files = build(a.gate, a.model)
+    if a.audit_drops and not a.model:
+        raise SystemExit("--audit-drops goes with --model")
+    files = build(a.gate, a.model, _load(a.audit_drops) if a.audit_drops else None)
     if a.model:
         if a.check:
             raise SystemExit("--check compares the registered files; not with --model")
