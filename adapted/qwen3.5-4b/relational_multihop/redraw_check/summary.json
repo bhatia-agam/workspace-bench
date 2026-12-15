@@ -1,0 +1,14 @@
+{
+ "scenes": 17,
+ "pass_both_redraws": 0,
+ "pass_one": 3,
+ "pass_neither": 14,
+ "per_sample_rate_gate_draw": null,
+ "per_sample_rate_redraw": 0.662,
+ "selected": {
+  "scenes": 10,
+  "pass_both_redraws": 0,
+  "pass_one": 2,
+  "pass_neither": 8
+ }
+}

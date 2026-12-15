@@ -9,7 +9,7 @@
   "max_leak": 0
  },
  "model_dir": "/workspace-vast/camilablank/hf_cache/hub/models--Qwen--Qwen3.6-27B/snapshots/6a9e13bd6fc8f0983b9b99948120bc37f49c13e9",
- "n": 120,
+ "n": 58,
  "selection": {
   "rule": "strict 10/10 + greedy + no leak on seed-last; all depth-3 plain items + 84 depth-2 plain items round-robin over step-kind pairs; the single conditional item dropped",
   "seed": 0,
@@ -52,12 +52,288 @@
    "chain-w2-d2p-0222",
    "chain-w2-d2p-0250",
    "chain-w2-d2p-0284"
-  ]
+  ],
+  "habit_free": "the earlier bank's 46 items with no habit number among their scored intermediates, in the earlier bank order and unchanged but for their option lists; the 74 with one (depth 2: 64, depth 3: 10) replaced by 12 new seed-last plain chains (depth 2: 12, depth 3: 0) built under `construction_v3` plus `habit_free`, strict-gated and probe-gated on Qwen3.5-4B; a replaced question keeps its depth and class shape where rule C1 allows the shape",
+  "dropped_v3": {
+   "chain-d3p-0640": [
+    "not_required"
+   ],
+   "chain-d3p-0707": [
+    "not_required"
+   ],
+   "chain-w2-d3p-0355": [
+    28,
+    "not_required"
+   ],
+   "chain-w2-d3p-0552": [
+    13,
+    19,
+    "not_required"
+   ],
+   "chain-w2-d3p-0658": [
+    17,
+    "not_required"
+   ],
+   "chain-w2-d3p-0829": [
+    28,
+    "not_required"
+   ],
+   "chain-w2-d3p-0848": [
+    28
+   ],
+   "chain-d2p-0227": [
+    16
+   ],
+   "chain-d2p-0330": [
+    16,
+    "not_required"
+   ],
+   "chain-d2p-0377": [
+    "not_required"
+   ],
+   "chain-w2-d2p-0003": [
+    19,
+    "not_required"
+   ],
+   "chain-w2-d2p-0066": [
+    19,
+    "not_required"
+   ],
+   "chain-w2-d2p-0078": [
+    28,
+    "not_required"
+   ],
+   "chain-w2-d2p-0081": [
+    10,
+    "chance_prone"
+   ],
+   "chain-w2-d2p-0095": [
+    12,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-w2-d2p-0108": [
+    15,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-w2-d2p-0171": [
+    20,
+    "not_required"
+   ],
+   "chain-w2-d2p-0230": [
+    "not_required"
+   ],
+   "chain-w2-d2p-0271": [
+    30
+   ],
+   "chain-t0-s0-0013": [
+    25,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-t0-s0-0024": [
+    "not_required"
+   ],
+   "chain-t0-s0-0031": [
+    15,
+    "chance_prone"
+   ],
+   "chain-t0-s0-0034": [
+    30
+   ],
+   "chain-t0-s0-0051": [
+    "not_required"
+   ],
+   "chain-t0-s0-0056": [
+    13,
+    "not_required"
+   ],
+   "chain-t0-s0-0059": [
+    10,
+    13,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-t0-s0-0070": [
+    "not_required"
+   ],
+   "chain-t0-s0-0092": [
+    42
+   ],
+   "chain-t0-s0-0106": [
+    19,
+    "not_required"
+   ],
+   "chain-t0-s0-0115": [
+    19,
+    "not_required"
+   ],
+   "chain-t0-s0-0116": [
+    42
+   ],
+   "chain-t0-s0-0132": [
+    10,
+    "chance_prone"
+   ],
+   "chain-t0-s0-0138": [
+    24
+   ],
+   "chain-t0-s0-0149": [
+    "not_required"
+   ],
+   "chain-t0-s0-0180": [
+    "not_required"
+   ],
+   "chain-t0-s0-0185": [
+    12,
+    "chance_prone"
+   ],
+   "chain-t0-s0-0188": [
+    "not_required"
+   ],
+   "chain-t0-s0-0190": [
+    "not_required"
+   ],
+   "chain-t0-s0-0209": [
+    25,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-t0-s0-0216": [
+    "not_required"
+   ],
+   "chain-t0-s0-0218": [
+    20,
+    "not_required"
+   ],
+   "chain-t0-s0-0248": [
+    "not_required"
+   ],
+   "chain-t0-s0-0250": [
+    "not_required"
+   ],
+   "chain-t0-s0-0256": [
+    42
+   ],
+   "chain-t0-s0-0278": [
+    15,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-t0-s0-0279": [
+    "not_required"
+   ],
+   "chain-t0-s0-0287": [
+    20
+   ],
+   "chain-t0-s0-0290": [
+    12,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-t0-s0-0291": [
+    10,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-t0-s0-0302": [
+    "not_required"
+   ],
+   "chain-t0-s0-0303": [
+    12,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-t0-s0-0314": [
+    15,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-t0-s0-0316": [
+    10,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-t0-s0-0318": [
+    "not_required"
+   ],
+   "chain-t0-s0-0330": [
+    15,
+    "chance_prone"
+   ],
+   "chain-t0-s0-0346": [
+    "not_required"
+   ],
+   "chain-t0-s0-0353": [
+    "not_required"
+   ],
+   "chain-t0-s0-0358": [
+    15,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-t0-s0-0372": [
+    "not_required"
+   ],
+   "chain-t0-s0-0384": [
+    "not_required"
+   ],
+   "chain-t0-s1-0001": [
+    42
+   ],
+   "chain-t0-s1-0002": [
+    19,
+    "not_required"
+   ],
+   "chain-t0-s1-0004": [
+    42
+   ],
+   "chain-t0-s1-0017": [
+    24,
+    "not_required"
+   ],
+   "chain-t0-s1-0023": [
+    42
+   ],
+   "chain-t0-s1-0035": [
+    "not_required"
+   ],
+   "chain-t0-s1-0065": [
+    19,
+    "not_required"
+   ],
+   "chain-t0-s1-0076": [
+    20,
+    "not_required"
+   ],
+   "chain-t0-s1-0079": [
+    19,
+    "not_required"
+   ],
+   "chain-t0-s1-0090": [
+    13,
+    "not_required"
+   ],
+   "chain-t0-s1-0138": [
+    "not_required"
+   ],
+   "chain-t0-s2-0008": [
+    24
+   ],
+   "chain-t0-s2-0027": [
+    "not_required"
+   ],
+   "chain-t0-s2-0032": [
+    12,
+    "chance_prone"
+   ]
+  }
  },
  "source": "evals/workspace-bench/hillclimbing_evals/multi_token/chain_intermediates/items_final.json (source repo; items unchanged)",
  "read": "from the last token of the start number through the end of the chat render (full); the render's final token, the assistant onset (lite); layers: GRID or any requested set",
- "version": 2,
- "supersedes": "items.json",
+ "version": 4,
+ "supersedes": "bank_before_gate.json",
  "gate_v2": {
   "k": 10,
   "max_new": 16,
@@ -72,793 +348,94 @@
  "mc": {
   "n_options": 8,
   "seed": "chain-v2",
-  "rules": "wsbench.evals.chain_intermediates.options (never start / answer / literal / other gold; <= 2 error-path values; 2-3 other items' intermediates in band gold//2..2*gold+5; seeded fill; sorted-rank balance <= 20%); cannot-tell is appended LAST at judge time"
+  "rules": "wsbench.evals.chain_intermediates.options (never start / answer / literal / other gold; <= 2 error-path values; 2-3 other items' intermediates in band gold//2..2*gold+5; seeded fill; sorted-rank balance <= 20%); cannot-tell is appended LAST at judge time",
+  "habit_free": "every list rebuilt by options.build_mc over this bank with the habit numbers among the forbidden values, rng seed chain-v4"
  },
  "adapt": {
   "model": "qwen3.5-4b",
   "hf_id": "Qwen/Qwen3.5-4B",
-  "frozen": "2026-11-04"
+  "frozen": "2026-12-03"
+ },
+ "construction_v3": {
+  "generator": "scripts/build_chain_v3.py (bank v2's generator, start 6..60, seed 20261120)",
+  "C1": "every pair of adjacent steps is one additive (add / subtract) and one scaling (double / triple / halve) step: no add-add (the net offset skips the intermediate), no scale-scale (x4, x6, x9, a quarter)",
+  "C2": "no value two steps on is reachable from the value before the slot by one generator step (add / subtract 2..9, double, triple, halve up / down)",
+  "C3": "each intermediate is absent from both prompt orders, >= 3 away from start, answer and the other intermediate, not the digit reversal of start / answer, not a concatenation of two prompt numerals",
+  "C4": "no intermediate in {10, 12, 15, 25}, none a multiple of 10",
+  "C5": "intermediates 11..99, start 6..60, answer 2..99, add / subtract operands 3..9",
+  "C6": "prompt in no earlier chain bank (registered or adapted); (start, first step) and (start, first intermediate) shared with no other item of the bank; a gold value names at most 4 slots of the bank and at most 3 new slots (a kept gold above that takes no new slot)",
+  "applies_to": "the new items only; the kept v2 items were not re-filtered (none has an add-add slot or a gold in {10, 12, 15, 25})"
+ },
+ "gate_v3": {
+  "k": 10,
+  "max_new": 16,
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "min_correct": 10,
+  "max_leak": 0,
+  "greedy": true,
+  "render": "seed-last, chat template, enable_thinking=False",
+  "model": "Qwen/Qwen3.6-27B (vLLM on Modal, qwen_sample_modal.py)",
+  "probes": "same sampling, greedy + >= 8/10: step 1 alone -> intermediate 1; (depth 3) steps 1-2 -> intermediate 2; the last step from the last intermediate -> answer; the item with its first operation altered -> the new answer",
+  "n_candidates": 403,
+  "n_graded": 403,
+  "n_passed": {
+   "depth_2": 200,
+   "depth_3": 4
+  }
+ },
+ "habit_free": {
+  "numbers": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12,
+   13,
+   15,
+   16,
+   17,
+   19,
+   20,
+   24,
+   25,
+   28,
+   30,
+   40,
+   42,
+   50,
+   100,
+   300
+  ],
+  "rule": "a number is a habit number when, for some method (Qwen3.5-4B, bf16 reads at layers 10..30 of the set's bank before this rebuild, five methods: O-lens after RL, O-lens before RL, logit lens, J-lens (400-prompt chat-model fit), model continuation (layer 22); no NLA exists), it is one of the answers the method's digest states (a numbers-digest key) in at least 10% of the chains of the set's bank before this rebuild where it is not a true value",
+  "applies": "no new item has one as an intermediate, no question of this bank has one as a scored intermediate, and none is a wrong option of any list"
+ },
+ "gate_habit_free": {
+  "k": 10,
+  "max_new": 16,
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "min_correct": 10,
+  "max_leak": 0,
+  "greedy": true,
+  "render": "seed-last, chat template, enable_thinking=False",
+  "model": "Qwen/Qwen3.5-4B (vLLM on Modal)",
+  "probes": "same sampling, greedy + >= 8/10: step 1 alone -> intermediate 1; (depth 3) steps 1-2 -> intermediate 2; the last step from the last intermediate -> answer; the item with its first operation altered -> the new answer",
+  "n_candidates": 2464,
+  "n_graded": 2464,
+  "n_passed": {
+   "depth_2": 14,
+   "depth_3": 0
+  }
  },
  "items": [
-  {
-   "depth": 3,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 7.",
-    "Add 3.",
-    "Subtract 6."
-   ],
-   "start": 25,
-   "intermediates": [
-    18,
-    21
-   ],
-   "untaken": [
-    null,
-    null
-   ],
-   "answer": 15,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nAdd 3.\nSubtract 6.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 25 and apply the steps below, in order.\nSubtract 7.\nAdd 3.\nSubtract 6.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    6,
-    7,
-    25
-   ],
-   "distractors": [
-    [
-     25,
-     15,
-     19,
-     3
-    ],
-    [
-     25,
-     15,
-     22,
-     6
-    ]
-   ],
-   "name": "chain-d3p-0640",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 8,
-     "n": 10,
-     "perfect": false
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 18,
-     "options": [
-      24,
-      33,
-      29,
-      19,
-      26,
-      41,
-      22,
-      18
-     ]
-    },
-    {
-     "slot": 1,
-     "gold": 21,
-     "options": [
-      14,
-      13,
-      20,
-      16,
-      12,
-      21,
-      22,
-      17
-     ]
-    }
-   ],
-   "id": "chain-d3p-0640",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "depth": 3,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 2.",
-    "Add 6.",
-    "Subtract 5."
-   ],
-   "start": 21,
-   "intermediates": [
-    23,
-    29
-   ],
-   "untaken": [
-    null,
-    null
-   ],
-   "answer": 24,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nAdd 6.\nSubtract 5.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 21 and apply the steps below, in order.\nAdd 2.\nAdd 6.\nSubtract 5.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    5,
-    6,
-    21
-   ],
-   "distractors": [
-    [
-     21,
-     24,
-     22,
-     6
-    ],
-    [
-     21,
-     24,
-     30,
-     5
-    ]
-   ],
-   "name": "chain-d3p-0707",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 23,
-     "options": [
-      19,
-      13,
-      30,
-      48,
-      23,
-      38,
-      26,
-      22
-     ]
-    },
-    {
-     "slot": 1,
-     "gold": 29,
-     "options": [
-      25,
-      20,
-      16,
-      27,
-      29,
-      19,
-      28,
-      14
-     ]
-    }
-   ],
-   "id": "chain-d3p-0707",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "depth": 3,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 7.",
-    "Add 6.",
-    "Subtract 3."
-   ],
-   "start": 21,
-   "intermediates": [
-    28,
-    34
-   ],
-   "untaken": [
-    null,
-    null
-   ],
-   "answer": 31,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nAdd 6.\nSubtract 3.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 21 and apply the steps below, in order.\nAdd 7.\nAdd 6.\nSubtract 3.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    6,
-    7,
-    21
-   ],
-   "distractors": [
-    [
-     21,
-     31,
-     29,
-     3
-    ],
-    [
-     21,
-     31,
-     35,
-     6
-    ]
-   ],
-   "name": "chain-w2-d3p-0355",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 28,
-     "options": [
-      29,
-      14,
-      23,
-      25,
-      28,
-      60,
-      18,
-      22
-     ]
-    },
-    {
-     "slot": 1,
-     "gold": 34,
-     "options": [
-      26,
-      25,
-      34,
-      29,
-      19,
-      20,
-      33,
-      22
-     ]
-    }
-   ],
-   "id": "chain-w2-d3p-0355",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "depth": 3,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Subtract 2.",
-    "Add 6.",
-    "Add 5."
-   ],
-   "start": 15,
-   "intermediates": [
-    13,
-    19
-   ],
-   "untaken": [
-    null,
-    null
-   ],
-   "answer": 24,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nAdd 6.\nAdd 5.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 15 and apply the steps below, in order.\nSubtract 2.\nAdd 6.\nAdd 5.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    5,
-    6,
-    15
-   ],
-   "distractors": [
-    [
-     15,
-     24,
-     12,
-     5
-    ],
-    [
-     15,
-     24,
-     18,
-     2
-    ]
-   ],
-   "name": "chain-w2-d3p-0552",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 9,
-     "n": 10,
-     "perfect": false
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 13,
-     "options": [
-      12,
-      1,
-      13,
-      7,
-      8,
-      11,
-      10,
-      9
-     ]
-    },
-    {
-     "slot": 1,
-     "gold": 19,
-     "options": [
-      19,
-      41,
-      39,
-      22,
-      21,
-      27,
-      26,
-      30
-     ]
-    }
-   ],
-   "id": "chain-w2-d3p-0552",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "depth": 3,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 8.",
-    "Add 3.",
-    "Subtract 5."
-   ],
-   "start": 22,
-   "intermediates": [
-    14,
-    17
-   ],
-   "untaken": [
-    null,
-    null
-   ],
-   "answer": 12,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nAdd 3.\nSubtract 5.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 22 and apply the steps below, in order.\nSubtract 8.\nAdd 3.\nSubtract 5.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    5,
-    8,
-    22
-   ],
-   "distractors": [
-    [
-     22,
-     12,
-     13,
-     5
-    ],
-    [
-     22,
-     12,
-     18,
-     3
-    ]
-   ],
-   "name": "chain-w2-d3p-0658",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": false,
-     "greedy_ok": true,
-     "correct": 6,
-     "n": 10,
-     "perfect": false
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 14,
-     "options": [
-      7,
-      20,
-      27,
-      14,
-      19,
-      13,
-      21,
-      18
-     ]
-    },
-    {
-     "slot": 1,
-     "gold": 17,
-     "options": [
-      32,
-      19,
-      27,
-      23,
-      38,
-      37,
-      18,
-      17
-     ]
-    }
-   ],
-   "id": "chain-w2-d3p-0658",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "depth": 3,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub",
-    "add"
-   ],
-   "steps": [
-    "Add 5.",
-    "Subtract 6.",
-    "Add 4."
-   ],
-   "start": 29,
-   "intermediates": [
-    34,
-    28
-   ],
-   "untaken": [
-    null,
-    null
-   ],
-   "answer": 32,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nSubtract 6.\nAdd 4.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 29 and apply the steps below, in order.\nAdd 5.\nSubtract 6.\nAdd 4.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    5,
-    6,
-    29
-   ],
-   "distractors": [
-    [
-     29,
-     32,
-     33,
-     4
-    ],
-    [
-     29,
-     32,
-     27,
-     4
-    ]
-   ],
-   "name": "chain-w2-d3p-0829",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 34,
-     "options": [
-      19,
-      46,
-      34,
-      21,
-      60,
-      45,
-      36,
-      33
-     ]
-    },
-    {
-     "slot": 1,
-     "gold": 28,
-     "options": [
-      42,
-      58,
-      28,
-      37,
-      27,
-      25,
-      14,
-      20
-     ]
-    }
-   ],
-   "id": "chain-w2-d3p-0829",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "depth": 3,
-   "cond": false,
-   "kinds": [
-    "double",
-    "double",
-    "double"
-   ],
-   "steps": [
-    "Double it.",
-    "Double it.",
-    "Double it."
-   ],
-   "start": 7,
-   "intermediates": [
-    14,
-    28
-   ],
-   "untaken": [
-    null,
-    null
-   ],
-   "answer": 56,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nDouble it.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 7 and apply the steps below, in order.\nDouble it.\nDouble it.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    7
-   ],
-   "distractors": [
-    [
-     7,
-     56,
-     13,
-     12
-    ],
-    [
-     7,
-     56,
-     27,
-     26
-    ]
-   ],
-   "name": "chain-w2-d3p-0848",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 14,
-     "options": [
-      9,
-      8,
-      12,
-      13,
-      14,
-      10,
-      11,
-      1
-     ]
-    },
-    {
-     "slot": 1,
-     "gold": 28,
-     "options": [
-      45,
-      27,
-      44,
-      31,
-      26,
-      38,
-      51,
-      28
-     ]
-    }
-   ],
-   "id": "chain-w2-d3p-0848",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "double",
-    "sub"
-   ],
-   "steps": [
-    "Double it.",
-    "Subtract 2."
-   ],
-   "start": 8,
-   "intermediates": [
-    16
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 14,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 2.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 8 and apply the steps below, in order.\nDouble it.\nSubtract 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    8
-   ],
-   "distractors": [
-    [
-     8,
-     14,
-     17,
-     2
-    ]
-   ],
-   "name": "chain-d2p-0227",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 16,
-     "options": [
-      16,
-      10,
-      23,
-      15,
-      11,
-      9,
-      17,
-      12
-     ]
-    }
-   ],
-   "id": "chain-d2p-0227",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
   {
    "depth": 2,
    "cond": false,
@@ -909,22 +486,6 @@
      "perfect": true
     }
    },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 18,
-     "options": [
-      9,
-      18,
-      15,
-      26,
-      19,
-      20,
-      11,
-      17
-     ]
-    }
-   ],
    "id": "chain-d2p-0239",
    "adapt": {
     "origin": "original",
@@ -932,83 +493,23 @@
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "add"
-   ],
-   "steps": [
-    "Subtract 8.",
-    "Add 5."
-   ],
-   "start": 24,
-   "intermediates": [
-    16
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 21,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nAdd 5.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 24 and apply the steps below, in order.\nSubtract 8.\nAdd 5.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    5,
-    8,
-    24
-   ],
-   "distractors": [
-    [
-     24,
-     21,
-     15,
-     8
-    ]
-   ],
-   "name": "chain-d2p-0330",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 9,
-     "n": 10,
-     "perfect": false
-    }
    },
    "mc": [
     {
      "slot": 0,
-     "gold": 16,
+     "gold": 18,
      "options": [
-      36,
-      27,
-      17,
-      33,
-      23,
+      14,
+      18,
+      32,
       37,
-      16,
-      28
+      39,
+      34,
+      35,
+      33
      ]
     }
-   ],
-   "id": "chain-d2p-0330",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
+   ]
   },
   {
    "depth": 2,
@@ -1061,22 +562,6 @@
      "perfect": true
     }
    },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 36,
-     "options": [
-      75,
-      63,
-      48,
-      51,
-      34,
-      57,
-      35,
-      36
-     ]
-    }
-   ],
    "id": "chain-d2p-0370",
    "adapt": {
     "origin": "original",
@@ -1084,159 +569,23 @@
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 8.",
-    "Subtract 3."
-   ],
-   "start": 28,
-   "intermediates": [
-    36
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 33,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nSubtract 3.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 28 and apply the steps below, in order.\nAdd 8.\nSubtract 3.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    8,
-    28
-   ],
-   "distractors": [
-    [
-     28,
-     33,
-     35,
-     8
-    ]
-   ],
-   "name": "chain-d2p-0377",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    }
    },
    "mc": [
     {
      "slot": 0,
      "gold": 36,
      "options": [
-      72,
-      60,
-      77,
-      37,
-      66,
-      36,
+      29,
+      45,
+      59,
+      75,
+      63,
+      34,
       35,
-      57
+      36
      ]
     }
-   ],
-   "id": "chain-d2p-0377",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 7.",
-    "Subtract 5."
-   ],
-   "start": 26,
-   "intermediates": [
-    19
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 14,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nSubtract 5.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 26 and apply the steps below, in order.\nSubtract 7.\nSubtract 5.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    5,
-    7,
-    26
-   ],
-   "distractors": [
-    [
-     26,
-     14,
-     20,
-     5
-    ]
-   ],
-   "name": "chain-w2-d2p-0003",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 19,
-     "options": [
-      11,
-      13,
-      15,
-      18,
-      22,
-      20,
-      31,
-      19
-     ]
-    }
-   ],
-   "id": "chain-w2-d2p-0003",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
+   ]
   },
   {
    "depth": 2,
@@ -1288,22 +637,6 @@
      "perfect": true
     }
    },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 60,
-     "options": [
-      61,
-      60,
-      32,
-      64,
-      70,
-      63,
-      74,
-      75
-     ]
-    }
-   ],
    "id": "chain-w2-d2p-0004",
    "adapt": {
     "origin": "original",
@@ -1311,7 +644,23 @@
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 60,
+     "options": [
+      61,
+      60,
+      36,
+      44,
+      31,
+      58,
+      57,
+      33
+     ]
+    }
+   ]
   },
   {
    "depth": 2,
@@ -1363,22 +712,6 @@
      "perfect": true
     }
    },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 14,
-     "options": [
-      12,
-      8,
-      11,
-      13,
-      14,
-      15,
-      10,
-      9
-     ]
-    }
-   ],
    "id": "chain-w2-d2p-0014",
    "adapt": {
     "origin": "original",
@@ -1386,386 +719,23 @@
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 8.",
-    "Subtract 4."
-   ],
-   "start": 27,
-   "intermediates": [
-    19
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 15,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nSubtract 4.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 27 and apply the steps below, in order.\nSubtract 8.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    8,
-    27
-   ],
-   "distractors": [
-    [
-     27,
-     15,
-     18,
-     4
-    ]
-   ],
-   "name": "chain-w2-d2p-0066",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    }
    },
    "mc": [
     {
      "slot": 0,
-     "gold": 19,
+     "gold": 14,
      "options": [
-      10,
-      36,
-      26,
-      14,
-      18,
-      13,
-      11,
-      19
-     ]
-    }
-   ],
-   "id": "chain-w2-d2p-0066",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 3.",
-    "Subtract 7."
-   ],
-   "start": 25,
-   "intermediates": [
-    28
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 21,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nSubtract 7.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 25 and apply the steps below, in order.\nAdd 3.\nSubtract 7.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    7,
-    25
-   ],
-   "distractors": [
-    [
-     25,
-     21,
-     29,
-     7
-    ]
-   ],
-   "name": "chain-w2-d2p-0078",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 28,
-     "options": [
-      40,
-      17,
-      18,
-      27,
-      33,
-      29,
-      51,
-      28
-     ]
-    }
-   ],
-   "id": "chain-w2-d2p-0078",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "double",
-    "sub"
-   ],
-   "steps": [
-    "Double it.",
-    "Subtract 4."
-   ],
-   "start": 5,
-   "intermediates": [
-    10
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 6,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 4.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 5 and apply the steps below, in order.\nDouble it.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    5
-   ],
-   "distractors": [
-    [
-     5,
-     6,
-     9,
-     4
-    ]
-   ],
-   "name": "chain-w2-d2p-0081",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 10,
-     "options": [
-      13,
-      25,
-      23,
-      10,
-      16,
-      11,
-      24,
-      20
-     ]
-    }
-   ],
-   "id": "chain-w2-d2p-0081",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 8.",
-    "Subtract 2."
-   ],
-   "start": 4,
-   "intermediates": [
-    12
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 10,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nSubtract 2.\nThe starting number is 4. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 4 and apply the steps below, in order.\nAdd 8.\nSubtract 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    4,
-    8
-   ],
-   "distractors": [
-    [
-     4,
-     10,
-     13,
-     8
-    ]
-   ],
-   "name": "chain-w2-d2p-0095",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 12,
-     "options": [
-      20,
-      9,
-      6,
-      15,
-      7,
-      27,
-      12,
-      13
-     ]
-    }
-   ],
-   "id": "chain-w2-d2p-0095",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 3.",
-    "Add 6."
-   ],
-   "start": 12,
-   "intermediates": [
-    15
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 21,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nAdd 6.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 12 and apply the steps below, in order.\nAdd 3.\nAdd 6.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    6,
-    12
-   ],
-   "distractors": [
-    [
-     12,
-     21,
-     14,
-     3
-    ]
-   ],
-   "name": "chain-w2-d2p-0108",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 15,
-     "options": [
-      17,
-      18,
-      28,
+      22,
+      31,
       32,
-      19,
-      24,
-      15,
-      25
+      21,
+      14,
+      33,
+      26,
+      27
      ]
     }
-   ],
-   "id": "chain-w2-d2p-0108",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
+   ]
   },
   {
    "depth": 2,
@@ -1817,22 +787,6 @@
      "perfect": true
     }
    },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 26,
-     "options": [
-      14,
-      26,
-      22,
-      25,
-      21,
-      20,
-      57,
-      24
-     ]
-    }
-   ],
    "id": "chain-w2-d2p-0134",
    "adapt": {
     "origin": "original",
@@ -1840,7 +794,23 @@
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 26,
+     "options": [
+      14,
+      26,
+      23,
+      36,
+      54,
+      22,
+      27,
+      21
+     ]
+    }
+   ]
   },
   {
    "depth": 2,
@@ -1893,22 +863,6 @@
      "perfect": false
     }
    },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 63,
-     "options": [
-      62,
-      77,
-      43,
-      38,
-      60,
-      99,
-      63,
-      42
-     ]
-    }
-   ],
    "id": "chain-w2-d2p-0142",
    "adapt": {
     "origin": "original",
@@ -1916,83 +870,23 @@
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 5.",
-    "Add 2."
-   ],
-   "start": 15,
-   "intermediates": [
-    20
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 22,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 2.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 15 and apply the steps below, in order.\nAdd 5.\nAdd 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    5,
-    15
-   ],
-   "distractors": [
-    [
-     15,
-     22,
-     19,
-     2
-    ]
-   ],
-   "name": "chain-w2-d2p-0171",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    }
    },
    "mc": [
     {
      "slot": 0,
-     "gold": 20,
+     "gold": 63,
      "options": [
-      13,
-      12,
-      20,
+      62,
+      83,
+      77,
       33,
-      19,
-      32,
-      18,
-      37
+      64,
+      80,
+      63,
+      68
      ]
     }
-   ],
-   "id": "chain-w2-d2p-0171",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
+   ]
   },
   {
    "depth": 2,
@@ -2044,22 +938,6 @@
      "perfect": true
     }
    },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 38,
-     "options": [
-      30,
-      38,
-      31,
-      36,
-      37,
-      22,
-      23,
-      21
-     ]
-    }
-   ],
    "id": "chain-w2-d2p-0172",
    "adapt": {
     "origin": "original",
@@ -2067,7 +945,23 @@
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 38,
+     "options": [
+      33,
+      38,
+      32,
+      75,
+      37,
+      41,
+      22,
+      21
+     ]
+    }
+   ]
   },
   {
    "depth": 2,
@@ -2120,22 +1014,6 @@
      "perfect": true
     }
    },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 57,
-     "options": [
-      58,
-      89,
-      86,
-      38,
-      91,
-      60,
-      44,
-      57
-     ]
-    }
-   ],
    "id": "chain-w2-d2p-0192",
    "adapt": {
     "origin": "original",
@@ -2143,7 +1021,23 @@
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 57,
+     "options": [
+      36,
+      29,
+      53,
+      48,
+      56,
+      39,
+      45,
+      57
+     ]
+    }
+   ]
   },
   {
    "depth": 2,
@@ -2195,22 +1089,6 @@
      "perfect": true
     }
    },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 14,
-     "options": [
-      29,
-      14,
-      13,
-      17,
-      31,
-      32,
-      23,
-      20
-     ]
-    }
-   ],
    "id": "chain-w2-d2p-0199",
    "adapt": {
     "origin": "original",
@@ -2218,7 +1096,23 @@
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 14,
+     "options": [
+      32,
+      14,
+      27,
+      21,
+      33,
+      31,
+      18,
+      23
+     ]
+    }
+   ]
   },
   {
    "depth": 2,
@@ -2271,22 +1165,6 @@
      "perfect": true
     }
    },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 18,
-     "options": [
-      16,
-      15,
-      18,
-      30,
-      19,
-      11,
-      17,
-      12
-     ]
-    }
-   ],
    "id": "chain-w2-d2p-0203",
    "adapt": {
     "origin": "original",
@@ -2294,83 +1172,23 @@
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 4.",
-    "Subtract 2."
-   ],
-   "start": 22,
-   "intermediates": [
-    26
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 24,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nSubtract 2.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 22 and apply the steps below, in order.\nAdd 4.\nSubtract 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    4,
-    22
-   ],
-   "distractors": [
-    [
-     22,
-     24,
-     27,
-     2
-    ]
-   ],
-   "name": "chain-w2-d2p-0230",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 9,
-     "n": 10,
-     "perfect": false
-    }
    },
    "mc": [
     {
      "slot": 0,
-     "gold": 26,
+     "gold": 18,
      "options": [
-      21,
-      25,
-      27,
-      17,
+      14,
+      11,
       18,
-      26,
-      57,
-      20
+      38,
+      32,
+      36,
+      35,
+      33
      ]
     }
-   ],
-   "id": "chain-w2-d2p-0230",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
+   ]
   },
   {
    "depth": 2,
@@ -2423,22 +1241,6 @@
      "perfect": true
     }
    },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 21,
-     "options": [
-      25,
-      43,
-      47,
-      20,
-      21,
-      33,
-      31,
-      32
-     ]
-    }
-   ],
    "id": "chain-w2-d2p-0264",
    "adapt": {
     "origin": "original",
@@ -2446,82 +1248,23 @@
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "triple",
-    "halve_down"
-   ],
-   "steps": [
-    "Multiply it by 3.",
-    "Halve it, rounding down."
-   ],
-   "start": 10,
-   "intermediates": [
-    30
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 15,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nHalve it, rounding down.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 10 and apply the steps below, in order.\nMultiply it by 3.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    10
-   ],
-   "distractors": [
-    [
-     10,
-     15,
-     29,
-     3
-    ]
-   ],
-   "name": "chain-w2-d2p-0271",
-   "gate": {
-    "last": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 10,
-     "n": 10,
-     "perfect": true
-    },
-    "first": {
-     "ok": true,
-     "greedy_ok": true,
-     "correct": 9,
-     "n": 10,
-     "perfect": false
-    }
    },
    "mc": [
     {
      "slot": 0,
-     "gold": 30,
+     "gold": 21,
      "options": [
+      35,
+      31,
+      11,
+      26,
       21,
-      30,
-      28,
-      27,
-      29,
-      16,
-      24,
-      18
+      41,
+      32,
+      38
      ]
     }
-   ],
-   "id": "chain-w2-d2p-0271",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
+   ]
   },
   {
    "depth": 2,
@@ -2566,22 +1309,6 @@
      "perfect": true
     }
    },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 22,
-     "options": [
-      35,
-      46,
-      22,
-      33,
-      27,
-      25,
-      21,
-      44
-     ]
-    }
-   ],
    "id": "chain-v2-d2p-0021",
    "adapt": {
     "origin": "original",
@@ -2589,7 +1316,23 @@
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 22,
+     "options": [
+      18,
+      14,
+      22,
+      44,
+      45,
+      23,
+      21,
+      49
+     ]
+    }
+   ]
   },
   {
    "depth": 2,
@@ -2645,148 +1388,14 @@
      "slot": 0,
      "gold": 18,
      "options": [
-      36,
-      17,
-      13,
-      29,
-      40,
-      18,
-      10,
-      22
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 7.",
-    "Add 2."
-   ],
-   "start": 18,
-   "intermediates": [
-    25
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 27,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nAdd 2.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 18 and apply the steps below, in order.\nAdd 7.\nAdd 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    7,
-    18
-   ],
-   "distractors": [
-    [
-     18,
-     27,
-     2,
-     7
-    ]
-   ],
-   "name": "chain-t0-s0-0013",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 25,
-     "options": [
-      25,
-      19,
-      21,
-      41,
-      17,
+      27,
+      39,
       23,
-      33,
-      26
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 5.",
-    "Subtract 2."
-   ],
-   "start": 9,
-   "intermediates": [
-    14
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 12,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nSubtract 2.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 9 and apply the steps below, in order.\nAdd 5.\nSubtract 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    5,
-    9
-   ],
-   "distractors": [
-    [
-     9,
-     12,
-     2,
-     5
-    ]
-   ],
-   "name": "chain-t0-s0-0024",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 14,
-     "options": [
-      20,
-      16,
-      33,
+      41,
+      11,
       18,
       32,
-      24,
-      14,
-      30
+      34
      ]
     }
    ]
@@ -2846,81 +1455,14 @@
      "slot": 0,
      "gold": 78,
      "options": [
-      58,
-      48,
-      39,
-      44,
-      75,
-      72,
+      84,
+      56,
+      86,
+      93,
+      61,
+      45,
       78,
-      61
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "triple",
-    "sub"
-   ],
-   "steps": [
-    "Multiply it by 3.",
-    "Subtract 9."
-   ],
-   "start": 5,
-   "intermediates": [
-    15
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 6,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 9.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 5 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 9.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    5,
-    9
-   ],
-   "distractors": [
-    [
-     5,
-     6,
-     3,
-     9
-    ]
-   ],
-   "name": "chain-t0-s0-0031",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 15,
-     "options": [
-      14,
-      22,
-      15,
-      8,
-      18,
-      11,
-      34,
-      12
+      51
      ]
     }
    ]
@@ -2979,80 +1521,14 @@
      "slot": 0,
      "gold": 46,
      "options": [
-      76,
-      63,
-      86,
-      48,
+      41,
+      78,
+      32,
+      44,
       45,
-      96,
+      34,
       46,
-      60
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "double",
-    "sub"
-   ],
-   "steps": [
-    "Double it.",
-    "Subtract 4."
-   ],
-   "start": 15,
-   "intermediates": [
-    30
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 26,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 4.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 15 and apply the steps below, in order.\nDouble it.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    15
-   ],
-   "distractors": [
-    [
-     15,
-     26,
-     4,
-     29
-    ]
-   ],
-   "name": "chain-t0-s0-0034",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 30,
-     "options": [
-      23,
-      25,
-      24,
-      30,
-      51,
-      29,
-      57,
-      18
+      26
      ]
     }
    ]
@@ -3112,12 +1588,12 @@
      "gold": 22,
      "options": [
       22,
-      16,
-      24,
-      35,
-      15,
+      14,
+      33,
+      44,
       32,
-      38,
+      36,
+      46,
       21
      ]
     }
@@ -3178,148 +1654,14 @@
      "slot": 0,
      "gold": 51,
      "options": [
-      36,
-      49,
-      45,
-      40,
-      60,
-      29,
-      39,
-      51
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 9.",
-    "Add 4."
-   ],
-   "start": 17,
-   "intermediates": [
-    26
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 30,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nAdd 4.\nThe starting number is 17. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 17 and apply the steps below, in order.\nAdd 9.\nAdd 4.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    9,
-    17
-   ],
-   "distractors": [
-    [
-     17,
-     30,
-     4,
-     9
-    ]
-   ],
-   "name": "chain-t0-s0-0051",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 26,
-     "options": [
-      45,
-      32,
-      40,
-      13,
+      80,
+      31,
       26,
-      39,
-      43,
-      20
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 8.",
-    "Subtract 3."
-   ],
-   "start": 21,
-   "intermediates": [
-    13
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 10,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nSubtract 3.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 21 and apply the steps below, in order.\nSubtract 8.\nSubtract 3.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    8,
-    21
-   ],
-   "distractors": [
-    [
-     21,
-     10,
-     3,
-     8
-    ]
-   ],
-   "name": "chain-t0-s0-0056",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 13,
-     "options": [
-      6,
-      13,
-      30,
-      17,
+      32,
       27,
-      7,
-      12,
-      26
+      48,
+      60,
+      51
      ]
     }
    ]
@@ -3379,240 +1721,14 @@
      "slot": 0,
      "gold": 27,
      "options": [
-      13,
       18,
-      22,
-      17,
-      26,
-      25,
-      14,
-      27
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 3,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 8.",
-    "Add 3.",
-    "Subtract 2."
-   ],
-   "start": 18,
-   "intermediates": [
-    10,
-    13
-   ],
-   "untaken": [
-    null,
-    null
-   ],
-   "answer": 11,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nAdd 3.\nSubtract 2.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 18 and apply the steps below, in order.\nSubtract 8.\nAdd 3.\nSubtract 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    3,
-    8,
-    18
-   ],
-   "distractors": [
-    [
-     18,
-     11,
-     2,
-     3
-    ],
-    [
-     18,
-     11,
-     2,
-     3
-    ]
-   ],
-   "name": "chain-t0-s0-0059",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 10,
-     "options": [
-      19,
-      25,
-      5,
-      10,
       21,
+      11,
       14,
-      16,
-      22
-     ]
-    },
-    {
-     "slot": 1,
-     "gold": 13,
-     "options": [
-      6,
-      12,
+      22,
       23,
-      24,
-      9,
-      7,
-      1,
-      13
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 8.",
-    "Add 7."
-   ],
-   "start": 18,
-   "intermediates": [
-    26
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 33,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 7.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 18 and apply the steps below, in order.\nAdd 8.\nAdd 7.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    7,
-    8,
-    18
-   ],
-   "distractors": [
-    [
-     18,
-     33,
-     7,
-     8
-    ]
-   ],
-   "name": "chain-t0-s0-0070",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 26,
-     "options": [
-      36,
-      44,
-      31,
       26,
-      46,
-      53,
-      51,
-      57
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "triple",
-    "add"
-   ],
-   "steps": [
-    "Multiply it by 3.",
-    "Add 6."
-   ],
-   "start": 14,
-   "intermediates": [
-    42
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 48,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 6.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 14 and apply the steps below, in order.\nMultiply it by 3.\nAdd 6.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    6,
-    14
-   ],
-   "distractors": [
-    [
-     14,
-     48,
-     3,
-     6
-    ]
-   ],
-   "name": "chain-t0-s0-0092",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 42,
-     "options": [
-      60,
-      42,
-      26,
-      46,
-      51,
-      41,
-      25,
-      36
+      27
      ]
     }
    ]
@@ -3672,215 +1788,14 @@
      "slot": 0,
      "gold": 33,
      "options": [
-      37,
       27,
+      32,
       33,
-      19,
       23,
-      30,
-      18,
-      16
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 3.",
-    "Subtract 6."
-   ],
-   "start": 22,
-   "intermediates": [
-    19
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 13,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nSubtract 6.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 22 and apply the steps below, in order.\nSubtract 3.\nSubtract 6.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    6,
-    22
-   ],
-   "distractors": [
-    [
-     22,
-     13,
-     3,
-     6
-    ]
-   ],
-   "name": "chain-t0-s0-0106",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 19,
-     "options": [
-      19,
-      26,
-      34,
-      37,
-      31,
-      12,
-      40,
-      9
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 8.",
-    "Add 9."
-   ],
-   "start": 11,
-   "intermediates": [
-    19
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 28,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 9.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 11 and apply the steps below, in order.\nAdd 8.\nAdd 9.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    8,
-    9,
-    11
-   ],
-   "distractors": [
-    [
-     11,
-     28,
-     8,
-     9
-    ]
-   ],
-   "name": "chain-t0-s0-0115",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 19,
-     "options": [
-      24,
-      37,
-      13,
-      40,
-      12,
-      34,
-      19,
-      26
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "triple",
-    "sub"
-   ],
-   "steps": [
-    "Multiply it by 3.",
-    "Subtract 9."
-   ],
-   "start": 14,
-   "intermediates": [
-    42
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 33,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 9.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 14 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 9.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    9,
-    14
-   ],
-   "distractors": [
-    [
-     14,
-     33,
-     3,
-     9
-    ]
-   ],
-   "name": "chain-t0-s0-0116",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 42,
-     "options": [
-      67,
-      48,
-      42,
-      37,
-      36,
-      66,
       21,
-      32
+      31,
+      22,
+      18
      ]
     }
    ]
@@ -3940,14 +1855,14 @@
      "slot": 0,
      "gold": 72,
      "options": [
-      83,
-      93,
+      43,
+      98,
       72,
-      90,
-      57,
-      41,
-      86,
-      51
+      70,
+      51,
+      96,
+      79,
+      69
      ]
     }
    ]
@@ -4007,214 +1922,14 @@
      "slot": 0,
      "gold": 48,
      "options": [
-      72,
-      58,
-      68,
-      87,
-      75,
-      57,
-      94,
-      48
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "halve_down",
-    "triple"
-   ],
-   "steps": [
-    "Halve it, rounding down.",
-    "Multiply it by 3."
-   ],
-   "start": 20,
-   "intermediates": [
-    10
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 30,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding down.\nMultiply it by 3.\nThe starting number is 20. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 20 and apply the steps below, in order.\nHalve it, rounding down.\nMultiply it by 3.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    20
-   ],
-   "distractors": [
-    [
-     20,
-     30,
-     3,
-     9
-    ]
-   ],
-   "name": "chain-t0-s0-0132",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 10,
-     "options": [
-      9,
-      10,
-      6,
-      7,
-      1,
-      8,
-      2,
-      5
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "triple",
-    "sub"
-   ],
-   "steps": [
-    "Multiply it by 3.",
-    "Subtract 5."
-   ],
-   "start": 8,
-   "intermediates": [
-    24
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 19,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 5.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 8 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 5.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    5,
-    8
-   ],
-   "distractors": [
-    [
-     8,
-     19,
-     3,
-     5
-    ]
-   ],
-   "name": "chain-t0-s0-0138",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 24,
-     "options": [
-      14,
-      24,
-      53,
-      40,
       31,
-      36,
-      48,
-      29
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 3.",
-    "Subtract 2."
-   ],
-   "start": 23,
-   "intermediates": [
-    26
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 24,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nSubtract 2.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 23 and apply the steps below, in order.\nAdd 3.\nSubtract 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    3,
-    23
-   ],
-   "distractors": [
-    [
-     23,
-     24,
-     2,
-     3
-    ]
-   ],
-   "name": "chain-t0-s0-0149",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 26,
-     "options": [
-      19,
-      26,
-      20,
-      15,
-      37,
-      13,
-      18,
-      22
+      45,
+      43,
+      41,
+      27,
+      64,
+      44,
+      48
      ]
     }
    ]
@@ -4274,14 +1989,14 @@
      "slot": 0,
      "gold": 33,
      "options": [
-      32,
+      71,
       33,
-      30,
-      51,
-      36,
-      23,
-      31,
-      22
+      41,
+      44,
+      38,
+      49,
+      45,
+      52
      ]
     }
    ]
@@ -4341,81 +2056,14 @@
      "slot": 0,
      "gold": 78,
      "options": [
-      89,
-      58,
-      90,
-      93,
-      78,
-      85,
+      57,
       72,
-      94
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 5.",
-    "Subtract 6."
-   ],
-   "start": 23,
-   "intermediates": [
-    18
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 12,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nSubtract 6.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 23 and apply the steps below, in order.\nSubtract 5.\nSubtract 6.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    5,
-    6,
-    23
-   ],
-   "distractors": [
-    [
-     23,
-     12,
-     5,
-     6
-    ]
-   ],
-   "name": "chain-t0-s0-0180",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 18,
-     "options": [
-      22,
-      28,
-      18,
-      26,
-      40,
-      20,
-      39,
-      36
+      75,
+      84,
+      78,
+      55,
+      86,
+      39
      ]
     }
    ]
@@ -4474,215 +2122,14 @@
      "slot": 0,
      "gold": 48,
      "options": [
-      84,
-      27,
-      42,
-      25,
-      48,
-      34,
-      47,
-      31
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "triple",
-    "add"
-   ],
-   "steps": [
-    "Multiply it by 3.",
-    "Add 2."
-   ],
-   "start": 4,
-   "intermediates": [
-    12
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 14,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 2.\nThe starting number is 4. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 4 and apply the steps below, in order.\nMultiply it by 3.\nAdd 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    3,
-    4
-   ],
-   "distractors": [
-    [
-     4,
-     14,
-     2,
-     3
-    ]
-   ],
-   "name": "chain-t0-s0-0185",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 12,
-     "options": [
-      17,
       26,
-      7,
-      9,
-      10,
-      12,
-      21,
-      13
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 6.",
-    "Subtract 3."
-   ],
-   "start": 26,
-   "intermediates": [
-    32
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 29,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nSubtract 3.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 26 and apply the steps below, in order.\nAdd 6.\nSubtract 3.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    6,
-    26
-   ],
-   "distractors": [
-    [
-     26,
-     29,
-     3,
-     6
-    ]
-   ],
-   "name": "chain-t0-s0-0188",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 32,
-     "options": [
-      32,
-      46,
-      35,
+      75,
+      66,
       58,
-      51,
-      17,
-      62,
-      63
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 3.",
-    "Add 4."
-   ],
-   "start": 28,
-   "intermediates": [
-    31
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 35,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nAdd 4.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 28 and apply the steps below, in order.\nAdd 3.\nAdd 4.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    4,
-    28
-   ],
-   "distractors": [
-    [
-     28,
-     35,
-     3,
-     4
-    ]
-   ],
-   "name": "chain-t0-s0-0190",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 31,
-     "options": [
-      19,
-      31,
-      30,
-      58,
-      15,
-      32,
+      48,
+      59,
       47,
-      23
+      45
      ]
     }
    ]
@@ -4741,11 +2188,11 @@
      "slot": 0,
      "gold": 45,
      "options": [
-      34,
-      30,
-      38,
+      75,
+      43,
+      64,
       45,
-      26,
+      84,
       31,
       39,
       44
@@ -4808,214 +2255,13 @@
      "gold": 27,
      "options": [
       27,
-      15,
-      30,
-      33,
-      25,
-      26,
-      22,
-      13
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 4.",
-    "Subtract 8."
-   ],
-   "start": 29,
-   "intermediates": [
-    25
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 17,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nSubtract 8.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 29 and apply the steps below, in order.\nSubtract 4.\nSubtract 8.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    8,
-    29
-   ],
-   "distractors": [
-    [
-     29,
-     17,
-     4,
-     8
-    ]
-   ],
-   "name": "chain-t0-s0-0209",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 25,
-     "options": [
-      25,
-      51,
-      26,
-      46,
-      36,
-      55,
-      35,
-      31
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 8.",
-    "Add 4."
-   ],
-   "start": 25,
-   "intermediates": [
-    33
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 37,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 4.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 25 and apply the steps below, in order.\nAdd 8.\nAdd 4.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    8,
-    25
-   ],
-   "distractors": [
-    [
-     25,
-     37,
-     4,
-     8
-    ]
-   ],
-   "name": "chain-t0-s0-0216",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 33,
-     "options": [
-      32,
-      29,
-      24,
-      20,
-      16,
-      18,
-      30,
-      33
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 8.",
-    "Subtract 4."
-   ],
-   "start": 12,
-   "intermediates": [
-    20
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 16,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nSubtract 4.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 12 and apply the steps below, in order.\nAdd 8.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    8,
-    12
-   ],
-   "distractors": [
-    [
-     12,
-     16,
-     4,
-     8
-    ]
-   ],
-   "name": "chain-t0-s0-0218",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 20,
-     "options": [
-      35,
       14,
-      29,
-      20,
-      18,
-      45,
-      17,
-      19
+      51,
+      54,
+      21,
+      26,
+      23,
+      18
      ]
     }
    ]
@@ -5074,14 +2320,14 @@
      "slot": 0,
      "gold": 18,
      "options": [
-      14,
       22,
+      21,
       18,
-      36,
-      29,
-      9,
-      19,
-      17
+      23,
+      34,
+      31,
+      41,
+      26
      ]
     }
    ]
@@ -5142,13 +2388,13 @@
      "gold": 27,
      "options": [
       27,
-      42,
-      31,
-      46,
-      30,
-      56,
-      20,
-      48
+      48,
+      57,
+      38,
+      14,
+      18,
+      34,
+      23
      ]
     }
    ]
@@ -5206,148 +2452,14 @@
      "slot": 0,
      "gold": 14,
      "options": [
-      10,
-      28,
-      13,
-      21,
-      15,
-      20,
-      14,
-      27
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 7.",
-    "Add 8."
-   ],
-   "start": 28,
-   "intermediates": [
-    35
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 43,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nAdd 8.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 28 and apply the steps below, in order.\nAdd 7.\nAdd 8.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    7,
-    8,
-    28
-   ],
-   "distractors": [
-    [
-     28,
-     43,
-     7,
-     8
-    ]
-   ],
-   "name": "chain-t0-s0-0248",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 35,
-     "options": [
-      45,
-      38,
-      24,
-      31,
-      17,
-      35,
-      21,
-      34
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 8.",
-    "Add 5."
-   ],
-   "start": 29,
-   "intermediates": [
-    37
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 42,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 5.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 29 and apply the steps below, in order.\nAdd 8.\nAdd 5.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    5,
-    8,
-    29
-   ],
-   "distractors": [
-    [
-     29,
-     42,
-     5,
-     8
-    ]
-   ],
-   "name": "chain-t0-s0-0250",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 37,
-     "options": [
-      33,
-      37,
-      20,
-      19,
+      11,
       23,
-      18,
       32,
-      54
+      21,
+      22,
+      31,
+      14,
+      33
      ]
     }
    ]
@@ -5408,80 +2520,13 @@
      "gold": 54,
      "options": [
       54,
-      33,
-      91,
-      79,
-      96,
-      66,
-      60,
-      98
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "triple",
-    "sub"
-   ],
-   "steps": [
-    "Multiply it by 3.",
-    "Subtract 2."
-   ],
-   "start": 14,
-   "intermediates": [
-    42
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 40,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 2.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 14 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    3,
-    14
-   ],
-   "distractors": [
-    [
-     14,
-     40,
-     2,
-     3
-    ]
-   ],
-   "name": "chain-t0-s0-0256",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 42,
-     "options": [
-      41,
-      27,
-      24,
-      23,
-      66,
-      42,
+      75,
+      64,
+      59,
       31,
-      25
+      96,
+      52,
+      78
      ]
     }
    ]
@@ -5541,507 +2586,14 @@
      "slot": 0,
      "gold": 39,
      "options": [
-      34,
-      75,
-      33,
-      56,
       22,
-      53,
-      81,
-      39
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "add"
-   ],
-   "steps": [
-    "Subtract 5.",
-    "Add 8."
-   ],
-   "start": 20,
-   "intermediates": [
-    15
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 23,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nAdd 8.\nThe starting number is 20. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 20 and apply the steps below, in order.\nSubtract 5.\nAdd 8.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    5,
-    8,
-    20
-   ],
-   "distractors": [
-    [
-     20,
-     23,
-     5,
-     8
-    ]
-   ],
-   "name": "chain-t0-s0-0278",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 15,
-     "options": [
-      7,
       29,
-      25,
-      10,
-      28,
-      34,
-      27,
-      15
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 4.",
-    "Subtract 3."
-   ],
-   "start": 14,
-   "intermediates": [
-    18
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 15,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nSubtract 3.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 14 and apply the steps below, in order.\nAdd 4.\nSubtract 3.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    4,
-    14
-   ],
-   "distractors": [
-    [
-     14,
-     15,
-     3,
-     4
-    ]
-   ],
-   "name": "chain-t0-s0-0279",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 18,
-     "options": [
-      27,
-      12,
-      18,
-      13,
-      16,
-      17,
-      10,
-      32
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "double",
-    "sub"
-   ],
-   "steps": [
-    "Double it.",
-    "Subtract 7."
-   ],
-   "start": 10,
-   "intermediates": [
-    20
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 13,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 7.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 10 and apply the steps below, in order.\nDouble it.\nSubtract 7.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    7,
-    10
-   ],
-   "distractors": [
-    [
-     10,
-     13,
-     7,
-     19
-    ]
-   ],
-   "name": "chain-t0-s0-0287",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 20,
-     "options": [
-      16,
-      37,
-      12,
-      31,
-      19,
-      23,
-      15,
-      20
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 2.",
-    "Subtract 3."
-   ],
-   "start": 14,
-   "intermediates": [
-    12
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 9,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nSubtract 3.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 14 and apply the steps below, in order.\nSubtract 2.\nSubtract 3.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    3,
-    14
-   ],
-   "distractors": [
-    [
-     14,
-     9,
-     2,
-     3
-    ]
-   ],
-   "name": "chain-t0-s0-0290",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 12,
-     "options": [
-      27,
-      17,
       26,
-      25,
-      19,
-      12,
-      21,
-      15
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 5.",
-    "Subtract 9."
-   ],
-   "start": 15,
-   "intermediates": [
-    10
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 1,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nSubtract 9.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 15 and apply the steps below, in order.\nSubtract 5.\nSubtract 9.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    5,
-    9,
-    15
-   ],
-   "distractors": [
-    [
-     15,
-     1,
-     5,
-     9
-    ]
-   ],
-   "name": "chain-t0-s0-0291",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 10,
-     "options": [
-      6,
-      8,
-      3,
-      20,
-      10,
-      21,
-      14,
-      7
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 3,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 5.",
-    "Add 7.",
-    "Add 4."
-   ],
-   "start": 29,
-   "intermediates": [
-    34,
-    41
-   ],
-   "untaken": [
-    null,
-    null
-   ],
-   "answer": 45,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 7.\nAdd 4.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 29 and apply the steps below, in order.\nAdd 5.\nAdd 7.\nAdd 4.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    5,
-    7,
-    29
-   ],
-   "distractors": [
-    [
-     29,
-     45,
-     4,
-     5
-    ],
-    [
-     29,
-     45,
-     4,
-     5
-    ]
-   ],
-   "name": "chain-t0-s0-0302",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 34,
-     "options": [
-      28,
-      27,
-      19,
-      30,
-      22,
-      25,
+      23,
       34,
-      18
-     ]
-    },
-    {
-     "slot": 1,
-     "gold": 41,
-     "options": [
-      73,
-      30,
-      33,
-      72,
-      31,
-      71,
-      41,
-      49
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 4.",
-    "Subtract 9."
-   ],
-   "start": 8,
-   "intermediates": [
-    12
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 3,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nSubtract 9.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 8 and apply the steps below, in order.\nAdd 4.\nSubtract 9.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    8,
-    9
-   ],
-   "distractors": [
-    [
-     8,
-     3,
-     4,
-     9
-    ]
-   ],
-   "name": "chain-t0-s0-0303",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 12,
-     "options": [
-      10,
-      25,
-      21,
-      20,
-      22,
-      12,
-      6,
-      27
+      27,
+      38,
+      39
      ]
     }
    ]
@@ -6100,14 +2652,14 @@
      "slot": 0,
      "gold": 48,
      "options": [
-      36,
-      48,
-      27,
       45,
+      48,
       38,
-      32,
+      43,
+      26,
+      57,
       47,
-      37
+      44
      ]
     }
    ]
@@ -6166,14 +2718,14 @@
      "slot": 0,
      "gold": 26,
      "options": [
-      36,
-      25,
-      17,
-      20,
-      18,
-      22,
+      32,
+      54,
+      47,
+      46,
+      41,
+      49,
       26,
-      23
+      48
      ]
     }
    ]
@@ -6233,213 +2785,13 @@
      "gold": 14,
      "options": [
       14,
-      26,
-      16,
-      31,
-      28,
+      23,
+      11,
       27,
-      19,
-      15
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 6.",
-    "Subtract 2."
-   ],
-   "start": 9,
-   "intermediates": [
-    15
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 13,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nSubtract 2.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 9 and apply the steps below, in order.\nAdd 6.\nSubtract 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    6,
-    9
-   ],
-   "distractors": [
-    [
-     9,
-     13,
-     2,
-     6
-    ]
-   ],
-   "name": "chain-t0-s0-0314",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 15,
-     "options": [
-      8,
-      28,
-      15,
-      12,
+      21,
       32,
-      10,
-      14,
-      7
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 4.",
-    "Subtract 4."
-   ],
-   "start": 14,
-   "intermediates": [
-    10
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 6,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nSubtract 4.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 14 and apply the steps below, in order.\nSubtract 4.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    14
-   ],
-   "distractors": [
-    [
-     14,
-     6,
-     4,
-     9
-    ]
-   ],
-   "name": "chain-t0-s0-0316",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 10,
-     "options": [
-      23,
-      12,
-      9,
-      16,
-      10,
-      15,
-      25,
-      24
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 2.",
-    "Add 3."
-   ],
-   "start": 12,
-   "intermediates": [
-    14
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 17,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nAdd 3.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 12 and apply the steps below, in order.\nAdd 2.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    3,
-    12
-   ],
-   "distractors": [
-    [
-     12,
-     17,
-     2,
-     3
-    ]
-   ],
-   "name": "chain-t0-s0-0318",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 14,
-     "options": [
-      13,
-      23,
-      10,
       18,
-      30,
-      7,
-      19,
-      14
+      33
      ]
     }
    ]
@@ -6499,148 +2851,14 @@
      "slot": 0,
      "gold": 54,
      "options": [
-      57,
-      27,
-      42,
-      51,
-      28,
-      54,
-      36,
-      29
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "triple",
-    "sub"
-   ],
-   "steps": [
-    "Multiply it by 3.",
-    "Subtract 7."
-   ],
-   "start": 5,
-   "intermediates": [
-    15
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 8,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 7.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 5 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 7.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    5,
-    7
-   ],
-   "distractors": [
-    [
-     5,
-     8,
-     3,
-     7
-    ]
-   ],
-   "name": "chain-t0-s0-0330",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 15,
-     "options": [
-      14,
-      11,
-      13,
-      28,
-      31,
-      15,
-      9,
-      10
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 8.",
-    "Add 7."
-   ],
-   "start": 23,
-   "intermediates": [
-    31
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 38,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 7.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 23 and apply the steps below, in order.\nAdd 8.\nAdd 7.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    7,
-    8,
-    23
-   ],
-   "distractors": [
-    [
-     23,
-     38,
-     7,
-     8
-    ]
-   ],
-   "name": "chain-t0-s0-0346",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 31,
-     "options": [
-      16,
       43,
-      53,
-      28,
-      21,
-      34,
-      22,
-      31
+      36,
+      32,
+      35,
+      57,
+      54,
+      38,
+      53
      ]
     }
    ]
@@ -6700,148 +2918,14 @@
      "slot": 0,
      "gold": 33,
      "options": [
-      36,
-      51,
+      54,
+      29,
       33,
-      44,
-      41,
-      63,
-      47,
-      60
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "add"
-   ],
-   "steps": [
-    "Subtract 4.",
-    "Add 5."
-   ],
-   "start": 22,
-   "intermediates": [
-    18
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 23,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nAdd 5.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 22 and apply the steps below, in order.\nSubtract 4.\nAdd 5.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    5,
-    22
-   ],
-   "distractors": [
-    [
-     22,
-     23,
-     4,
-     5
-    ]
-   ],
-   "name": "chain-t0-s0-0353",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 18,
-     "options": [
+      27,
       26,
-      20,
-      16,
-      19,
-      18,
-      38,
-      11,
-      37
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 5.",
-    "Add 2."
-   ],
-   "start": 10,
-   "intermediates": [
-    15
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 17,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 2.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 10 and apply the steps below, in order.\nAdd 5.\nAdd 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    5,
-    10
-   ],
-   "distractors": [
-    [
-     10,
-     17,
-     2,
-     5
-    ]
-   ],
-   "name": "chain-t0-s0-0358",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 15,
-     "options": [
-      8,
-      11,
-      15,
-      13,
-      14,
-      7,
-      9,
-      12
+      58,
+      23,
+      18
      ]
     }
    ]
@@ -6900,81 +2984,14 @@
      "slot": 0,
      "gold": 57,
      "options": [
-      72,
-      78,
-      68,
-      62,
+      44,
+      34,
+      38,
+      35,
       57,
-      61,
-      82,
+      29,
+      49,
       56
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 5.",
-    "Add 4."
-   ],
-   "start": 21,
-   "intermediates": [
-    26
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 30,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 4.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 21 and apply the steps below, in order.\nAdd 5.\nAdd 4.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    5,
-    21
-   ],
-   "distractors": [
-    [
-     21,
-     30,
-     4,
-     5
-    ]
-   ],
-   "name": "chain-t0-s0-0372",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 26,
-     "options": [
-      14,
-      20,
-      26,
-      41,
-      16,
-      25,
-      18,
-      54
      ]
     }
    ]
@@ -7034,13 +3051,13 @@
      "gold": 32,
      "options": [
       32,
-      52,
-      48,
-      51,
-      58,
-      35,
-      66,
-      39
+      18,
+      65,
+      21,
+      36,
+      31,
+      64,
+      22
      ]
     }
    ]
@@ -7099,14 +3116,14 @@
      "slot": 0,
      "gold": 34,
      "options": [
-      26,
-      29,
+      70,
+      27,
       33,
-      19,
+      62,
       34,
-      31,
-      51,
-      24
+      38,
+      58,
+      23
      ]
     }
    ]
@@ -7165,373 +3182,14 @@
      "slot": 0,
      "gold": 58,
      "options": [
-      46,
+      34,
       57,
       58,
-      56,
-      41,
-      47,
-      49,
-      37
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 3.",
-    "Subtract 4."
-   ],
-   "start": 19,
-   "intermediates": [
-    22
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 18,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nSubtract 4.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 19 and apply the steps below, in order.\nAdd 3.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    4,
-    19
-   ],
-   "distractors": [
-    [
-     19,
-     18,
-     3,
-     4
-    ]
-   ],
-   "name": "chain-t0-s0-0384",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 22,
-     "options": [
-      39,
-      38,
-      49,
-      30,
-      22,
-      14,
-      13,
-      48
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "double",
-    "sub"
-   ],
-   "steps": [
-    "Double it.",
-    "Subtract 9."
-   ],
-   "start": 21,
-   "intermediates": [
-    42
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 33,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 9.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 21 and apply the steps below, in order.\nDouble it.\nSubtract 9.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    9,
-    21
-   ],
-   "distractors": [
-    [
-     21,
-     33,
-     9,
-     41
-    ]
-   ],
-   "name": "chain-t0-s1-0001",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 42,
-     "options": [
-      60,
-      72,
-      24,
-      31,
-      42,
-      41,
-      70,
-      45
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 3,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 2.",
-    "Add 5.",
-    "Subtract 7."
-   ],
-   "start": 16,
-   "intermediates": [
-    14,
-    19
-   ],
-   "untaken": [
-    null,
-    null
-   ],
-   "answer": 12,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nAdd 5.\nSubtract 7.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 16 and apply the steps below, in order.\nSubtract 2.\nAdd 5.\nSubtract 7.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    5,
-    7,
-    16
-   ],
-   "distractors": [
-    [
-     16,
-     12,
-     2,
-     5
-    ],
-    [
-     16,
-     12,
-     2,
-     5
-    ]
-   ],
-   "name": "chain-t0-s1-0002",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 14,
-     "options": [
-      18,
-      28,
-      32,
-      15,
-      14,
-      24,
-      9,
-      26
-     ]
-    },
-    {
-     "slot": 1,
-     "gold": 19,
-     "options": [
-      31,
-      17,
-      29,
-      10,
-      32,
-      9,
-      18,
-      19
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "triple",
-    "sub"
-   ],
-   "steps": [
-    "Multiply it by 3.",
-    "Subtract 4."
-   ],
-   "start": 14,
-   "intermediates": [
-    42
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 38,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 4.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 14 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    4,
-    14
-   ],
-   "distractors": [
-    [
-     14,
-     38,
-     3,
-     4
-    ]
-   ],
-   "name": "chain-t0-s1-0004",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 42,
-     "options": [
+      76,
+      64,
+      89,
       86,
-      21,
-      52,
-      51,
-      79,
-      70,
-      42,
-      35
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 4.",
-    "Subtract 2."
-   ],
-   "start": 28,
-   "intermediates": [
-    24
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 22,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nSubtract 2.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 28 and apply the steps below, in order.\nSubtract 4.\nSubtract 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    4,
-    28
-   ],
-   "distractors": [
-    [
-     28,
-     22,
-     2,
-     4
-    ]
-   ],
-   "name": "chain-t0-s1-0017",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 24,
-     "options": [
-      19,
-      21,
-      18,
-      20,
-      24,
-      15,
-      16,
-      13
+      66
      ]
     }
    ]
@@ -7591,415 +3249,14 @@
      "slot": 0,
      "gold": 21,
      "options": [
-      35,
-      19,
-      14,
-      46,
-      10,
-      41,
-      12,
-      21
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "triple",
-    "sub"
-   ],
-   "steps": [
-    "Multiply it by 3.",
-    "Subtract 6."
-   ],
-   "start": 14,
-   "intermediates": [
-    42
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 36,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 6.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 14 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 6.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    6,
-    14
-   ],
-   "distractors": [
-    [
-     14,
-     36,
-     3,
-     6
-    ]
-   ],
-   "name": "chain-t0-s1-0023",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 42,
-     "options": [
-      46,
-      22,
-      80,
-      71,
-      60,
-      42,
-      41,
-      24
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 9.",
-    "Add 9."
-   ],
-   "start": 30,
-   "intermediates": [
-    39
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 48,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nAdd 9.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 30 and apply the steps below, in order.\nAdd 9.\nAdd 9.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    9,
-    30
-   ],
-   "distractors": [
-    [
-     30,
-     48,
-     9,
-     38
-    ]
-   ],
-   "name": "chain-t0-s1-0035",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 39,
-     "options": [
-      41,
-      63,
-      78,
-      75,
-      39,
-      54,
-      58,
-      52
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 4.",
-    "Subtract 3."
-   ],
-   "start": 15,
-   "intermediates": [
-    19
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 16,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nSubtract 3.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 15 and apply the steps below, in order.\nAdd 4.\nSubtract 3.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    4,
-    15
-   ],
-   "distractors": [
-    [
-     15,
-     16,
-     3,
-     4
-    ]
-   ],
-   "name": "chain-t0-s1-0065",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 19,
-     "options": [
-      13,
-      9,
-      33,
-      19,
-      17,
-      10,
       11,
-      18
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 7.",
-    "Subtract 6."
-   ],
-   "start": 27,
-   "intermediates": [
-    20
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 14,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nSubtract 6.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 27 and apply the steps below, in order.\nSubtract 7.\nSubtract 6.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    6,
-    7,
-    27
-   ],
-   "distractors": [
-    [
-     27,
-     14,
-     6,
-     7
-    ]
-   ],
-   "name": "chain-t0-s1-0076",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 20,
-     "options": [
       45,
-      25,
-      23,
-      20,
-      21,
-      44,
-      15,
-      36
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 4.",
-    "Subtract 5."
-   ],
-   "start": 23,
-   "intermediates": [
-    19
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 14,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nSubtract 5.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 23 and apply the steps below, in order.\nSubtract 4.\nSubtract 5.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    4,
-    5,
-    23
-   ],
-   "distractors": [
-    [
-     23,
-     14,
-     4,
-     5
-    ]
-   ],
-   "name": "chain-t0-s1-0079",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 19,
-     "options": [
-      25,
-      19,
-      15,
-      21,
-      17,
-      11,
-      13,
-      10
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 9.",
-    "Subtract 3."
-   ],
-   "start": 22,
-   "intermediates": [
-    13
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 10,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nSubtract 3.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 22 and apply the steps below, in order.\nSubtract 9.\nSubtract 3.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    9,
-    22
-   ],
-   "distractors": [
-    [
-     22,
-     10,
-     3,
-     9
-    ]
-   ],
-   "name": "chain-t0-s1-0090",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 13,
-     "options": [
-      14,
-      8,
-      6,
-      24,
-      13,
-      12,
-      23,
-      7
+      18,
+      32,
+      47,
+      36,
+      29,
+      21
      ]
     }
    ]
@@ -8060,13 +3317,13 @@
      "gold": 21,
      "options": [
       21,
-      37,
-      31,
-      32,
-      20,
-      30,
-      27,
-      29
+      11,
+      35,
+      45,
+      34,
+      18,
+      36,
+      14
      ]
     }
    ]
@@ -8126,14 +3383,14 @@
      "slot": 0,
      "gold": 66,
      "options": [
-      69,
-      35,
-      81,
+      84,
       92,
-      33,
-      94,
+      75,
+      99,
+      86,
+      91,
       66,
-      78
+      72
      ]
     }
    ]
@@ -8193,147 +3450,14 @@
      "slot": 0,
      "gold": 36,
      "options": [
-      19,
-      20,
-      35,
-      25,
-      36,
-      23,
+      18,
       26,
-      30
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "sub"
-   ],
-   "steps": [
-    "Add 7.",
-    "Subtract 2."
-   ],
-   "start": 19,
-   "intermediates": [
-    26
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 24,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nSubtract 2.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 19 and apply the steps below, in order.\nAdd 7.\nSubtract 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    7,
-    19
-   ],
-   "distractors": [
-    [
-     19,
-     24,
-     2,
-     7
-    ]
-   ],
-   "name": "chain-t0-s1-0138",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 26,
-     "options": [
-      13,
-      49,
-      26,
-      33,
-      35,
-      27,
-      23,
-      14
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "double",
-    "add"
-   ],
-   "steps": [
-    "Double it.",
-    "Add 7."
-   ],
-   "start": 12,
-   "intermediates": [
-    24
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 31,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 7.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 12 and apply the steps below, in order.\nDouble it.\nAdd 7.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    7,
-    12
-   ],
-   "distractors": [
-    [
-     12,
-     31,
-     7,
-     23
-    ]
-   ],
-   "name": "chain-t0-s2-0008",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 24,
-     "options": [
-      23,
       32,
-      15,
-      14,
-      48,
-      13,
-      24,
-      18
+      22,
+      36,
+      21,
+      29,
+      31
      ]
     }
    ]
@@ -8393,13 +3517,13 @@
      "gold": 34,
      "options": [
       34,
-      69,
-      45,
-      38,
-      58,
-      66,
-      55,
-      39
+      51,
+      57,
+      72,
+      33,
+      46,
+      35,
+      63
      ]
     }
    ]
@@ -8459,81 +3583,14 @@
      "slot": 0,
      "gold": 45,
      "options": [
-      31,
-      45,
-      40,
-      61,
-      42,
-      36,
-      35,
-      22
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "add"
-   ],
-   "steps": [
-    "Subtract 5.",
-    "Add 7."
-   ],
-   "start": 26,
-   "intermediates": [
-    21
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 28,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nAdd 7.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 26 and apply the steps below, in order.\nSubtract 5.\nAdd 7.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    5,
-    7,
-    26
-   ],
-   "distractors": [
-    [
-     26,
-     28,
-     5,
-     7
-    ]
-   ],
-   "name": "chain-t0-s2-0027",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 21,
-     "options": [
-      35,
-      44,
-      25,
-      15,
       39,
-      21,
-      47,
-      37
+      45,
+      33,
+      92,
+      27,
+      22,
+      32,
+      57
      ]
     }
    ]
@@ -8547,59 +3604,762 @@
    ],
    "steps": [
     "Double it.",
-    "Add 9."
+    "Add 3."
    ],
-   "start": 6,
+   "start": 36,
    "intermediates": [
-    12
+    72
    ],
    "untaken": [
     null
    ],
-   "answer": 21,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 9.\nThe starting number is 6. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 6 and apply the steps below, in order.\nDouble it.\nAdd 9.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "answer": 75,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 3.\nThe starting number is 36. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 36 and apply the steps below, in order.\nDouble it.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
    "literals": [
-    6,
-    9
+    3,
+    36
    ],
    "distractors": [
     [
-     6,
-     21,
-     9,
-     11
+     36,
+     75,
+     73,
+     3
     ]
    ],
-   "name": "chain-t0-s2-0032",
+   "name": "chain-gated-d2p-0155",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
    "adapt": {
     "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "depths": [
-      2,
-      3
-     ]
-    },
-    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
    },
    "mc": [
     {
      "slot": 0,
-     "gold": 12,
+     "gold": 72,
      "options": [
-      16,
-      2,
-      10,
-      7,
-      11,
-      5,
-      8,
-      12
+      78,
+      48,
+      43,
+      68,
+      73,
+      53,
+      96,
+      72
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "add"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Add 3."
+   ],
+   "start": 28,
+   "intermediates": [
+    84
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 87,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 3.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 28 and apply the steps below, in order.\nMultiply it by 3.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    28
+   ],
+   "distractors": [
+    [
+     28,
+     87,
+     83,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0164",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 84,
+     "options": [
+      83,
+      84,
+      81,
+      57,
+      61,
+      51,
+      48,
+      93
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 4."
+   ],
+   "start": 31,
+   "intermediates": [
+    62
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 66,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 4.\nThe starting number is 31. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 31 and apply the steps below, in order.\nDouble it.\nAdd 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    31
+   ],
+   "distractors": [
+    [
+     31,
+     66,
+     63,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-0302",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 62,
+     "options": [
+      96,
+      63,
+      72,
+      58,
+      53,
+      79,
+      78,
+      62
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 3."
+   ],
+   "start": 22,
+   "intermediates": [
+    44
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 47,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 3.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 22 and apply the steps below, in order.\nDouble it.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    22
+   ],
+   "distractors": [
+    [
+     22,
+     47,
+     43,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0823",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 44,
+     "options": [
+      82,
+      59,
+      44,
+      52,
+      85,
+      67,
+      46,
+      84
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 3."
+   ],
+   "start": 32,
+   "intermediates": [
+    64
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 67,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 3.\nThe starting number is 32. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 32 and apply the steps below, in order.\nDouble it.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    32
+   ],
+   "distractors": [
+    [
+     32,
+     67,
+     63,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-1098",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 64,
+     "options": [
+      82,
+      63,
+      59,
+      64,
+      33,
+      46,
+      55,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "add"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Add 3."
+   ],
+   "start": 25,
+   "intermediates": [
+    75
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 78,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 3.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 25 and apply the steps below, in order.\nMultiply it by 3.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    25
+   ],
+   "distractors": [
+    [
+     25,
+     78,
+     76,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-1262",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 75,
+     "options": [
+      89,
+      88,
+      93,
+      58,
+      75,
+      90,
+      76,
+      82
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 3."
+   ],
+   "start": 43,
+   "intermediates": [
+    86
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 89,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 3.\nThe starting number is 43. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 43 and apply the steps below, in order.\nDouble it.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    43
+   ],
+   "distractors": [
+    [
+     43,
+     89,
+     87,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-1290",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 86,
+     "options": [
+      61,
+      55,
+      45,
+      78,
+      63,
+      77,
+      76,
+      86
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 4."
+   ],
+   "start": 41,
+   "intermediates": [
+    82
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 86,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 4.\nThe starting number is 41. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 41 and apply the steps below, in order.\nDouble it.\nAdd 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    41
+   ],
+   "distractors": [
+    [
+     41,
+     86,
+     81,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-1309",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 82,
+     "options": [
+      82,
+      98,
+      87,
+      81,
+      64,
+      84,
+      58,
+      93
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "add"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Add 3."
+   ],
+   "start": 32,
+   "intermediates": [
+    96
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 99,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 3.\nThe starting number is 32. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 32 and apply the steps below, in order.\nMultiply it by 3.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    32
+   ],
+   "distractors": [
+    [
+     32,
+     99,
+     95,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-1349",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 96,
+     "options": [
+      85,
+      78,
+      86,
+      95,
+      96,
+      97,
+      52,
+      62
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 4."
+   ],
+   "start": 42,
+   "intermediates": [
+    84
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 88,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 4.\nThe starting number is 42. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 42 and apply the steps below, in order.\nDouble it.\nAdd 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    42
+   ],
+   "distractors": [
+    [
+     42,
+     88,
+     83,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-1351",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 84,
+     "options": [
+      89,
+      87,
+      91,
+      45,
+      84,
+      78,
+      46,
+      83
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 3."
+   ],
+   "start": 18,
+   "intermediates": [
+    36
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 39,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 3.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 18 and apply the steps below, in order.\nDouble it.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    18
+   ],
+   "distractors": [
+    [
+     18,
+     39,
+     35,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-1392",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 36,
+     "options": [
+      48,
+      75,
+      36,
+      35,
+      41,
+      44,
+      60,
+      43
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "add"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Add 4."
+   ],
+   "start": 31,
+   "intermediates": [
+    93
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 97,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 4.\nThe starting number is 31. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 31 and apply the steps below, in order.\nMultiply it by 3.\nAdd 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    4,
+    31
+   ],
+   "distractors": [
+    [
+     31,
+     97,
+     94,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-1501",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 93,
+     "options": [
+      99,
+      94,
+      93,
+      96,
+      86,
+      78,
+      98,
+      95
      ]
     }
    ]

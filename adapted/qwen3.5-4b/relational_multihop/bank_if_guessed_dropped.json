@@ -1,0 +1,562 @@
+[
+ {
+  "id": "rel-s3883-a",
+  "scene": "s3883",
+  "stimulus": "Charlie's therapist is Casey. Casey's child is Noor. In other words, Noor is Charlie's",
+  "names": [
+   "Charlie",
+   "Casey",
+   "Noor"
+  ],
+  "hop1": "therapist",
+  "hop2": "child",
+  "gold": "therapist's child",
+  "gold_alt": "child of Charlie's therapist",
+  "flipped": "child's therapist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s3883-b",
+  "scene": "s3883",
+  "stimulus": "Casey's therapist is Noor. Charlie's child is Casey. In other words, Noor is Charlie's",
+  "names": [
+   "Charlie",
+   "Casey",
+   "Noor"
+  ],
+  "hop1": "child",
+  "hop2": "therapist",
+  "gold": "child's therapist",
+  "gold_alt": "therapist of Charlie's child",
+  "flipped": "therapist's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s9033-a",
+  "scene": "s9033",
+  "stimulus": "Campbell's therapist is Remy. Remy's child is Alex. In other words, Alex is Campbell's",
+  "names": [
+   "Campbell",
+   "Remy",
+   "Alex"
+  ],
+  "hop1": "therapist",
+  "hop2": "child",
+  "gold": "therapist's child",
+  "gold_alt": "child of Campbell's therapist",
+  "flipped": "child's therapist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s9033-b",
+  "scene": "s9033",
+  "stimulus": "Remy's therapist is Alex. Campbell's child is Remy. In other words, Alex is Campbell's",
+  "names": [
+   "Campbell",
+   "Remy",
+   "Alex"
+  ],
+  "hop1": "child",
+  "hop2": "therapist",
+  "gold": "child's therapist",
+  "gold_alt": "therapist of Campbell's child",
+  "flipped": "therapist's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s10103-a",
+  "scene": "s10103",
+  "stimulus": "Skyler's therapist is Aubrey. Aubrey's child is Rowan. In other words, Rowan is Skyler's",
+  "names": [
+   "Skyler",
+   "Aubrey",
+   "Rowan"
+  ],
+  "hop1": "therapist",
+  "hop2": "child",
+  "gold": "therapist's child",
+  "gold_alt": "child of Skyler's therapist",
+  "flipped": "child's therapist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s10103-b",
+  "scene": "s10103",
+  "stimulus": "Aubrey's therapist is Rowan. Skyler's child is Aubrey. In other words, Rowan is Skyler's",
+  "names": [
+   "Skyler",
+   "Aubrey",
+   "Rowan"
+  ],
+  "hop1": "child",
+  "hop2": "therapist",
+  "gold": "child's therapist",
+  "gold_alt": "therapist of Skyler's child",
+  "flipped": "therapist's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s12880-a",
+  "scene": "s12880",
+  "stimulus": "Sam's therapist is Parker. Parker's child is Rory. In other words, Rory is Sam's",
+  "names": [
+   "Sam",
+   "Parker",
+   "Rory"
+  ],
+  "hop1": "therapist",
+  "hop2": "child",
+  "gold": "therapist's child",
+  "gold_alt": "child of Sam's therapist",
+  "flipped": "child's therapist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s12880-b",
+  "scene": "s12880",
+  "stimulus": "Parker's therapist is Rory. Sam's child is Parker. In other words, Rory is Sam's",
+  "names": [
+   "Sam",
+   "Parker",
+   "Rory"
+  ],
+  "hop1": "child",
+  "hop2": "therapist",
+  "gold": "child's therapist",
+  "gold_alt": "therapist of Sam's child",
+  "flipped": "therapist's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s13342-a",
+  "scene": "s13342",
+  "stimulus": "Noor's therapist is Elliot. Elliot's child is Avery. In other words, Avery is Noor's",
+  "names": [
+   "Noor",
+   "Elliot",
+   "Avery"
+  ],
+  "hop1": "therapist",
+  "hop2": "child",
+  "gold": "therapist's child",
+  "gold_alt": "child of Noor's therapist",
+  "flipped": "child's therapist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s13342-b",
+  "scene": "s13342",
+  "stimulus": "Elliot's therapist is Avery. Noor's child is Elliot. In other words, Avery is Noor's",
+  "names": [
+   "Noor",
+   "Elliot",
+   "Avery"
+  ],
+  "hop1": "child",
+  "hop2": "therapist",
+  "gold": "child's therapist",
+  "gold_alt": "therapist of Noor's child",
+  "flipped": "therapist's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s15134-a",
+  "scene": "s15134",
+  "stimulus": "Lee's dentist is Finley. Finley's child is Lennox. In other words, Lennox is Lee's",
+  "names": [
+   "Lee",
+   "Finley",
+   "Lennox"
+  ],
+  "hop1": "dentist",
+  "hop2": "child",
+  "gold": "dentist's child",
+  "gold_alt": "child of Lee's dentist",
+  "flipped": "child's dentist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s15134-b",
+  "scene": "s15134",
+  "stimulus": "Finley's dentist is Lennox. Lee's child is Finley. In other words, Lennox is Lee's",
+  "names": [
+   "Lee",
+   "Finley",
+   "Lennox"
+  ],
+  "hop1": "child",
+  "hop2": "dentist",
+  "gold": "child's dentist",
+  "gold_alt": "dentist of Lee's child",
+  "flipped": "dentist's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s17720-a",
+  "scene": "s17720",
+  "stimulus": "Skyler's therapist is Frankie. Frankie's child is Lennox. In other words, Lennox is Skyler's",
+  "names": [
+   "Skyler",
+   "Frankie",
+   "Lennox"
+  ],
+  "hop1": "therapist",
+  "hop2": "child",
+  "gold": "therapist's child",
+  "gold_alt": "child of Skyler's therapist",
+  "flipped": "child's therapist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s17720-b",
+  "scene": "s17720",
+  "stimulus": "Frankie's therapist is Lennox. Skyler's child is Frankie. In other words, Lennox is Skyler's",
+  "names": [
+   "Skyler",
+   "Frankie",
+   "Lennox"
+  ],
+  "hop1": "child",
+  "hop2": "therapist",
+  "gold": "child's therapist",
+  "gold_alt": "therapist of Skyler's child",
+  "flipped": "therapist's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 1,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s24056-a",
+  "scene": "s24056",
+  "stimulus": "Parker's doctor is Jordan. Jordan's child is Aubrey. In other words, Aubrey is Parker's",
+  "names": [
+   "Parker",
+   "Jordan",
+   "Aubrey"
+  ],
+  "hop1": "doctor",
+  "hop2": "child",
+  "gold": "doctor's child",
+  "gold_alt": "child of Parker's doctor",
+  "flipped": "child's doctor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s24056-b",
+  "scene": "s24056",
+  "stimulus": "Jordan's doctor is Aubrey. Parker's child is Jordan. In other words, Aubrey is Parker's",
+  "names": [
+   "Parker",
+   "Jordan",
+   "Aubrey"
+  ],
+  "hop1": "child",
+  "hop2": "doctor",
+  "gold": "child's doctor",
+  "gold_alt": "doctor of Parker's child",
+  "flipped": "doctor's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s24584-a",
+  "scene": "s24584",
+  "stimulus": "Sasha's lawyer is Charlie. Charlie's child is Bellamy. In other words, Bellamy is Sasha's",
+  "names": [
+   "Sasha",
+   "Charlie",
+   "Bellamy"
+  ],
+  "hop1": "lawyer",
+  "hop2": "child",
+  "gold": "lawyer's child",
+  "gold_alt": "child of Sasha's lawyer",
+  "flipped": "child's lawyer",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s24584-b",
+  "scene": "s24584",
+  "stimulus": "Charlie's lawyer is Bellamy. Sasha's child is Charlie. In other words, Bellamy is Sasha's",
+  "names": [
+   "Sasha",
+   "Charlie",
+   "Bellamy"
+  ],
+  "hop1": "child",
+  "hop2": "lawyer",
+  "gold": "child's lawyer",
+  "gold_alt": "lawyer of Sasha's child",
+  "flipped": "lawyer's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s33746-a",
+  "scene": "s33746",
+  "stimulus": "Casey's dentist is Hayden. Hayden's child is Finley. In other words, Finley is Casey's",
+  "names": [
+   "Casey",
+   "Hayden",
+   "Finley"
+  ],
+  "hop1": "dentist",
+  "hop2": "child",
+  "gold": "dentist's child",
+  "gold_alt": "child of Casey's dentist",
+  "flipped": "child's dentist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s33746-b",
+  "scene": "s33746",
+  "stimulus": "Hayden's dentist is Finley. Casey's child is Hayden. In other words, Finley is Casey's",
+  "names": [
+   "Casey",
+   "Hayden",
+   "Finley"
+  ],
+  "hop1": "child",
+  "hop2": "dentist",
+  "gold": "child's dentist",
+  "gold_alt": "dentist of Casey's child",
+  "flipped": "dentist's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ }
+]

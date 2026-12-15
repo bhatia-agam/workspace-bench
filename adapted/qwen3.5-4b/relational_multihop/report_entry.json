@@ -1,0 +1,13 @@
+{
+ "status": "ooc",
+ "n_items": 20,
+ "target": 100,
+ "bank": "evals/anti_bag_of_features/relational_multihop/items_gated_pairs.json",
+ "bank_version": 2,
+ "n_original": 100,
+ "n_original_pass": 0,
+ "n_candidates_gated": 80124,
+ "n_new": 20,
+ "change": "rebuilt under plan 0129 (scripts/build_relational_gated_pairs.py --also/--adapt/--short/--keep-guessed): member b of every pair states its second hop first; each scene gated on the subject's raw continuation (greedy + >= 8 of 10 at T 0.7, both members); the options-only guesser's numbers are recorded per item and no scene is dropped for them (ruling of 2026-12-02: guessable questions stay, the guesser's rate is reported beside the scores)",
+ "note": "2026-12-02: 17 of 40,062 scenes pass the model gate on Qwen3.5-4B (the first bank's 50: 0; the set's earlier 12: 0; 40,000 new scenes: 17; member a alone 1,677, member b alone 149; no scene with both members at 10 of 10). All 17 have second hop child; first hop therapist 13, dentist 2, doctor 1, lawyer 1; 10 scenes (20 questions of 100) selected under the per-word caps. Options-only guesser on the 34 pool items: hit rate 0.112, 4 items in 4 scenes guessed in 3+ of 5 draws (main's rule would drop those scenes: 13 pass, 10 selected). Report-only re-draw of the 17 passers with other seeds: 0 pass in both re-draws, 3 in one, 14 in neither (per-sample rate 0.844 in the gate draw, 0.662 on re-draw): the passers are selected on the draw, so the eval is recorded out of capability for this model; the bank is what main's rule yields, not a usable bank. Records in relational_multihop/gate_records and redraw_check."
+}

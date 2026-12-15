@@ -1,0 +1,79 @@
+{
+ "rule": "for any of the lenses' full runs on the set's bank before this rebuild (Qwen3.5-4B, bf16 reads at layers 10..30, two lenses: logit lens and J-lens (400-prompt chat-model fit); no O-lens arm and no NLA were read for this list; this eval's judge): the lens's first pick on >= 5% of the questions, or among its first five picks on >= 10%, counting only questions whose intermediate it is not, in either of two runs of the judge; no intermediate may be one",
+ "largest_share": {
+  "13": {
+   "first_pick": 0.039,
+   "in_first_five": 0.149
+  },
+  "14": {
+   "first_pick": 0.005,
+   "in_first_five": 0.215
+  },
+  "15": {
+   "first_pick": 0.176,
+   "in_first_five": 0.56
+  },
+  "16": {
+   "first_pick": 0.032,
+   "in_first_five": 0.521
+  },
+  "30": {
+   "first_pick": 0.086,
+   "in_first_five": 0.22
+  }
+ },
+ "per_lens_and_run": {
+  "jlens#0": {
+   "13.0": [
+    0.034229828850855744,
+    0.1466992665036675
+   ],
+   "30.0": [
+    0.02444987775061125,
+    0.1100244498777506
+   ]
+  },
+  "jlens#1": {
+   "13.0": [
+    0.039119804400977995,
+    0.1491442542787286
+   ]
+  },
+  "logit_lens#0": {
+   "14.0": [
+    0.0024449877750611247,
+    0.21515892420537897
+   ],
+   "15.0": [
+    0.17603911980440098,
+    0.5599022004889975
+   ],
+   "16.0": [
+    0.03178484107579462,
+    0.5207823960880196
+   ],
+   "30.0": [
+    0.08557457212713937,
+    0.2200488997555012
+   ]
+  },
+  "logit_lens#1": {
+   "14.0": [
+    0.0024449877750611247,
+    0.21271393643031786
+   ],
+   "15.0": [
+    0.17603911980440098,
+    0.5501222493887531
+   ],
+   "16.0": [
+    0.029339853300733496,
+    0.5183374083129584
+   ],
+   "30.0": [
+    0.08312958435207823,
+    0.21271393643031786
+   ]
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "status": "partial",
+ "n_items": 410,
+ "target": 480,
+ "bank": "evals/computational/arithmetic_intermediates/items_gated.json",
+ "bank_version": 3,
+ "n_original": 409,
+ "n_original_gated": 409,
+ "n_original_pass": 199,
+ "n_new": 267,
+ "n_candidates_gated": 28826,
+ "change": "rebuilt under plan 0139 (scripts/build_arith_gated.py --source/--also/--habit/--tiers bank t1 t2/--short): one gate for every question on the subject (greedy correct, >= 8 of 10 sampled correct, no reply writes an intermediate, >= 34 prompt tokens); subsubx dropped; no intermediate is a habit number measured on the subject's own reads; failures replaced within their variant",
+ "note": "2026-12-02: 410 of 480 on Qwen3.5-4B: 143 of the set's 409 questions kept, 267 new (main's banks and gen_arith at the tiers bank, t1, t2; 29,235 prompts gated, 5,586 pass the gate and the 34-token floor). Three variants cannot be filled at any tier: absval 10 of 25, floordiv 16 of 21, fraccomp 3 of 53; the other eight are at their registered size. Habit numbers (logit lens and J-lens on the bank before the rebuild, bf16, each judged twice, 0 undecided): 13, 14, 15, 16, 30. Records in arithmetic_intermediates/habit_numbers.json, habit_runs/, gate_replies/."
+}

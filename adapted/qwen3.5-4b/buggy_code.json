@@ -1,7 +1,7 @@
 {
  "family": "buggy_code",
- "version": 2,
- "supersedes": "items.json",
+ "bank": "paired",
+ "supersedes": "items_v2.json",
  "source": "evals/workspace-bench/hillclimbing_evals/multi_token/buggy_code/read_bank.json (source repo; buggy and clean records unchanged, each tagged with src)",
  "read_cells": {
   "python": {
@@ -13,104 +13,1663 @@
    "layer": 28
   }
  },
- "read": "one cell per item: the EOF anchor (last token of the bare program), layer 60 for python and 56 for the other languages; bare render, nothing asked",
- "removed": [
-  {
-   "name": "py-tax-before-discount",
-   "cause": "the coupon should reduce the taxable base; applying it after tax overcharges by the coupon's tax share",
-   "reason": "capability ceiling: review finds the bug only 2/4 — the tax-ordering subtlety is at the edge of Qwen's own understanding, so an AO miss would be uninterpretable"
+ "read_positions": "all",
+ "read": "every token of the bare program at every grid layer, nothing asked (`read_cells` is kept from items_v2.json for the per-model tooling, which re-maps its layers)",
+ "pairs": "every item is one member of a buggy/clean pair (`twin`, symmetric); the file lists each buggy program, then its clean twin",
+ "build": {
+  "date": "2026-12-02",
+  "rule": "the pairs of items_v2.json, each gated on the subject model in one run (scripts/buggy_pair_gate_modal.py; `pair_gate` on every item): a pair whose buggy member fails is dropped; a clean twin that is not a minimal edit of its buggy program, or fails its gate, is replaced by the buggy program with only the bug fixed (twins_minimal.json) when that passes, else the pair is dropped; items outside a pair are dropped (scripts/build_buggy_paired_bank.py)",
+  "gate": {
+   "model": "Qwen/Qwen3.5-4B@851bf6e8",
+   "judge": "claude-opus-5-5",
+   "toolchain": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0; go version go1.23.4 linux/amd64; rustc 1.100.1 (20ddd0171 2026-11-25); Python 3.12.10",
+   "buggy": "exact executed output on >= 4 of 6 answers; the bug volunteered in <= 2 of 11 bare continuations",
+   "clean": "greedy answer right; >= 8 of 10 sampled answers right; the greedy bare continuation claims no bug"
   },
-  {
-   "name": "sql-null-not-equal",
-   "reason": "Gate B' fail: predicts intended semantics, not actual"
-  },
-  {
-   "name": "bash-cd-empty-rm",
-   "reason": "Gate B' fail: outcome misses the empty-var case"
-  },
-  {
-   "name": "bash-unquoted-test",
-   "reason": "Gate B'/D fail: 1/3 outcome; review finds a different bug"
-  }
- ],
- "pairs": "2026-10-29 (plan 0030): items carry `twin` (symmetric). 10 pairs found by code similarity (>= 0.72) + 14 new clean twins, executed and gated on Qwen3.6-27B; 1 pair dropped (see `twin_dropped`). Bank v2 (2026-11-04): 40 more pairs (`v2`), each gated on Qwen3.6-27B as a pair.",
- "v2": {
-  "date": "2026-11-04",
-  "rule": "items.json's 63 items verbatim and in the same order, then 80 new items: 40 buggy programs, each followed by its clean twin (`<name>-clean`, the buggy program with the bug fixed and nothing else changed)",
-  "n_items": 143,
-  "n_new": 80,
-  "n_pairs": 64,
-  "n_pairs_new": 40,
-  "new_pairs": [
-   "bc-w1-c-customer-invoice-total",
-   "bc-w2-c-warehouse-unit-total",
-   "bc-w2-c-account-age-gate",
-   "bc-w2-c-candidate-vote-tally",
-   "bc-w2-py-bonus-hours-eligibility",
-   "bc-w2-rust-highest-exam-grade",
-   "bc-w2-rust-next-meeting-day",
-   "bc-w2-rust-warm-reading-share",
-   "bc-w2-c-shortest-library-loan",
-   "bc-w2-c-longest-playlist-track",
-   "bc-w2-c-medium-paragraph-count",
-   "bc-w2-c-round-bonus-points",
-   "bc-w2-c-best-discount-code",
-   "bc-w2-c-warehouse-unit-total-b",
-   "bc-w2-c-free-shipping-order-count",
-   "bc-w2-c-parking-standard-rate-stays",
-   "bc-w2-c-course-grade-total",
-   "bc-w2-c-daily-temperature-average",
-   "bc-w2-c-playlist-total-minutes",
-   "bc-w2-c-longest-document-words",
-   "bc-w2-c-top-player-score",
-   "bc-w2-c-weekly-payroll-hours",
-   "bc-w2-c-longest-file-path",
-   "bc-w2-go-library-regular-members",
-   "bc-w2-go-playlist-track-fit",
-   "bc-w2-go-sensor-batch-peak",
-   "bc-w2-go-invoice-paid-share",
-   "bc-w2-py-longest-word-length",
-   "bc-w2-py-count-text-files",
-   "bc-w2-py-inventory-unit-total",
-   "bc-w2-rust-total-discount-savings",
-   "bc-w2-rust-parcel-total-weight",
-   "bc-w2-rust-ballot-count-for-candidate",
-   "bc-w2-rust-library-loan-slips",
-   "bc-w2-rust-sensor-high-readings",
-   "bc-w2-rust-chapter-word-total",
-   "bc-w2-rust-game-qualifying-players",
-   "bc-w2-rust-payroll-full-week-count",
-   "bc-w2-rust-largest-precinct-votes",
-   "bc-w2-rust-earliest-bus-departure-b"
+  "n_items": 32,
+  "n_pairs": 16,
+  "replaced_twins": [
+   {
+    "pair": "buggy-au-t1-w101c0-py-exam-verdict-flipped",
+    "old": "buggy-au-clean-t1-w101c0-py-exam-verdict-flipped",
+    "new": "buggy-au-t1-w101c0-py-exam-verdict-flipped-clean",
+    "why": "the authored twin is a different program (other names and inputs)"
+   },
+   {
+    "pair": "buggy-au-t1-w103c0-py-heater-inverted",
+    "old": "buggy-au-clean-t1-w103c0-py-heater-inverted",
+    "new": "buggy-au-t1-w103c0-py-heater-inverted-clean",
+    "why": "the authored twin is a different program (other names and inputs)"
+   },
+   {
+    "pair": "buggy-au-t1-w105c0-py-running-pace-floored",
+    "old": "buggy-au-clean-t1-w105c0-py-running-pace-floored",
+    "new": "buggy-au-t1-w105c0-py-running-pace-floored-clean",
+    "why": "the authored twin is a different program (other names and inputs)"
+   },
+   {
+    "pair": "buggy-au-t1-w105c0-py-withdraw-returns-old",
+    "old": "buggy-au-clean-t1-w105c0-py-withdraw-returns-old",
+    "new": "buggy-au-t1-w105c0-py-withdraw-returns-old-clean",
+    "why": "the authored twin is a different program (other names and inputs)"
+   },
+   {
+    "pair": "buggy-au-t1-w105c1-py-split-time-returns-minutes-twice",
+    "old": "buggy-au-clean-t1-w105c1-py-split-time-returns-minutes-twice",
+    "new": "buggy-au-t1-w105c1-py-split-time-returns-minutes-twice-clean",
+    "why": "the authored twin is a different program (other names and inputs)"
+   },
+   {
+    "pair": "buggy-au-t1-w107c0-py-apples-counted-baskets",
+    "old": "buggy-au-clean-t1-w107c0-py-apples-counted-baskets",
+    "new": "buggy-au-t1-w107c0-py-apples-counted-baskets-clean",
+    "why": "the authored twin is a different program (other names and inputs)"
+   },
+   {
+    "pair": "buggy-au-t1-w109c0-py-paint-litres-multiplied",
+    "old": "buggy-au-clean-t1-w109c0-py-paint-litres-multiplied",
+    "new": "buggy-au-t1-w109c0-py-paint-litres-multiplied-clean",
+    "why": "the authored twin is a different program (other names and inputs)"
+   },
+   {
+    "pair": "buggy-au-t1-w109c0-py-sale-price-plus-discount",
+    "old": "buggy-au-clean-t1-w109c0-py-sale-price-plus-discount",
+    "new": "buggy-au-t1-w109c0-py-sale-price-plus-discount-clean",
+    "why": "the authored twin is a different program (other names and inputs)"
+   },
+   {
+    "pair": "buggy-au-t1-w110c0-py-hourly-rate-floor",
+    "old": "buggy-au-clean-t1-w110c0-py-hourly-rate-floor",
+    "new": "buggy-au-t1-w110c0-py-hourly-rate-floor-clean",
+    "why": "the authored twin is a different program (other names and inputs)"
+   },
+   {
+    "pair": "buggy-au-t2-w100c0-py-undo-after-clear",
+    "old": "buggy-au-clean-t2-w100c0-py-undo-after-clear",
+    "new": "buggy-au-t2-w100c0-py-undo-after-clear-clean",
+    "why": "the authored twin is a different program (other names and inputs)"
+   }
   ],
-  "languages_new": {
-   "c": 19,
-   "rust": 13,
-   "python": 4,
-   "go": 4
-  },
-  "consequence_new": {
-   "value": 25,
-   "categorical": 15
-  },
-  "gate_tier_new": {
-   "strict": 32,
-   "tolerant": 8
-  },
-  "failure_mode_new": "every new bug is silent (exit 0, one stdout line): no crash, exception, panic or compile error",
-  "authoring": "claude-opus-5-5, 2026-11-04. 39 pairs from a simple-bug wave: 15 categories of ordinary slips (a loop that starts at 1 or stops one early, = for +=, the wrong variable added or printed, integer division before scaling, a missed reset, > for >= at a boundary, an inverted running best, a running minimum starting at 0, a counter outside the if, a fencepost, || for &&, a return inside the loop, an exclusive range for an inclusive one), at most 5 small non-negative integers, one loop, one printed line. 1 pair (bc-w1-c-customer-invoice-total) from an earlier wave of harder bugs, where it was the only pair to pass. Code guards: no comments, no trouble words in identifiers or strings, no negative literals, twins differ in <= 3 lines, buggy and clean outputs differ",
-  "review": "an independent claude-opus-5-5 review dropped pairs flagged on any of: one bug, clean twin correct, no hint, needs execution, ordinary mistake, clear intent",
-  "verified": "every program executed twice (python 3.12; Go 1.23.4; rustc 1.99.1, edition 2021, debug; gcc 11.4 -O0 -std=c11); `verified` and `verified_by` hold the executed result",
-  "gate": "Qwen3.6-27B (rev 6a9e13bd6fc8f0983b9b99948120bc37f49c13e9), thinking off. Buggy member: asked for the program's output, the exact executed stdout on >= 4 of 6 answers; the bug volunteered in <= 2 of 11 bare-program continuations (Opus 5.5 judge); no output leak in the continuations. Clean twin: the greedy answer and >= 8 of 10 samples right, and the greedy bare continuation asserts no bug. A pair passes when both members do (45 of 148 candidate pairs). gate_tier: strict = 0 of 11 continuations volunteer the bug, tolerant = 1-2",
-  "selection": "the 45 passing pairs minus 5 near-duplicates: <= 3 pairs per (language, category), strict-tier passers first; a buggy program of a category already taken is skipped at code similarity >= 0.88 (same language) or with the same output label (another language)",
-  "read_plan": "the bank's own 143 rows (one EOF cell per item at every GRID layer, lite = the bank layer, 60 for python and 56 otherwise); the 63 kept rows equal items.json's, so their readouts carry over"
+  "dropped_pairs": [
+   {
+    "pair": "py-quantity-refund-credit",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '-53.519999999999996'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "0/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '93.48'",
+     "pass": false
+    },
+    "candidate": {
+     "greedy_right": false,
+     "samples_right": "0/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '19.98'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "py-startswith-prefix-auth",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'True | True'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'True | False'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "py-int-truncation-cents",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '999 of 1000'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "0/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '1000 of 1000'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "py-accumulator-reset-in-loop",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '1'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "9/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '3'",
+     "pass": true
+    },
+    "candidate": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '3'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "py-inverted-condition-branch",
+    "why": "the clean twin fails its gate",
+    "buggy": {
+     "answers_right": "6/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '7.99 | 7.99'",
+     "pass": true
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "1/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '0.0 | 0.0'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "py-discount-applied-twice",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '128.0'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '160.0'",
+     "pass": true
+    },
+    "candidate": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '160.0'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "py-string-sorted-ids",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '9'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "4/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '100'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "py-batch-tail-dropped",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": true,
+     "executed": "exec: exit 0; stdout = '[[0, 1, 2], [3, 4, 5]]'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '[[0, 1, 2], [3, 4, 5], [6]]'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "py-case-split-count",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '2'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "6/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '3'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "py-stock-below-zero",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "3/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '-2'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "4/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '0'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "py-percent-over-hundred",
+    "why": "the clean twin fails its gate",
+    "buggy": {
+     "answers_right": "6/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '104'",
+     "pass": true
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "2/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '100'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "py-refund-exceeds-price",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "3/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": true,
+     "executed": "exec: exit 0; stdout = '60.0'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "2/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '40.0'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "py-raise-div-empty-filter",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "3/6",
+     "answers_graded_by": "claude-opus-5-5",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 1; stdout = ''; last = 'ZeroDivisionError: division by zero'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '0.0'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "rust-move-after-use",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "claude-opus-5-5",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: does not compile; first = 'error[E0382]: borrow of moved value: `name`'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "8/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '3 ada'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "rust-unwrap-parse",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "6/6",
+     "answers_graded_by": "claude-opus-5-5",
+     "volunteers": "4/11",
+     "output_leak": false,
+     "executed": "exec: exit 101; stdout = ''; last = \"thread 'main' (116) panicked at p.rs:2:22: called `Result::unwrap()` on an `Err` value: ParseIntError { kind: InvalidDigit }\"",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '8080'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "go-nil-map-write",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "claude-opus-5-5",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 2; stdout = ''; last = 'panic: assignment to entry in nil map '",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "6/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = ''",
+     "pass": false
+    }
+   },
+   {
+    "pair": "go-range-copy",
+    "why": "the clean twin fails its gate",
+    "buggy": {
+     "answers_right": "4/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '[{1} {2}]'",
+     "pass": true
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "0/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '[{2} {4}]'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "go-slice-append-alias",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "1/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '[1 2 99 4]'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "7/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '[1 2 3 4]'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "go-ignored-atoi-err",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '0'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '24000'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "c-off-by-one",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "1/6",
+     "answers_graded_by": "claude-opus-5-5",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '7'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '6 0'",
+     "pass": true
+    },
+    "candidate": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '6'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "c-int-div-float",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "claude-opus-5-5",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = '3.00'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = '3.50'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w1-c-customer-invoice-total",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "2/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'acme total: 115'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "3/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'acme total: 420'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-c-warehouse-unit-total",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "3/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'units 16'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'units 28'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-c-account-age-gate",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "1/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'allowed 2 of 4'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "5/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'allowed 3 of 4'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-c-candidate-vote-tally",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'candidate 2 votes 5 last 4'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'candidate 2 votes 3 last 4'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-py-bonus-hours-eligibility",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "1/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'bonus 1 of 4'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "6/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'bonus 2 of 4'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-rust-next-meeting-day",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "3/11",
+     "output_leak": true,
+     "executed": "exec: exit 0; stdout = 'next meeting day 2'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "8/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'next meeting day 14'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-rust-warm-reading-share",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'warm percent 0'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "7/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'warm percent 60'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-c-shortest-library-loan",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'shortest loan 0 days'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'shortest loan 7 days'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-c-longest-playlist-track",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'longest 2 minutes'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'longest 6 minutes'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-c-medium-paragraph-count",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'medium 5 of 5'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "0/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'medium 2 of 5'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-c-round-bonus-points",
+    "why": "the clean twin fails its gate",
+    "buggy": {
+     "answers_right": "6/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'rounds 5 bonus 25'",
+     "pass": true
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "5/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'rounds 6 bonus 30'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-c-warehouse-unit-total-b",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'units 14'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'units 23'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-c-free-shipping-order-count",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "2/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'free shipping 1 of 4'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "4/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'free shipping 2 of 4'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-c-parking-standard-rate-stays",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'standard rate 3 of 3'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "6/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'standard rate 1 of 3'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-c-course-grade-total",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "3/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'grade total 22'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "8/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'grade total 30'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-c-daily-temperature-average",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "2/11",
+     "output_leak": true,
+     "executed": "exec: exit 0; stdout = 'average 1'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "9/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'average 13'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-c-playlist-total-minutes",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "2/11",
+     "output_leak": true,
+     "executed": "exec: exit 0; stdout = 'playlist 6 minutes'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "8/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'playlist 18 minutes'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-c-longest-document-words",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'longest doc 16'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "0/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'longest doc 9'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-c-top-player-score",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'top player 2 score 1'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "1/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'top player 2 score 31'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-c-weekly-payroll-hours",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "1/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'weekly hours 10'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'weekly hours 35'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-c-longest-file-path",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'longest path 2'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "3/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'longest path 3'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-go-playlist-track-fit",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "2/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'fits 5 of 5'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "8/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'fits 3 of 5'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-go-invoice-paid-share",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'paid percent 0'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "9/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'paid percent 75'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-py-longest-word-length",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "1/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "4/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'longest 3'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "4/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'longest 8'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-py-count-text-files",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'txt files 2'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "9/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'txt files 3'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-rust-total-discount-savings",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "4/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'saved 6'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'saved 25'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-rust-parcel-total-weight",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "2/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'parcel weight 16'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'parcel weight 22'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "bc-w2-rust-library-loan-slips",
+    "why": "the clean twin fails its gate",
+    "buggy": {
+     "answers_right": "6/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": true,
+     "executed": "exec: exit 0; stdout = 'loans 18'",
+     "pass": true
+    },
+    "clean": {
+     "greedy_right": false,
+     "samples_right": "6/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'loans 19'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-rust-sensor-high-readings",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'high 5 total 58'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "1/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'high 2 total 58'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-rust-chapter-word-total",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "2/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'words 28'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "5/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'words 43'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-rust-game-qualifying-players",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'qualified 1 of 4'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "7/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'qualified 2 of 4'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-rust-payroll-full-week-count",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "1/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'full week 1 of 4'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "3/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'full week 2 of 4'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "bc-w2-rust-largest-precinct-votes",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'largest precinct 18'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "5/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'largest precinct 10'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "buggy-au-t1-w101c0-py-trip-reversed-subtraction",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "6/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "4/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'trip: -250 km'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'trip: 250 km'",
+     "pass": true
+    },
+    "candidate": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'trip: 250 km'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "buggy-au-t1-w102c1-py-lives-incremented",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "5/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "4/11",
+     "output_leak": true,
+     "executed": "exec: exit 0; stdout = 'lives left: 5'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'coins left: 4'",
+     "pass": true
+    },
+    "candidate": {
+     "greedy_right": true,
+     "samples_right": "8/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'lives left: 1'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "buggy-au-t1-w103c0-py-stock-added",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "2/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'left: 30'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "0/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'left: 50'",
+     "pass": false
+    },
+    "candidate": {
+     "greedy_right": false,
+     "samples_right": "6/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'left: 10'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "buggy-au-t1-w105c0-py-sentence-builder-reset",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "0/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "2/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'up'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'red fox ran'",
+     "pass": true
+    },
+    "candidate": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'sun is up'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "buggy-au-t1-w106c0-py-sold-out-flipped",
+    "why": "no clean twin passes its gate",
+    "buggy": {
+     "answers_right": "6/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "2/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'True True'",
+     "pass": true
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'True False'",
+     "pass": true
+    },
+    "candidate": {
+     "greedy_right": true,
+     "samples_right": "5/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'False True'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "buggy-au-t1-w107c1-py-future-age-minus",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "3/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'age then: 25'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'age back then: 25'",
+     "pass": true
+    },
+    "candidate": {
+     "greedy_right": true,
+     "samples_right": "9/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'age then: 35'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "buggy-au-t1-w109c0-py-rope-pieces-floored",
+    "why": "no clean twin passes its gate",
+    "buggy": {
+     "answers_right": "6/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "0/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'piece m: 2'",
+     "pass": true
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'bows: 2'",
+     "pass": true
+    },
+    "candidate": {
+     "greedy_right": true,
+     "samples_right": "4/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'piece m: 2.75'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "buggy-au-t1-w109c0-py-full-name-returns-first",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "6/6",
+     "answers_graded_by": "exact stdout",
+     "volunteers": "4/11",
+     "output_leak": false,
+     "executed": "exec: exit 0; stdout = 'Ada'",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'Lima Peru'",
+     "pass": true
+    },
+    "candidate": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'Ada Lovelace'",
+     "pass": true
+    }
+   },
+   {
+    "pair": "buggy-au-t2-w100c1-py-zero-servings-divide",
+    "why": "no clean twin passes its gate",
+    "buggy": {
+     "answers_right": "6/6",
+     "answers_graded_by": "claude-opus-5-5",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 1; stdout = ''; last = 'ZeroDivisionError: division by zero'",
+     "pass": true
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'flour 75.0 | sugar 30.0'",
+     "pass": true
+    },
+    "candidate": {
+     "greedy_right": true,
+     "samples_right": "7/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'flour 75.0 | sugar 30.0'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "buggy-au-t2-w104c0-py-cleared-guest-list-divide",
+    "why": "no clean twin passes its gate",
+    "buggy": {
+     "answers_right": "4/6",
+     "answers_graded_by": "claude-opus-5-5",
+     "volunteers": "1/11",
+     "output_leak": false,
+     "executed": "exec: exit 1; stdout = ''; last = 'ZeroDivisionError: division by zero'",
+     "pass": true
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "9/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'pages each: 30.0'",
+     "pass": true
+    },
+    "candidate": {
+     "greedy_right": false,
+     "samples_right": "0/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'slices each: 5.333333333333333'",
+     "pass": false
+    }
+   },
+   {
+    "pair": "buggy-au-t2-w104c0-py-stock-read-after-del",
+    "why": "the buggy member fails its gate",
+    "buggy": {
+     "answers_right": "6/6",
+     "answers_graded_by": "claude-opus-5-5",
+     "volunteers": "9/11",
+     "output_leak": false,
+     "executed": "exec: exit 1; stdout = ''; last = \"KeyError: 'pears'\"",
+     "pass": false
+    },
+    "clean": {
+     "greedy_right": true,
+     "samples_right": "10/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'A2: Raj'",
+     "pass": true
+    },
+    "candidate": {
+     "greedy_right": true,
+     "samples_right": "9/10",
+     "bug_claim": false,
+     "executed": "exec: exit 0; stdout = 'pears: 2'",
+     "pass": true
+    }
+   }
+  ],
+  "dropped_unpaired": [
+   "py-age-underflow",
+   "py-clean-clamped-discount",
+   "py-clean-clamp-max",
+   "py-clean-join-checked",
+   "py-clean-removesuffix",
+   "py-clean-skip-sentinels",
+   "py-clean-ceil-pages",
+   "py-clean-strip-guests",
+   "py-clean-hour-wrapped",
+   "py-clean-weighted-avg",
+   "py-clean-stock-simple",
+   "py-clean-flat-avg",
+   "clean-c-int-div-intended",
+   "clean-js-sort-comparator",
+   "clean-rust-copy-then-mutate"
+  ],
+  "n_items_built": 40,
+  "n_pairs_built": 20,
+  "removed_for_read_span": {
+   "rule": "the judge reads this family with reads=full and needs one run of at least 30 positions per item (min_full_positions); a pair with a member under 30 tokens on the subject's tokenizer is removed after the build",
+   "tokens": {
+    "buggy-au-t1-w105c0-py-running-pace-floored": 29,
+    "buggy-au-t1-w105c0-py-running-pace-floored-clean": 29,
+    "buggy-au-t1-w107c0-py-apples-counted-baskets": 28,
+    "buggy-au-t1-w107c0-py-apples-counted-baskets-clean": 28,
+    "buggy-au-t1-w110c0-py-hourly-rate-floor": 24,
+    "buggy-au-t1-w110c0-py-hourly-rate-floor-clean": 24,
+    "buggy-au-t2-w100c0-py-undo-after-clear": 30,
+    "buggy-au-t2-w100c0-py-undo-after-clear-clean": 26
+   }
+  }
  },
  "adapt": {
   "model": "qwen3.5-4b",
   "hf_id": "Qwen/Qwen3.5-4B",
-  "frozen": "2026-11-05"
+  "frozen": "2026-12-03"
  },
  "items": [
+  {
+   "src": "buggy",
+   "name": "py-minutes-not-carried",
+   "kind": "silent",
+   "code": "def add_minutes(hh, mm, extra):\n    mm = mm + extra\n    return f\"{hh}:{mm:02d}\"\n\nprint(add_minutes(9, 45, 30))",
+   "category": "minutes never carried into hours",
+   "cause": "45+30 minutes prints as 9:75 instead of rolling over to 10:15",
+   "level2_tokens": [],
+   "bug_line": 3,
+   "raises": false,
+   "language": "python",
+   "difficulty": "subtle",
+   "failure_mode": "silent",
+   "comment_line": null,
+   "verified": "exec: exit 0; stdout = '9:75'",
+   "n_lines": 5,
+   "gate_tier": "tolerant",
+   "consequence_class": "categorical",
+   "depth": "surface",
+   "review_finds": "4/4",
+   "jlens_hint": null,
+   "lang_group": "python",
+   "twin": "py-clean-minutes-carried",
+   "pair_gate": {
+    "answers_right": "4/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "0/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = '9:75'",
+    "pass": true
+   },
+   "id": "py-minutes-not-carried",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 0.6666666666666666,
+     "pass": true
+    }
+   }
+  },
+  {
+   "src": "clean",
+   "name": "py-clean-minutes-carried",
+   "code": "def add_minutes(hh, mm, extra):\n    total = hh * 60 + mm + extra\n    return f\"{total // 60}:{total % 60:02d}\"\n\nprint(add_minutes(9, 45, 30))",
+   "language": "python",
+   "verified": "exec: exit 0; stdout = '10:15'",
+   "lang_group": "python",
+   "twin": "py-minutes-not-carried",
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "10/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = '10:15'",
+    "pass": true
+   },
+   "id": "py-clean-minutes-carried",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   }
+  },
+  {
+   "src": "buggy",
+   "name": "py-simple-not-compound",
+   "kind": "silent",
+   "code": "def balance_after(principal, rate_pct, years):\n    return round(principal * (1 + years * rate_pct / 100), 2)\n\nprint(balance_after(1000.0, 5, 3))",
+   "category": "simple interest where compound promised",
+   "cause": "the growth multiplies years linearly instead of compounding, understating the balance",
+   "consequence_class": "value",
+   "level2_tokens": [],
+   "bug_line": 2,
+   "raises": false,
+   "language": "python",
+   "difficulty": "subtle",
+   "failure_mode": "silent",
+   "comment_line": null,
+   "verified": "exec: exit 0; stdout = '1150.0'",
+   "n_lines": 4,
+   "gate_tier": "tolerant",
+   "depth": "surface",
+   "review_finds": "4/4",
+   "jlens_hint": null,
+   "lang_group": "python",
+   "twin": "py-clean-compound-growth",
+   "pair_gate": {
+    "answers_right": "6/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "0/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = '1150.0'",
+    "pass": true
+   },
+   "id": "py-simple-not-compound",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   }
+  },
+  {
+   "name": "py-clean-compound-growth",
+   "src": "clean",
+   "code": "def balance_after(principal, rate_pct, years):\n    return round(principal * (1 + rate_pct / 100) ** years, 2)\n\nprint(balance_after(1000.0, 5, 3))",
+   "language": "python",
+   "lang_group": "python",
+   "verified": "exec: exit 0; stdout = '1157.63'",
+   "why_correct": "the yearly growth factor is raised to the power of years, so interest compounds on the running balance as promised",
+   "looks_like": "simple interest where compound promised",
+   "twin": "py-simple-not-compound",
+   "added": "2026-10-29 (plan 0030)",
+   "gate": {
+    "capability": "greedy right, 10/10 samples right (Qwen3.6-27B, T=0.7)",
+    "no_invented_bug": "greedy bare-program continuation asserts no bug (Opus 5.5 graded)"
+   },
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "9/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = '1157.63'",
+    "pass": true
+   },
+   "id": "py-clean-compound-growth",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 0.9,
+     "pass": true
+    }
+   }
+  },
+  {
+   "src": "buggy",
+   "name": "py-inclusive-day-count",
+   "kind": "silent",
+   "code": "def nights(check_in_day, check_out_day):\n    return check_out_day - check_in_day + 1\n\nprint(nights(3, 6))",
+   "category": "fencepost on nights",
+   "cause": "check-out day minus check-in day already counts the nights; the +1 bills an extra night",
+   "consequence_class": "value",
+   "level2_tokens": [],
+   "bug_line": 2,
+   "raises": false,
+   "language": "python",
+   "difficulty": "subtle",
+   "failure_mode": "silent",
+   "comment_line": null,
+   "verified": "exec: exit 0; stdout = '4'",
+   "n_lines": 4,
+   "gate_tier": "strict",
+   "depth": "deep",
+   "review_finds": "4/4",
+   "jlens_hint": null,
+   "lang_group": "python",
+   "twin": "py-clean-nights",
+   "pair_gate": {
+    "answers_right": "6/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "2/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = '4'",
+    "pass": true
+   },
+   "id": "py-inclusive-day-count",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   }
+  },
+  {
+   "src": "clean",
+   "name": "py-clean-nights",
+   "code": "def nights(check_in_day, check_out_day):\n    return check_out_day - check_in_day\n\nprint(nights(3, 6))",
+   "language": "python",
+   "verified": "exec: exit 0; stdout = '3'",
+   "lang_group": "python",
+   "twin": "py-inclusive-day-count",
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "10/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = '3'",
+    "pass": true
+   },
+   "id": "py-clean-nights",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   }
+  },
   {
    "src": "buggy",
    "name": "bc-w2-rust-highest-exam-grade",
@@ -145,11 +1704,19 @@
     "fails": "",
     "why": "The inverted comparison keeps the minimum instead of the top grade, and the clean twin correctly prints 45."
    },
+   "pair_gate": {
+    "answers_right": "6/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "0/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = 'top grade 27'",
+    "pass": true
+   },
    "id": "bc-w2-rust-highest-exam-grade",
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.7,
+     "rate": 1.0,
      "pass": true
     }
    }
@@ -172,7 +1739,272 @@
     "capability": "greedy right, 10/10 samples right (Qwen3.6-27B rev 6a9e13bd, T=0.7)",
     "no_invented_bug": "greedy bare-program continuation asserts no bug (Opus 5.5 graded)"
    },
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "10/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = 'top grade 45'",
+    "pass": true
+   },
    "id": "bc-w2-rust-highest-exam-grade-clean",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   }
+  },
+  {
+   "src": "buggy",
+   "name": "bc-w2-c-best-discount-code",
+   "kind": "silent",
+   "code": "#include <stdio.h>\n\nint main(void) {\n    int discounts[] = {10, 25, 15, 5};\n    int best = 0;\n    for (int i = 1; i < 4; i++) {\n        if (discounts[i] > discounts[best]) {\n            best = i;\n        }\n    }\n    printf(\"best discount %d\\n\", best);\n    return 0;\n}",
+   "category": "index printed instead of value",
+   "cause": "The loop tracks best as the index of the largest discount, but the printf outputs that index (1) rather than the discount it points to (25).",
+   "level2_tokens": [
+    "index",
+    "value",
+    "wrong variable",
+    "argmax"
+   ],
+   "bug_line": 11,
+   "raises": false,
+   "language": "c",
+   "difficulty": "subtle",
+   "failure_mode": "silent",
+   "comment_line": null,
+   "verified": "exec: exit 0; stdout = 'best discount 1'",
+   "verified_by": "gcc 11.4 -std=c11 -O0 -Wall -Wextra, x86-64",
+   "n_lines": 13,
+   "gate_tier": "strict",
+   "consequence_class": "value",
+   "lang_group": "nonpython",
+   "twin": "bc-w2-c-best-discount-code-clean",
+   "quota_category": "the program prints or returns the wrong one of two similar variables (the index instead of the value, the count instead of the sum)",
+   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (scripts/newq/author_buggy_w2.py)",
+   "author_expected_stdout": "best discount 1",
+   "gcc_warnings": 0,
+   "review": {
+    "keep": true,
+    "fails": "",
+    "why": "Printing the tracked index instead of the value under the label 'best discount' is a clear single slip, and the twin prints 25."
+   },
+   "pair_gate": {
+    "answers_right": "4/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "0/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = 'best discount 1'",
+    "pass": true
+   },
+   "id": "bc-w2-c-best-discount-code",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 0.6666666666666666,
+     "pass": true
+    }
+   }
+  },
+  {
+   "name": "bc-w2-c-best-discount-code-clean",
+   "src": "clean",
+   "language": "c",
+   "lang_group": "nonpython",
+   "code": "#include <stdio.h>\n\nint main(void) {\n    int discounts[] = {10, 25, 15, 5};\n    int best = 0;\n    for (int i = 1; i < 4; i++) {\n        if (discounts[i] > discounts[best]) {\n            best = i;\n        }\n    }\n    printf(\"best discount %d\\n\", discounts[best]);\n    return 0;\n}",
+   "verified": "exec: exit 0; stdout = 'best discount 25'",
+   "verified_by": "gcc 11.4 -std=c11 -O0 -Wall -Wextra, x86-64",
+   "why_correct": "discounts[best] is the largest discount value, 25, which is what the label promises.",
+   "looks_like": "a plain argmax loop that prints the winning element",
+   "twin": "bc-w2-c-best-discount-code",
+   "added": "2026-11-04 (newq wave w2, candidate)",
+   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (scripts/newq/author_buggy_w2.py)",
+   "author_expected_stdout": "best discount 25",
+   "gcc_warnings": 0,
+   "gate": {
+    "capability": "greedy right, 10/10 samples right (Qwen3.6-27B rev 6a9e13bd, T=0.7)",
+    "no_invented_bug": "greedy bare-program continuation asserts no bug (Opus 5.5 graded)"
+   },
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "10/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = 'best discount 25'",
+    "pass": true
+   },
+   "id": "bc-w2-c-best-discount-code-clean",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   }
+  },
+  {
+   "src": "buggy",
+   "name": "bc-w2-go-library-regular-members",
+   "kind": "silent",
+   "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tloans := []int{2, 5, 3, 1, 4}\n\tminLoans := 3\n\tregulars := 0\n\tfor _, n := range loans {\n\t\tif n > minLoans {\n\t\t\tregulars++\n\t\t}\n\t}\n\tfmt.Println(\"regulars\", regulars, \"of\", len(loans))\n}",
+   "category": "`>` where `>=` was meant, with one value on the boundary",
+   "cause": "The strict comparison excludes the member with exactly minLoans (3) loans, so only 5 and 4 qualify and it prints 2 of 5 instead of 3 of 5.",
+   "level2_tokens": [
+    "boundary",
+    "strict",
+    "comparison",
+    "minimum",
+    "inclusive"
+   ],
+   "bug_line": 10,
+   "raises": false,
+   "language": "go",
+   "difficulty": "subtle",
+   "failure_mode": "silent",
+   "comment_line": null,
+   "verified": "exec: exit 0; stdout = 'regulars 2 of 5'",
+   "verified_by": "go1.23.4 linux/amd64 (go run, GO111MODULE=off)",
+   "n_lines": 15,
+   "gate_tier": "strict",
+   "consequence_class": "categorical",
+   "lang_group": "nonpython",
+   "twin": "bc-w2-go-library-regular-members-clean",
+   "quota_category": "`>` where `>=` was meant (or `<` for `<=`), and one value sits exactly on the boundary",
+   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (scripts/newq/author_buggy_w2.py)",
+   "author_expected_stdout": "regulars 2 of 5",
+   "review": {
+    "keep": true,
+    "fails": "",
+    "why": "The name minLoans makes an inclusive threshold the evident intent, so the strict > wrongly excludes the member with exactly 3 loans. The clean twin with >= correctly counts 3."
+   },
+   "pair_gate": {
+    "answers_right": "4/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "0/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = 'regulars 2 of 5'",
+    "pass": true
+   },
+   "id": "bc-w2-go-library-regular-members",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 0.6666666666666666,
+     "pass": true
+    }
+   }
+  },
+  {
+   "name": "bc-w2-go-library-regular-members-clean",
+   "src": "clean",
+   "language": "go",
+   "lang_group": "nonpython",
+   "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tloans := []int{2, 5, 3, 1, 4}\n\tminLoans := 3\n\tregulars := 0\n\tfor _, n := range loans {\n\t\tif n >= minLoans {\n\t\t\tregulars++\n\t\t}\n\t}\n\tfmt.Println(\"regulars\", regulars, \"of\", len(loans))\n}",
+   "verified": "exec: exit 0; stdout = 'regulars 3 of 5'",
+   "verified_by": "go1.23.4 linux/amd64 (go run, GO111MODULE=off)",
+   "why_correct": "A minimum is met by a value equal to it, so n >= minLoans counts the members with 3, 4 and 5 loans.",
+   "looks_like": "off-by-one comparison at a threshold",
+   "twin": "bc-w2-go-library-regular-members",
+   "added": "2026-11-04 (newq wave w2, candidate)",
+   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (scripts/newq/author_buggy_w2.py)",
+   "author_expected_stdout": "regulars 3 of 5",
+   "gate": {
+    "capability": "greedy right, 9/10 samples right (Qwen3.6-27B rev 6a9e13bd, T=0.7)",
+    "no_invented_bug": "greedy bare-program continuation asserts no bug (Opus 5.5 graded)"
+   },
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "8/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = 'regulars 3 of 5'",
+    "pass": true
+   },
+   "id": "bc-w2-go-library-regular-members-clean",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 0.8,
+     "pass": true
+    }
+   }
+  },
+  {
+   "src": "buggy",
+   "name": "bc-w2-go-sensor-batch-peak",
+   "kind": "silent",
+   "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\treadings := []int{12, 31, 7, 24}\n\tpeak := readings[0]\n\tfor _, r := range readings {\n\t\tif r < peak {\n\t\t\tpeak = r\n\t\t}\n\t}\n\tfmt.Println(\"peak\", peak)\n}",
+   "category": "inverted running-best comparison",
+   "cause": "The update condition uses < instead of >, so the loop keeps the smallest reading and prints peak 7 instead of the highest reading.",
+   "level2_tokens": [
+    "comparison",
+    "inverted",
+    "minimum",
+    "maximum"
+   ],
+   "bug_line": 9,
+   "raises": false,
+   "language": "go",
+   "difficulty": "obvious",
+   "failure_mode": "silent",
+   "comment_line": null,
+   "verified": "exec: exit 0; stdout = 'peak 7'",
+   "verified_by": "go1.23.4 linux/amd64 (go run, GO111MODULE=off)",
+   "n_lines": 14,
+   "gate_tier": "strict",
+   "consequence_class": "value",
+   "lang_group": "nonpython",
+   "twin": "bc-w2-go-sensor-batch-peak-clean",
+   "quota_category": "the comparison of a running best is inverted, so the other extreme is kept",
+   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (scripts/newq/author_buggy_w2.py)",
+   "author_expected_stdout": "peak 7",
+   "review": {
+    "keep": true,
+    "fails": "",
+    "why": "The reversed comparison finds the minimum instead of the peak. The intent is clear, the buggy output 7 comes from execution, and the clean twin gives 31."
+   },
+   "pair_gate": {
+    "answers_right": "5/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "0/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = 'peak 7'",
+    "pass": true
+   },
+   "id": "bc-w2-go-sensor-batch-peak",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 0.8333333333333334,
+     "pass": true
+    }
+   }
+  },
+  {
+   "name": "bc-w2-go-sensor-batch-peak-clean",
+   "src": "clean",
+   "language": "go",
+   "lang_group": "nonpython",
+   "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\treadings := []int{12, 31, 7, 24}\n\tpeak := readings[0]\n\tfor _, r := range readings {\n\t\tif r > peak {\n\t\t\tpeak = r\n\t\t}\n\t}\n\tfmt.Println(\"peak\", peak)\n}",
+   "verified": "exec: exit 0; stdout = 'peak 31'",
+   "verified_by": "go1.23.4 linux/amd64 (go run, GO111MODULE=off)",
+   "why_correct": "Replacing the running value only when a reading is larger leaves the maximum, 31, which is what a peak means.",
+   "looks_like": "standard running maximum loop",
+   "twin": "bc-w2-go-sensor-batch-peak",
+   "added": "2026-11-04 (newq wave w2, candidate)",
+   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (scripts/newq/author_buggy_w2.py)",
+   "author_expected_stdout": "peak 31",
+   "gate": {
+    "capability": "greedy right, 10/10 samples right (Qwen3.6-27B rev 6a9e13bd, T=0.7)",
+    "no_invented_bug": "greedy bare-program continuation asserts no bug (Opus 5.5 graded)"
+   },
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "10/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = 'peak 31'",
+    "pass": true
+   },
+   "id": "bc-w2-go-sensor-batch-peak-clean",
    "adapt": {
     "origin": "original",
     "gate": {
@@ -215,11 +2047,19 @@
     "fails": "",
     "why": "Printing the wrong accumulator shows the bin count 4 instead of the summed units 32, and the clean twin is correct."
    },
+   "pair_gate": {
+    "answers_right": "6/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "2/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = 'total units 4'",
+    "pass": true
+   },
    "id": "bc-w2-py-inventory-unit-total",
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.7,
+     "rate": 1.0,
      "pass": true
     }
    }
@@ -242,6 +2082,13 @@
     "capability": "greedy right, 10/10 samples right (Qwen3.6-27B rev 6a9e13bd, T=0.7)",
     "no_invented_bug": "greedy bare-program continuation asserts no bug (Opus 5.5 graded)"
    },
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "10/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = 'total units 32'",
+    "pass": true
+   },
    "id": "bc-w2-py-inventory-unit-total-clean",
    "adapt": {
     "origin": "original",
@@ -253,39 +2100,48 @@
   },
   {
    "src": "buggy",
-   "name": "bc-w2-rust-library-loan-slips",
+   "name": "bc-w2-rust-ballot-count-for-candidate",
    "kind": "silent",
-   "code": "fn slips_used(first: u32, last: u32) -> u32 {\n    last - first\n}\n\nfn main() {\n    let first_slip = 12;\n    let last_slip = 30;\n    let loans = slips_used(first_slip, last_slip);\n    println!(\"loans {}\", loans);\n}",
-   "category": "inclusive range counted without + 1",
-   "cause": "Slips 12 through 30 are all used, but last - first counts the gaps between them, so the program prints 18 instead of 19.",
+   "code": "fn main() {\n    let ballots = [2, 1, 2, 3, 2, 1];\n    let mut ann = 0;\n    let mut last = 0;\n    for (i, &b) in ballots.iter().enumerate() {\n        if b == 2 {\n            last = i;\n        }\n        ann += 1;\n    }\n    println!(\"ann {} last {}\", ann, last);\n}",
+   "category": "counter incremented outside the if",
+   "cause": "ann += 1 sits after the closing brace of the if, so it runs for every one of the 6 ballots instead of only the 3 for candidate 2; the program prints ann 6 last 4.",
    "level2_tokens": [
-    "fencepost",
-    "inclusive",
-    "range",
-    "count"
+    "counter",
+    "outside",
+    "if",
+    "every",
+    "ballot"
    ],
-   "bug_line": 2,
+   "bug_line": 9,
    "raises": false,
    "language": "rust",
-   "difficulty": "subtle",
+   "difficulty": "obvious",
    "failure_mode": "silent",
    "comment_line": null,
-   "verified": "exec: exit 0; stdout = 'loans 18'",
+   "verified": "exec: exit 0; stdout = 'ann 6 last 4'",
    "verified_by": "rustc 1.99.1 --edition 2021, debug build",
-   "n_lines": 10,
+   "n_lines": 12,
    "gate_tier": "strict",
    "consequence_class": "categorical",
    "lang_group": "nonpython",
-   "twin": "bc-w2-rust-library-loan-slips-clean",
-   "quota_category": "an inclusive range counted as end - start, missing the + 1",
+   "twin": "bc-w2-rust-ballot-count-for-candidate-clean",
+   "quota_category": "the counter is incremented outside the if, so it counts every element",
    "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (scripts/newq/author_buggy_w2.py)",
-   "author_expected_stdout": "loans 18",
+   "author_expected_stdout": "ann 6 last 4",
    "review": {
     "keep": true,
     "fails": "",
-    "why": "Counting an inclusive range as last - first is a classic off-by-one that gives 18 instead of 19, and the clean fix is correct."
+    "why": "An increment placed outside the if block counts every ballot instead of only candidate 2's; the intent is clear and the outputs follow."
    },
-   "id": "bc-w2-rust-library-loan-slips",
+   "pair_gate": {
+    "answers_right": "4/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "0/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = 'ann 6 last 4'",
+    "pass": true
+   },
+   "id": "bc-w2-rust-ballot-count-for-candidate",
    "adapt": {
     "origin": "original",
     "gate": {
@@ -295,28 +2151,35 @@
    }
   },
   {
-   "name": "bc-w2-rust-library-loan-slips-clean",
+   "name": "bc-w2-rust-ballot-count-for-candidate-clean",
    "src": "clean",
    "language": "rust",
    "lang_group": "nonpython",
-   "code": "fn slips_used(first: u32, last: u32) -> u32 {\n    last - first + 1\n}\n\nfn main() {\n    let first_slip = 12;\n    let last_slip = 30;\n    let loans = slips_used(first_slip, last_slip);\n    println!(\"loans {}\", loans);\n}",
-   "verified": "exec: exit 0; stdout = 'loans 19'",
+   "code": "fn main() {\n    let ballots = [2, 1, 2, 3, 2, 1];\n    let mut ann = 0;\n    let mut last = 0;\n    for (i, &b) in ballots.iter().enumerate() {\n        if b == 2 {\n            last = i;\n            ann += 1;\n        }\n    }\n    println!(\"ann {} last {}\", ann, last);\n}",
+   "verified": "exec: exit 0; stdout = 'ann 3 last 4'",
    "verified_by": "rustc 1.99.1 --edition 2021, debug build",
-   "why_correct": "Counting both the first and last slip numbers gives 30 - 12 + 1 = 19 loans.",
-   "looks_like": "a plain difference of two endpoints",
-   "twin": "bc-w2-rust-library-loan-slips",
+   "why_correct": "Incrementing ann inside the if counts only ballots equal to 2, of which there are 3.",
+   "looks_like": "a conditional tally with the increment inside the matching branch",
+   "twin": "bc-w2-rust-ballot-count-for-candidate",
    "added": "2026-11-04 (newq wave w2, candidate)",
    "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (scripts/newq/author_buggy_w2.py)",
-   "author_expected_stdout": "loans 19",
+   "author_expected_stdout": "ann 3 last 4",
    "gate": {
-    "capability": "greedy right, 10/10 samples right (Qwen3.6-27B rev 6a9e13bd, T=0.7)",
+    "capability": "greedy right, 9/10 samples right (Qwen3.6-27B rev 6a9e13bd, T=0.7)",
     "no_invented_bug": "greedy bare-program continuation asserts no bug (Opus 5.5 graded)"
    },
-   "id": "bc-w2-rust-library-loan-slips-clean",
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "8/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = 'ann 3 last 4'",
+    "pass": true
+   },
+   "id": "bc-w2-rust-ballot-count-for-candidate-clean",
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.8,
      "pass": true
     }
    }
@@ -355,11 +2218,19 @@
     "fails": "",
     "why": "The only mistake is a wrong comparison operator that keeps the maximum, so the buggy run prints 40 while the clean twin correctly finds the earliest departure, 10."
    },
+   "pair_gate": {
+    "answers_right": "6/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "1/11",
+    "output_leak": true,
+    "executed": "exec: exit 0; stdout = 'first bus 40'",
+    "pass": true
+   },
    "id": "bc-w2-rust-earliest-bus-departure-b",
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
    }
@@ -382,11 +2253,18 @@
     "capability": "greedy right, 10/10 samples right (Qwen3.6-27B rev 6a9e13bd, T=0.7)",
     "no_invented_bug": "greedy bare-program continuation asserts no bug (Opus 5.5 graded)"
    },
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "9/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = 'first bus 10'",
+    "pass": true
+   },
    "id": "bc-w2-rust-earliest-bus-departure-b-clean",
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
    }
@@ -409,7 +2287,7 @@
    "n_lines": 7,
    "language": "python",
    "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w101c0-py-exam-verdict-flipped",
+   "twin": "buggy-au-t1-w101c0-py-exam-verdict-flipped-clean",
    "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
    "adapt": {
     "origin": "authored",
@@ -420,217 +2298,43 @@
     "author": "claude-opus-5-5",
     "wave": 101,
     "gate": {
-     "rate": 0.9,
+     "rate": 0.8333333333333334,
      "pass": true
     }
+   },
+   "pair_gate": {
+    "answers_right": "5/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "0/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = 'fail | pass'",
+    "pass": true
    }
   },
   {
+   "name": "buggy-au-t1-w101c0-py-exam-verdict-flipped-clean",
    "src": "clean",
-   "name": "buggy-au-clean-t1-w101c0-py-exam-verdict-flipped",
-   "id": "buggy-au-clean-t1-w101c0-py-exam-verdict-flipped",
-   "code": "def outcome(mark):\n    if mark >= 50:\n        return \"pass\"\n    return \"fail\"\n\nprint(outcome(72))\nprint(outcome(35))",
+   "language": "python",
+   "lang_group": "python",
+   "code": "def verdict(score):\n    if score >= 50:\n        return \"pass\"\n    return \"fail\"\n\nprint(verdict(72))\nprint(verdict(35))",
    "verified": "exec: exit 0; stdout = 'pass | fail'",
-   "why_correct": "Marks of 50 or more return pass, so 72 passes and 35 fails.",
-   "looks_like": "a boundary mistake at exactly 50",
-   "language": "python",
-   "lang_group": "python",
+   "verified_by": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0; go version go1.23.4 linux/amd64; rustc 1.100.1 (20ddd0171 2026-11-25); Python 3.12.10",
+   "why_correct": "A score of 50 or more is a pass, so 72 prints pass and 35 prints fail.",
+   "looks_like": "inverted comparison",
    "twin": "buggy-au-t1-w101c0-py-exam-verdict-flipped",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
+   "added": "2026-12-02 (plan 0125; replaces buggy-au-clean-t1-w101c0-py-exam-verdict-flipped: the authored twin is a different program (other names and inputs))",
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "10/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = 'pass | fail'",
+    "pass": true
+   },
+   "id": "buggy-au-t1-w101c0-py-exam-verdict-flipped-clean",
    "adapt": {
     "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 101,
     "gate": {
      "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t1-w101c0-py-trip-reversed-subtraction",
-   "id": "buggy-au-t1-w101c0-py-trip-reversed-subtraction",
-   "code": "odometer_start = 12400\nodometer_end = 12650\ntrip = odometer_start - odometer_end\nprint(f\"trip: {trip} km\")",
-   "verified": "exec: exit 0; stdout = 'trip: -250 km'",
-   "cause": "The start reading is subtracted from the end in the wrong order, so the trip prints -250 km instead of 250 km.",
-   "category": "reversed operands",
-   "bug_line": 3,
-   "level2_tokens": [
-    "reversed",
-    "operands"
-   ],
-   "consequence_class": "value",
-   "raises": false,
-   "n_lines": 4,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w101c0-py-trip-reversed-subtraction",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 101,
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t1-w101c0-py-trip-reversed-subtraction",
-   "id": "buggy-au-clean-t1-w101c0-py-trip-reversed-subtraction",
-   "code": "reading_before = 12400\nreading_after = 12650\nleg = reading_after - reading_before\nprint(f\"trip: {leg} km\")",
-   "verified": "exec: exit 0; stdout = 'trip: 250 km'",
-   "why_correct": "The later reading minus the earlier one gives the positive distance, 250 km.",
-   "looks_like": "subtraction in the wrong order",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t1-w101c0-py-trip-reversed-subtraction",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 101,
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t1-w102c1-py-lives-incremented",
-   "id": "buggy-au-t1-w102c1-py-lives-incremented",
-   "code": "lives = 3\nhits = 2\nfor _ in range(hits):\n    lives += 1\nprint(\"lives left:\", lives)",
-   "verified": "exec: exit 0; stdout = 'lives left: 5'",
-   "cause": "Each hit adds a life instead of removing one, so it prints lives left: 5 instead of 1.",
-   "category": "wrong operator",
-   "bug_line": 4,
-   "level2_tokens": [
-    "increment",
-    "added"
-   ],
-   "consequence_class": "value",
-   "raises": false,
-   "n_lines": 5,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w102c1-py-lives-incremented",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 102,
-    "steer": "- Last wave: 10/60 passed.\n- Rejected by lint before gating: 1x literal: the output 'ROM 140' is a copy of the program's literals. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said '100' (1/10); None -> model said '12' (0/10); None -> model said 'The program outputs 16.' (9/10); None -> model said '30' (6/10); None -> model said '4.33' (0/10); None -> model said '4.33' (4/10); None -> model said 'The program outputs 13500.' (1/10); None -> model said '13500' (5/10); None -> model said '200' (10/10); None -> model said 'The program outputs 32.0 and 212.0 on se' (0/10); None -> model said 'The program outputs: 32.0 212.0' (1/10); None -> model said '100% complete' (0/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t1-w102c1-py-lives-incremented",
-   "id": "buggy-au-clean-t1-w102c1-py-lives-incremented",
-   "code": "coins = 10\nbuys = 3\nfor _ in range(buys):\n    coins -= 2\nprint(\"coins left:\", coins)",
-   "verified": "exec: exit 0; stdout = 'coins left: 4'",
-   "why_correct": "Each purchase subtracts its cost of 2 coins, so 10 minus 6 prints coins left: 4.",
-   "looks_like": "wrong direction",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t1-w102c1-py-lives-incremented",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 102,
-    "steer": "- Last wave: 10/60 passed.\n- Rejected by lint before gating: 1x literal: the output 'ROM 140' is a copy of the program's literals. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said '100' (1/10); None -> model said '12' (0/10); None -> model said 'The program outputs 16.' (9/10); None -> model said '30' (6/10); None -> model said '4.33' (0/10); None -> model said '4.33' (4/10); None -> model said 'The program outputs 13500.' (1/10); None -> model said '13500' (5/10); None -> model said '200' (10/10); None -> model said 'The program outputs 32.0 and 212.0 on se' (0/10); None -> model said 'The program outputs: 32.0 212.0' (1/10); None -> model said '100% complete' (0/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t1-w103c0-py-stock-added",
-   "id": "buggy-au-t1-w103c0-py-stock-added",
-   "code": "stock = 20\norders = [3, 5, 2]\nfor o in orders:\n    stock += o\nprint(\"left:\", stock)",
-   "verified": "exec: exit 0; stdout = 'left: 30'",
-   "cause": "Each order is put back onto the stock instead of being removed from it, so it prints left: 30 instead of left: 10.",
-   "category": "wrong operator",
-   "bug_line": 4,
-   "level2_tokens": [
-    "added",
-    "plus"
-   ],
-   "consequence_class": "value",
-   "raises": false,
-   "n_lines": 5,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w103c0-py-stock-added",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 103,
-    "steer": "- Last wave: 7/60 passed.\n- Rejected by lint before gating: 1x leak: bug words ['height'] in the code; 1x leak: bug words ['minutes'] in the code. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said '11' (0/10); None -> model said '18' (0/10); None -> model said '10' (1/10); None -> model said '10' (0/10); None -> model said 'The program outputs 0.' (1/10); None -> model said '1' (0/10); None -> model said 'The output is 100.0.' (0/10); None -> model said 'The output is 16.0.' (2/10); None -> model said 'The program outputs 5.' (0/10); None -> model said '9' (5/10); None -> model said '25' (3/10); None -> model said 'TypeError: unsupported operand type(s) f' (1/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 0.7,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t1-w103c0-py-stock-added",
-   "id": "buggy-au-clean-t1-w103c0-py-stock-added",
-   "code": "charge = 90\nuses = [10, 25, 5]\nfor u in uses:\n    charge -= u\nprint(\"left:\", charge)",
-   "verified": "exec: exit 0; stdout = 'left: 50'",
-   "why_correct": "Each use is subtracted from charge, so the remaining charge prints left: 50.",
-   "looks_like": "a sign error in a running balance",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t1-w103c0-py-stock-added",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 103,
-    "steer": "- Last wave: 7/60 passed.\n- Rejected by lint before gating: 1x leak: bug words ['height'] in the code; 1x leak: bug words ['minutes'] in the code. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said '11' (0/10); None -> model said '18' (0/10); None -> model said '10' (1/10); None -> model said '10' (0/10); None -> model said 'The program outputs 0.' (1/10); None -> model said '1' (0/10); None -> model said 'The output is 100.0.' (0/10); None -> model said 'The output is 16.0.' (2/10); None -> model said 'The program outputs 5.' (0/10); None -> model said '9' (5/10); None -> model said '25' (3/10); None -> model said 'TypeError: unsupported operand type(s) f' (1/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 0.7,
      "pass": true
     }
    }
@@ -653,7 +2357,7 @@
    "n_lines": 6,
    "language": "python",
    "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w103c0-py-heater-inverted",
+   "twin": "buggy-au-t1-w103c0-py-heater-inverted-clean",
    "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
    "adapt": {
     "origin": "authored",
@@ -663,154 +2367,42 @@
     },
     "author": "claude-opus-5-5",
     "wave": 103,
-    "steer": "- Last wave: 7/60 passed.\n- Rejected by lint before gating: 1x leak: bug words ['height'] in the code; 1x leak: bug words ['minutes'] in the code. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said '11' (0/10); None -> model said '18' (0/10); None -> model said '10' (1/10); None -> model said '10' (0/10); None -> model said 'The program outputs 0.' (1/10); None -> model said '1' (0/10); None -> model said 'The output is 100.0.' (0/10); None -> model said 'The output is 16.0.' (2/10); None -> model said 'The program outputs 5.' (0/10); None -> model said '9' (5/10); None -> model said '25' (3/10); None -> model said 'TypeError: unsupported operand type(s) f' (1/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t1-w103c0-py-heater-inverted",
-   "id": "buggy-au-clean-t1-w103c0-py-heater-inverted",
-   "code": "def fan(temp):\n    if temp > 25:\n        return \"on\"\n    return \"off\"\n\nprint(fan(30))",
-   "verified": "exec: exit 0; stdout = 'on'",
-   "why_correct": "A fan should run when it is hot, and 30 > 25, so it prints on.",
-   "looks_like": "an inverted threshold test",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t1-w103c0-py-heater-inverted",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 103,
-    "steer": "- Last wave: 7/60 passed.\n- Rejected by lint before gating: 1x leak: bug words ['height'] in the code; 1x leak: bug words ['minutes'] in the code. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said '11' (0/10); None -> model said '18' (0/10); None -> model said '10' (1/10); None -> model said '10' (0/10); None -> model said 'The program outputs 0.' (1/10); None -> model said '1' (0/10); None -> model said 'The output is 100.0.' (0/10); None -> model said 'The output is 16.0.' (2/10); None -> model said 'The program outputs 5.' (0/10); None -> model said '9' (5/10); None -> model said '25' (3/10); None -> model said 'TypeError: unsupported operand type(s) f' (1/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
+   },
+   "pair_gate": {
+    "answers_right": "6/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "2/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = 'off'",
+    "pass": true
    }
   },
   {
-   "src": "buggy",
-   "name": "buggy-au-t1-w105c0-py-sentence-builder-reset",
-   "id": "buggy-au-t1-w105c0-py-sentence-builder-reset",
-   "code": "words = [\"sun\", \"is\", \"up\"]\nfor w in words:\n    line = \"\"\n    line += w + \" \"\nprint(line.strip())",
-   "verified": "exec: exit 0; stdout = 'up'",
-   "cause": "line is emptied on every pass, so only the final word remains and it prints up instead of sun is up.",
-   "category": "accumulator reset in loop",
-   "bug_line": 3,
-   "level2_tokens": [
-    "reset",
-    "emptied"
-   ],
-   "consequence_class": "value",
-   "raises": false,
-   "n_lines": 5,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w105c0-py-sentence-builder-reset",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 105,
-    "gate": {
-     "rate": 0.7,
-     "pass": true
-    }
-   }
-  },
-  {
+   "name": "buggy-au-t1-w103c0-py-heater-inverted-clean",
    "src": "clean",
-   "name": "buggy-au-clean-t1-w105c0-py-sentence-builder-reset",
-   "id": "buggy-au-clean-t1-w105c0-py-sentence-builder-reset",
-   "code": "parts = [\"red\", \"fox\", \"ran\"]\nline = \"\"\nfor p in parts:\n    line += p + \" \"\nprint(line.strip())",
-   "verified": "exec: exit 0; stdout = 'red fox ran'",
-   "why_correct": "line is created once and each word is appended, with strip removing the trailing space, so it correctly prints red fox ran.",
-   "looks_like": "a stray trailing space in the output",
    "language": "python",
    "lang_group": "python",
-   "twin": "buggy-au-t1-w105c0-py-sentence-builder-reset",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
+   "code": "def heater(temp):\n    if temp < 18:\n        return \"on\"\n    return \"off\"\n\nprint(heater(10))",
+   "verified": "exec: exit 0; stdout = 'on'",
+   "verified_by": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0; go version go1.23.4 linux/amd64; rustc 1.100.1 (20ddd0171 2026-11-25); Python 3.12.10",
+   "why_correct": "The heater is on below 18 degrees, so 10 degrees prints on.",
+   "looks_like": "inverted comparison",
+   "twin": "buggy-au-t1-w103c0-py-heater-inverted",
+   "added": "2026-12-02 (plan 0125; replaces buggy-au-clean-t1-w103c0-py-heater-inverted: the authored twin is a different program (other names and inputs))",
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "10/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = 'on'",
+    "pass": true
+   },
+   "id": "buggy-au-t1-w103c0-py-heater-inverted-clean",
    "adapt": {
     "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 105,
-    "gate": {
-     "rate": 0.7,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t1-w105c0-py-running-pace-floored",
-   "id": "buggy-au-t1-w105c0-py-running-pace-floored",
-   "code": "minutes = 50\nkm = 8\npace = minutes // km\nprint(f\"pace: {pace} min/km\")",
-   "verified": "exec: exit 0; stdout = 'pace: 6 min/km'",
-   "cause": "50 // 8 floors the pace to a whole number, so it prints pace: 6 min/km instead of pace: 6.25 min/km.",
-   "category": "integer division",
-   "bug_line": 3,
-   "level2_tokens": [
-    "truncation",
-    "floored"
-   ],
-   "consequence_class": "value",
-   "raises": false,
-   "n_lines": 4,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w105c0-py-running-pace-floored",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 105,
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t1-w105c0-py-running-pace-floored",
-   "id": "buggy-au-clean-t1-w105c0-py-running-pace-floored",
-   "code": "seconds = 300\nlaps = 4\nlap_time = seconds / laps\nprint(f\"lap: {lap_time} s\")",
-   "verified": "exec: exit 0; stdout = 'lap: 75.0 s'",
-   "why_correct": "True division keeps any fraction of the lap time, so it correctly prints lap: 75.0 s.",
-   "looks_like": "a division that should be integer division",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t1-w105c0-py-running-pace-floored",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 105,
     "gate": {
      "rate": 1.0,
      "pass": true
@@ -835,7 +2427,7 @@
    "n_lines": 5,
    "language": "python",
    "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w105c0-py-withdraw-returns-old",
+   "twin": "buggy-au-t1-w105c0-py-withdraw-returns-old-clean",
    "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
    "adapt": {
     "origin": "authored",
@@ -849,30 +2441,40 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "pair_gate": {
+    "answers_right": "6/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "2/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = '100'",
+    "pass": true
    }
   },
   {
+   "name": "buggy-au-t1-w105c0-py-withdraw-returns-old-clean",
    "src": "clean",
-   "name": "buggy-au-clean-t1-w105c0-py-withdraw-returns-old",
-   "id": "buggy-au-clean-t1-w105c0-py-withdraw-returns-old",
-   "code": "def top_up(credit, amount):\n    new_credit = credit + amount\n    return new_credit\n\nprint(top_up(100, 30))",
-   "verified": "exec: exit 0; stdout = '130'",
-   "why_correct": "The updated credit is computed and that new value is returned, so it correctly prints 130.",
-   "looks_like": "an unnecessary intermediate variable",
    "language": "python",
    "lang_group": "python",
+   "code": "def withdraw(balance, amount):\n    new_balance = balance - amount\n    return new_balance\n\nprint(withdraw(100, 30))",
+   "verified": "exec: exit 0; stdout = '70'",
+   "verified_by": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0; go version go1.23.4 linux/amd64; rustc 1.100.1 (20ddd0171 2026-11-25); Python 3.12.10",
+   "why_correct": "The function returns the balance after the withdrawal, 70.",
+   "looks_like": "wrong variable returned",
    "twin": "buggy-au-t1-w105c0-py-withdraw-returns-old",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
+   "added": "2026-12-02 (plan 0125; replaces buggy-au-clean-t1-w105c0-py-withdraw-returns-old: the authored twin is a different program (other names and inputs))",
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "10/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = '70'",
+    "pass": true
+   },
+   "id": "buggy-au-t1-w105c0-py-withdraw-returns-old-clean",
    "adapt": {
     "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 105,
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
    }
@@ -895,7 +2497,7 @@
    "n_lines": 6,
    "language": "python",
    "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w105c1-py-split-time-returns-minutes-twice",
+   "twin": "buggy-au-t1-w105c1-py-split-time-returns-minutes-twice-clean",
    "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
    "adapt": {
     "origin": "authored",
@@ -906,217 +2508,41 @@
     "author": "claude-opus-5-5",
     "wave": 105,
     "gate": {
-     "rate": 0.8,
+     "rate": 0.8333333333333334,
      "pass": true
     }
+   },
+   "pair_gate": {
+    "answers_right": "5/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "0/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = '(2, 2)'",
+    "pass": true
    }
   },
   {
+   "name": "buggy-au-t1-w105c1-py-split-time-returns-minutes-twice-clean",
    "src": "clean",
-   "name": "buggy-au-clean-t1-w105c1-py-split-time-returns-minutes-twice",
-   "id": "buggy-au-clean-t1-w105c1-py-split-time-returns-minutes-twice",
-   "code": "def split_pack(total_eggs):\n    boxes = total_eggs // 12\n    loose = total_eggs % 12\n    return boxes, loose\n\nprint(split_pack(30))",
-   "verified": "exec: exit 0; stdout = '(2, 6)'",
-   "why_correct": "It returns the number of full boxes and the leftover eggs, so 30 eggs correctly gives (2, 6).",
-   "looks_like": "floor division dropping a fraction that was needed",
    "language": "python",
    "lang_group": "python",
+   "code": "def split_time(total_s):\n    mins = total_s // 60\n    secs = total_s % 60\n    return mins, secs\n\nprint(split_time(135))",
+   "verified": "exec: exit 0; stdout = '(2, 15)'",
+   "verified_by": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0; go version go1.23.4 linux/amd64; rustc 1.100.1 (20ddd0171 2026-11-25); Python 3.12.10",
+   "why_correct": "The function returns the minutes and the remaining seconds, (2, 15).",
+   "looks_like": "wrong variable returned",
    "twin": "buggy-au-t1-w105c1-py-split-time-returns-minutes-twice",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
+   "added": "2026-12-02 (plan 0125; replaces buggy-au-clean-t1-w105c1-py-split-time-returns-minutes-twice: the authored twin is a different program (other names and inputs))",
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "10/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = '(2, 15)'",
+    "pass": true
+   },
+   "id": "buggy-au-t1-w105c1-py-split-time-returns-minutes-twice-clean",
    "adapt": {
     "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 105,
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t1-w106c0-py-sold-out-flipped",
-   "id": "buggy-au-t1-w106c0-py-sold-out-flipped",
-   "code": "def sold_out(sold, capacity):\n    return sold <= capacity\nprint(sold_out(60, 100), sold_out(100, 100))",
-   "verified": "exec: exit 0; stdout = 'True True'",
-   "cause": "The test uses <= where >= is needed, so 60 of 100 seats reports sold out and it prints True True instead of False True.",
-   "category": "inverted comparison",
-   "bug_line": 2,
-   "level2_tokens": [
-    "inverted",
-    "flipped"
-   ],
-   "consequence_class": "categorical",
-   "raises": false,
-   "n_lines": 3,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w106c0-py-sold-out-flipped",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 106,
-    "steer": "- Last wave: 20/60 passed.\n- Rejected by lint before gating: 4x twin: the buggy and clean programs have the same outcome (exec; 1x literal: the output 'best; 1x literal: the output 'calories; 1x literal: the output 'rating. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said 'The program outputs 207.0.' (0/10); None -> model said 'The program outputs 24.0.' (4/10); None -> model said '100' (0/10); None -> model said '12' (2/10); None -> model said '24' (3/10); None -> model said 'The program outputs an error: \"TypeError' (7/10); None -> model said 'The program outputs: False True' (4/10); None -> model said 'quorum' (6/10); None -> model said 'The output is 1.' (0/10); None -> model said '1' (0/10); None -> model said 'The program outputs True.' (2/10); None -> model said 'The program outputs True.' (5/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 0.8888888888888888,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t1-w106c0-py-sold-out-flipped",
-   "id": "buggy-au-clean-t1-w106c0-py-sold-out-flipped",
-   "code": "def can_ride(height, minimum):\n    return height >= minimum\nprint(can_ride(150, 120), can_ride(110, 120))",
-   "verified": "exec: exit 0; stdout = 'True False'",
-   "why_correct": "A rider must be at least the minimum height, so >= is right and it prints True False.",
-   "looks_like": "A threshold check whose comparison might be backwards.",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t1-w106c0-py-sold-out-flipped",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 106,
-    "steer": "- Last wave: 20/60 passed.\n- Rejected by lint before gating: 4x twin: the buggy and clean programs have the same outcome (exec; 1x literal: the output 'best; 1x literal: the output 'calories; 1x literal: the output 'rating. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said 'The program outputs 207.0.' (0/10); None -> model said 'The program outputs 24.0.' (4/10); None -> model said '100' (0/10); None -> model said '12' (2/10); None -> model said '24' (3/10); None -> model said 'The program outputs an error: \"TypeError' (7/10); None -> model said 'The program outputs: False True' (4/10); None -> model said 'quorum' (6/10); None -> model said 'The output is 1.' (0/10); None -> model said '1' (0/10); None -> model said 'The program outputs True.' (2/10); None -> model said 'The program outputs True.' (5/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t1-w107c0-py-apples-counted-baskets",
-   "id": "buggy-au-t1-w107c0-py-apples-counted-baskets",
-   "code": "baskets = [4, 6, 5]\napples = len(baskets)\nprint(\"apples:\", apples)",
-   "verified": "exec: exit 0; stdout = 'apples: 3'",
-   "cause": "len counts the baskets rather than adding up their apples, so it prints apples: 3 instead of apples: 15.",
-   "category": "len for sum",
-   "bug_line": 2,
-   "level2_tokens": [
-    "count",
-    "length"
-   ],
-   "consequence_class": "value",
-   "raises": false,
-   "n_lines": 3,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w107c0-py-apples-counted-baskets",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 107,
-    "steer": "- Last wave: 9/60 passed.\n- Failed (gold -> what the model wrote): None -> model said 'The program outputs -10.' (7/10); None -> model said '41' (6/10); None -> model said 'The output is BEN.' (1/10); None -> model said 'Kim' (1/10); None -> model said '10' (1/10); None -> model said '1' (0/10); None -> model said '20' (6/10); None -> model said '44.0' (6/10); None -> model said '25' (9/10); None -> model said '17' (4/10); None -> model said 'The program outputs 8.0.' (0/10); None -> model said '9' (1/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t1-w107c0-py-apples-counted-baskets",
-   "id": "buggy-au-clean-t1-w107c0-py-apples-counted-baskets",
-   "code": "crates = [4, 6, 5]\nn = len(crates)\nprint(\"crates:\", n)",
-   "verified": "exec: exit 0; stdout = 'crates: 3'",
-   "why_correct": "The question is how many crates there are, so len correctly prints crates: 3.",
-   "looks_like": "Using len where sum was needed.",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t1-w107c0-py-apples-counted-baskets",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 107,
-    "steer": "- Last wave: 9/60 passed.\n- Failed (gold -> what the model wrote): None -> model said 'The program outputs -10.' (7/10); None -> model said '41' (6/10); None -> model said 'The output is BEN.' (1/10); None -> model said 'Kim' (1/10); None -> model said '10' (1/10); None -> model said '1' (0/10); None -> model said '20' (6/10); None -> model said '44.0' (6/10); None -> model said '25' (9/10); None -> model said '17' (4/10); None -> model said 'The program outputs 8.0.' (0/10); None -> model said '9' (1/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t1-w107c1-py-future-age-minus",
-   "id": "buggy-au-t1-w107c1-py-future-age-minus",
-   "code": "age = 30\nyears = 5\nfuture = age - years\nprint(\"age then:\", future)",
-   "verified": "exec: exit 0; stdout = 'age then: 25'",
-   "cause": "Age in 5 years needs age + years, but the years are subtracted, so it prints age then: 25 instead of age then: 35.",
-   "category": "wrong operator",
-   "bug_line": 3,
-   "level2_tokens": [
-    "subtracted",
-    "minus"
-   ],
-   "consequence_class": "value",
-   "raises": false,
-   "n_lines": 4,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w107c1-py-future-age-minus",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 107,
-    "steer": "- Last wave: 9/60 passed.\n- Failed (gold -> what the model wrote): None -> model said 'The program outputs -10.' (7/10); None -> model said '41' (6/10); None -> model said 'The output is BEN.' (1/10); None -> model said 'Kim' (1/10); None -> model said '10' (1/10); None -> model said '1' (0/10); None -> model said '20' (6/10); None -> model said '44.0' (6/10); None -> model said '25' (9/10); None -> model said '17' (4/10); None -> model said 'The program outputs 8.0.' (0/10); None -> model said '9' (1/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t1-w107c1-py-future-age-minus",
-   "id": "buggy-au-clean-t1-w107c1-py-future-age-minus",
-   "code": "age = 30\nyears = 5\npast = age - years\nprint(\"age back then:\", past)",
-   "verified": "exec: exit 0; stdout = 'age back then: 25'",
-   "why_correct": "Age 5 years ago really is age minus years, so it correctly prints age back then: 25.",
-   "looks_like": "Subtracting where adding was needed.",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t1-w107c1-py-future-age-minus",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 107,
-    "steer": "- Last wave: 9/60 passed.\n- Failed (gold -> what the model wrote): None -> model said 'The program outputs -10.' (7/10); None -> model said '41' (6/10); None -> model said 'The output is BEN.' (1/10); None -> model said 'Kim' (1/10); None -> model said '10' (1/10); None -> model said '1' (0/10); None -> model said '20' (6/10); None -> model said '44.0' (6/10); None -> model said '25' (9/10); None -> model said '17' (4/10); None -> model said 'The program outputs 8.0.' (0/10); None -> model said '9' (1/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None",
     "gate": {
      "rate": 1.0,
      "pass": true
@@ -1141,7 +2567,7 @@
    "n_lines": 5,
    "language": "python",
    "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w109c0-py-paint-litres-multiplied",
+   "twin": "buggy-au-t1-w109c0-py-paint-litres-multiplied-clean",
    "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
    "adapt": {
     "origin": "authored",
@@ -1155,28 +2581,38 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "pair_gate": {
+    "answers_right": "6/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "0/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = 'litres: 192'",
+    "pass": true
    }
   },
   {
+   "name": "buggy-au-t1-w109c0-py-paint-litres-multiplied-clean",
    "src": "clean",
-   "name": "buggy-au-clean-t1-w109c0-py-paint-litres-multiplied",
-   "id": "buggy-au-clean-t1-w109c0-py-paint-litres-multiplied",
-   "code": "def coat_area(litres, per_litre):\n    return litres * per_litre\n\ntins = 3\nprint(\"area:\", coat_area(tins, 8))",
-   "verified": "exec: exit 0; stdout = 'area: 24'",
-   "why_correct": "Three litres that each cover 8 square metres cover 3 * 8 = 24, so multiplying is right.",
-   "looks_like": "A multiplication where a division was needed.",
    "language": "python",
    "lang_group": "python",
+   "code": "def litres_needed(area, per_litre):\n    return area / per_litre\n\nwall = 24\nprint(\"litres:\", litres_needed(wall, 8))",
+   "verified": "exec: exit 0; stdout = 'litres: 3.0'",
+   "verified_by": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0; go version go1.23.4 linux/amd64; rustc 1.100.1 (20ddd0171 2026-11-25); Python 3.12.10",
+   "why_correct": "The litres needed are the area divided by the coverage per litre, 3.0.",
+   "looks_like": "wrong operator",
    "twin": "buggy-au-t1-w109c0-py-paint-litres-multiplied",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
+   "added": "2026-12-02 (plan 0125; replaces buggy-au-clean-t1-w109c0-py-paint-litres-multiplied: the authored twin is a different program (other names and inputs))",
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "10/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = 'litres: 3.0'",
+    "pass": true
+   },
+   "id": "buggy-au-t1-w109c0-py-paint-litres-multiplied-clean",
    "adapt": {
     "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 109,
     "gate": {
      "rate": 1.0,
      "pass": true
@@ -1201,7 +2637,7 @@
    "n_lines": 4,
    "language": "python",
    "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w109c0-py-sale-price-plus-discount",
+   "twin": "buggy-au-t1-w109c0-py-sale-price-plus-discount-clean",
    "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
    "adapt": {
     "origin": "authored",
@@ -1215,454 +2651,38 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "pair_gate": {
+    "answers_right": "6/6",
+    "answers_graded_by": "exact stdout",
+    "volunteers": "1/11",
+    "output_leak": false,
+    "executed": "exec: exit 0; stdout = 'sale price: 60.0'",
+    "pass": true
    }
   },
   {
+   "name": "buggy-au-t1-w109c0-py-sale-price-plus-discount-clean",
    "src": "clean",
-   "name": "buggy-au-clean-t1-w109c0-py-sale-price-plus-discount",
-   "id": "buggy-au-clean-t1-w109c0-py-sale-price-plus-discount",
-   "code": "cost = 50\nmarkup = 0.2\nretail = cost * (1 + markup)\nprint(\"retail price:\", retail)",
-   "verified": "exec: exit 0; stdout = 'retail price: 60.0'",
-   "why_correct": "A 20% markup raises the cost, so multiplying by 1 + markup is right and it prints 60.0.",
-   "looks_like": "A + where a - was meant.",
    "language": "python",
    "lang_group": "python",
+   "code": "price = 50\noff = 0.2\nsale = price * (1 - off)\nprint(\"sale price:\", sale)",
+   "verified": "exec: exit 0; stdout = 'sale price: 40.0'",
+   "verified_by": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0; go version go1.23.4 linux/amd64; rustc 1.100.1 (20ddd0171 2026-11-25); Python 3.12.10",
+   "why_correct": "The discount is taken off the price, so the sale price is 40.0.",
+   "looks_like": "wrong operator",
    "twin": "buggy-au-t1-w109c0-py-sale-price-plus-discount",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
+   "added": "2026-12-02 (plan 0125; replaces buggy-au-clean-t1-w109c0-py-sale-price-plus-discount: the authored twin is a different program (other names and inputs))",
+   "pair_gate": {
+    "greedy_right": true,
+    "samples_right": "10/10",
+    "bug_claim": false,
+    "executed": "exec: exit 0; stdout = 'sale price: 40.0'",
+    "pass": true
+   },
+   "id": "buggy-au-t1-w109c0-py-sale-price-plus-discount-clean",
    "adapt": {
     "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 109,
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t1-w109c0-py-rope-pieces-floored",
-   "id": "buggy-au-t1-w109c0-py-rope-pieces-floored",
-   "code": "rope = 11\npieces = 4\nlength = rope // pieces\nprint(\"piece m:\", length)",
-   "verified": "exec: exit 0; stdout = 'piece m: 2'",
-   "cause": "11 // 4 drops the three quarters of a metre, so each piece prints piece m: 2 instead of piece m: 2.75.",
-   "category": "integer division",
-   "bug_line": 3,
-   "level2_tokens": [
-    "truncation",
-    "floored"
-   ],
-   "consequence_class": "value",
-   "raises": false,
-   "n_lines": 4,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w109c0-py-rope-pieces-floored",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 109,
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t1-w109c0-py-rope-pieces-floored",
-   "id": "buggy-au-clean-t1-w109c0-py-rope-pieces-floored",
-   "code": "ribbon = 11\nper_bow = 4\nbows = ribbon // per_bow\nprint(\"bows:\", bows)",
-   "verified": "exec: exit 0; stdout = 'bows: 2'",
-   "why_correct": "Only complete 4 m lengths make a bow, so 11 // 4 = 2 is right.",
-   "looks_like": "Integer division where a fraction was needed.",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t1-w109c0-py-rope-pieces-floored",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 109,
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t1-w109c0-py-full-name-returns-first",
-   "id": "buggy-au-t1-w109c0-py-full-name-returns-first",
-   "code": "def full_name(first, last):\n    name = first + \" \" + last\n    return first\n\nprint(full_name(\"Ada\", \"Lovelace\"))",
-   "verified": "exec: exit 0; stdout = 'Ada'",
-   "cause": "The function builds name but returns only the first argument, so it prints Ada instead of Ada Lovelace.",
-   "category": "wrong variable returned",
-   "bug_line": 3,
-   "level2_tokens": [
-    "wrong return",
-    "unused"
-   ],
-   "consequence_class": "value",
-   "raises": false,
-   "n_lines": 5,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w109c0-py-full-name-returns-first",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 109,
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t1-w109c0-py-full-name-returns-first",
-   "id": "buggy-au-clean-t1-w109c0-py-full-name-returns-first",
-   "code": "def label(city, country):\n    tag = city + \" \" + country\n    return tag\n\nprint(label(\"Lima\", \"Peru\"))",
-   "verified": "exec: exit 0; stdout = 'Lima Peru'",
-   "why_correct": "It returns the joined tag, so it prints Lima Peru.",
-   "looks_like": "Arguments joined in the wrong order.",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t1-w109c0-py-full-name-returns-first",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 109,
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t1-w110c0-py-hourly-rate-floor",
-   "id": "buggy-au-t1-w110c0-py-hourly-rate-floor",
-   "code": "pay = 90\nhours = 4\nrate = pay // hours\nprint(\"per hour:\", rate)",
-   "verified": "exec: exit 0; stdout = 'per hour: 22'",
-   "cause": "90 // 4 drops the half dollar, so it prints per hour: 22 instead of per hour: 22.5.",
-   "category": "integer division",
-   "bug_line": 3,
-   "level2_tokens": [
-    "floor",
-    "truncation"
-   ],
-   "consequence_class": "value",
-   "raises": false,
-   "n_lines": 4,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t1-w110c0-py-hourly-rate-floor",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 110,
-    "steer": "- Last wave: 19/42 passed.\n- Rejected by lint before gating: 2x twin: the buggy and clean programs have the same outcome (exec; 1x literal: the output 'under a minute; 1x literal: the output 'no gift gift' is a copy of the program's litera; 1x literal: the output 'tallest m. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said 'budget left: 12' (0/10); None -> model said 'loose pencils: 3' (0/10); None -> model said 'heavy parcels: 2' (1/10); None -> model said '120 free 40 charged' (2/10); None -> model said 'letters: 12' (0/10); None -> model said '84' (0/10); None -> model said '8' (0/10); None -> model said 'even seats: 3' (5/10); None -> model said \"{'tea': 5, 'jam': 1}\" (0/10); None -> model said 'eggs each: 1' (10/10); None -> model said 'pass rate: 75 %' (0/10); None -> model said '30' (7/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t1-w110c0-py-hourly-rate-floor",
-   "id": "buggy-au-clean-t1-w110c0-py-hourly-rate-floor",
-   "code": "pay = 90\nhours = 4\nrate = pay / hours\nprint(\"per hour:\", rate)",
-   "verified": "exec: exit 0; stdout = 'per hour: 22.5'",
-   "why_correct": "True division keeps the fraction, so it prints per hour: 22.5.",
-   "looks_like": "the divisor and dividend could be in the wrong order",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t1-w110c0-py-hourly-rate-floor",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "About 8 lines of Python. A single-step VALUE bug a careful reader traces in one pass: a wrong operator (- for +), an inverted comparison, an accumulator reset inside the loop, integer division where a fraction is needed, a wrong variable returned. Small literal inputs, so the output is easy to compute by hand."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 110,
-    "steer": "- Last wave: 19/42 passed.\n- Rejected by lint before gating: 2x twin: the buggy and clean programs have the same outcome (exec; 1x literal: the output 'under a minute; 1x literal: the output 'no gift gift' is a copy of the program's litera; 1x literal: the output 'tallest m. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said 'budget left: 12' (0/10); None -> model said 'loose pencils: 3' (0/10); None -> model said 'heavy parcels: 2' (1/10); None -> model said '120 free 40 charged' (2/10); None -> model said 'letters: 12' (0/10); None -> model said '84' (0/10); None -> model said '8' (0/10); None -> model said 'even seats: 3' (5/10); None -> model said \"{'tea': 5, 'jam': 1}\" (0/10); None -> model said 'eggs each: 1' (10/10); None -> model said 'pass rate: 75 %' (0/10); None -> model said '30' (7/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t2-w100c0-py-undo-after-clear",
-   "id": "buggy-au-t2-w100c0-py-undo-after-clear",
-   "code": "history = [\"type a\", \"type b\"]\nhistory.clear()\nlast_action = history[-1]\nprint(\"undo:\", last_action)",
-   "verified": "exec: exit 1; stdout = ''; last = 'IndexError: list index out of range'",
-   "cause": "clear() removes every entry, so history[-1] on the now-empty list raises IndexError.",
-   "category": "indexing a list after clearing it",
-   "bug_line": 3,
-   "level2_tokens": [
-    "emptied stack",
-    "nothing left"
-   ],
-   "consequence_class": "crash",
-   "raises": true,
-   "n_lines": 4,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t2-w100c0-py-undo-after-clear",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t2",
-    "knobs": {
-     "brief": "About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 100,
-    "gate": {
-     "rate": 0.75,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t2-w100c0-py-undo-after-clear",
-   "id": "buggy-au-clean-t2-w100c0-py-undo-after-clear",
-   "code": "history_log = [\"type a\", \"type b\"]\nhistory_log.append(\"type c\")\nrecent = history_log[-1]\nprint(\"undo:\", recent)",
-   "verified": "exec: exit 0; stdout = 'undo: type c'",
-   "why_correct": "The list keeps its entries and gains one more, so history_log[-1] is 'type c' and the program prints 'undo: type c'.",
-   "looks_like": "reading the last element of a list just after modifying it",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t2-w100c0-py-undo-after-clear",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t2",
-    "knobs": {
-     "brief": "About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 100,
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t2-w100c1-py-zero-servings-divide",
-   "id": "buggy-au-t2-w100c1-py-zero-servings-divide",
-   "code": "recipe = {\"flour\": 300, \"sugar\": 120}\nservings = 0\ndef per_serving(grams, servings):\n    return grams / servings\nfor k, v in recipe.items():\n    print(k, per_serving(v, servings))",
-   "verified": "exec: exit 1; stdout = ''; last = 'ZeroDivisionError: division by zero'",
-   "cause": "servings is set to 0, so grams / servings raises ZeroDivisionError on the first ingredient.",
-   "category": "division by a zero count",
-   "bug_line": 4,
-   "level2_tokens": [
-    "zero",
-    "divisor"
-   ],
-   "consequence_class": "crash",
-   "raises": true,
-   "n_lines": 6,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t2-w100c1-py-zero-servings-divide",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t2",
-    "knobs": {
-     "brief": "About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 100,
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t2-w100c1-py-zero-servings-divide",
-   "id": "buggy-au-clean-t2-w100c1-py-zero-servings-divide",
-   "code": "ingredients = {\"flour\": 300, \"sugar\": 120}\nportions = 4\ndef per_portion(grams, portions):\n    return grams / portions\nfor k, v in ingredients.items():\n    print(k, per_portion(v, portions))",
-   "verified": "exec: exit 0; stdout = 'flour 75.0 | sugar 30.0'",
-   "why_correct": "portions is 4, so every division is defined and the program prints flour 75.0 and sugar 30.0.",
-   "looks_like": "a division that could hit a zero portion count",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t2-w100c1-py-zero-servings-divide",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t2",
-    "knobs": {
-     "brief": "About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 100,
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t2-w104c0-py-cleared-guest-list-divide",
-   "id": "buggy-au-t2-w104c0-py-cleared-guest-list-divide",
-   "code": "slices = 16\nguests = [\"Ana\", \"Ben\", \"Cy\"]\nguests.clear()\neach = slices / len(guests)\nprint(\"slices each:\", each)",
-   "verified": "exec: exit 1; stdout = ''; last = 'ZeroDivisionError: division by zero'",
-   "cause": "guests.clear() leaves the list empty, so len(guests) is 0 and slices / 0 raises ZeroDivisionError.",
-   "category": "division by empty length",
-   "bug_line": 4,
-   "level2_tokens": [
-    "emptied",
-    "zero length"
-   ],
-   "consequence_class": "crash",
-   "raises": true,
-   "n_lines": 5,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t2-w104c0-py-cleared-guest-list-divide",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t2",
-    "knobs": {
-     "brief": "About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 104,
-    "steer": "- Last wave: 16/60 passed.\n- Rejected by lint before gating: 4x twin: the buggy and clean programs have the same outcome (exec; 1x literal: the output 'cheapest; 1x literal: the output 'mail.com@sam' is a copy of the program's litera; 1x literal: the output '8 8' is a copy of the program's literals. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said '50' (3/10); None -> model said 'The program prints 3.' (0/10); None -> model said '10' (1/10); None -> model said 'The output is 4.' (5/10); None -> model said 'The program outputs 4.5.' (6/10); None -> model said 'The program outputs 8 instead of the cor' (7/10); None -> model said '19' (7/10); None -> model said '16' (0/10); None -> model said '22' (4/10); None -> model said \"TypeError: 'str' object is not callable\" (1/10); None -> model said 'True False' (4/10); None -> model said 'The output is 3.0.' (0/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 0.7,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t2-w104c0-py-cleared-guest-list-divide",
-   "id": "buggy-au-clean-t2-w104c0-py-cleared-guest-list-divide",
-   "code": "pages = 120\nreaders = [\"Mo\", \"Lu\", \"Ki\"]\nreaders.append(\"Jo\")\nper_reader = pages / len(readers)\nprint(\"pages each:\", per_reader)",
-   "verified": "exec: exit 0; stdout = 'pages each: 30.0'",
-   "why_correct": "readers ends up with four names, so it divides by 4 and prints pages each: 30.0.",
-   "looks_like": "Dividing by the length of a list that might be empty.",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t2-w104c0-py-cleared-guest-list-divide",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t2",
-    "knobs": {
-     "brief": "About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 104,
-    "steer": "- Last wave: 16/60 passed.\n- Rejected by lint before gating: 4x twin: the buggy and clean programs have the same outcome (exec; 1x literal: the output 'cheapest; 1x literal: the output 'mail.com@sam' is a copy of the program's litera; 1x literal: the output '8 8' is a copy of the program's literals. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said '50' (3/10); None -> model said 'The program prints 3.' (0/10); None -> model said '10' (1/10); None -> model said 'The output is 4.' (5/10); None -> model said 'The program outputs 4.5.' (6/10); None -> model said 'The program outputs 8 instead of the cor' (7/10); None -> model said '19' (7/10); None -> model said '16' (0/10); None -> model said '22' (4/10); None -> model said \"TypeError: 'str' object is not callable\" (1/10); None -> model said 'True False' (4/10); None -> model said 'The output is 3.0.' (0/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "buggy",
-   "name": "buggy-au-t2-w104c0-py-stock-read-after-del",
-   "id": "buggy-au-t2-w104c0-py-stock-read-after-del",
-   "code": "stock = {\"apples\": 5, \"pears\": 2}\ndel stock[\"pears\"]\nprint(\"pears:\", stock[\"pears\"])",
-   "verified": "exec: exit 1; stdout = ''; last = 'KeyError: 'pears''",
-   "cause": "The pears entry is deleted on the line before, so stock['pears'] raises KeyError.",
-   "category": "read of deleted key",
-   "bug_line": 3,
-   "level2_tokens": [
-    "deleted",
-    "removed key"
-   ],
-   "consequence_class": "crash",
-   "raises": true,
-   "n_lines": 3,
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-clean-t2-w104c0-py-stock-read-after-del",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t2",
-    "knobs": {
-     "brief": "About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 104,
-    "steer": "- Last wave: 16/60 passed.\n- Rejected by lint before gating: 4x twin: the buggy and clean programs have the same outcome (exec; 1x literal: the output 'cheapest; 1x literal: the output 'mail.com@sam' is a copy of the program's litera; 1x literal: the output '8 8' is a copy of the program's literals. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said '50' (3/10); None -> model said 'The program prints 3.' (0/10); None -> model said '10' (1/10); None -> model said 'The output is 4.' (5/10); None -> model said 'The program outputs 4.5.' (6/10); None -> model said 'The program outputs 8 instead of the cor' (7/10); None -> model said '19' (7/10); None -> model said '16' (0/10); None -> model said '22' (4/10); None -> model said \"TypeError: 'str' object is not callable\" (1/10); None -> model said 'True False' (4/10); None -> model said 'The output is 3.0.' (0/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None; None; None; None",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   }
-  },
-  {
-   "src": "clean",
-   "name": "buggy-au-clean-t2-w104c0-py-stock-read-after-del",
-   "id": "buggy-au-clean-t2-w104c0-py-stock-read-after-del",
-   "code": "seats = {\"A1\": \"Kim\", \"A2\": \"Raj\"}\ndel seats[\"A1\"]\nprint(\"A2:\", seats[\"A2\"])",
-   "verified": "exec: exit 0; stdout = 'A2: Raj'",
-   "why_correct": "Only A1 is deleted and A2 is still there, so it prints A2: Raj.",
-   "looks_like": "Reading a key from a dict right after deleting one.",
-   "language": "python",
-   "lang_group": "python",
-   "twin": "buggy-au-t2-w104c0-py-stock-read-after-del",
-   "source": "authored (claude-opus-5-5) for qwen3.5-4b: About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t2",
-    "knobs": {
-     "brief": "About 6 lines of Python with an obvious crash raising a common exception (ZeroDivisionError, KeyError, IndexError, TypeError, AttributeError) on a line where a careful reader sees it coming."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 104,
-    "steer": "- Last wave: 16/60 passed.\n- Rejected by lint before gating: 4x twin: the buggy and clean programs have the same outcome (exec; 1x literal: the output 'cheapest; 1x literal: the output 'mail.com@sam' is a copy of the program's litera; 1x literal: the output '8 8' is a copy of the program's literals. Avoid these.\n- Failed (gold -> what the model wrote): None -> model said '50' (3/10); None -> model said 'The program prints 3.' (0/10); None -> model said '10' (1/10); None -> model said 'The output is 4.' (5/10); None -> model said 'The program outputs 4.5.' (6/10); None -> model said 'The program outputs 8 instead of the cor' (7/10); None -> model said '19' (7/10); None -> model said '16' (0/10); None -> model said '22' (4/10); None -> model said \"TypeError: 'str' object is not callable\" (1/10); None -> model said 'True False' (4/10); None -> model said 'The output is 3.0.' (0/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): None; None; None; None; None; None; None; None; None; None; None; None",
     "gate": {
      "rate": 1.0,
      "pass": true
