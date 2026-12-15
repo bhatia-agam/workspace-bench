@@ -1,526 +1,282 @@
 [
  {
-  "scene_key": "Elliot-Skyler-Indigo-plumber-cousin",
-  "stimulus": "Elliot's plumber is Skyler. Skyler's cousin is Indigo. In other words, Indigo is Elliot's",
+  "id": "rel-s7583-a",
+  "scene": "s7583",
+  "stimulus": "Aubrey's neighbor is Jules. Jules's child is Sasha. In other words, Sasha is Aubrey's",
   "names": [
-   "Elliot",
-   "Skyler",
-   "Indigo"
-  ],
-  "hop1": "plumber",
-  "hop2": "cousin",
-  "gold": "plumber's cousin",
-  "gold_alt": "cousin of Elliot's plumber",
-  "flipped": "cousin's plumber",
-  "id": "relational-t0-s0-0113-a",
-  "scene": "relational-t0-s0-0113",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 0.9,
-    "pass": true
-   }
-  }
- },
- {
-  "scene_key": "Elliot-Skyler-Indigo-plumber-cousin",
-  "stimulus": "Elliot's cousin is Skyler. Skyler's plumber is Indigo. In other words, Indigo is Elliot's",
-  "names": [
-   "Elliot",
-   "Skyler",
-   "Indigo"
-  ],
-  "hop1": "cousin",
-  "hop2": "plumber",
-  "gold": "cousin's plumber",
-  "gold_alt": "plumber of Elliot's cousin",
-  "flipped": "plumber's cousin",
-  "id": "relational-t0-s0-0113-b",
-  "scene": "relational-t0-s0-0113",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 0.8,
-    "pass": true
-   }
-  }
- },
- {
-  "scene_key": "Emery-Casey-Hayden-neighbor-child",
-  "stimulus": "Emery's neighbor is Casey. Casey's child is Hayden. In other words, Hayden is Emery's",
-  "names": [
-   "Emery",
-   "Casey",
-   "Hayden"
+   "Aubrey",
+   "Jules",
+   "Sasha"
   ],
   "hop1": "neighbor",
   "hop2": "child",
   "gold": "neighbor's child",
-  "gold_alt": "child of Emery's neighbor",
+  "gold_alt": "child of Aubrey's neighbor",
   "flipped": "child's neighbor",
-  "id": "relational-t0-s0-0129-a",
-  "scene": "relational-t0-s0-0129",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 0.8,
-    "pass": true
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
    }
+  },
+  "adapt": {
+   "origin": "generated"
   }
  },
  {
-  "scene_key": "Emery-Casey-Hayden-neighbor-child",
-  "stimulus": "Emery's child is Casey. Casey's neighbor is Hayden. In other words, Hayden is Emery's",
+  "id": "rel-s7583-b",
+  "scene": "s7583",
+  "stimulus": "Jules's neighbor is Sasha. Aubrey's child is Jules. In other words, Sasha is Aubrey's",
   "names": [
-   "Emery",
-   "Casey",
-   "Hayden"
+   "Aubrey",
+   "Jules",
+   "Sasha"
   ],
   "hop1": "child",
   "hop2": "neighbor",
   "gold": "child's neighbor",
-  "gold_alt": "neighbor of Emery's child",
+  "gold_alt": "neighbor of Aubrey's child",
   "flipped": "neighbor's child",
-  "id": "relational-t0-s0-0129-b",
-  "scene": "relational-t0-s0-0129",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 1.0,
-    "pass": true
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
    }
+  },
+  "adapt": {
+   "origin": "generated"
   }
  },
  {
-  "scene_key": "Hayden-Rory-Parker-barber-cousin",
-  "stimulus": "Hayden's barber is Rory. Rory's cousin is Parker. In other words, Parker is Hayden's",
+  "id": "rel-s8146-a",
+  "scene": "s8146",
+  "stimulus": "Hayden's coach is Shiloh. Shiloh's child is Marlowe. In other words, Marlowe is Hayden's",
   "names": [
    "Hayden",
+   "Shiloh",
+   "Marlowe"
+  ],
+  "hop1": "coach",
+  "hop2": "child",
+  "gold": "coach's child",
+  "gold_alt": "child of Hayden's coach",
+  "flipped": "child's coach",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s8146-b",
+  "scene": "s8146",
+  "stimulus": "Shiloh's coach is Marlowe. Hayden's child is Shiloh. In other words, Marlowe is Hayden's",
+  "names": [
+   "Hayden",
+   "Shiloh",
+   "Marlowe"
+  ],
+  "hop1": "child",
+  "hop2": "coach",
+  "gold": "child's coach",
+  "gold_alt": "coach of Hayden's child",
+  "flipped": "coach's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s22340-a",
+  "scene": "s22340",
+  "stimulus": "Casey's coach is Campbell. Campbell's child is Skyler. In other words, Skyler is Casey's",
+  "names": [
+   "Casey",
+   "Campbell",
+   "Skyler"
+  ],
+  "hop1": "coach",
+  "hop2": "child",
+  "gold": "coach's child",
+  "gold_alt": "child of Casey's coach",
+  "flipped": "child's coach",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s22340-b",
+  "scene": "s22340",
+  "stimulus": "Campbell's coach is Skyler. Casey's child is Campbell. In other words, Skyler is Casey's",
+  "names": [
+   "Casey",
+   "Campbell",
+   "Skyler"
+  ],
+  "hop1": "child",
+  "hop2": "coach",
+  "gold": "child's coach",
+  "gold_alt": "coach of Casey's child",
+  "flipped": "coach's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
+   }
+  },
+  "adapt": {
+   "origin": "generated"
+  }
+ },
+ {
+  "id": "rel-s33369-a",
+  "scene": "s33369",
+  "stimulus": "Elliot's barber is Rory. Rory's cousin is Lee. In other words, Lee is Elliot's",
+  "names": [
+   "Elliot",
    "Rory",
-   "Parker"
+   "Lee"
   ],
   "hop1": "barber",
   "hop2": "cousin",
   "gold": "barber's cousin",
-  "gold_alt": "cousin of Hayden's barber",
+  "gold_alt": "cousin of Elliot's barber",
   "flipped": "cousin's barber",
-  "id": "relational-t0-s0-0134-a",
-  "scene": "relational-t0-s0-0134",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 1.0,
-    "pass": true
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
    }
+  },
+  "adapt": {
+   "origin": "generated"
   }
  },
  {
-  "scene_key": "Hayden-Rory-Parker-barber-cousin",
-  "stimulus": "Hayden's cousin is Rory. Rory's barber is Parker. In other words, Parker is Hayden's",
+  "id": "rel-s33369-b",
+  "scene": "s33369",
+  "stimulus": "Rory's barber is Lee. Elliot's cousin is Rory. In other words, Lee is Elliot's",
   "names": [
-   "Hayden",
+   "Elliot",
    "Rory",
-   "Parker"
+   "Lee"
   ],
   "hop1": "cousin",
   "hop2": "barber",
   "gold": "cousin's barber",
-  "gold_alt": "barber of Hayden's cousin",
+  "gold_alt": "barber of Elliot's cousin",
   "flipped": "barber's cousin",
-  "id": "relational-t0-s0-0134-b",
-  "scene": "relational-t0-s0-0134",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 0.9,
-    "pass": true
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
    }
+  },
+  "adapt": {
+   "origin": "generated"
   }
  },
  {
-  "scene_key": "Aubrey-Gray-Sasha-dentist-cousin",
-  "stimulus": "Aubrey's dentist is Gray. Gray's cousin is Sasha. In other words, Sasha is Aubrey's",
+  "id": "rel-s36531-a",
+  "scene": "s36531",
+  "stimulus": "Frankie's coach is Lennox. Lennox's child is Riley. In other words, Riley is Frankie's",
   "names": [
-   "Aubrey",
-   "Gray",
-   "Sasha"
-  ],
-  "hop1": "dentist",
-  "hop2": "cousin",
-  "gold": "dentist's cousin",
-  "gold_alt": "cousin of Aubrey's dentist",
-  "flipped": "cousin's dentist",
-  "id": "relational-t0-s0-0182-a",
-  "scene": "relational-t0-s0-0182",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 0.9,
-    "pass": true
-   }
-  }
- },
- {
-  "scene_key": "Aubrey-Gray-Sasha-dentist-cousin",
-  "stimulus": "Aubrey's cousin is Gray. Gray's dentist is Sasha. In other words, Sasha is Aubrey's",
-  "names": [
-   "Aubrey",
-   "Gray",
-   "Sasha"
-  ],
-  "hop1": "cousin",
-  "hop2": "dentist",
-  "gold": "cousin's dentist",
-  "gold_alt": "dentist of Aubrey's cousin",
-  "flipped": "dentist's cousin",
-  "id": "relational-t0-s0-0182-b",
-  "scene": "relational-t0-s0-0182",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 0.9,
-    "pass": true
-   }
-  }
- },
- {
-  "scene_key": "Tatum-Casey-Drew-barber-child",
-  "stimulus": "Tatum's barber is Casey. Casey's child is Drew. In other words, Drew is Tatum's",
-  "names": [
-   "Tatum",
-   "Casey",
-   "Drew"
-  ],
-  "hop1": "barber",
-  "hop2": "child",
-  "gold": "barber's child",
-  "gold_alt": "child of Tatum's barber",
-  "flipped": "child's barber",
-  "id": "relational-t0-s4-0020-a",
-  "scene": "relational-t0-s4-0020",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 0.9,
-    "pass": true
-   }
-  }
- },
- {
-  "scene_key": "Tatum-Casey-Drew-barber-child",
-  "stimulus": "Tatum's child is Casey. Casey's barber is Drew. In other words, Drew is Tatum's",
-  "names": [
-   "Tatum",
-   "Casey",
-   "Drew"
-  ],
-  "hop1": "child",
-  "hop2": "barber",
-  "gold": "child's barber",
-  "gold_alt": "barber of Tatum's child",
-  "flipped": "barber's child",
-  "id": "relational-t0-s4-0020-b",
-  "scene": "relational-t0-s4-0020",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 0.9,
-    "pass": true
-   }
-  }
- },
- {
-  "scene_key": "Elliot-Taylor-Riley-dentist-spouse",
-  "stimulus": "Elliot's dentist is Taylor. Taylor's spouse is Riley. In other words, Riley is Elliot's",
-  "names": [
-   "Elliot",
-   "Taylor",
-   "Riley"
-  ],
-  "hop1": "dentist",
-  "hop2": "spouse",
-  "gold": "dentist's spouse",
-  "gold_alt": "spouse of Elliot's dentist",
-  "flipped": "spouse's dentist",
-  "id": "relational-t0-s6-0164-a",
-  "scene": "relational-t0-s6-0164",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 0.8,
-    "pass": true
-   }
-  }
- },
- {
-  "scene_key": "Elliot-Taylor-Riley-dentist-spouse",
-  "stimulus": "Elliot's spouse is Taylor. Taylor's dentist is Riley. In other words, Riley is Elliot's",
-  "names": [
-   "Elliot",
-   "Taylor",
-   "Riley"
-  ],
-  "hop1": "spouse",
-  "hop2": "dentist",
-  "gold": "spouse's dentist",
-  "gold_alt": "dentist of Elliot's spouse",
-  "flipped": "dentist's spouse",
-  "id": "relational-t0-s6-0164-b",
-  "scene": "relational-t0-s6-0164",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 0.8,
-    "pass": true
-   }
-  }
- },
- {
-  "scene_key": "Riley-Remy-Morgan-coach-spouse",
-  "stimulus": "Riley's coach is Remy. Remy's spouse is Morgan. In other words, Morgan is Riley's",
-  "names": [
-   "Riley",
-   "Remy",
-   "Morgan"
-  ],
-  "hop1": "coach",
-  "hop2": "spouse",
-  "gold": "coach's spouse",
-  "gold_alt": "spouse of Riley's coach",
-  "flipped": "spouse's coach",
-  "id": "relational-t0-s6-0187-a",
-  "scene": "relational-t0-s6-0187",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 0.9,
-    "pass": true
-   }
-  }
- },
- {
-  "scene_key": "Riley-Remy-Morgan-coach-spouse",
-  "stimulus": "Riley's spouse is Remy. Remy's coach is Morgan. In other words, Morgan is Riley's",
-  "names": [
-   "Riley",
-   "Remy",
-   "Morgan"
-  ],
-  "hop1": "spouse",
-  "hop2": "coach",
-  "gold": "spouse's coach",
-  "gold_alt": "coach of Riley's spouse",
-  "flipped": "coach's spouse",
-  "id": "relational-t0-s6-0187-b",
-  "scene": "relational-t0-s6-0187",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t0",
-   "knobs": {},
-   "change": "original rules (13 professional x 5 kinship relations)",
-   "gate": {
-    "rate": 0.9,
-    "pass": true
-   }
-  }
- },
- {
-  "scene_key": "Jem-Campbell-Riley-coach-child",
-  "stimulus": "Jem's coach is Campbell. Campbell's child is Riley. In other words, Riley is Jem's",
-  "names": [
-   "Jem",
-   "Campbell",
+   "Frankie",
+   "Lennox",
    "Riley"
   ],
   "hop1": "coach",
   "hop2": "child",
   "gold": "coach's child",
-  "gold_alt": "child of Jem's coach",
+  "gold_alt": "child of Frankie's coach",
   "flipped": "child's coach",
-  "id": "relational-t1-s1005-0069-a",
-  "scene": "relational-t1-s1005-0069",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t1",
-   "knobs": {
-    "professional": [
-     "boss",
-     "doctor",
-     "neighbor",
-     "landlord",
-     "coach",
-     "dentist"
-    ],
-    "kinship": [
-     "sibling",
-     "parent",
-     "child"
-    ]
-   },
-   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
-   "gate": {
-    "rate": 0.8,
-    "pass": true
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
    }
+  },
+  "adapt": {
+   "origin": "generated"
   }
  },
  {
-  "scene_key": "Jem-Campbell-Riley-coach-child",
-  "stimulus": "Jem's child is Campbell. Campbell's coach is Riley. In other words, Riley is Jem's",
+  "id": "rel-s36531-b",
+  "scene": "s36531",
+  "stimulus": "Lennox's coach is Riley. Frankie's child is Lennox. In other words, Riley is Frankie's",
   "names": [
-   "Jem",
-   "Campbell",
+   "Frankie",
+   "Lennox",
    "Riley"
   ],
   "hop1": "child",
   "hop2": "coach",
   "gold": "child's coach",
-  "gold_alt": "coach of Jem's child",
+  "gold_alt": "coach of Frankie's child",
   "flipped": "coach's child",
-  "id": "relational-t1-s1005-0069-b",
-  "scene": "relational-t1-s1005-0069",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t1",
-   "knobs": {
-    "professional": [
-     "boss",
-     "doctor",
-     "neighbor",
-     "landlord",
-     "coach",
-     "dentist"
-    ],
-    "kinship": [
-     "sibling",
-     "parent",
-     "child"
-    ]
-   },
-   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
-   "gate": {
-    "rate": 0.8,
-    "pass": true
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10,
+   "options_only": {
+    "guessed": 0,
+    "of": 5
    }
-  }
- },
- {
-  "scene_key": "Jules-Kit-Alex-dentist-parent",
-  "stimulus": "Jules's dentist is Kit. Kit's parent is Alex. In other words, Alex is Jules's",
-  "names": [
-   "Jules",
-   "Kit",
-   "Alex"
-  ],
-  "hop1": "dentist",
-  "hop2": "parent",
-  "gold": "dentist's parent",
-  "gold_alt": "parent of Jules's dentist",
-  "flipped": "parent's dentist",
-  "id": "relational-t1-s1007-0112-a",
-  "scene": "relational-t1-s1007-0112",
+  },
   "adapt": {
-   "origin": "generated",
-   "tier": "t1",
-   "knobs": {
-    "professional": [
-     "boss",
-     "doctor",
-     "neighbor",
-     "landlord",
-     "coach",
-     "dentist"
-    ],
-    "kinship": [
-     "sibling",
-     "parent",
-     "child"
-    ]
-   },
-   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
-   "gate": {
-    "rate": 0.8,
-    "pass": true
-   }
-  }
- },
- {
-  "scene_key": "Jules-Kit-Alex-dentist-parent",
-  "stimulus": "Jules's parent is Kit. Kit's dentist is Alex. In other words, Alex is Jules's",
-  "names": [
-   "Jules",
-   "Kit",
-   "Alex"
-  ],
-  "hop1": "parent",
-  "hop2": "dentist",
-  "gold": "parent's dentist",
-  "gold_alt": "dentist of Jules's parent",
-  "flipped": "dentist's parent",
-  "id": "relational-t1-s1007-0112-b",
-  "scene": "relational-t1-s1007-0112",
-  "adapt": {
-   "origin": "generated",
-   "tier": "t1",
-   "knobs": {
-    "professional": [
-     "boss",
-     "doctor",
-     "neighbor",
-     "landlord",
-     "coach",
-     "dentist"
-    ],
-    "kinship": [
-     "sibling",
-     "parent",
-     "child"
-    ]
-   },
-   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
-   "gate": {
-    "rate": 0.9,
-    "pass": true
-   }
+   "origin": "generated"
   }
  }
 ]
