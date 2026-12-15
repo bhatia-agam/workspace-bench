@@ -275,9 +275,9 @@ class Subject:
     @property
     def tokenizer(self) -> Any:
         if self._tokenizer is None:
-            from transformers import AutoTokenizer
+            from .backend import load_tokenizer
 
-            self._tokenizer = AutoTokenizer.from_pretrained(self.model, revision=self.revision)
+            self._tokenizer = load_tokenizer(self.model, self.revision)
         return self._tokenizer
 
     @property

@@ -1894,7 +1894,7 @@ class Read(Capture):
         self.model_dir = ""  # method=model_continuation: a local snapshot folder of the model
         self.layer = 44  # method=model_continuation: the one layer number its rows carry
         self.out = pydra.REQUIRED  # the readouts root: one <eval>.jsonl each, with its sidecar
-        self.engine = "sglang"
+        self.engine = "sglang"  # sglang: a local SGLang server | hf: transformers in this process
         self.pack_cells = 60000  # cells decoded per server start; small evals share one
         self.greedy = False  # greedy decoding (parity checks); default: the lens's sampling
         self.sampler = "hf"  # hf: top-k, renormalise, top-p (as HF generate) | native: the server's
@@ -2228,7 +2228,12 @@ class Read(Capture):
         if self.work is not None:
             options["work"] = self.work
         try:
-            engine = continuation.ContinuationEngine(self.model_dir, **options)
+            if self.engine == "hf":  # a subject no serving stack loads: transformers generate
+                from wsbench.produce.served.hf_engine import TransformersContinuation
+
+                engine: Any = TransformersContinuation(self.model_dir, device=self.device)
+            else:
+                engine = continuation.ContinuationEngine(self.model_dir, **options)
             done = read.read_continuations(
                 jobs,
                 engine,
