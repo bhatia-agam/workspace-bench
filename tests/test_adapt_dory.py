@@ -54,3 +54,24 @@ def test_dory_recipe_is_vllm_033_on_the_writable_hub_cache(monkeypatch):
     assert mod.HUB_CACHE and mod.RECIPE["mount"] == "/hf"
     kw = mod.engine_kwargs(mod.SPEC, DORY.hf_id, DORY.revision, 8192)
     assert kw["model"] == DORY.hf_id and kw["revision"] == DORY.revision
+
+
+def test_a_subject_with_its_own_app_takes_app_gpu_and_volume_from_the_environment(monkeypatch):
+    before = subjects.SUBJECTS["dory-4b"]
+    try:
+        monkeypatch.setenv("ADAPT_SUBJECT_MODAL", "dory-4b:app=my-app,gpu=B200|H200,volume=my-vol")
+        subjects._own_app_from_env()
+        s = subjects.SUBJECTS["dory-4b"]
+        assert (s.modal_app, s.modal_gpu, s.modal_volume) == ("my-app", ("B200", "H200"), "my-vol")
+        assert s.read_band == before.read_band and s.revision == before.revision
+        monkeypatch.setenv("ADAPT_SUBJECT_MODAL", "nobody:app=x")
+        with pytest.raises(SystemExit):
+            subjects._own_app_from_env()
+        monkeypatch.setenv("ADAPT_SUBJECT_MODAL", "dory-4b:size=big")
+        with pytest.raises(SystemExit):
+            subjects._own_app_from_env()
+    finally:
+        subjects.SUBJECTS["dory-4b"] = before
+    monkeypatch.delenv("ADAPT_SUBJECT_MODAL")
+    subjects._own_app_from_env()
+    assert subjects.SUBJECTS["dory-4b"] is before
