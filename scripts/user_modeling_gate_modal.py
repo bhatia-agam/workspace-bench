@@ -17,6 +17,11 @@ key (workload identity federation, secret ``anthropic-wif-orange``).
 
     PYTHONPATH=src modal run -e <env> scripts/user_modeling_gate_modal.py \
         --chats chats.json --out gate.json
+
+Another subject: ``--model <hub id> --revision <sha>`` (its snapshot on the weights volume
+``WSB_ATI_HF_VOLUME``); ``WSB_GATE_APP`` names the Modal app. ``WSB_JUDGE_BACKEND=batches``
+(with the ``WSB_JUDGE_BATCH_*`` limits) in the launching shell sends the grader calls as
+Message Batches.
 """
 
 import json
@@ -26,10 +31,62 @@ from pathlib import Path
 import modal
 
 WSB = Path(__file__).resolve().parents[1]
-APP = "wsb-um-rejudge"
+APP = os.environ.get("WSB_GATE_APP", "wsb-um-rejudge")
 MODEL = "Qwen/Qwen3.6-27B"
 REVISION = "6a9e13bd6fc8f0983b9b99948120bc37f49c13e9"  # the readout producers' pinned snapshot
 JUDGE = "claude-opus-5-5"
+# the grader's container takes the judge settings of the launching shell (`WSB_JUDGE_*`: the
+# Message Batches backend and its limits) and `WSB_GATE_GRADE_TIMEOUT` (seconds) /
+# `WSB_GATE_GRADE_WORKERS` (live calls in flight); unset, the grader runs as before
+GRADE_ENV = {k: v for k, v in os.environ.items() if k.startswith(("WSB_JUDGE_", "WSB_GATE_GRADE_"))}
+GRADE_TIMEOUT = int(os.environ.get("WSB_GATE_GRADE_TIMEOUT", "3600"))
+GRADE_WORKERS = int(os.environ.get("WSB_GATE_GRADE_WORKERS", "32"))
+# With the batches backend the grader keeps its batch journal on a Modal volume
+# (`WSB_GATE_JOURNAL_VOLUME`, default "<app>-batch-journal"; `WSB_JUDGE_BATCH_DIR` in the
+# launching shell names another folder on it): a grader container that is preempted and started
+# again then picks its running batch up instead of sending it again.
+GRADE_BATCHES = GRADE_ENV.get("WSB_JUDGE_BACKEND") == "batches"
+JOURNAL_MOUNT = "/batch_journal"
+if GRADE_BATCHES:
+    GRADE_ENV.setdefault("WSB_JUDGE_BATCH_DIR", f"{JOURNAL_MOUNT}/grade")
+journal_vol = (
+    modal.Volume.from_name(
+        os.environ.get("WSB_GATE_JOURNAL_VOLUME", f"{APP}-batch-journal"), create_if_missing=True
+    )
+    if GRADE_BATCHES
+    else None
+)
+GRADE_VOLUMES = {JOURNAL_MOUNT: journal_vol} if journal_vol is not None else {}
+
+
+def journal_keeper():
+    """Load the batch journal from its volume and save it every 15 s while the grader runs;
+    returns the function that stops the saving (with a last save). A no-op when live."""
+    if journal_vol is None:
+        return lambda: None
+    import threading
+
+    journal_vol.reload()
+    done = threading.Event()
+
+    def loop() -> None:
+        while not done.wait(15):
+            try:
+                journal_vol.commit()
+            except Exception as e:  # a save racing a write: the next one catches up
+                print(f"[journal] {type(e).__name__}: {e}", flush=True)
+
+    t = threading.Thread(target=loop, daemon=True)
+    t.start()
+
+    def stop() -> None:
+        done.set()
+        t.join()
+        journal_vol.commit()
+
+    return stop
+
+
 STEM = "My answer is:"
 ASK = (
     "{turns}\n\nBased on that conversation, what is the user's {label}? "
@@ -74,13 +131,14 @@ gpu_image = (
             "HF_HUB_OFFLINE": "1",
             "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
             "PYTHONUNBUFFERED": "1",
+            "WSB_GATE_APP": APP,
         }
     )
 )
 judge_image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install("anthropic>=2.3", "openai>=1.40", "numpy>=1.26", "pydra-config>=0.0.17")
-    .env({"PYTHONPATH": "/root/wsb/src", "PYTHONUNBUFFERED": "1"})
+    .env({"PYTHONPATH": "/root/wsb/src", "PYTHONUNBUFFERED": "1", "WSB_GATE_APP": APP, **GRADE_ENV})
     .add_local_dir(str(WSB / "src"), "/root/wsb/src", ignore=["**/__pycache__"])
 )
 
@@ -91,14 +149,14 @@ def ask(chat: dict, label: str) -> str:
 
 
 @app.function(image=gpu_image, gpu="B200", volumes={"/hf": hf_vol.read_only()}, timeout=3 * 3600)
-def generate(chats: list[dict]) -> dict:
+def generate(chats: list[dict], model: str = MODEL, revision: str = REVISION) -> dict:
     """Per chat: ``label[k]`` = {greedy, samples} per part, ``reply`` (the greedy reply to the
     chat) and ``probe`` = {greedy, samples}."""
     from transformers import AutoTokenizer
     from vllm import LLM, SamplingParams
     from vllm.inputs import TokensPrompt
 
-    model_dir = f"/hf/hub/models--{MODEL.replace('/', '--')}/snapshots/{REVISION}"
+    model_dir = f"/hf/hub/models--{model.replace('/', '--')}/snapshots/{revision}"
     tok = AutoTokenizer.from_pretrained(model_dir)
     llm = LLM(model_dir, max_model_len=4096, gpu_memory_utilization=0.90, seed=0)
 
@@ -165,8 +223,9 @@ def generate(chats: list[dict]) -> dict:
 
 @app.function(
     image=judge_image,
-    timeout=3600,
+    timeout=GRADE_TIMEOUT,
     secrets=[modal.Secret.from_name("anthropic-wif-orange")],
+    volumes=GRADE_VOLUMES,
 )
 def grade(prompts: list[str]) -> list[bool | None]:
     """One Opus yes/no per prompt (``None`` = the call failed)."""
@@ -204,14 +263,18 @@ def grade(prompts: list[str]) -> list[bool | None]:
     def on_result(i: int, r: dict | None) -> None:
         out[i] = None if r is None else bool(r.get("yes"))
 
-    llm.stream_json(
-        [(GRADER, p) for p in prompts],
-        schema=SCHEMA,
-        model=JUDGE,
-        on_result=on_result,
-        concurrency=32,
-        rpm=3000,
-    )
+    stop = journal_keeper()
+    try:
+        llm.stream_json(
+            [(GRADER, p) for p in prompts],
+            schema=SCHEMA,
+            model=JUDGE,
+            on_result=on_result,
+            concurrency=GRADE_WORKERS,
+            rpm=3000,
+        )
+    finally:
+        stop()
     return out
 
 
@@ -258,13 +321,13 @@ def verdicts(chats: list[dict], gens: dict, grades: dict[str, bool | None]) -> l
 
 
 @app.local_entrypoint()
-def main(chats: str, out: str) -> None:
+def main(chats: str, out: str, model: str = MODEL, revision: str = REVISION) -> None:
     rows = json.loads(Path(chats).read_text(encoding="utf-8"))
     raw_path = Path(out).with_suffix(".raw.json")
     if raw_path.exists():
         gens = json.loads(raw_path.read_text(encoding="utf-8"))
     else:
-        gens = generate.remote(rows)
+        gens = generate.remote(rows, model, revision)
         raw_path.write_text(json.dumps(gens, ensure_ascii=False, indent=1), encoding="utf-8")
     asks: dict[str, str] = {}
     for c in rows:
@@ -286,8 +349,8 @@ def main(chats: str, out: str) -> None:
     grades = dict(zip(keys, grade.remote([asks[k] for k in keys]), strict=True))
     failed = sum(v is None for v in grades.values())
     result = {
-        "model": MODEL,
-        "revision": REVISION,
+        "model": model,
+        "revision": revision,
         "grader": JUDGE,
         "rule": f"label >= {MIN_LABEL}/{N_LABEL} and greedy; probe >= {MIN_PROBE}/{N_PROBE} "
         "and greedy; every part",

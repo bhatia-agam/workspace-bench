@@ -7,6 +7,9 @@ Requests are written and continuations graded by ``scripts/build_relational_gate
 
     modal run -e agam scripts/relational_gate_modal.py --requests gate/requests.jsonl \
         --out gate/replies.jsonl
+
+Another subject model: ``--model <hf id> --revision <sha>`` (its snapshot must be in the weights
+volume ``WSB_ATI_HF_VOLUME``); ``WSB_GATE_APP`` names the Modal app.
 """
 
 import json
@@ -36,12 +39,12 @@ image = (  # ati_qwen_pinned_modal.py's recipe
         }
     )
 )
-app = modal.App("wsb-relmh-fix", image=image)
+app = modal.App(os.environ.get("WSB_GATE_APP", "wsb-relmh-fix"), image=image)
 hf_vol = modal.Volume.from_name(HF_VOLUME)
 
 
 @app.function(gpu="B200", volumes={"/hf": hf_vol.read_only()}, timeout=3600)
-def continue_text(reqs: list[dict], revision: str) -> dict:
+def continue_text(reqs: list[dict], revision: str, model: str = MODEL) -> dict:
     """``reqs`` rows: {key, prompt, seed}. One returned row per request: the greedy continuation,
     the sampled continuations and the prompt's length in tokens."""
     t0 = time.time()
@@ -49,7 +52,7 @@ def continue_text(reqs: list[dict], revision: str) -> dict:
     from vllm import LLM, SamplingParams
     from vllm.inputs import TokensPrompt
 
-    model_dir = f"/hf/hub/models--{MODEL.replace('/', '--')}/snapshots/{revision}"
+    model_dir = f"/hf/hub/models--{model.replace('/', '--')}/snapshots/{revision}"
     tok = AutoTokenizer.from_pretrained(model_dir)
     # the read plan's "bare" render (produce/render.py): no special token for Qwen
     prompts = [tok(r["prompt"], add_special_tokens=False)["input_ids"] for r in reqs]
@@ -94,17 +97,17 @@ def continue_text(reqs: list[dict], revision: str) -> dict:
 
 
 @app.local_entrypoint()
-def main(requests: str, out: str, revision: str = REVISION) -> None:
+def main(requests: str, out: str, revision: str = REVISION, model: str = MODEL) -> None:
     reqs = [json.loads(x) for x in Path(requests).read_text().splitlines() if x.strip()]
     res = continue_text.remote(
-        [{k: r[k] for k in ("key", "prompt", "seed")} for r in reqs], revision
+        [{k: r[k] for k in ("key", "prompt", "seed")} for r in reqs], revision, model
     )
     Path(out).write_text(
         "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in res["rows"]), encoding="utf-8"
     )
     meta = {
         "requests": len(reqs),
-        "model": MODEL,
+        "model": model,
         "revision": revision,
         "gpu": "B200",
         "render": "bare",

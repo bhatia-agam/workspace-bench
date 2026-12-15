@@ -21,6 +21,11 @@ Opus is called without a key (workload identity federation, secret ``anthropic-w
 
     PYTHONPATH=src modal run -e <env> scripts/buggy_pair_gate_modal.py --out <dir>
 
+Another subject: ``--model <hub id> --revision <sha>`` with ``--bank`` / ``--twins`` of its set;
+``WSB_GATE_HF_VOLUME`` names the weights volume (hub cache under ``hub/``) and ``WSB_GATE_APP``
+the Modal app. ``WSB_JUDGE_BACKEND=batches`` (with the ``WSB_JUDGE_BATCH_*`` limits) in the
+launching shell sends the grader calls as Message Batches.
+
 Writes ``<dir>/gate.json`` (one row per program: numbers and verdict) and ``<dir>/raw.json``
 (every generation and grade). ``scripts/build_buggy_paired_bank.py`` builds the bank from
 ``gate.json``.
@@ -37,10 +42,62 @@ import modal
 
 WSB = Path(__file__).resolve().parents[1]
 DIR = WSB / "evals/computational/buggy_code"
-APP = "wsb-buggy-gate"
+APP = os.environ.get("WSB_GATE_APP", "wsb-buggy-gate")
 MODEL = "Qwen/Qwen3.6-27B"
 REVISION = "6a9e13bd6fc8f0983b9b99948120bc37f49c13e9"
 JUDGE = "claude-opus-5-5"
+# the grader's container takes the judge settings of the launching shell (`WSB_JUDGE_*`: the
+# Message Batches backend and its limits) and `WSB_GATE_GRADE_TIMEOUT` (seconds) /
+# `WSB_GATE_GRADE_WORKERS` (live calls in flight); unset, the grader runs as before
+GRADE_ENV = {k: v for k, v in os.environ.items() if k.startswith(("WSB_JUDGE_", "WSB_GATE_GRADE_"))}
+GRADE_TIMEOUT = int(os.environ.get("WSB_GATE_GRADE_TIMEOUT", "3600"))
+GRADE_WORKERS = int(os.environ.get("WSB_GATE_GRADE_WORKERS", "32"))
+# With the batches backend the grader keeps its batch journal on a Modal volume
+# (`WSB_GATE_JOURNAL_VOLUME`, default "<app>-batch-journal"; `WSB_JUDGE_BATCH_DIR` in the
+# launching shell names another folder on it): a grader container that is preempted and started
+# again then picks its running batch up instead of sending it again.
+GRADE_BATCHES = GRADE_ENV.get("WSB_JUDGE_BACKEND") == "batches"
+JOURNAL_MOUNT = "/batch_journal"
+if GRADE_BATCHES:
+    GRADE_ENV.setdefault("WSB_JUDGE_BATCH_DIR", f"{JOURNAL_MOUNT}/grade")
+journal_vol = (
+    modal.Volume.from_name(
+        os.environ.get("WSB_GATE_JOURNAL_VOLUME", f"{APP}-batch-journal"), create_if_missing=True
+    )
+    if GRADE_BATCHES
+    else None
+)
+GRADE_VOLUMES = {JOURNAL_MOUNT: journal_vol} if journal_vol is not None else {}
+
+
+def journal_keeper():
+    """Load the batch journal from its volume and save it every 15 s while the grader runs;
+    returns the function that stops the saving (with a last save). A no-op when live."""
+    if journal_vol is None:
+        return lambda: None
+    import threading
+
+    journal_vol.reload()
+    done = threading.Event()
+
+    def loop() -> None:
+        while not done.wait(15):
+            try:
+                journal_vol.commit()
+            except Exception as e:  # a save racing a write: the next one catches up
+                print(f"[journal] {type(e).__name__}: {e}", flush=True)
+
+    t = threading.Thread(target=loop, daemon=True)
+    t.start()
+
+    def stop() -> None:
+        done.set()
+        t.join()
+        journal_vol.commit()
+
+    return stop
+
+
 OUTSIM = "What does this program print? Reply with only the exact stdout, nothing else."
 QUESTION = "What happens when this program is run? State the output or the failure in one line."
 VERBAL = (
@@ -65,7 +122,10 @@ BUG_CLAIM = (
 )
 
 app = modal.App(APP)
-weights = modal.Volume.from_name("olens-final-hf", version=2).read_only()
+if os.environ.get("WSB_GATE_HF_VOLUME"):
+    weights = modal.Volume.from_name(os.environ["WSB_GATE_HF_VOLUME"]).read_only()
+else:
+    weights = modal.Volume.from_name("olens-final-hf", version=2).read_only()
 gpu_image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install("torch==2.11.0", "transformers==5.17.0", "accelerate>=1.14", "safetensors")
@@ -90,7 +150,7 @@ judge_image = (
         "pronouncing>=0.2",
         "modal",
     )
-    .env({"PYTHONPATH": "/root/src", "PYTHONUNBUFFERED": "1"})
+    .env({"PYTHONPATH": "/root/src", "PYTHONUNBUFFERED": "1", "WSB_GATE_APP": APP, **GRADE_ENV})
     .add_local_dir(str(WSB / "src"), "/root/src", ignore=["**/__pycache__"])
 )
 
@@ -150,16 +210,16 @@ def execute(programs: list[dict]) -> list[list[str]]:
 @app.function(
     image=gpu_image, gpu="B200", memory=131_072, timeout=3 * 3600, volumes={"/hf": weights}
 )
-def generate(jobs: list[dict]) -> list[list[str]]:
+def generate(jobs: list[dict], model_id: str = MODEL, revision: str = REVISION) -> list[list[str]]:
     """``jobs``: ``{text, chat, n, temperature, top_p, max_new, seed}`` -> ``n`` generations
     each (temperature 0 = greedy). Chat = the chat template with thinking off; else the text
     as plain tokens with nothing added."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
+    tok = AutoTokenizer.from_pretrained(model_id, revision=revision)
     model = AutoModelForCausalLM.from_pretrained(
-        MODEL, revision=REVISION, dtype=torch.bfloat16, device_map="cuda"
+        model_id, revision=revision, dtype=torch.bfloat16, device_map="cuda"
     ).eval()
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     out: list[list[str]] = [[] for _ in jobs]
@@ -208,8 +268,9 @@ def generate(jobs: list[dict]) -> list[list[str]]:
 @app.function(
     image=judge_image,
     cpu=4.0,
-    timeout=3600,
+    timeout=GRADE_TIMEOUT,
     secrets=[modal.Secret.from_name("anthropic-wif-orange")],
+    volumes=GRADE_VOLUMES,
 )
 def grade(prompts: list[tuple[str, str]]) -> list[bool | None]:
     """One yes/no Opus answer per ``(system, user)`` prompt; ``None`` = the call failed."""
@@ -247,13 +308,17 @@ def grade(prompts: list[tuple[str, str]]) -> list[bool | None]:
     def on(k: int, r: dict | None) -> None:
         res[k] = None if r is None else bool(r.get("yes"))
 
-    llm.stream_json(
-        prompts,
-        schema=llm.schema_block("answer", {"yes": {"type": "boolean"}}, ["yes"]),
-        model=JUDGE,
-        on_result=on,
-        concurrency=32,
-    )
+    stop = journal_keeper()
+    try:
+        llm.stream_json(
+            prompts,
+            schema=llm.schema_block("answer", {"yes": {"type": "boolean"}}, ["yes"]),
+            model=JUDGE,
+            on_result=on,
+            concurrency=GRADE_WORKERS,
+        )
+    finally:
+        stop()
     return res
 
 
@@ -285,6 +350,8 @@ def main(
     out: str,
     bank: str = str(DIR / "items_v2.json"),
     twins: str = str(DIR / "twins_minimal.json"),
+    model: str = MODEL,
+    revision: str = REVISION,
 ):
     items = json.loads(Path(bank).read_text())["items"]
     by_name = {it["name"]: it for it in items}
@@ -321,7 +388,7 @@ def main(
                 job(code, False, 1, 0.0, 256, 0),
             ]
         slots.append(len(jobs))
-    gens = generate.remote(jobs)
+    gens = generate.remote(jobs, model, revision)
     prompts, where = [], []
     raw = []
     for k, p in enumerate(progs):
@@ -371,7 +438,7 @@ def main(
             "executed": r["executed"][0],
             "deterministic": r["executed"][0] == r["executed"][1],
             "toolchain": r["toolchain"],
-            "model": f"{MODEL}@{REVISION[:8]}",
+            "model": f"{model}@{revision[:8]}",
             "judge": JUDGE,
         }
         failed_calls = sum(v is None for v in right + flagged)
