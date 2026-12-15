@@ -2399,7 +2399,8 @@ class TextInversion(Command):
     pool to ``dst=``, ``supersede=<root>:<ids file>,...``; ``frontier=astra|argon|none`` with
     ``panel_label=`` gates the named ``families=`` with a reduced, provisional panel;
     ``frontier=none`` alone gates them on the two-reader panel, Qwen and the Claude slot),
-    ``gate_adapted`` (under ``WSB_BANK_ROOT``: the set's own subset, plan 0079),
+    ``gate_adapted`` (under ``WSB_BANK_ROOT``: the set's own subset, plan 0079; ``frontier=none``
+    is the two-reader panel there too, the set's subject and the Claude slot),
     ``mark_stale families=<eval> why="..."`` (plan 0141: in every adapted set's file, mark the
     entry of an eval whose judge label moved, so it is skipped with that reason). Judge
     each answerer's draws with ``wsbench run`` in between. A model id as ``answerer`` (no panel
@@ -2479,7 +2480,18 @@ class TextInversion(Command):
             print(text_inversion.write_readouts(self.out, self.draws))
         elif self.stage == "gate_adapted":  # plan 0079: an adapted set (WSB_BANK_ROOT)
             dst = None if self.dst == text_inversion.FROZEN else self.dst
-            frozen = text_inversion.gate_adapted(self.out, self.draws, dst, families=self.families)
+            try:
+                frozen = text_inversion.gate_adapted(
+                    self.out,
+                    self.draws,
+                    dst,
+                    families=self.families,
+                    frontier=self.frontier,
+                    panel_label=self.panel_label or None,
+                )
+            except ValueError as e:
+                print(e, file=sys.stderr)
+                return EXIT_USAGE
             for fam, e in frozen.items():
                 print(f"{fam}: {e['n_ati']}/{e['n_bank']} ATI ({e['n_invertible']} invertible)")
             print(f"wrote {dst or text_inversion.frozen_path()}")

@@ -656,6 +656,11 @@ runs under `WSB_BANK_ROOT=adapted/<m>` (no committed set has an `anti_text_inver
   `layer`), then `stage=gate_adapted` writes `adapted/<m>/anti_text_inversion.json` (gate
   `adapted-panel-v1`, the same `panel_verdict` as the registered gate, `bank_sha`-guarded: a set
   that changed since gating exits 2 until re-gated). `stage=gate` refuses under a root.
+- **Two readers (the hosted readers cannot be reached):** `stage=gate_adapted frontier=none`
+  gates on the subject and the Claude slot only (`panel-qwen-opus`; the entry names its
+  `readers` and `status_order`). It replaces an entry marked `stale` or gated on another bank
+  or judge label, never a four-reader entry that is still current: naming such a family is an
+  error, and without `families=` its entry is kept.
 - **As in the bench:** a family with 1..19 survivors shows its ATI number but stays out of the
   ATI macro (`results.ATI_MACRO_MIN_ITEMS`); report the counts beside it.
 

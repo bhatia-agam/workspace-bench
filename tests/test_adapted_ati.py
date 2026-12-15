@@ -247,3 +247,116 @@ def test_subject_requests_and_readouts(tmp_path):
     assert ti.write_readouts(out, draws=1) == {"fam": [16]}
     rows = (out / "readouts" / "subject" / "draw0" / "fam.jsonl").read_text().splitlines()
     assert [(json.loads(r)["pos"], json.loads(r)["layer"]) for r in rows] == [(5, 16)]
+
+
+# ---------------------------------------------------------------- the two-reader panel
+
+
+def _two_reader_run(root: Path) -> Path:
+    """A work folder with the subject's and the Claude slot's draws only (no hosted reader)."""
+    out = root.parent / "ti-two"
+    # a, e: both fail -> ATI; b: opus solves; c: the subject solves; d: opus undecided on a draw
+    _write(out, "subject", "fam", {"a": [F] * 3, "b": [F] * 3, "c": [F, T, F], "d": [F] * 3,
+                                   "e": [F] * 3})  # fmt: skip
+    _write(out, "opus", "fam", {"a": [F] * 3, "b": [T, F, F], "c": [F] * 3, "d": [F, N, F],
+                                "e": [F] * 3})  # fmt: skip
+    return out
+
+
+def test_four_reader_gate_skips_a_family_without_the_hosted_readers(adapted):
+    root, _ = adapted
+    assert ti.gate_adapted(_two_reader_run(root)) == {}
+
+
+def test_gate_adapted_two_readers_names_its_panel_and_loads(adapted):
+    """``frontier=[]``: the all-fail rule over the subject and the Claude slot; the entry names
+    the panel, its readers and its order, and the loader serves it like any other."""
+    root, _ = adapted
+    e = ti.gate_adapted(_two_reader_run(root), frontier=[])["fam"]
+    assert e["panel"] == ti.TWO_READER_PANEL and "provisional" not in e
+    assert e["readers"] == {"subject": "Qwen/Qwen3.5-4B", "claude": "claude-opus-5-5"}
+    assert e["status_order"] == ["subject", "opus"] and e["reader_routes"] == {}
+    assert e["ids"] == ["a", "e"] and e["status"]["b"] == ["failed", "solved"]
+    assert (e["n_ati"], e["n_invertible"], e["n_unverified"]) == (2, 2, 1)
+    assert e["gate"] == ti.ADAPTED_GATE_VERSION and set(e["pass_at_3"]) == {"subject", "opus"}
+    assert ti.missing_readers(e) == ["astra", "argon"] and ti.decisive_items(e) == ["a", "e"]
+    src = json.loads((root / ti.ADAPTED_FILE).read_text())["_source"]
+    assert src["status_order"] == "status[id] = [subject, claude slot]"
+    assert "astra" not in src["rule"] and "astra" not in src["panel"]
+    assert src["panel"]["subject"] == "Qwen/Qwen3.5-4B" and src["panel"]["opus"]
+    assert ti.TWO_READER_PANEL in src["two_reader_panel"]
+    assert ti.subset("fam") == ["a", "e"]
+    assert ti.subset_entry("fam")["panel"] == ti.TWO_READER_PANEL
+
+
+def test_two_readers_never_replace_a_current_four_reader_entry(adapted):
+    """The registered guard: named, it is an error; a gate of the whole set keeps the entry."""
+    root, out = adapted
+    full = ti.gate_adapted(out)["fam"]
+    path = root / ti.ADAPTED_FILE
+    before = path.read_text()
+    two = _two_reader_run(root)
+    with pytest.raises(ValueError, match="current four-reader entry"):
+        ti.gate_adapted(two, families=["fam"], frontier=[])
+    assert path.read_text() == before
+    assert ti.gate_adapted(two, frontier=[]) == {}
+    written = json.loads(path.read_text())
+    assert written["fam"] == full and "fam" not in written["_not_gated"]
+    # a file that still holds a four-reader entry keeps its own description of the readers
+    assert "astra" in written["_source"]["rule"] and "two_reader_panel" in written["_source"]
+
+
+@pytest.mark.parametrize("how", ["marked", "instrument", "bank_sha"])
+def test_two_readers_replace_a_stale_four_reader_entry_in_place(adapted, how):
+    root, out = adapted
+    ti.gate_adapted(out)
+    path = root / ti.ADAPTED_FILE
+    d = json.loads(path.read_text())
+    if how == "marked":  # ``mark_stale``'s block, the entry's first key
+        mark = {"gated_under": "v0", "label_now": "v1", "why": "the judge changed"}
+        d["fam"] = {ti.STALE_MARK: mark, **d["fam"], "instrument": "v0"}
+    else:
+        d["fam"][how] = "another"
+    d = {"first": {"ids": ["x"], "panel": {"astra": "m"}}, **d, "last": {"ids": ["y"]}}
+    path.write_text(json.dumps(d))
+    e = ti.gate_adapted(_two_reader_run(root), families=["fam"], frontier=[])["fam"]
+    written = json.loads(path.read_text())
+    assert [k for k in written if not k.startswith("_")] == ["first", "fam", "last"]
+    assert written["fam"] == e and ti.STALE_MARK not in e
+    assert e["panel"] == ti.TWO_READER_PANEL and e["instrument"] == "v1"
+    assert written["first"] == d["first"] and written["last"] == d["last"]
+    # another four-reader entry is left: the file's own _source stays, plus the note
+    src = dict(written["_source"])
+    assert ti.TWO_READER_PANEL in src.pop("two_reader_panel") and src == d["_source"]
+    assert ti.subset("fam") == ["a", "e"]
+
+
+@pytest.mark.parametrize(
+    ("kw", "msg"),
+    [
+        ({"frontier": ["astra"]}, "panel_label"),
+        ({"panel_label": "x"}, "panel_label"),
+        ({"frontier": ["astra"], "panel_label": ti.TWO_READER_PANEL}, "no hosted reader"),
+        ({"frontier": ["gpt-4o-mini"], "panel_label": "x"}, "not frontier"),
+    ],
+)
+def test_gate_adapted_frontier_argument_checks(adapted, kw, msg):
+    root, out = adapted
+    with pytest.raises(ValueError, match=msg):
+        ti.gate_adapted(out, **kw)
+    assert not (root / ti.ADAPTED_FILE).exists()
+
+
+def test_cli_gate_adapted_passes_the_frontier_through(adapted, capsys):
+    from wsbench.cli import TextInversion
+
+    root, _ = adapted
+    t = TextInversion()
+    t.stage, t.out, t.frontier = "gate_adapted", str(_two_reader_run(root)), "none"
+    t.finalize()
+    assert t.execute() == 0 and "fam: 2/5 ATI" in capsys.readouterr().out
+    assert json.loads((root / ti.ADAPTED_FILE).read_text())["fam"]["panel"] == ti.TWO_READER_PANEL
+    t = TextInversion()
+    t.stage, t.out, t.frontier = "gate_adapted", str(_two_reader_run(root)), "astra"
+    t.finalize()
+    assert t.execute() == 2 and "panel_label" in capsys.readouterr().err
