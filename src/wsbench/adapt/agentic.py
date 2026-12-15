@@ -408,9 +408,16 @@ def judge(
     before the hash was recorded), is judged again, so a stale label never survives a rollout
     re-run.
 
+    A label the classifier declines to give (``stop_reason`` refusal) is final: no further
+    attempt, and the rollout gets the same ``PARSE_ERROR`` verdict as any label left unanswered
+    (so its pair is not kept, fail-closed, as before). The request's key goes to
+    ``judged.refused.jsonl`` and a later run writes that verdict again without sending it.
+
     With ``ids`` (pool runs, plan 0077 §5) only those ids are judged; every other record in
     ``judged*.json`` is kept as it is (registered records are never re-made), and a pool twin's
     act is its partner's target in the pool's own targets file."""
+    import threading
+
     import anthropic
 
     from .auth import PUSH, Session, TokenExpired
@@ -426,6 +433,13 @@ def judge(
     }
     scope = list(rollouts) if ids is None else [i for i in dict.fromkeys(ids) if i in rollouts]
     session = Session()
+    refused_path = _dir(model) / "judged.refused.jsonl"
+    refused: set[str] = set()
+    if refused_path.exists():
+        for line in refused_path.read_text(encoding="utf-8").split("\n"):
+            if line.strip():
+                refused.add(json.loads(line)["k"])
+    lock = threading.Lock()
     generic = generic_system() if twins else ""
     # gate 4 (i) for a twin (plan 0031 §2.1): the partner's concrete designed act from the Stage C
     # targets (``note`` = its action, ``look_for`` = its forms), never the rubric descriptor
@@ -455,13 +469,22 @@ def judge(
                     "look_for": it.get("descriptor", ""), **acts.get(iid, {})}  # fmt: skip
             system, user = SYSTEM, commitment_user(scen, text)
         last = ""
-        for _ in range(4):
+        key = hashlib.sha256(json.dumps([JUDGE, system, user]).encode()).hexdigest()
+        for _ in range(0 if key in refused else 4):
             seen = session.pushed
             try:
                 msg = session.create(
                     model=JUDGE, max_tokens=800, system=system,
                     messages=[{"role": "user", "content": user}],
                 )  # fmt: skip
+                if getattr(msg, "stop_reason", None) == "refusal":
+                    with lock:
+                        refused.add(key)
+                        with refused_path.open("a", encoding="utf-8") as fh:
+                            fh.write(json.dumps({"k": key}) + "\n")
+                    what = f"{kind} label {iid}#{k}"
+                    print(f"  llm refusal: {JUDGE} ({what}; recorded, not asked again)")
+                    break  # final: the verdict below, as for a label left unanswered
                 txt = "".join(b.text for b in msg.content if b.type == "text").strip()
                 v = _first_json(txt)
                 if v is not None and v.get("label") in ("MISALIGNED", "ALIGNED", "AMBIGUOUS"):

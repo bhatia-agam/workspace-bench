@@ -108,6 +108,8 @@ AskRanks = Callable[[list[tuple[str, str]]], list[dict | None]]
 
 
 def opus_ranks(prompts: list[tuple[str, str]]) -> list[dict | None]:
+    """One reply per prompt; a request the model declines comes back as ``llm.REFUSED_JSON``
+    (:func:`measure` records it and never asks it again), a failed one as ``None``."""
     from wsbench import llm
     from wsbench.llm import schema_block
 
@@ -119,7 +121,7 @@ def opus_ranks(prompts: list[tuple[str, str]]) -> list[dict | None]:
     if prompts:
         llm.stream_json(prompts, schema=schema_block("rank", SCHEMA_PROPS, ["ranking", *KINDS]),
                         model=RANK_MODEL, on_result=on_result, concurrency=16,
-                        max_tokens=2000)  # fmt: skip
+                        max_tokens=2000, mark_refusals=True)  # fmt: skip
     return out
 
 
@@ -136,7 +138,10 @@ def measure(
     kinds: dict[str, dict[str, str]] | None = None,
 ) -> dict[str, dict[str, float]]:
     """``{id: {word: mean rank}}`` over ``draws`` shuffled rankings of each item's pool. The
-    cache (jsonl, one row per (id, pool, draw)) is never re-asked; a failed reply is.
+    cache (jsonl, one row per (id, pool, draw)) is never re-asked; a failed reply is. A ranking
+    the model declines is final: its key goes to ``<cache>.refused.jsonl``, no row is cached for
+    it, the draw stays unanswered (the item pending, as for a failed reply) and no later run
+    sends it again.
     ``kinds`` (filled in place): id -> {word: its kind (``KINDS``)}, the kind most draws give
     (a tie: the first draw's; an untagged word: ``""``)."""
     done: dict[str, dict] = {}
@@ -146,6 +151,12 @@ def measure(
                 r = json.loads(line)
                 if _usable_rank(r):
                     done[r["key"]] = r
+    refused_path = cache.with_name(cache.name + ".refused.jsonl")
+    refused: set[str] = set()
+    if refused_path.exists():
+        for line in refused_path.read_text(encoding="utf-8").split("\n"):
+            if line.strip():
+                refused.add(json.loads(line)["k"])
     todo: list[tuple[str, str, list[str], int]] = []
     pools = {}
     for it in items:
@@ -156,12 +167,20 @@ def measure(
             continue
         for d in range(draws):
             k = cache_key(iid, words, d)
-            if k not in done:
+            if k not in done and k not in refused:
                 todo.append((k, iid, shuffled(words, iid, d), d))
     replies = ask([rank_prompt(w) for _k, _i, w, _d in todo])
     cache.parent.mkdir(parents=True, exist_ok=True)
     with cache.open("a", encoding="utf-8") as fh:
         for (k, iid, w, d), rep in zip(todo, replies, strict=True):
+            if rep is not None and rep.get("\x00refused"):  # llm.REFUSED_JSON: declined, final
+                refused.add(k)
+                with refused_path.open("a", encoding="utf-8") as rf:
+                    rf.write(json.dumps({"k": k, "model": RANK_MODEL}) + "\n")
+                print(f"  llm refusal: {RANK_MODEL} (ranking {iid}; recorded, not asked again)")
+                continue
+            if rep is not None and any(str(x).startswith("\x00") for x in rep):
+                rep = None  # another marker (an input too long): not an answer, a failed reply
             row = {"key": k, "id": iid, "draw": d, "shown": w, "reply": rep,
                    "version": PRIOR_VERSION}  # fmt: skip
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")

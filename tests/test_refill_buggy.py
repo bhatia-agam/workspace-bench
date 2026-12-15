@@ -482,7 +482,7 @@ class RefusingSession(FakeSession):
 def test_bugclaim_refusal_is_reasked_once_on_the_fallback(tmp_path, monkeypatch):
     """Delta audit B1: an Opus refusal on the bugclaim rubric is re-asked on Sonnet 5.5 at
     once (no same-model retries), the serving model is recorded beside the persisted verdict and in
-    ``grade.served_by``; other rubrics keep the old rule (a refusal stays undecided)."""
+    ``grade.served_by``; on other rubrics a refusal stays undecided, and is final at once."""
     from wsbench.adapt import auth
 
     monkeypatch.setattr(store, "REPO_ROOT", tmp_path)
@@ -497,8 +497,8 @@ def test_bugclaim_refusal_is_reasked_once_on_the_fallback(tmp_path, monkeypatch)
     FakeSession.calls = []
     plain = Ask("q", "surface", ("Paris",), ({"role": "user", "content": "Q?"},), grade="llm")
     monkeypatch.setattr(grade_llm.time, "sleep", lambda s: None)
-    assert grade(plain, ["Paris"]) == [None]  # not a fallback rubric: retried, then undecided
-    assert [c["model"] for c in FakeSession.calls] == ["claude-test"] * grade_llm.ATTEMPTS
+    assert grade(plain, ["Paris"]) == [None]  # not a fallback rubric: undecided, not re-asked
+    assert [c["model"] for c in FakeSession.calls] == ["claude-test"]
 
 
 def test_bugclaim_regate_keeps_the_stored_legs(stale_set, monkeypatch):

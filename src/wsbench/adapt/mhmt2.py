@@ -716,7 +716,14 @@ def claude_sys_json(
     ``schema`` (a ``schema_block``): the call runs with that structured-output format. Thread
     safe (the adversary calls it from a pool): every API call first takes a slot from
     ``wsbench.llm``'s process-wide pacer at ``rpm`` (:func:`_pace`), and the cache's appends are
-    locked whole lines (``selfans.JsonCache``)."""
+    locked whole lines (``selfans.JsonCache``).
+
+    A request the model declines (``stop_reason`` refusal) is final: ``None`` at once, no further
+    attempt, and its key is written to ``<cache_path>.refused.jsonl`` so that no later run sends
+    it again either (``ask.refused`` holds the keys; with no cache path they last for this
+    object only). The caller sees ``None`` as for an unanswered request."""
+    import threading
+
     import anthropic
 
     from wsbench.llm import anthropic_schema
@@ -726,6 +733,27 @@ def claude_sys_json(
 
     session = Session()
     cache = JsonCache(cache_path) if cache_path else None
+    refused_path = cache_path.with_name(cache_path.name + ".refused.jsonl") if cache_path else None
+    refused: set[str] = set()
+    if refused_path is not None and refused_path.exists():
+        for line in refused_path.read_text(encoding="utf-8").split("\n"):
+            try:
+                refused.add(json.loads(line)["k"])
+            except (json.JSONDecodeError, KeyError, TypeError):
+                continue
+    lock = threading.Lock()
+
+    def declined(key: str) -> None:
+        with lock:
+            if key in refused:
+                return
+            refused.add(key)
+            if refused_path is not None:
+                refused_path.parent.mkdir(parents=True, exist_ok=True)
+                with refused_path.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps({"k": key, "model": model}) + "\n")
+        print(f"  llm refusal: {model} (recorded, not asked again)", flush=True)
+
     ok = valid or (lambda _js: True)
     extra: dict[str, Any] = {}
     if schema is not None:
@@ -737,6 +765,8 @@ def claude_sys_json(
         key = hashlib.sha256(json.dumps(parts).encode()).hexdigest()
         if cache is not None and key in cache.d and ok(cache.d[key]):
             return cache.d[key]
+        if key in refused:
+            return None
         for attempt in range(4):
             seen = session.pushed
             _pace(rpm)
@@ -744,6 +774,9 @@ def claude_sys_json(
                 msg = session.create(model=model, max_tokens=8000, system=system,
                                      messages=[{"role": "user", "content": user}],
                                      **extra)  # fmt: skip
+                if getattr(msg, "stop_reason", None) == "refusal":
+                    declined(key)
+                    return None
                 text = "".join(b.text for b in msg.content if b.type == "text")
                 if (js := first_json(text)) is not None and ok(js):
                     if cache is not None:
@@ -758,6 +791,7 @@ def claude_sys_json(
                 time.sleep(2**attempt)
         return None
 
+    ask.refused = refused  # type: ignore[attr-defined]
     return ask
 
 
@@ -788,11 +822,15 @@ def _adversary_rows(
     is a fresh call as in adversary.py, never the cached reply that gave the problem. An
     attempt's calls run on ``workers`` threads (``selfans.pmap``; paced by ``claude_sys_json``);
     results are collected and the rows written in candidate order, so the output never depends
-    on completion order."""
+    on completion order. A request the adversary declines is final for every attempt: the keys
+    an attempt's ``ask.refused`` holds (its own record beside its cache) are handed to the next
+    attempt, so a retry (or a later run) does not send it again and the row keeps the problem an
+    unanswered request gives."""
     from .selfans import pmap
 
     path = out_dir / "mh2_adversary_s1.json"
     rows: dict[str, dict] = json.loads(path.read_text("utf-8")) if path.exists() else {}
+    declined: set[str] = set()  # refused request keys, carried from one attempt to the next
     for attempt in range(1 + retries):
         todo = [it for it in cands if rows.get(it["name"], {}).get("problem", "missing") != ""
                 or rows[it["name"]].get("version") != ADV_VERSION]  # fmt: skip
@@ -801,7 +839,12 @@ def _adversary_rows(
         sfx = "" if attempt == 0 else f".retry{attempt}"
         cache = out_dir / f"mh2_adversary_s1.{llm}{sfx}.jsonl"
         ask_k = ask or claude_sys_json(llm, cache, _valid_adv, schema=ADV_SCHEMA)
+        known = getattr(ask_k, "refused", None)
+        if known is not None:
+            known.update(declined)
         replies = pmap(lambda it, a=ask_k: a(ADV_SYSTEM, adv_user(it)), todo, workers)
+        if known is not None:
+            declined.update(known)
         for it, r in zip(todo, replies, strict=True):
             probes, problem = adv_validate(it, r)
             rows[it["name"]] = {
