@@ -1,0 +1,58 @@
+{
+ "chain-t2-s2000-0092": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 5,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 9,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t2-s2000-0152": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 2
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 8,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ }
+}

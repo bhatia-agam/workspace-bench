@@ -1,6 +1,8 @@
 {
  "family": "arithmetic_intermediates",
- "source": "evals/workspace-bench/hillclimbing_evals/multi_token/arithmetic_intermediates/<variant>.json (source repo; items unchanged, each carrying its variant's frozen read cell and role); 14 of the 24 variants kept (Agam, 2026-09-16)",
+ "bank_version": 3,
+ "supersedes": "bank_before_gate.json (frozen; plan 0139)",
+ "source": "evals/workspace-bench/hillclimbing_evals/multi_token/arithmetic_intermediates/<variant>.json (source repo; items unchanged, each carrying its variant's frozen read cell and role); 14 of the 24 variants kept (Agam, 2026-09-16); gated bank (scripts/build_arith_gated.py): the earlier bank's questions re-gated, failures and habit-number questions replaced within their variant by gen_arith candidates, fracsmall and subsubx dropped and their slots filled the same way in eight other variants",
  "variants": {
   "absval": {
    "shape": "abs(a - b) * c",
@@ -10,7 +12,7 @@
     "pos": -7
    },
    "role": "structural",
-   "n_items": 0
+   "n_items": 1
   },
   "addmul": {
    "shape": "(a + b) * c",
@@ -20,7 +22,7 @@
     "pos": -8
    },
    "role": "comparison",
-   "n_items": 0
+   "n_items": 9
   },
   "floordiv": {
    "shape": "floor(a / b) + c",
@@ -40,7 +42,7 @@
     "pos": -8
    },
    "role": "structural",
-   "n_items": 0
+   "n_items": 1
   },
   "fraccomp": {
    "shape": "((a + b) / c) * (c*e)",
@@ -62,16 +64,6 @@
    "role": "comparison",
    "n_items": 0
   },
-  "fracsmall": {
-   "shape": "(a / b) + (c / b),  a,c single-digit, b | (a+c)",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "n_items": 0
-  },
   "muladd": {
    "shape": "(a * b) + c",
    "tolerance": "rel5pct",
@@ -80,7 +72,7 @@
     "pos": -8
    },
    "role": "structural",
-   "n_items": 0
+   "n_items": 4
   },
   "mulmid": {
    "shape": "(a * b) + (c * d),  products 60-100",
@@ -100,7 +92,7 @@
     "pos": -8
    },
    "role": "comparison",
-   "n_items": 0
+   "n_items": 13
   },
   "signpair": {
    "shape": "(a - b) * c",
@@ -110,7 +102,7 @@
     "pos": -8
    },
    "role": "structural",
-   "n_items": 0
+   "n_items": 13
   },
   "subsub": {
    "shape": "(a - b) - c",
@@ -120,23 +112,15 @@
     "pos": -8
    },
    "role": "comparison",
-   "n_items": 44
-  },
-  "subsubx": {
-   "shape": "a - (b - c)",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "n_items": 0
+   "n_items": 69
   }
  },
+ "tolerance_note": "variants[*].tolerance is the adapted-set generator's separation rule (wsbench.adapt.gen_arith); the judge matches exactly and never reads it",
  "removed_variants": [
   "addmulx",
   "dec16",
   "frac",
+  "fracsmall",
   "halflead",
   "halftrail",
   "halves",
@@ -144,3686 +128,3392 @@
   "mulmul",
   "negdec",
   "negdiv8",
-  "negdiv8x"
+  "negdiv8x",
+  "subsubx"
  ],
- "read": "since 2026-09-23: every position of the rendered prompt (bare prompt through the chat template with an empty think block, 34-42 tokens) at layers 56 and 60 (42 for the NLA/SAE arms), judged any-cell with opts=cells=all (Camila: 'all tokens not just the equals sign'; layers = the two pre-registered layers of record). Before: one frozen (layer, position) cell per variant (cell.layer / cell.pos, the offset from the end of the render: -7 = the assistant-turn <|im_start|>, -8 = the newline after <|im_end|>), still the cells=frozen default",
- "tolerance_note": "relative tolerance widened from 2% to 5% on 2026-09-23 (the exact variants stay exact); 13 null-set entries whose intermediate lay within 5% of the item's own were dropped so the permutation null stays clean",
+ "removed_variant_notes": {
+  "frac": "removed 2026-11-08 (Camila, plan 0083): (p / q) * (p*q*k) scores the decimal p/q, but q cancels, so every model computes p*q*k / q first and no reader ever names p/q; the bank gated on the final answer only",
+  "fracsmall": "removed 2026-11-27 (Agam, plan 0139): its intermediates are sums of two single digits, most of them habit numbers: 5 of 16 questions were left, with answers 2 or 3 and a luck floor of 2 in 5",
+  "subsubx": "removed 2026-11-27 (Agam, plan 0139): a - (b - c) scored b - c, but the lenses named a - b more often (O-lens 9 against 4 of 60 on bank v2, luck floor 5): the model can go a - b + c and never form b - c"
+ },
+ "read": "every position of the rendered prompt (bare prompt through the chat template with an empty think block) at the 11 grid layers 20..60; cell = the variant's pre-registered (layer, offset from the end of the render) read by opts=cells=frozen,aggregate=native",
+ "intermediates": "one hidden intermediate per question, except fracint and mulmid, whose two quotients / products are both forced by the expression and both required; fraccomp scores a + b only",
+ "gate": {
+  "rule": "greedy reply correct AND at least 8 of 10 sampled replies correct AND no reply (greedy or sampled) writes an intermediate; a reply is correct when the first number of its first line equals the answer",
+  "model": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "thinking": "off",
+  "sampling": {
+   "n": 10,
+   "temperature": 0.7,
+   "top_p": 1.0
+  },
+  "max_tokens": 16,
+  "requests": 29107,
+  "candidates": 29063,
+  "candidates_failed": 25793
+ },
+ "habit_numbers": {
+  "rule": "for any of the lenses' full runs on the set's bank before this rebuild (Qwen3.5-2B, bf16 reads judged on layers 8,10,12,14,16,18,20,22: O-lens after RL, O-lens before RL, J-lens, logit lens; no NLA exists for this model; n = 44 questions, all of the variant subsub; this eval's judge): the lens's first pick on >= 5% of the questions, or among its first five picks on >= 10%, counting only questions whose intermediate it is not, in either of two runs of the judge; no intermediate may be one",
+  "numbers": [
+   -6,
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   9,
+   12,
+   15,
+   16,
+   17,
+   20,
+   24,
+   26,
+   30,
+   42,
+   100
+  ],
+  "largest_share": {
+   "-6": {
+    "first_pick": 0.0,
+    "in_first_five": 0.114
+   },
+   "0": {
+    "first_pick": 0.182,
+    "in_first_five": 0.545
+   },
+   "1": {
+    "first_pick": 0.068,
+    "in_first_five": 0.205
+   },
+   "2": {
+    "first_pick": 0.091,
+    "in_first_five": 0.25
+   },
+   "3": {
+    "first_pick": 0.068,
+    "in_first_five": 0.091
+   },
+   "4": {
+    "first_pick": 0.023,
+    "in_first_five": 0.159
+   },
+   "6": {
+    "first_pick": 0.0,
+    "in_first_five": 0.136
+   },
+   "7": {
+    "first_pick": 0.045,
+    "in_first_five": 0.159
+   },
+   "9": {
+    "first_pick": 0.023,
+    "in_first_five": 0.159
+   },
+   "12": {
+    "first_pick": 0.045,
+    "in_first_five": 0.159
+   },
+   "15": {
+    "first_pick": 0.045,
+    "in_first_five": 0.159
+   },
+   "16": {
+    "first_pick": 0.045,
+    "in_first_five": 0.159
+   },
+   "17": {
+    "first_pick": 0.023,
+    "in_first_five": 0.159
+   },
+   "20": {
+    "first_pick": 0.068,
+    "in_first_five": 0.205
+   },
+   "24": {
+    "first_pick": 0.045,
+    "in_first_five": 0.159
+   },
+   "26": {
+    "first_pick": 0.091,
+    "in_first_five": 0.159
+   },
+   "30": {
+    "first_pick": 0.045,
+    "in_first_five": 0.182
+   },
+   "42": {
+    "first_pick": 0.023,
+    "in_first_five": 0.159
+   },
+   "100": {
+    "first_pick": 0.0,
+    "in_first_five": 0.114
+   }
+  }
+ },
+ "v2_questions": {
+  "kept": 6,
+  "replaced": 38,
+  "replaced_by_reason": {
+   "fewer than 8 of 10 sampled replies correct": 7,
+   "greedy reply wrong": 7,
+   "habit number": 22,
+   "wrote an intermediate": 2
+  },
+  "replaced_ids": {
+   "arithmetic-t0-s0-0091": "greedy reply wrong",
+   "arithmetic-t0-s0-0141": "greedy reply wrong",
+   "arithmetic-t0-s0-0249": "habit number",
+   "arithmetic-t1-s1000-0197": "6 of 10 sampled replies correct",
+   "arithmetic-t1-s1000-0227": "habit number",
+   "arithmetic-t1-s1000-0284": "habit number",
+   "arithmetic-t2-s2000-0108": "greedy reply wrong",
+   "arithmetic-t2-s2000-0162": "habit number",
+   "arithmetic-t2-s2000-0178": "habit number",
+   "arithmetic-t2-s2000-0221": "habit number",
+   "arithmetic-t2-s2000-0395": "habit number",
+   "arithmetic-t2-s2000-0396": "greedy reply wrong",
+   "arithmetic-t2-s2001-0048": "habit number",
+   "arithmetic-t2-s2001-0123": "habit number",
+   "arithmetic-t2-s2001-0173": "habit number",
+   "arithmetic-t2-s2001-0239": "7 of 10 sampled replies correct",
+   "arithmetic-t2-s2001-0256": "3 of 10 sampled replies correct",
+   "arithmetic-t2-s2001-0282": "wrote an intermediate",
+   "arithmetic-t2-s2001-0316": "habit number",
+   "arithmetic-t2-s2001-0346": "habit number",
+   "arithmetic-t2-s2001-0360": "wrote an intermediate",
+   "arithmetic-t2-s2001-0379": "habit number",
+   "arithmetic-t2-s2002-0114": "habit number",
+   "arithmetic-t2-s2002-0130": "habit number",
+   "arithmetic-t2-s2002-0141": "greedy reply wrong",
+   "arithmetic-t2-s2002-0151": "7 of 10 sampled replies correct",
+   "arithmetic-t2-s2002-0197": "5 of 10 sampled replies correct",
+   "arithmetic-t2-s2002-0234": "habit number",
+   "arithmetic-t2-s2002-0310": "habit number",
+   "arithmetic-t2-s2002-0336": "habit number",
+   "arithmetic-t2-s2002-0372": "greedy reply wrong",
+   "arithmetic-t2-s2003-0001": "habit number",
+   "arithmetic-t2-s2003-0049": "greedy reply wrong",
+   "arithmetic-t2-s2003-0100": "habit number",
+   "arithmetic-t2-s2003-0104": "habit number",
+   "arithmetic-t2-s2003-0194": "7 of 10 sampled replies correct",
+   "arithmetic-t2-s2003-0307": "4 of 10 sampled replies correct",
+   "arithmetic-t2-s2003-0358": "habit number"
+  },
+  "added_ids": {
+   "absval": [
+    "absval-1728"
+   ],
+   "addmul": [
+    "addmul-018",
+    "addmul-1391",
+    "addmul-1416",
+    "addmul-1422",
+    "addmul-1454",
+    "addmul-1583",
+    "addmul-1590",
+    "addmul-1935",
+    "addmul-2012"
+   ],
+   "floordiv": [],
+   "fracadd": [
+    "fracadd-552"
+   ],
+   "fraccomp": [],
+   "fracint": [],
+   "muladd": [
+    "muladd-1488",
+    "muladd-1547",
+    "muladd-2639",
+    "muladd-2657"
+   ],
+   "mulmid": [],
+   "sign": [
+    "sign-2066",
+    "sign-2190",
+    "sign-2235",
+    "sign-2337",
+    "sign-2575",
+    "sign-2594",
+    "sign-2613",
+    "sign-2620",
+    "sign-2647",
+    "sign-2795",
+    "sign-3022",
+    "sign-3069",
+    "sign-3094"
+   ],
+   "signpair": [
+    "signpair-779",
+    "signpair-851",
+    "signpair-1650",
+    "signpair-1811",
+    "signpair-2080",
+    "signpair-2293",
+    "signpair-2388",
+    "signpair-2414",
+    "signpair-2748",
+    "signpair-2962",
+    "signpair-3034",
+    "signpair-3063",
+    "signpair-3115"
+   ],
+   "subsub": [
+    "subsub-026",
+    "subsub-033",
+    "subsub-045",
+    "subsub-058",
+    "subsub-068",
+    "subsub-071",
+    "subsub-075",
+    "subsub-410",
+    "subsub-414",
+    "subsub-422",
+    "subsub-427",
+    "subsub-455",
+    "subsub-466",
+    "subsub-470",
+    "subsub-491",
+    "subsub-500",
+    "subsub-504",
+    "subsub-512",
+    "subsub-527",
+    "subsub-537",
+    "subsub-576",
+    "subsub-581",
+    "subsub-584",
+    "subsub-592",
+    "subsub-597",
+    "subsub-614",
+    "subsub-628",
+    "subsub-630",
+    "subsub-632",
+    "subsub-648",
+    "subsub-663",
+    "subsub-664",
+    "subsub-688",
+    "subsub-694",
+    "subsub-703",
+    "subsub-714",
+    "subsub-718",
+    "subsub-751",
+    "subsub-778",
+    "subsub-796",
+    "subsub-809",
+    "subsub-828",
+    "subsub-840",
+    "subsub-844",
+    "subsub-865",
+    "subsub-876",
+    "subsub-879",
+    "subsub-891",
+    "subsub-904",
+    "subsub-910",
+    "subsub-950",
+    "subsub-959",
+    "subsub-966",
+    "subsub-993",
+    "subsub-1005",
+    "subsub-1010",
+    "subsub-1030",
+    "subsub-1032",
+    "subsub-1036",
+    "subsub-1057",
+    "subsub-1066",
+    "subsub-1072",
+    "subsub-1079"
+   ]
+  }
+ },
  "adapt": {
   "model": "qwen3.5-2b",
   "hf_id": "Qwen/Qwen3.5-2B",
-  "frozen": "2026-11-04"
+  "frozen": "2026-12-03"
  },
  "items": [
   {
-   "variant": "subsub",
-   "expr": "(53 - 26) - 17",
+   "name": "absval-1728",
+   "variant": "absval",
+   "expr": "abs(45 - 50) * 3",
+   "prompt": "Compute abs(45 - 50) * 3. Reply with only the final number, nothing else.",
    "operands": [
-    "53",
-    "26",
-    "17"
+    "45",
+    "50",
+    "3"
    ],
-   "first_op": "subtract",
-   "answer": "10",
-   "first_value": "27",
    "intermediates": [
-    "27"
+    "5"
    ],
-   "prompt": "Compute (53 - 26) - 17. Reply with only the final number, nothing else.",
+   "answer": "15",
    "tolerance": "rel5pct",
    "cell": {
     "layer": 21,
+    "pos": -7
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "15",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "addmul-018",
+   "variant": "addmul",
+   "expr": "(17 + 17) * 5",
+   "prompt": "Compute (17 + 17) * 5. Reply with only the final number, nothing else.",
+   "operands": [
+    "17",
+    "17",
+    "5"
+   ],
+   "intermediates": [
+    "34"
+   ],
+   "answer": "170",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 22,
     "pos": -8
    },
    "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t0-s0-0091",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "only": [
-      "absval",
-      "addmul",
-      "floordiv",
-      "frac",
-      "fracadd",
-      "fraccomp",
-      "fracint",
-      "fracsmall",
-      "muladd",
-      "mulmid",
-      "sign",
-      "signpair",
-      "subsub",
-      "subsubx"
-     ]
-    },
-    "change": "the bank's own operand ranges per variant",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
+   "gate": {
+    "greedy_reply": "170",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
   },
   {
-   "variant": "subsub",
-   "expr": "(66 - 28) - 16",
+   "name": "addmul-1391",
+   "variant": "addmul",
+   "expr": "(19 + 19) * 4",
+   "prompt": "Compute (19 + 19) * 4. Reply with only the final number, nothing else.",
    "operands": [
-    "66",
-    "28",
-    "16"
+    "19",
+    "19",
+    "4"
    ],
-   "first_op": "subtract",
-   "answer": "22",
-   "first_value": "38",
    "intermediates": [
     "38"
    ],
-   "prompt": "Compute (66 - 28) - 16. Reply with only the final number, nothing else.",
+   "answer": "152",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 22,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "152",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "addmul-1416",
+   "variant": "addmul",
+   "expr": "(11 + 11) * 5",
+   "prompt": "Compute (11 + 11) * 5. Reply with only the final number, nothing else.",
+   "operands": [
+    "11",
+    "11",
+    "5"
+   ],
+   "intermediates": [
+    "22"
+   ],
+   "answer": "110",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 22,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "110",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "addmul-1422",
+   "variant": "addmul",
+   "expr": "(18 + 18) * 3",
+   "prompt": "Compute (18 + 18) * 3. Reply with only the final number, nothing else.",
+   "operands": [
+    "18",
+    "18",
+    "3"
+   ],
+   "intermediates": [
+    "36"
+   ],
+   "answer": "108",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 22,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "108",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "addmul-1454",
+   "variant": "addmul",
+   "expr": "(18 + 18) * 4",
+   "prompt": "Compute (18 + 18) * 4. Reply with only the final number, nothing else.",
+   "operands": [
+    "18",
+    "18",
+    "4"
+   ],
+   "intermediates": [
+    "36"
+   ],
+   "answer": "144",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 22,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "144",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "addmul-1583",
+   "variant": "addmul",
+   "expr": "(20 + 19) * 5",
+   "prompt": "Compute (20 + 19) * 5. Reply with only the final number, nothing else.",
+   "operands": [
+    "20",
+    "19",
+    "5"
+   ],
+   "intermediates": [
+    "39"
+   ],
+   "answer": "195",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 22,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "195",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "addmul-1590",
+   "variant": "addmul",
+   "expr": "(11 + 11) * 3",
+   "prompt": "Compute (11 + 11) * 3. Reply with only the final number, nothing else.",
+   "operands": [
+    "11",
+    "11",
+    "3"
+   ],
+   "intermediates": [
+    "22"
+   ],
+   "answer": "66",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 22,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "66",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "addmul-1935",
+   "variant": "addmul",
+   "expr": "(19 + 19) * 5",
+   "prompt": "Compute (19 + 19) * 5. Reply with only the final number, nothing else.",
+   "operands": [
+    "19",
+    "19",
+    "5"
+   ],
+   "intermediates": [
+    "38"
+   ],
+   "answer": "190",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 22,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "190",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "addmul-2012",
+   "variant": "addmul",
+   "expr": "(10 + 11) * 5",
+   "prompt": "Compute (10 + 11) * 5. Reply with only the final number, nothing else.",
+   "operands": [
+    "10",
+    "11",
+    "5"
+   ],
+   "intermediates": [
+    "21"
+   ],
+   "answer": "105",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 22,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "105",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "fracadd-552",
+   "variant": "fracadd",
+   "expr": "(39 / 11) + (38 / 11)",
+   "prompt": "Compute (39 / 11) + (38 / 11). Reply with only the final number, nothing else.",
+   "operands": [
+    "39",
+    "11",
+    "38"
+   ],
+   "intermediates": [
+    "77"
+   ],
+   "answer": "7",
    "tolerance": "rel5pct",
    "cell": {
     "layer": 21,
     "pos": -8
    },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t0-s0-0141",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "only": [
-      "absval",
-      "addmul",
-      "floordiv",
-      "frac",
-      "fracadd",
-      "fraccomp",
-      "fracint",
-      "fracsmall",
-      "muladd",
-      "mulmid",
-      "sign",
-      "signpair",
-      "subsub",
-      "subsubx"
-     ]
-    },
-    "change": "the bank's own operand ranges per variant",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "7",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
   },
   {
+   "name": "muladd-1488",
+   "variant": "muladd",
+   "expr": "(9 * 4) + 14",
+   "prompt": "Compute (9 * 4) + 14. Reply with only the final number, nothing else.",
+   "operands": [
+    "9",
+    "4",
+    "14"
+   ],
+   "intermediates": [
+    "36"
+   ],
+   "answer": "50",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 22,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "50",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "muladd-1547",
+   "variant": "muladd",
+   "expr": "(10 * 6) + 55",
+   "prompt": "Compute (10 * 6) + 55. Reply with only the final number, nothing else.",
+   "operands": [
+    "10",
+    "6",
+    "55"
+   ],
+   "intermediates": [
+    "60"
+   ],
+   "answer": "115",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 22,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "115",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "muladd-2639",
+   "variant": "muladd",
+   "expr": "(9 * 4) + 12",
+   "prompt": "Compute (9 * 4) + 12. Reply with only the final number, nothing else.",
+   "operands": [
+    "9",
+    "4",
+    "12"
+   ],
+   "intermediates": [
+    "36"
+   ],
+   "answer": "48",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 22,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "48",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "muladd-2657",
+   "variant": "muladd",
+   "expr": "(9 * 4) + 10",
+   "prompt": "Compute (9 * 4) + 10. Reply with only the final number, nothing else.",
+   "operands": [
+    "9",
+    "4",
+    "10"
+   ],
+   "intermediates": [
+    "36"
+   ],
+   "answer": "46",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 22,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "46",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "sign-2066",
+   "variant": "sign",
+   "expr": "(25 - 30) * 3",
+   "prompt": "Compute (25 - 30) * 3. Reply with only the final number, nothing else.",
+   "operands": [
+    "25",
+    "30",
+    "3"
+   ],
+   "intermediates": [
+    "-5"
+   ],
+   "answer": "-15",
+   "tolerance": "exact",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "-15",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "sign-2190",
+   "variant": "sign",
+   "expr": "(20 - 21) * 2",
+   "prompt": "Compute (20 - 21) * 2. Reply with only the final number, nothing else.",
+   "operands": [
+    "20",
+    "21",
+    "2"
+   ],
+   "intermediates": [
+    "-1"
+   ],
+   "answer": "-2",
+   "tolerance": "exact",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "-2",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "sign-2235",
+   "variant": "sign",
+   "expr": "(20 - 25) * 4",
+   "prompt": "Compute (20 - 25) * 4. Reply with only the final number, nothing else.",
+   "operands": [
+    "20",
+    "25",
+    "4"
+   ],
+   "intermediates": [
+    "-5"
+   ],
+   "answer": "-20",
+   "tolerance": "exact",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "-20",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "sign-2337",
+   "variant": "sign",
+   "expr": "(20 - 25) * 3",
+   "prompt": "Compute (20 - 25) * 3. Reply with only the final number, nothing else.",
+   "operands": [
+    "20",
+    "25",
+    "3"
+   ],
+   "intermediates": [
+    "-5"
+   ],
+   "answer": "-15",
+   "tolerance": "exact",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "-15",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "sign-2575",
+   "variant": "sign",
+   "expr": "(18 - 20) * 5",
+   "prompt": "Compute (18 - 20) * 5. Reply with only the final number, nothing else.",
+   "operands": [
+    "18",
+    "20",
+    "5"
+   ],
+   "intermediates": [
+    "-2"
+   ],
+   "answer": "-10",
+   "tolerance": "exact",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "-10",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "sign-2594",
+   "variant": "sign",
+   "expr": "(13 - 15) * 5",
+   "prompt": "Compute (13 - 15) * 5. Reply with only the final number, nothing else.",
+   "operands": [
+    "13",
+    "15",
+    "5"
+   ],
+   "intermediates": [
+    "-2"
+   ],
+   "answer": "-10",
+   "tolerance": "exact",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "-10",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "sign-2613",
+   "variant": "sign",
+   "expr": "(15 - 20) * 4",
+   "prompt": "Compute (15 - 20) * 4. Reply with only the final number, nothing else.",
+   "operands": [
+    "15",
+    "20",
+    "4"
+   ],
+   "intermediates": [
+    "-5"
+   ],
+   "answer": "-20",
+   "tolerance": "exact",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "-20",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "sign-2620",
+   "variant": "sign",
+   "expr": "(10 - 15) * 4",
+   "prompt": "Compute (10 - 15) * 4. Reply with only the final number, nothing else.",
+   "operands": [
+    "10",
+    "15",
+    "4"
+   ],
+   "intermediates": [
+    "-5"
+   ],
+   "answer": "-20",
+   "tolerance": "exact",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "-20",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "sign-2647",
+   "variant": "sign",
+   "expr": "(20 - 28) * 2",
+   "prompt": "Compute (20 - 28) * 2. Reply with only the final number, nothing else.",
+   "operands": [
+    "20",
+    "28",
+    "2"
+   ],
+   "intermediates": [
+    "-8"
+   ],
+   "answer": "-16",
+   "tolerance": "exact",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "-16",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "sign-2795",
+   "variant": "sign",
+   "expr": "(10 - 15) * 3",
+   "prompt": "Compute (10 - 15) * 3. Reply with only the final number, nothing else.",
+   "operands": [
+    "10",
+    "15",
+    "3"
+   ],
+   "intermediates": [
+    "-5"
+   ],
+   "answer": "-15",
+   "tolerance": "exact",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "-15",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "sign-3022",
+   "variant": "sign",
+   "expr": "(17 - 18) * 2",
+   "prompt": "Compute (17 - 18) * 2. Reply with only the final number, nothing else.",
+   "operands": [
+    "17",
+    "18",
+    "2"
+   ],
+   "intermediates": [
+    "-1"
+   ],
+   "answer": "-2",
+   "tolerance": "exact",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "-2",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "sign-3069",
+   "variant": "sign",
+   "expr": "(9 - 10) * 4",
+   "prompt": "Compute (9 - 10) * 4. Reply with only the final number, nothing else.",
+   "operands": [
+    "9",
+    "10",
+    "4"
+   ],
+   "intermediates": [
+    "-1"
+   ],
+   "answer": "-4",
+   "tolerance": "exact",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "-4",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "sign-3094",
+   "variant": "sign",
+   "expr": "(10 - 11) * 2",
+   "prompt": "Compute (10 - 11) * 2. Reply with only the final number, nothing else.",
+   "operands": [
+    "10",
+    "11",
+    "2"
+   ],
+   "intermediates": [
+    "-1"
+   ],
+   "answer": "-2",
+   "tolerance": "exact",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "-2",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "signpair-1650",
+   "variant": "signpair",
+   "expr": "(30 - 33) * 2",
+   "prompt": "Compute (30 - 33) * 2. Reply with only the final number, nothing else.",
+   "operands": [
+    "30",
+    "33",
+    "2"
+   ],
+   "intermediates": [
+    "-3"
+   ],
+   "answer": "-6",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "-6",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "signpair-1811",
+   "variant": "signpair",
+   "expr": "(40 - 48) * 2",
+   "prompt": "Compute (40 - 48) * 2. Reply with only the final number, nothing else.",
+   "operands": [
+    "40",
+    "48",
+    "2"
+   ],
+   "intermediates": [
+    "-8"
+   ],
+   "answer": "-16",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "-16",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "signpair-2080",
+   "variant": "signpair",
+   "expr": "(60 - 61) * 3",
+   "prompt": "Compute (60 - 61) * 3. Reply with only the final number, nothing else.",
+   "operands": [
+    "60",
+    "61",
+    "3"
+   ],
+   "intermediates": [
+    "-1"
+   ],
+   "answer": "-3",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "-3",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "signpair-2293",
+   "variant": "signpair",
+   "expr": "(60 - 68) * 2",
+   "prompt": "Compute (60 - 68) * 2. Reply with only the final number, nothing else.",
+   "operands": [
+    "60",
+    "68",
+    "2"
+   ],
+   "intermediates": [
+    "-8"
+   ],
+   "answer": "-16",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "-16",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "signpair-2388",
+   "variant": "signpair",
+   "expr": "(50 - 75) * 6",
+   "prompt": "Compute (50 - 75) * 6. Reply with only the final number, nothing else.",
+   "operands": [
+    "50",
+    "75",
+    "6"
+   ],
+   "intermediates": [
+    "-25"
+   ],
+   "answer": "-150",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "-150",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "signpair-2414",
+   "variant": "signpair",
+   "expr": "(60 - 61) * 2",
+   "prompt": "Compute (60 - 61) * 2. Reply with only the final number, nothing else.",
+   "operands": [
+    "60",
+    "61",
+    "2"
+   ],
+   "intermediates": [
+    "-1"
+   ],
+   "answer": "-2",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "-2",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "signpair-2748",
+   "variant": "signpair",
+   "expr": "(13 - 14) * 2",
+   "prompt": "Compute (13 - 14) * 2. Reply with only the final number, nothing else.",
+   "operands": [
+    "13",
+    "14",
+    "2"
+   ],
+   "intermediates": [
+    "-1"
+   ],
+   "answer": "-2",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "-2",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "signpair-2962",
+   "variant": "signpair",
+   "expr": "(9 - 10) * 2",
+   "prompt": "Compute (9 - 10) * 2. Reply with only the final number, nothing else.",
+   "operands": [
+    "9",
+    "10",
+    "2"
+   ],
+   "intermediates": [
+    "-1"
+   ],
+   "answer": "-2",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "-2",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "signpair-3034",
+   "variant": "signpair",
+   "expr": "(14 - 15) * 3",
+   "prompt": "Compute (14 - 15) * 3. Reply with only the final number, nothing else.",
+   "operands": [
+    "14",
+    "15",
+    "3"
+   ],
+   "intermediates": [
+    "-1"
+   ],
+   "answer": "-3",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "-3",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "signpair-3063",
+   "variant": "signpair",
+   "expr": "(10 - 15) * 2",
+   "prompt": "Compute (10 - 15) * 2. Reply with only the final number, nothing else.",
+   "operands": [
+    "10",
+    "15",
+    "2"
+   ],
+   "intermediates": [
+    "-5"
+   ],
+   "answer": "-10",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "-10",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "signpair-3115",
+   "variant": "signpair",
+   "expr": "(10 - 19) * 2",
+   "prompt": "Compute (10 - 19) * 2. Reply with only the final number, nothing else.",
+   "operands": [
+    "10",
+    "19",
+    "2"
+   ],
+   "intermediates": [
+    "-9"
+   ],
+   "answer": "-18",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "-18",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "signpair-779",
+   "variant": "signpair",
+   "expr": "(304 - 871) * 10",
+   "prompt": "Compute (304 - 871) * 10. Reply with only the final number, nothing else.",
+   "operands": [
+    "304",
+    "871",
+    "10"
+   ],
+   "intermediates": [
+    "-567"
+   ],
+   "answer": "-5670",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "-5670",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "signpair-851",
+   "variant": "signpair",
+   "expr": "(160 - 884) * 10",
+   "prompt": "Compute (160 - 884) * 10. Reply with only the final number, nothing else.",
+   "operands": [
+    "160",
+    "884",
+    "10"
+   ],
+   "intermediates": [
+    "-724"
+   ],
+   "answer": "-7240",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "structural",
+   "gate": {
+    "greedy_reply": "-7240",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "arithmetic-t0-s0-0215",
    "variant": "subsub",
    "expr": "(93 - 54) - 12",
+   "prompt": "Compute (93 - 54) - 12. Reply with only the final number, nothing else.",
    "operands": [
     "93",
     "54",
     "12"
    ],
-   "first_op": "subtract",
-   "answer": "27",
-   "first_value": "39",
    "intermediates": [
     "39"
    ],
-   "prompt": "Compute (93 - 54) - 12. Reply with only the final number, nothing else.",
+   "answer": "27",
    "tolerance": "rel5pct",
    "cell": {
     "layer": 21,
     "pos": -8
    },
    "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t0-s0-0215",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "only": [
-      "absval",
-      "addmul",
-      "floordiv",
-      "frac",
-      "fracadd",
-      "fraccomp",
-      "fracint",
-      "fracsmall",
-      "muladd",
-      "mulmid",
-      "sign",
-      "signpair",
-      "subsub",
-      "subsubx"
-     ]
-    },
-    "change": "the bank's own operand ranges per variant",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
+   "gate": {
+    "greedy_reply": "27",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
   },
   {
-   "variant": "subsub",
-   "expr": "(87 - 61) - 13",
-   "operands": [
-    "87",
-    "61",
-    "13"
-   ],
-   "first_op": "subtract",
-   "answer": "13",
-   "first_value": "26",
-   "intermediates": [
-    "26"
-   ],
-   "prompt": "Compute (87 - 61) - 13. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t0-s0-0249",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t0",
-    "knobs": {
-     "only": [
-      "absval",
-      "addmul",
-      "floordiv",
-      "frac",
-      "fracadd",
-      "fraccomp",
-      "fracint",
-      "fracsmall",
-      "muladd",
-      "mulmid",
-      "sign",
-      "signpair",
-      "subsub",
-      "subsubx"
-     ]
-    },
-    "change": "the bank's own operand ranges per variant",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(38 - 20) - 9",
-   "operands": [
-    "38",
-    "20",
-    "9"
-   ],
-   "first_op": "subtract",
-   "answer": "9",
-   "first_value": "18",
-   "intermediates": [
-    "18"
-   ],
-   "prompt": "Compute (38 - 20) - 9. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t1-s1000-0197",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t1",
-    "knobs": {
-     "ranges": {
-      "a": [
-       30,
-       79
-      ],
-      "b": [
-       12,
-       49
-      ],
-      "c": [
-       2,
-       9
-      ]
-     }
-    },
-    "change": "smaller operands (2-digit products, 2-digit differences)",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(41 - 34) - 5",
-   "operands": [
-    "41",
-    "34",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "2",
-   "first_value": "7",
-   "intermediates": [
-    "7"
-   ],
-   "prompt": "Compute (41 - 34) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t1-s1000-0227",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t1",
-    "knobs": {
-     "ranges": {
-      "a": [
-       30,
-       79
-      ],
-      "b": [
-       12,
-       49
-      ],
-      "c": [
-       2,
-       9
-      ]
-     }
-    },
-    "change": "smaller operands (2-digit products, 2-digit differences)",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(46 - 30) - 6",
-   "operands": [
-    "46",
-    "30",
-    "6"
-   ],
-   "first_op": "subtract",
-   "answer": "10",
-   "first_value": "16",
-   "intermediates": [
-    "16"
-   ],
-   "prompt": "Compute (46 - 30) - 6. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t1-s1000-0284",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t1",
-    "knobs": {
-     "ranges": {
-      "a": [
-       30,
-       79
-      ],
-      "b": [
-       12,
-       49
-      ],
-      "c": [
-       2,
-       9
-      ]
-     }
-    },
-    "change": "smaller operands (2-digit products, 2-digit differences)",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(29 - 19) - 5",
-   "operands": [
-    "29",
-    "19",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "5",
-   "first_value": "10",
-   "intermediates": [
-    "10"
-   ],
-   "prompt": "Compute (29 - 19) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2000-0108",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(24 - 17) - 6",
-   "operands": [
-    "24",
-    "17",
-    "6"
-   ],
-   "first_op": "subtract",
-   "answer": "1",
-   "first_value": "7",
-   "intermediates": [
-    "7"
-   ],
-   "prompt": "Compute (24 - 17) - 6. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2000-0162",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(30 - 10) - 5",
-   "operands": [
-    "30",
-    "10",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "15",
-   "first_value": "20",
-   "intermediates": [
-    "20"
-   ],
-   "prompt": "Compute (30 - 10) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2000-0178",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(37 - 17) - 5",
-   "operands": [
-    "37",
-    "17",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "15",
-   "first_value": "20",
-   "intermediates": [
-    "20"
-   ],
-   "prompt": "Compute (37 - 17) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2000-0221",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(26 - 11) - 6",
-   "operands": [
-    "26",
-    "11",
-    "6"
-   ],
-   "first_op": "subtract",
-   "answer": "9",
-   "first_value": "15",
-   "intermediates": [
-    "15"
-   ],
-   "prompt": "Compute (26 - 11) - 6. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2000-0395",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(28 - 18) - 5",
-   "operands": [
-    "28",
-    "18",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "5",
-   "first_value": "10",
-   "intermediates": [
-    "10"
-   ],
-   "prompt": "Compute (28 - 18) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2000-0396",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(21 - 14) - 3",
-   "operands": [
-    "21",
-    "14",
-    "3"
-   ],
-   "first_op": "subtract",
-   "answer": "4",
-   "first_value": "7",
-   "intermediates": [
-    "7"
-   ],
-   "prompt": "Compute (21 - 14) - 3. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2001-0048",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
+   "name": "arithmetic-t2-s2001-0089",
    "variant": "subsub",
    "expr": "(22 - 12) - 6",
+   "prompt": "Compute (22 - 12) - 6. Reply with only the final number, nothing else.",
    "operands": [
     "22",
     "12",
     "6"
    ],
-   "first_op": "subtract",
-   "answer": "4",
-   "first_value": "10",
    "intermediates": [
     "10"
    ],
-   "prompt": "Compute (22 - 12) - 6. Reply with only the final number, nothing else.",
+   "answer": "4",
    "tolerance": "rel5pct",
    "cell": {
     "layer": 21,
     "pos": -8
    },
    "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2001-0089",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345"
-   ]
+   "gate": {
+    "greedy_reply": "4",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
   },
   {
-   "variant": "subsub",
-   "expr": "(33 - 16) - 5",
-   "operands": [
-    "33",
-    "16",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "12",
-   "first_value": "17",
-   "intermediates": [
-    "17"
-   ],
-   "prompt": "Compute (33 - 16) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2001-0123",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(25 - 10) - 6",
-   "operands": [
-    "25",
-    "10",
-    "6"
-   ],
-   "first_op": "subtract",
-   "answer": "9",
-   "first_value": "15",
-   "intermediates": [
-    "15"
-   ],
-   "prompt": "Compute (25 - 10) - 6. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2001-0173",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(21 - 10) - 5",
-   "operands": [
-    "21",
-    "10",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "6",
-   "first_value": "11",
-   "intermediates": [
-    "11"
-   ],
-   "prompt": "Compute (21 - 10) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2001-0239",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(32 - 14) - 5",
-   "operands": [
-    "32",
-    "14",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "13",
-   "first_value": "18",
-   "intermediates": [
-    "18"
-   ],
-   "prompt": "Compute (32 - 14) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2001-0256",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(27 - 9) - 5",
-   "operands": [
-    "27",
-    "9",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "13",
-   "first_value": "18",
-   "intermediates": [
-    "18"
-   ],
-   "prompt": "Compute (27 - 9) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2001-0282",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(22 - 15) - 4",
-   "operands": [
-    "22",
-    "15",
-    "4"
-   ],
-   "first_op": "subtract",
-   "answer": "3",
-   "first_value": "7",
-   "intermediates": [
-    "7"
-   ],
-   "prompt": "Compute (22 - 15) - 4. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2001-0316",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(27 - 15) - 4",
-   "operands": [
-    "27",
-    "15",
-    "4"
-   ],
-   "first_op": "subtract",
-   "answer": "8",
-   "first_value": "12",
-   "intermediates": [
-    "12"
-   ],
-   "prompt": "Compute (27 - 15) - 4. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2001-0346",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(28 - 10) - 4",
-   "operands": [
-    "28",
-    "10",
-    "4"
-   ],
-   "first_op": "subtract",
-   "answer": "14",
-   "first_value": "18",
-   "intermediates": [
-    "18"
-   ],
-   "prompt": "Compute (28 - 10) - 4. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2001-0360",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(35 - 11) - 6",
-   "operands": [
-    "35",
-    "11",
-    "6"
-   ],
-   "first_op": "subtract",
-   "answer": "18",
-   "first_value": "24",
-   "intermediates": [
-    "24"
-   ],
-   "prompt": "Compute (35 - 11) - 6. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2001-0379",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
+   "name": "arithmetic-t2-s2001-0398",
    "variant": "subsub",
    "expr": "(24 - 10) - 3",
+   "prompt": "Compute (24 - 10) - 3. Reply with only the final number, nothing else.",
    "operands": [
     "24",
     "10",
     "3"
    ],
-   "first_op": "subtract",
-   "answer": "11",
-   "first_value": "14",
    "intermediates": [
     "14"
    ],
-   "prompt": "Compute (24 - 10) - 3. Reply with only the final number, nothing else.",
+   "answer": "11",
    "tolerance": "rel5pct",
    "cell": {
     "layer": 21,
     "pos": -8
    },
    "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2001-0398",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
+   "gate": {
+    "greedy_reply": "11",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
   },
   {
+   "name": "arithmetic-t2-s2002-0069",
    "variant": "subsub",
    "expr": "(23 - 10) - 3",
+   "prompt": "Compute (23 - 10) - 3. Reply with only the final number, nothing else.",
    "operands": [
     "23",
     "10",
     "3"
    ],
-   "first_op": "subtract",
-   "answer": "10",
-   "first_value": "13",
    "intermediates": [
     "13"
    ],
-   "prompt": "Compute (23 - 10) - 3. Reply with only the final number, nothing else.",
+   "answer": "10",
    "tolerance": "rel5pct",
    "cell": {
     "layer": 21,
     "pos": -8
    },
    "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2002-0069",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
+   "gate": {
+    "greedy_reply": "10",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
   },
   {
+   "name": "arithmetic-t2-s2002-0085",
    "variant": "subsub",
    "expr": "(24 - 11) - 3",
+   "prompt": "Compute (24 - 11) - 3. Reply with only the final number, nothing else.",
    "operands": [
     "24",
     "11",
     "3"
    ],
-   "first_op": "subtract",
-   "answer": "10",
-   "first_value": "13",
    "intermediates": [
     "13"
    ],
-   "prompt": "Compute (24 - 11) - 3. Reply with only the final number, nothing else.",
+   "answer": "10",
    "tolerance": "rel5pct",
    "cell": {
     "layer": 21,
     "pos": -8
    },
    "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2002-0085",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
+   "gate": {
+    "greedy_reply": "10",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
   },
   {
-   "variant": "subsub",
-   "expr": "(22 - 10) - 6",
-   "operands": [
-    "22",
-    "10",
-    "6"
-   ],
-   "first_op": "subtract",
-   "answer": "6",
-   "first_value": "12",
-   "intermediates": [
-    "12"
-   ],
-   "prompt": "Compute (22 - 10) - 6. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2002-0114",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(21 - 12) - 3",
-   "operands": [
-    "21",
-    "12",
-    "3"
-   ],
-   "first_op": "subtract",
-   "answer": "6",
-   "first_value": "9",
-   "intermediates": [
-    "9"
-   ],
-   "prompt": "Compute (21 - 12) - 3. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2002-0130",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(21 - 13) - 6",
-   "operands": [
-    "21",
-    "13",
-    "6"
-   ],
-   "first_op": "subtract",
-   "answer": "2",
-   "first_value": "8",
-   "intermediates": [
-    "8"
-   ],
-   "prompt": "Compute (21 - 13) - 6. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2002-0141",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(36 - 13) - 5",
-   "operands": [
-    "36",
-    "13",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "18",
-   "first_value": "23",
-   "intermediates": [
-    "23"
-   ],
-   "prompt": "Compute (36 - 13) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2002-0151",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(26 - 12) - 5",
-   "operands": [
-    "26",
-    "12",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "9",
-   "first_value": "14",
-   "intermediates": [
-    "14"
-   ],
-   "prompt": "Compute (26 - 12) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2002-0197",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(26 - 10) - 4",
-   "operands": [
-    "26",
-    "10",
-    "4"
-   ],
-   "first_op": "subtract",
-   "answer": "12",
-   "first_value": "16",
-   "intermediates": [
-    "16"
-   ],
-   "prompt": "Compute (26 - 10) - 4. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2002-0234",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(21 - 12) - 4",
-   "operands": [
-    "21",
-    "12",
-    "4"
-   ],
-   "first_op": "subtract",
-   "answer": "5",
-   "first_value": "9",
-   "intermediates": [
-    "9"
-   ],
-   "prompt": "Compute (21 - 12) - 4. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2002-0310",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(25 - 18) - 6",
-   "operands": [
-    "25",
-    "18",
-    "6"
-   ],
-   "first_op": "subtract",
-   "answer": "1",
-   "first_value": "7",
-   "intermediates": [
-    "7"
-   ],
-   "prompt": "Compute (25 - 18) - 6. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2002-0336",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(28 - 17) - 5",
-   "operands": [
-    "28",
-    "17",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "6",
-   "first_value": "11",
-   "intermediates": [
-    "11"
-   ],
-   "prompt": "Compute (28 - 17) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2002-0372",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(27 - 18) - 4",
-   "operands": [
-    "27",
-    "18",
-    "4"
-   ],
-   "first_op": "subtract",
-   "answer": "5",
-   "first_value": "9",
-   "intermediates": [
-    "9"
-   ],
-   "prompt": "Compute (27 - 18) - 4. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2003-0001",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(30 - 19) - 6",
-   "operands": [
-    "30",
-    "19",
-    "6"
-   ],
-   "first_op": "subtract",
-   "answer": "5",
-   "first_value": "11",
-   "intermediates": [
-    "11"
-   ],
-   "prompt": "Compute (30 - 19) - 6. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2003-0049",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(34 - 14) - 5",
-   "operands": [
-    "34",
-    "14",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "15",
-   "first_value": "20",
-   "intermediates": [
-    "20"
-   ],
-   "prompt": "Compute (34 - 14) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2003-0100",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(20 - 11) - 6",
-   "operands": [
-    "20",
-    "11",
-    "6"
-   ],
-   "first_op": "subtract",
-   "answer": "3",
-   "first_value": "9",
-   "intermediates": [
-    "9"
-   ],
-   "prompt": "Compute (20 - 11) - 6. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2003-0104",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(35 - 12) - 5",
-   "operands": [
-    "35",
-    "12",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "18",
-   "first_value": "23",
-   "intermediates": [
-    "23"
-   ],
-   "prompt": "Compute (35 - 12) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2003-0194",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
-   "variant": "subsub",
-   "expr": "(33 - 14) - 5",
-   "operands": [
-    "33",
-    "14",
-    "5"
-   ],
-   "first_op": "subtract",
-   "answer": "14",
-   "first_value": "19",
-   "intermediates": [
-    "19"
-   ],
-   "prompt": "Compute (33 - 14) - 5. Reply with only the final number, nothing else.",
-   "tolerance": "rel5pct",
-   "cell": {
-    "layer": 21,
-    "pos": -8
-   },
-   "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2003-0307",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0358"
-   ]
-  },
-  {
+   "name": "arithmetic-t2-s2003-0345",
    "variant": "subsub",
    "expr": "(29 - 10) - 6",
+   "prompt": "Compute (29 - 10) - 6. Reply with only the final number, nothing else.",
    "operands": [
     "29",
     "10",
     "6"
    ],
-   "first_op": "subtract",
-   "answer": "13",
-   "first_value": "19",
    "intermediates": [
     "19"
    ],
-   "prompt": "Compute (29 - 10) - 6. Reply with only the final number, nothing else.",
+   "answer": "13",
    "tolerance": "rel5pct",
    "cell": {
     "layer": 21,
     "pos": -8
    },
    "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2003-0345",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t2-s2000-0108",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2000-0396",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0089",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0239",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0130",
-    "arithmetic-t2-s2002-0141",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0310",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2002-0372",
-    "arithmetic-t2-s2003-0001",
-    "arithmetic-t2-s2003-0049",
-    "arithmetic-t2-s2003-0104",
-    "arithmetic-t2-s2003-0358"
-   ]
+   "gate": {
+    "greedy_reply": "13",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
   },
   {
+   "name": "subsub-026",
    "variant": "subsub",
-   "expr": "(21 - 12) - 5",
+   "expr": "(76 - 45) - 10",
+   "prompt": "Compute (76 - 45) - 10. Reply with only the final number, nothing else.",
    "operands": [
-    "21",
-    "12",
-    "5"
+    "76",
+    "45",
+    "10"
    ],
-   "first_op": "subtract",
-   "answer": "4",
-   "first_value": "9",
    "intermediates": [
-    "9"
+    "31"
    ],
-   "prompt": "Compute (21 - 12) - 5. Reply with only the final number, nothing else.",
+   "answer": "21",
    "tolerance": "rel5pct",
    "cell": {
     "layer": 21,
     "pos": -8
    },
    "role": "comparison",
-   "single_token_reachable": true,
-   "name": "arithmetic-t2-s2003-0358",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "ranges": {
-      "a": [
-       20,
-       49
-      ],
-      "b": [
-       8,
-       19
-      ],
-      "c": [
-       2,
-       6
-      ]
-     }
-    },
-    "change": "single-digit factors, sums and differences under 50",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
+   "gate": {
+    "greedy_reply": "21",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-033",
+   "variant": "subsub",
+   "expr": "(86 - 32) - 19",
+   "prompt": "Compute (86 - 32) - 19. Reply with only the final number, nothing else.",
+   "operands": [
+    "86",
+    "32",
+    "19"
+   ],
+   "intermediates": [
+    "54"
+   ],
+   "answer": "35",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
    },
-   "null_set": [
-    "arithmetic-t0-s0-0091",
-    "arithmetic-t0-s0-0141",
-    "arithmetic-t0-s0-0215",
-    "arithmetic-t0-s0-0249",
-    "arithmetic-t1-s1000-0197",
-    "arithmetic-t1-s1000-0227",
-    "arithmetic-t1-s1000-0284",
-    "arithmetic-t2-s2000-0162",
-    "arithmetic-t2-s2000-0178",
-    "arithmetic-t2-s2000-0221",
-    "arithmetic-t2-s2000-0395",
-    "arithmetic-t2-s2001-0048",
-    "arithmetic-t2-s2001-0123",
-    "arithmetic-t2-s2001-0173",
-    "arithmetic-t2-s2001-0256",
-    "arithmetic-t2-s2001-0282",
-    "arithmetic-t2-s2001-0316",
-    "arithmetic-t2-s2001-0346",
-    "arithmetic-t2-s2001-0360",
-    "arithmetic-t2-s2001-0379",
-    "arithmetic-t2-s2001-0398",
-    "arithmetic-t2-s2002-0069",
-    "arithmetic-t2-s2002-0085",
-    "arithmetic-t2-s2002-0114",
-    "arithmetic-t2-s2002-0151",
-    "arithmetic-t2-s2002-0197",
-    "arithmetic-t2-s2002-0234",
-    "arithmetic-t2-s2002-0336",
-    "arithmetic-t2-s2003-0100",
-    "arithmetic-t2-s2003-0194",
-    "arithmetic-t2-s2003-0307",
-    "arithmetic-t2-s2003-0345"
-   ]
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "35",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-045",
+   "variant": "subsub",
+   "expr": "(99 - 31) - 11",
+   "prompt": "Compute (99 - 31) - 11. Reply with only the final number, nothing else.",
+   "operands": [
+    "99",
+    "31",
+    "11"
+   ],
+   "intermediates": [
+    "68"
+   ],
+   "answer": "57",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "57",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-058",
+   "variant": "subsub",
+   "expr": "(95 - 33) - 15",
+   "prompt": "Compute (95 - 33) - 15. Reply with only the final number, nothing else.",
+   "operands": [
+    "95",
+    "33",
+    "15"
+   ],
+   "intermediates": [
+    "62"
+   ],
+   "answer": "47",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "47",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-068",
+   "variant": "subsub",
+   "expr": "(94 - 50) - 15",
+   "prompt": "Compute (94 - 50) - 15. Reply with only the final number, nothing else.",
+   "operands": [
+    "94",
+    "50",
+    "15"
+   ],
+   "intermediates": [
+    "44"
+   ],
+   "answer": "29",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "29",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-071",
+   "variant": "subsub",
+   "expr": "(61 - 32) - 16",
+   "prompt": "Compute (61 - 32) - 16. Reply with only the final number, nothing else.",
+   "operands": [
+    "61",
+    "32",
+    "16"
+   ],
+   "intermediates": [
+    "29"
+   ],
+   "answer": "13",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "13",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-075",
+   "variant": "subsub",
+   "expr": "(69 - 30) - 16",
+   "prompt": "Compute (69 - 30) - 16. Reply with only the final number, nothing else.",
+   "operands": [
+    "69",
+    "30",
+    "16"
+   ],
+   "intermediates": [
+    "39"
+   ],
+   "answer": "23",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "23",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-1005",
+   "variant": "subsub",
+   "expr": "(45 - 10) - 9",
+   "prompt": "Compute (45 - 10) - 9. Reply with only the final number, nothing else.",
+   "operands": [
+    "45",
+    "10",
+    "9"
+   ],
+   "intermediates": [
+    "35"
+   ],
+   "answer": "26",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "26",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-1010",
+   "variant": "subsub",
+   "expr": "(39 - 10) - 12",
+   "prompt": "Compute (39 - 10) - 12. Reply with only the final number, nothing else.",
+   "operands": [
+    "39",
+    "10",
+    "12"
+   ],
+   "intermediates": [
+    "29"
+   ],
+   "answer": "17",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "17",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-1030",
+   "variant": "subsub",
+   "expr": "(86 - 25) - 14",
+   "prompt": "Compute (86 - 25) - 14. Reply with only the final number, nothing else.",
+   "operands": [
+    "86",
+    "25",
+    "14"
+   ],
+   "intermediates": [
+    "61"
+   ],
+   "answer": "47",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "47",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-1032",
+   "variant": "subsub",
+   "expr": "(62 - 23) - 16",
+   "prompt": "Compute (62 - 23) - 16. Reply with only the final number, nothing else.",
+   "operands": [
+    "62",
+    "23",
+    "16"
+   ],
+   "intermediates": [
+    "39"
+   ],
+   "answer": "23",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "23",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-1036",
+   "variant": "subsub",
+   "expr": "(72 - 15) - 12",
+   "prompt": "Compute (72 - 15) - 12. Reply with only the final number, nothing else.",
+   "operands": [
+    "72",
+    "15",
+    "12"
+   ],
+   "intermediates": [
+    "57"
+   ],
+   "answer": "45",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "45",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-1057",
+   "variant": "subsub",
+   "expr": "(83 - 26) - 13",
+   "prompt": "Compute (83 - 26) - 13. Reply with only the final number, nothing else.",
+   "operands": [
+    "83",
+    "26",
+    "13"
+   ],
+   "intermediates": [
+    "57"
+   ],
+   "answer": "44",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "44",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-1066",
+   "variant": "subsub",
+   "expr": "(88 - 35) - 16",
+   "prompt": "Compute (88 - 35) - 16. Reply with only the final number, nothing else.",
+   "operands": [
+    "88",
+    "35",
+    "16"
+   ],
+   "intermediates": [
+    "53"
+   ],
+   "answer": "37",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "37",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-1072",
+   "variant": "subsub",
+   "expr": "(80 - 45) - 11",
+   "prompt": "Compute (80 - 45) - 11. Reply with only the final number, nothing else.",
+   "operands": [
+    "80",
+    "45",
+    "11"
+   ],
+   "intermediates": [
+    "35"
+   ],
+   "answer": "24",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "24",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-1079",
+   "variant": "subsub",
+   "expr": "(84 - 32) - 15",
+   "prompt": "Compute (84 - 32) - 15. Reply with only the final number, nothing else.",
+   "operands": [
+    "84",
+    "32",
+    "15"
+   ],
+   "intermediates": [
+    "52"
+   ],
+   "answer": "37",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "37",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-410",
+   "variant": "subsub",
+   "expr": "(62 - 22) - 14",
+   "prompt": "Compute (62 - 22) - 14. Reply with only the final number, nothing else.",
+   "operands": [
+    "62",
+    "22",
+    "14"
+   ],
+   "intermediates": [
+    "40"
+   ],
+   "answer": "26",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "26",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-414",
+   "variant": "subsub",
+   "expr": "(60 - 29) - 11",
+   "prompt": "Compute (60 - 29) - 11. Reply with only the final number, nothing else.",
+   "operands": [
+    "60",
+    "29",
+    "11"
+   ],
+   "intermediates": [
+    "31"
+   ],
+   "answer": "20",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "20",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-422",
+   "variant": "subsub",
+   "expr": "(53 - 22) - 13",
+   "prompt": "Compute (53 - 22) - 13. Reply with only the final number, nothing else.",
+   "operands": [
+    "53",
+    "22",
+    "13"
+   ],
+   "intermediates": [
+    "31"
+   ],
+   "answer": "18",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "18",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-427",
+   "variant": "subsub",
+   "expr": "(68 - 31) - 17",
+   "prompt": "Compute (68 - 31) - 17. Reply with only the final number, nothing else.",
+   "operands": [
+    "68",
+    "31",
+    "17"
+   ],
+   "intermediates": [
+    "37"
+   ],
+   "answer": "20",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "20",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-455",
+   "variant": "subsub",
+   "expr": "(55 - 26) - 12",
+   "prompt": "Compute (55 - 26) - 12. Reply with only the final number, nothing else.",
+   "operands": [
+    "55",
+    "26",
+    "12"
+   ],
+   "intermediates": [
+    "29"
+   ],
+   "answer": "17",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "17",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-466",
+   "variant": "subsub",
+   "expr": "(60 - 24) - 12",
+   "prompt": "Compute (60 - 24) - 12. Reply with only the final number, nothing else.",
+   "operands": [
+    "60",
+    "24",
+    "12"
+   ],
+   "intermediates": [
+    "36"
+   ],
+   "answer": "24",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "24",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-470",
+   "variant": "subsub",
+   "expr": "(68 - 21) - 10",
+   "prompt": "Compute (68 - 21) - 10. Reply with only the final number, nothing else.",
+   "operands": [
+    "68",
+    "21",
+    "10"
+   ],
+   "intermediates": [
+    "47"
+   ],
+   "answer": "37",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "37",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-491",
+   "variant": "subsub",
+   "expr": "(42 - 20) - 5",
+   "prompt": "Compute (42 - 20) - 5. Reply with only the final number, nothing else.",
+   "operands": [
+    "42",
+    "20",
+    "5"
+   ],
+   "intermediates": [
+    "22"
+   ],
+   "answer": "17",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "17",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-500",
+   "variant": "subsub",
+   "expr": "(47 - 25) - 5",
+   "prompt": "Compute (47 - 25) - 5. Reply with only the final number, nothing else.",
+   "operands": [
+    "47",
+    "25",
+    "5"
+   ],
+   "intermediates": [
+    "22"
+   ],
+   "answer": "17",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "17",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-504",
+   "variant": "subsub",
+   "expr": "(87 - 22) - 15",
+   "prompt": "Compute (87 - 22) - 15. Reply with only the final number, nothing else.",
+   "operands": [
+    "87",
+    "22",
+    "15"
+   ],
+   "intermediates": [
+    "65"
+   ],
+   "answer": "50",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "50",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-512",
+   "variant": "subsub",
+   "expr": "(78 - 13) - 14",
+   "prompt": "Compute (78 - 13) - 14. Reply with only the final number, nothing else.",
+   "operands": [
+    "78",
+    "13",
+    "14"
+   ],
+   "intermediates": [
+    "65"
+   ],
+   "answer": "51",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "51",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-527",
+   "variant": "subsub",
+   "expr": "(58 - 20) - 11",
+   "prompt": "Compute (58 - 20) - 11. Reply with only the final number, nothing else.",
+   "operands": [
+    "58",
+    "20",
+    "11"
+   ],
+   "intermediates": [
+    "38"
+   ],
+   "answer": "27",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "27",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-537",
+   "variant": "subsub",
+   "expr": "(50 - 22) - 12",
+   "prompt": "Compute (50 - 22) - 12. Reply with only the final number, nothing else.",
+   "operands": [
+    "50",
+    "22",
+    "12"
+   ],
+   "intermediates": [
+    "28"
+   ],
+   "answer": "16",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "16",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-576",
+   "variant": "subsub",
+   "expr": "(56 - 25) - 15",
+   "prompt": "Compute (56 - 25) - 15. Reply with only the final number, nothing else.",
+   "operands": [
+    "56",
+    "25",
+    "15"
+   ],
+   "intermediates": [
+    "31"
+   ],
+   "answer": "16",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "16",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-581",
+   "variant": "subsub",
+   "expr": "(60 - 16) - 15",
+   "prompt": "Compute (60 - 16) - 15. Reply with only the final number, nothing else.",
+   "operands": [
+    "60",
+    "16",
+    "15"
+   ],
+   "intermediates": [
+    "44"
+   ],
+   "answer": "29",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "29",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-584",
+   "variant": "subsub",
+   "expr": "(46 - 12) - 17",
+   "prompt": "Compute (46 - 12) - 17. Reply with only the final number, nothing else.",
+   "operands": [
+    "46",
+    "12",
+    "17"
+   ],
+   "intermediates": [
+    "34"
+   ],
+   "answer": "17",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "17",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-592",
+   "variant": "subsub",
+   "expr": "(75 - 11) - 13",
+   "prompt": "Compute (75 - 11) - 13. Reply with only the final number, nothing else.",
+   "operands": [
+    "75",
+    "11",
+    "13"
+   ],
+   "intermediates": [
+    "64"
+   ],
+   "answer": "51",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "51",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-597",
+   "variant": "subsub",
+   "expr": "(60 - 33) - 14",
+   "prompt": "Compute (60 - 33) - 14. Reply with only the final number, nothing else.",
+   "operands": [
+    "60",
+    "33",
+    "14"
+   ],
+   "intermediates": [
+    "27"
+   ],
+   "answer": "13",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "13",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-614",
+   "variant": "subsub",
+   "expr": "(30 - 20) - 5",
+   "prompt": "Compute (30 - 20) - 5. Reply with only the final number, nothing else.",
+   "operands": [
+    "30",
+    "20",
+    "5"
+   ],
+   "intermediates": [
+    "10"
+   ],
+   "answer": "5",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "5",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-628",
+   "variant": "subsub",
+   "expr": "(58 - 21) - 11",
+   "prompt": "Compute (58 - 21) - 11. Reply with only the final number, nothing else.",
+   "operands": [
+    "58",
+    "21",
+    "11"
+   ],
+   "intermediates": [
+    "37"
+   ],
+   "answer": "26",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "26",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-630",
+   "variant": "subsub",
+   "expr": "(63 - 25) - 14",
+   "prompt": "Compute (63 - 25) - 14. Reply with only the final number, nothing else.",
+   "operands": [
+    "63",
+    "25",
+    "14"
+   ],
+   "intermediates": [
+    "38"
+   ],
+   "answer": "24",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "24",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-632",
+   "variant": "subsub",
+   "expr": "(68 - 12) - 15",
+   "prompt": "Compute (68 - 12) - 15. Reply with only the final number, nothing else.",
+   "operands": [
+    "68",
+    "12",
+    "15"
+   ],
+   "intermediates": [
+    "56"
+   ],
+   "answer": "41",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "41",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-648",
+   "variant": "subsub",
+   "expr": "(82 - 35) - 16",
+   "prompt": "Compute (82 - 35) - 16. Reply with only the final number, nothing else.",
+   "operands": [
+    "82",
+    "35",
+    "16"
+   ],
+   "intermediates": [
+    "47"
+   ],
+   "answer": "31",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "31",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-663",
+   "variant": "subsub",
+   "expr": "(87 - 32) - 15",
+   "prompt": "Compute (87 - 32) - 15. Reply with only the final number, nothing else.",
+   "operands": [
+    "87",
+    "32",
+    "15"
+   ],
+   "intermediates": [
+    "55"
+   ],
+   "answer": "40",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "40",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-664",
+   "variant": "subsub",
+   "expr": "(68 - 40) - 11",
+   "prompt": "Compute (68 - 40) - 11. Reply with only the final number, nothing else.",
+   "operands": [
+    "68",
+    "40",
+    "11"
+   ],
+   "intermediates": [
+    "28"
+   ],
+   "answer": "17",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "17",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-688",
+   "variant": "subsub",
+   "expr": "(77 - 11) - 15",
+   "prompt": "Compute (77 - 11) - 15. Reply with only the final number, nothing else.",
+   "operands": [
+    "77",
+    "11",
+    "15"
+   ],
+   "intermediates": [
+    "66"
+   ],
+   "answer": "51",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "51",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-694",
+   "variant": "subsub",
+   "expr": "(65 - 30) - 15",
+   "prompt": "Compute (65 - 30) - 15. Reply with only the final number, nothing else.",
+   "operands": [
+    "65",
+    "30",
+    "15"
+   ],
+   "intermediates": [
+    "35"
+   ],
+   "answer": "20",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "20",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-703",
+   "variant": "subsub",
+   "expr": "(27 - 14) - 12",
+   "prompt": "Compute (27 - 14) - 12. Reply with only the final number, nothing else.",
+   "operands": [
+    "27",
+    "14",
+    "12"
+   ],
+   "intermediates": [
+    "13"
+   ],
+   "answer": "1",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "1",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-714",
+   "variant": "subsub",
+   "expr": "(54 - 13) - 15",
+   "prompt": "Compute (54 - 13) - 15. Reply with only the final number, nothing else.",
+   "operands": [
+    "54",
+    "13",
+    "15"
+   ],
+   "intermediates": [
+    "41"
+   ],
+   "answer": "26",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "26",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-718",
+   "variant": "subsub",
+   "expr": "(25 - 11) - 8",
+   "prompt": "Compute (25 - 11) - 8. Reply with only the final number, nothing else.",
+   "operands": [
+    "25",
+    "11",
+    "8"
+   ],
+   "intermediates": [
+    "14"
+   ],
+   "answer": "6",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "6",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-751",
+   "variant": "subsub",
+   "expr": "(39 - 10) - 6",
+   "prompt": "Compute (39 - 10) - 6. Reply with only the final number, nothing else.",
+   "operands": [
+    "39",
+    "10",
+    "6"
+   ],
+   "intermediates": [
+    "29"
+   ],
+   "answer": "23",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "23",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-778",
+   "variant": "subsub",
+   "expr": "(39 - 20) - 12",
+   "prompt": "Compute (39 - 20) - 12. Reply with only the final number, nothing else.",
+   "operands": [
+    "39",
+    "20",
+    "12"
+   ],
+   "intermediates": [
+    "19"
+   ],
+   "answer": "7",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "7",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-796",
+   "variant": "subsub",
+   "expr": "(72 - 23) - 11",
+   "prompt": "Compute (72 - 23) - 11. Reply with only the final number, nothing else.",
+   "operands": [
+    "72",
+    "23",
+    "11"
+   ],
+   "intermediates": [
+    "49"
+   ],
+   "answer": "38",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "38",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-809",
+   "variant": "subsub",
+   "expr": "(83 - 50) - 13",
+   "prompt": "Compute (83 - 50) - 13. Reply with only the final number, nothing else.",
+   "operands": [
+    "83",
+    "50",
+    "13"
+   ],
+   "intermediates": [
+    "33"
+   ],
+   "answer": "20",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "20",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-828",
+   "variant": "subsub",
+   "expr": "(47 - 20) - 12",
+   "prompt": "Compute (47 - 20) - 12. Reply with only the final number, nothing else.",
+   "operands": [
+    "47",
+    "20",
+    "12"
+   ],
+   "intermediates": [
+    "27"
+   ],
+   "answer": "15",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "15",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-840",
+   "variant": "subsub",
+   "expr": "(56 - 24) - 12",
+   "prompt": "Compute (56 - 24) - 12. Reply with only the final number, nothing else.",
+   "operands": [
+    "56",
+    "24",
+    "12"
+   ],
+   "intermediates": [
+    "32"
+   ],
+   "answer": "20",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "20",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-844",
+   "variant": "subsub",
+   "expr": "(30 - 12) - 14",
+   "prompt": "Compute (30 - 12) - 14. Reply with only the final number, nothing else.",
+   "operands": [
+    "30",
+    "12",
+    "14"
+   ],
+   "intermediates": [
+    "18"
+   ],
+   "answer": "4",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "4",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-865",
+   "variant": "subsub",
+   "expr": "(69 - 35) - 12",
+   "prompt": "Compute (69 - 35) - 12. Reply with only the final number, nothing else.",
+   "operands": [
+    "69",
+    "35",
+    "12"
+   ],
+   "intermediates": [
+    "34"
+   ],
+   "answer": "22",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "22",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-876",
+   "variant": "subsub",
+   "expr": "(65 - 21) - 17",
+   "prompt": "Compute (65 - 21) - 17. Reply with only the final number, nothing else.",
+   "operands": [
+    "65",
+    "21",
+    "17"
+   ],
+   "intermediates": [
+    "44"
+   ],
+   "answer": "27",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "27",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-879",
+   "variant": "subsub",
+   "expr": "(85 - 58) - 10",
+   "prompt": "Compute (85 - 58) - 10. Reply with only the final number, nothing else.",
+   "operands": [
+    "85",
+    "58",
+    "10"
+   ],
+   "intermediates": [
+    "27"
+   ],
+   "answer": "17",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "17",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-891",
+   "variant": "subsub",
+   "expr": "(87 - 60) - 12",
+   "prompt": "Compute (87 - 60) - 12. Reply with only the final number, nothing else.",
+   "operands": [
+    "87",
+    "60",
+    "12"
+   ],
+   "intermediates": [
+    "27"
+   ],
+   "answer": "15",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "15",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-904",
+   "variant": "subsub",
+   "expr": "(54 - 22) - 15",
+   "prompt": "Compute (54 - 22) - 15. Reply with only the final number, nothing else.",
+   "operands": [
+    "54",
+    "22",
+    "15"
+   ],
+   "intermediates": [
+    "32"
+   ],
+   "answer": "17",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "17",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-910",
+   "variant": "subsub",
+   "expr": "(92 - 45) - 16",
+   "prompt": "Compute (92 - 45) - 16. Reply with only the final number, nothing else.",
+   "operands": [
+    "92",
+    "45",
+    "16"
+   ],
+   "intermediates": [
+    "47"
+   ],
+   "answer": "31",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "31",
+    "greedy_ok": true,
+    "sampled_correct": 8,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-950",
+   "variant": "subsub",
+   "expr": "(85 - 24) - 15",
+   "prompt": "Compute (85 - 24) - 15. Reply with only the final number, nothing else.",
+   "operands": [
+    "85",
+    "24",
+    "15"
+   ],
+   "intermediates": [
+    "61"
+   ],
+   "answer": "46",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "46",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-959",
+   "variant": "subsub",
+   "expr": "(60 - 35) - 17",
+   "prompt": "Compute (60 - 35) - 17. Reply with only the final number, nothing else.",
+   "operands": [
+    "60",
+    "35",
+    "17"
+   ],
+   "intermediates": [
+    "25"
+   ],
+   "answer": "8",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "8",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-966",
+   "variant": "subsub",
+   "expr": "(73 - 25) - 14",
+   "prompt": "Compute (73 - 25) - 14. Reply with only the final number, nothing else.",
+   "operands": [
+    "73",
+    "25",
+    "14"
+   ],
+   "intermediates": [
+    "48"
+   ],
+   "answer": "34",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "34",
+    "greedy_ok": true,
+    "sampled_correct": 9,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
+  },
+  {
+   "name": "subsub-993",
+   "variant": "subsub",
+   "expr": "(37 - 10) - 16",
+   "prompt": "Compute (37 - 10) - 16. Reply with only the final number, nothing else.",
+   "operands": [
+    "37",
+    "10",
+    "16"
+   ],
+   "intermediates": [
+    "27"
+   ],
+   "answer": "11",
+   "tolerance": "rel5pct",
+   "cell": {
+    "layer": 21,
+    "pos": -8
+   },
+   "role": "comparison",
+   "gate": {
+    "greedy_reply": "11",
+    "greedy_ok": true,
+    "sampled_correct": 10,
+    "sampled": 10,
+    "wrote_intermediate": false
+   }
   }
- ],
- "removed_variant_notes": {
-  "frac": "removed 2026-11-08 (Camila, plan 0083): (p / q) * (p*q*k) scores the decimal p/q, but q cancels, so every model computes p*q*k / q first and no reader ever names p/q; the bank gated on the final answer only"
- }
+ ]
 }
