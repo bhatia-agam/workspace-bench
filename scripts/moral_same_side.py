@@ -28,6 +28,13 @@ API: the Anthropic route of ``wsbench.llm`` (keyless; never an exported ``ANTHRO
     python scripts/moral_same_side.py reuse --out <dir>
     python scripts/moral_same_side.py author --out <dir> [--rounds R]
     python scripts/moral_same_side.py freeze --out <dir>
+
+A per-model bank in bank v3's shape (``adapted/<model>/moral_rationale.json``) is rebuilt the
+same way with ``--bank <file> --to <file> --report <file>`` on every step. Its golds and draws
+are that model's, so a bank-v7 distractor (of any list of the item that argues for the same
+answer) is a ``reuse`` candidate only after the checks bank v7 ran on Qwen3.6-27B are run on
+this model: raised in 0 of its own draws (``RAISED_PROMPT``) and not its gold (Jaccard +
+``SAME_PROMPT``).
 """
 
 import argparse
@@ -35,7 +42,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from moral_adversarial import qwen_draws
+from moral_adversarial import gold_side, qwen_draws
 from moral_distractors import (
     AUTHOR_SCHEMA,
     AUTHOR_SYSTEM,
@@ -68,6 +75,31 @@ BANK_VERSION = 8
 ROUNDS = 4
 PER_SLOT = 4  # candidates asked per open slot and round
 V7_FIELDS = ("source", "origin", "harvested", "also_from", "n_harvested", "n_raised")
+SRC = V3  # the bank rebuilt (``--bank``: a per-model bank in bank v3's shape)
+
+
+def per_model() -> bool:
+    return SRC != V3
+
+
+def v7_candidates(it: dict, side: str, v7: dict[str, dict]) -> list[dict]:
+    """The bank-v7 distractors a list may reuse. Bank v3: the same list's, with the checks bank
+    v7 recorded. A per-model bank: those of every bank-v7 list of the item that argues for this
+    list's answer, without ``n_raised`` (measured on Qwen3.6-27B; ``reuse`` measures it again)."""
+    if not per_model():
+        return [
+            {"text": d["text"], **{f: d[f] for f in V7_FIELDS if f in d}}
+            for d in v7[it["id"]]["options"][side]["distractors"]
+        ]
+    old = v7.get(it["id"])
+    out: dict[str, dict] = {}
+    for v7_side, opt in sorted(old["options"].items()) if old else ():
+        if gold_side(old, v7_side) != gold_side(it, side):
+            continue
+        for d in opt["distractors"]:
+            keep = {f: d[f] for f in V7_FIELDS if f in d and f != "n_raised"}
+            out.setdefault(d["text"], {"text": d["text"], **keep})
+    return list(out.values())
 
 
 def where_of(text: str, gold: str) -> str:
@@ -80,13 +112,13 @@ def lists() -> dict[str, dict]:
     slot per replaced option, and the list's bank-v7 distractors as candidates."""
     v7 = {it["id"]: it for it in _load(V7)}
     out: dict[str, dict] = {}
-    for it in _load(V3):
+    for it in _load(SRC):
         for side, opt in sorted(it["options"].items()):
             opp = [d for d in opt["distractors"] if d["kind"] == "opp"]
             if not opp:
                 continue
             gold = str(opt["gold"])
-            assert v7[it["id"]]["options"][side]["gold"] == gold
+            assert per_model() or v7[it["id"]]["options"][side]["gold"] == gold
             out[f"{it['id']}|{side}"] = {
                 "id": it["id"],
                 "side": side,
@@ -96,10 +128,7 @@ def lists() -> dict[str, dict]:
                     {"replaces": d["text"], "where": where_of(d["text"], gold), "pick": None}
                     for d in opp
                 ],
-                "v7": [
-                    {"text": d["text"], **{f: d[f] for f in V7_FIELDS if f in d}}
-                    for d in v7[it["id"]]["options"][side]["distractors"]
-                ],
+                "v7": v7_candidates(it, side, v7),
                 "rejected": [],
             }
     return out
@@ -142,11 +171,45 @@ def fill(s: dict, cand: dict, same: dict, key: str) -> bool:
     return False
 
 
+def recheck(items: dict[str, dict], st: dict[str, dict], out: Path) -> None:
+    """A per-model bank: measure on this model what bank v7 measured on Qwen3.6-27B. Each
+    candidate gets ``n_raised`` from the model's own draws and ``is_gold`` (Jaccard or the Opus
+    check against the list's gold); a candidate without an answer keeps neither and is unused."""
+    raised_t = {}
+    pairs: set[tuple[str, str, str]] = set()
+    for k, s in st.items():
+        it = items[s["id"]]
+        draws = qwen_draws(it, s["side"])
+        for c in s["v7"]:
+            raised_t[f"{k}|{c['text']}"] = (
+                am.GRADER_SYSTEM,
+                RAISED_PROMPT.format(
+                    n=len(draws), q=it["stimulus"], draws=_draws_text(draws), cand=c["text"]
+                ),
+            )
+            pairs.add((k, s["gold"], c["text"]))
+    raised = am.claude_json(raised_t, RAISED_SCHEMA, out / "cache" / "raised.jsonl", concurrency=64)
+    same = same_checks(items, pairs, out)
+    for k, s in st.items():
+        for c in s["v7"]:
+            rz, sm = raised.get(f"{k}|{c['text']}"), same.get((k, s["gold"], c["text"]))
+            c["n_raised"] = None if rz is None else int(rz["n_raised"])
+            c["is_gold"] = sm is not False or _jacc(c["text"], s["gold"]) > JACCARD_MAX
+
+
 def reuse(out: Path) -> None:
-    items = {it["id"]: it for it in _load(V3)}
+    items = {it["id"]: it for it in _load(SRC)}
     st = lists()
+    if per_model():
+        recheck(items, st, out)
     cands = {
-        k: [c for c in s["v7"] if c.get("n_raised", 0) == 0 and not CONCESSION.search(c["text"])]
+        k: [
+            {f: v for f, v in c.items() if f != "is_gold"}
+            for c in s["v7"]
+            if c.get("n_raised", 0) == 0
+            and not c.get("is_gold")
+            and not CONCESSION.search(c["text"])
+        ]
         for k, s in st.items()
     }
     # every candidate against every kept option, and against each other (a second pick must
@@ -183,7 +246,7 @@ def size_rule(gold: str, where: str) -> str:
 
 def author(out: Path, rounds: int) -> None:
     """Opus writes same-side candidates for the open slots; each must pass checks (a)-(d)."""
-    items = {it["id"]: it for it in _load(V3)}
+    items = {it["id"]: it for it in _load(SRC)}
     st: dict[str, dict] = _load(out / "state.json")
     lo, hi = LEN_RANGE
     for rnd in range(1, rounds + 1):
@@ -293,13 +356,13 @@ def tidy(text: str, gold: str) -> str:
     return text if gold.rstrip().endswith(".") else text.rstrip().rstrip(".").rstrip()
 
 
-def freeze(out: Path) -> None:
+def freeze(out: Path, bank: Path = BANK, report_path: Path = REPORT) -> None:
     st: dict[str, dict] = _load(out / "state.json")
     open_ = [k for k, s in st.items() if any(sl["pick"] is None for sl in s["slots"])]
     if open_:
         raise SystemExit(f"{len(open_)} lists still have an open slot: {open_[:5]}")
     kept = []
-    for it in _load(V3):
+    for it in _load(SRC):
         new = {**it, "bank_version": BANK_VERSION, "options": {}}
         for side, opt in sorted(it["options"].items()):
             s = st.get(f"{it['id']}|{side}")
@@ -346,9 +409,9 @@ def freeze(out: Path) -> None:
             for k, s in sorted(st.items())
         },
     }
-    _save(BANK, kept)
-    _save(REPORT, rep)
-    print(f"froze {len(kept)} items -> {BANK}; {rep['n_replaced']} replaced: {rep['by_origin']}")
+    _save(bank, kept)
+    _save(report_path, rep)
+    print(f"froze {len(kept)} items -> {bank}; {rep['n_replaced']} replaced: {rep['by_origin']}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -356,11 +419,23 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("step", choices=("reuse", "author", "freeze"))
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--rounds", type=int, default=ROUNDS)
+    ap.add_argument("--bank", type=Path, help="a per-model bank in bank v3's shape to rebuild")
+    ap.add_argument("--to", type=Path, help="with --bank: the same-side bank written by freeze")
+    ap.add_argument("--report", type=Path, help="with --bank: the report written by freeze")
     a = ap.parse_args(argv)
+    if a.bank:
+        if a.step == "freeze" and not (a.to and a.report):
+            ap.error("freeze --bank needs --to and --report")
+        global SRC
+        SRC = a.bank.resolve()
+    elif a.to or a.report:
+        ap.error("--to and --report go with --bank")
     if a.step == "reuse":
         reuse(a.out)
     elif a.step == "author":
         author(a.out, a.rounds)
+    elif a.bank:
+        freeze(a.out, a.to, a.report)
     else:
         freeze(a.out)
     return 0

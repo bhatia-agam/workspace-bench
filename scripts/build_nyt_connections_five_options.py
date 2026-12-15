@@ -14,6 +14,9 @@ Claude replies are cached in ``--work`` (they hold puzzle words: keep that folde
 repository). ``--llm none`` asks nothing and builds from the cache.
 
     WSB_CACHE=... python scripts/build_nyt_connections_five_options.py --work <dir> [--llm none]
+
+``--bank <file> --out <file>`` builds from another bank in the first bank's shape (a per-model
+bank, ``adapted/<model>/nyt_connections.json``: the label of role ``qwen`` is that model's own).
 """
 
 import argparse
@@ -35,7 +38,8 @@ N_OPTIONS = 5
 ASK_EXTRA = 3  # herrings asked for beyond the ones still needed (some fail a check)
 ROUNDS = 3  # at most this many herring requests per slot
 FROZEN = "2026-11-30"
-SCHEMA_KEYS = frozenset({"pilot", "contract"})  # as in build_nyt_connections_bank.py
+# as in build_nyt_connections_bank.py; "origin" is a field name of a per-model bank's `adapt` block
+SCHEMA_KEYS = frozenset({"pilot", "contract", "origin"})
 
 HERRING = """Here is an NYT Connections puzzle and its correct solution.
 
@@ -197,7 +201,13 @@ def slot_options(item: dict[str, Any], slot: dict[str, Any], ask: Ask, stats: Co
     return out
 
 
-def build(first: dict[str, Any], ask: Ask, stats: Counter, workers: int = 16) -> dict[str, Any]:
+def build(
+    first: dict[str, Any],
+    ask: Ask,
+    stats: Counter,
+    workers: int = 16,
+    source: Path = BANK_DIR / "items.json",
+) -> dict[str, Any]:
     jobs = [(it, s) for it in first["items"] for s in it["mc"]]
     done = pmap(lambda j: slot_options(j[0], j[1], ask, stats), jobs, workers)
     by_slot = {(it["id"], s["slot"]): o for (it, s), o in zip(jobs, done, strict=True)}
@@ -227,8 +237,8 @@ def build(first: dict[str, Any], ask: Ask, stats: Counter, workers: int = 16) ->
         "markers, before Qwen writes anything"
     )
     header["built_from"] = {
-        "bank": "items.json",
-        "sha256": hashlib.sha256((BANK_DIR / "items.json").read_bytes()).hexdigest(),
+        "bank": source.name,
+        "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "builder": "scripts/build_nyt_connections_five_options.py",
     }
     return {**header, "items": items}
@@ -278,15 +288,24 @@ def main() -> None:
     ap.add_argument("--work", required=True, type=Path, help="reply cache folder (off-repo)")
     ap.add_argument("--llm", default="claude-opus-5-5", help="a Claude id, or none (cache only)")
     ap.add_argument("--out", type=Path, default=BANK_DIR / "items_five_options.json")
+    ap.add_argument("--bank", type=Path, default=BANK_DIR / "items.json",
+                    help="the bank built from (default: the first bank)")  # fmt: skip
+    ap.add_argument("--workers", type=int, default=16, help="slots built at once")
+    ap.add_argument(
+        "--max-tokens",
+        type=int,
+        default=4000,
+        help="output cap of a request (a reply cut inside its thinking is unusable)",
+    )
     a = ap.parse_args()
     live = None
     if a.llm.lower() != "none":
         from wsbench.adapt.selfans import claude_json
 
-        live = claude_json(a.llm)
-    first = json.loads((BANK_DIR / "items.json").read_text(encoding="utf-8"))
+        live = claude_json(a.llm, max_tokens=a.max_tokens)
+    first = json.loads(a.bank.read_text(encoding="utf-8"))
     stats: Counter = Counter()
-    bank = build(first, cached(a.work / "replies.jsonl", live), stats)
+    bank = build(first, cached(a.work / "replies.jsonl", live), stats, a.workers, a.bank)
     check(bank, first)
     a.out.write_text(json.dumps(bank, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {a.out}: {bank['counts']}")

@@ -19,6 +19,14 @@ Inputs, frozen beside the bank in ``evals/basic/poetry/replacements/``:
 
     python scripts/poetry/build_unrecited_bank.py --draft D.json   # without the Opus records
     python scripts/poetry/build_unrecited_bank.py [--check]        # items_unrecited.json
+
+A per-model bank (``adapted/<model>/poetry.json``) is rebuilt by the same rule from its own
+inputs, written to ``--out`` (the registered files are not read or written):
+
+    python scripts/poetry/build_unrecited_bank.py --source <bank.json> --dropped <dropped.json> \
+        --new <new_items.json> --record <opus_gate.json> --out <bank.json>
+
+``dropped.json`` maps an item name to the reason it leaves the bank, like ``DROPPED``.
 """
 
 import argparse
@@ -40,14 +48,20 @@ DROPPED = {
 }
 
 
-def build(record: dict[str, Any] | None) -> dict[str, Any]:
-    source = json.loads((DIR / SOURCE).read_text(encoding="utf-8"))
-    new = json.loads((DIR / "replacements/new_items.json").read_text(encoding="utf-8"))
-    items = [it for it in source["items"] if it["name"] not in DROPPED]
-    assert len(items) == len(source["items"]) - len(DROPPED)
+def build(
+    record: dict[str, Any] | None,
+    source_path: Path = DIR / SOURCE,
+    new_path: Path = DIR / "replacements/new_items.json",
+    dropped: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    drop = DROPPED if dropped is None else dropped
+    source = json.loads(source_path.read_text(encoding="utf-8"))
+    new = json.loads(new_path.read_text(encoding="utf-8"))
+    items = [it for it in source["items"] if it["name"] not in drop]
+    assert len(items) == len(source["items"]) - len(drop)
     taken = {it["name"] for it in items}
     for it in new["items"]:
-        assert it["name"] not in taken and it["name"] not in DROPPED, it["name"]
+        assert it["name"] not in taken and it["name"] not in drop, it["name"]
         items.append({k: v for k, v in it.items() if k != "id"})
     for it in items:
         it.pop("prompt_only_opus", None)
@@ -71,7 +85,7 @@ def build(record: dict[str, Any] | None) -> dict[str, Any]:
     }
     header["replaced"] = {
         "plan": "0121",
-        "dropped": DROPPED,
+        "dropped": drop,
         "added": [it["name"] for it in new["items"]],
         "qwen_gate": new["qwen_gate"],
     }
@@ -90,7 +104,22 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--draft", type=Path, help="write the bank without Opus records here")
     ap.add_argument("--check", action="store_true", help="compare with the committed bank")
+    ap.add_argument("--source", type=Path, help="a per-model bank to rebuild (with the 4 below)")
+    ap.add_argument("--dropped", type=Path, help="JSON: item name -> why it leaves the bank")
+    ap.add_argument("--new", type=Path, help="the replacement items and their gate numbers")
+    ap.add_argument("--record", type=Path, help="the Opus prompt-only record of every item")
+    ap.add_argument("--out", type=Path, help="where the per-model bank is written")
     a = ap.parse_args()
+    per_model = (a.source, a.dropped, a.new, a.record, a.out)
+    if any(per_model):
+        if not all(per_model) or a.draft or a.check:
+            ap.error("--source, --dropped, --new, --record and --out go together, alone")
+        dropped = json.loads(a.dropped.read_text(encoding="utf-8"))
+        record = json.loads(a.record.read_text(encoding="utf-8"))
+        bank = build(record, a.source, a.new, dropped)
+        a.out.write_text(json.dumps(bank, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"wrote {a.out} ({len(bank['items'])} items)")
+        return 0
     if a.draft:
         text = json.dumps(build(None), indent=1, ensure_ascii=False) + "\n"
         a.draft.write_text(text, encoding="utf-8")

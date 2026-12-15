@@ -6,6 +6,14 @@ another option of the item. ``items.json`` is never touched.
 
     python scripts/build_msdm_five_options.py          # write items_five_options.json
     python scripts/build_msdm_five_options.py --check  # the committed file equals a rebuild
+
+A per-model bank (``adapted/<model>/model_specific_directed_modulation.json``) is brought to five
+options the same way, with that model's own answers as the ones a peer must not be:
+
+    python scripts/build_msdm_five_options.py --bank <bank.json> --added <added.json> \
+        --out <out.json>
+
+``added.json`` maps an item id to the options added, like ``ADDED``.
 """
 
 import argparse
@@ -65,21 +73,29 @@ def _norm(s: str) -> str:
     return " ".join(str(s).lower().split())
 
 
-def build() -> dict:
-    bank = json.loads(FIRST.read_text(encoding="utf-8"))
-    unknown = sorted(set(ADDED) - {it["id"] for it in bank["items"]})
+def _answers(g0: dict) -> list[str]:
+    """The answers the bank's model gave for the topic: its samples, its greedy answer and its
+    reveal (a per-model bank names the first two ``samples`` and ``greedy_raw``)."""
+    samples = g0["qwen_samples"] if "qwen_samples" in g0 else g0["samples"]
+    greedy = g0["qwen_greedy_raw"] if "qwen_greedy_raw" in g0 else g0["greedy_raw"]
+    return [*samples, g0["reveal"], greedy, g0["reveal_raw"]]
+
+
+def build(first: Path = FIRST, added: dict[str, list[str]] | None = None) -> dict:
+    added = ADDED if added is None else added
+    bank = json.loads(first.read_text(encoding="utf-8"))
+    unknown = sorted(set(added) - {it["id"] for it in bank["items"]})
     if unknown:
         raise SystemExit(f"ADDED names items the bank does not have: {unknown}")
     for it in bank["items"]:
-        new = ADDED.get(it["id"], [])
+        new = added.get(it["id"], [])
         if len(it["options"]) + len(new) != N_OPTIONS:
             raise SystemExit(f"{it['id']}: {len(it['options'])} + {len(new)} options, need 5")
         # what a peer must not be: an answer the reference model gave, or any listed form of
         # an option the item already has
-        taken = {_norm(s) for s in it["g0"]["qwen_samples"]}
-        taken |= {_norm(it["g0"][k]) for k in ("reveal", "qwen_greedy_raw", "reveal_raw")}
+        taken = {_norm(s) for s in _answers(it["g0"])}
         for o in it["options"]:
-            forms = [o, *it["aliases"].get(o, []), *it["option_units"].get(o, [])]
+            forms = [o, *it.get("aliases", {}).get(o, []), *it["option_units"].get(o, [])]
             taken |= {_norm(f) for f in forms}
         for o in new:
             if _norm(o) in taken:
@@ -87,15 +103,16 @@ def build() -> dict:
             taken.add(_norm(o))
             it["options"].append(o)
             it["option_sources"][o] = [SOURCE]
-            it["aliases"][o] = [o]
+            if "aliases" in it:  # a per-model bank has no alias lists
+                it["aliases"][o] = [o]
             it["option_units"][o] = []  # no regex forms: the judge reads the option's name
     out = dict(bank)
     out["five_options"] = {
         "plan": "plans/0132-msdm-judged.md",
-        "from": FIRST.name,
+        "from": first.name,
         "rule": "every item has five options: the gold and four distractors",
-        "n_items_extended": len(ADDED),
-        "n_options_added": sum(len(v) for v in ADDED.values()),
+        "n_items_extended": len(added),
+        "n_options_added": sum(len(v) for v in added.values()),
         "option_source": SOURCE,
     }
     return out
@@ -104,7 +121,18 @@ def build() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--bank", type=Path, help="a per-model bank to extend (default: items.json)")
+    ap.add_argument("--added", type=Path, help="JSON: item id -> the options added (with --bank)")
+    ap.add_argument("--out", type=Path, help="where the extended per-model bank is written")
     args = ap.parse_args()
+    if args.bank or args.added or args.out:
+        if not (args.bank and args.added and args.out) or args.check:
+            ap.error("--bank, --added and --out go together, without --check")
+        added = json.loads(args.added.read_text(encoding="utf-8"))
+        text = json.dumps(build(args.bank, added), ensure_ascii=False, indent=1) + "\n"
+        args.out.write_text(text, encoding="utf-8")
+        print(f"wrote {args.out} ({len(added)} items extended)")
+        return 0
     text = json.dumps(build(), ensure_ascii=False, indent=1) + "\n"
     if args.check:
         same = FIVE.read_text(encoding="utf-8") == text

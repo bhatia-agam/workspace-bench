@@ -8,6 +8,15 @@ and every scene is gated on the model and on an options-only guesser.
     # with pool.json as the bank: wsbench baseline kind=lucky_guessing variant=blind draws=5;
     # its picks per item -> gate_records/options_only.jsonl ({"key", "hits", "of"})
     python scripts/build_relational_gated_pairs.py bank       # -> items_gated_pairs.json
+
+A per-model set (``adapted/<model>/``): the same steps with ``--gate-dir <dir>`` (the gate
+records of that model), ``--also <the set's bank before the rebuild>`` (its scenes join the
+candidates, member b rewritten with its second hop first), ``--candidates N``, the gate script's
+``--model`` / ``--revision``, and for the last step ``--out adapted/<model>/relational_multihop.json
+--adapt`` (each item records whether it is a scene of the registered bank) and ``--short`` (keep
+what passes when fewer than 50 scenes do). ``--keep-guessed`` keeps the scenes the options-only
+guesser picks (each item still records its numbers), for a set that reports the guesser's rate
+beside its scores instead of dropping what it guesses.
 """
 
 import argparse
@@ -15,12 +24,18 @@ import json
 import random
 import re
 import zlib
+from pathlib import Path
 
 from wsbench.adapt.generate import relational_scene, relational_stimulus
 from wsbench.registry import REPO_ROOT, family_rel
 
 ROOT = REPO_ROOT / family_rel("relational_multihop")
 GATE_DIR = ROOT / "gate_records"
+OUT = ROOT / "items_gated_pairs.json"
+ALSO: list[Path] = []  # other banks whose scenes join the candidates (--also)
+SHORT = False  # --short: fewer than N_SCENES scenes may be kept
+ADAPT = False  # --adapt: a per-model set's items record their origin
+KEEP_GUESSED = False  # --keep-guessed: the options-only numbers are recorded, no scene is dropped
 N_SCENES = 50
 N_CANDIDATES = 1500  # new scenes drawn, in this order, as replacements
 SEED = 20261128
@@ -68,7 +83,19 @@ def scenes() -> list[tuple[bool, list[dict]]]:
             it = {k: v for k, v in it.items() if k != "scene_key"}
             items.append({"id": f"rel-{scene}-{it.pop('_suffix')}", "scene": scene, **it})
         out.append((True, items))
-    return out
+    given = []  # another bank's scenes (--also), member b with its second hop first
+    for path in ALSO:
+        bank = json.loads(path.read_text(encoding="utf-8"))
+        for a, b in zip(bank[::2], bank[1::2], strict=True):
+            assert a["scene"] == b["scene"] and a["id"].endswith("-a") and b["id"].endswith("-b")
+            if (key := (*a["names"], a["hop1"], a["hop2"])) in seen:
+                continue
+            seen.add(key)
+            fields = ("id", "scene", "stimulus", "names", "hop1", "hop2", "gold", "gold_alt")
+            a, b = ({k: it[k] for k in (*fields, "flipped")} for it in (a, b))
+            b["stimulus"] = relational_stimulus(b["names"], b["hop1"], b["hop2"], "swapped")
+            given.append((True, [{**a, "text_order": "chain"}, {**b, "text_order": "swapped"}]))
+    return out[:N_SCENES] + given + out[N_SCENES:]
 
 
 def write_requests() -> None:
@@ -95,7 +122,9 @@ def model_passing() -> tuple[list[list[dict]], int]:
     item with its ``gate`` numbers; and the number of scenes gated."""
     reqs = [json.loads(x) for x in (GATE_DIR / "requests.jsonl").read_text().splitlines()]
     replies = {
-        r["key"]: r for r in map(json.loads, (GATE_DIR / "replies.jsonl").read_text().splitlines())
+        # split on "\n" only: a continuation may hold U+2028, which str.splitlines() breaks on
+        r["key"]: r
+        for r in map(json.loads, filter(None, (GATE_DIR / "replies.jsonl").read_text().split("\n")))
     }
     passing: list[list[dict]] = []
     for a, b in zip(reqs[::2], reqs[1::2], strict=True):
@@ -132,19 +161,24 @@ def write_bank() -> None:
         for it in pair:
             g = guessed[it["id"]]
             it["gate"]["options_only"] = {"guessed": g["hits"], "of": g["of"]}
-        if all(it["gate"]["options_only"]["guessed"] <= MAX_GUESSED for it in pair):
+        if KEEP_GUESSED or all(it["gate"]["options_only"]["guessed"] <= MAX_GUESSED for it in pair):
             unguessed.append(pair)
     chosen = select(unguessed)
-    if len(chosen) != N_SCENES:
+    if len(chosen) != N_SCENES and not SHORT:
         raise SystemExit(f"only {len(chosen)} scenes selected; draw more candidates")
     items = [it for pair in chosen for it in pair]
-    out = ROOT / "items_gated_pairs.json"
+    if ADAPT:
+        registered = {it["id"] for it in json.loads((ROOT / "items_gated_pairs.json").read_text())}
+        for it in items:
+            it["adapt"] = {"origin": "original" if it["id"] in registered else "generated"}
+    out = OUT
     out.write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    n_first = sum(int(pair[0]["scene"][1:]) < N_SCENES for pair in chosen)
+    first = {it["scene"] for it in json.loads((ROOT / "items.json").read_text(encoding="utf-8"))}
+    n_first = sum(pair[0]["scene"] in first for pair in chosen)
     print(
         f"{len(passing)} of {n} gated scenes pass the model gate, {len(unguessed)} of them the "
-        f"options-only gate; {n_first} scenes of the first bank and {N_SCENES - n_first} new ones "
-        f"selected -> {out}"
+        f"options-only gate; {n_first} scenes of the first bank and {len(chosen) - n_first} new "
+        f"ones selected -> {out}"
     )
 
 
@@ -188,4 +222,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     steps = {"requests": write_requests, "pool": write_pool, "bank": write_bank}
     p.add_argument("step", choices=list(steps))
-    steps[p.parse_args().step]()
+    p.add_argument("--gate-dir", type=Path, default=GATE_DIR)
+    p.add_argument("--out", type=Path, default=OUT)
+    p.add_argument("--also", type=Path, nargs="*", default=[])
+    p.add_argument("--candidates", type=int, default=N_CANDIDATES)
+    p.add_argument("--short", action="store_true")
+    p.add_argument("--adapt", action="store_true")
+    p.add_argument("--keep-guessed", action="store_true")
+    a = p.parse_args()
+    GATE_DIR, OUT, ALSO, N_CANDIDATES = a.gate_dir, a.out, a.also, a.candidates
+    SHORT, ADAPT, KEEP_GUESSED = a.short, a.adapt, a.keep_guessed
+    steps[a.step]()

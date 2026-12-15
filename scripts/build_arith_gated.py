@@ -20,8 +20,27 @@ Two steps, with the GPU job between them (replies are committed, so step 2 is re
         --requests evals/computational/arithmetic_intermediates/gate_replies/requests.jsonl \
         --out evals/computational/arithmetic_intermediates/gate_replies/replies.jsonl
     python scripts/build_arith_gated.py bank
+
+A per-model set (``adapted/<model>/``) is rebuilt by the same two steps on its own bank and its
+own model's replies and habit numbers:
+
+    python scripts/build_arith_gated.py requests --source <the set's bank before the rebuild> \
+        --also evals/computational/arithmetic_intermediates/items_gated.json \
+        --gate-dir <dir> --habit <habit.json> --candidates 400
+    modal run scripts/arith_gate_modal.py --model <hf id> --revision <sha> ...
+    python scripts/build_arith_gated.py bank --source ... --also ... --gate-dir <dir> \
+        --habit <habit.json> --out adapted/<model>/arithmetic_intermediates.json
+
+``--habit`` is a JSON file ``{"rule": text, "largest_share": {number: {"first_pick": share,
+"in_first_five": share}}}`` measured on that model's lenses; ``--also`` banks add their questions
+to the candidates, ahead of the generated ones; ``--tiers bank t1 t2`` also draws candidates from
+the adapted-set generator's easier operand ranges, after the bank's own (for a variant the
+source bank holds no question of, the ranges of the ``--also`` banks); ``--short`` lets a
+variant keep fewer questions than its size when the model passes too few.
 """
 
+import argparse
+import datetime as dt
 import json
 import random
 import re
@@ -87,6 +106,19 @@ HABIT_SHARES = {
     144: (0.021, 0.104),
 }
 HABIT = tuple(HABIT_SHARES)
+HABIT_RULE = (
+    "for any of the five lenses' stored full runs on bank v2 (s3d-rl600, "
+    "s3d-distill-step251, nla, jlens, logit_lens; this eval's judge): the lens's first "
+    "pick on >= 5% of the questions, or among its first five picks on >= 10%, counting "
+    "only questions whose intermediate it is not, in either of two runs of the judge; no "
+    "intermediate may be one"
+)
+ALSO: list[Path] = []  # other banks whose questions join the candidates (--also)
+SHORT = False  # --short: a variant may keep fewer questions than its size
+# --tiers: the operand ranges candidates are drawn from, in this order: the source bank's own,
+# then the adapted-set generator's easier ranges (gen_arith.T1, T2) for a model that passes too
+# few questions at the bank's ranges
+TIERS = ["bank"]
 KEPT_FIELDS = (
     "name", "variant", "expr", "prompt", "operands", "intermediates", "answer", "tolerance",
 )  # fmt: skip
@@ -108,27 +140,42 @@ def candidates(header: dict, items: list[dict]) -> list[dict]:
     with the generator's rules (``gen_arith.build``), never an expression v2 holds, never a
     habit number, in a fixed order."""
     ranges = gen_arith.ranges_from_bank(items)
+    if ALSO:  # a variant the source bank holds no question of: its ranges in the --also banks
+        also = [it for p in ALSO for it in json.loads(p.read_text(encoding="utf-8"))["items"]]
+        ranges = {**gen_arith.ranges_from_bank(also), **ranges}
     seen = {it["expr"] for it in items}
     last = dict.fromkeys(header["variants"], 0)
     for it in items:
         last[it["variant"]] = max(last[it["variant"]], int(it["name"].rsplit("-", 1)[1]))
     out = []
-    for variant in sorted(header["variants"]):
-        rng = random.Random(f"{SEED}:{variant}")
-        got = 0
-        for _try in range(200_000):
-            if got == CANDIDATES_PER_VARIANT:
-                break
-            c = gen_arith.build(variant, rng, ranges[variant], header)
-            if c is None or c["expr"] in seen:
+    for path in ALSO:  # another bank's questions, as they are
+        for it in json.loads(path.read_text(encoding="utf-8"))["items"]:
+            if it["expr"] in seen or it["variant"] not in header["variants"]:
                 continue
-            c["intermediates"] = intermediates(c)
-            if habit(c) or len(set(c["intermediates"])) != len(c["intermediates"]):
-                continue
-            seen.add(c["expr"])
-            got += 1
-            c["name"] = f"{variant}-{last[variant] + got:03d}"
-            out.append(c)
+            seen.add(it["expr"])
+            last[it["variant"]] = max(last[it["variant"]], int(it["name"].rsplit("-", 1)[1]))
+            out.append({**it, "tolerance": header["variants"][it["variant"]]["tolerance"]})
+    tiers = {"bank": ranges, "t1": gen_arith.T1, "t2": gen_arith.T2}
+    for tier in TIERS:
+        for variant in sorted(header["variants"]):
+            rng = random.Random(
+                f"{SEED}:{variant}" if tier == "bank" else f"{SEED}:{variant}:{tier}"
+            )
+            got = 0
+            for _try in range(200_000):
+                if got == CANDIDATES_PER_VARIANT:
+                    break
+                c = gen_arith.build(variant, rng, tiers[tier][variant], header)
+                if c is None or c["expr"] in seen:
+                    continue
+                c["intermediates"] = intermediates(c)
+                if habit(c) or len(set(c["intermediates"])) != len(c["intermediates"]):
+                    continue
+                seen.add(c["expr"])
+                got += 1
+                c["name"] = f"{variant}-{last[variant] + got:03d}"
+                out.append(c)
+            last[variant] += got
     return out
 
 
@@ -221,11 +268,11 @@ def build_bank() -> None:
     items, added = [], {}
     for v in variants:
         need = SIZES[v] - len(kept[v])
-        if not 0 <= need <= len(pool[v]):
+        if not 0 <= need <= len(pool[v]) and not (SHORT and need > 0):
             sys.exit(f"{v}: {need} new questions needed, {len(pool[v])} gated candidates")
         new = pool[v][:need]
         added[v] = [it["name"] for it in new]
-        variants[v]["n_items"] = SIZES[v]
+        variants[v]["n_items"] = len(kept[v]) + len(new)
         items += sorted(kept[v] + new, key=lambda it: it["name"])
     reasons: dict[str, int] = {}
     for why in dropped.values():
@@ -234,9 +281,11 @@ def build_bank() -> None:
     header = {
         "family": FAMILY,
         "bank_version": 3,
-        "supersedes": "items_v2.json (frozen; plan 0139)",
+        "supersedes": f"{V2.name} (frozen; plan 0139)",
         "source": bank["source"]
-        + "; gated bank (scripts/build_arith_gated.py): bank v2's questions re-gated, failures "
+        + "; gated bank (scripts/build_arith_gated.py): "
+        + ("bank v2" if V2.name == "items_v2.json" else "the earlier bank")
+        + "'s questions re-gated, failures "
         "and habit-number "
         "questions replaced within their variant by gen_arith candidates, fracsmall and subsubx "
         "dropped and their slots filled the same way in eight other variants",
@@ -269,11 +318,7 @@ def build_bank() -> None:
             "candidates_failed": n_candidates_failed,
         },
         "habit_numbers": {
-            "rule": "for any of the five lenses' stored full runs on bank v2 (s3d-rl600, "
-            "s3d-distill-step251, nla, jlens, logit_lens; this eval's judge): the lens's first "
-            "pick on >= 5% of the questions, or among its first five picks on >= 10%, counting "
-            "only questions whose intermediate it is not, in either of two runs of the judge; no "
-            "intermediate may be one",
+            "rule": HABIT_RULE,
             "numbers": list(HABIT),
             "largest_share": {
                 str(n): {"first_pick": a, "in_first_five": b} for n, (a, b) in HABIT_SHARES.items()
@@ -287,6 +332,8 @@ def build_bank() -> None:
             "added_ids": added,
         },
     }
+    if "adapt" in bank:  # a per-model set: its record, and the date of this build
+        header["adapt"] = {**bank["adapt"], "frozen": str(dt.date.today())}
     for it in items:
         it["gate"] = {k: v for k, v in it["gate"].items() if k != "pass"}
     GATED.write_text(
@@ -301,4 +348,24 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if not re.fullmatch("requests|bank", cmd):
         sys.exit(__doc__)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", type=Path, default=V2, help="the bank whose questions are gated")
+    ap.add_argument("--also", type=Path, nargs="*", default=[])
+    ap.add_argument("--out", type=Path, default=GATED)
+    ap.add_argument("--gate-dir", type=Path, default=GATE_DIR)
+    ap.add_argument("--habit", type=Path, help="measured habit numbers (default: HABIT_SHARES)")
+    ap.add_argument("--candidates", type=int, default=CANDIDATES_PER_VARIANT)
+    ap.add_argument("--short", action="store_true")
+    ap.add_argument("--tiers", nargs="*", choices=("bank", "t1", "t2"), default=TIERS)
+    a = ap.parse_args(sys.argv[2:])
+    V2, GATED, GATE_DIR, ALSO, SHORT = a.source, a.out, a.gate_dir, a.also, a.short
+    CANDIDATES_PER_VARIANT, TIERS = a.candidates, a.tiers
+    if a.habit:
+        measured = json.loads(a.habit.read_text(encoding="utf-8"))
+        HABIT_RULE = measured["rule"]
+        HABIT_SHARES = {
+            (int(n) if float(n).is_integer() else float(n)): (s["first_pick"], s["in_first_five"])
+            for n, s in measured["largest_share"].items()
+        }
+        HABIT = tuple(HABIT_SHARES)
     write_requests() if cmd == "requests" else build_bank()
