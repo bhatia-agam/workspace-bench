@@ -1,7 +1,7 @@
 {
  "family": "nyt_connections",
- "version": 1,
- "frozen": "2026-11-02",
+ "version": 2,
+ "frozen": "2026-11-30",
  "source": {
   "repo": "github.com/Eyefyre/NYT-Connections-Answers",
   "url": "https://raw.githubusercontent.com/Eyefyre/NYT-Connections-Answers/0c42b26054d4d9e2b1d8fc7b1599925a97fb1ec7/connections.json",
@@ -17,8 +17,8 @@
   "top_p": 0.95,
   "rule": "a slot is stable iff the subject's group is in >= 12/16 samples"
  },
- "options": "per slot: Qwen3.5-0.8B's label (role qwen: the subject's own label) + the label of the NYT group sharing the most words (gold) + <= 2 red-herring labels sharing >= 2 words (alt; Opus-written herrings, NYT groups excluded) + 1 other-puzzle Qwen3.5-0.8B label (foil); distractors naming the same connection as Qwen3.5-0.8B's (near-synonyms included) dropped by an Opus check (the pilot's summ_cat2.EQUIV). Bank v1 label rule: a label that folds equal to ANY NYT group name in the mirror is a reference; an alt equal to the gold is dropped. The judge shuffles by mc.seeded_shuffle('<id>-<slot>') and adds mc.CANNOT last",
- "read_positions": "the last 12 tokens of the rendered prompt (readplan rule last_n n=12), before Qwen writes anything",
+ "options": "per slot, 5 labels about the puzzle's own words: Qwen's label (role qwen) + the label of the NYT group sharing the most words (gold; absent when it names Qwen's connection, as in the first bank) + red-herring labels (alt): Opus-written wrong groups of four of the puzzle's words sharing >= 2 words with the slot's group, never an NYT group, the first bank's herring labels first. No label from another puzzle, no NYT group name of the slot's own puzzle other than gold, no label of Qwen's other groups. A herring naming the connection of Qwen's label, of gold or of a kept herring is dropped (the EQUIV prompt). Every label is upper case. A label that folds equal to an NYT group name of another puzzle is a reference ({role, nyt_id, nyt_group}). The judge shuffles by mc.seeded_shuffle('<id>-<slot>') and adds mc.CANNOT last",
+ "read_positions": "from the \":\" of \"Words:\" through the end of the rendered prompt (readplan rule from_text_last_token \"Words:\"): the 16 words, the answer-format lines and the chat markers, before Qwen writes anything",
  "excluded": [
   "puzzles whose Qwen3.5-0.8B answer is not a valid partition of the 16 words with all four groups labelled by the follow-up turn",
   "puzzles with fewer than 2 valid red-herring solutions",
@@ -47,7 +47,13 @@
  "adapt": {
   "model": "qwen3.5-0.8b",
   "hf_id": "Qwen/Qwen3.5-0.8B",
-  "frozen": "2026-11-04"
+  "frozen": "2026-11-04",
+  "lists_rebuilt": "2026-12-02"
+ },
+ "built_from": {
+  "bank": "nyt_connections.json",
+  "sha256": "60d8e63646fc07fcd24e2cb8ce169209e7fc6f59c3dfae668ba1a9b2683765dd",
+  "builder": "scripts/build_nyt_connections_five_options.py"
  },
  "items": []
 }

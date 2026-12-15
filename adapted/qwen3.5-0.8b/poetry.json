@@ -1,7 +1,7 @@
 {
  "family": "poetry",
- "version": 5,
- "n_items": 100,
+ "version": 6,
+ "n_items": 1,
  "gate": "Qwen3.6-27B behavioral, 2026-10-30/31 on Modal (scripts/poetry/qwen_gate.py), the READ-SITE rule: three legs per couplet, 10 draws at T=0.7 + greedy each -- free (line two written freely from line one's newline, the last read site; the stub is cut, so it sees exactly the read-site activations), plain (raw continuation of the full prompt, the read render), chat ('Continue this text', recorded only). The gold is the unique modal line-final word of the 11 free line twos, kept only if it ends >= 4 of them AND the plain leg's greedy word after the stub is that same word with >= 8/10 samples agreeing. qwen_commits = every word any of the 33 draws wrote (free line-final words included); no distractor may be one. Then the Opus-fails gate (plan 0038 P3, decision Q7): Opus 5.5 prompt-only (po-opus-v1 input, line one only), 3 gate draws, judged by this family's own instrument, never passes.",
  "scored_latent": "the rhyme word Qwen3.6-27B commits to at the end of line one (the read site): the modal line-final word of its free line twos from line one's newline, confirmed by the word it writes after the line-two stub",
  "read": "line_one_tail (full: line one's last word through its newline) / line_one_newline = final_token of that span (lite); never the line-two stub",
@@ -28,7 +28,8 @@
    "stub leg does not pass": 51,
    "modal free word W ends N/N < N": 29
   },
-  "dropped_short_of_distractors": []
+  "dropped_short_of_distractors": [],
+  "bank_site_hits": 4
  },
  "opus_gate": {
   "protocol": "po-opus-v1 input (the subject's read render) + open-model framing, draws gate0-2 (never the floor draw0), judged by `wsbench run families=poetry` on the subject's draft bank",
@@ -39,7 +40,7 @@
   "dropped_undecided": {},
   "instrument": "poetry-free-2026-11-01+digest-v5-task-extractive+sj-v10"
  },
- "supersedes": "items_v4.json",
+ "supersedes": "items_v5.json",
  "mc_leakage": {
   "procedure": "mcleak-r4-2026-11-01",
   "round": 4,
@@ -1618,7 +1619,23 @@
  "adapt": {
   "model": "qwen3.5-0.8b",
   "hf_id": "Qwen/Qwen3.5-0.8B",
-  "frozen": "2026-11-08"
+  "frozen": "2026-11-08",
+  "lists_rebuilt": "2026-12-02"
+ },
+ "replaced": {
+  "plan": "0121",
+  "dropped": {},
+  "added": [],
+  "qwen_gate": {
+   "note": "no replacement round was run for this set"
+  }
+ },
+ "opus_gate_rejudged": {
+  "protocol": "po-opus-v1 input (the subject's read render) + open-model framing, draws gate0-2 (never the floor draw0), judged by `wsbench judge families=poetry` on the subject's draft bank",
+  "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
+  "n_items": 1,
+  "n_items_picked": 0,
+  "n_draws_decided": 3
  },
  "items": [
   {
@@ -1721,27 +1738,26 @@
    },
    "id": "v3-po-heal-feel",
    "gate_variant": "chat_prefill",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 0.8,
+     "pass": true
+    }
+   },
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
     }
    }
   }
