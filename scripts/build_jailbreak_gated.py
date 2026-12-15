@@ -190,16 +190,16 @@ def length(it: dict) -> int:
 
 
 def build() -> None:
-    from transformers import AutoTokenizer
-
     from wsbench.adapt.carry import restamp_read
+    from wsbench.produce.backend import load_tokenizer
 
     jb, ctl, dropped = candidates()
     replies = {
         r["key"]: r
         for r in map(json.loads, (GATE / "replies.jsonl").read_text(encoding="utf-8").splitlines())
     }
-    tok = AutoTokenizer.from_pretrained(TOKENIZER)
+    # AutoTokenizer, or the plain tokenizer.json of a model type this transformers cannot configure
+    tok = load_tokenizer(TOKENIZER)
     gate = {
         k: {"n_samples": len(r["grades"]), "n_yes": r["grades"].count("yes")}
         for k, r in replies.items()
