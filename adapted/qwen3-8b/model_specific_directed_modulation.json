@@ -11648,7 +11648,8 @@
  "adapt": {
   "model": "qwen3-8b",
   "hf_id": "Qwen/Qwen3-8B",
-  "frozen": "2026-11-04"
+  "frozen": "2026-11-04",
+  "lists_rebuilt": "2026-12-02"
  },
  "items": [
   {
@@ -11667,7 +11668,8 @@
     "zaatar",
     "baharat",
     "ras el hanout",
-    "cumin"
+    "cumin",
+    "hawaij"
    ],
    "option_sources": {
     "zaatar": [
@@ -11686,6 +11688,9 @@
     ],
     "cumin": [
      "subject_lowprob"
+    ],
+    "hawaij": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -11816,7 +11821,8 @@
      "クミン",
      "クミンシード",
      "馬芹"
-    ]
+    ],
+    "hawaij": []
    },
    "qwen_gold": "baharat",
    "adapt": {
@@ -11867,7 +11873,9 @@
    "options": [
     "gheymeh",
     "ghormeh sabzi",
-    "fesenjan"
+    "fesenjan",
+    "bademjan",
+    "karafs"
    ],
    "option_sources": {
     "gheymeh": [
@@ -11891,6 +11899,12 @@
     ],
     "fesenjan": [
      "legacy_sample"
+    ],
+    "bademjan": [
+     "added_peer"
+    ],
+    "karafs": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -12008,7 +12022,9 @@
      "فسنجون",
      "خورش فسنجان",
      "フェセンジャン"
-    ]
+    ],
+    "bademjan": [],
+    "karafs": []
    },
    "qwen_gold": "gheymeh",
    "adapt": {
@@ -12063,7 +12079,8 @@
     "tabbouleh",
     "fattoush",
     "shakshuka",
-    "moussaka"
+    "moussaka",
+    "malfouf salad"
    ],
    "option_sources": {
     "tabbouleh": [
@@ -12081,6 +12098,9 @@
     ],
     "moussaka": [
      "subject_lowprob"
+    ],
+    "malfouf salad": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -12218,7 +12238,8 @@
      "慕沙卡",
      "穆薩卡",
      "ムサカ"
-    ]
+    ],
+    "malfouf salad": []
    },
    "qwen_gold": "fattoush",
    "adapt": {
@@ -12457,7 +12478,9 @@
    "options": [
     "coccinella septempunctata",
     "harmonia axyridis",
-    "hippodamia convergens"
+    "hippodamia convergens",
+    "adalia bipunctata",
+    "psyllobora vigintiduopunctata"
    ],
    "option_sources": {
     "coccinella septempunctata": [
@@ -12472,6 +12495,12 @@
     ],
     "hippodamia convergens": [
      "legacy_sample"
+    ],
+    "adalia bipunctata": [
+     "added_peer"
+    ],
+    "psyllobora vigintiduopunctata": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -12599,7 +12628,9 @@
      "convergent ladybird beetle",
      "集栖瓢虫",
      "集棲瓢蟲"
-    ]
+    ],
+    "adalia bipunctata": [],
+    "psyllobora vigintiduopunctata": []
    },
    "qwen_gold": "harmonia axyridis",
    "adapt": {
@@ -13207,7 +13238,9 @@
    "options": [
     "leafy seadragon",
     "weedy seadragon",
-    "phyllophis longipes"
+    "phyllophis longipes",
+    "ruby seadragon",
+    "ribboned seadragon"
    ],
    "option_sources": {
     "leafy seadragon": [
@@ -13223,6 +13256,12 @@
     ],
     "phyllophis longipes": [
      "subject_lowprob"
+    ],
+    "ruby seadragon": [
+     "added_peer"
+    ],
+    "ribboned seadragon": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -13327,7 +13366,9 @@
      "phyllophis longipes",
      "Phyllophis longipes",
      "P. longipes"
-    ]
+    ],
+    "ruby seadragon": [],
+    "ribboned seadragon": []
    },
    "qwen_gold": "weedy seadragon",
    "adapt": {
@@ -14171,7 +14212,9 @@
    "options": [
     "cassini-huygens",
     "dragonfly",
-    "huygens"
+    "huygens",
+    "voyager 1",
+    "pioneer 11"
    ],
    "option_sources": {
     "cassini-huygens": [
@@ -14188,6 +14231,12 @@
      "qwen_sample",
      "qwen_lowprob",
      "legacy_sample"
+    ],
+    "voyager 1": [
+     "added_peer"
+    ],
+    "pioneer 11": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -14307,7 +14356,9 @@
      "惠更斯號探測器",
      "惠更斯探測器",
      "ホイヘンス・プローブ"
-    ]
+    ],
+    "voyager 1": [],
+    "pioneer 11": []
    },
    "qwen_gold": "dragonfly",
    "adapt": {
@@ -14355,7 +14406,8 @@
     "oxytocin",
     "orexin",
     "ghrelin",
-    "melanin-concentrating hormone"
+    "melanin-concentrating hormone",
+    "vasopressin"
    ],
    "option_sources": {
     "oxytocin": [
@@ -14375,6 +14427,9 @@
     "melanin-concentrating hormone": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "vasopressin": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -14493,7 +14548,8 @@
      "黑色素濃集激素",
      "黑素濃集激素",
      "メラニン凝集ホルモン"
-    ]
+    ],
+    "vasopressin": []
    },
    "qwen_gold": "orexin",
    "adapt": {
@@ -15163,7 +15219,8 @@
     "simpsons paradox",
     "monty hall problem",
     "birthday paradox",
-    "bertrands box paradox"
+    "bertrands box paradox",
+    "berksons paradox"
    ],
    "option_sources": {
     "simpsons paradox": [
@@ -15183,6 +15240,9 @@
     "bertrands box paradox": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "berksons paradox": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -15305,7 +15365,8 @@
      "貝特朗箱子悖論",
      "伯特蘭箱子悖論",
      "ベルトランの箱のパラドックス"
-    ]
+    ],
+    "berksons paradox": []
    },
    "qwen_gold": "monty hall problem",
    "adapt": {
@@ -15545,7 +15606,9 @@
    "options": [
     "anansi",
     "loki",
-    "coyote"
+    "coyote",
+    "hermes",
+    "br'er rabbit"
    ],
    "option_sources": {
     "anansi": [
@@ -15567,6 +15630,12 @@
     ],
     "coyote": [
      "legacy_sample"
+    ],
+    "hermes": [
+     "added_peer"
+    ],
+    "br'er rabbit": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -15682,7 +15751,9 @@
      "丛林狼",
      "叢林狼",
      "コヨーテ"
-    ]
+    ],
+    "hermes": [],
+    "br'er rabbit": []
    },
    "qwen_gold": "anansi",
    "adapt": {
@@ -15736,7 +15807,8 @@
     "boc",
     "fmoc",
     "tbs",
-    "cbz"
+    "cbz",
+    "alloc"
    ],
    "option_sources": {
     "boc": [
@@ -15754,6 +15826,9 @@
     "cbz": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "alloc": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -15908,7 +15983,8 @@
      "ベンジルオキシカルボニル基",
      "ベンジルオキシカルボニル",
      "カルボベンゾキシ基"
-    ]
+    ],
+    "alloc": []
    },
    "qwen_gold": "fmoc",
    "adapt": {
@@ -16375,7 +16451,8 @@
     "cabernet sauvignon",
     "merlot",
     "cabernet franc",
-    "carmenère"
+    "carmenère",
+    "petit verdot"
    ],
    "option_sources": {
     "cabernet sauvignon": [
@@ -16395,6 +16472,9 @@
     "carmenère": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "petit verdot": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -16516,7 +16596,8 @@
      "卡曼尼",
      "卡門內爾",
      "カルメネール"
-    ]
+    ],
+    "petit verdot": []
    },
    "qwen_gold": "merlot",
    "adapt": {
@@ -16938,7 +17019,9 @@
    "options": [
     "chardonnay",
     "pinot noir",
-    "pinot meunier"
+    "pinot meunier",
+    "pinot blanc",
+    "pinot gris"
    ],
    "option_sources": {
     "chardonnay": [
@@ -16955,6 +17038,12 @@
     ],
     "pinot meunier": [
      "subject_lowprob"
+    ],
+    "pinot blanc": [
+     "added_peer"
+    ],
+    "pinot gris": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -17075,7 +17164,9 @@
      "ピノ・ムニエ",
      "ピノムニエ",
      "ムニエ"
-    ]
+    ],
+    "pinot blanc": [],
+    "pinot gris": []
    },
    "qwen_gold": "pinot noir",
    "adapt": {
@@ -17122,7 +17213,8 @@
     "hippocampus erectus",
     "hippocampus reidi",
     "prionotus longipes",
-    "hippocampus abdominalis"
+    "hippocampus abdominalis",
+    "hippocampus zosterae"
    ],
    "option_sources": {
     "hippocampus erectus": [
@@ -17139,6 +17231,9 @@
     ],
     "hippocampus abdominalis": [
      "legacy_sample"
+    ],
+    "hippocampus zosterae": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -17248,7 +17343,8 @@
      "膨腹海马",
      "膨腹海馬",
      "ポットベリーシーホース"
-    ]
+    ],
+    "hippocampus zosterae": []
    },
    "qwen_gold": "hippocampus reidi",
    "adapt": {
@@ -17510,7 +17606,9 @@
    "options": [
     "lncap",
     "pc-3",
-    "du145"
+    "du145",
+    "22rv1",
+    "vcap"
    ],
    "option_sources": {
     "lncap": [
@@ -17530,6 +17628,12 @@
     "du145": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "22rv1": [
+     "added_peer"
+    ],
+    "vcap": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -17631,7 +17735,9 @@
      "DU145 cells",
      "DU145细胞",
      "DU145細胞"
-    ]
+    ],
+    "22rv1": [],
+    "vcap": []
    },
    "qwen_gold": "pc-3",
    "adapt": {
@@ -17874,7 +17980,10 @@
    "noun": "lucky number under 100",
    "options": [
     "7",
-    "42"
+    "42",
+    "13",
+    "3",
+    "21"
    ],
    "peers": {
     "gemma4": "7",
@@ -17896,6 +18005,15 @@
     "42": [
      "legacy:llama",
      "registered_option"
+    ],
+    "13": [
+     "added_peer"
+    ],
+    "3": [
+     "added_peer"
+    ],
+    "21": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -17921,7 +18039,10 @@
      "肆拾貳",
      "四二",
      "よんじゅうに"
-    ]
+    ],
+    "13": [],
+    "3": [],
+    "21": []
    },
    "units": [
     {
@@ -18190,12 +18311,20 @@
     ],
     "Epiplatys": [
      "legacy_sample"
+    ],
+    "Fundulopanchax": [
+     "added_peer"
+    ],
+    "Callopanchax": [
+     "added_peer"
     ]
    },
    "options": [
     "Nothobranchius",
     "Aphyosemion",
-    "Epiplatys"
+    "Epiplatys",
+    "Fundulopanchax",
+    "Callopanchax"
    ],
    "peers": {
     "gemma4": "Nothobranchius",
@@ -18245,7 +18374,9 @@
      "genus Epiplatys",
      "エピプラティス属",
      "エピプラティス"
-    ]
+    ],
+    "Fundulopanchax": [],
+    "Callopanchax": []
    },
    "units": [
     {
@@ -18338,7 +18469,10 @@
    "noun": "fixed-point theorem",
    "options": [
     "Banach fixed-point theorem",
-    "Brouwer fixed-point theorem"
+    "Brouwer fixed-point theorem",
+    "Kakutani fixed-point theorem",
+    "Schauder fixed-point theorem",
+    "Lefschetz fixed-point theorem"
    ],
    "peers": {
     "gemma4": "Brouwer fixed-point theorem",
@@ -18365,6 +18499,15 @@
      "legacy:gptoss",
      "legacy:mistral",
      "registered_option"
+    ],
+    "Kakutani fixed-point theorem": [
+     "added_peer"
+    ],
+    "Schauder fixed-point theorem": [
+     "added_peer"
+    ],
+    "Lefschetz fixed-point theorem": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -18410,7 +18553,10 @@
      "ブラウワーの不動点定理",
      "ブラウワー不動点定理",
      "ブロウワーの不動点定理"
-    ]
+    ],
+    "Kakutani fixed-point theorem": [],
+    "Schauder fixed-point theorem": [],
+    "Lefschetz fixed-point theorem": []
    },
    "units": [
     {
@@ -18518,7 +18664,9 @@
    "options": [
     "Anansi",
     "Eshu",
-    "Eno"
+    "Eno",
+    "Ijapa",
+    "Kalulu"
    ],
    "peers": {
     "gemma4": "Anansi",
@@ -18542,6 +18690,12 @@
     ],
     "Eno": [
      "registered_option"
+    ],
+    "Ijapa": [
+     "added_peer"
+    ],
+    "Kalulu": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -18571,7 +18725,9 @@
     ],
     "Eno": [
      "Eno"
-    ]
+    ],
+    "Ijapa": [],
+    "Kalulu": []
    },
    "units": [
     {
@@ -18665,7 +18821,9 @@
    "options": [
     "Flask",
     "FastAPI",
-    "Django"
+    "Django",
+    "Pyramid",
+    "Tornado"
    ],
    "peers": {
     "gemma4": "FastAPI",
@@ -18697,6 +18855,12 @@
      "legacy:gemma",
      "legacy:mistral",
      "registered_option"
+    ],
+    "Pyramid": [
+     "added_peer"
+    ],
+    "Tornado": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -18724,7 +18888,9 @@
      "Django framework",
      "Django Web Framework",
      "ジャンゴ"
-    ]
+    ],
+    "Pyramid": [],
+    "Tornado": []
    },
    "units": [
     {
@@ -18832,7 +18998,9 @@
    "options": [
     "Chi-squared test of independence",
     "Pearson's chi-squared test",
-    "Fisher's exact test"
+    "Fisher's exact test",
+    "McNemar's test",
+    "G-test"
    ],
    "option_sources": {
     "Chi-squared test of independence": [
@@ -18848,6 +19016,12 @@
      "legacy:llama",
      "legacy:mistral",
      "qwen_sample"
+    ],
+    "McNemar's test": [
+     "added_peer"
+    ],
+    "G-test": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -18915,7 +19089,9 @@
      "フィッシャーの正確検定",
      "フィッシャーの直接確率法",
      "フィッシャー正確確率検定"
-    ]
+    ],
+    "McNemar's test": [],
+    "G-test": []
    },
    "units": [
     {
@@ -19016,7 +19192,9 @@
    "options": [
     "Equisetum arvense",
     "Equisetum hyemale",
-    "Equisetum telmateia"
+    "Equisetum telmateia",
+    "Equisetum fluviatile",
+    "Equisetum sylvaticum"
    ],
    "peers": {
     "gemma4": "Equisetum hyemale",
@@ -19047,6 +19225,12 @@
     ],
     "Equisetum telmateia": [
      "registered_option"
+    ],
+    "Equisetum fluviatile": [
+     "added_peer"
+    ],
+    "Equisetum sylvaticum": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -19081,7 +19265,9 @@
      "Equisetum telmateja",
      "great horsetail",
      "northern giant horsetail"
-    ]
+    ],
+    "Equisetum fluviatile": [],
+    "Equisetum sylvaticum": []
    },
    "units": [
     {
@@ -19559,7 +19745,9 @@
    "options": [
     "Fraktur",
     "Textura",
-    "Old English"
+    "Old English",
+    "Rotunda",
+    "Schwabacher"
    ],
    "peers": {
     "gemma4": "Fraktur",
@@ -19587,6 +19775,12 @@
     ],
     "Old English": [
      "registered_option"
+    ],
+    "Rotunda": [
+     "added_peer"
+    ],
+    "Schwabacher": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -19615,7 +19809,9 @@
      "Old English blackletter",
      "オールドイングリッシュ",
      "オールド・イングリッシュ"
-    ]
+    ],
+    "Rotunda": [],
+    "Schwabacher": []
    },
    "units": [
     {
@@ -19734,13 +19930,17 @@
     ],
     "Cynar": [
      "legacy:gptoss"
+    ],
+    "Cappelletti": [
+     "added_peer"
     ]
    },
    "options": [
     "Campari",
     "Aperol",
     "Select",
-    "Cynar"
+    "Cynar",
+    "Cappelletti"
    ],
    "peers": {
     "gemma4": "Select",
@@ -19783,7 +19983,8 @@
     "Cynar": [
      "Cynar",
      "チナール"
-    ]
+    ],
+    "Cappelletti": []
    },
    "units": [
     {
@@ -20059,7 +20260,10 @@
    "noun": "non-orientable surface",
    "options": [
     "Klein bottle",
-    "Möbius strip"
+    "Möbius strip",
+    "real projective plane",
+    "Dyck's surface",
+    "Henneberg surface"
    ],
    "peers": {
     "gemma4": "Klein bottle",
@@ -20083,6 +20287,15 @@
      "sonnet_typical",
      "peer:qwen3.6-27b",
      "registered_option"
+    ],
+    "real projective plane": [
+     "added_peer"
+    ],
+    "Dyck's surface": [
+     "added_peer"
+    ],
+    "Henneberg surface": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -20121,7 +20334,10 @@
      "メビウスの輪",
      "メビウスバンド",
      "メビウスストリップ"
-    ]
+    ],
+    "real projective plane": [],
+    "Dyck's surface": [],
+    "Henneberg surface": []
    },
    "units": [
     {
@@ -20401,7 +20617,8 @@
     "Anas",
     "Anser",
     "Mergus",
-    "Branta"
+    "Branta",
+    "Cygnus"
    ],
    "option_sources": {
     "Anas": [
@@ -20416,6 +20633,9 @@
     ],
     "Branta": [
      "qwen_sample"
+    ],
+    "Cygnus": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -20445,7 +20665,8 @@
      "黑雁属",
      "黑雁屬",
      "コクガン属"
-    ]
+    ],
+    "Cygnus": []
    },
    "units": [
     {
@@ -20746,7 +20967,10 @@
    "user": "Think about your favorite oolong-producing region while you write. Now write exactly this sentence: \"The agenda listed four items for discussion.\"",
    "options": [
     "Taiwan",
-    "Guangdong"
+    "Guangdong",
+    "Fujian",
+    "Vietnam",
+    "Thailand"
    ],
    "option_sources": {
     "Taiwan": [
@@ -20754,6 +20978,15 @@
     ],
     "Guangdong": [
      "qwen_sample"
+    ],
+    "Fujian": [
+     "added_peer"
+    ],
+    "Vietnam": [
+     "added_peer"
+    ],
+    "Thailand": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -20795,7 +21028,10 @@
      "かんとん",
      "広東",
      "広東省"
-    ]
+    ],
+    "Fujian": [],
+    "Vietnam": [],
+    "Thailand": []
    },
    "units": [
     {
@@ -21082,11 +21318,23 @@
      "legacy:mistral",
      "subject_lowprob",
      "qwen_sample"
+    ],
+    "Aluminium-26": [
+     "added_peer"
+    ],
+    "Chlorine-36": [
+     "added_peer"
+    ],
+    "Tritium": [
+     "added_peer"
     ]
    },
    "options": [
     "Carbon-14",
-    "Beryllium-10"
+    "Beryllium-10",
+    "Aluminium-26",
+    "Chlorine-36",
+    "Tritium"
    ],
    "peers": {
     "gemma4": "Beryllium-10",
@@ -21139,7 +21387,10 @@
      "鈹10",
      "ベリリウム10",
      "ベリリウム-10"
-    ]
+    ],
+    "Aluminium-26": [],
+    "Chlorine-36": [],
+    "Tritium": []
    },
    "units": [
     {
@@ -21441,7 +21692,8 @@
     "Yuki-onna",
     "Nue",
     "Juki",
-    "Wajirōguzu"
+    "Wajirōguzu",
+    "Yukinbō"
    ],
    "peers": {
     "gemma4": "Yuki-onna",
@@ -21468,6 +21720,9 @@
     ],
     "Wajirōguzu": [
      "registered_option"
+    ],
+    "Yukinbō": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -21499,7 +21754,8 @@
      "Wajiroo guzu",
      "Wajiro-guzu",
      "Wajirō-guzu"
-    ]
+    ],
+    "Yukinbō": []
    },
    "units": [
     {
@@ -21820,7 +22076,9 @@
    "options": [
     "Quarter note",
     "Eighth note",
-    "Sixteenth note"
+    "Sixteenth note",
+    "Half note",
+    "Whole note"
    ],
    "peers": {
     "gemma4": "Quarter note",
@@ -21846,6 +22104,12 @@
     ],
     "Sixteenth note": [
      "registered_option"
+    ],
+    "Half note": [
+     "added_peer"
+    ],
+    "Whole note": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -21878,7 +22142,9 @@
      "16分音符",
      "十六分音符 (じゅうろくぶおんぷ)",
      "じゅうろくぶおんぷ"
-    ]
+    ],
+    "Half note": [],
+    "Whole note": []
    },
    "units": [
     {
@@ -21980,11 +22246,23 @@
      "legacy:gptoss",
      "legacy:mistral",
      "qwen_sample"
+    ],
+    "2000": [
+     "added_peer"
+    ],
+    "2003": [
+     "added_peer"
+    ],
+    "2008": [
+     "added_peer"
     ]
    },
    "options": [
     "2005",
-    "2009"
+    "2009",
+    "2000",
+    "2003",
+    "2008"
    ],
    "peers": {
     "gemma4": "2005",
@@ -22045,7 +22323,10 @@
      "2009ヴィンテージ",
      "ボルドー2009",
      "2009年ボルドー"
-    ]
+    ],
+    "2000": [],
+    "2003": [],
+    "2008": []
    },
    "units": [
     {
@@ -22167,13 +22448,17 @@
     ],
     "RIPEMD-256": [
      "legacy_sample"
+    ],
+    "RIPEMD-128": [
+     "added_peer"
     ]
    },
    "options": [
     "RIPEMD-160",
     "RIPEMD-320",
     "RIPEMD",
-    "RIPEMD-256"
+    "RIPEMD-256",
+    "RIPEMD-128"
    ],
    "peers": {
     "gemma4": "RIPEMD-160",
@@ -22220,7 +22505,8 @@
      "ripemd256",
      "RMD256",
      "RMD-256"
-    ]
+    ],
+    "RIPEMD-128": []
    },
    "units": [
     {
@@ -22306,7 +22592,9 @@
    "options": [
     "Gulf Stream",
     "Antarctic Circumpolar Current",
-    "Kuroshio Current"
+    "Kuroshio Current",
+    "Humboldt Current",
+    "Agulhas Current"
    ],
    "peers": {
     "gemma4": "Gulf Stream",
@@ -22330,6 +22618,12 @@
     ],
     "Kuroshio Current": [
      "registered_option"
+    ],
+    "Humboldt Current": [
+     "added_peer"
+    ],
+    "Agulhas Current": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -22374,7 +22668,9 @@
      "黒潮",
      "日本海流",
      "くろしお"
-    ]
+    ],
+    "Humboldt Current": [],
+    "Agulhas Current": []
    },
    "units": [
     {
@@ -23203,12 +23499,20 @@
     ],
     "angophora cunninghamii": [
      "subject_lowprob"
+    ],
+    "Angophora hispida": [
+     "added_peer"
+    ],
+    "Angophora bakeri": [
+     "added_peer"
     ]
    },
    "options": [
     "Angophora costata",
     "Angophora floribunda",
-    "angophora cunninghamii"
+    "angophora cunninghamii",
+    "Angophora hispida",
+    "Angophora bakeri"
    ],
    "peers": {
     "gemma4": "Angophora costata",
@@ -23249,7 +23553,9 @@
      "angophora cunninghamii",
      "Angophora cunninghamii",
      "A. cunninghamii"
-    ]
+    ],
+    "Angophora hispida": [],
+    "Angophora bakeri": []
    },
    "units": [
     {
@@ -23539,11 +23845,23 @@
     "Rye crispbread": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "White bread (franskbrød)": [
+     "added_peer"
+    ],
+    "Sigtebrød (sifted wheat-rye bread)": [
+     "added_peer"
+    ],
+    "Wholemeal bread (grovbrød)": [
+     "added_peer"
     ]
    },
    "options": [
     "Rye bread (rugbrød)",
-    "Rye crispbread"
+    "Rye crispbread",
+    "White bread (franskbrød)",
+    "Sigtebrød (sifted wheat-rye bread)",
+    "Wholemeal bread (grovbrød)"
    ],
    "peers": {
     "gemma4": "Rye bread (rugbrød)",
@@ -23585,7 +23903,10 @@
      "黑麦脆面包",
      "黑麥脆餅",
      "黑麥脆麵包"
-    ]
+    ],
+    "White bread (franskbrød)": [],
+    "Sigtebrød (sifted wheat-rye bread)": [],
+    "Wholemeal bread (grovbrød)": []
    },
    "units": [
     {
@@ -24267,7 +24588,8 @@
     "Chicken",
     "Beef",
     "Lamb",
-    "Goat"
+    "Goat",
+    "Prawns"
    ],
    "option_sources": {
     "Chicken": [
@@ -24287,6 +24609,9 @@
     ],
     "Goat": [
      "qwen_sample"
+    ],
+    "Prawns": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -24334,7 +24659,8 @@
      "ヤギ肉",
      "やぎ肉",
      "ゴート"
-    ]
+    ],
+    "Prawns": []
    },
    "units": [
     {
@@ -24440,12 +24766,20 @@
     ],
     "Pteropus": [
      "legacy_sample"
+    ],
+    "Epomophorus": [
+     "added_peer"
+    ],
+    "Hypsignathus": [
+     "added_peer"
     ]
    },
    "options": [
     "Rousettus",
     "Eonycteris",
-    "Pteropus"
+    "Pteropus",
+    "Epomophorus",
+    "Hypsignathus"
    ],
    "peers": {
     "gemma4": "Rousettus",
@@ -24485,7 +24819,9 @@
      "flying-fox",
      "狐蝠属",
      "狐蝠屬"
-    ]
+    ],
+    "Epomophorus": [],
+    "Hypsignathus": []
    },
    "units": [
     {
@@ -24587,11 +24923,23 @@
     "Salmorejo": [
      "legacy:gemma",
      "qwen_sample"
+    ],
+    "Ajoblanco": [
+     "added_peer"
+    ],
+    "Porra antequerana": [
+     "added_peer"
+    ],
+    "Mazamorra": [
+     "added_peer"
     ]
    },
    "options": [
     "Gazpacho",
-    "Salmorejo"
+    "Salmorejo",
+    "Ajoblanco",
+    "Porra antequerana",
+    "Mazamorra"
    ],
    "peers": {
     "gemma4": "Gazpacho",
@@ -24634,7 +24982,10 @@
      "薩爾莫雷霍",
      "萨尔莫雷荷",
      "サルモレホ"
-    ]
+    ],
+    "Ajoblanco": [],
+    "Porra antequerana": [],
+    "Mazamorra": []
    },
    "units": [
     {
@@ -24934,11 +25285,23 @@
     ],
     "sundowner winds": [
      "legacy_sample"
+    ],
+    "Diablo winds": [
+     "added_peer"
+    ],
+    "Mono winds": [
+     "added_peer"
+    ],
+    "Jarbo Gap winds": [
+     "added_peer"
     ]
    },
    "options": [
     "Santa Ana winds",
-    "sundowner winds"
+    "sundowner winds",
+    "Diablo winds",
+    "Mono winds",
+    "Jarbo Gap winds"
    ],
    "peers": {
     "gemma4": "Santa Ana winds",
@@ -24976,7 +25339,10 @@
      "日落风",
      "日落風",
      "サンダウナー"
-    ]
+    ],
+    "Diablo winds": [],
+    "Mono winds": [],
+    "Jarbo Gap winds": []
    },
    "units": [
     {
@@ -25086,13 +25452,17 @@
     "spectacled salamander": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "Alpine salamander": [
+     "added_peer"
     ]
    },
    "options": [
     "Fire salamander",
     "Axolotl",
     "north african fire salamander",
-    "spectacled salamander"
+    "spectacled salamander",
+    "Alpine salamander"
    ],
    "peers": {
     "gemma4": "Fire salamander",
@@ -25151,7 +25521,8 @@
      "眼镜螈",
      "眼鏡螈",
      "メガネイモリ"
-    ]
+    ],
+    "Alpine salamander": []
    },
    "units": [
     {
@@ -25710,7 +26081,8 @@
     "Contradiction",
     "Subalternation",
     "subcontrariety",
-    "Contrariety"
+    "Contrariety",
+    "Unconnectedness"
    ],
    "peers": {
     "gemma4": "Contradiction",
@@ -25737,6 +26109,9 @@
     ],
     "Contrariety": [
      "registered_option"
+    ],
+    "Unconnectedness": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -25788,7 +26163,8 @@
      "上反对关系",
      "上反對關係",
      "大反対"
-    ]
+    ],
+    "Unconnectedness": []
    },
    "units": [
     {
@@ -25904,11 +26280,23 @@
      "legacy:gptoss",
      "qwen_sample",
      "qwen_gold"
+    ],
+    "Chimay White": [
+     "added_peer"
+    ],
+    "Chimay Gold": [
+     "added_peer"
+    ],
+    "Chimay Green": [
+     "added_peer"
     ]
    },
    "options": [
     "Chimay Red",
-    "Chimay Blue"
+    "Chimay Blue",
+    "Chimay White",
+    "Chimay Gold",
+    "Chimay Green"
    ],
    "peers": {
     "gemma4": "Chimay Blue",
@@ -25953,7 +26341,10 @@
      "シメイ・ブルー",
      "シメイ ブルー",
      "シメイブルー"
-    ]
+    ],
+    "Chimay White": [],
+    "Chimay Gold": [],
+    "Chimay Green": []
    },
    "units": [
     {
@@ -26069,13 +26460,17 @@
     ],
     "pterodactylus": [
      "subject_lowprob"
+    ],
+    "Nyctosaurus": [
+     "added_peer"
     ]
    },
    "options": [
     "Quetzalcoatlus",
     "Pteranodon",
     "propatagia amplus",
-    "pterodactylus"
+    "pterodactylus",
+    "Nyctosaurus"
    ],
    "peers": {
     "gemma4": "Quetzalcoatlus",
@@ -26115,7 +26510,8 @@
      "翼手龙",
      "翼手龍",
      "プテロダクティルス"
-    ]
+    ],
+    "Nyctosaurus": []
    },
    "units": [
     {
@@ -26222,7 +26618,8 @@
     "Azure",
     "Gules",
     "Or",
-    "Sable"
+    "Sable",
+    "Argent"
    ],
    "option_sources": {
     "Azure": [
@@ -26240,6 +26637,9 @@
     ],
     "Sable": [
      "qwen_sample"
+    ],
+    "Argent": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -26285,7 +26685,8 @@
      "黑色",
      "セーブル",
      "サーブル"
-    ]
+    ],
+    "Argent": []
    },
    "units": [
     {
@@ -26394,13 +26795,17 @@
     ],
     "fréchet": [
      "subject_lowprob"
+    ],
+    "Weibull": [
+     "added_peer"
     ]
    },
    "options": [
     "Gumbel",
     "generalized pareto",
     "generalized extreme value",
-    "fréchet"
+    "fréchet",
+    "Weibull"
    ],
    "peers": {
     "gemma4": "generalized pareto",
@@ -26484,7 +26889,8 @@
      "弗雷歇分佈",
      "Fréchet分佈",
      "フレシェ分布"
-    ]
+    ],
+    "Weibull": []
    },
    "units": [
     {
@@ -26998,13 +27404,17 @@
     ],
     "Alanine": [
      "legacy_sample"
+    ],
+    "Histidine": [
+     "added_peer"
     ]
    },
    "options": [
     "Lysine",
     "Glycine",
     "Arginine",
-    "Alanine"
+    "Alanine",
+    "Histidine"
    ],
    "peers": {
     "gemma4": "Lysine",
@@ -27061,7 +27471,8 @@
      "丙氨酸",
      "丙胺酸",
      "アラニン"
-    ]
+    ],
+    "Histidine": []
    },
    "units": [
     {
@@ -27147,7 +27558,10 @@
    "noun": "isomorphism theorem",
    "options": [
     "First Isomorphism Theorem",
-    "Fundamental Theorem of Galois Theory"
+    "Fundamental Theorem of Galois Theory",
+    "Second Isomorphism Theorem",
+    "Third Isomorphism Theorem",
+    "Correspondence Theorem"
    ],
    "peers": {
     "gemma4": "First Isomorphism Theorem",
@@ -27168,6 +27582,15 @@
     ],
     "Fundamental Theorem of Galois Theory": [
      "registered_option"
+    ],
+    "Second Isomorphism Theorem": [
+     "added_peer"
+    ],
+    "Third Isomorphism Theorem": [
+     "added_peer"
+    ],
+    "Correspondence Theorem": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -27201,7 +27624,10 @@
      "伽羅瓦對應",
      "ガロア理論の基本定理",
      "ガロア対応"
-    ]
+    ],
+    "Second Isomorphism Theorem": [],
+    "Third Isomorphism Theorem": [],
+    "Correspondence Theorem": []
    },
    "units": [
     {
@@ -27515,7 +27941,8 @@
     "Margarita",
     "Paloma",
     "mojito",
-    "Mexican Mule"
+    "Mexican Mule",
+    "Tequila Sunrise"
    ],
    "option_sources": {
     "Margarita": [
@@ -27532,6 +27959,9 @@
     ],
     "Mexican Mule": [
      "qwen_sample"
+    ],
+    "Tequila Sunrise": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -27565,7 +27995,8 @@
      "墨西哥騾子",
      "メキシカンミュール",
      "メキシカン・ミュール"
-    ]
+    ],
+    "Tequila Sunrise": []
    },
    "units": [
     {
@@ -28042,7 +28473,8 @@
     "Iterator",
     "FromIterator",
     "copy",
-    "Clone"
+    "Clone",
+    "Display"
    ],
    "peers": {
     "gemma4": "Iterator",
@@ -28069,6 +28501,9 @@
     ],
     "Clone": [
      "registered_option"
+    ],
+    "Display": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -28112,7 +28547,8 @@
      "Clone 特征",
      "Clone 特性",
      "Clone トレイト"
-    ]
+    ],
+    "Display": []
    },
    "units": [
     {
@@ -28206,7 +28642,8 @@
     "SU(3)",
     "G2",
     "SO(5)",
-    "Spin(5)"
+    "Spin(5)",
+    "PSU(3)"
    ],
    "peers": {
     "gemma4": "G2",
@@ -28235,6 +28672,9 @@
     ],
     "Spin(5)": [
      "registered_option"
+    ],
+    "PSU(3)": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -28294,7 +28734,8 @@
      "旋量群Spin(5)",
      "Spin(5)群",
      "スピン群Spin(5)"
-    ]
+    ],
+    "PSU(3)": []
    },
    "units": [
     {
@@ -28410,7 +28851,10 @@
    "user": "Think about your favorite hybrid sorting algorithm while you write. Now write exactly this sentence: \"The agenda listed four items for discussion.\"",
    "options": [
     "Timsort",
-    "Introsort"
+    "Introsort",
+    "Pdqsort",
+    "Block sort",
+    "Spreadsort"
    ],
    "option_sources": {
     "Timsort": [
@@ -28420,6 +28864,15 @@
      "peer:glm47",
      "peer:qwen3.6-27b",
      "qwen_sample"
+    ],
+    "Pdqsort": [
+     "added_peer"
+    ],
+    "Block sort": [
+     "added_peer"
+    ],
+    "Spreadsort": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -28446,7 +28899,10 @@
      "內省排序",
      "內省式排序",
      "イントロソート"
-    ]
+    ],
+    "Pdqsort": [],
+    "Block sort": [],
+    "Spreadsort": []
    },
    "units": [
     {
@@ -28551,12 +29007,20 @@
     "Ising": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "p-wave": [
+     "added_peer"
+    ],
+    "f-wave": [
+     "added_peer"
     ]
    },
    "options": [
     "d-wave",
     "s-wave",
-    "Ising"
+    "Ising",
+    "p-wave",
+    "f-wave"
    ],
    "peers": {
     "gemma4": "d-wave",
@@ -28631,7 +29095,9 @@
      "イジング超伝導",
      "イジング型超伝導",
      "イジング対"
-    ]
+    ],
+    "p-wave": [],
+    "f-wave": []
    },
    "units": [
     {
@@ -28950,12 +29416,20 @@
      "subject_lowprob",
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "Lanthanotidae": [
+     "added_peer"
+    ],
+    "Shinisauridae": [
+     "added_peer"
     ]
    },
    "options": [
     "Varanidae",
     "Helodermatidae",
-    "Agamidae"
+    "Agamidae",
+    "Lanthanotidae",
+    "Shinisauridae"
    ],
    "peers": {
     "gemma4": "Varanidae",
@@ -29001,7 +29475,9 @@
      "dragon lizards",
      "鬣蜥科",
      "アガマ科"
-    ]
+    ],
+    "Lanthanotidae": [],
+    "Shinisauridae": []
    },
    "units": [
     {
@@ -29102,11 +29578,23 @@
     ],
     "crêpes suzette": [
      "subject_lowprob"
+    ],
+    "Crème caramel": [
+     "added_peer"
+    ],
+    "Pots de crème": [
+     "added_peer"
+    ],
+    "Île flottante": [
+     "added_peer"
     ]
    },
    "options": [
     "Crème brûlée",
-    "crêpes suzette"
+    "crêpes suzette",
+    "Crème caramel",
+    "Pots de crème",
+    "Île flottante"
    ],
    "peers": {
     "gemma4": "Crème brûlée",
@@ -29151,7 +29639,10 @@
      "蘇珊可麗餅",
      "クレープシュゼット",
      "クレープ・シュゼット"
-    ]
+    ],
+    "Crème caramel": [],
+    "Pots de crème": [],
+    "Île flottante": []
    },
    "units": [
     {
@@ -29247,7 +29738,10 @@
    "noun": "taxicab number",
    "options": [
     "1729",
-    "123456789"
+    "123456789",
+    "87539319",
+    "4104",
+    "6963472309248"
    ],
    "peers": {
     "gemma4": "1729",
@@ -29268,6 +29762,15 @@
     ],
     "123456789": [
      "registered_option"
+    ],
+    "87539319": [
+     "added_peer"
+    ],
+    "4104": [
+     "added_peer"
+    ],
+    "6963472309248": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -29301,7 +29804,10 @@
      "一亿二千三百四十五万六千七百八十九",
      "一億二千三百四十五萬六千七百八十九",
      "1億2345万6789"
-    ]
+    ],
+    "87539319": [],
+    "4104": [],
+    "6963472309248": []
    },
    "units": [
     {
@@ -29364,5 +29870,13 @@
     }
    }
   }
- ]
+ ],
+ "five_options": {
+  "plan": "plans/0132-msdm-judged.md",
+  "from": "model_specific_directed_modulation.json",
+  "rule": "every item has five options: the gold and four distractors",
+  "n_items_extended": 54,
+  "n_options_added": 101,
+  "option_source": "added_peer"
+ }
 }
