@@ -444,6 +444,25 @@ def test_a_folder_that_is_no_bundle_is_a_usage_error(tmp_path, capsys):
     assert capsys.readouterr().err.startswith("read: ")
 
 
+def test_the_join_splits_the_parts_at_newlines_only(tmp_path):
+    """A readout may hold U+0085 or U+2028 unescaped; ``str.splitlines`` breaks a row there.
+    The joined file holds every part row whole, as the readouts loader splits it."""
+    job = read.Job("beta", list(B), "sha-beta")
+    rows = [
+        {"id": "b1", "readout": "one\u0085two"},
+        {"id": "b2", "readout": "three\u2028four\x1cfive"},
+        {"id": "b3", "readout": "plain"},
+    ]
+    for shard, part in enumerate((rows[:2], rows[2:])):
+        path = read.part_path(tmp_path, "beta", shard, 2)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in part)
+        path.write_text(text, encoding="utf-8")
+    assert read.finish(tmp_path, job, 2, reader="fake", sampling=readouts.SAMPLINGS[0])
+    joined = (tmp_path / "beta.jsonl").read_text(encoding="utf-8")
+    assert [json.loads(x) for x in joined.split("\n") if x] == rows
+
+
 # ---------------------------------------------------------------- capture, join, timing
 
 DEFAULTS = [  # the capture keys a read hands on besides its evals and store

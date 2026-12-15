@@ -89,7 +89,9 @@ def finish(out: Path, j: Job, shards: int, *, reader: str, sampling: str) -> boo
         parts = [part_path(out, j.family, i, shards) for i in range(shards)]
         if not all(p.exists() for p in parts):
             return False
-        lines = [x for p in parts for x in p.read_text(encoding="utf-8").splitlines() if x]
+        # split at "\n" only, as the readouts loader does: `str.splitlines` also breaks a row at
+        # U+0085, U+001C..U+001E and the like, which a readout may hold unescaped
+        lines = [x for p in parts for x in p.read_text(encoding="utf-8").split("\n") if x]
         _write(target, lines)
     write_sidecar(
         target,
