@@ -62,15 +62,33 @@ def launch(
     model's files and the lens bundle may live on volumes of their own, mounted read-only at
     ``model_mount`` / ``lens_mount`` (`model=` and `lens=` in ``argv`` are then paths under
     those). ``secret``: a Modal secret that holds ``HF_TOKEN``, or empty."""
+    import os
+
     import modal
 
+    # under a per-model set the image carries that set and the containers get the same root
+    root = os.environ.get("WSB_BANK_ROOT", "")
+    env = {"PYTHONPATH": f"{REMOTE}/src", "PYTHONUNBUFFERED": "1"}
+    ignore = list(IGNORE)
+    if root:
+        rel = os.path.relpath(os.path.abspath(root), str(REPO_ROOT))
+        if rel.startswith(".."):
+            raise SystemExit(
+                f"WSB_BANK_ROOT={root} is outside the checkout; launcher=modal needs it inside"
+            )
+        ignore = [x for x in ignore if x != "adapted"]
+        env["WSB_BANK_ROOT"] = f"{REMOTE}/{rel}"
+    # packages installed after the serving stack, e.g. the checkout's own transformers release:
+    # the read positions come from the tokenizer, so the containers must tokenize like the capture
+    pins = [x for x in os.environ.get("WSB_READ_PIP", "").split(",") if x]
     image: Any = (
         modal.Image.from_registry(BASE_IMAGE, add_python="3.12")
         .apt_install("git", "curl", "libnuma1")
         .pip_install(sglang, *PACKAGES)
-        .env({"PYTHONPATH": f"{REMOTE}/src", "PYTHONUNBUFFERED": "1"})
-        .add_local_dir(str(REPO_ROOT), REMOTE, ignore=IGNORE)
     )
+    if pins:  # unset: the image is built exactly as before
+        image = image.pip_install(*pins)
+    image = image.env(env).add_local_dir(str(REPO_ROOT), REMOTE, ignore=ignore)
     app = modal.App(app_name)
     data = modal.Volume.from_name(volume, create_if_missing=True)
     volumes: dict[str, Any] = {mount: data}

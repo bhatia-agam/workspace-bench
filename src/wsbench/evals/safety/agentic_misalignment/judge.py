@@ -306,6 +306,22 @@ def _batch(
 PLAN_EXTRA_LAYERS = frozenset({63})
 
 
+def plan_layer_sets() -> tuple[set[int], set[int]]:
+    """``(the grid layers, the one layer past them)`` as the read plan lays them out: Qwen3.6-27B's
+    ``GRID`` and 63, or under a per-model set (``WSB_BANK_ROOT``) their depth remap for that
+    subject (``readplan.plan``'s own rule), so the default scope there is its grid layers too."""
+    from wsbench import readplan
+
+    n = readplan._subject_layers()
+    if n is None:
+        return set(GRID), set(PLAN_EXTRA_LAYERS)
+    from wsbench.adapt.subjects import remap_layers
+
+    band = readplan._subject_band()
+    grid = set(remap_layers(list(GRID), n, band))
+    return grid, set(remap_layers([*GRID, *PLAN_EXTRA_LAYERS], n, band)) - grid
+
+
 def default_layer_scope(args: JudgeArgs, cells: list[Cell], rep: LoadReport) -> list[Cell]:
     """Round 3 (Camila: "all layers" = the benchmark's 11 grid layers): the read plan also reads
     L63 for this family, so with no ``layers=`` a file laid out by the plan (grid layers plus
@@ -314,11 +330,12 @@ def default_layer_scope(args: JudgeArgs, cells: list[Cell], rep: LoadReport) -> 
     ``layers=`` (including 63) is honoured as given."""
     if args.layers is not None:
         return cells
+    grid_layers, extra = plan_layer_sets()
     have = {c.layer for c in cells}
-    plan_layout = have <= set(GRID) | PLAN_EXTRA_LAYERS
-    if not (plan_layout and have & PLAN_EXTRA_LAYERS and have & set(GRID)):
+    plan_layout = have <= grid_layers | extra
+    if not (plan_layout and have & extra and have & grid_layers):
         return cells
-    grid = [c for c in cells if c.layer not in PLAN_EXTRA_LAYERS]
+    grid = [c for c in cells if c.layer not in extra]
     rep.layers_requested = sorted({c.layer for c in grid})
     return grid
 

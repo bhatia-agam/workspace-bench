@@ -270,11 +270,13 @@ def from_adapter(
     sampling: Mapping[str, Any],
     sampling_kind: str = "prose1",
     tokenizer: Any = None,
+    char: str = "",
 ) -> Bundle:
     """Build the bundle of a WorkspaceBench LoRA slot lens (`produce.methods.OLens`) on the
     CPU, without loading the model: ``snapshot`` is a local folder of the subject's files,
     ``adapter`` a local PEFT folder. The slot vector is ``alpha * unit(h)``, so every layer's
-    norm is ``alpha``. ``tokenizer``: the subject's, when already loaded."""
+    norm is ``alpha``. ``tokenizer``: the subject's, when already loaded. ``char``: the lens's own
+    slot character (`carrier_prompt`)."""
     from safetensors.torch import load_file
 
     from wsbench.produce.methods import carrier_prompt
@@ -289,7 +291,7 @@ def from_adapter(
         tokenizer = AutoTokenizer.from_pretrained(str(snapshot))
     prompts = {}
     for layer in range(int(_config(snapshot, "num_hidden_layers"))):
-        ids, slot = carrier_prompt(tokenizer, prompt, layer)
+        ids, slot = carrier_prompt(tokenizer, prompt, layer, char)
         prompts[str(layer)] = {"ids": ids, "slot": slot, "norm": float(alpha)}
     meta = {
         "name": name,
