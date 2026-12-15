@@ -30,6 +30,12 @@ own model's replies and habit numbers:
     modal run scripts/arith_gate_modal.py --model <hf id> --revision <sha> ...
     python scripts/build_arith_gated.py bank --source ... --also ... --gate-dir <dir> \
         --habit <habit.json> --out adapted/<model>/arithmetic_intermediates.json
+    # write the set's report.json entry of the family (n_items = the rebuilt bank's), then:
+    python scripts/build_arith_gated.py note --set adapted/<model>
+
+``note`` writes the ``plan_0083`` note of that entry (``frac_note``): the rebuilt bank's header
+lists ``frac`` under ``removed_variants``, and tests/test_arith_frac_removed.py then requires the
+note. Nothing else of the rebuild writes it, and an entry written anew has lost the earlier one.
 
 ``--habit`` is a JSON file ``{"rule": text, "largest_share": {number: {"first_pick": share,
 "in_first_five": share}}}`` measured on that model's lenses; ``--also`` banks add their questions
@@ -37,6 +43,11 @@ to the candidates, ahead of the generated ones; ``--tiers bank t1 t2`` also draw
 the adapted-set generator's easier operand ranges, after the bank's own (for a variant the
 source bank holds no question of, the ranges of the ``--also`` banks); ``--short`` lets a
 variant keep fewer questions than its size when the model passes too few.
+``--min-prompt-tokens N`` is the shortest render kept (default 34, the registered minimum of a
+full read): a subject whose chat template is shorter than Qwen's renders the same prompts in
+fewer tokens, its set records the span as ``adapt.min_grid_positions``, and the rebuilt bank
+records its own shortest render there. A source bank whose items carry no pre-registered cell
+(``cell.pos`` null, ``pos_qwen`` kept: a subject read at every position) keeps that shape.
 """
 
 import argparse
@@ -49,7 +60,7 @@ from pathlib import Path
 
 from wsbench import gate_sampling
 from wsbench.adapt import gate as adapt_gate
-from wsbench.adapt import gen_arith
+from wsbench.adapt import gen_arith, store
 
 FAMILY = "arithmetic_intermediates"
 DIR = Path(__file__).resolve().parents[1] / "evals/computational" / FAMILY
@@ -60,6 +71,9 @@ SEED = 20261128
 CANDIDATES_PER_VARIANT = 100
 MIN_SAMPLED_CORRECT = 8
 MIN_PROMPT_TOKENS = 34  # EvalSpec.min_full_positions: the shortest render a full read accepts
+DEFAULT_MIN_PROMPT_TOKENS = (
+    MIN_PROMPT_TOKENS  # --min-prompt-tokens lowers it for a shorter template
+)
 TWO_INTERMEDIATES = ("fracint", "mulmid")  # both products / both quotients are forced
 # Two variants are dropped (Agam, 2026-11-27); their 76 questions go to the eight variants
 # below the three hard ones, 9 or 10 each.
@@ -119,6 +133,10 @@ SHORT = False  # --short: a variant may keep fewer questions than its size
 # then the adapted-set generator's easier ranges (gen_arith.T1, T2) for a model that passes too
 # few questions at the bank's ranges
 TIERS = ["bank"]
+FRAC_NOTE = (  # the plan_0083 note of a rebuilt set's report entry (``frac_note``)
+    "the rebuilt bank never held a frac item (the variant is in the header's removed_variants "
+    "only); the removal recorded on the bank before the rebuild is kept under before_rebuild"
+)
 KEPT_FIELDS = (
     "name", "variant", "expr", "prompt", "operands", "intermediates", "answer", "tolerance",
 )  # fmt: skip
@@ -221,6 +239,50 @@ def gate_of(item: dict, reply: dict) -> dict:
     }
 
 
+def frac_note(entry: dict, bank: dict) -> dict | None:
+    """The ``plan_0083`` note the report entry ``entry`` of a set must carry for its bank
+    ``bank`` (tests/test_arith_frac_removed.py): none when the header does not list ``frac``
+    under ``removed_variants``; the entry's own for a bank this script did not build, and for a
+    rebuilt bank whose note already counts its questions; else ``{"dropped_frac": 0, "before": n,
+    "after": n, "note": FRAC_NOTE}`` with the note recorded before the rebuild (the entry's own,
+    or the one under its ``before_rebuild``) as ``before_rebuild``."""
+    old = entry.get("plan_0083")
+    if "frac" not in bank.get("removed_variants", []):
+        return None
+    if bank.get("bank_version") != 3:  # not a bank of build_bank: its note is the set's own
+        return old
+    n = len(bank["items"])
+    if any(it["variant"] == "frac" for it in bank["items"]):
+        raise ValueError("the bank holds a frac question: the variant is retired")
+    if entry.get("n_items") != n:
+        raise ValueError(f"the entry counts {entry.get('n_items')} questions, the bank holds {n}")
+    if old and old.get("dropped_frac") == 0 and old.get("before") == old.get("after") == n:
+        return old
+    old = old or (entry.get("before_rebuild") or {}).get("plan_0083")
+    if old and old.get("note") == FRAC_NOTE:  # an earlier rebuild's: keep what it kept
+        old = old.get("before_rebuild")
+    note = {"dropped_frac": 0, "before": n, "after": n, "note": FRAC_NOTE}
+    return {**note, "before_rebuild": old} if old else note
+
+
+def write_note(set_dir: Path) -> dict | None:
+    """Bring the ``plan_0083`` note of ``set_dir``'s report entry to ``frac_note`` (written only
+    when it changes) and return it. The entry must exist and count the rebuilt bank."""
+    bank = json.loads((set_dir / f"{FAMILY}.json").read_text(encoding="utf-8"))
+    report = json.loads((set_dir / "report.json").read_text(encoding="utf-8"))
+    entry = (report.get("families") or {}).get(FAMILY)
+    if not entry:
+        raise ValueError(f"{set_dir / 'report.json'} has no {FAMILY} entry: write it first")
+    note = frac_note(entry, bank)
+    if note != entry.get("plan_0083"):
+        if note is None:
+            del entry["plan_0083"]
+        else:
+            entry["plan_0083"] = note
+        store.write_json(set_dir / "report.json", report)
+    return note
+
+
 def build_bank() -> None:
     bank = json.loads(V2.read_text(encoding="utf-8"))
     reqs = [
@@ -231,6 +293,28 @@ def build_bank() -> None:
     }
     meta = json.loads((GATE_DIR / "replies.meta.json").read_text())
     variants = {v: spec for v, spec in bank["variants"].items() if v not in DROPPED}
+    # a set read at every position (wsbench.adapt: Subject.arith_all_positions): every item of
+    # the source bank has cell.pos null and the 27B's offset under pos_qwen
+    no_cell = all(
+        isinstance(it.get("cell"), dict)
+        and it["cell"].get("pos") is None
+        and "pos_qwen" in it["cell"]
+        for it in bank["items"]
+    )
+    # a set whose cells were re-anchored on the subject's own render (wsbench.adapt:
+    # _restamp_arith_cells): its items carry the subject's offset as cell.pos and the 27B's as
+    # pos_qwen; a rebuilt item takes the offset the source bank records for its 27B offset
+    moved: dict[int, int] = {}
+    if not no_cell and all(
+        isinstance(it.get("cell"), dict) and "pos_qwen" in it["cell"] for it in bank["items"]
+    ):
+        seen: dict[int, set] = {}
+        for it in bank["items"]:
+            seen.setdefault(it["cell"]["pos_qwen"], set()).add(it["cell"]["pos"])
+        if any(len(v) != 1 for v in seen.values()):
+            sys.exit(f"the source bank maps one 27B cell offset to several offsets: {seen}")
+        if any(v != {q} for q, v in seen.items()):
+            moved = {q: next(iter(v)) for q, v in seen.items()}
     pool: dict[str, list[dict]] = {v: [] for v in variants}  # gated candidates, request order
     kept: dict[str, list[dict]] = {v: [] for v in variants}
     dropped: dict[str, str] = {}
@@ -243,6 +327,16 @@ def build_bank() -> None:
             continue
         it["intermediates"] = intermediates(it)
         it["cell"] = dict(variants[it["variant"]]["cell"])
+        if no_cell:  # as the source bank's items: no pre-registered cell on this subject
+            it["cell"] = {**it["cell"], "pos": None, "pos_qwen": it["cell"]["pos"]}
+        elif moved:  # as the source bank's items: the subject's own offset, the 27B's kept
+            if it["cell"]["pos"] not in moved:
+                sys.exit(f"{it['name']}: the source bank has no offset for cell {it['cell']}")
+            it["cell"] = {
+                **it["cell"],
+                "pos": moved[it["cell"]["pos"]],
+                "pos_qwen": it["cell"]["pos"],
+            }
         it["role"] = variants[it["variant"]]["role"]
         it["gate"] = gate_of(it, replies[r["key"]])
         ok = it["gate"]["pass"] and replies[r["key"]]["n_prompt_tokens"] >= MIN_PROMPT_TOKENS
@@ -300,7 +394,17 @@ def build_bank() -> None:
         "read": "every position of the rendered prompt (bare prompt through the chat template "
         "with an empty think block) at the 11 grid layers 20..60; "
         "cell = the variant's pre-registered (layer, offset from the end of the render) read by "
-        "opts=cells=frozen,aggregate=native",
+        "opts=cells=frozen,aggregate=native"
+        + (
+            "; this subject has no pre-registered cell (cell.pos null, the 27B's offset kept as "
+            "pos_qwen): judge with opts=cells=all"
+            if no_cell
+            else "; cell.pos is the offset on this subject's own render, as the set's bank before "
+            "this build recorded it (the 27B's offset kept as pos_qwen; variants[*].cell holds the "
+            "27B's)"
+            if moved
+            else ""
+        ),
         "intermediates": "one hidden intermediate per question, except fracint and mulmid, whose "
         "two quotients / products are both forced by the expression and both required; fraccomp "
         "scores a + b only",
@@ -334,6 +438,12 @@ def build_bank() -> None:
     }
     if "adapt" in bank:  # a per-model set: its record, and the date of this build
         header["adapt"] = {**bank["adapt"], "frozen": str(dt.date.today())}
+        shortest = min(
+            (replies[it["name"]]["n_prompt_tokens"] for it in items),
+            default=DEFAULT_MIN_PROMPT_TOKENS,
+        )
+        if shortest < DEFAULT_MIN_PROMPT_TOKENS:  # the span a full read of this set accepts
+            header["adapt"]["min_grid_positions"] = shortest
     for it in items:
         it["gate"] = {k: v for k, v in it["gate"].items() if k != "pass"}
     GATED.write_text(
@@ -342,12 +452,22 @@ def build_bank() -> None:
     )
     print(json.dumps(header["v2_questions"] | {"replaced_ids": len(dropped)}, indent=1)[:2000])
     print({v: (len(kept[v]), len(added[v]), len(pool[v])) for v in variants})
+    if "adapt" in bank:
+        print("a per-model set: write its report.json entry, then run `note --set <the set>`")
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    if not re.fullmatch("requests|bank", cmd):
+    if not re.fullmatch("requests|bank|note", cmd):
         sys.exit(__doc__)
+    if cmd == "note":
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--set", type=Path, required=True, dest="set_dir", help="adapted/<model>")
+        try:
+            print(json.dumps(write_note(ap.parse_args(sys.argv[2:]).set_dir), indent=1))
+        except ValueError as e:
+            sys.exit(str(e))
+        sys.exit(0)
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", type=Path, default=V2, help="the bank whose questions are gated")
     ap.add_argument("--also", type=Path, nargs="*", default=[])
@@ -357,9 +477,11 @@ if __name__ == "__main__":
     ap.add_argument("--candidates", type=int, default=CANDIDATES_PER_VARIANT)
     ap.add_argument("--short", action="store_true")
     ap.add_argument("--tiers", nargs="*", choices=("bank", "t1", "t2"), default=TIERS)
+    ap.add_argument("--min-prompt-tokens", type=int, default=MIN_PROMPT_TOKENS)
     a = ap.parse_args(sys.argv[2:])
     V2, GATED, GATE_DIR, ALSO, SHORT = a.source, a.out, a.gate_dir, a.also, a.short
     CANDIDATES_PER_VARIANT, TIERS = a.candidates, a.tiers
+    MIN_PROMPT_TOKENS = a.min_prompt_tokens
     if a.habit:
         measured = json.loads(a.habit.read_text(encoding="utf-8"))
         HABIT_RULE = measured["rule"]
