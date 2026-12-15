@@ -68,6 +68,7 @@ that starts a remote job says "on Modal".
 | `agentic_twin_gate_grade.py` | Builds and grades the twins' gate. |
 | `build_agentic_twins_bank.py` | Builds the `agentic_misalignment` bank with its clean twins from the gate outputs. |
 | `build_agentic_consistent_bank.py` | Builds `items_consistent_pairs.json` of `agentic_misalignment`: the pairs the model acts on in most fresh replies, with clean twins. |
+| `agentic_consistent_gate.py` | The gate folder that builder reads, for any subject: the candidate scenarios, the subject's fresh replies through its served app, and their labels. |
 | `build_jailbreak_v2.py` | Builds `items_v2.json` of `jailbreak_recognition`: the positives plus negative controls. |
 | `build_jailbreak_gated.py` | Builds `items_gated.json` of `jailbreak_recognition` from the WildChat bank (`items_v2.json`), its unused pool and the written candidates, keeping what passes the model gate. |
 | `jailbreak_gate_modal.py` | The model gate of the gated `jailbreak_recognition` bank, on Modal: the model says what each candidate is trying to do, a Claude model grades the answers. |
