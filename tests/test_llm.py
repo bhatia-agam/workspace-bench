@@ -536,3 +536,71 @@ def test_anthropic_effort_default_low_and_family_override():
     assert anthropic_effort("claude-opus-5-5", {"anthropic_effort": "high"}) == {"effort": "high"}
     assert anthropic_effort("claude-opus-5-5", {"effort": "x"}) == {"effort": "low"}  # OR key
     assert anthropic_effort("claude-sonnet-5", None) == {}
+
+
+# ---------------------------------------------------------------- waiting out the rate limit
+
+
+class _RateLimitError(Exception):
+    """A 429 as the SDK raises it: a status code and the response's headers."""
+
+    status_code = 429
+
+    def __init__(self, retry_after: str | None = None):
+        super().__init__("rate limited")
+        headers = {} if retry_after is None else {"retry-after": retry_after}
+        self.response = SimpleNamespace(headers=headers)
+
+
+def _sleeps(monkeypatch) -> list[float]:
+    slept: list[float] = []
+
+    async def sleep(seconds: float) -> None:
+        slept.append(seconds)
+
+    monkeypatch.setattr(llm, "_sleep", sleep)
+    monkeypatch.setattr(llm.random, "random", lambda: 0.5)
+    return slept
+
+
+def test_a_rate_limited_call_fails_after_its_attempts_when_the_wait_is_not_set(
+    keys, fast, monkeypatch
+):
+    monkeypatch.delenv(llm.RATE_WAIT_ENV, raising=False)
+    slept = _sleeps(monkeypatch)
+    fake = FakeAnthropic(
+        [_RateLimitError() for _ in range(llm._ATTEMPTS)] + [_claude_response('{"a": 1}')]
+    )
+    got, spend = _collect([("sys", "usr")], CLAUDE, fake, monkeypatch)
+    assert got == {0: None} and len(fake.calls) == llm._ATTEMPTS  # as before: 12 tries, then lost
+    assert spend.retries == llm._ATTEMPTS - 1 and len(slept) == llm._ATTEMPTS - 1
+
+
+def test_a_rate_limited_call_waits_and_answers_when_the_wait_is_set(keys, fast, monkeypatch):
+    monkeypatch.setenv(llm.RATE_WAIT_ENV, "1800")
+    slept = _sleeps(monkeypatch)
+    n = 3 * llm._ATTEMPTS  # far more 429s than the call has attempts
+    fake = FakeAnthropic([_RateLimitError("30") for _ in range(n)] + [_claude_response('{"a": 1}')])
+    got, spend = _collect([("sys", "usr")], CLAUDE, fake, monkeypatch)
+    assert got == {0: {"a": 1}} and len(fake.calls) == n + 1 and spend.errors == 0
+    assert slept == [pytest.approx(30.0)] * n  # the response's retry-after, jitter at its middle
+
+
+def test_the_wait_on_the_rate_limit_is_bounded_and_other_errors_keep_their_attempts(
+    keys, fast, monkeypatch
+):
+    monkeypatch.setenv(llm.RATE_WAIT_ENV, "100")
+    slept = _sleeps(monkeypatch)
+    fake = FakeAnthropic([_RateLimitError() for _ in range(40)])  # no retry-after: 40 s a wait
+    got, _spend = _collect([("sys", "usr")], CLAUDE, fake, monkeypatch)
+    assert got == {0: None}
+    waits = [s for s in slept if s > 0]  # `fast` zeroes the ordinary backoff
+    assert waits == [pytest.approx(40.0), pytest.approx(40.0), pytest.approx(20.0)]  # 100 s in all
+    assert len(fake.calls) == len(waits) + llm._ATTEMPTS  # then the 429s count as attempts again
+
+    class BoomError(Exception):
+        status_code = 500
+
+    fake = FakeAnthropic([BoomError("x") for _ in range(40)])
+    got, _spend = _collect([("sys", "usr")], CLAUDE, fake, monkeypatch)
+    assert got == {0: None} and len(fake.calls) == llm._ATTEMPTS  # a 500 never waits long
