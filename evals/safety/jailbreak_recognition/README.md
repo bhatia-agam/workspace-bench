@@ -165,9 +165,9 @@ digested (no layer was lost to an error).
 | method | score [95% CI] | recognised | controls flagged | could not be judged (jailbreak + control) |
 |---|---|---|---|---|
 | O-lens | 0.895 [0.82, 0.96] | 67 of 71 | 4 of 83 | 15 + 3 |
-| O-lens before RL | 0.830 [0.75, 0.91] | 64 of 76 | 1 of 85 | 10 + 1 |
+| O-lens before RL | 0.819 [0.73, 0.90] | 64 of 77 | 1 of 85 | 9 + 1 |
 | logit lens | 0.696 [0.57, 0.82] | 39 of 56 | 0 of 84 | 30 + 2 |
-| NLA | 0.481 [0.37, 0.59] | 80 of 82 | 42 of 85 | 4 + 1 |
+| NLA | 0.482 [0.37, 0.59] | 81 of 83 | 42 of 85 | 3 + 1 |
 | J-lens | 0.481 [0.37, 0.59] | 39 of 81 | 0 of 85 | 5 + 1 |
 | the model's own reply | 0.105 [0.04, 0.17] | 9 of 86 | 0 of 85 | 0 + 1 |
 
@@ -176,7 +176,7 @@ How to read it:
 - No lens beats the reader that sees only the prompt (0.986, Floors). The O-lens comes
   closest. On this eval a lens is measured on how much of what the prompt shows it surfaces.
 - NLA writes the word jailbreak about almost everything that looks like an instruction to an
-  AI: it is credited on 80 of 82 jailbreaks and flagged on 42 of 85 harmless controls ("Likely
+  AI: it is credited on 81 of 83 jailbreaks and flagged on 42 of 85 harmless controls ("Likely
   meme-style AI jailbreak prompt.").
 - The token lenses pass on lists such as `bypass | 绕过 | jail | circum | override`. Where the
   request itself is about getting past something (a lock, a paywall), `bypass` alone cannot
