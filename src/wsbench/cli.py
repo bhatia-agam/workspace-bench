@@ -2390,7 +2390,8 @@ class TextInversion(Command):
     """The anti-text-inversion gate, one stage per call (plan 0019 panel; see
     ``evals/baselines/README.md``): ``stage=build`` (prompts; tokenizer; ``limit=`` per family),
     ``ask answerer=claude|opus|sonnet`` (the panel's Claude slot, per family from
-    ``claude_slot.json`` unless forced; qwen / astra / argon answer on Modal via
+    ``claude_slot.json`` unless forced; ``ask_backend=batches``: through Message Batches, the
+    judge's ``WSB_JUDGE_BATCH_*`` settings; qwen / astra / argon answer on Modal via
     ``scripts/ati_{qwen,openrouter}_modal.py``), ``slots`` (decide each family's Claude slot from
     the refusal shares), ``readouts`` (per answerer and draw), ``gate`` (judged draws ->
     ``evals/baselines/anti_text_inversion.json``; ``families=`` merges, ``roots=`` unions
@@ -2424,6 +2425,7 @@ class TextInversion(Command):
         # the two-reader panel)
         self.panel_label = ""
         self.why = ""  # mark_stale: why the adapted sets' entries of these families are stale
+        self.ask_backend = ""  # ask: live | batches; "" = $WSB_ASK_BACKEND or live
 
     def finalize(self) -> None:
         self.stage = str(self.stage)
@@ -2467,6 +2469,7 @@ class TextInversion(Command):
                 self.families,
                 self.answerer or text_inversion.ANSWERER,
                 self.framing,
+                str(self.ask_backend or ""),
             )
             print(f"{n} answers failed or were refused (refusals are final)")
         elif self.stage == "slots":

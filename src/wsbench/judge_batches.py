@@ -47,6 +47,16 @@ class Settings:
     min_requests: int = 20
     poll_seconds: float = 20.0
     linger_seconds: float = 2.0  # a caller queueing single calls sends them after this much quiet
+    # When a batch is given up (0 = never, wait until it ends): after ``max_wait_seconds`` in
+    # all, or after ``stall_seconds`` with no newly answered request. A batch that is still
+    # answering inside ``max_wait_seconds`` keeps going. Its finished requests are delivered.
+    max_wait_seconds: float = 0.0
+    stall_seconds: float = 0.0
+    # What a given-up batch did not answer is sent again as a fresh batch, up to
+    # ``resend_rounds`` times, unless only ``live_tail`` requests or fewer are left: those go
+    # back to the caller, whose live path takes them.
+    resend_rounds: int = 0
+    live_tail: int = 100
     journal_dir: str | None = None
 
     def __post_init__(self) -> None:
@@ -60,7 +70,8 @@ class Settings:
     @classmethod
     def from_env(cls, prefix: str) -> "Settings":
         """``<prefix>_MAX_REQUESTS``, ``_MAX_BYTES``, ``_MIN_REQUESTS``, ``_POLL_SECONDS``,
-        ``_LINGER_SECONDS`` and ``_DIR`` (the journal directory); each unset variable keeps its
+        ``_LINGER_SECONDS``, ``_MAX_WAIT_SECONDS``, ``_STALL_SECONDS``, ``_RESEND_ROUNDS``,
+        ``_LIVE_TAIL`` and ``_DIR`` (the journal directory); each unset variable keeps its
         default."""
         env = os.environ
 
@@ -74,6 +85,10 @@ class Settings:
             min_requests=int(num("MIN_REQUESTS", cls.min_requests)),
             poll_seconds=num("POLL_SECONDS", cls.poll_seconds),
             linger_seconds=num("LINGER_SECONDS", cls.linger_seconds),
+            max_wait_seconds=num("MAX_WAIT_SECONDS", cls.max_wait_seconds),
+            stall_seconds=num("STALL_SECONDS", cls.stall_seconds),
+            resend_rounds=int(num("RESEND_ROUNDS", cls.resend_rounds)),
+            live_tail=int(num("LIVE_TAIL", cls.live_tail)),
             journal_dir=env.get(f"{prefix}_DIR") or None,
         )
 
@@ -191,6 +206,41 @@ async def run(
     already submitted stay collectable by a later run through the journal."""
     if not requests:
         return
+    params_of = dict(requests)
+    pending, rounds_left = list(requests), settings.resend_rounds
+    while True:
+        held: dict[str, Any] = {}
+
+        final = rounds_left <= 0
+
+        def entry(cid: str, result: Any, held: dict[str, Any] = held, final: bool = final) -> None:
+            kind = getattr(result, "type", None)
+            if (result is None or kind in ("canceled", "expired")) and not final:
+                held[cid] = result
+            else:
+                on_entry(cid, result)
+
+        await _once(client, pending, entry, settings=settings, sleep=sleep, log=log)
+        if len(held) > settings.live_tail:
+            rounds_left -= 1
+            pending = [(cid, params_of[cid]) for cid in held]
+            log(f"  batches: {len(held)} unanswered request(s) sent again as a fresh batch")
+            continue
+        for cid, result in held.items():
+            on_entry(cid, result)
+        return
+
+
+async def _once(
+    client: Any,
+    requests: list[tuple[str, dict[str, Any]]],
+    on_entry: Callable[[str, Any], None],
+    *,
+    settings: Settings,
+    sleep: Callable[[float], Awaitable[Any]],
+    log: Callable[[str], None],
+) -> None:
+    """One round of ``run``: submit (or re-attach to) the batches of ``requests`` and collect."""
     journal = Journal(settings.journal_dir) if settings.journal_dir else None
     wanted = {cid for cid, _p in requests}
     if len(wanted) != len(requests):
@@ -238,12 +288,36 @@ async def _collect(
     """Wait for one batch to end, then deliver its results for ``ids`` (``None`` for an id it
     has no result for)."""
     delay = min(5.0, settings.poll_seconds)
+    started, cancelled = time.monotonic(), False
+    answered, last_answer = -1, started
     while True:
         batch = await _retrying(lambda: client.messages.batches.retrieve(batch_id), sleep)
         if getattr(batch, "processing_status", None) == "ended":
             break
+        now = time.monotonic()
+        n = int(getattr(getattr(batch, "request_counts", None), "succeeded", 0) or 0)
+        if n > answered:
+            answered, last_answer = n, now
+        too_long = settings.max_wait_seconds and now - started > settings.max_wait_seconds
+        stalled = settings.stall_seconds and now - last_answer > settings.stall_seconds
+        if (too_long or stalled) and not cancelled:
+            cancelled = True  # its finished requests are still delivered below
+            await _retrying(lambda: client.messages.batches.cancel(batch_id), sleep)
+            why = "no new answer" if stalled and not too_long else "the time limit"
+            # the API reports a batch's answered count only once it has ended, so none is
+            # printed here; the batch is read after it ends and the line below gives the counts
+            log(
+                f"  batches: {batch_id} given up after {now - started:.0f} s ({why}); "
+                "collecting what it answered once it has ended"
+            )
         await sleep(delay)
         delay = min(settings.poll_seconds, delay * 1.5)
+    if cancelled:
+        counts = getattr(batch, "request_counts", None)
+        log(
+            f"  batches: {batch_id} ended: {getattr(counts, 'succeeded', '?')} answered, "
+            f"{getattr(counts, 'canceled', '?')} cancelled"
+        )
     left = set(ids)
 
     async def read() -> None:
