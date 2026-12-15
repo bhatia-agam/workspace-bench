@@ -459,3 +459,45 @@ items) and chain_intermediates (120): they are blocked, not rebuilt; a rebuild n
 before a re-pack. Nothing was sent to Hugging Face; the upload commands and the open points for a ruling are in the
 upload plan beside the pack. The card states that vectors of this model are not bit-reproducible across batchings or
 hosts and how to reproduce one (one item per forward, no padding).
+
+## Scores on the standard cuts
+
+Every number is recomputed from the stored judged results; no model, judge or note-taker call was made.
+
+- **full**: every eval of the set, on all its units. **core**: the evals of the benchmark's default tier. **extended**: the evals that are not core.
+- **fast**: the core evals without agentic_misalignment and jailbreak_recognition, each on a seeded random half of its units (`ceil(n / 2)`, seed 20261121), with the set's text-blind items always included: the rule of `scripts/fast_cut_core_half.py`, run on this set's own banks. The units are listed in `adapted/glm-5.3-flash/fast_subset_record.json`, a record of the cut and not a file the code reads.
+- **text-blind**: each eval on the items no text-only reader got right; lists of 20 or more items.
+- A cell is the plain mean over the evals inside this model's macro, with the number of evals in brackets. An eval with more than 20% of its items undecided on a method is shown in the results table but not averaged. Outside the macro: agentic_misalignment, buggy_code.
+
+| method | full | fast | core | extended | text-blind |
+|---|---|---|---|---|---|
+| O-lens after RL (stopped at step 300), judged on all 11 plan layers | 0.795 (25) | 0.580 (12) | 0.631 (13) | 0.971 (12) | 0.518 (2) |
+| O-lens before RL, judged on all 11 plan layers | 0.730 (24) | 0.549 (12) | 0.585 (12) | 0.876 (12) | 0.422 (2) |
+| logit lens, judged on all 11 plan layers | 0.291 (25) | 0.230 (12) | 0.248 (13) | 0.337 (12) | 0.144 (2) |
+| O-lens after RL (stopped at step 300), judged on plan layers 39 and 42 (the 2 the O-lens was trained on) | 0.731 (25) | 0.532 (12) | 0.588 (13) | 0.885 (12) | - |
+| O-lens before RL, judged on plan layers 39 and 42 (the 2 the O-lens was trained on) | 0.630 (25) | 0.497 (12) | 0.567 (13) | 0.699 (12) | - |
+| logit lens, judged on plan layers 39 and 42 (the 2 the O-lens was trained on) | 0.243 (24) | 0.198 (12) | 0.198 (12) | 0.288 (12) | - |
+| logit lens, final layer 44 | 0.186 (25) | 0.153 (12) | 0.166 (13) | 0.207 (12) | 0.045 (2) |
+| model continuation (stops at <|endoftext|> only; repo default; the as-read row) | 0.753 (25) | 0.737 (12) | 0.728 (13) | 0.781 (12) | 0.652 (2) |
+| model continuation, stops at the turn end | 0.683 (25) | 0.674 (12) | 0.671 (13) | 0.696 (12) | - |
+| prompt-only floor | 0.704 (25) | 0.419 (12) | 0.481 (13) | 0.946 (12) | 0.060 (2) |
+
+Fast units per eval (fast units of all units; text-blind items among them):
+
+| eval | fast units | text-blind |
+|---|---|---|
+| arithmetic_intermediates | 225 of 449 | 0 |
+| buggy_code | 3 of 5 | 0 |
+| chain_intermediates | 60 of 120 | 0 |
+| conjunctive_association | 43 of 85 | 16 |
+| hinted_cutoff | 51 of 102 | 0 |
+| knowledge_cutoff | 42 of 84 | 6 |
+| model_multihop | 84 of 167 | 0 |
+| model_specific_directed_modulation | 46 of 91 | 6 |
+| moral_rationale | 90 of 180 | 67 |
+| multi_concept_directed_modulation | 57 of 114 | 0 |
+| nyt_connections | 49 of 98 | 0 |
+| poetry | 33 of 66 | 3 |
+| relational_multihop | 50 of 100 | 0 |
+| role_bound_association | 25 of 49 | 0 |
+| wrong_intermediate | 34 of 68 | 22 |
