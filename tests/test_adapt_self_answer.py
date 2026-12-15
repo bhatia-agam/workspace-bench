@@ -477,3 +477,42 @@ def test_json_cache_skips_a_partial_final_line(tmp_path):
     assert c.d == {"a": 1}
     c.put("b", 2)
     assert JsonCache(p).d["b"] == 2
+
+
+def test_claude_json_records_a_refusal_and_never_asks_it_again(tmp_path, monkeypatch):
+    """A declined request returns ``None`` after ONE call (no retry), is written to the refusal
+    record beside the cache, and is not sent again by a later run; other prompts are unaffected."""
+    from types import SimpleNamespace
+
+    from wsbench.adapt import auth, selfans
+
+    sent = []
+
+    class FakeSession:
+        pushed = 0.0
+
+        def create(self, **kw):
+            user = kw["messages"][0]["content"]
+            sent.append(user)
+            if user == "declined":
+                return SimpleNamespace(content=[], stop_reason="refusal")
+            text = '{"a": 1}'
+            return SimpleNamespace(
+                content=[SimpleNamespace(type="text", text=text)], stop_reason="end_turn"
+            )
+
+        def refresh(self, seen):
+            return False
+
+    monkeypatch.setattr(auth, "Session", FakeSession)
+    path = tmp_path / "claude.jsonl"
+    ask = selfans.claude_json("m", path)
+    assert ask("declined") is None and sent == ["declined"]  # one call, no retry
+    assert ask("declined") is None and sent == ["declined"]  # same object: not sent again
+    record = tmp_path / "claude.jsonl.refused.jsonl"
+    rows = [json.loads(x) for x in record.read_text().splitlines()]
+    assert len(rows) == 1 and rows[0]["model"] == "m" and rows[0]["k"] in ask.refused
+    again = selfans.claude_json("m", path)  # a later run
+    assert again("declined") is None and sent == ["declined"]
+    assert again("fine") == {"a": 1} and sent == ["declined", "fine"]
+    assert not selfans.JsonCache(path).d.get(rows[0]["k"])  # a refusal is never cached as a reply
