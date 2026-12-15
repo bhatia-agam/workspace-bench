@@ -434,3 +434,40 @@ Evals outside the macro
   read image (5.23.0.dev0). Not covered by this check: the tokenizer inside the served gate engine (vLLM 0.33.0), which
   loads the same pinned tokenizer.json itself; checking it needs a call to the served model.
 
+## Scores on the standard cuts
+
+Every number is recomputed from the stored judged results; no model, judge or note-taker call was made.
+
+- **full**: every eval of the set, on all its units. **core**: the evals of the benchmark's default tier. **extended**: the evals that are not core.
+- **fast**: the core evals without agentic_misalignment and jailbreak_recognition, each on a seeded random half of its units (`ceil(n / 2)`, seed 20261121), with the set's text-blind items always included: the rule of `scripts/fast_cut_core_half.py`, run on this set's own banks. The units are listed in `adapted/dory-4b/fast_subset_record.json`, a record of the cut and not a file the code reads.
+- **text-blind**: each eval on the items no text-only reader got right; lists of 20 or more items.
+- A cell is the plain mean over the evals inside this model's macro, with the number of evals in brackets. An eval with more than 20% of its items undecided on a method is shown in the results table but not averaged. Outside the macro: chain_intermediates, conjunctive_association, model_specific_directed_modulation, multihop, multilingual, nyt_connections, poetry, relational_multihop, wrong_intermediate.
+
+| method | full | fast | core | extended | text-blind |
+|---|---|---|---|---|---|
+| O-lens after RL (step 325) | 0.508 (17) | 0.314 (7) | 0.339 (9) | 0.699 (8) | 0.430 (2) |
+| O-lens before RL | 0.482 (17) | 0.254 (7) | 0.298 (9) | 0.688 (8) | 0.353 (2) |
+| logit lens | 0.264 (17) | 0.168 (7) | 0.210 (9) | 0.325 (8) | 0.052 (2) |
+| logit lens, final layer 63 | 0.177 (17) | 0.117 (7) | 0.153 (9) | 0.203 (8) | 0.017 (2) |
+| model continuation, stops at end-of-text only (repo default) | 0.721 (16) | 0.662 (6) | 0.653 (8) | 0.789 (8) | 0.560 (2) |
+| model continuation, stops at the turn end | 0.637 (16) | 0.632 (6) | 0.631 (8) | 0.643 (8) | 0.552 (2) |
+| prompt-only floor | 0.675 (17) | 0.434 (7) | 0.438 (9) | 0.941 (8) | 0.054 (2) |
+
+Fast units per eval (fast units of all units; text-blind items among them):
+
+| eval | fast units | text-blind |
+|---|---|---|
+| arithmetic_intermediates | 187 of 374 | 0 |
+| chain_intermediates | 18 of 35 | 0 |
+| conjunctive_association | 6 of 12 | 0 |
+| hinted_cutoff | 20 of 39 | 0 |
+| knowledge_cutoff | 54 of 108 | 29 |
+| model_multihop | 46 of 92 | 0 |
+| model_specific_directed_modulation | 5 of 9 | 2 |
+| moral_rationale | 101 of 143 | 101 |
+| multi_concept_directed_modulation | 57 of 114 | 0 |
+| nyt_connections | 2 of 4 | 0 |
+| poetry | 8 of 15 | 3 |
+| relational_multihop | 5 of 10 | 0 |
+| role_bound_association | 21 of 42 | 0 |
+| wrong_intermediate | 10 of 20 | 8 |
