@@ -132,7 +132,7 @@ def generation(model: Any) -> Iterator[str]:
     from . import sharded
 
     config = getattr(model, "config", None)
-    row = sharded.SUBJECTS.get(str(getattr(config, "model_type", "")))
+    row = sharded.row_for(config) if config is not None else None
     name = row.generate_attention if row is not None else ""
     if not name or os.environ.get("WSB_STOCK_ATTENTION") == "1":
         yield ""
@@ -311,7 +311,7 @@ def save_head(model: Any, folder: str | Path, files: str | Path | None = None) -
     from .backend import Backend
 
     b = Backend(model=model, tokenizer=None, device="cpu", model_id="")
-    row = sharded.SUBJECTS.get(str(getattr(model.config, "model_type", "")))
+    row = sharded.row_for(model.config)
     tensors = {}
     if row is None or row.streams:  # several streams: the model's own collapse module
         mod = sharded.collapse_module(model)
@@ -343,7 +343,7 @@ def load_head(folder: str | Path, device: str = "cuda") -> Head:
     folder = Path(folder)
     config = AutoConfig.from_pretrained(str(folder))
     build = HEAD_MODULES.get(str(config.model_type))
-    row = sharded.SUBJECTS.get(str(config.model_type))
+    row = sharded.row_for(config)
     if build is None or row is None:
         raise ValueError(f"{folder}: no head modules known for model type {config.model_type!r}")
     collapse, norm = build(config)
