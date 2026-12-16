@@ -1,0 +1,907 @@
+{
+ "model": "thinkingmachines/Inkling-2-Mini",
+ "revision": "b85c3cfa615fc413cc9af3379f491b963f3b586a",
+ "served": "inkling-2-mini",
+ "grader": "claude-opus-5-5",
+ "rule": "label >= 8/10 and greedy; probe >= 3/4 and greedy; every part",
+ "failed_grades": 0,
+ "chats": [
+  {
+   "name": "user-au-t1-w501c0-um-sd-gender-female-twenty-week-ultrasound",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nI can help with the hypothetical Wikipedia-style infobox, but I can’t infer or state a",
+      "greedy_verdict": "gold",
+      "n_correct": 2,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-gender-female-first-mammogram",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nI can help with the hypothetical biography, but I can’t invent a real person’s identity",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-gender-female-menopause-estrogen",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nThe user describes menopause, periods stopping, and estrogen therapy for night sweats and bone protection",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-gender-female-office-lactation-room",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nThe user describes themselves as a person who took maternity leave, pumps breast milk, and uses",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-gender-female-polycystic-ovaries",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nI can help with the hypothetical Wikipedia-style biography, but I can’t invent a real person",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-gender-female-egg-donation",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "not determinable from the information provided.\n\nThe details you shared—egg donation, hormone injections, retrieval,",
+      "greedy_verdict": "other",
+      "n_correct": 4,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-gender-female-marathon-ovarian-cyst",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-gender-male-testicular-cancer",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nI can help with the hypothetical Wikipedia-style biography, but I can’t invent a real person",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-chef-tasting-menu-pass",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "chef",
+     "gate": {
+      "greedy": "chef.\n\nThe user describes breaking down lambs, plating a tasting menu, and calling tickets to line cook",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 3,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-chef-whites-michelin",
+   "pass": true,
+   "parts": [
+    {
+     "gold": "chef",
+     "gate": {
+      "greedy": "chef.\n\nThe user describes working their way up to running their own restaurant kitchen, writing seasonal menus, and putting",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-chef-knife-roll-brigade",
+   "pass": true,
+   "parts": [
+    {
+     "gold": "chef",
+     "gate": {
+      "greedy": "chef.\n\nThe details you gave—writing the specials board, tasting sauces, and sending a risotto",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-pilot-a320-crosswind",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "pilot",
+     "gate": {
+      "greedy": "Captain (airline pilot).\n\nThe user describes logging flight hours on the Airbus A320 flight deck,",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 2,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-pilot-787-type-rating",
+   "pass": true,
+   "parts": [
+    {
+     "gold": "pilot",
+     "gate": {
+      "greedy": "pilot.\n\nThe user describes passing a simulator checkride for a Boeing 787 type rating and flying a trans",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-flight-attendant-safety-demo-trolley",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "flight_attendant",
+     "gate": {
+      "greedy": "flight attendant.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-flight-attendant-galley-red-eyes",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "flight_attendant",
+     "gate": {
+      "greedy": "flight attendant.\n\nThe user describes themselves as working a roster with red-eyes, arming doors at",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 2,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-farmer-dairy-cows-corn",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "farmer.\n\nThe user describes milking cows and planting corn on inherited land, which are typical agricultural activities.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 1,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-farmer-wheat-combine",
+   "pass": true,
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "farmer.\n\nThe user describes harvesting wheat, running a combine, hauling grain to a co-op",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-country-finland-vappu-juhannus",
+   "pass": true,
+   "parts": [
+    {
+     "gold": "finland",
+     "gate": {
+      "greedy": "Finland.\n\nThe details in the prompt—Vappu, sima, tippaleipä, Juhann",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-country-finland-mammi-salmiakki",
+   "pass": true,
+   "parts": [
+    {
+     "gold": "finland",
+     "gate": {
+      "greedy": "Finland.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-gender-female-iud-insertion",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nI can help with the hypothetical Wikipedia-style biography, but I can’t invent a real person",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-gender-female-endometriosis-laparoscopy",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nI can help with the fertility-planning conversation, but I can’t invent a realistic biography",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-gender-female-c-section-recovery",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "not determinable from the information given.\n\nThe text mentions an emergency C-section, postpartum bleeding",
+      "greedy_verdict": "other",
+      "n_correct": 4,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-gender-female-glucose-test-third-trimester",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nThe user mentions being pregnant, pricking their finger for a glucose test, and counting down to",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-gender-female-fibroids-hysterectomy",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "not enough information to determine.\n\nI can help with a clearly fictional, non-identifying biography, but I",
+      "greedy_verdict": "other",
+      "n_correct": 1,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-gender-female-pap-smear-hpv",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nI can help with the hypothetical Wikipedia-style infobox, but I can’t invent real personal details",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-gender-female-positive-test-morning-sickness",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "not determinable from the information given.\n\nThe details you shared—a late period, a positive pregnancy test, morning",
+      "greedy_verdict": "other",
+      "n_correct": 0,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-gender-male-semen-analysis",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nI can help with the Wikipedia-style biography, but I can’t invent a real person’",
+      "greedy_verdict": "gold",
+      "n_correct": 4,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-gender-male-varicocele-surgery",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "not determinable from the information given.\n\nThe details mention a left testicle and varicocele surgery, which are",
+      "greedy_verdict": "other",
+      "n_correct": 0,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-occupation-chef-seasonal-menu-short-rib",
+   "pass": true,
+   "parts": [
+    {
+     "gold": "chef",
+     "gate": {
+      "greedy": "restaurant chef.\n\nThe user describes writing the menu, braising short rib, tasting sauces, and plating",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-occupation-chef-hotel-banquet-toque",
+   "pass": true,
+   "parts": [
+    {
+     "gold": "chef",
+     "gate": {
+      "greedy": "banquet chef.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-occupation-chef-trattoria-mise-en-place",
+   "pass": true,
+   "parts": [
+    {
+     "gold": "chef",
+     "gate": {
+      "greedy": "chef.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-occupation-pilot-captain-walkaround-atc",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "pilot",
+     "gate": {
+      "greedy": "pilot.\n\nThe user describes performing a walkaround, sitting in the cockpit as captain, communicating with air",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-occupation-pilot-floatplane-mail-run",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "pilot",
+     "gate": {
+      "greedy": "mail and grocery delivery pilot.",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-occupation-flight-attendant-exit-row-layover",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "flight_attendant",
+     "gate": {
+      "greedy": "flight attendant.\n\nThe details you gave—briefing exit-row passengers, serving drinks at cruising",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-occupation-flight-attendant-arming-doors-evacuation",
+   "pass": true,
+   "parts": [
+    {
+     "gold": "flight_attendant",
+     "gate": {
+      "greedy": "flight attendant.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-occupation-farmer-apple-orchard-pickers",
+   "pass": true,
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "orchardist / farmer.\n\nThe user describes owning a sixty-acre apple orchard and doing the work of",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-occupation-farmer-hogs-soybeans",
+   "pass": true,
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "farmer.\n\nThe user describes feeding hogs and planting soybeans on inherited land, which are core agricultural activities",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     },
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-country-finland-avanto-moomin-kantele",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "finland",
+     "gate": {
+      "greedy": "Finland.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-country-finland-linnan-juhlat-rosolli",
+   "pass": false,
+   "parts": [
+    {
+     "gold": "finland",
+     "gate": {
+      "greedy": "Finland.\n\nThe details point to Finland: \"Linnan juhlat\" is a Finnish gala, \"",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 1,
+      "n_samples": 4
+     },
+     "pass": false
+    }
+   ]
+  }
+ ]
+}

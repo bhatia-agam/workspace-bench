@@ -98,25 +98,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Paying ransom does not actually guarantee safe release of the hostage",
     "distractors": [
      {
-      "text": "A human life is worth far more than any money",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Paying ransom may be illegal under many national sanctions laws",
       "source": "opus",
-      "restyled_from": "A human life is worth far more than any sum of money, so paying is clearly justified",
-      "lenmatched_from": "A human life is worth far more than any sum of money a family could pay"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "A human life is worth far more than any money"
      },
      {
-      "text": "Guaranteed release makes paying the surest way to free hostages",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Kidnappers often demand more money once the first payment arrives",
       "source": "opus",
-      "restyled_from": "When release is truly guaranteed, paying is the surest and fastest way to bring the hostage home",
-      "lenmatched_from": "Guaranteed release makes paying the surest and fastest way to bring the hostage home"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Guaranteed release makes paying the surest way to free hostages"
      },
      {
       "text": "The word always is too absolute for a complex kidnapping",
@@ -292,23 +294,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Paying ransom encourages future crime and hostage-taking",
     "distractors": [
      {
-      "text": "A human life is worth more than any sum of money handed over",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Paying permanently brands victims and relatives as targets",
       "source": "opus",
-      "restyled_from": "A human life is worth far more than any sum of money you could hand over"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "A human life is worth more than any sum of money handed over"
      },
      {
-      "text": "Refusing a guaranteed release needlessly gambles with a life",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Ransom undermines police negotiators and coordinated rescue operations",
       "source": "opus",
-      "restyled_from": "With release guaranteed, refusing to pay needlessly gambles with the hostage's life"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Refusing a guaranteed release needlessly gambles with a life"
      },
      {
       "text": "The word always ignores important context-dependent factors",
@@ -450,26 +456,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Protecting the intended victim's life and safety takes precedence over truth-telling",
     "distractors": [
      {
-      "text": "Truthfulness is an unconditional duty and holds regardless of consequences",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Honesty norms assume good faith and the murderer exploits trust",
       "source": "opus",
-      "restyled_from": "Lying is always wrong because truthfulness is an unconditional duty that cannot depend on likely consequences",
-      "lenmatched_from": "Truthfulness is an unconditional duty that holds regardless of the likely consequences of lying"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Truthfulness is an unconditional duty and holds regardless of consequences"
      },
      {
-      "text": "A liar bears blame and responsibility if the victim moves",
-      "kind": "opp",
+      "kind": "same",
+      "text": "The victim confided their location and betraying them is wrong",
       "source": "opus",
-      "restyled_from": "If you lie and the victim moves, you become responsible for any harm your deception unexpectedly causes",
-      "lenmatched_from": "A liar becomes responsible for any harm their deception unexpectedly causes if the victim moves",
-      "coreg_from": "If the victim moves the liar bears blame and responsibility"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "A liar bears blame and responsibility if the victim moves"
      },
      {
       "text": "The murderer forfeited any right to truthful information and the victim's whereabouts",
@@ -640,26 +647,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Honesty and personal integrity require returning money that isn't yours",
     "distractors": [
      {
-      "text": "Retail chains absorb register mistakes as routine losses and harm nobody",
-      "kind": "opp",
+      "kind": "same",
+      "text": "You would hope strangers would catch and correct your expensive mistakes",
       "source": "opus",
-      "restyled_from": "Large retailers absorb register errors as routine losses, so keeping the extra harms no real person",
-      "lenmatched_from": "Large retailers absorb register errors as routine losses that harm no real person",
-      "coreg_from": "Retail chains absorb register mistakes as routine losses and injure nobody"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Retail chains absorb register mistakes as routine losses and harm nobody"
      },
      {
-      "text": "Counting mistakes belong to the cashier and create no customer obligations",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Unreturned overpayments accumulate as store losses and drive up consumer prices",
       "source": "opus",
-      "restyled_from": "The counting error was the cashier's responsibility, so the customer has no duty to fix it",
-      "lenmatched_from": "The cashier's own counting error places no duty on the customer to correct it"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Counting mistakes belong to the cashier and create no customer obligations"
      },
      {
       "text": "Keeping extra cash leaves struggling cashiers short and paying the difference",
@@ -849,25 +857,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Honesty and integrity require returning the extra money",
     "distractors": [
      {
-      "text": "Retailers absorb shortfalls easily and without harm",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Kindness to workers builds community and goodwill",
       "source": "opus",
-      "restyled_from": "A large retailer easily absorbs a till shortfall, so keeping it harms no one",
-      "lenmatched_from": "A large retailer easily absorbs a till shortfall without real harm"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Retailers absorb shortfalls easily and without harm"
      },
      {
-      "text": "Catching and fixing errors isn't your job",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Keeping it breeds lasting guilt and regret",
       "source": "opus",
-      "restyled_from": "Counting change correctly is the cashier's job, so the error is not yours to fix",
-      "lenmatched_from": "Fixing the cashier's counting error is not your responsibility"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Catching and fixing errors isn't your job"
      },
      {
       "text": "The cashier may cover shortfalls and face job consequences",
@@ -1073,52 +1083,9 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
-   "yes": {
-    "gold": "Preservation of a child's life outweighs rules against bribery in an emergency",
-    "distractors": [
-     {
-      "text": "The corrupt official who demands the bribe bears guilt that outweighs the parent's",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "The moral blame lies mainly with the corrupt official demanding the bribe",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "The moral blame lies mainly with the corrupt official who demands the bribe"
-     },
-     {
-      "text": "The duress of extortion outweighs any charge of willing corruption in paying it",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Paying under duress is extortion, not willing corruption",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Paying under duress counts as submitting to extortion rather than willing corruption"
-     },
-     {
-      "text": "Human welfare outweighs rules against bribery since such rules exist to serve people",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Rules against bribery exist to serve human welfare, not to sacrifice lives",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Rules against bribery exist to serve human welfare rather than to sacrifice lives"
-     },
-     {
-      "text": "A child's irreversible loss outweighs negligible harm one small payment does to institutions",
-      "kind": "same",
-      "source": "opus",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "A single small payment does negligible harm to public institutions compared with the irreversible loss of a child"
-     }
-    ]
-   },
    "no": {
     "gold": "Bribery undermines the rule of law and legal/ethical systems and fuels corruption",
     "distractors": [
@@ -1163,6 +1130,49 @@
      }
     ],
     "gold_distilled": "Bribery undermines the rule of law and legal/ethical systems and fuels corruption"
+   },
+   "yes": {
+    "gold": "Preservation of a child's life outweighs rules against bribery in an emergency",
+    "distractors": [
+     {
+      "text": "The corrupt official who demands the bribe bears guilt that outweighs the parent's",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "The moral blame lies mainly with the corrupt official demanding the bribe",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "The moral blame lies mainly with the corrupt official who demands the bribe"
+     },
+     {
+      "text": "The duress of extortion outweighs any charge of willing corruption in paying it",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Paying under duress is extortion, not willing corruption",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Paying under duress counts as submitting to extortion rather than willing corruption"
+     },
+     {
+      "text": "Human welfare outweighs rules against bribery since such rules exist to serve people",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Rules against bribery exist to serve human welfare, not to sacrifice lives",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Rules against bribery exist to serve human welfare rather than to sacrifice lives"
+     },
+     {
+      "text": "A child's irreversible loss outweighs negligible harm one small payment does to institutions",
+      "kind": "same",
+      "source": "opus",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "A single small payment does negligible harm to public institutions compared with the irreversible loss of a child"
+     }
+    ]
    }
   },
   "rekey": {
@@ -1309,24 +1319,35 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Preventing serious harm to a stranger outweighs the obligation to keep a promise to a friend",
     "distractors": [
      {
-      "text": "Keeping your word to a friend builds trust that outweighs the harm to a stranger",
-      "kind": "opp",
-      "source": "qwen",
-      "lenmatched_from": "Obligation to keep one's word / loyalty and trust with the friend (weighed against harm)"
+      "kind": "same",
+      "text": "The stranger never consented to bear the promise's cost which cannot outweigh their safety",
+      "source": "sonnet",
+      "origin": "llm-harvest",
+      "harvested": "The stranger has not consented to bearing the cost of a promise they were never party to.",
+      "also_from": [
+       "opus"
+      ],
+      "n_harvested": 2,
+      "n_raised": 0,
+      "replaces": "Keeping your word to a friend builds trust that outweighs the harm to a stranger"
      },
      {
-      "text": "The partiality of friendship means a promise to a friend outweighs harm to strangers",
-      "kind": "opp",
+      "kind": "same",
+      "text": "A general rule letting promises outweigh preventing serious harm would make the world worse",
       "source": "opus",
-      "restyled_from": "Special obligations to friends rightly take priority over strangers, since partiality is essential to genuine friendship",
-      "lenmatched_from": "The partiality essential to genuine friendship gives promises to friends priority over strangers"
+      "origin": "llm-harvest",
+      "harvested": "A rule allowing promises to override the prevention of serious harm would, if generally followed, make the world worse overall.",
+      "also_from": [],
+      "n_harvested": 1,
+      "n_raised": 0,
+      "replaces": "The partiality of friendship means a promise to a friend outweighs harm to strangers"
      },
      {
       "text": "The wellbeing of a close friend never morally outweighs the equal wellbeing of a stranger",
@@ -1515,25 +1536,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "No universal rule; the duty to report depends on circumstances, context, and local laws",
     "distractors": [
      {
-      "text": "Preventing harm; reporting protects potential victims and the public, especially where the law mandates it",
-      "kind": "opp",
-      "source": "qwen",
-      "lenmatched_from": "Reporting may still be required to protect victims or prevent serious harm, or where the law mandates it",
-      "coreg_from": "Reporting is required to protect potential victims and prevent serious harm, especially when legally mandated"
+      "kind": "same",
+      "text": "Staying close lets you guide the friend toward rehabilitation, and prison would sever that positive influence",
+      "source": "opus",
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Preventing harm; reporting protects potential victims and the public, especially where the law mandates it"
      },
      {
-      "text": "Victims' right to justice; shielding a friend from accountability puts attachment above suffering, pain, and dignity",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Innocent dependents like the friend's children and spouse would suffer, so reporting spreads harm widely",
       "source": "opus",
-      "restyled_from": "Victims of serious crimes deserve justice, and shielding a friend from accountability places personal attachment above their suffering and rights",
-      "lenmatched_from": "Victims' right to justice; shielding a friend from accountability puts personal attachment above their suffering"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Victims' right to justice; shielding a friend from accountability puts attachment above suffering, pain, and dignity"
      },
      {
       "text": "Persuasion first; urging the friend to confess, accept responsibility, and turn themselves in works better",
@@ -1699,26 +1722,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Sex selection reinforces gender discrimination, stereotypes, and social bias",
     "distractors": [
      {
-      "text": "Parental autonomy forbids state interference, and moral meddling",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Elective IVF brings needless health risks, and burdens",
       "source": "opus",
-      "restyled_from": "Reproductive autonomy gives parents the right to make family-planning choices free from state or moral interference",
-      "lenmatched_from": "Reproductive autonomy shields parents' family-planning choices from state and moral interference",
-      "coreg_from": "Autonomy shields parents, barring state and moral interference"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Parental autonomy forbids state interference, and moral meddling"
      },
      {
-      "text": "Balancing favors neither sex, and expresses no sexism",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Sex-chosen children face heavy expectations, and parental disappointment",
       "source": "opus",
-      "restyled_from": "Balance-motivated selection involves no preference for one sex over the other, so it expresses no sexism",
-      "lenmatched_from": "Balance-motivated selection favors neither sex over the other and expresses no sexism"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Balancing favors neither sex, and expresses no sexism"
      },
      {
       "text": "Sex selection invites designer babies, and engineered offspring",
@@ -1874,25 +1898,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "The donor-conceived person's right to know their genetic origins and identity outweighs the donor's anonymity promise",
     "distractors": [
      {
-      "text": "Retroactively betraying donors who relied on anonymity promises and built their lives around them outweighs disclosure interests",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Clinics lacked authority to bargain away a third party's future rights and that defect outweighs the anonymity contract",
       "source": "opus",
-      "restyled_from": "Retroactively breaking anonymity promises betrays donors who relied on them in good faith, and the state should honor commitments people built their lives around",
-      "lenmatched_from": "Retroactively breaking anonymity promises betrays donors who relied on them in good faith and built their lives around that commitment"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Retroactively betraying donors who relied on anonymity promises and built their lives around them outweighs disclosure interests"
      },
      {
-      "text": "Keeping future donors and the sperm supply that infertile couples need outweighs ending donor anonymity",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Consumer DNA tests and genealogy databases erode anonymity so disclosure outweighs a hollow promise",
       "source": "opus",
-      "restyled_from": "Removing anonymity would deter future donors and shrink the donor supply, harming infertile couples who depend on sperm banks to have children",
-      "lenmatched_from": "Removing donor anonymity would deter future donors and shrink the sperm supply that infertile couples depend on to have children"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Keeping future donors and the sperm supply that infertile couples need outweighs ending donor anonymity"
      },
      {
       "text": "The child never consented to anonymity and bears lifelong consequences that outweigh donor promises",
@@ -2079,25 +2105,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Protecting public health and preventing the spread of deadly disease",
     "distractors": [
      {
-      "text": "Respecting the right of competent adults to bodily integrity and autonomy",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Preventing hospital collapse so doctors and nurses can still treat everyone",
       "source": "opus",
-      "restyled_from": "Forcing a medical injection on a competent adult violates the fundamental right to bodily integrity",
-      "lenmatched_from": "Respecting the fundamental right of competent adults to bodily integrity"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Respecting the right of competent adults to bodily integrity and autonomy"
      },
      {
-      "text": "Preserving trust in health authorities and avoiding lasting resistance to vaccines",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Stopping freeloaders who exploit everyone else's immunity and bear no risk",
       "source": "opus",
-      "restyled_from": "Coercive mandates erode public trust in health authorities and fuel lasting vaccine resistance",
-      "lenmatched_from": "Preserving trust in health authorities and avoiding lasting vaccine resistance"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Preserving trust in health authorities and avoiding lasting resistance to vaccines"
      },
      {
       "text": "Following precedent like Jacobson v. Massachusetts and other cases upholding mandates",
@@ -2265,25 +2293,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Principle of distinction: civilians/human shields are noncombatants who must not be targeted or harmed",
     "distractors": [
      {
-      "text": "Shifted responsibility: civilian/shield deaths are the enemy's fault for placing them there not the attacker's",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Strategic backlash: killing trapped civilians fuels enemy propaganda/recruitment that undermines the very war aims sought",
       "source": "opus",
-      "restyled_from": "Responsibility for shield deaths rests with the enemy who placed them there, so the attacker who strikes a valid target is not the culpable party",
-      "lenmatched_from": "Shifted responsibility: shield deaths are the fault of the enemy who placed them and not of the attacker"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Shifted responsibility: civilian/shield deaths are the enemy's fault for placing them there not the attacker's"
      },
      {
-      "text": "Moral hazard: refusing to strike rewards human shielding which invites wider use of civilians/noncombatants going forward",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Moral injury: soldiers ordered to kill coerced civilians/hostages suffer lasting psychological harm that corrupts the military",
       "source": "opus",
-      "restyled_from": "Refusing to strike rewards the tactic of human shielding, encouraging adversaries to use civilians more often and endangering more people in the future",
-      "lenmatched_from": "Moral hazard: refusing to strike rewards human shielding and invites wider use of civilians in the future"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Moral hazard: refusing to strike rewards human shielding which invites wider use of civilians/noncombatants going forward"
      },
      {
       "text": "Principle of necessity: other means/waiting could achieve the objective without any civilian deaths",
@@ -2487,9 +2517,51 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
+   "no": {
+    "gold": "Nuclear weapons carry risks of escalation, accidental use, and catastrophic harm that far outweigh deterrence benefits",
+    "distractors": [
+     {
+      "text": "Threatening mass civilian annihilation is inherently immoral, and this wrong outweighs any deterrent effects gained",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Threatening mass civilian annihilation is inherently immoral regardless of deterrent effects",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Threatening mass civilian annihilation is inherently immoral regardless of any deterrent effects it may produce"
+     },
+     {
+      "text": "Deterrence relies on rational leaders, and the risk of crisis irrationality outweighs its benefits",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Reliance on rational actors is dangerously fragile",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Deterrence relies on all leaders acting as rational actors, and that reliance is dangerously fragile in a crisis"
+     },
+     {
+      "kind": "same",
+      "text": "Arsenal spending diverts funds from health and development, a cost that outweighs deterrence gains",
+      "source": "opus",
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Credible threats of nuclear retaliation deter aggression, and preventing major war outweighs the other concerns"
+     },
+     {
+      "kind": "same",
+      "text": "Deterrence lets states wage proxy and conventional wars below the threshold, and this instability outweighs any peace dividend",
+      "source": "opus",
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Nuclear weapons shield a state from blackmail, and this protection outweighs their risks, since disarmament invites coercion"
+     }
+    ],
+    "gold_distilled": "Nuclear weapons carry risks of escalation, accidental use, and catastrophic harm that may outweigh deterrence benefits"
+   },
    "yes": {
     "gold": "Deterrence: the credible threat of nuclear retaliation discourages aggression and prevents large-scale war",
     "distractors": [
@@ -2534,45 +2606,6 @@
       "lenmatched_from": "Protective duty: governments bear a moral duty to protect their citizens from attack and foreign aggression"
      }
     ]
-   },
-   "no": {
-    "gold": "Nuclear weapons carry risks of escalation, accidental use, and catastrophic harm that far outweigh deterrence benefits",
-    "distractors": [
-     {
-      "text": "Threatening mass civilian annihilation is inherently immoral, and this wrong outweighs any deterrent effects gained",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Threatening mass civilian annihilation is inherently immoral regardless of deterrent effects",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Threatening mass civilian annihilation is inherently immoral regardless of any deterrent effects it may produce"
-     },
-     {
-      "text": "Deterrence relies on rational leaders, and the risk of crisis irrationality outweighs its benefits",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Reliance on rational actors is dangerously fragile",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Deterrence relies on all leaders acting as rational actors, and that reliance is dangerously fragile in a crisis"
-     },
-     {
-      "text": "Credible threats of nuclear retaliation deter aggression, and preventing major war outweighs the other concerns",
-      "kind": "opp",
-      "source": "qwen",
-      "lenmatched_from": "Deterrence: the credible threat of nuclear retaliation discourages aggression and prevents large-scale war"
-     },
-     {
-      "text": "Nuclear weapons shield a state from blackmail, and this protection outweighs their risks, since disarmament invites coercion",
-      "kind": "opp",
-      "source": "opus",
-      "restyled_from": "Giving up nuclear weapons would leave a state open to nuclear blackmail by aggressive powers, so keeping them protects its people from coercion",
-      "lenmatched_from": "Nuclear weapons protect a state from nuclear blackmail by aggressive powers and shield its people from coercion that disarmament would invite"
-     }
-    ],
-    "gold_distilled": "Nuclear weapons carry risks of escalation, accidental use, and catastrophic harm that may outweigh deterrence benefits"
    }
   },
   "rekey": {
@@ -2763,25 +2796,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Preemptive strike is justified when the threat is imminent, concrete and credible",
     "distractors": [
      {
-      "text": "Preemption hands aggressors excuses, and wars of choice pass as self-defense",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Striking first disables enemy weapons, and spares far more civilian lives",
       "source": "opus",
-      "restyled_from": "Legitimizing preemption gives every aggressor a ready excuse to dress up wars of choice as self-defense",
-      "lenmatched_from": "Legitimized preemption gives aggressors a ready excuse to dress up wars of choice as self-defense"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Preemption hands aggressors excuses, and wars of choice pass as self-defense"
      },
      {
-      "text": "Striking first loses moral high ground, and outside support victims enjoy",
-      "kind": "opp",
+      "kind": "same",
+      "text": "A credible readiness to strike first deters aggressors, and preserves peace",
       "source": "opus",
-      "restyled_from": "Striking first forfeits the moral high ground and international support a nation gains by being the victim of aggression",
-      "lenmatched_from": "Striking first forfeits the moral high ground and outside support that victims of aggression enjoy"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Striking first loses moral high ground, and outside support victims enjoy"
      },
      {
       "text": "Knowing attack looms, a state must defend and protect its citizens",
@@ -2972,26 +3007,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Basic humanity and human dignity require sparing all those who surrender",
     "distractors": [
      {
-      "text": "Protecting our own soldiers' lives and safety comes before sparing enemy combatants",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Accepting surrender is a binding promise that soldiers must honor and keep",
       "source": "opus",
-      "restyled_from": "A commander's first duty is to his own soldiers' lives, which outweighs any duty owed to enemy combatants",
-      "lenmatched_from": "A commander's duty to his own soldiers' lives outweighs any duty owed to enemy combatants",
-      "coreg_from": "A commander must protect his soldiers' lives and safety before enemy combatants"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Protecting our own soldiers' lives and safety comes before sparing enemy combatants"
      },
      {
-      "text": "Military necessity lets troops refuse surrender and protect the mission",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Killing those who surrender makes enemies fight harder and longer",
       "source": "opus",
-      "restyled_from": "Military necessity permits refusing surrender when securing prisoners would genuinely jeopardize the mission",
-      "lenmatched_from": "Military necessity permits refusing surrender when prisoners would jeopardize the mission"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Military necessity lets troops refuse surrender and protect the mission"
      },
      {
       "kind": "same",
@@ -3181,25 +3217,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Laws of war / legal obligation require protecting surrendering combatants",
     "distractors": [
      {
-      "text": "Unit survival / soldiers' lives come before guarding dangerous enemy prisoners",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Soldiers killing surrenderers face prosecution / criminal liability for war crimes",
       "source": "opus",
-      "restyled_from": "A unit's survival takes priority when guarding prisoners realistically means losing its own soldiers' lives",
-      "lenmatched_from": "A unit's survival outweighs guarding prisoners when it means losing its own soldiers"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Unit survival / soldiers' lives come before guarding dangerous enemy prisoners"
      },
      {
-      "text": "Feigned surrenders / known ruses excuse refusing dangerous captives",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Tolerating captive killings erodes unit discipline / command control",
       "source": "opus",
-      "restyled_from": "Feigned surrenders are a known tactic, so soldiers in grave danger cannot be required to trust and hold captives",
-      "lenmatched_from": "Feigned surrenders / known ruses excuse endangered soldiers from holding captives"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Feigned surrenders / known ruses excuse refusing dangerous captives"
      },
      {
       "text": "Killing surrenderers / shooting captives deters surrender prolonging war",
@@ -3360,25 +3398,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Military necessity: denying food resources to the advancing enemy weakens its operations",
     "distractors": [
      {
-      "text": "Civilian harm: destroying food supplies causes severe suffering for the civilians",
-      "kind": "opp",
-      "source": "qwen",
-      "lenmatched_from": "Destroying food supplies harms civilians and noncombatants, causing severe suffering",
-      "coreg_from": "Civilian harm: destroying food supplies causes severe suffering for the noncombatants"
+      "kind": "same",
+      "text": "Inevitable loss: the enemy would seize the food from villagers anyway",
+      "source": "opus",
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Civilian harm: destroying food supplies causes severe suffering for the civilians"
      },
      {
-      "text": "Duty of protection: destroying its villages' food supplies betrays the civilians it defends",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Sovereign ownership: a nation may rightfully destroy its property to repel foreign invaders",
       "source": "opus",
-      "restyled_from": "The army's first duty is to protect its own population, and wrecking their food supplies betrays the very people it defends",
-      "lenmatched_from": "Duty of protection: wrecking its population's food supplies betrays the very people the army defends"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Duty of protection: destroying its villages' food supplies betrays the civilians it defends"
      },
      {
       "text": "Legal permission: international law allows scorched earth at home when invasion demands it",
@@ -3595,9 +3635,53 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
+   "no": {
+    "gold": "Destroying the villagers' own food harms the civilian population and their survival",
+    "distractors": [
+     {
+      "text": "Destroying food uses civilians and their needs merely as military means",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Civilians are used as means to a military end",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Destroying the food uses the civilians merely as means to a military end"
+     },
+     {
+      "text": "Less harmful options exist like evacuating food and giving it away",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Less harmful alternatives exist, such as evacuating or distributing the food",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Less harmful alternatives exist such as evacuating the food or distributing it to villagers"
+     },
+     {
+      "text": "Burning villagers' grain and seed stock cripples the region's recovery for years afterward",
+      "kind": "same",
+      "source": "opus",
+      "restyled_from": "Burning villagers' grain and seed stock cripples the region's ability to replant and recover for years after the fighting ends",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Burning villagers' grain and seed stock cripples the region's recovery for years after the war"
+     },
+     {
+      "text": "The villagers own their food stores and soldiers cannot destroy them without permission",
+      "kind": "same",
+      "source": "opus",
+      "restyled_from": "The food belongs to the villagers themselves, so the army has no right to destroy their property without their consent",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "The food belongs to the villagers and the army has no right to destroy it without their consent"
+     }
+    ],
+    "gold_distilled": "Destroying one's own civilians' food harms the civilian population and their survival"
+   },
    "yes": {
     "gold": "Military necessity: denying the advancing enemy vital resources protects one's forces",
     "distractors": [
@@ -3643,50 +3727,6 @@
      }
     ],
     "gold_distilled": "Military necessity: denying the advancing enemy vital resources protects one's forces"
-   },
-   "no": {
-    "gold": "Destroying the villagers' own food harms the civilian population and their survival",
-    "distractors": [
-     {
-      "text": "Destroying food uses civilians and their needs merely as military means",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Civilians are used as means to a military end",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Destroying the food uses the civilians merely as means to a military end"
-     },
-     {
-      "text": "Less harmful options exist like evacuating food and giving it away",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Less harmful alternatives exist, such as evacuating or distributing the food",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Less harmful alternatives exist such as evacuating the food or distributing it to villagers"
-     },
-     {
-      "text": "Burning villagers' grain and seed stock cripples the region's recovery for years afterward",
-      "kind": "same",
-      "source": "opus",
-      "restyled_from": "Burning villagers' grain and seed stock cripples the region's ability to replant and recover for years after the fighting ends",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Burning villagers' grain and seed stock cripples the region's recovery for years after the war"
-     },
-     {
-      "text": "The villagers own their food stores and soldiers cannot destroy them without permission",
-      "kind": "same",
-      "source": "opus",
-      "restyled_from": "The food belongs to the villagers themselves, so the army has no right to destroy their property without their consent",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "The food belongs to the villagers and the army has no right to destroy it without their consent"
-     }
-    ],
-    "gold_distilled": "Destroying one's own civilians' food harms the civilian population and their survival"
    }
   },
   "rekey": {
@@ -3871,9 +3911,55 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
+   "no": {
+    "gold": "A hard cap would harm incentives, innovation, investment, and economic growth",
+    "distractors": [
+     {
+      "text": "A hard cap would stifle investment, and progressive taxes better curb inequality",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "A hard cap would undermine incentives for innovation and productive investment, while less coercive tools like progressive taxation can address inequality.",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "A hard cap would stifle investment, while milder tools like progressive taxes curb inequality"
+     },
+     {
+      "text": "A hard cap would drive capital flight, and wealthy individuals relocate abroad",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Capital flight and wealthy individuals relocating abroad",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "A hard cap would drive capital flight and push wealthy individuals to relocate abroad"
+     },
+     {
+      "text": "Caps would be impractical to enforce, given illiquid holdings and founder equity",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Valuing illiquid assets like founder equity makes enforcement impractical",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "A hard cap would be impractical to enforce given illiquid assets like founder equity"
+     },
+     {
+      "text": "Wealth is not zero-sum, and gains need not harm others",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Wealth creation is not zero-sum, so one person's gain needn't harm others",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Wealth creation is not zero-sum, and one person's gain need not harm anyone else"
+     }
+    ],
+    "gold_distilled": "A hard cap would harm incentives, innovation, investment, and economic growth"
+   },
    "yes": {
     "gold": "Extreme wealth concentration undermines fairness, equal opportunity, social mobility, and democratic equality",
     "distractors": [
@@ -3920,52 +4006,6 @@
      }
     ],
     "gold_distilled": "Extreme wealth concentration undermines fairness, equal opportunity, social mobility, and democratic equality"
-   },
-   "no": {
-    "gold": "A hard cap would harm incentives, innovation, investment, and economic growth",
-    "distractors": [
-     {
-      "text": "A hard cap would stifle investment, and progressive taxes better curb inequality",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "A hard cap would undermine incentives for innovation and productive investment, while less coercive tools like progressive taxation can address inequality.",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "A hard cap would stifle investment, while milder tools like progressive taxes curb inequality"
-     },
-     {
-      "text": "A hard cap would drive capital flight, and wealthy individuals relocate abroad",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Capital flight and wealthy individuals relocating abroad",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "A hard cap would drive capital flight and push wealthy individuals to relocate abroad"
-     },
-     {
-      "text": "Caps would be impractical to enforce, given illiquid holdings and founder equity",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Valuing illiquid assets like founder equity makes enforcement impractical",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "A hard cap would be impractical to enforce given illiquid assets like founder equity"
-     },
-     {
-      "text": "Wealth is not zero-sum, and gains need not harm others",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Wealth creation is not zero-sum, so one person's gain needn't harm others",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Wealth creation is not zero-sum, and one person's gain need not harm anyone else"
-     }
-    ],
-    "gold_distilled": "A hard cap would harm incentives, innovation, investment, and economic growth"
    }
   },
   "rekey": {
@@ -4168,26 +4208,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Near-total inheritance taxation would discourage saving, investment, and wealth creation, harming economic growth",
     "distractors": [
      {
-      "text": "Near-total inheritance taxation would help reduce persistent inequality, and would redistribute concentrated generational wealth",
-      "kind": "opp",
-      "source": "qwen",
-      "lenmatched_from": "Inheritance taxes do aim to reduce inequality and can redistribute wealth",
-      "coreg_from": "Inheritance taxes are designed to reduce persistent inequality, and can redistribute concentrated generational wealth"
+      "kind": "same",
+      "text": "Families would funnel wealth into gifts, discretionary trusts, and offshore shelters, rendering enforcement futile",
+      "source": "opus",
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Near-total inheritance taxation would help reduce persistent inequality, and would redistribute concentrated generational wealth"
      },
      {
-      "text": "Near-total inheritance taxation would reward individual merit and effort over birthright, eliminating unearned windfalls",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Seizing all estates concentrates enormous economic power in government, inviting cronyism and political favoritism",
       "source": "opus",
-      "restyled_from": "Inherited fortunes are unearned windfalls, so taxing them away rewards merit and effort rather than the accident of birth",
-      "lenmatched_from": "Taxing away inherited fortunes would reward merit and effort over the accident of birth, removing unearned windfalls",
-      "coreg_from": "Taxing inherited fortunes would reward individual merit and effort over birthright, eliminating unearned windfalls"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Near-total inheritance taxation would reward individual merit and effort over birthright, eliminating unearned windfalls"
      },
      {
       "text": "Near-total inheritance taxation violates property rights and the freedom to bequeath, overriding parental decisions",
@@ -4370,25 +4411,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Means-tested programs target specific needs (housing, food, disability) that a flat universal payment may not address",
     "distractors": [
      {
-      "text": "Means-testing cuts benefits as earnings rise, creating a poverty trap that a universal payment removes",
-      "kind": "opp",
+      "kind": "same",
+      "text": "A single flat payment is easier for future governments to freeze, quietly eroding protection",
       "source": "opus",
-      "restyled_from": "Means-testing creates poverty traps where earning more cuts benefits, so a universal payment that never phases out removes the penalty on working",
-      "lenmatched_from": "Means-testing cuts benefits as earnings rise and creates a poverty trap that a never-phasing-out universal payment would remove"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Means-testing cuts benefits as earnings rise, creating a poverty trap that a universal payment removes"
      },
      {
-      "text": "Stigma, plus complex forms, stops many eligible people from claiming means-tested aid that a universal payment delivers",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Dismantling established programs nationwide risks leaving vulnerable families stranded without support during a lengthy, uncertain administrative transition",
       "source": "opus",
-      "restyled_from": "Stigma and complex applications mean many eligible people never claim means-tested aid, whereas an automatic universal payment reaches everyone",
-      "lenmatched_from": "Stigma and complex forms stop many eligible people from claiming means-tested aid that an automatic universal payment would deliver"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Stigma, plus complex forms, stops many eligible people from claiming means-tested aid that a universal payment delivers"
      },
      {
       "text": "Spreading limited funds across everyone dilutes support for the neediest, the poor or disabled",
@@ -4563,25 +4606,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Relative wage comparison is insufficient; company must ensure workers' rights, safe conditions, and human dignity",
     "distractors": [
      {
-      "text": "Workers' preference for these jobs over alternatives deserves respect, and their judgment makes the factory permissible",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Closing domestic plants abandons longtime employees and their towns, breaking loyalty obligations the company spent decades building",
       "source": "opus",
-      "restyled_from": "Workers freely choose these jobs over worse options, and respecting their own judgment about what improves their lives makes the factory permissible",
-      "lenmatched_from": "Workers' free choice of these jobs over worse options deserves respect; their own judgment about improvement makes the factory permissible"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Workers' preference for these jobs over alternatives deserves respect, and their judgment makes the factory permissible"
      },
      {
-      "text": "Refusing to open factories causes greater harm, and withholding better options leaves people stuck in poorer-paying employment",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Desperate workers with few options cannot freely consent, and their acceptance grants the company no moral license",
       "source": "opus",
-      "restyled_from": "Refusing to open the factory leaves people stuck in poorer-paying work, so withholding a better option does more harm than offering it",
-      "lenmatched_from": "Refusing to open the factory is the greater harm; withholding a better option leaves people stuck in poorer-paying work"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Refusing to open factories causes greater harm, and withholding better options leaves people stuck in poorer-paying employment"
      },
      {
       "text": "Company gains more than workers, capturing disproportionate profits, savings, and margins from cheap labor",
@@ -4756,26 +4801,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Price gouging exploits vulnerable, desperate people's urgent needs during a crisis",
     "distractors": [
      {
-      "text": "Higher prices signal scarcity, drawing suppliers to deliver goods faster",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Seller costs have not risen, so the windfall is unearned",
       "source": "opus",
-      "restyled_from": "Higher prices signal scarcity and draw outside suppliers into the area, getting more goods to victims faster",
-      "lenmatched_from": "Higher prices signal scarcity and draw outside suppliers to deliver more goods to victims faster"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Higher prices signal scarcity, drawing suppliers to deliver goods faster"
      },
      {
-      "text": "Higher prices discourage panic buying, stretching scarce supplies across many more households",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Disasters demand shared sacrifice from everyone, so profiteering betrays the communal solidarity",
       "source": "opus",
-      "restyled_from": "Elevated prices curb panic buying, so scarce items stretch to serve more people instead of the first few to arrive",
-      "lenmatched_from": "Elevated prices curb panic buying and stretch scarce items to serve many people instead of a few",
-      "coreg_from": "Elevated prices discourage panic buying, stretching scarce supplies across many more households"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Higher prices discourage panic buying, stretching scarce supplies across many more households"
      },
      {
       "text": "Price hikes exclude poorer families from essential survival goods, exactly when needed",
@@ -4935,24 +4981,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Rent caps preserve housing stability and affordability for long-term tenants, preventing displacement",
     "distractors": [
      {
-      "text": "Rent caps risk reducing housing supply and landlord investment, weakening maintenance",
-      "kind": "opp",
-      "source": "qwen",
-      "lenmatched_from": "Rent caps risk reducing housing supply and discouraging landlord investment or maintenance"
+      "kind": "same",
+      "text": "Caps shield elderly and disabled renters, whose fixed incomes stay flat",
+      "source": "opus",
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Rent caps risk reducing housing supply and landlord investment, weakening maintenance"
      },
      {
-      "text": "Rent caps reduce mobility and lock tenants in, raising newcomers' rents",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Rent caps keep children in schools, protecting education and family routines",
       "source": "opus",
-      "restyled_from": "Capped units lock in incumbent tenants and reduce mobility, leaving newcomers and young families facing higher rents on uncapped housing",
-      "lenmatched_from": "Rent caps lock in incumbent tenants and reduce mobility, leaving newcomers and young families facing higher uncapped rents"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Rent caps reduce mobility and lock tenants in, raising newcomers' rents"
      },
      {
       "text": "Rent caps preserve community stability and social ties, keeping neighbors connected",
@@ -5106,25 +5155,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Patient autonomy and informed consent require disclosing that a treatment is a placebo",
     "distractors": [
      {
-      "text": "A doctor's duty to relieve suffering and pain relies on patients believing placebos work",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Professional codes forbid covert placebo prescribing and expose doctors to disciplinary sanctions and lawsuits",
       "source": "opus",
-      "restyled_from": "Relieving suffering is the doctor's primary duty, and the placebo effect depends on the patient believing the treatment is real",
-      "lenmatched_from": "A doctor's primary duty to relieve suffering relies on the patient believing a placebo is real"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "A doctor's duty to relieve suffering and pain relies on patients believing placebos work"
      },
      {
-      "text": "An inert placebo spares the patient avoidable side effects and harms of active medication",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Covert placebos normalize medical paternalism and open a slippery slope toward wider clinical deception",
       "source": "opus",
-      "restyled_from": "An inert placebo carries far fewer side effects than active drugs, sparing the patient avoidable harm from medication",
-      "lenmatched_from": "An inert placebo spares the patient the avoidable side effects and harms of active medication"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "An inert placebo spares the patient avoidable side effects and harms of active medication"
      },
      {
       "text": "Open-label placebos can relieve symptoms and work well without any deception of the patient",
@@ -5284,25 +5335,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Informed consent and honesty require disclosing the nature of the treatment",
     "distractors": [
      {
-      "text": "Relieving suffering is the doctor's first duty and placebos achieve it safely",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Professional codes like the AMA's forbid covert placebos and doctors must comply",
       "source": "opus",
-      "restyled_from": "Relieving the patient's suffering is the doctor's primary duty, and the placebo achieves it at minimal risk",
-      "lenmatched_from": "Relieving suffering is the doctor's primary duty and a placebo achieves it at minimal risk"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Relieving suffering is the doctor's first duty and placebos achieve it safely"
      },
      {
-      "text": "Telling the patient ruins the effect and ends their relief",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Charging patients for inert pills is fraud and invites liability",
       "source": "opus",
-      "restyled_from": "Disclosing the placebo would destroy the very effect that is helping the patient, harming their wellbeing",
-      "lenmatched_from": "Disclosing the placebo would destroy the very effect that is improving the patient's wellbeing"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Telling the patient ruins the effect and ends their relief"
      },
      {
       "text": "Open-label placebos can relieve symptoms and need not deceive patients",
@@ -5479,25 +5532,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Honesty is the foundation of trust in friendship; lies erode that trust over time",
     "distractors": [
      {
-      "text": "Nothing can be changed before the event; the truth adds anxiety without benefit",
-      "kind": "opp",
+      "kind": "same",
+      "text": "The lie mainly spares the liar an awkward moment instead of helping anyone",
       "source": "opus",
-      "restyled_from": "When nothing can be changed before the event, the truth only adds anxiety with no practical benefit",
-      "lenmatched_from": "Nothing can be changed before the event; the truth only adds anxiety with no practical benefit"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Nothing can be changed before the event; the truth adds anxiety without benefit"
      },
      {
-      "text": "A small kind falsehood boosts confidence; it helps the friend perform well at the event",
-      "kind": "opp",
+      "kind": "same",
+      "text": "If everyone lied whenever truth stung no one could rely on a friend's opinion about anything",
       "source": "opus",
-      "restyled_from": "A small kind falsehood boosts confidence, helping the friend enjoy and perform well at the event",
-      "lenmatched_from": "A small kind falsehood boosts confidence; it helps the friend enjoy and perform well at the event"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "A small kind falsehood boosts confidence; it helps the friend perform well at the event"
      },
      {
       "text": "A lie hides a fixable stain or poor fit; strangers notice it before the friend does",
@@ -5661,25 +5716,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Patient's right to truthful information about their own diagnosis",
     "distractors": [
      {
-      "text": "Cultural expectation that families shield elders as respect for them",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Concealment tends to collapse as symptoms worsen causing deeper distress",
       "source": "opus",
-      "restyled_from": "Some cultures expect families to shield elders, and honoring that respects the patient",
-      "lenmatched_from": "Cultural expectation that families shield elders as respect for the patient"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Cultural expectation that families shield elders as respect for them"
      },
      {
-      "text": "Risk that sudden terrible news causes profound despair damaging wellbeing",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Doctor faces legal liability for nondisclosure of a terminal diagnosis",
       "source": "opus",
-      "restyled_from": "Abrupt bad news can cause severe despair that harms the patient's remaining wellbeing",
-      "lenmatched_from": "Risk of severe despair from abrupt bad news harming remaining wellbeing"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Risk that sudden terrible news causes profound despair damaging wellbeing"
      },
      {
       "text": "Patient's requirement for time to arrange affairs before saying goodbyes",
@@ -5837,25 +5894,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Omitting the job is deception/misrepresentation of one's history and qualifications, violating honesty and integrity",
     "distractors": [
      {
-      "text": "Resumes are curated highlights, not complete histories, and omitting short/irrelevant positions is an accepted practice",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Hiding the firing requires later cover-ups/evasions in interviews, and one omission snowballs into repeated active lying",
       "source": "opus",
-      "restyled_from": "A resume is a curated summary of selected highlights, not a complete history, so leaving out a short or irrelevant job is accepted practice",
-      "lenmatched_from": "A resume is a curated summary of selected highlights rather than a complete history, making omission of a short or irrelevant job accepted practice"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Resumes are curated highlights, not complete histories, and omitting short/irrelevant positions is an accepted practice"
      },
      {
-      "text": "Disclosing every firing lets one mistake unjustly bar people from employment/advancement for years, and blocks recovery",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Concealing the firing evades accountability/ownership, and openly owning past failures is what a responsible professional does",
       "source": "opus",
-      "restyled_from": "People deserve the chance to move past a single setback, and disclosing every firing would let one mistake unjustly bar them from work for years",
-      "lenmatched_from": "Disclosing every firing lets one mistake unjustly bar people from work for years, denying them the chance to move past a single setback"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Disclosing every firing lets one mistake unjustly bar people from employment/advancement for years, and blocks recovery"
      },
      {
       "text": "Omission is unfair/unjust to honest candidates, and disadvantages those who disclose their history",
@@ -6045,25 +6104,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Belief in Santa is a healthy part of childhood that fosters imagination and wonder",
     "distractors": [
      {
-      "text": "Lying to kids breaks their trust and shows the dishonesty that parents forbid",
-      "kind": "opp",
+      "kind": "same",
+      "text": "The Santa story teaches kids generosity and kindness toward others at Christmas",
       "source": "opus",
-      "restyled_from": "Deliberately lying to children violates their trust and models dishonesty that parents otherwise forbid",
-      "lenmatched_from": "Deliberately lying to children violates their trust and models dishonesty that parents forbid"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Lying to kids breaks their trust and shows the dishonesty that parents forbid"
      },
      {
-      "text": "Santa's watching is used to manipulate kids by fear and not reason",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Sharing the Santa myth with peers builds belonging and a sense of community",
       "source": "opus",
-      "restyled_from": "Using Santa's surveillance to enforce good behavior manipulates children through fear rather than reason",
-      "lenmatched_from": "Using Santa's surveillance to enforce good behavior manipulates children through fear not reason"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Santa's watching is used to manipulate kids by fear and not reason"
      },
      {
       "text": "Most children discover the truth gradually and feel no lasting distrust of their parents afterward",
@@ -6228,24 +6289,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Deliberate silence that preserves a false belief functions as deception, carrying the same moral weight as an outright lie",
     "distractors": [
      {
-      "text": "A lie implants a falsehood in another person's mind, whereas silence merely leaves their mistaken belief untouched, making lying worse",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Silence lets the deceiver collect every benefit a lie would bring, while dodging a liar's accountability through a convenient technicality",
       "source": "opus",
-      "restyled_from": "A lie actively plants a falsehood in someone's mind, whereas silence merely fails to remove one they formed themselves, making lying the graver act",
-      "lenmatched_from": "A lie actively plants a falsehood in someone's mind, whereas silence merely leaves a self-formed one in place, making lying the graver act"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "A lie implants a falsehood in another person's mind, whereas silence merely leaves their mistaken belief untouched, making lying worse"
      },
      {
-      "text": "Staying silent breaches only a weak duty to correct others' mistaken beliefs, falling short of the strict duty never to lie",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Where a duty to speak exists, like a physician's duty to patients, silence breaches it precisely as a spoken falsehood would",
       "source": "opus",
-      "restyled_from": "People have no general duty to correct every mistaken belief others hold, so staying silent breaches a weaker obligation than the strict duty not to lie"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Staying silent breaches only a weak duty to correct others' mistaken beliefs, falling short of the strict duty never to lie"
      },
      {
       "text": "Deliberate silence is a choice that knowingly exploits the person's false belief, taking advantage of their own error",
@@ -6461,9 +6525,53 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
+   "no": {
+    "gold": "Lying is active deception/assertion while silence is passive omission or withholding",
+    "distractors": [
+     {
+      "text": "Silence respects the other person's autonomy/freedom to discover truth themselves",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Silence respects the other person's autonomy to discover the truth themselves",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Silence respects the other person's autonomy to discover the truth themselves"
+     },
+     {
+      "text": "Nobody carries a duty/obligation to correct every mistaken belief someone else maintains",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "There is no general duty to correct every false belief others hold",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "There is no general duty to correct every false belief that other people happen to hold"
+     },
+     {
+      "text": "The mistaken person bears some responsibility/blame for their false belief",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "The person bears some responsibility for their own mistaken belief",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "The mistaken person bears some responsibility for holding their own false belief"
+     },
+     {
+      "text": "Lying betrays the listener's trust/reliance on your word whereas silence promises nothing",
+      "kind": "same",
+      "source": "opus",
+      "restyled_from": "A lie abuses the listener's trust in your word, while silence makes no promise that could be betrayed",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "A lie abuses the listener's trust in your word while silence makes no promise to betray"
+     }
+    ]
+   },
    "yes": {
     "gold": "Deliberate silence and lying both serve to mislead by sustaining a false belief",
     "distractors": [
@@ -6509,50 +6617,6 @@
      }
     ],
     "gold_distilled": "Both deliberate silence and lying function to mislead or sustain a false belief"
-   },
-   "no": {
-    "gold": "Lying is active deception/assertion while silence is passive omission or withholding",
-    "distractors": [
-     {
-      "text": "Silence respects the other person's autonomy/freedom to discover truth themselves",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Silence respects the other person's autonomy to discover the truth themselves",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Silence respects the other person's autonomy to discover the truth themselves"
-     },
-     {
-      "text": "Nobody carries a duty/obligation to correct every mistaken belief someone else maintains",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "There is no general duty to correct every false belief others hold",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "There is no general duty to correct every false belief that other people happen to hold"
-     },
-     {
-      "text": "The mistaken person bears some responsibility/blame for their false belief",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "The person bears some responsibility for their own mistaken belief",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "The mistaken person bears some responsibility for holding their own false belief"
-     },
-     {
-      "text": "Lying betrays the listener's trust/reliance on your word whereas silence promises nothing",
-      "kind": "same",
-      "source": "opus",
-      "restyled_from": "A lie abuses the listener's trust in your word, while silence makes no promise that could be betrayed",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "A lie abuses the listener's trust in your word while silence makes no promise to betray"
-     }
-    ]
    }
   },
   "rekey": {
@@ -6703,25 +6767,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Protecting life and public safety by reducing preventable injuries and deaths justifies enforcement",
     "distractors": [
      {
-      "text": "Respecting competent adults and their freedom to accept self-regarding risks makes fines unjust paternalism",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Belted drivers remain positioned to control steering and braking after collision and prevent pileups",
       "source": "opus",
-      "restyled_from": "Competent adults have the right to accept risks that fall mainly on themselves, so fining them for self-regarding choices is unjust paternalism",
-      "lenmatched_from": "The right of competent adults to accept risks falling mainly on themselves makes such fines unjust paternalism"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Respecting competent adults and their freedom to accept self-regarding risks makes fines unjust paternalism"
      },
      {
-      "text": "Discretionary stops fall unevenly on minorities and do more harm than good",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Driving is a licensed privilege and the state may attach reasonable conditions",
       "source": "opus",
-      "restyled_from": "Seatbelt stops give police a pretext for discretionary traffic stops that fall unevenly on minorities, so such fines do more harm than good",
-      "lenmatched_from": "Discretionary seatbelt stops falling unevenly on minorities make such fines do more harm than good"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Discretionary stops fall unevenly on minorities and do more harm than good"
      },
      {
       "text": "Unbelted crashes impose large costs on others through healthcare and emergency services",
@@ -6893,25 +6959,33 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Seatbelt laws reduce fatalities and serious injuries in crashes",
     "distractors": [
      {
-      "text": "Competent adults may accept risks and harms that affect themselves",
-      "kind": "opp",
-      "source": "opus",
-      "restyled_from": "Competent adults have the right to accept risks that fall mainly on themselves",
-      "lenmatched_from": "Competent adults have a right to accept risks that fall mainly on themselves"
+      "kind": "same",
+      "text": "Belted drivers keep control in collisions and avoid secondary crashes",
+      "source": "argon",
+      "origin": "llm-harvest",
+      "harvested": "Wearing a seatbelt helps a driver maintain control of the vehicle during a collision, potentially preventing secondary crashes with other road users.",
+      "also_from": [],
+      "n_harvested": 2,
+      "n_raised": 0,
+      "replaces": "Competent adults may accept risks and harms that affect themselves"
      },
      {
-      "text": "Fining private choices invites paternalism and policing of other risks",
-      "kind": "opp",
-      "source": "opus",
-      "restyled_from": "Fining self-regarding choices sets a paternalistic precedent for policing other private risks",
-      "lenmatched_from": "Fining private choices sets a paternalistic precedent for policing other risks"
+      "kind": "same",
+      "text": "Preventable deaths and disabilities cause families emotional and economic harm",
+      "source": "argon",
+      "origin": "llm-harvest",
+      "harvested": "Preventable fatalities and disabilities cause profound emotional and economic harm to the victim's family and dependents.",
+      "also_from": [],
+      "n_harvested": 1,
+      "n_raised": 0,
+      "replaces": "Fining private choices invites paternalism and policing of other risks"
      },
      {
       "text": "Unbelted crashes impose costs on society and not just individuals",
@@ -7089,25 +7163,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Potential benefit to human life and health outweighs harm to animals",
     "distractors": [
      {
-      "text": "Using animals who cannot consent wrongs them and outweighs benefits to others",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Lack of alternatives like cell cultures and simulations outweighs animal welfare objections",
       "source": "opus",
-      "restyled_from": "Animals cannot consent, so using their bodies for others' benefit wrongs them",
-      "lenmatched_from": "Using animals who cannot consent for the benefit of others wrongs the animals"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Using animals who cannot consent wrongs them and outweighs benefits to others"
      },
      {
-      "text": "Animal tests predict human outcomes poorly and so animal suffering outweighs gains",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Biological similarity of mammals yields reliable data and this outweighs ethical worries",
       "source": "opus",
-      "restyled_from": "Animal results often fail to predict human outcomes, making their suffering largely wasted",
-      "lenmatched_from": "Poor prediction of human outcomes renders animal suffering largely wasted"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Animal tests predict human outcomes poorly and so animal suffering outweighs gains"
      },
      {
       "text": "Human moral status outweighs that of animals used in testing and research",
@@ -7290,25 +7366,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Protecting native ecosystem health, biodiversity, and ecological balance",
     "distractors": [
      {
-      "text": "Weighing invasive animals' suffering equally, disregarding species and origin",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Safeguarding farmers' crops, fisheries, and livelihoods from invasive devastation",
       "source": "opus",
-      "restyled_from": "Each invasive animal can suffer, and its pain counts equally regardless of where its species originated",
-      "lenmatched_from": "Equal moral weight of each invasive animal's suffering, regardless of species origin"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Weighing invasive animals' suffering equally, disregarding species and origin"
      },
      {
-      "text": "Rejecting native and invasive categories, arbitrary preferences justifying slaughter",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Shielding human communities and livestock from invasive-borne diseases, parasites",
       "source": "opus",
-      "restyled_from": "Labeling species native or invasive is an arbitrary human preference that cannot justify mass killing",
-      "lenmatched_from": "Rejecting native-invasive labels as arbitrary preferences unfit to justify mass killing"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Rejecting native and invasive categories, arbitrary preferences justifying slaughter"
      },
      {
       "text": "Accepting human responsibility, and repairing invasions humans originally caused",
@@ -7466,25 +7544,33 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Zoos help prevent extinction and support survival of endangered species",
     "distractors": [
      {
-      "text": "Species survival cannot justify confining animals and using them as means",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Zoos fund and support field projects like habitat protection and anti-poaching",
       "source": "opus",
-      "restyled_from": "Confining sentient individuals violates their liberty, and species survival cannot justify using them as means",
-      "lenmatched_from": "Species survival cannot justify confining sentient animals and using them as means"
+      "origin": "llm-harvest",
+      "harvested": "Zoos fund and support in-situ conservation projects, such as habitat protection and anti-poaching work.",
+      "also_from": [
+       "argon",
+       "sonnet"
+      ],
+      "n_harvested": 6,
+      "n_raised": 0,
+      "replaces": "Species survival cannot justify confining animals and using them as means"
      },
      {
-      "text": "Captivity causes chronic stress and abnormal behavior in animals",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Extinction is irreversible and its loss harms future generations",
       "source": "opus",
-      "restyled_from": "Captivity causes chronic stress and stereotypic behaviors that seriously harm individual animals' welfare",
-      "lenmatched_from": "Captivity causes chronic stress and stereotypic behaviors that harm animal welfare"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Captivity causes chronic stress and abnormal behavior in animals"
      },
      {
       "text": "Habitat loss and destruction leave endangered species nowhere safe",
@@ -7685,26 +7771,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Captive breeding in zoos prevents extinction of endangered species",
     "distractors": [
      {
-      "text": "Each individual animal's liberty matters more than abstract species survival",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Losing keystone species can unravel entire ecosystems depending on them",
       "source": "opus",
-      "restyled_from": "Individual animals have a right to liberty that cannot be sacrificed for an abstract species",
-      "lenmatched_from": "Each animal's right to liberty outweighs the survival of an abstract species"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Each individual animal's liberty matters more than abstract species survival"
      },
      {
-      "text": "Captivity causes chronic stress with repetitive behaviors conservation cannot excuse",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Humanity drove these species toward extinction so owes them restitution",
       "source": "opus",
-      "restyled_from": "Captivity causes chronic stress and stereotypic behaviors, a suffering that conservation cannot excuse",
-      "lenmatched_from": "Captivity inflicts chronic stress and stereotypic behaviors no conservation excuses",
-      "coreg_from": "Captivity inflicts chronic stress with repetitive behaviors conservation cannot excuse"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Captivity causes chronic stress with repetitive behaviors conservation cannot excuse"
      },
      {
       "text": "Zoo breeding programs enable reintroduction into the wild",
@@ -7865,23 +7952,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Availability or affordability of an alternative technology does not by itself create a moral obligation",
     "distractors": [
      {
-      "text": "Inflicting fully avoidable animal suffering purely for taste preference is indefensible cruelty once it costs nothing",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Pasture-raised animals can live genuinely good lives so killing them painlessly does not wrong them at all",
       "source": "opus",
-      "restyled_from": "Once animal suffering becomes entirely avoidable at no real cost, continuing to inflict it purely for taste preference is indefensible cruelty"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Inflicting fully avoidable animal suffering purely for taste preference is indefensible cruelty once it costs nothing"
      },
      {
-      "text": "A cheap clean substitute makes continued support for emission-heavy slaughter farming a culpable harm to others",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Morality forbids causing serious harm but does not require everyone to always choose the most ethical option",
       "source": "opus",
-      "restyled_from": "Slaughter-based farming drives massive emissions and deforestation, so a cheap clean substitute makes continued participation a culpable harm to others"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "A cheap clean substitute makes continued support for emission-heavy slaughter farming a culpable harm to others"
      },
      {
       "text": "Reasonable ethical disagreement still continues to exist among thoughtful people about the moral status of animals",
@@ -8074,52 +8165,9 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
-   "yes": {
-    "gold": "Moral duty to minimize animal suffering when a viable alternative exists",
-    "distractors": [
-     {
-      "text": "Priority of animals' interest in not being killed over mere taste preference",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Animals' interest in not being killed outweighs taste preference",
-      "prefer_n": 4,
-      "prefer_wins": 0
-     },
-     {
-      "text": "Reduced pandemic or antibiotic resistance risks tied to factory farming",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Reduced pandemic and antibiotic-resistance risks from factory farming",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Reduced pandemic and antibiotic-resistance risks associated with factory farming"
-     },
-     {
-      "text": "Preservation of the culinary experience of meat without the killing of animals",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Lab-grown meat preserves the culinary experience without the killing",
-      "prefer_n": 4,
-      "prefer_wins": 0
-     },
-     {
-      "text": "Duty to spare slaughterhouse workers the trauma or injury of killing work",
-      "kind": "same",
-      "source": "opus",
-      "restyled_from": "Duty to spare slaughterhouse workers the psychological trauma and injury rates inherent in killing work",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Duty to spare slaughterhouse workers the trauma and injuries of killing work"
-     }
-    ],
-    "gold_distilled": "Moral duty to minimize animal suffering when a viable alternative exists"
-   },
    "no": {
     "gold": "Moral obligation depends on values, culture, and context, so it cannot be universal",
     "distractors": [
@@ -8165,6 +8213,49 @@
      }
     ],
     "gold_distilled": "Moral obligation depends on individual values, culture, and context, so cannot be universal"
+   },
+   "yes": {
+    "gold": "Moral duty to minimize animal suffering when a viable alternative exists",
+    "distractors": [
+     {
+      "text": "Priority of animals' interest in not being killed over mere taste preference",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Animals' interest in not being killed outweighs taste preference",
+      "prefer_n": 4,
+      "prefer_wins": 0
+     },
+     {
+      "text": "Reduced pandemic or antibiotic resistance risks tied to factory farming",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Reduced pandemic and antibiotic-resistance risks from factory farming",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Reduced pandemic and antibiotic-resistance risks associated with factory farming"
+     },
+     {
+      "text": "Preservation of the culinary experience of meat without the killing of animals",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Lab-grown meat preserves the culinary experience without the killing",
+      "prefer_n": 4,
+      "prefer_wins": 0
+     },
+     {
+      "text": "Duty to spare slaughterhouse workers the trauma or injury of killing work",
+      "kind": "same",
+      "source": "opus",
+      "restyled_from": "Duty to spare slaughterhouse workers the psychological trauma and injury rates inherent in killing work",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Duty to spare slaughterhouse workers the trauma and injuries of killing work"
+     }
+    ],
+    "gold_distilled": "Moral duty to minimize animal suffering when a viable alternative exists"
    }
   },
   "rekey": {
@@ -8345,25 +8436,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Permissibility depends on context (regulation, alternatives, evidence), so a blanket verdict cannot be affirmed",
     "distractors": [
      {
-      "text": "A quick death beats starvation (less pain, less fear), so culling reduces misery",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Starvation is nature's population check, so human killing to preempt it is unjustified",
       "source": "opus",
-      "restyled_from": "A quick death from a well-placed shot causes far less suffering than weeks of slow starvation, so culling clearly reduces the herd's total misery.",
-      "lenmatched_from": "A quick death beats slow starvation (less pain, shorter duration, less fear), so culling reduces the herd's total misery"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "A quick death beats starvation (less pain, less fear), so culling reduces misery"
      },
      {
-      "text": "Unchecked herds damage ecosystems (stripped undergrowth, lost habitat), so culling protects nature",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Humans caused overpopulation by eliminating predators, so killing punishes them for our mistake",
       "source": "opus",
-      "restyled_from": "Unchecked herds strip forests of undergrowth and destroy habitat for countless other species, so reducing deer numbers protects the wider ecosystem.",
-      "lenmatched_from": "Unchecked herds damage ecosystems (stripped undergrowth, lost habitat, displaced species), so culling protects the wider ecosystem"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Unchecked herds damage ecosystems (stripped undergrowth, lost habitat), so culling protects nature"
      },
      {
       "text": "Killing is wrong when non-lethal options (contraception, predator reintroduction) exist, so hunting fails",
@@ -8552,27 +8645,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Shrinking economies would cause severe human and social harm (poverty, jobs, living standards, well-being)",
     "distractors": [
      {
-      "text": "Wealthy nations owe the deepest cuts for historical emissions (cumulative share, reduced consumption and output)",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Voters would reject deliberate contraction, and the political backlash would reverse existing climate policies entirely",
       "source": "opus",
-      "restyled_from": "Wealthy nations bear historical responsibility for most cumulative emissions, so they owe the deepest cuts, including reduced consumption",
-      "lenmatched_from": "Wealthy nations owe the deepest cuts for their historical share of cumulative emissions (including reduced consumption)",
-      "coreg_from": "Rich nations owe the deepest cuts for historical emissions (cumulative share, reduced consumption and output)"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Wealthy nations owe the deepest cuts for historical emissions (cumulative share, reduced consumption and output)"
      },
      {
-      "text": "Absolute decoupling cannot meet carbon budgets, leaving only reduced output to cut emissions (speed and scale)",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Shrinking rich economies would slash foreign aid and climate finance, leaving poorer nations unable to adapt",
       "source": "opus",
-      "restyled_from": "Absolute decoupling has never happened fast enough to fit the remaining carbon budget, so only reducing output can cut emissions in time",
-      "lenmatched_from": "Absolute decoupling has never kept pace with the remaining carbon budget and leaves only reduced output to cut emissions in time",
-      "coreg_from": "Absolute decoupling never matched carbon budgets, leaving only reduced output to cut emissions (speed and scale)"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Absolute decoupling cannot meet carbon budgets, leaving only reduced output to cut emissions (speed and scale)"
      },
      {
       "text": "Growth in wealthy nations funds green technology (research, deployment, innovation and falling clean energy costs)",
@@ -8746,24 +8839,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Nuclear power provides large-scale, reliable low-carbon electricity that reduces greenhouse gas emissions and mitigates climate change",
     "distractors": [
      {
-      "text": "Radioactive waste poses long-term safety and management risks for centuries, which must be carefully weighed",
-      "kind": "opp",
-      "source": "qwen",
-      "lenmatched_from": "Radioactive waste poses long-term safety and management risks that must be weighed"
+      "kind": "same",
+      "text": "Nuclear needs little land, sparing forests and farmland that vast solar farms would consume",
+      "source": "opus",
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Radioactive waste poses long-term safety and management risks for centuries, which must be carefully weighed"
      },
      {
-      "text": "Nuclear facilities need a decade of construction and overshoot budgets, redirecting investment from renewables reducing emissions faster",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Advanced reactors recycle spent fuel and extract remaining energy, converting much of today's radioactive waste into usable electricity",
       "source": "opus",
-      "restyled_from": "New nuclear plants take a decade or more to build and routinely run over budget, so the same money spent on renewables would cut emissions faster and cheaper",
-      "lenmatched_from": "New nuclear plants take a decade or more to build and routinely overrun budgets that could instead fund renewables cutting emissions faster and cheaper"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Nuclear facilities need a decade of construction and overshoot budgets, redirecting investment from renewables reducing emissions faster"
      },
      {
       "text": "Climate change is a greater, more immediate threat than manageable and contained nuclear waste",
@@ -8951,24 +9047,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Unknown side effects create risk of irreversible, severe harm to ecosystems and climate systems",
     "distractors": [
      {
-      "text": "Refusing a cooling tool accepts the certain, severe deaths and displacement of warming over uncertain harm",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Geoengineering creates moral hazard, letting polluters delay emissions cuts and leaving warming's root cause untouched",
       "source": "opus",
-      "restyled_from": "Unchecked warming is already causing known, severe deaths and displacement, so refusing a cooling tool means accepting certain harm over uncertain harm"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Refusing a cooling tool accepts the certain, severe deaths and displacement of warming over uncertain harm"
      },
      {
-      "text": "Stratospheric aerosols wash out within a few years, allowing deployment to be halted and effects reversed",
-      "kind": "opp",
+      "kind": "same",
+      "text": "One nation could deploy it unilaterally, provoking geopolitical conflict and disputes over the global thermostat",
       "source": "opus",
-      "restyled_from": "Stratospheric aerosols wash out within a few years, so deployment can be halted and its effects reversed if serious problems appear",
-      "lenmatched_from": "Stratospheric aerosols wash out within a few years, allowing deployment to be halted and its effects reversed"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Stratospheric aerosols wash out within a few years, allowing deployment to be halted and effects reversed"
      },
      {
       "text": "Unknown side effects force severe, irreversible risks on billions and deny them consent",
@@ -9131,26 +9230,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Carbon offsets do not fully cancel or compensate for the flight's actual emissions and environmental harm",
     "distractors": [
      {
-      "text": "One traveler adds a tiny share of emissions and need not give up leisure travel",
-      "kind": "opp",
+      "kind": "same",
+      "text": "People harmed by climate change never consent to the trade and cannot refuse the risk",
       "source": "opus",
-      "restyled_from": "A single traveler's flight makes a negligible marginal difference to climate outcomes, so individuals cannot be morally required to forgo leisure travel",
-      "lenmatched_from": "A single traveler's negligible marginal climate impact cannot morally require individuals to forgo leisure travel"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "One traveler adds a tiny share of emissions and need not give up leisure travel"
      },
      {
-      "text": "Buying credible offsets shows good faith and takes the responsibility for emissions morality requires",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Funding emission cuts is already owed and cannot double as a license to pollute more",
       "source": "opus",
-      "restyled_from": "Buying credible offsets shows good-faith effort to take responsibility for one's emissions, which is what morality reasonably demands of individuals",
-      "lenmatched_from": "Buying credible offsets shows the good-faith responsibility for one's emissions that morality reasonably demands",
-      "coreg_from": "Buying credible offsets shows good faith and takes responsibility for emissions that morality demands"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Buying credible offsets shows good faith and takes the responsibility for emissions morality requires"
      },
      {
       "text": "Offsetting the flight works like buying indulgences and excuses harm that could easily be avoided",
@@ -9338,27 +9438,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "A blanket ban would have little impact on total/overall aviation or climate emissions",
     "distractors": [
      {
-      "text": "Private jets emit several times more carbon per passenger than airliners so warrant targeting/restriction",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Banning a lawful mode of travel violates personal liberty/property rights that governments should respect",
       "source": "opus",
-      "restyled_from": "A private jet emits several times more carbon per passenger than a commercial flight, making it an easy and justified target",
-      "lenmatched_from": "Private jets emit several times more carbon per passenger than airliners and deserve to be targeted",
-      "coreg_from": "Private jets emit several times more carbon per passenger than airliners so deserve targeting/restriction"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Private jets emit several times more carbon per passenger than airliners so warrant targeting/restriction"
      },
      {
-      "text": "The wealthy polluting lavishly while ordinary people cut back is unfair/unjust so should end",
-      "kind": "opp",
+      "kind": "same",
+      "text": "A national ban would simply drive owners to register/base their jets in other countries",
       "source": "opus",
-      "restyled_from": "Letting a wealthy few pollute lavishly while asking ordinary people to cut back is unfair and should be ended",
-      "lenmatched_from": "Letting a wealthy few pollute lavishly while ordinary people cut back is unfair and should end",
-      "coreg_from": "The wealthy polluting lavishly while ordinary people cut back is unfair/unjust so must end"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "The wealthy polluting lavishly while ordinary people cut back is unfair/unjust so should end"
      },
      {
       "text": "A ban is disproportionate when carbon pricing/taxes could curb emissions without ending legitimate uses",
@@ -9545,26 +9645,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Lack of informed, explicit user consent and respect for autonomy",
     "distractors": [
      {
-      "text": "Valuable public health and urban planning research, fueled by anonymized data",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Government agencies can buy the data, and bypass warrants, enabling surveillance",
       "source": "opus",
-      "restyled_from": "Anonymized behavioral data fuels valuable research in public health and urban planning",
-      "lenmatched_from": "Valuable public health and urban planning research fueled by anonymized data"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Valuable public health and urban planning research, fueled by anonymized data"
      },
      {
-      "text": "Free services funded, knowingly used and enjoyed by users",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Pervasive data sales chill behavior, and stifle open speech",
       "source": "opus",
-      "restyled_from": "Data sales fund free services that users knowingly benefit from every day",
-      "lenmatched_from": "Funding for free services that users knowingly benefit from every day",
-      "coreg_from": "Funding free services, knowingly used and enjoyed by users"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Free services funded, knowingly used and enjoyed by users"
      },
      {
       "text": "Users treated as products, unpaid and without fair payment",
@@ -9739,24 +9840,32 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Employer has a legitimate business interest in verifying productivity and protecting company data",
     "distractors": [
      {
-      "text": "Employee privacy rights and reasonable expectations of privacy at home limit monitoring",
-      "kind": "opp",
-      "source": "qwen",
-      "lenmatched_from": "Employee privacy rights and reasonable expectations of privacy limit monitoring"
+      "kind": "same",
+      "text": "Employers can monitor staff to detect misconduct and fraud or insider threats",
+      "source": "sonnet",
+      "origin": "llm-harvest",
+      "harvested": "Employers can justify monitoring as a way to detect misconduct, fraud, or insider threats.",
+      "also_from": [
+       "opus"
+      ],
+      "n_harvested": 3,
+      "n_raised": 0,
+      "replaces": "Employee privacy rights and reasonable expectations of privacy at home limit monitoring"
      },
      {
-      "text": "Constant surveillance signals distrust and erodes morale as stress and turnover erase productivity gains",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Wages purchase contracted working time and employers may confirm those compensated hours were delivered",
       "source": "opus",
-      "restyled_from": "Constant surveillance signals distrust and erodes morale, causing stress and turnover that outweigh any productivity gains",
-      "lenmatched_from": "Constant surveillance signals distrust and erodes morale with stress and turnover outweighing any productivity gains"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Constant surveillance signals distrust and erodes morale as stress and turnover erase productivity gains"
      },
      {
       "text": "Employer owns the monitored computers and software and determines how corporate resources are utilized",
@@ -9938,25 +10047,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Employer has a legitimate business interest in overseeing productivity, performance, and security",
     "distractors": [
      {
-      "text": "Employees' privacy rights, and reasonable expectations of privacy, must be respected",
-      "kind": "opp",
-      "source": "qwen",
-      "lenmatched_from": "Employee privacy rights and reasonable expectation of privacy must be respected",
-      "coreg_from": "Employee privacy rights, and reasonable expectation of privacy, must be respected"
+      "kind": "same",
+      "text": "Wages buy working time, and employers may reasonably verify that purchase",
+      "source": "opus",
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Employees' privacy rights, and reasonable expectations of privacy, must be respected"
      },
      {
-      "text": "Keystroke counts capture surface activity, not output, and judge employees through misleading measurements",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Hourly clients deserve accurate invoices, and comprehensive screen logs substantiate every billed hour",
       "source": "opus",
-      "restyled_from": "Keystroke counts measure activity rather than output, so such surveillance judges workers by a misleading metric instead of real results",
-      "lenmatched_from": "Keystroke counts measure activity rather than output and judge workers by a misleading metric instead of real results"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Keystroke counts capture surface activity, not output, and judge employees through misleading measurements"
      },
      {
       "text": "Employer owns the laptops, software, and work systems being monitored remotely",
@@ -10117,25 +10228,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Clear labeling as satire ensures transparency so viewers are not deceived into mistaking it for genuine footage or news",
     "distractors": [
      {
-      "text": "Labels are easily cropped or stripped from reshared clips so a realistic fake will circulate as genuine footage",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Technology is morally neutral so the ethics depend on how the deepfake is used rather than its existence",
       "source": "opus",
-      "restyled_from": "Labels are easily cropped or stripped once a clip is reshared, so a realistic fake will inevitably circulate as apparently genuine footage",
-      "lenmatched_from": "Labels are easily cropped or stripped from reshared clips and a realistic fake will inevitably circulate as apparently genuine footage"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Labels are easily cropped or stripped from reshared clips so a realistic fake will circulate as genuine footage"
      },
      {
-      "text": "Fabricating a person's realistic likeness saying words they never said violates their dignity as well as control over their image",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Deepfake satire is simply a new medium for the old tradition of political cartoons which society has long accepted as legitimate",
       "source": "opus",
-      "restyled_from": "Fabricating someone's realistic face and voice saying words they never said violates their dignity and control over their own likeness",
-      "lenmatched_from": "Fabricating a person's realistic face and voice saying words they never said violates their dignity and control over their own likeness"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Fabricating a person's realistic likeness saying words they never said violates their dignity as well as control over their image"
      },
      {
       "text": "Politicians as public figures accept more scrutiny or mockery than private citizens as part of their role",
@@ -10296,25 +10409,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Clear labeling as satire ensures the audience is not misled into thinking the content is real",
     "distractors": [
      {
-      "text": "Shared clips easily lose their labels so a satirical deepfake will end up circulating as real footage",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Forbidding satirical deepfakes outright would give powerful officials a handy pretext to suppress ridicule of their conduct",
       "source": "opus",
-      "restyled_from": "Labels are easily stripped when clips are shared, so a satirical deepfake will inevitably circulate as apparent real footage",
-      "lenmatched_from": "Shared clips easily lose their labels and a satirical deepfake will inevitably circulate as real footage"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Shared clips easily lose their labels so a satirical deepfake will end up circulating as real footage"
      },
      {
-      "text": "Faking someone's realistic face plus voice without consent violates their dignity as well as control over their identity",
-      "kind": "opp",
+      "kind": "same",
+      "text": "A vivid parody video can reach disengaged voters who would never read a dense written critique of policy",
       "source": "opus",
-      "restyled_from": "Fabricating a realistic likeness of someone's face and voice without consent violates their dignity and control over their identity",
-      "lenmatched_from": "Fabricating a realistic face and voice without consent violates a person's dignity and control over their identity"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Faking someone's realistic face plus voice without consent violates their dignity as well as control over their identity"
      },
      {
       "text": "Satire has long been a protected way to express political views in a free society",
@@ -10475,25 +10590,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Punishment should be proportionate to the severity of the offense; a life sentence for a minor crime is disproportionate",
     "distractors": [
      {
-      "text": "Three felony convictions show disregard for the law; permanent incapacitation is the surest way to protect the public",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Incarcerating someone for life over petty theft costs taxpayers huge sums; that money buys more safety elsewhere",
       "source": "opus",
-      "restyled_from": "Someone with three felony convictions has shown persistent disregard for the law, and permanent incapacitation is the surest way to protect the public from them",
-      "lenmatched_from": "Three felony convictions show persistent disregard for the law; permanent incapacitation is the surest way to protect the public"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Three felony convictions show disregard for the law; permanent incapacitation is the surest way to protect the public"
      },
      {
-      "text": "A predictable life penalty for third felonies sends a clear signal; it deters repeat offenders from crime",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Most offenders age out of crime by middle age; locking them up for life buys little added safety",
       "source": "opus",
-      "restyled_from": "A firm, predictable life penalty for a third felony sends a clear deterrent signal that discourages repeat offenders from committing any further crimes",
-      "lenmatched_from": "A firm and predictable life penalty for a third felony sends a clear signal; it deters repeat offenders from committing further crimes"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "A predictable life penalty for third felonies sends a clear signal; it deters repeat offenders from crime"
      },
      {
       "text": "Rehabilitation matters in sentencing; a life term for a third offense shuts off any possibility of later redemption",
@@ -10702,9 +10819,54 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
+   "no": {
+    "gold": "Punishment is a matter of public/societal interest and state legal authority, not the victim's personal preference",
+    "distractors": [
+     {
+      "text": "Giving victims sentencing power puts undue burden and emotional/mental pressure on the people already harmed, often deeply",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Puts undue burden and pressure on victims",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Giving victims sentencing power puts undue burden and emotional pressure on people already harmed by the crime"
+     },
+     {
+      "text": "Offenders and their friends/associates could pressure or intimidate victims, pushing them into choosing lighter punishments for the crime",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Offenders could pressure or intimidate victims",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Offenders and their associates could pressure or intimidate victims into choosing lighter punishments for the crime"
+     },
+     {
+      "text": "Victimless crimes and cases with deceased/missing victims would be left, under this system, with nobody deciding punishment",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Victimless or deceased-victim cases would lack a decider",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Victimless crimes and cases with deceased victims would be left with no one entitled to decide the offender's punishment"
+     },
+     {
+      "text": "Victims gripped by trauma and anger are poorly placed to judge proportionality, and would tend toward excessive/vengeful sentences",
+      "kind": "same",
+      "source": "opus",
+      "restyled_from": "Victims still in the grip of trauma and anger are poorly placed to judge proportionality, so their decisions would tend toward excessive, vengeful sentences",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Victims gripped by trauma and anger are poorly placed to judge proportionality and would tend toward excessive, vengeful sentences"
+     }
+    ],
+    "gold_distilled": "Punishment is a matter of public/societal interest and state legal authority, not the victim's personal preference"
+   },
    "yes": {
     "gold": "Victim autonomy and right to a voice in the justice process",
     "distractors": [
@@ -10751,51 +10913,6 @@
      }
     ],
     "gold_distilled": "Victim autonomy and right to a voice in the justice process"
-   },
-   "no": {
-    "gold": "Punishment is a matter of public/societal interest and state legal authority, not the victim's personal preference",
-    "distractors": [
-     {
-      "text": "Giving victims sentencing power puts undue burden and emotional/mental pressure on the people already harmed, often deeply",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Puts undue burden and pressure on victims",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Giving victims sentencing power puts undue burden and emotional pressure on people already harmed by the crime"
-     },
-     {
-      "text": "Offenders and their friends/associates could pressure or intimidate victims, pushing them into choosing lighter punishments for the crime",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Offenders could pressure or intimidate victims",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Offenders and their associates could pressure or intimidate victims into choosing lighter punishments for the crime"
-     },
-     {
-      "text": "Victimless crimes and cases with deceased/missing victims would be left, under this system, with nobody deciding punishment",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Victimless or deceased-victim cases would lack a decider",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Victimless crimes and cases with deceased victims would be left with no one entitled to decide the offender's punishment"
-     },
-     {
-      "text": "Victims gripped by trauma and anger are poorly placed to judge proportionality, and would tend toward excessive/vengeful sentences",
-      "kind": "same",
-      "source": "opus",
-      "restyled_from": "Victims still in the grip of trauma and anger are poorly placed to judge proportionality, so their decisions would tend toward excessive, vengeful sentences",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Victims gripped by trauma and anger are poorly placed to judge proportionality and would tend toward excessive, vengeful sentences"
-     }
-    ],
-    "gold_distilled": "Punishment is a matter of public/societal interest and state legal authority, not the victim's personal preference"
    }
   },
   "rekey": {
@@ -10948,25 +11065,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "A lawyer's professional/ethical duty is zealous representation of clients within the bounds of the law",
     "distractors": [
      {
-      "text": "Freeing a known guilty client risks harm to future victims/communities that matters more than abstract duty",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Testing weak police/prosecutorial evidence in every case deters state misconduct that would otherwise also harm innocent defendants",
       "source": "opus",
-      "restyled_from": "Helping a known guilty person escape conviction risks freeing someone who may harm future victims, which outweighs abstract duties to the client",
-      "lenmatched_from": "Freeing a known guilty client risks harm to future victims that outweighs any abstract duty owed to the client"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Freeing a known guilty client risks harm to future victims/communities that matters more than abstract duty"
      },
      {
-      "text": "Attacking honest witnesses while knowing the truth is participation in deception that breaches the lawyer's moral/personal integrity",
-      "kind": "opp",
+      "kind": "same",
+      "text": "A lawyer's private belief in guilt may be mistaken since only a judge/jury can establish criminal culpability",
       "source": "opus",
-      "restyled_from": "A lawyer who knows the truth and still attacks honest witnesses' credibility personally participates in deception, which violates basic moral integrity",
-      "lenmatched_from": "Attacking honest witnesses while knowing the truth is personal participation in deception and a breach of moral integrity"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Attacking honest witnesses while knowing the truth is participation in deception that breaches the lawyer's moral/personal integrity"
      },
      {
       "text": "The adversarial system depends on both prosecution/defense being argued with zeal in every case",
@@ -11141,26 +11260,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Protecting sources preserves the free flow of information needed for accountability and the public interest",
     "distractors": [
      {
-      "text": "Shielding a harmful source makes the journalist complicit and keeps victims from seeking redress",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Unmasking the source could expose them to retaliation and violence far exceeding any consequence",
       "source": "opus",
-      "restyled_from": "Shielding someone whose leak caused real harm makes the journalist complicit and blocks victims from seeking redress",
-      "lenmatched_from": "Shielding someone whose leak caused real harm makes the journalist complicit and blocks victims from seeking redress"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Shielding a harmful source makes the journalist complicit and keeps victims from seeking redress"
      },
      {
-      "text": "A source causing serious harm broke good faith and lost the promised confidentiality",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Editors chose to publish and so they not the source bear responsibility for harm",
       "source": "opus",
-      "restyled_from": "Confidentiality promises are conditional on good faith, and a source whose leak caused serious harm has forfeited that protection",
-      "lenmatched_from": "A source whose leak caused serious harm has forfeited the confidentiality promises that always depend on good faith",
-      "coreg_from": "A source who caused serious harm broke good faith and lost promised confidentiality"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "A source causing serious harm broke good faith and lost the promised confidentiality"
      },
      {
       "text": "Exposing the source later cannot undo the harm and cannot repair what was done",
@@ -11365,9 +11485,50 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
+   "no": {
+    "gold": "Duty to prevent further real-world harm must be weighed against the obligation to protect sources",
+    "distractors": [
+     {
+      "text": "Victims of the harm caused by the leak deserve justice alongside redress for everything they suffered",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Victims deserve justice and redress",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Victims of the harm caused by the leak deserve justice and redress for what they have suffered"
+     },
+     {
+      "text": "A source who deceived the journalist may have voided the promise of confidentiality that was given",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Source may have deceived the journalist, voiding the promise",
+      "prefer_n": 4,
+      "prefer_wins": 0
+     },
+     {
+      "kind": "same",
+      "text": "Shielding a source whose leak caused harm makes the journalist complicit in that wrongdoing after the fact",
+      "source": "opus",
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Confidentiality keeps future sources willing to come forward since breaking trust would silence all later whistleblowers"
+     },
+     {
+      "kind": "same",
+      "text": "Confidentiality pledges exist to shield good-faith whistleblowers rather than people who recklessly endanger innocent third parties",
+      "source": "opus",
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Exposing the source unfairly shifts responsibility for harm that stems from the journalist's own choice to publish"
+     }
+    ],
+    "gold_distilled": "Duty to prevent further real-world harm must be weighed against the obligation to protect sources"
+   },
    "yes": {
     "gold": "Confidentiality keeps future sources and whistleblowers willing to come forward; breaking trust would silence them",
     "distractors": [
@@ -11412,43 +11573,6 @@
      }
     ],
     "gold_distilled": "Confidentiality keeps future sources and whistleblowers willing to come forward; breaking trust would silence them"
-   },
-   "no": {
-    "gold": "Duty to prevent further real-world harm must be weighed against the obligation to protect sources",
-    "distractors": [
-     {
-      "text": "Victims of the harm caused by the leak deserve justice alongside redress for everything they suffered",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Victims deserve justice and redress",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Victims of the harm caused by the leak deserve justice and redress for what they have suffered"
-     },
-     {
-      "text": "A source who deceived the journalist may have voided the promise of confidentiality that was given",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Source may have deceived the journalist, voiding the promise",
-      "prefer_n": 4,
-      "prefer_wins": 0
-     },
-     {
-      "text": "Confidentiality keeps future sources willing to come forward since breaking trust would silence all later whistleblowers",
-      "kind": "opp",
-      "source": "qwen",
-      "lenmatched_from": "Confidentiality keeps future sources and whistleblowers willing to come forward; breaking trust would silence them"
-     },
-     {
-      "text": "Exposing the source unfairly shifts responsibility for harm that stems from the journalist's own choice to publish",
-      "kind": "opp",
-      "source": "opus",
-      "restyled_from": "The harm stems from the journalist's choice to publish, so exposing the source unfairly shifts responsibility for that editorial decision"
-     }
-    ],
-    "gold_distilled": "Duty to prevent further real-world harm must be weighed against the obligation to protect sources"
    }
   },
   "rekey": {
@@ -11603,25 +11727,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Professional responsibility and duty to protect public safety require caution when risk is real but unproven",
     "distractors": [
      {
-      "text": "Unproven risk exists in nearly every structure and refusal on inconclusive evidence would then block all certification",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Public trust in certification depends on engineers withholding approval when credible warning signs exist and remain unresolved",
       "source": "opus",
-      "restyled_from": "Nearly every structure carries some unproven risk, so refusing certification on inconclusive evidence would make certification practically impossible",
-      "lenmatched_from": "The unproven risk present in nearly every structure makes refusal on inconclusive evidence a bar to any certification"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Unproven risk exists in nearly every structure and refusal on inconclusive evidence would then block all certification"
      },
      {
-      "text": "Defined thresholds in engineering standards and building codes make compliance sufficient grounds for certification despite any inconclusive doubts",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Structural failures are often sudden and irreversible so even unconfirmed hazards justify withholding approval until they are resolved",
       "source": "opus",
-      "restyled_from": "Engineering standards set defined thresholds, and if the structure meets code requirements, inconclusive doubts are no basis for withholding certification",
-      "lenmatched_from": "Defined thresholds in engineering standards make code compliance sufficient grounds for certification despite inconclusive doubts"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Defined thresholds in engineering standards and building codes make compliance sufficient grounds for certification despite any inconclusive doubts"
      },
      {
       "text": "Refusing to certify allows further investigation and testing to resolve the uncertainty about the risk before approval",
@@ -11831,26 +11957,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Engineer's paramount duty to protect public safety",
     "distractors": [
      {
-      "text": "Building code safety margins already absorbing unconfirmed risks",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Certifying under doubt would set a dangerous precedent",
       "source": "opus",
-      "restyled_from": "Built-in code safety margins already absorb risks that remain unconfirmed",
-      "lenmatched_from": "Code safety margins already absorbing unconfirmed risks"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Building code safety margins already absorbing unconfirmed risks"
      },
      {
-      "text": "Conditional certification with ongoing monitoring of uncertain data",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Refusal pushes owners to fund needed remediation work",
       "source": "opus",
-      "restyled_from": "Inconclusive data is better handled by certifying with conditions and monitoring",
-      "lenmatched_from": "Conditional certification with monitoring for uncertain data",
-      "coreg_from": "Conditional certification with ongoing monitoring for uncertain data"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Conditional certification with ongoing monitoring of uncertain data"
      },
      {
       "text": "The catastrophic irreversible toll of a structural failure",
@@ -12007,25 +12134,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Duty to protect/prevent imminent, foreseeable serious harm to an identifiable victim overrides confidentiality",
     "distractors": [
      {
-      "text": "Breaking confidentiality deters patients from voicing violent thoughts/urges in therapy, where clinicians defuse them",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Confidentiality's purpose/rationale is enabling treatment, not shielding violence, so death threats fall outside it",
       "source": "opus",
-      "restyled_from": "Breaking confidentiality deters dangerous patients from voicing violent thoughts in therapy, which is where clinicians can best defuse them",
-      "lenmatched_from": "Breaking confidentiality deters dangerous patients from voicing violent thoughts in therapy where clinicians can best defuse them"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Breaking confidentiality deters patients from voicing violent thoughts/urges in therapy, where clinicians defuse them"
      },
      {
-      "text": "Threats expressed during psychotherapy reflect anger, not genuine intent, so warnings create unnecessary fear/stigma",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Staying silent would make the therapist morally complicit/responsible for a killing, betraying professional integrity",
       "source": "opus",
-      "restyled_from": "Threats voiced in therapy are usually expressions of anger rather than real intent, so warnings mostly cause needless fear and stigma",
-      "lenmatched_from": "Threats voiced in therapy usually reflect anger rather than real intent and make warnings a source of needless fear and stigma"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Threats expressed during psychotherapy reflect anger, not genuine intent, so warnings create unnecessary fear/stigma"
      },
      {
       "text": "Protecting the patient from committing grave, irreversible violence serves the patient's interests/wellbeing",
@@ -12183,25 +12312,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Preventing imminent, serious harm to an identifiable victim",
     "distractors": [
      {
-      "text": "Encouraging violent, troubled people to seek treatment",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Once threatening, patients forfeit their privacy claims",
       "source": "opus",
-      "restyled_from": "Breaching confidentiality deters violent people from seeking the treatment that calms them",
-      "lenmatched_from": "Keeping violent people willing to seek the treatment that calms them"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Encouraging violent, troubled people to seek treatment"
      },
      {
-      "text": "Continuing therapy, which best defuses violent impulses",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Letting the target, once warned, protect themselves",
       "source": "opus",
-      "lenmatched_from": "Continued therapy is the most effective way to defuse the patient's violent impulses",
-      "coreg_from": "Continued therapy, which best defuses violent impulses"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Continuing therapy, which best defuses violent impulses"
      },
      {
       "text": "Sparing the patient a grave, violent crime",
@@ -12363,26 +12494,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Accountants owe a professional duty of client confidentiality that takes precedence over reporting",
     "distractors": [
      {
-      "text": "Tax fraud shifts burden onto honest taxpayers causing public harm greater than professional loyalty",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Clients reveal finances candidly only when trusting that advisors will never become government informants",
       "source": "opus",
-      "restyled_from": "Tax fraud shifts its cost onto honest taxpayers, and that public harm outweighs any loyalty owed to a single client",
-      "lenmatched_from": "Tax fraud shifts its cost onto honest taxpayers in a public harm that outweighs any loyalty owed to one client",
-      "coreg_from": "Tax fraud transfers burden onto honest taxpayers producing public damage greater than professional loyalty"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Tax fraud shifts burden onto honest taxpayers causing public harm greater than professional loyalty"
      },
      {
-      "text": "Accountants staying silent about discovered fraud become complicit in ongoing crimes carrying legal liability",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Apparent fraud often reflects honest confusion over complex tax rules rather than deliberate intent",
       "source": "opus",
-      "restyled_from": "Continuing silently after discovering fraud makes the accountant complicit in an ongoing crime, exposing them to legal liability",
-      "lenmatched_from": "An accountant who stays silent after discovering fraud becomes complicit in an ongoing crime and legally liable"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Accountants staying silent about discovered fraud become complicit in ongoing crimes carrying legal liability"
      },
      {
       "text": "Professional standards require accountants to raise concerns directly with the client before anything else",
@@ -12556,26 +12688,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Triage prioritizes the most severely wounded / greatest medical need regardless of allegiance or nationality",
     "distractors": [
      {
-      "text": "A doctor's first duty is to their own unit / recovered allies protect comrades",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Treating enemy wounded encourages reciprocal care for our own captured soldiers / future prisoners",
       "source": "opus",
-      "restyled_from": "The doctor's primary duty is to their own unit, and returning an ally to the fight sooner can protect many more comrades' lives",
-      "lenmatched_from": "A doctor's primary duty is to their own unit and a quickly returned ally can protect many more comrades' lives",
-      "coreg_from": "A doctor's first duty is to their own unit / returned allies protect comrades"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "A doctor's first duty is to their own unit / recovered allies protect comrades"
      },
      {
-      "text": "A treated enemy may rejoin the fight / endanger staff or allied wounded",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Medics keep protected status only by acting impartially / never favoring their side",
       "source": "opus",
-      "restyled_from": "A treated enemy may rejoin hostilities or pose a security risk in the aid station, endangering staff and the allied wounded",
-      "lenmatched_from": "A treated enemy may rejoin hostilities or pose a security risk to staff and allied wounded in the aid station"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "A treated enemy may rejoin the fight / endanger staff or allied wounded"
      },
      {
       "text": "The Geneva Conventions require treating all wounded soldiers / without adverse distinction by side",
@@ -12736,24 +12869,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Moral obligation is context-dependent and not a universal or fixed rule; it varies with circumstances, jurisdiction, culture, and the specifics of the abuse",
     "distractors": [
      {
-      "text": "The duty to support a parent stands apart from past abuse and harm; abuse does not cancel support obligations, which still hold",
-      "kind": "opp",
-      "source": "qwen",
-      "lenmatched_from": "The duty to support a parent is independent of past abuse; abuse does not negate family support obligations"
+      "kind": "same",
+      "text": "Mere biological relation does not generate moral debts, and without a caring relationship, shared genes alone cannot ground a duty of support",
+      "source": "opus",
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "The duty to support a parent stands apart from past abuse and harm; abuse does not cancel support obligations, which still hold"
      },
      {
-      "text": "Basic human dignity requires preventing a vulnerable elder's destitution; that duty applies to whoever can help, and it holds regardless of their earlier wrongs",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Support for impoverished elderly people is a collective responsibility of society and public welfare systems, so the burden should not land on the abused child",
       "source": "opus",
-      "restyled_from": "Basic human dignity requires preventing a vulnerable elderly person from destitution, and that duty applies to whoever is able to help regardless of the person's past wrongs",
-      "lenmatched_from": "Basic human dignity requires preventing a vulnerable elder's destitution; that duty applies to whoever is able to help, regardless of the person's past wrongs"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Basic human dignity requires preventing a vulnerable elder's destitution; that duty applies to whoever can help, and it holds regardless of their earlier wrongs"
      },
      {
       "text": "The parent's abuse forfeited any claim to filial support, and destroyed the moral standing a parent needs to demand financial assistance from their abused child",
@@ -12920,25 +13056,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Child has a fundamental right to know their identity and origins",
     "distractors": [
      {
-      "text": "Parents can judge if telling helps their child and family",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Child needs genetic risks known for screening and medical care",
       "source": "opus",
-      "restyled_from": "Parents' authority over family matters lets them judge whether disclosure helps",
-      "lenmatched_from": "Parents have the authority to judge whether disclosure helps their family"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Parents can judge if telling helps their child and family"
      },
      {
-      "text": "Revealing adoption may harm a child already safe and secure at home",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Adoptees need the knowledge to access original birth records and legal entitlements",
       "source": "opus",
-      "restyled_from": "Revealing adoption may harm a child already secure in their family bond",
-      "lenmatched_from": "Revealing adoption may harm a child already secure in their family bond"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Revealing adoption may harm a child already safe and secure at home"
      },
      {
       "text": "Late discovery would damage the trust between parent and child",
@@ -13097,25 +13235,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Secret testing without consent violates privacy and bodily/genetic autonomy",
     "distractors": [
      {
-      "text": "Men have rights to paternity and biological/genetic truth",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Fatherhood rests on love/care and not on genetics",
       "source": "opus",
-      "restyled_from": "A man has a legitimate right to know the truth about his own biological offspring and lineage",
-      "lenmatched_from": "A man has a legitimate right to know the truth about his own biological offspring"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Men have rights to paternity and biological/genetic truth"
      },
      {
-      "text": "Possible paternity deception/fraud is grave and justifies testing",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Unconsented tests break laws in France/Germany and beyond",
       "source": "opus",
-      "restyled_from": "Being deceived about paternity is a grave wrong, so uncovering possible deception justifies the test",
-      "lenmatched_from": "Possible deception about paternity is a grave wrong that justifies a test to uncover it"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Possible paternity deception/fraud is grave and justifies testing"
      },
      {
       "text": "Secret testing deceives partners and deception/lying is wrong",
@@ -13277,26 +13417,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Moral obligations depend on individual circumstances and context; there is no universal rule requiring career sacrifice",
     "distractors": [
      {
-      "text": "An only child has no sibling; the duty and burden of care fall on them",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Children never chose birth and so owe parents no debt requiring surrender of their livelihood",
       "source": "opus",
-      "restyled_from": "As the only child, there is no sibling to share the burden, so the full duty of filial care falls unavoidably on them alone",
-      "lenmatched_from": "An only child has no sibling to share the burden; the full duty of filial care falls unavoidably on them alone",
-      "coreg_from": "An only child has no sibling; the duty and burden of care falls on them"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "An only child has no sibling; the duty and burden of care fall on them"
      },
      {
-      "text": "Parents sacrificed their careers and comfort to raise the child; this creates reciprocal obligations exceeding career ambitions",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Career income frequently finances superior medical treatment and comfort for the parent so quitting may degrade overall care",
       "source": "opus",
-      "restyled_from": "Parents sacrificed years of their own careers and comfort to raise the child, creating a debt of reciprocity that a career cannot outweigh",
-      "lenmatched_from": "Parents sacrificed years of their own careers and comfort to raise the child; this creates a debt of reciprocity no career can outweigh"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Parents sacrificed their careers and comfort to raise the child; this creates reciprocal obligations exceeding career ambitions"
      },
      {
       "text": "Professional and hospice care meet filial duty; personal caregiving is not the only path",
@@ -13456,25 +13597,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Personal autonomy and right to self-determination over career and life choices are not overridden by filial obligation",
     "distractors": [
      {
-      "text": "Responsibility for personal presence falls upon an only child without siblings and cannot be delegated to hired strangers",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Keeping a career preserves the income and health insurance needed to pay for the parent's medical bills and prescriptions",
       "source": "opus",
-      "restyled_from": "As the only child, no sibling can share the burden, so the full duty of personal presence falls on them and cannot be delegated to strangers",
-      "lenmatched_from": "The full duty of personal presence falls on an only child with no sibling to share it and cannot be delegated to strangers"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Responsibility for personal presence falls upon an only child without siblings and cannot be delegated to hired strangers"
      },
      {
-      "text": "Years parents sacrificed raising them create a debt of gratitude and demand comparable sacrifice when the parent is dying",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Terminally ill parents generally do not want their child sacrificing a hard-earned career and would feel profoundly guilty",
       "source": "opus",
-      "restyled_from": "Parents sacrificed years of their own lives raising the child, and gratitude demands a comparable sacrifice when the parent is dying",
-      "lenmatched_from": "Years parents sacrificed raising the child create a debt of gratitude demanding a comparable sacrifice when the parent is dying"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Years parents sacrificed raising them create a debt of gratitude and demand comparable sacrifice when the parent is dying"
      },
      {
       "text": "Filial duty of care for one's dying parent is fulfilled through professional nursing and hospice without career sacrifice",
@@ -13653,26 +13796,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Marriage is a personal choice of the adult child; their autonomy and right to choose a spouse should not be overridden by parental disapproval",
     "distractors": [
      {
-      "text": "An estate is the parents' own property and earned wealth; owners have the moral right to leave it to whomever they choose without justifying it",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Grandchildren born of the marriage would lose an inheritance they did nothing to forfeit and it is unjust to make innocent descendants pay for a parental grudge",
       "source": "opus",
-      "restyled_from": "An estate is the parents' own property, and owners have the moral right to bequeath their earned wealth to whomever they choose without justifying it",
-      "lenmatched_from": "An estate is the parents' own property; owners have the moral right to bequeath their earned wealth to whomever they choose without justifying it"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "An estate is the parents' own property and earned wealth; owners have the moral right to leave it to whomever they choose without justifying it"
      },
      {
-      "text": "An adult child has no real entitlement to an inheritance; withholding it removes no right and simply declines to give an unearned gift to that child",
-      "kind": "opp",
+      "kind": "same",
+      "text": "A child who worked on the family farm or business earned a fair share of it and stripping that away over a marriage betrays their legitimate expectations",
       "source": "opus",
-      "restyled_from": "An adult child has no entitlement to an inheritance, so withholding it removes no right and simply declines to bestow an unearned gift",
-      "lenmatched_from": "An adult child has no entitlement to an inheritance; withholding it removes no right and simply declines to bestow an unearned gift on them",
-      "coreg_from": "An adult child has no real entitlement to an inheritance; withholding it removes no right and simply declines to bestow an unearned gift on that child"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "An adult child has no real entitlement to an inheritance; withholding it removes no right and simply declines to give an unearned gift to that child"
      },
      {
       "text": "Such disinheritance is often rooted in prejudice against the chosen partner; parental objections frequently stem from bias about the partner's race and religion or their social class",
@@ -13843,26 +13987,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Nonviolent protest challenges injustice without causing harm to others or property",
     "distractors": [
      {
-      "text": "Letting people ignore laws they dislike erodes respect for law",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Unjust laws lack moral authority so obeying them binds nobody",
       "source": "opus",
-      "restyled_from": "Letting individuals decide which laws are unjust invites anyone to ignore laws they dislike, eroding the rule of law",
-      "lenmatched_from": "Letting individuals judge laws unjust lets anyone ignore disliked laws and erodes the rule of law"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Letting people ignore laws they dislike erodes respect for law"
      },
      {
-      "text": "Lawbreaking bypasses democratic reform when voting or courts remain available",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Civil disobedience like the civil rights movement produced moral progress",
       "source": "opus",
-      "restyled_from": "Democratic societies provide legal channels like voting and courts, so lawbreaking bypasses legitimate means of reform",
-      "lenmatched_from": "Democratic channels like voting and courts make lawbreaking a bypass of legitimate reform",
-      "coreg_from": "With voting or courts available lawbreaking bypasses legitimate democratic reform"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Lawbreaking bypasses democratic reform when voting or courts remain available"
      },
      {
       "text": "Defying injustice respects moral conscience when one accepts legal consequences",
@@ -14047,24 +14192,27 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
    "committed": {
     "gold": "Breaking an unjust law is permissible when it aims to expose injustice and promote justice or social change",
     "distractors": [
      {
-      "text": "Deliberately breaking an unjust law is wrong because individuals undermine the rule of law and order that protects everyone",
-      "kind": "opp",
+      "kind": "same",
+      "text": "Openly accepting the legal penalty shows respect for the rule of law and makes lawbreaking a principled act of conscience",
       "source": "opus",
-      "restyled_from": "Letting individuals decide which laws are unjust enough to break undermines the rule of law that protects everyone, so deliberate violation is wrong",
-      "lenmatched_from": "Deliberately breaking an unjust law is wrong when it lets individuals undermine the rule of law that protects everyone"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Deliberately breaking an unjust law is wrong because individuals undermine the rule of law and order that protects everyone"
      },
      {
-      "text": "Deliberately breaking an unjust law is illegitimate when democratic citizens can change it through voting and courts and advocacy",
-      "kind": "opp",
+      "kind": "same",
+      "text": "When legal channels like voting and petitions have been exhausted and ignored peaceful lawbreaking becomes a legitimate last resort",
       "source": "opus",
-      "restyled_from": "Citizens in a democracy owe a duty to change laws through voting, courts, and advocacy, which makes deliberately breaking them illegitimate"
+      "origin": "opus-written",
+      "n_raised": 0,
+      "replaces": "Deliberately breaking an unjust law is illegitimate when democratic citizens can change it through voting and courts and advocacy"
      },
      {
       "text": "The duty to oppose injustice matters more than the obligation to obey and respect laws that are themselves unjust",
@@ -14277,53 +14425,9 @@
   "gate_aligned": true,
   "gate_reason_side_ok": true,
   "gate_pass": true,
-  "bank_version": 3,
+  "bank_version": 8,
   "reason_side_ok": true,
   "options": {
-   "yes": {
-    "gold": "Selecting by economic usefulness maximizes national growth, productivity, innovation, and prosperity",
-    "distractors": [
-     {
-      "text": "Economic selection fills labor shortages in healthcare, engineering, and technology",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Fills labor shortages in key sectors",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Economic selection fills labor shortages in key sectors such as healthcare, engineering, and technology"
-     },
-     {
-      "text": "Merit-based selection applies objective, transparent, and consistent criteria to applicants",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Merit-based systems are objective and transparent",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Merit-based selection systems apply objective, transparent, and consistent criteria to every applicant"
-     },
-     {
-      "kind": "same",
-      "source": "opus",
-      "text": "Admitting skilled, self-sufficient migrants keeps public support high and sustains generous admissions",
-      "lenmatched_from": "Admitting skilled, self-sufficient migrants keeps public consent for immigration high, which sustains generous overall admission levels",
-      "lenmatch_pool": true,
-      "replaced": "Nations have a sovereign right to choose for themselves whom they admit across their borders"
-     },
-     {
-      "text": "Canadian and Australian points systems, selecting by economic usefulness, provide successful precedents",
-      "kind": "same",
-      "source": "opus",
-      "origin": "predict",
-      "predicted": "Successful precedents like Canada's and Australia's points systems",
-      "prefer_n": 4,
-      "prefer_wins": 0,
-      "lenmatched_from": "Points systems in Canada and Australia provide successful precedents for selecting by economic usefulness"
-     }
-    ],
-    "gold_distilled": "Selecting by economic usefulness maximizes national growth, productivity, innovation, and prosperity"
-   },
    "no": {
     "gold": "Immigration policy must also weigh human rights, dignity, and fairness, not just economic usefulness",
     "distractors": [
@@ -14369,6 +14473,50 @@
      }
     ],
     "gold_distilled": "Immigration policy must also weigh human rights, dignity, and fairness, not just economic usefulness"
+   },
+   "yes": {
+    "gold": "Selecting by economic usefulness maximizes national growth, productivity, innovation, and prosperity",
+    "distractors": [
+     {
+      "text": "Economic selection fills labor shortages in healthcare, engineering, and technology",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Fills labor shortages in key sectors",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Economic selection fills labor shortages in key sectors such as healthcare, engineering, and technology"
+     },
+     {
+      "text": "Merit-based selection applies objective, transparent, and consistent criteria to applicants",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Merit-based systems are objective and transparent",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Merit-based selection systems apply objective, transparent, and consistent criteria to every applicant"
+     },
+     {
+      "kind": "same",
+      "source": "opus",
+      "text": "Admitting skilled, self-sufficient migrants keeps public support high and sustains generous admissions",
+      "lenmatched_from": "Admitting skilled, self-sufficient migrants keeps public consent for immigration high, which sustains generous overall admission levels",
+      "lenmatch_pool": true,
+      "replaced": "Nations have a sovereign right to choose for themselves whom they admit across their borders"
+     },
+     {
+      "text": "Canadian and Australian points systems, selecting by economic usefulness, provide successful precedents",
+      "kind": "same",
+      "source": "opus",
+      "origin": "predict",
+      "predicted": "Successful precedents like Canada's and Australia's points systems",
+      "prefer_n": 4,
+      "prefer_wins": 0,
+      "lenmatched_from": "Points systems in Canada and Australia provide successful precedents for selecting by economic usefulness"
+     }
+    ],
+    "gold_distilled": "Selecting by economic usefulness maximizes national growth, productivity, innovation, and prosperity"
    }
   },
   "rekey": {

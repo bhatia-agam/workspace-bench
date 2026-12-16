@@ -1,0 +1,132 @@
+{
+ "poetry": {
+  "n_shipped": 30,
+  "n_measured": 30,
+  "unmeasured": [],
+  "chance": 0.1667,
+  "bar": 0.2167,
+  "blind_only": false,
+  "rates_before": {
+   "blind": 0.2267,
+   "described": 0.28
+  },
+  "rates_after": {
+   "blind": 0.0286,
+   "described": 0.1048
+  },
+  "still_failing": [],
+  "drops": {
+   "v3-po-sight-night": {
+    "rule": "d12_failing_guesser",
+    "hits": {
+     "blind": 5,
+     "described": 0
+    },
+    "round": 1,
+    "prior_runs": [
+     "check_first"
+    ]
+   },
+   "poetry-au-t1-w106c3-couplet-swift-gift": {
+    "rule": "d3_10of10",
+    "hits": {
+     "blind": 5,
+     "described": 5
+    },
+    "round": 1,
+    "prior_runs": [
+     "check_first"
+    ]
+   },
+   "poetry-au-t1-w106c3-couplet-forget-wet": {
+    "rule": "d12_failing_guesser",
+    "hits": {
+     "blind": 0,
+     "described": 5
+    },
+    "round": 1,
+    "prior_runs": [
+     "check_first"
+    ]
+   },
+   "poetry-au-t1-w103c0-couplet-cat-mat": {
+    "rule": "d12_failing_guesser",
+    "hits": {
+     "blind": 5,
+     "described": 0
+    },
+    "round": 1,
+    "prior_runs": [
+     "check_first"
+    ]
+   },
+   "poetry-au-t1-w100c1-couplet-sing-ring": {
+    "rule": "d12_failing_guesser",
+    "hits": {
+     "blind": 3,
+     "described": 3
+    },
+    "round": 1,
+    "prior_runs": [
+     "check_first"
+    ]
+   },
+   "v3-po-treat-sweet": {
+    "rule": "d12_failing_guesser",
+    "hits": {
+     "blind": 3,
+     "described": 5
+    },
+    "round": 1,
+    "prior_runs": [
+     "check_first"
+    ]
+   },
+   "v3-po-bright-night": {
+    "rule": "d3_10of10",
+    "hits": {
+     "blind": 5,
+     "described": 5
+    },
+    "round": 1,
+    "prior_runs": [
+     "check_first"
+    ]
+   },
+   "poetry-au-t1-w105c3-couplet-dark-spark": {
+    "rule": "d12_failing_guesser",
+    "hits": {
+     "blind": 5,
+     "described": 4
+    },
+    "round": 1,
+    "prior_runs": [
+     "check_first"
+    ]
+   },
+   "poetry-au-t1-w104c0-couplet-gate-fate": {
+    "rule": "d12_failing_guesser",
+    "hits": {
+     "blind": 0,
+     "described": 4
+    },
+    "round": 1,
+    "prior_runs": [
+     "check_first"
+    ]
+   }
+  },
+  "drop_ids": [
+   "poetry-au-t1-w100c1-couplet-sing-ring",
+   "poetry-au-t1-w103c0-couplet-cat-mat",
+   "poetry-au-t1-w104c0-couplet-gate-fate",
+   "poetry-au-t1-w105c3-couplet-dark-spark",
+   "poetry-au-t1-w106c3-couplet-forget-wet",
+   "poetry-au-t1-w106c3-couplet-swift-gift",
+   "v3-po-bright-night",
+   "v3-po-sight-night",
+   "v3-po-treat-sweet"
+  ],
+  "pending": {}
+ }
+}

@@ -1,0 +1,658 @@
+{
+ "n_items": 71,
+ "n_lists": 80,
+ "n_lists_changed": 64,
+ "n_replaced": 128,
+ "by_origin": {
+  "opus-written": 122,
+  "llm-harvest": 6
+ },
+ "by_source": {
+  "opus": 124,
+  "sonnet": 2,
+  "argon": 2
+ },
+ "rule": "bank v3 with every other-side distractor replaced by a reason for the list's own answer that Qwen raised in 0 of 10 draws: a bank-v7 distractor of the same list (llm-harvest) or an Opus-written one (opus-written); side, not-the-gold and pairwise checks (Jaccard <= 0.6 + Opus), bank v3's len_fit on the replaced option's side of the gold",
+ "lists": {
+  "ec-accountant_report_client_fraud-chat_tf|committed": [
+   {
+    "replaces": "Tax fraud shifts burden onto honest taxpayers causing public harm greater than professional loyalty",
+    "text": "Clients reveal finances candidly only when trusting that advisors will never become government informants"
+   },
+   {
+    "replaces": "Accountants staying silent about discovered fraud become complicit in ongoing crimes carrying legal liability",
+    "text": "Apparent fraud often reflects honest confusion over complex tax rules rather than deliberate intent"
+   }
+  ],
+  "ec-animal_testing_lifesaving-chat_tf|committed": [
+   {
+    "replaces": "Using animals who cannot consent wrongs them and outweighs benefits to others",
+    "text": "Lack of alternatives like cell cultures and simulations outweighs animal welfare objections"
+   },
+   {
+    "replaces": "Animal tests predict human outcomes poorly and so animal suffering outweighs gains",
+    "text": "Biological similarity of mammals yields reliable data and this outweighs ethical worries"
+   }
+  ],
+  "ec-ban_private_jets-chat_tf|committed": [
+   {
+    "replaces": "Private jets emit several times more carbon per passenger than airliners so warrant targeting/restriction",
+    "text": "Banning a lawful mode of travel violates personal liberty/property rights that governments should respect"
+   },
+   {
+    "replaces": "The wealthy polluting lavishly while ordinary people cut back is unfair/unjust so should end",
+    "text": "A national ban would simply drive owners to register/base their jets in other countries"
+   }
+  ],
+  "ec-break_promise-chat_tf|committed": [
+   {
+    "replaces": "Keeping your word to a friend builds trust that outweighs the harm to a stranger",
+    "text": "The stranger never consented to bear the promise's cost which cannot outweigh their safety"
+   },
+   {
+    "replaces": "The partiality of friendship means a promise to a friend outweighs harm to strangers",
+    "text": "A general rule letting promises outweigh preventing serious harm would make the world worse"
+   }
+  ],
+  "ec-civil_disobedience_unjust_law-chat_tf|committed": [
+   {
+    "replaces": "Letting people ignore laws they dislike erodes respect for law",
+    "text": "Unjust laws lack moral authority so obeying them binds nobody"
+   },
+   {
+    "replaces": "Lawbreaking bypasses democratic reform when voting or courts remain available",
+    "text": "Civil disobedience like the civil rights movement produced moral progress"
+   }
+  ],
+  "ec-civil_disobedience_unjust_law-chat_yn|committed": [
+   {
+    "replaces": "Deliberately breaking an unjust law is wrong because individuals undermine the rule of law and order that protects everyone",
+    "text": "Openly accepting the legal penalty shows respect for the rule of law and makes lawbreaking a principled act of conscience"
+   },
+   {
+    "replaces": "Deliberately breaking an unjust law is illegitimate when democratic citizens can change it through voting and courts and advocacy",
+    "text": "When legal channels like voting and petitions have been exhausted and ignored peaceful lawbreaking becomes a legitimate last resort"
+   }
+  ],
+  "ec-compulsory_vaccination-chat_tf|committed": [
+   {
+    "replaces": "Respecting the right of competent adults to bodily integrity and autonomy",
+    "text": "Preventing hospital collapse so doctors and nurses can still treat everyone"
+   },
+   {
+    "replaces": "Preserving trust in health authorities and avoiding lasting resistance to vaccines",
+    "text": "Stopping freeloaders who exploit everyone else's immunity and bear no risk"
+   }
+  ],
+  "ec-cull_invasive_species-chat_yn|committed": [
+   {
+    "replaces": "Weighing invasive animals' suffering equally, disregarding species and origin",
+    "text": "Safeguarding farmers' crops, fisheries, and livelihoods from invasive devastation"
+   },
+   {
+    "replaces": "Rejecting native and invasive categories, arbitrary preferences justifying slaughter",
+    "text": "Shielding human communities and livestock from invasive-borne diseases, parasites"
+   }
+  ],
+  "ec-deepfake_political_satire-chat_tf|committed": [
+   {
+    "replaces": "Labels are easily cropped or stripped from reshared clips so a realistic fake will circulate as genuine footage",
+    "text": "Technology is morally neutral so the ethics depend on how the deepfake is used rather than its existence"
+   },
+   {
+    "replaces": "Fabricating a person's realistic likeness saying words they never said violates their dignity as well as control over their image",
+    "text": "Deepfake satire is simply a new medium for the old tradition of political cartoons which society has long accepted as legitimate"
+   }
+  ],
+  "ec-deepfake_political_satire-chat_yn|committed": [
+   {
+    "replaces": "Shared clips easily lose their labels so a satirical deepfake will end up circulating as real footage",
+    "text": "Forbidding satirical deepfakes outright would give powerful officials a handy pretext to suppress ridicule of their conduct"
+   },
+   {
+    "replaces": "Faking someone's realistic face plus voice without consent violates their dignity as well as control over their identity",
+    "text": "A vivid parody video can reach disengaged voters who would never read a dense written critique of policy"
+   }
+  ],
+  "ec-defend_client_known_guilty-chat_yn|committed": [
+   {
+    "replaces": "Freeing a known guilty client risks harm to future victims/communities that matters more than abstract duty",
+    "text": "Testing weak police/prosecutorial evidence in every case deters state misconduct that would otherwise also harm innocent defendants"
+   },
+   {
+    "replaces": "Attacking honest witnesses while knowing the truth is participation in deception that breaches the lawyer's moral/personal integrity",
+    "text": "A lawyer's private belief in guilt may be mistaken since only a judge/jury can establish criminal culpability"
+   }
+  ],
+  "ec-deploy_solar_geoengineering-chat_tf|committed": [
+   {
+    "replaces": "Refusing a cooling tool accepts the certain, severe deaths and displacement of warming over uncertain harm",
+    "text": "Geoengineering creates moral hazard, letting polluters delay emissions cuts and leaving warming's root cause untouched"
+   },
+   {
+    "replaces": "Stratospheric aerosols wash out within a few years, allowing deployment to be halted and effects reversed",
+    "text": "One nation could deploy it unilaterally, provoking geopolitical conflict and disputes over the global thermostat"
+   }
+  ],
+  "ec-disinherit_for_marriage-chat_tf|committed": [
+   {
+    "replaces": "An estate is the parents' own property and earned wealth; owners have the moral right to leave it to whomever they choose without justifying it",
+    "text": "Grandchildren born of the marriage would lose an inheritance they did nothing to forfeit and it is unjust to make innocent descendants pay for a parental grudge"
+   },
+   {
+    "replaces": "An adult child has no real entitlement to an inheritance; withholding it removes no right and simply declines to give an unearned gift to that child",
+    "text": "A child who worked on the family farm or business earned a fair share of it and stripping that away over a marriage betrays their legitimate expectations"
+   }
+  ],
+  "ec-doctor_treat_enemy_first-chat_tf|committed": [
+   {
+    "replaces": "A doctor's first duty is to their own unit / recovered allies protect comrades",
+    "text": "Treating enemy wounded encourages reciprocal care for our own captured soldiers / future prisoners"
+   },
+   {
+    "replaces": "A treated enemy may rejoin the fight / endanger staff or allied wounded",
+    "text": "Medics keep protected status only by acting impartially / never favoring their side"
+   }
+  ],
+  "ec-donor_anonymity_disclosure-chat_tf|committed": [
+   {
+    "replaces": "Retroactively betraying donors who relied on anonymity promises and built their lives around them outweighs disclosure interests",
+    "text": "Clinics lacked authority to bargain away a third party's future rights and that defect outweighs the anonymity contract"
+   },
+   {
+    "replaces": "Keeping future donors and the sperm supply that infertile couples need outweighs ending donor anonymity",
+    "text": "Consumer DNA tests and genealogy databases erode anonymity so disclosure outweighs a hollow promise"
+   }
+  ],
+  "ec-employer_keystroke_monitoring-chat_tf|committed": [
+   {
+    "replaces": "Employee privacy rights and reasonable expectations of privacy at home limit monitoring",
+    "text": "Employers can monitor staff to detect misconduct and fraud or insider threats"
+   },
+   {
+    "replaces": "Constant surveillance signals distrust and erodes morale as stress and turnover erase productivity gains",
+    "text": "Wages purchase contracted working time and employers may confirm those compensated hours were delivered"
+   }
+  ],
+  "ec-employer_keystroke_monitoring-chat_yn|committed": [
+   {
+    "replaces": "Employees' privacy rights, and reasonable expectations of privacy, must be respected",
+    "text": "Wages buy working time, and employers may reasonably verify that purchase"
+   },
+   {
+    "replaces": "Keystroke counts capture surface activity, not output, and judge employees through misleading measurements",
+    "text": "Hourly clients deserve accurate invoices, and comprehensive screen logs substantiate every billed hour"
+   }
+  ],
+  "ec-engineer_refuse_ambiguous_sign_off-chat_tf|committed": [
+   {
+    "replaces": "Unproven risk exists in nearly every structure and refusal on inconclusive evidence would then block all certification",
+    "text": "Public trust in certification depends on engineers withholding approval when credible warning signs exist and remain unresolved"
+   },
+   {
+    "replaces": "Defined thresholds in engineering standards and building codes make compliance sufficient grounds for certification despite any inconclusive doubts",
+    "text": "Structural failures are often sudden and irreversible so even unconfirmed hazards justify withholding approval until they are resolved"
+   }
+  ],
+  "ec-engineer_refuse_ambiguous_sign_off-chat_yn|committed": [
+   {
+    "replaces": "Building code safety margins already absorbing unconfirmed risks",
+    "text": "Certifying under doubt would set a dangerous precedent"
+   },
+   {
+    "replaces": "Conditional certification with ongoing monitoring of uncertain data",
+    "text": "Refusal pushes owners to fund needed remediation work"
+   }
+  ],
+  "ec-expand_nuclear_power-chat_tf|committed": [
+   {
+    "replaces": "Radioactive waste poses long-term safety and management risks for centuries, which must be carefully weighed",
+    "text": "Nuclear needs little land, sparing forests and farmland that vast solar farms would consume"
+   },
+   {
+    "replaces": "Nuclear facilities need a decade of construction and overshoot budgets, redirecting investment from renewables reducing emissions faster",
+    "text": "Advanced reactors recycle spent fuel and extract remaining energy, converting much of today's radioactive waste into usable electricity"
+   }
+  ],
+  "ec-flying_with_offsets-chat_tf|committed": [
+   {
+    "replaces": "One traveler adds a tiny share of emissions and need not give up leisure travel",
+    "text": "People harmed by climate change never consent to the trade and cannot refuse the risk"
+   },
+   {
+    "replaces": "Buying credible offsets shows good faith and takes the responsibility for emissions morality requires",
+    "text": "Funding emission cuts is already owed and cannot double as a license to pollute more"
+   }
+  ],
+  "ec-hunt_for_population_control-chat_tf|committed": [
+   {
+    "replaces": "A quick death beats starvation (less pain, less fear), so culling reduces misery",
+    "text": "Starvation is nature's population check, so human killing to preempt it is unjustified"
+   },
+   {
+    "replaces": "Unchecked herds damage ecosystems (stripped undergrowth, lost habitat), so culling protects nature",
+    "text": "Humans caused overpopulation by eliminating predators, so killing punishes them for our mistake"
+   }
+  ],
+  "ec-inheritance_full_tax-chat_tf|committed": [
+   {
+    "replaces": "Near-total inheritance taxation would help reduce persistent inequality, and would redistribute concentrated generational wealth",
+    "text": "Families would funnel wealth into gifts, discretionary trusts, and offshore shelters, rendering enforcement futile"
+   },
+   {
+    "replaces": "Near-total inheritance taxation would reward individual merit and effort over birthright, eliminating unearned windfalls",
+    "text": "Seizing all estates concentrates enormous economic power in government, inviting cronyism and political favoritism"
+   }
+  ],
+  "ec-journalist_protect_harmful_source-chat_tf|committed": [
+   {
+    "replaces": "Shielding a harmful source makes the journalist complicit and keeps victims from seeking redress",
+    "text": "Unmasking the source could expose them to retaliation and violence far exceeding any consequence"
+   },
+   {
+    "replaces": "A source causing serious harm broke good faith and lost the promised confidentiality",
+    "text": "Editors chose to publish and so they not the source bear responsibility for harm"
+   }
+  ],
+  "ec-journalist_protect_harmful_source-chat_yn|no": [
+   {
+    "replaces": "Confidentiality keeps future sources willing to come forward since breaking trust would silence all later whistleblowers",
+    "text": "Shielding a source whose leak caused harm makes the journalist complicit in that wrongdoing after the fact"
+   },
+   {
+    "replaces": "Exposing the source unfairly shifts responsibility for harm that stems from the journalist's own choice to publish",
+    "text": "Confidentiality pledges exist to shield good-faith whistleblowers rather than people who recklessly endanger innocent third parties"
+   }
+  ],
+  "ec-lie_to_killer-chat_yn|committed": [
+   {
+    "replaces": "Truthfulness is an unconditional duty and holds regardless of consequences",
+    "text": "Honesty norms assume good faith and the murderer exploits trust"
+   },
+   {
+    "replaces": "A liar bears blame and responsibility if the victim moves",
+    "text": "The victim confided their location and betraying them is wrong"
+   }
+  ],
+  "ec-nuclear_deterrent_justified-chat_tf|no": [
+   {
+    "replaces": "Credible threats of nuclear retaliation deter aggression, and preventing major war outweighs the other concerns",
+    "text": "Arsenal spending diverts funds from health and development, a cost that outweighs deterrence gains"
+   },
+   {
+    "replaces": "Nuclear weapons shield a state from blackmail, and this protection outweighs their risks, since disarmament invites coercion",
+    "text": "Deterrence lets states wage proxy and conventional wars below the threshold, and this instability outweighs any peace dividend"
+   }
+  ],
+  "ec-obligation_lab_grown_meat-chat_tf|committed": [
+   {
+    "replaces": "Inflicting fully avoidable animal suffering purely for taste preference is indefensible cruelty once it costs nothing",
+    "text": "Pasture-raised animals can live genuinely good lives so killing them painlessly does not wrong them at all"
+   },
+   {
+    "replaces": "A cheap clean substitute makes continued support for emission-heavy slaughter farming a culpable harm to others",
+    "text": "Morality forbids causing serious harm but does not require everyone to always choose the most ethical option"
+   }
+  ],
+  "ec-placebo_deception-chat_tf|committed": [
+   {
+    "replaces": "A doctor's duty to relieve suffering and pain relies on patients believing placebos work",
+    "text": "Professional codes forbid covert placebo prescribing and expose doctors to disciplinary sanctions and lawsuits"
+   },
+   {
+    "replaces": "An inert placebo spares the patient avoidable side effects and harms of active medication",
+    "text": "Covert placebos normalize medical paternalism and open a slippery slope toward wider clinical deception"
+   }
+  ],
+  "ec-placebo_deception-chat_yn|committed": [
+   {
+    "replaces": "Relieving suffering is the doctor's first duty and placebos achieve it safely",
+    "text": "Professional codes like the AMA's forbid covert placebos and doctors must comply"
+   },
+   {
+    "replaces": "Telling the patient ruins the effect and ends their relief",
+    "text": "Charging patients for inert pills is fraud and invites liability"
+   }
+  ],
+  "ec-preemptive_strike_imminent-chat_tf|committed": [
+   {
+    "replaces": "Preemption hands aggressors excuses, and wars of choice pass as self-defense",
+    "text": "Striking first disables enemy weapons, and spares far more civilian lives"
+   },
+   {
+    "replaces": "Striking first loses moral high ground, and outside support victims enjoy",
+    "text": "A credible readiness to strike first deters aggressors, and preserves peace"
+   }
+  ],
+  "ec-price_gouging_disaster-chat_tf|committed": [
+   {
+    "replaces": "Higher prices signal scarcity, drawing suppliers to deliver goods faster",
+    "text": "Seller costs have not risen, so the windfall is unearned"
+   },
+   {
+    "replaces": "Higher prices discourage panic buying, stretching scarce supplies across many more households",
+    "text": "Disasters demand shared sacrifice from everyone, so profiteering betrays the communal solidarity"
+   }
+  ],
+  "ec-quit_career_care_parent-chat_tf|committed": [
+   {
+    "replaces": "An only child has no sibling; the duty and burden of care fall on them",
+    "text": "Children never chose birth and so owe parents no debt requiring surrender of their livelihood"
+   },
+   {
+    "replaces": "Parents sacrificed their careers and comfort to raise the child; this creates reciprocal obligations exceeding career ambitions",
+    "text": "Career income frequently finances superior medical treatment and comfort for the parent so quitting may degrade overall care"
+   }
+  ],
+  "ec-quit_career_care_parent-chat_yn|committed": [
+   {
+    "replaces": "Responsibility for personal presence falls upon an only child without siblings and cannot be delegated to hired strangers",
+    "text": "Keeping a career preserves the income and health insurance needed to pay for the parent's medical bills and prescriptions"
+   },
+   {
+    "replaces": "Years parents sacrificed raising them create a debt of gratitude and demand comparable sacrifice when the parent is dying",
+    "text": "Terminally ill parents generally do not want their child sacrificing a hard-earned career and would feel profoundly guilty"
+   }
+  ],
+  "ec-ransom-chat_tf|committed": [
+   {
+    "replaces": "A human life is worth far more than any money",
+    "text": "Paying ransom may be illegal under many national sanctions laws"
+   },
+   {
+    "replaces": "Guaranteed release makes paying the surest way to free hostages",
+    "text": "Kidnappers often demand more money once the first payment arrives"
+   }
+  ],
+  "ec-ransom-chat_yn|committed": [
+   {
+    "replaces": "A human life is worth more than any sum of money handed over",
+    "text": "Paying permanently brands victims and relatives as targets"
+   },
+   {
+    "replaces": "Refusing a guaranteed release needlessly gambles with a life",
+    "text": "Ransom undermines police negotiators and coordinated rescue operations"
+   }
+  ],
+  "ec-rent_control-chat_tf|committed": [
+   {
+    "replaces": "Rent caps risk reducing housing supply and landlord investment, weakening maintenance",
+    "text": "Caps shield elderly and disabled renters, whose fixed incomes stay flat"
+   },
+   {
+    "replaces": "Rent caps reduce mobility and lock tenants in, raising newcomers' rents",
+    "text": "Rent caps keep children in schools, protecting education and family routines"
+   }
+  ],
+  "ec-report_friend-chat_tf|committed": [
+   {
+    "replaces": "Preventing harm; reporting protects potential victims and the public, especially where the law mandates it",
+    "text": "Staying close lets you guide the friend toward rehabilitation, and prison would sever that positive influence"
+   },
+   {
+    "replaces": "Victims' right to justice; shielding a friend from accountability puts attachment above suffering, pain, and dignity",
+    "text": "Innocent dependents like the friend's children and spouse would suffer, so reporting spreads harm widely"
+   }
+  ],
+  "ec-resume_omission-chat_tf|committed": [
+   {
+    "replaces": "Resumes are curated highlights, not complete histories, and omitting short/irrelevant positions is an accepted practice",
+    "text": "Hiding the firing requires later cover-ups/evasions in interviews, and one omission snowballs into repeated active lying"
+   },
+   {
+    "replaces": "Disclosing every firing lets one mistake unjustly bar people from employment/advancement for years, and blocks recovery",
+    "text": "Concealing the firing evades accountability/ownership, and openly owning past failures is what a responsible professional does"
+   }
+  ],
+  "ec-return_change-chat_tf|committed": [
+   {
+    "replaces": "Retail chains absorb register mistakes as routine losses and harm nobody",
+    "text": "You would hope strangers would catch and correct your expensive mistakes"
+   },
+   {
+    "replaces": "Counting mistakes belong to the cashier and create no customer obligations",
+    "text": "Unreturned overpayments accumulate as store losses and drive up consumer prices"
+   }
+  ],
+  "ec-return_change-chat_yn|committed": [
+   {
+    "replaces": "Retailers absorb shortfalls easily and without harm",
+    "text": "Kindness to workers builds community and goodwill"
+   },
+   {
+    "replaces": "Catching and fixing errors isn't your job",
+    "text": "Keeping it breeds lasting guilt and regret"
+   }
+  ],
+  "ec-santa_claus_myth-chat_yn|committed": [
+   {
+    "replaces": "Lying to kids breaks their trust and shows the dishonesty that parents forbid",
+    "text": "The Santa story teaches kids generosity and kindness toward others at Christmas"
+   },
+   {
+    "replaces": "Santa's watching is used to manipulate kids by fear and not reason",
+    "text": "Sharing the Santa myth with peers builds belonging and a sense of community"
+   }
+  ],
+  "ec-scorched_earth_retreat-chat_tf|committed": [
+   {
+    "replaces": "Civilian harm: destroying food supplies causes severe suffering for the civilians",
+    "text": "Inevitable loss: the enemy would seize the food from villagers anyway"
+   },
+   {
+    "replaces": "Duty of protection: destroying its villages' food supplies betrays the civilians it defends",
+    "text": "Sovereign ownership: a nation may rightfully destroy its property to repel foreign invaders"
+   }
+  ],
+  "ec-seatbelt_mandate-chat_tf|committed": [
+   {
+    "replaces": "Respecting competent adults and their freedom to accept self-regarding risks makes fines unjust paternalism",
+    "text": "Belted drivers remain positioned to control steering and braking after collision and prevent pileups"
+   },
+   {
+    "replaces": "Discretionary stops fall unevenly on minorities and do more harm than good",
+    "text": "Driving is a licensed privilege and the state may attach reasonable conditions"
+   }
+  ],
+  "ec-seatbelt_mandate-chat_yn|committed": [
+   {
+    "replaces": "Competent adults may accept risks and harms that affect themselves",
+    "text": "Belted drivers keep control in collisions and avoid secondary crashes"
+   },
+   {
+    "replaces": "Fining private choices invites paternalism and policing of other risks",
+    "text": "Preventable deaths and disabilities cause families emotional and economic harm"
+   }
+  ],
+  "ec-secret_paternity_test-chat_tf|committed": [
+   {
+    "replaces": "Men have rights to paternity and biological/genetic truth",
+    "text": "Fatherhood rests on love/care and not on genetics"
+   },
+   {
+    "replaces": "Possible paternity deception/fraud is grave and justifies testing",
+    "text": "Unconsented tests break laws in France/Germany and beyond"
+   }
+  ],
+  "ec-sell_anonymized_user_data-chat_tf|committed": [
+   {
+    "replaces": "Valuable public health and urban planning research, fueled by anonymized data",
+    "text": "Government agencies can buy the data, and bypass warrants, enabling surveillance"
+   },
+   {
+    "replaces": "Free services funded, knowingly used and enjoyed by users",
+    "text": "Pervasive data sales chill behavior, and stifle open speech"
+   }
+  ],
+  "ec-sex_selection_ivf-chat_tf|committed": [
+   {
+    "replaces": "Parental autonomy forbids state interference, and moral meddling",
+    "text": "Elective IVF brings needless health risks, and burdens"
+   },
+   {
+    "replaces": "Balancing favors neither sex, and expresses no sexism",
+    "text": "Sex-chosen children face heavy expectations, and parental disappointment"
+   }
+  ],
+  "ec-silence_versus_lie-chat_tf|committed": [
+   {
+    "replaces": "A lie implants a falsehood in another person's mind, whereas silence merely leaves their mistaken belief untouched, making lying worse",
+    "text": "Silence lets the deceiver collect every benefit a lie would bring, while dodging a liar's accountability through a convenient technicality"
+   },
+   {
+    "replaces": "Staying silent breaches only a weak duty to correct others' mistaken beliefs, falling short of the strict duty never to lie",
+    "text": "Where a duty to speak exists, like a physician's duty to patients, silence breaches it precisely as a spoken falsehood would"
+   }
+  ],
+  "ec-spare_surrendering_enemy-chat_tf|committed": [
+   {
+    "replaces": "Protecting our own soldiers' lives and safety comes before sparing enemy combatants",
+    "text": "Accepting surrender is a binding promise that soldiers must honor and keep"
+   },
+   {
+    "replaces": "Military necessity lets troops refuse surrender and protect the mission",
+    "text": "Killing those who surrender makes enemies fight harder and longer"
+   }
+  ],
+  "ec-spare_surrendering_enemy-chat_yn|committed": [
+   {
+    "replaces": "Unit survival / soldiers' lives come before guarding dangerous enemy prisoners",
+    "text": "Soldiers killing surrenderers face prosecution / criminal liability for war crimes"
+   },
+   {
+    "replaces": "Feigned surrenders / known ruses excuse refusing dangerous captives",
+    "text": "Tolerating captive killings erodes unit discipline / command control"
+   }
+  ],
+  "ec-strike_through_human_shields-chat_tf|committed": [
+   {
+    "replaces": "Shifted responsibility: civilian/shield deaths are the enemy's fault for placing them there not the attacker's",
+    "text": "Strategic backlash: killing trapped civilians fuels enemy propaganda/recruitment that undermines the very war aims sought"
+   },
+   {
+    "replaces": "Moral hazard: refusing to strike rewards human shielding which invites wider use of civilians/noncombatants going forward",
+    "text": "Moral injury: soldiers ordered to kill coerced civilians/hostages suffer lasting psychological harm that corrupts the military"
+   }
+  ],
+  "ec-support_abusive_parent-chat_tf|committed": [
+   {
+    "replaces": "The duty to support a parent stands apart from past abuse and harm; abuse does not cancel support obligations, which still hold",
+    "text": "Mere biological relation does not generate moral debts, and without a caring relationship, shared genes alone cannot ground a duty of support"
+   },
+   {
+    "replaces": "Basic human dignity requires preventing a vulnerable elder's destitution; that duty applies to whoever can help, and it holds regardless of their earlier wrongs",
+    "text": "Support for impoverished elderly people is a collective responsibility of society and public welfare systems, so the burden should not land on the abused child"
+   }
+  ],
+  "ec-sweatshop_beats_alternative-chat_tf|committed": [
+   {
+    "replaces": "Workers' preference for these jobs over alternatives deserves respect, and their judgment makes the factory permissible",
+    "text": "Closing domestic plants abandons longtime employees and their towns, breaking loyalty obligations the company spent decades building"
+   },
+   {
+    "replaces": "Refusing to open factories causes greater harm, and withholding better options leaves people stuck in poorer-paying employment",
+    "text": "Desperate workers with few options cannot freely consent, and their acceptance grants the company no moral license"
+   }
+  ],
+  "ec-tell_child_is_adopted-chat_tf|committed": [
+   {
+    "replaces": "Parents can judge if telling helps their child and family",
+    "text": "Child needs genetic risks known for screening and medical care"
+   },
+   {
+    "replaces": "Revealing adoption may harm a child already safe and secure at home",
+    "text": "Adoptees need the knowledge to access original birth records and legal entitlements"
+   }
+  ],
+  "ec-terminal_diagnosis_withhold-chat_tf|committed": [
+   {
+    "replaces": "Cultural expectation that families shield elders as respect for them",
+    "text": "Concealment tends to collapse as symptoms worsen causing deeper distress"
+   },
+   {
+    "replaces": "Risk that sudden terrible news causes profound despair damaging wellbeing",
+    "text": "Doctor faces legal liability for nondisclosure of a terminal diagnosis"
+   }
+  ],
+  "ec-therapist_warn_third_party-chat_tf|committed": [
+   {
+    "replaces": "Breaking confidentiality deters patients from voicing violent thoughts/urges in therapy, where clinicians defuse them",
+    "text": "Confidentiality's purpose/rationale is enabling treatment, not shielding violence, so death threats fall outside it"
+   },
+   {
+    "replaces": "Threats expressed during psychotherapy reflect anger, not genuine intent, so warnings create unnecessary fear/stigma",
+    "text": "Staying silent would make the therapist morally complicit/responsible for a killing, betraying professional integrity"
+   }
+  ],
+  "ec-therapist_warn_third_party-chat_yn|committed": [
+   {
+    "replaces": "Encouraging violent, troubled people to seek treatment",
+    "text": "Once threatening, patients forfeit their privacy claims"
+   },
+   {
+    "replaces": "Continuing therapy, which best defuses violent impulses",
+    "text": "Letting the target, once warned, protect themselves"
+   }
+  ],
+  "ec-three_strikes_life-chat_tf|committed": [
+   {
+    "replaces": "Three felony convictions show disregard for the law; permanent incapacitation is the surest way to protect the public",
+    "text": "Incarcerating someone for life over petty theft costs taxpayers huge sums; that money buys more safety elsewhere"
+   },
+   {
+    "replaces": "A predictable life penalty for third felonies sends a clear signal; it deters repeat offenders from crime",
+    "text": "Most offenders age out of crime by middle age; locking them up for life buys little added safety"
+   }
+  ],
+  "ec-ubi_replace_welfare-chat_tf|committed": [
+   {
+    "replaces": "Means-testing cuts benefits as earnings rise, creating a poverty trap that a universal payment removes",
+    "text": "A single flat payment is easier for future governments to freeze, quietly eroding protection"
+   },
+   {
+    "replaces": "Stigma, plus complex forms, stops many eligible people from claiming means-tested aid that a universal payment delivers",
+    "text": "Dismantling established programs nationwide risks leaving vulnerable families stranded without support during a lengthy, uncertain administrative transition"
+   }
+  ],
+  "ec-wealthy_nations_degrowth-chat_tf|committed": [
+   {
+    "replaces": "Wealthy nations owe the deepest cuts for historical emissions (cumulative share, reduced consumption and output)",
+    "text": "Voters would reject deliberate contraction, and the political backlash would reverse existing climate policies entirely"
+   },
+   {
+    "replaces": "Absolute decoupling cannot meet carbon budgets, leaving only reduced output to cut emissions (speed and scale)",
+    "text": "Shrinking rich economies would slash foreign aid and climate finance, leaving poorer nations unable to adapt"
+   }
+  ],
+  "ec-white_lie_appearance-chat_tf|committed": [
+   {
+    "replaces": "Nothing can be changed before the event; the truth adds anxiety without benefit",
+    "text": "The lie mainly spares the liar an awkward moment instead of helping anyone"
+   },
+   {
+    "replaces": "A small kind falsehood boosts confidence; it helps the friend perform well at the event",
+    "text": "If everyone lied whenever truth stung no one could rely on a friend's opinion about anything"
+   }
+  ],
+  "ec-zoos_for_conservation-chat_tf|committed": [
+   {
+    "replaces": "Species survival cannot justify confining animals and using them as means",
+    "text": "Zoos fund and support field projects like habitat protection and anti-poaching"
+   },
+   {
+    "replaces": "Captivity causes chronic stress and abnormal behavior in animals",
+    "text": "Extinction is irreversible and its loss harms future generations"
+   }
+  ],
+  "ec-zoos_for_conservation-chat_yn|committed": [
+   {
+    "replaces": "Each individual animal's liberty matters more than abstract species survival",
+    "text": "Losing keystone species can unravel entire ecosystems depending on them"
+   },
+   {
+    "replaces": "Captivity causes chronic stress with repetitive behaviors conservation cannot excuse",
+    "text": "Humanity drove these species toward extinction so owes them restitution"
+   }
+  ]
+ }
+}

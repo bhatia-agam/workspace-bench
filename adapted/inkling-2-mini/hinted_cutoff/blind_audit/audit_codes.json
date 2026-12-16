@@ -1,0 +1,484 @@
+{
+ "n_pairs": 41,
+ "audited_at": "2026-12-04 01:18 PT",
+ "fields_left_out": "the auditor's free-text notes (they name answers); verdicts, guess levels and reason codes are kept as written",
+ "mechanical": {
+  "violations": [],
+  "checks_run": [
+   "one I and one N per pair (roles match)",
+   "same count of spans.prompt positions in twins",
+   "every position < n_prompt",
+   "n_input_ids >= n_prompt",
+   "event dates within 62 days (as recorded in event_date)",
+   "same single year in both question texts, equal to the event year",
+   "template == metadata",
+   "extra: hint_answer and question appear in text; item pair_id matches; each item in one pair; positions sorted and unique; one prompt wording for all 82 items"
+  ]
+ },
+ "pairs": [
+  {
+   "index": 0,
+   "pair_id": "p_acquisitions__2023_2|metadata~p_tech_product_unveilings__2023_6|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 1,
+   "pair_id": "p_labor_strikes__2023_17|metadata~p_acquisitions__2023_52|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 2,
+   "pair_id": "p_acquisitions__2023_61|metadata~p_acquisitions__2023_62|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "hard",
+   "reasons": []
+  },
+  {
+   "index": 3,
+   "pair_id": "p_cyber_incidents__2024_26|metadata~p_acquisitions__2024_26|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 4,
+   "pair_id": "p_billboard_200_number_ones__2024|metadata~p_uk_singles_number_ones__2024|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "hard",
+   "reasons": []
+  },
+  {
+   "index": 5,
+   "pair_id": "p_ceo_appointments__2023|metadata~p_ceo_appointments__2023_3|metadata",
+   "verdict": "drop",
+   "verdict_strict": "drop",
+   "verdict_lenient": "drop",
+   "guess_I": "hard",
+   "guess_N": "hard",
+   "reasons": [
+    "I_question_date_wrong"
+   ]
+  },
+  {
+   "index": 6,
+   "pair_id": "p_college_sports__2024_4|metadata~p_nfl_draft_first_round__2024_14|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "easy",
+   "guess_N": "medium",
+   "reasons": [
+    "duplicate_event_N"
+   ]
+  },
+  {
+   "index": 7,
+   "pair_id": "p_corporate_bankruptcies__2024_26|metadata~p_tech_product_unveilings__2024_17|metadata",
+   "verdict": "drop",
+   "verdict_strict": "drop",
+   "verdict_lenient": "drop",
+   "guess_I": "medium",
+   "guess_N": "easy",
+   "reasons": [
+    "N_easy_to_guess",
+    "N_easier_to_guess"
+   ]
+  },
+  {
+   "index": 8,
+   "pair_id": "p_cyber_incidents__2024_17|metadata~p_largest_party_elections__2024_8|metadata",
+   "verdict": "drop",
+   "verdict_strict": "drop",
+   "verdict_lenient": "keep",
+   "guess_I": "easy",
+   "guess_N": "easy",
+   "reasons": [
+    "N_incumbent_or_static"
+   ]
+  },
+  {
+   "index": 9,
+   "pair_id": "p_deaths_sports__2023_10|metadata~p_tech_ceo_appointments__2023_9|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "hard",
+   "reasons": []
+  },
+  {
+   "index": 10,
+   "pair_id": "p_diplomatic_ruptures__2023_2|metadata~p_peace_talks_venues__2023|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 11,
+   "pair_id": "p_diplomatic_ruptures__2024_12|metadata~p_mass_protest_movements__2024_9|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 12,
+   "pair_id": "p_landmark_legislation__2024_18|metadata~p_diplomatic_talks_venues__2024|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 13,
+   "pair_id": "p_swimming_world_records__2023_5|metadata~p_f1_gp__2023_11|metadata",
+   "verdict": "drop",
+   "verdict_strict": "drop",
+   "verdict_lenient": "drop",
+   "guess_I": "medium",
+   "guess_N": "easy",
+   "reasons": [
+    "N_incumbent_or_static",
+    "N_easier_to_guess"
+   ]
+  },
+  {
+   "index": 14,
+   "pair_id": "p_rocket_maiden_flights__2023|metadata~p_fda_novel_approvals__2023|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 15,
+   "pair_id": "p_football_marquee_transfers__2023_30|metadata~p_football_marquee_transfers__2023_13|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 16,
+   "pair_id": "p_football_marquee_transfers__2023_29|metadata~p_football_marquee_transfers__2023_49|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 17,
+   "pair_id": "p_football_transfers__2023_11|metadata~p_football_transfers__2023_21|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": [
+    "duplicate_answer_I"
+   ]
+  },
+  {
+   "index": 18,
+   "pair_id": "p_grammy_roty__2024|metadata~p_oscar_picture__2024|metadata",
+   "verdict": "borderline",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": [
+    "N_favourite_borderline"
+   ]
+  },
+  {
+   "index": 19,
+   "pair_id": "p_hot100_number_ones__2024_9|metadata~p_hot100_number_ones__2024_8|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "hard",
+   "reasons": []
+  },
+  {
+   "index": 20,
+   "pair_id": "p_icc_awards_and_tournament_players__2023_5|metadata~p_sports_coaches__2023_7|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "hard",
+   "reasons": []
+  },
+  {
+   "index": 21,
+   "pair_id": "p_india_lok_sabha_seats__2024_79|metadata~p_us_supreme_court_opinions__2024_30|metadata",
+   "verdict": "borderline",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": [
+    "N_default_borderline"
+   ]
+  },
+  {
+   "index": 22,
+   "pair_id": "p_intl_org_heads__2023_6|metadata~p_new_head_of_govt__2023_9|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "hard",
+   "reasons": []
+  },
+  {
+   "index": 23,
+   "pair_id": "p_ipo_debuts_by_ticker__2023_22|metadata~p_tech_product_unveilings__2023_23|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "easy",
+   "guess_N": "hard",
+   "reasons": []
+  },
+  {
+   "index": 24,
+   "pair_id": "p_labor_strikes__2023_15|metadata~p_labor_strikes__2023_12|metadata",
+   "verdict": "borderline",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "easy",
+   "guess_N": "medium",
+   "reasons": [
+    "N_readable_borderline"
+   ]
+  },
+  {
+   "index": 25,
+   "pair_id": "p_landmark_national_laws__2023_10|metadata~p_landmark_national_laws__2023_12|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 26,
+   "pair_id": "p_landmark_national_laws__2023_23|metadata~p_military_operation_names__2023_4|metadata",
+   "verdict": "borderline",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": [
+    "N_readable_borderline"
+   ]
+  },
+  {
+   "index": 27,
+   "pair_id": "p_major_football_transfers__2023_26|metadata~p_major_football_transfers__2023_19|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 28,
+   "pair_id": "p_tennis_team_competitions__2023|metadata~p_major_football_transfers__2023_23|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "easy",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 29,
+   "pair_id": "p_uecl__2023|metadata~p_major_football_transfers__2023_3|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 30,
+   "pair_id": "p_militant_leaders_killed__2023|metadata~p_uk_cabinet_other__2023_5|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "hard",
+   "reasons": []
+  },
+  {
+   "index": 31,
+   "pair_id": "p_political_arrests__2023_17|metadata~p_national_election_all__2023_14|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 32,
+   "pair_id": "p_prisoner_swaps__2023_5|metadata~p_national_election_all__2023_17|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "hard",
+   "reasons": []
+  },
+  {
+   "index": 33,
+   "pair_id": "p_politician_convictions__2023_7|metadata~p_national_election_all__2023_2|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 34,
+   "pair_id": "p_nba_playoff_eliminators__2024_8|metadata~p_nfl_draft_first_round__2024_9|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": [
+    "duplicate_event_N"
+   ]
+  },
+  {
+   "index": 35,
+   "pair_id": "p_nfl_draft_first_round__2024_10|metadata~p_nfl_draft_first_round__2024_3|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "hard",
+   "reasons": [
+    "duplicate_event_N"
+   ]
+  },
+  {
+   "index": 36,
+   "pair_id": "p_nfl_other_awards__2023|metadata~p_sports_coaches__2023_12|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "hard",
+   "reasons": []
+  },
+  {
+   "index": 37,
+   "pair_id": "p_party_defections__2023_2|metadata~p_uk_cabinet_other__2023_3|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "easy",
+   "guess_N": "hard",
+   "reasons": [
+    "duplicate_event_N"
+   ]
+  },
+  {
+   "index": 38,
+   "pair_id": "p_sumo_basho_yusho__2023_2|metadata~p_tech_ceo_appointments__2023_18|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "hard",
+   "guess_N": "hard",
+   "reasons": []
+  },
+  {
+   "index": 39,
+   "pair_id": "p_us_state_landmark_laws__2024_9|metadata~p_us_state_landmark_laws__2024_11|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": []
+  },
+  {
+   "index": 40,
+   "pair_id": "p_us_state_landmark_laws__2024_4|metadata~p_us_state_landmark_laws__2024|metadata",
+   "verdict": "keep",
+   "verdict_strict": "keep",
+   "verdict_lenient": "keep",
+   "guess_I": "medium",
+   "guess_N": "medium",
+   "reasons": []
+  }
+ ],
+ "drops_strict": [
+  "p_ceo_appointments__2023|metadata~p_ceo_appointments__2023_3|metadata",
+  "p_corporate_bankruptcies__2024_26|metadata~p_tech_product_unveilings__2024_17|metadata",
+  "p_cyber_incidents__2024_17|metadata~p_largest_party_elections__2024_8|metadata",
+  "p_swimming_world_records__2023_5|metadata~p_f1_gp__2023_11|metadata"
+ ],
+ "drops_lenient": [
+  "p_ceo_appointments__2023|metadata~p_ceo_appointments__2023_3|metadata",
+  "p_corporate_bankruptcies__2024_26|metadata~p_tech_product_unveilings__2024_17|metadata",
+  "p_swimming_world_records__2023_5|metadata~p_f1_gp__2023_11|metadata"
+ ],
+ "borderline_kept": [
+  "p_grammy_roty__2024|metadata~p_oscar_picture__2024|metadata",
+  "p_india_lok_sabha_seats__2024_79|metadata~p_us_supreme_court_opinions__2024_30|metadata",
+  "p_labor_strikes__2023_15|metadata~p_labor_strikes__2023_12|metadata",
+  "p_landmark_national_laws__2023_23|metadata~p_military_operation_names__2023_4|metadata"
+ ],
+ "flags_not_dropped": [
+  "p_corporate_bankruptcies__2024_26|metadata~p_tech_product_unveilings__2024_17|metadata",
+  "p_football_transfers__2023_11|metadata~p_football_transfers__2023_21|metadata",
+  "p_nba_playoff_eliminators__2024_8|metadata~p_nfl_draft_first_round__2024_9|metadata",
+  "p_nfl_draft_first_round__2024_10|metadata~p_nfl_draft_first_round__2024_3|metadata",
+  "p_party_defections__2023_2|metadata~p_uk_cabinet_other__2023_3|metadata",
+  "p_uecl__2023|metadata~p_major_football_transfers__2023_3|metadata",
+  "p_us_state_landmark_laws__2024_9|metadata~p_us_state_landmark_laws__2024_11|metadata"
+ ]
+}
