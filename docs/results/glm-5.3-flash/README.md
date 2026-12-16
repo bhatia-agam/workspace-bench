@@ -30,6 +30,11 @@ final; they are counted in the cell, never routed around.
 | prompt-only floor | 0.701 (24) | 0.704 (25) |
 | logit lens, final layer 44 | 0.188 (23) | 0.186 (25) |
 
+Two plain means here cover 24 evals, not 25: each leaves out jailbreak_recognition, which has more than 20% of its
+items undecided on that arm. The page's mean rows keep that cell, hence O-lens before RL on all 11 plan layers 0.730
+(24) here against 0.736 (n=25) in the first table, and logit lens on the 2 trained layers 0.243 (24) here against
+0.252 (n=25) in the second.
+
 How to read it against the other models' tables:
 - **Two tables: all 11 plan layers is the headline; the 2 trained layers are printed beside it (default taken on Dec 15, 2026; the benchmark owner may overrule).** Every arm is read at the set's 11 plan layers (14, 17, 20, 22, 25, 28, 31,
   34, 37, 39, 42). The O-lens was trained on blocks 15, 18, ..., 42, so only 39 and 42 are plan layers it was trained

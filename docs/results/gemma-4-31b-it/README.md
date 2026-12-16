@@ -29,6 +29,10 @@ gates and judges (main 5575a3da). Measured 2026-12-03 and 2026-12-04 (Pacific ti
 | logit lens L59 | 0.092 (26) | 0.097 (27) |
 | prompt-only floor | 0.687 (26) | 0.690 (27) |
 
+The plain mean of the logit lens on the 2 trained layers, 0.267 (25), leaves out the two cells with more than 20% of
+their items undecided on that arm (agentic_misalignment and jailbreak_recognition). The page's "added back" macro row
+keeps both, hence 0.287 (27) there. Every other number of this block equals the page's two macro rows.
+
 ## Short version
 
 - **Macro over the 27 in-macro evals (repo rule; all 11 plan layers / layers 52 and 56):** O-lens after RL 0.585 /
