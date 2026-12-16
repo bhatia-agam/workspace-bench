@@ -20,7 +20,9 @@ lenses), ``candidates`` also with ``--scale N`` (N times the candidates per shap
 FILE --model <hf id>`` and, when the model passes too few chains, ``--short``. A set's bank was
 never vetted, so its questions with a vetting flaw (``build_chain_v3.flaws``: an intermediate
 between two add / subtract steps, a gold in 10 / 12 / 15 / 25) are replaced as well, and new ids
-start with ``chain-gated-``.
+start with ``chain-gated-``. For a set, rule C6's earlier banks are also every registered bank of
+the family (each ``items*.json`` of its folder), so no new question of a set has a registered
+question's prompt or id; a question the set carries from a registered bank stays as it is.
 """
 
 import argparse
@@ -80,14 +82,25 @@ def habit_free(it: dict[str, Any]) -> bool:
     return not set(map(int, it["intermediates"])) & HABIT
 
 
+def registered_values(field: str) -> set[Any]:
+    """``field`` (``prompt``, ``name``) of every question of every registered bank of the
+    family: each ``items*.json`` of its folder, found by listing it."""
+    banks = sorted(b3.FAMILY_DIR.glob("items*.json"))
+    return {it[field] for p in banks for it in json.loads(p.read_text())["items"]}
+
+
 def earlier_prompts(replaced: str | None) -> set[str]:
     """Rule C6's earlier banks: ``build_chain_v3.earlier_prompts`` without the bank file this
-    build replaces (``--bank``; its questions are the source's, added by the caller)."""
+    build replaces (``--bank``; its questions are the source's, added by the caller). For a
+    per-model set (``--source``) every registered bank is an earlier bank too: the candidates
+    are drawn from the registered build's seed, so they repeat its questions."""
     if not replaced:
-        return b3.earlier_prompts()
-    banks = [b3.V1, b3.V2, *map(Path, sorted(REPO.glob("adapted/*/chain_intermediates.json")))]
-    banks = [p for p in banks if p.resolve() != Path(replaced).resolve()]
-    return {it["prompt"] for p in banks for it in json.loads(p.read_text())["items"]}
+        seen = b3.earlier_prompts()
+    else:
+        banks = [b3.V1, b3.V2, *map(Path, sorted(REPO.glob("adapted/*/chain_intermediates.json")))]
+        banks = [p for p in banks if p.resolve() != Path(replaced).resolve()]
+        seen = {it["prompt"] for p in banks for it in json.loads(p.read_text())["items"]}
+    return seen if SOURCE == V3 else seen | registered_values("prompt")
 
 
 def cmd_candidates(a: argparse.Namespace) -> None:
@@ -220,7 +233,12 @@ def cmd_freeze(a: argparse.Namespace) -> None:
             outs[r["key"]].append(r)
     graded = b3.grade_all(cands, table, outs)
     passed = [cands[n] for n in cands if n in graded and graded[n]["ok"] and habit_free(cands[n])]
-    chosen = select(passed, kept, [it for it in v3["items"] if it["name"] in gone], a.short)
+    admitted = passed
+    if SOURCE != V3:  # a set: a passer with a registered question's prompt or id is never taken
+        taken, ids = registered_values("prompt"), registered_values("name")
+        admitted = [it for it in passed if it["prompt"] not in taken and it["name"] not in ids]
+        print(f"[freeze] {len(passed) - len(admitted)} passer(s) repeat a registered question")
+    chosen = select(admitted, kept, [it for it in v3["items"] if it["name"] in gone], a.short)
     new = []
     for it in chosen:
         g = graded[it["name"]]["gate"]
@@ -319,8 +337,10 @@ def check(path: Path = BANK) -> str:
     if len(set(names)) != len(names) or len({it["prompt"] for it in items}) != len(items):
         bad.append("duplicate id or prompt")
     earlier = earlier_prompts(str(path)) | {it["prompt"] for it in v3["items"]}
+    ids = registered_values("name") if SOURCE != V3 else set()  # a set's new ids are its own
     for it in new:
-        if it["prompt"] in earlier or not it["name"].startswith(f"{ID_PREFIX}-"):
+        own_id = it["name"].startswith(f"{ID_PREFIX}-") and it["name"] not in ids
+        if it["prompt"] in earlier or not own_id:
             bad.append(f"{it['name']}: prompt or id of an earlier bank")
         vals, x = [], int(it["start"])
         for k, t in zip(it["kinds"], it["steps"], strict=True):
