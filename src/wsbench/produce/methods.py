@@ -97,6 +97,17 @@ def _load_jacobians(repo: str, filename: str, device: str) -> Any:
     return stacked.to(device)
 
 
+def stream_mean(backend: Any, h: Any, width: int) -> Any:
+    """What a Jacobian lens of ``width`` reads of a cell: the cell itself, or for a subject
+    whose cell holds all its residual streams side by side (`sharded` setting `flat`) the mean
+    over the streams, which is what a lens of the model's hidden width is fitted on."""
+    if getattr(backend, "streams", "") != "flat" or h.shape[-1] == width:
+        return h
+    from .streams import mean
+
+    return mean(h, width)
+
+
 @dataclass
 class JLens:
     """The Jacobian lens with the magnitude-free cosine readout ``(W_U·J·h) / ‖Jᵀ W_U[t]‖``, the
@@ -125,6 +136,7 @@ class JLens:
         assert b is not None and self._jac is not None
         if layer >= self._jac.shape[0]:
             raise ValueError(f"layer {layer} beyond the lens's {self._jac.shape[0]} source layers")
+        h = stream_mean(b, h, self._jac.shape[-1])
         w_u = self._w_u
         if layer not in self._denom:
             self._denom[layer] = (w_u @ self._jac[layer]).norm(dim=1).clamp_min(1e-9)
@@ -160,6 +172,7 @@ class RLens:
 
         b = self._b
         assert b is not None and self._jac is not None
+        h = stream_mean(b, h, self._jac.shape[-1])
         x = b.final_norm(h.to(b.device) @ self._jac[layer].T)
         vals, ids = torch.topk(x @ self._w_u.T, self.k)
         return Readout(

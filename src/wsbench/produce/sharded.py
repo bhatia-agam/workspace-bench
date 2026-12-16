@@ -27,12 +27,36 @@ stores and every lens reads:
 `load` keeps the loaded model for the life of the process (one load per process for capture
 and the token lenses); `load(fresh=True)` gives a caller that mounts an adapter its own copy.
 
+Further row fields, for a subject that needs them (defaults change nothing):
+- `shared`: lens adapters are mounted on the process's ONE loaded model (`streams.mount`), so
+  the capture, every lens arm and the model continuation run back to back on one load; the
+  capture and the continuation then run with the adapters switched off (`streams.plain`);
+- `equal_length`: the model's attention ignores the attention mask, so a batch may only hold
+  prompts of one length (no padding on either side);
+- `prefill_square`: the most rows x tokens^2 one prefill may hold (eager attention keeps a
+  score for every pair of tokens, so long prompts go in small batches);
+- `cached_loop`: `engine=hf` generates with `streams.sample` (one prefill, then one cached step
+  per token, the head on the last position, no attention mask) instead of `generate`: for
+  batches of one prompt length without padding, which is every lens batch, and the
+  continuation's batches of an `equal_length` subject;
+- `generate_attention`: an attention function for generation that computes what the model's
+  own does at less cost (`streams.generation`); captures run the model's own.
+
 GLM-5.3-Flash (zai-org/GLM-5.3-Flash: 320B mixture of experts, FP8 as shipped, 45 blocks,
 hidden 4096, four hyper-connection streams): loaded as `scripts/adapt_introspection_mp_modal.py`
 loads it; layer L is the output of block L averaged over the streams, which is what the model's
 own output head does before the final norm (so the logit lens at the last block is the model's
 logits) and the vector its O-lens was trained on (agu18dec/mOre-lenses `glm-5.3-flash`,
-`residual_read = mhc_mean`). A model type without a row is untouched."""
+`residual_read = mhc_mean`). A model type without a row is untouched.
+
+DeepSeek-V4-Flash (deepseek-ai/DeepSeek-V4-Flash: 284B mixture of experts, an FP8 / FP4
+checkpoint, 43 blocks, hidden 4096, four hyper-connection streams): loaded dequantized to bf16
+(about 531 GiB over 8 GPUs), eager attention, the `grouped_mm` experts, which is how its
+O-lens (agu18dec/mOre-lenses `deepseek-v4-flash`) was trained and read; so for this subject a
+`bf16` capture means the FP8 checkpoint dequantized to bf16. Layer L is the output of block L
+with all four streams side by side (`flat`, 16,384 wide): the O-lens reads every stream, and
+the model's own collapse is a gated sum that depends on the streams (`DeepseekV4HyperHead`),
+not their mean, so a stream mean could serve neither."""
 
 import json
 from dataclasses import dataclass
@@ -49,6 +73,11 @@ class Sharded:
     fp8_config: tuple[tuple[str, Any], ...] = ()
     load_kwargs: tuple[tuple[str, Any], ...] = ()
     memory_factor: float = 0.0
+    shared: bool = False  # lens adapters on the process's one loaded model
+    equal_length: bool = False  # a batch holds prompts of one length only (no padding)
+    prefill_square: int = 0  # most rows x tokens^2 of one prefill (0 = no such limit)
+    cached_loop: bool = False  # `streams.sample` instead of `generate` for one-length batches
+    generate_attention: str = ""  # the attention function while generating
 
 
 SUBJECTS: dict[str, Sharded] = {
@@ -59,6 +88,29 @@ SUBJECTS: dict[str, Sharded] = {
         "Glm5NextForConditionalGeneration",
         streams="mean",
         keep_bf16=("forget_gate.f_a_proj", "forget_gate.f_b_proj"),
+    ),
+    # the checkpoint's FP8 format (128 x 128 blocks, one-byte power-of-two scales); the routed
+    # experts are FP4 on disk, so the dequantized weights are 3.6 times the files; the factor
+    # gives each of 8 GPUs room for about 100 GiB of weights, the cap the lens was trained
+    # under; the attention compressor pools key/value windows by absolute index, whatever the
+    # mask; eager attention holds scores for every pair of tokens (256 prompts of 500 tokens
+    # took 90 GiB on the first GPU, 64 of 2,000 did not fit 268 GiB)
+    "deepseek_v4": Sharded(
+        "DeepseekV4ForCausalLM",
+        streams="flat",
+        dequantize=True,
+        fp8_config=(
+            ("weight_block_size", (128, 128)),
+            ("activation_scheme", "dynamic"),
+            ("scale_fmt", "ue8m0"),
+        ),
+        load_kwargs=(("attn_implementation", "eager"), ("experts_implementation", "grouped_mm")),
+        memory_factor=4.3055,
+        shared=True,
+        equal_length=True,
+        prefill_square=100_000_000,
+        cached_loop=True,
+        generate_attention="eager_shared_kv",
     ),
 }
 STREAMS = ("", "mean", "flat")
@@ -99,7 +151,9 @@ def load(model_id: str, revision: str | None = None, *, fresh: bool = False) -> 
     """The model on every visible GPU with bf16 activations, loaded once per process
     (``fresh``: a load of the caller's own, not kept). Refuses a load that leaves a parameter
     unfilled (it would run on random values)."""
-    key = (str(model_id), revision)
+    # a local folder is one set of files, whatever revision a caller names for its store: the
+    # capture (which names one) and a lens engine (which does not) then share the load
+    key = (str(model_id), None if Path(model_id).exists() else revision)
     if not fresh and key in _LOADED:
         return _LOADED[key]
     model = _load(model_id, revision)

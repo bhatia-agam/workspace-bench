@@ -280,8 +280,16 @@ def read_continuations(
         if target.exists() and (shards > 1 or sidecar_path(target).exists()):
             done.append({"family": j.family, "status": "exists", "file": str(target)})
             continue
-        specs = st.shard(j.specs, shard, shards)[: limit or None]
-        part = continuation.prompts_of(specs, engine.tok)
+        if getattr(engine, "shard_by_length", False):
+            # an engine that batches one prompt length at a time (a subject whose attention
+            # ignores the mask) is split by prompt length, not by item: an item that is read at
+            # every position has a prompt of every length, so item shards would each hold every
+            # length and nothing would be divided
+            every = continuation.prompts_of(st.shard(j.specs)[: limit or None], engine.tok)
+            part = [p for p in every if len(p.ids) % shards == shard]
+        else:
+            specs = st.shard(j.specs, shard, shards)[: limit or None]
+            part = continuation.prompts_of(specs, engine.tok)
         if pack and sum(len(p[2]) for p in pack) + len(part) > pack_prompts:
             flush()
         pack.append((j, target, part))

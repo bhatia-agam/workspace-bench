@@ -3,7 +3,7 @@ A benchmark layer L is the output of decoder block ``model.layers[L]`` (the resi
 that block), the convention every bank was captured with."""
 
 from collections.abc import Iterator, Sequence
-from contextlib import contextmanager, nullcontext
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any, Self
 
@@ -145,9 +145,14 @@ class Backend:
         import torch
         from transformers import AutoModelForCausalLM
 
-        from wsbench.produce import sharded
+        from wsbench.produce import sharded, streams
 
         tok = load_tokenizer(model_id, revision)
+        if streams.is_head(model_id):  # a subject's saved head path: token lenses, no blocks
+            head = streams.load_head(model_id, device)
+            return cls(
+                model=head, tokenizer=tok, device=device, model_id=model_id, streams=head.streams
+            )
         row = sharded.setting(model_id, revision)
         if row is not None:  # a subject spread over every visible GPU (`produce.sharded`)
             if dtype != "bfloat16":
@@ -276,8 +281,14 @@ class Backend:
         """One forward pass; the residual stream after each requested block, at ``positions``."""
         import torch
 
+        from wsbench.produce import streams
         from wsbench.produce.sharded import one_vector
 
+        if isinstance(self.model, streams.Head):
+            raise RuntimeError(
+                f"{self.model_id} holds the subject's head path only (token lenses over stored "
+                "cells); capture the missing cells with the model itself: `wsbench capture`"
+            )
         store: dict[int, Any] = {}
         handles = []
         want = torch.tensor(positions, dtype=torch.long)
@@ -307,12 +318,9 @@ class Backend:
             if not 0 <= layer < len(blocks):
                 raise ValueError(f"layer {layer} out of range for a {len(blocks)}-block model")
             handles.append(blocks[layer].register_forward_hook(make(layer)))
-        # a verbalizer's adapter may be mounted on this model; the probed model is always the base
-        plain = (
-            self.model.disable_adapter()
-            if hasattr(self.model, "disable_adapter")
-            else nullcontext()
-        )
+        # a verbalizer's adapter may be mounted on this model (also on a model that is loaded
+        # once per process: `streams.mount`); the probed model is always the base
+        plain = streams.plain(self.model)
         try:
             with torch.no_grad(), plain:
                 x = torch.tensor([ids], device=self.device)

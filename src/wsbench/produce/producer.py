@@ -265,7 +265,10 @@ class Producer:
             for name in ("store", "pulled", "captured", "refused", "forwards"):
                 setattr(total, name, getattr(total, name) + getattr(counts, name))
             for c in cells:
-                row = Row(c.id, c.layer, c.pos, c.token, self.method.read(c.h.float(), c.layer))
+                readout = self.method.read(c.h.float(), c.layer)
+                if readout is None:  # a method with no readout at this layer writes no row
+                    continue
+                row = Row(c.id, c.layer, c.pos, c.token, readout)
                 fh.write(json.dumps(row.contract(), ensure_ascii=False) + "\n")
             fh.flush()
         self.counts = total
