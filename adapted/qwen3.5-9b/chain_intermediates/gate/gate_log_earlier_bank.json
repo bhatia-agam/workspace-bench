@@ -1,0 +1,3402 @@
+{
+ "chain-d3p-0707": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "pre2": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 8,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d3p-0450": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "pre2": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d3p-0552": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 4
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "pre2": {
+    "ok": false,
+    "correct": 6,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 3,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-d2p-0227": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 2,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 6
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-d2p-0330": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 2,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 4
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 6,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-d2p-0352": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 7,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 2
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 9,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-d2p-0360": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 9,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-d2p-0370": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 9,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 8,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-d2p-0377": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-d2p-0396": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 4,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 6
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0003": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 2
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0004": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 3,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0021": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-w2-d2p-0066": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0078": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 6,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 9,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 2,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0081": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 7
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0093": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 6,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 2
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 5,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0095": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 2
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 3,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0108": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 5,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0118": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-w2-d2p-0134": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0142": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0171": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 9,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-w2-d2p-0172": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 6
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 3,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0177": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 2,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0196": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 9,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 2,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0199": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 11
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-w2-d2p-0230": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 9,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-w2-d2p-0264": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 2,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-v2-d2p-0000": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 9,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-v2-d2p-0021": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 2,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-v2-d2p-0015": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 5,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-v2-d2p-0138": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   },
+   "tail": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-v2-d2p-0050": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-v2-d3p-0452": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 6,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "pre2": {
+    "ok": true,
+    "correct": 8,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 6,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-v2-d3p-0436": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 5,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "pre2": {
+    "ok": true,
+    "correct": 9,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0011": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 2
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0013": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-t0-s0-0024": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 6
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0026": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 2
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0031": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0034": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 2,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0038": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-t0-s0-0044": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 8,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 2
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 3,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0051": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 3
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0056": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 8,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 5,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0057": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 6
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0060": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 5,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 5
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 3,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0070": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 6,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0100": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 10
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "pre2": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0105": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0106": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0115": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-t0-s0-0116": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0125": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 7,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 4,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0128": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "pre2": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 4,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0129": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0134": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 9,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0137": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 6,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 2,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0138": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0146": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 6,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0149": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-t0-s0-0173": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 4,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0174": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0180": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 5
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0184": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 7,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": false,
+    "correct": 6,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0185": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 8
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0188": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 4,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 6,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0190": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-t0-s0-0194": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 7,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 8,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 8,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0198": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 5
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0199": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 5
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0200": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0207": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 11
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0209": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 2
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0211": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 9,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 6,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0216": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-t0-s0-0218": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 2,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0219": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 5,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0226": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 2,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 9
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0230": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": false,
+    "correct": 6,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0233": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-t0-s0-0248": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-t0-s0-0250": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 3,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 8,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0252": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 4,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0256": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 5,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0278": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 3
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0279": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 4
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 2,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0283": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 3,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0287": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0290": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0291": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 4
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 9,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0297": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 5
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0302": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "pre2": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-t0-s0-0303": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0306": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 9,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0308": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0309": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 4,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 8,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 2,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0310": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0314": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 2,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 8
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 5,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0316": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 2,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 8
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0318": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 8,
+    "n": 10
+   }
+  },
+  "ok": true
+ },
+ "chain-t0-s0-0323": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 2,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 6,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0330": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0345": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 8,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0346": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 9,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0353": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 2,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 4
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 2,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0356": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s0-0358": {
+  "gate": {
+   "ok": true,
+   "greedy_ok": true,
+   "correct": 10,
+   "n": 10,
+   "perfect": true,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s1-0001": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s1-0004": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s1-0011": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 4
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s1-0014": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 7,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 5,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s1-0017": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 1,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 3
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 7,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s1-0018": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 9,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 3,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s1-0023": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 1,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s1-0024": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 7,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s1-0033": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": false,
+   "correct": 0,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 8,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 0,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s1-0036": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 8,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 0
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "ok": false
+ },
+ "chain-t0-s1-0055": {
+  "gate": {
+   "ok": false,
+   "greedy_ok": true,
+   "correct": 7,
+   "n": 10,
+   "perfect": false,
+   "n_leaks": 1
+  },
+  "probes": {
+   "pre1": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "tail": {
+    "ok": true,
+    "correct": 10,
+    "n": 10
+   },
+   "ctl": {
+    "ok": false,
+    "correct": 2,
+    "n": 10
+   }
+  },
+  "ok": false
+ }
+}

@@ -1,0 +1,2298 @@
+[
+ {
+  "id": "rel-s11-a",
+  "scene": "s11",
+  "stimulus": "Rory's boss is Shiloh. Shiloh's cousin is Tatum. In other words, Tatum is Rory's",
+  "names": [
+   "Rory",
+   "Shiloh",
+   "Tatum"
+  ],
+  "hop1": "boss",
+  "hop2": "cousin",
+  "gold": "boss's cousin",
+  "gold_alt": "cousin of Rory's boss",
+  "flipped": "cousin's boss",
+  "adapt": {
+   "origin": "original",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "id": "rel-s11-b",
+  "scene": "s11",
+  "stimulus": "Rory's cousin is Shiloh. Shiloh's boss is Tatum. In other words, Tatum is Rory's",
+  "names": [
+   "Rory",
+   "Shiloh",
+   "Tatum"
+  ],
+  "hop1": "cousin",
+  "hop2": "boss",
+  "gold": "cousin's boss",
+  "gold_alt": "boss of Rory's cousin",
+  "flipped": "boss's cousin",
+  "adapt": {
+   "origin": "original",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "id": "rel-s20-a",
+  "scene": "s20",
+  "stimulus": "Kit's tutor is Remy. Remy's cousin is Blake. In other words, Blake is Kit's",
+  "names": [
+   "Kit",
+   "Remy",
+   "Blake"
+  ],
+  "hop1": "tutor",
+  "hop2": "cousin",
+  "gold": "tutor's cousin",
+  "gold_alt": "cousin of Kit's tutor",
+  "flipped": "cousin's tutor",
+  "adapt": {
+   "origin": "original",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "id": "rel-s20-b",
+  "scene": "s20",
+  "stimulus": "Kit's cousin is Remy. Remy's tutor is Blake. In other words, Blake is Kit's",
+  "names": [
+   "Kit",
+   "Remy",
+   "Blake"
+  ],
+  "hop1": "cousin",
+  "hop2": "tutor",
+  "gold": "cousin's tutor",
+  "gold_alt": "tutor of Kit's cousin",
+  "flipped": "tutor's cousin",
+  "adapt": {
+   "origin": "original",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "id": "rel-s25-a",
+  "scene": "s25",
+  "stimulus": "Parker's plumber is Elliot. Elliot's cousin is Frankie. In other words, Frankie is Parker's",
+  "names": [
+   "Parker",
+   "Elliot",
+   "Frankie"
+  ],
+  "hop1": "plumber",
+  "hop2": "cousin",
+  "gold": "plumber's cousin",
+  "gold_alt": "cousin of Parker's plumber",
+  "flipped": "cousin's plumber",
+  "adapt": {
+   "origin": "original",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "id": "rel-s25-b",
+  "scene": "s25",
+  "stimulus": "Parker's cousin is Elliot. Elliot's plumber is Frankie. In other words, Frankie is Parker's",
+  "names": [
+   "Parker",
+   "Elliot",
+   "Frankie"
+  ],
+  "hop1": "cousin",
+  "hop2": "plumber",
+  "gold": "cousin's plumber",
+  "gold_alt": "plumber of Parker's cousin",
+  "flipped": "plumber's cousin",
+  "adapt": {
+   "origin": "original",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "id": "rel-s37-a",
+  "scene": "s37",
+  "stimulus": "Alex's barber is Charlie. Charlie's spouse is Drew. In other words, Drew is Alex's",
+  "names": [
+   "Alex",
+   "Charlie",
+   "Drew"
+  ],
+  "hop1": "barber",
+  "hop2": "spouse",
+  "gold": "barber's spouse",
+  "gold_alt": "spouse of Alex's barber",
+  "flipped": "spouse's barber",
+  "adapt": {
+   "origin": "original",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "id": "rel-s37-b",
+  "scene": "s37",
+  "stimulus": "Alex's spouse is Charlie. Charlie's barber is Drew. In other words, Drew is Alex's",
+  "names": [
+   "Alex",
+   "Charlie",
+   "Drew"
+  ],
+  "hop1": "spouse",
+  "hop2": "barber",
+  "gold": "spouse's barber",
+  "gold_alt": "barber of Alex's spouse",
+  "flipped": "barber's spouse",
+  "adapt": {
+   "origin": "original",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Sam-Marlowe-Sage-mechanic-child",
+  "stimulus": "Sam's mechanic is Marlowe. Marlowe's child is Sage. In other words, Sage is Sam's",
+  "names": [
+   "Sam",
+   "Marlowe",
+   "Sage"
+  ],
+  "hop1": "mechanic",
+  "hop2": "child",
+  "gold": "mechanic's child",
+  "gold_alt": "child of Sam's mechanic",
+  "flipped": "child's mechanic",
+  "id": "relational-t0-s0-0003-a",
+  "scene": "relational-t0-s0-0003",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Sam-Marlowe-Sage-mechanic-child",
+  "stimulus": "Sam's child is Marlowe. Marlowe's mechanic is Sage. In other words, Sage is Sam's",
+  "names": [
+   "Sam",
+   "Marlowe",
+   "Sage"
+  ],
+  "hop1": "child",
+  "hop2": "mechanic",
+  "gold": "child's mechanic",
+  "gold_alt": "mechanic of Sam's child",
+  "flipped": "mechanic's child",
+  "id": "relational-t0-s0-0003-b",
+  "scene": "relational-t0-s0-0003",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Lee-Sasha-Skyler-barber-cousin",
+  "stimulus": "Lee's barber is Sasha. Sasha's cousin is Skyler. In other words, Skyler is Lee's",
+  "names": [
+   "Lee",
+   "Sasha",
+   "Skyler"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Lee's barber",
+  "flipped": "cousin's barber",
+  "id": "relational-t0-s0-0009-a",
+  "scene": "relational-t0-s0-0009",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Lee-Sasha-Skyler-barber-cousin",
+  "stimulus": "Lee's cousin is Sasha. Sasha's barber is Skyler. In other words, Skyler is Lee's",
+  "names": [
+   "Lee",
+   "Sasha",
+   "Skyler"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Lee's cousin",
+  "flipped": "barber's cousin",
+  "id": "relational-t0-s0-0009-b",
+  "scene": "relational-t0-s0-0009",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Elliot-Sasha-Casey-tutor-sibling",
+  "stimulus": "Elliot's tutor is Sasha. Sasha's sibling is Casey. In other words, Casey is Elliot's",
+  "names": [
+   "Elliot",
+   "Sasha",
+   "Casey"
+  ],
+  "hop1": "tutor",
+  "hop2": "sibling",
+  "gold": "tutor's sibling",
+  "gold_alt": "sibling of Elliot's tutor",
+  "flipped": "sibling's tutor",
+  "id": "relational-t0-s0-0024-a",
+  "scene": "relational-t0-s0-0024",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Elliot-Sasha-Casey-tutor-sibling",
+  "stimulus": "Elliot's sibling is Sasha. Sasha's tutor is Casey. In other words, Casey is Elliot's",
+  "names": [
+   "Elliot",
+   "Sasha",
+   "Casey"
+  ],
+  "hop1": "sibling",
+  "hop2": "tutor",
+  "gold": "sibling's tutor",
+  "gold_alt": "tutor of Elliot's sibling",
+  "flipped": "tutor's sibling",
+  "id": "relational-t0-s0-0024-b",
+  "scene": "relational-t0-s0-0024",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Denver-Hollis-Marlowe-barber-child",
+  "stimulus": "Denver's barber is Hollis. Hollis's child is Marlowe. In other words, Marlowe is Denver's",
+  "names": [
+   "Denver",
+   "Hollis",
+   "Marlowe"
+  ],
+  "hop1": "barber",
+  "hop2": "child",
+  "gold": "barber's child",
+  "gold_alt": "child of Denver's barber",
+  "flipped": "child's barber",
+  "id": "relational-t0-s0-0038-a",
+  "scene": "relational-t0-s0-0038",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Denver-Hollis-Marlowe-barber-child",
+  "stimulus": "Denver's child is Hollis. Hollis's barber is Marlowe. In other words, Marlowe is Denver's",
+  "names": [
+   "Denver",
+   "Hollis",
+   "Marlowe"
+  ],
+  "hop1": "child",
+  "hop2": "barber",
+  "gold": "child's barber",
+  "gold_alt": "barber of Denver's child",
+  "flipped": "barber's child",
+  "id": "relational-t0-s0-0038-b",
+  "scene": "relational-t0-s0-0038",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Riley-Devon-Remy-tutor-spouse",
+  "stimulus": "Riley's tutor is Devon. Devon's spouse is Remy. In other words, Remy is Riley's",
+  "names": [
+   "Riley",
+   "Devon",
+   "Remy"
+  ],
+  "hop1": "tutor",
+  "hop2": "spouse",
+  "gold": "tutor's spouse",
+  "gold_alt": "spouse of Riley's tutor",
+  "flipped": "spouse's tutor",
+  "id": "relational-t0-s0-0051-a",
+  "scene": "relational-t0-s0-0051",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Riley-Devon-Remy-tutor-spouse",
+  "stimulus": "Riley's spouse is Devon. Devon's tutor is Remy. In other words, Remy is Riley's",
+  "names": [
+   "Riley",
+   "Devon",
+   "Remy"
+  ],
+  "hop1": "spouse",
+  "hop2": "tutor",
+  "gold": "spouse's tutor",
+  "gold_alt": "tutor of Riley's spouse",
+  "flipped": "tutor's spouse",
+  "id": "relational-t0-s0-0051-b",
+  "scene": "relational-t0-s0-0051",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Quinn-Emerson-Remy-mechanic-parent",
+  "stimulus": "Quinn's mechanic is Emerson. Emerson's parent is Remy. In other words, Remy is Quinn's",
+  "names": [
+   "Quinn",
+   "Emerson",
+   "Remy"
+  ],
+  "hop1": "mechanic",
+  "hop2": "parent",
+  "gold": "mechanic's parent",
+  "gold_alt": "parent of Quinn's mechanic",
+  "flipped": "parent's mechanic",
+  "id": "relational-t0-s0-0080-a",
+  "scene": "relational-t0-s0-0080",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Quinn-Emerson-Remy-mechanic-parent",
+  "stimulus": "Quinn's parent is Emerson. Emerson's mechanic is Remy. In other words, Remy is Quinn's",
+  "names": [
+   "Quinn",
+   "Emerson",
+   "Remy"
+  ],
+  "hop1": "parent",
+  "hop2": "mechanic",
+  "gold": "parent's mechanic",
+  "gold_alt": "mechanic of Quinn's parent",
+  "flipped": "mechanic's parent",
+  "id": "relational-t0-s0-0080-b",
+  "scene": "relational-t0-s0-0080",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Ellis-Sage-Charlie-lawyer-cousin",
+  "stimulus": "Ellis's lawyer is Sage. Sage's cousin is Charlie. In other words, Charlie is Ellis's",
+  "names": [
+   "Ellis",
+   "Sage",
+   "Charlie"
+  ],
+  "hop1": "lawyer",
+  "hop2": "cousin",
+  "gold": "lawyer's cousin",
+  "gold_alt": "cousin of Ellis's lawyer",
+  "flipped": "cousin's lawyer",
+  "id": "relational-t0-s0-0160-a",
+  "scene": "relational-t0-s0-0160",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Ellis-Sage-Charlie-lawyer-cousin",
+  "stimulus": "Ellis's cousin is Sage. Sage's lawyer is Charlie. In other words, Charlie is Ellis's",
+  "names": [
+   "Ellis",
+   "Sage",
+   "Charlie"
+  ],
+  "hop1": "cousin",
+  "hop2": "lawyer",
+  "gold": "cousin's lawyer",
+  "gold_alt": "lawyer of Ellis's cousin",
+  "flipped": "lawyer's cousin",
+  "id": "relational-t0-s0-0160-b",
+  "scene": "relational-t0-s0-0160",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Indigo-Sage-Lennox-therapist-cousin",
+  "stimulus": "Indigo's therapist is Sage. Sage's cousin is Lennox. In other words, Lennox is Indigo's",
+  "names": [
+   "Indigo",
+   "Sage",
+   "Lennox"
+  ],
+  "hop1": "therapist",
+  "hop2": "cousin",
+  "gold": "therapist's cousin",
+  "gold_alt": "cousin of Indigo's therapist",
+  "flipped": "cousin's therapist",
+  "id": "relational-t0-s0-0189-a",
+  "scene": "relational-t0-s0-0189",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Indigo-Sage-Lennox-therapist-cousin",
+  "stimulus": "Indigo's cousin is Sage. Sage's therapist is Lennox. In other words, Lennox is Indigo's",
+  "names": [
+   "Indigo",
+   "Sage",
+   "Lennox"
+  ],
+  "hop1": "cousin",
+  "hop2": "therapist",
+  "gold": "cousin's therapist",
+  "gold_alt": "therapist of Indigo's cousin",
+  "flipped": "therapist's cousin",
+  "id": "relational-t0-s0-0189-b",
+  "scene": "relational-t0-s0-0189",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Kai-Hayden-Finley-mechanic-sibling",
+  "stimulus": "Kai's mechanic is Hayden. Hayden's sibling is Finley. In other words, Finley is Kai's",
+  "names": [
+   "Kai",
+   "Hayden",
+   "Finley"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Kai's mechanic",
+  "flipped": "sibling's mechanic",
+  "id": "relational-t0-s1-0045-a",
+  "scene": "relational-t0-s1-0045",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Kai-Hayden-Finley-mechanic-sibling",
+  "stimulus": "Kai's sibling is Hayden. Hayden's mechanic is Finley. In other words, Finley is Kai's",
+  "names": [
+   "Kai",
+   "Hayden",
+   "Finley"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Kai's sibling",
+  "flipped": "mechanic's sibling",
+  "id": "relational-t0-s1-0045-b",
+  "scene": "relational-t0-s1-0045",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Jem-Sawyer-Noor-lawyer-child",
+  "stimulus": "Jem's lawyer is Sawyer. Sawyer's child is Noor. In other words, Noor is Jem's",
+  "names": [
+   "Jem",
+   "Sawyer",
+   "Noor"
+  ],
+  "hop1": "lawyer",
+  "hop2": "child",
+  "gold": "lawyer's child",
+  "gold_alt": "child of Jem's lawyer",
+  "flipped": "child's lawyer",
+  "id": "relational-t0-s1-0085-a",
+  "scene": "relational-t0-s1-0085",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Jem-Sawyer-Noor-lawyer-child",
+  "stimulus": "Jem's child is Sawyer. Sawyer's lawyer is Noor. In other words, Noor is Jem's",
+  "names": [
+   "Jem",
+   "Sawyer",
+   "Noor"
+  ],
+  "hop1": "child",
+  "hop2": "lawyer",
+  "gold": "child's lawyer",
+  "gold_alt": "lawyer of Jem's child",
+  "flipped": "lawyer's child",
+  "id": "relational-t0-s1-0085-b",
+  "scene": "relational-t0-s1-0085",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Finley-Ellis-Quinn-lawyer-spouse",
+  "stimulus": "Finley's lawyer is Ellis. Ellis's spouse is Quinn. In other words, Quinn is Finley's",
+  "names": [
+   "Finley",
+   "Ellis",
+   "Quinn"
+  ],
+  "hop1": "lawyer",
+  "hop2": "spouse",
+  "gold": "lawyer's spouse",
+  "gold_alt": "spouse of Finley's lawyer",
+  "flipped": "spouse's lawyer",
+  "id": "relational-t0-s1-0104-a",
+  "scene": "relational-t0-s1-0104",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Finley-Ellis-Quinn-lawyer-spouse",
+  "stimulus": "Finley's spouse is Ellis. Ellis's lawyer is Quinn. In other words, Quinn is Finley's",
+  "names": [
+   "Finley",
+   "Ellis",
+   "Quinn"
+  ],
+  "hop1": "spouse",
+  "hop2": "lawyer",
+  "gold": "spouse's lawyer",
+  "gold_alt": "lawyer of Finley's spouse",
+  "flipped": "lawyer's spouse",
+  "id": "relational-t0-s1-0104-b",
+  "scene": "relational-t0-s1-0104",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Elliot-Drew-Dakota-coach-spouse",
+  "stimulus": "Elliot's coach is Drew. Drew's spouse is Dakota. In other words, Dakota is Elliot's",
+  "names": [
+   "Elliot",
+   "Drew",
+   "Dakota"
+  ],
+  "hop1": "coach",
+  "hop2": "spouse",
+  "gold": "coach's spouse",
+  "gold_alt": "spouse of Elliot's coach",
+  "flipped": "spouse's coach",
+  "id": "relational-t0-s1-0136-a",
+  "scene": "relational-t0-s1-0136",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Elliot-Drew-Dakota-coach-spouse",
+  "stimulus": "Elliot's spouse is Drew. Drew's coach is Dakota. In other words, Dakota is Elliot's",
+  "names": [
+   "Elliot",
+   "Drew",
+   "Dakota"
+  ],
+  "hop1": "spouse",
+  "hop2": "coach",
+  "gold": "spouse's coach",
+  "gold_alt": "coach of Elliot's spouse",
+  "flipped": "coach's spouse",
+  "id": "relational-t0-s1-0136-b",
+  "scene": "relational-t0-s1-0136",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Rory-Bellamy-Harper-neighbor-cousin",
+  "stimulus": "Rory's neighbor is Bellamy. Bellamy's cousin is Harper. In other words, Harper is Rory's",
+  "names": [
+   "Rory",
+   "Bellamy",
+   "Harper"
+  ],
+  "hop1": "neighbor",
+  "hop2": "cousin",
+  "gold": "neighbor's cousin",
+  "gold_alt": "cousin of Rory's neighbor",
+  "flipped": "cousin's neighbor",
+  "id": "relational-t0-s2-0094-a",
+  "scene": "relational-t0-s2-0094",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Rory-Bellamy-Harper-neighbor-cousin",
+  "stimulus": "Rory's cousin is Bellamy. Bellamy's neighbor is Harper. In other words, Harper is Rory's",
+  "names": [
+   "Rory",
+   "Bellamy",
+   "Harper"
+  ],
+  "hop1": "cousin",
+  "hop2": "neighbor",
+  "gold": "cousin's neighbor",
+  "gold_alt": "neighbor of Rory's cousin",
+  "flipped": "neighbor's cousin",
+  "id": "relational-t0-s2-0094-b",
+  "scene": "relational-t0-s2-0094",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Quinn-Jordan-Alex-therapist-spouse",
+  "stimulus": "Quinn's therapist is Jordan. Jordan's spouse is Alex. In other words, Alex is Quinn's",
+  "names": [
+   "Quinn",
+   "Jordan",
+   "Alex"
+  ],
+  "hop1": "therapist",
+  "hop2": "spouse",
+  "gold": "therapist's spouse",
+  "gold_alt": "spouse of Quinn's therapist",
+  "flipped": "spouse's therapist",
+  "id": "relational-t0-s2-0105-a",
+  "scene": "relational-t0-s2-0105",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Quinn-Jordan-Alex-therapist-spouse",
+  "stimulus": "Quinn's spouse is Jordan. Jordan's therapist is Alex. In other words, Alex is Quinn's",
+  "names": [
+   "Quinn",
+   "Jordan",
+   "Alex"
+  ],
+  "hop1": "spouse",
+  "hop2": "therapist",
+  "gold": "spouse's therapist",
+  "gold_alt": "therapist of Quinn's spouse",
+  "flipped": "therapist's spouse",
+  "id": "relational-t0-s2-0105-b",
+  "scene": "relational-t0-s2-0105",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Skyler-Noor-Indigo-lawyer-sibling",
+  "stimulus": "Skyler's lawyer is Noor. Noor's sibling is Indigo. In other words, Indigo is Skyler's",
+  "names": [
+   "Skyler",
+   "Noor",
+   "Indigo"
+  ],
+  "hop1": "lawyer",
+  "hop2": "sibling",
+  "gold": "lawyer's sibling",
+  "gold_alt": "sibling of Skyler's lawyer",
+  "flipped": "sibling's lawyer",
+  "id": "relational-t0-s3-0032-a",
+  "scene": "relational-t0-s3-0032",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Skyler-Noor-Indigo-lawyer-sibling",
+  "stimulus": "Skyler's sibling is Noor. Noor's lawyer is Indigo. In other words, Indigo is Skyler's",
+  "names": [
+   "Skyler",
+   "Noor",
+   "Indigo"
+  ],
+  "hop1": "sibling",
+  "hop2": "lawyer",
+  "gold": "sibling's lawyer",
+  "gold_alt": "lawyer of Skyler's sibling",
+  "flipped": "lawyer's sibling",
+  "id": "relational-t0-s3-0032-b",
+  "scene": "relational-t0-s3-0032",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Taylor-Denver-Tatum-plumber-sibling",
+  "stimulus": "Taylor's plumber is Denver. Denver's sibling is Tatum. In other words, Tatum is Taylor's",
+  "names": [
+   "Taylor",
+   "Denver",
+   "Tatum"
+  ],
+  "hop1": "plumber",
+  "hop2": "sibling",
+  "gold": "plumber's sibling",
+  "gold_alt": "sibling of Taylor's plumber",
+  "flipped": "sibling's plumber",
+  "id": "relational-t0-s3-0046-a",
+  "scene": "relational-t0-s3-0046",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Taylor-Denver-Tatum-plumber-sibling",
+  "stimulus": "Taylor's sibling is Denver. Denver's plumber is Tatum. In other words, Tatum is Taylor's",
+  "names": [
+   "Taylor",
+   "Denver",
+   "Tatum"
+  ],
+  "hop1": "sibling",
+  "hop2": "plumber",
+  "gold": "sibling's plumber",
+  "gold_alt": "plumber of Taylor's sibling",
+  "flipped": "plumber's sibling",
+  "id": "relational-t0-s3-0046-b",
+  "scene": "relational-t0-s3-0046",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Indigo-Reese-Blake-mechanic-spouse",
+  "stimulus": "Indigo's mechanic is Reese. Reese's spouse is Blake. In other words, Blake is Indigo's",
+  "names": [
+   "Indigo",
+   "Reese",
+   "Blake"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Indigo's mechanic",
+  "flipped": "spouse's mechanic",
+  "id": "relational-t0-s4-0033-a",
+  "scene": "relational-t0-s4-0033",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Indigo-Reese-Blake-mechanic-spouse",
+  "stimulus": "Indigo's spouse is Reese. Reese's mechanic is Blake. In other words, Blake is Indigo's",
+  "names": [
+   "Indigo",
+   "Reese",
+   "Blake"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Indigo's spouse",
+  "flipped": "mechanic's spouse",
+  "id": "relational-t0-s4-0033-b",
+  "scene": "relational-t0-s4-0033",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Casey-Skyler-Hayden-mechanic-cousin",
+  "stimulus": "Casey's mechanic is Skyler. Skyler's cousin is Hayden. In other words, Hayden is Casey's",
+  "names": [
+   "Casey",
+   "Skyler",
+   "Hayden"
+  ],
+  "hop1": "mechanic",
+  "hop2": "cousin",
+  "gold": "mechanic's cousin",
+  "gold_alt": "cousin of Casey's mechanic",
+  "flipped": "cousin's mechanic",
+  "id": "relational-t0-s4-0043-a",
+  "scene": "relational-t0-s4-0043",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Casey-Skyler-Hayden-mechanic-cousin",
+  "stimulus": "Casey's cousin is Skyler. Skyler's mechanic is Hayden. In other words, Hayden is Casey's",
+  "names": [
+   "Casey",
+   "Skyler",
+   "Hayden"
+  ],
+  "hop1": "cousin",
+  "hop2": "mechanic",
+  "gold": "cousin's mechanic",
+  "gold_alt": "mechanic of Casey's cousin",
+  "flipped": "mechanic's cousin",
+  "id": "relational-t0-s4-0043-b",
+  "scene": "relational-t0-s4-0043",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Aubrey-Alex-Sasha-plumber-child",
+  "stimulus": "Aubrey's plumber is Alex. Alex's child is Sasha. In other words, Sasha is Aubrey's",
+  "names": [
+   "Aubrey",
+   "Alex",
+   "Sasha"
+  ],
+  "hop1": "plumber",
+  "hop2": "child",
+  "gold": "plumber's child",
+  "gold_alt": "child of Aubrey's plumber",
+  "flipped": "child's plumber",
+  "id": "relational-t0-s4-0123-a",
+  "scene": "relational-t0-s4-0123",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Aubrey-Alex-Sasha-plumber-child",
+  "stimulus": "Aubrey's child is Alex. Alex's plumber is Sasha. In other words, Sasha is Aubrey's",
+  "names": [
+   "Aubrey",
+   "Alex",
+   "Sasha"
+  ],
+  "hop1": "child",
+  "hop2": "plumber",
+  "gold": "child's plumber",
+  "gold_alt": "plumber of Aubrey's child",
+  "flipped": "plumber's child",
+  "id": "relational-t0-s4-0123-b",
+  "scene": "relational-t0-s4-0123",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Lennox-Casey-Emery-doctor-cousin",
+  "stimulus": "Lennox's doctor is Casey. Casey's cousin is Emery. In other words, Emery is Lennox's",
+  "names": [
+   "Lennox",
+   "Casey",
+   "Emery"
+  ],
+  "hop1": "doctor",
+  "hop2": "cousin",
+  "gold": "doctor's cousin",
+  "gold_alt": "cousin of Lennox's doctor",
+  "flipped": "cousin's doctor",
+  "id": "relational-t0-s5-0005-a",
+  "scene": "relational-t0-s5-0005",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Lennox-Casey-Emery-doctor-cousin",
+  "stimulus": "Lennox's cousin is Casey. Casey's doctor is Emery. In other words, Emery is Lennox's",
+  "names": [
+   "Lennox",
+   "Casey",
+   "Emery"
+  ],
+  "hop1": "cousin",
+  "hop2": "doctor",
+  "gold": "cousin's doctor",
+  "gold_alt": "doctor of Lennox's cousin",
+  "flipped": "doctor's cousin",
+  "id": "relational-t0-s5-0005-b",
+  "scene": "relational-t0-s5-0005",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Aubrey-Gray-Dakota-neighbor-child",
+  "stimulus": "Aubrey's neighbor is Gray. Gray's child is Dakota. In other words, Dakota is Aubrey's",
+  "names": [
+   "Aubrey",
+   "Gray",
+   "Dakota"
+  ],
+  "hop1": "neighbor",
+  "hop2": "child",
+  "gold": "neighbor's child",
+  "gold_alt": "child of Aubrey's neighbor",
+  "flipped": "child's neighbor",
+  "id": "relational-t0-s5-0171-a",
+  "scene": "relational-t0-s5-0171",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Aubrey-Gray-Dakota-neighbor-child",
+  "stimulus": "Aubrey's child is Gray. Gray's neighbor is Dakota. In other words, Dakota is Aubrey's",
+  "names": [
+   "Aubrey",
+   "Gray",
+   "Dakota"
+  ],
+  "hop1": "child",
+  "hop2": "neighbor",
+  "gold": "child's neighbor",
+  "gold_alt": "neighbor of Aubrey's child",
+  "flipped": "neighbor's child",
+  "id": "relational-t0-s5-0171-b",
+  "scene": "relational-t0-s5-0171",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Kit-Noor-Sam-barber-sibling",
+  "stimulus": "Kit's barber is Noor. Noor's sibling is Sam. In other words, Sam is Kit's",
+  "names": [
+   "Kit",
+   "Noor",
+   "Sam"
+  ],
+  "hop1": "barber",
+  "hop2": "sibling",
+  "gold": "barber's sibling",
+  "gold_alt": "sibling of Kit's barber",
+  "flipped": "sibling's barber",
+  "id": "relational-t0-s10001-0070-a",
+  "scene": "relational-t0-s10001-0070",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Kit-Noor-Sam-barber-sibling",
+  "stimulus": "Kit's sibling is Noor. Noor's barber is Sam. In other words, Sam is Kit's",
+  "names": [
+   "Kit",
+   "Noor",
+   "Sam"
+  ],
+  "hop1": "sibling",
+  "hop2": "barber",
+  "gold": "sibling's barber",
+  "gold_alt": "barber of Kit's sibling",
+  "flipped": "barber's sibling",
+  "id": "relational-t0-s10001-0070-b",
+  "scene": "relational-t0-s10001-0070",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Shiloh-Taylor-Reese-landlord-cousin",
+  "stimulus": "Shiloh's landlord is Taylor. Taylor's cousin is Reese. In other words, Reese is Shiloh's",
+  "names": [
+   "Shiloh",
+   "Taylor",
+   "Reese"
+  ],
+  "hop1": "landlord",
+  "hop2": "cousin",
+  "gold": "landlord's cousin",
+  "gold_alt": "cousin of Shiloh's landlord",
+  "flipped": "cousin's landlord",
+  "id": "relational-t0-s10001-0100-a",
+  "scene": "relational-t0-s10001-0100",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Shiloh-Taylor-Reese-landlord-cousin",
+  "stimulus": "Shiloh's cousin is Taylor. Taylor's landlord is Reese. In other words, Reese is Shiloh's",
+  "names": [
+   "Shiloh",
+   "Taylor",
+   "Reese"
+  ],
+  "hop1": "cousin",
+  "hop2": "landlord",
+  "gold": "cousin's landlord",
+  "gold_alt": "landlord of Shiloh's cousin",
+  "flipped": "landlord's cousin",
+  "id": "relational-t0-s10001-0100-b",
+  "scene": "relational-t0-s10001-0100",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Indigo-Marlowe-Kit-neighbor-sibling",
+  "stimulus": "Indigo's neighbor is Marlowe. Marlowe's sibling is Kit. In other words, Kit is Indigo's",
+  "names": [
+   "Indigo",
+   "Marlowe",
+   "Kit"
+  ],
+  "hop1": "neighbor",
+  "hop2": "sibling",
+  "gold": "neighbor's sibling",
+  "gold_alt": "sibling of Indigo's neighbor",
+  "flipped": "sibling's neighbor",
+  "id": "relational-t1-s11001-0041-a",
+  "scene": "relational-t1-s11001-0041",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Indigo-Marlowe-Kit-neighbor-sibling",
+  "stimulus": "Indigo's sibling is Marlowe. Marlowe's neighbor is Kit. In other words, Kit is Indigo's",
+  "names": [
+   "Indigo",
+   "Marlowe",
+   "Kit"
+  ],
+  "hop1": "sibling",
+  "hop2": "neighbor",
+  "gold": "sibling's neighbor",
+  "gold_alt": "neighbor of Indigo's sibling",
+  "flipped": "neighbor's sibling",
+  "id": "relational-t1-s11001-0041-b",
+  "scene": "relational-t1-s11001-0041",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Ellis-Hollis-Noor-therapist-child",
+  "stimulus": "Ellis's therapist is Hollis. Hollis's child is Noor. In other words, Noor is Ellis's",
+  "names": [
+   "Ellis",
+   "Hollis",
+   "Noor"
+  ],
+  "hop1": "therapist",
+  "hop2": "child",
+  "gold": "therapist's child",
+  "gold_alt": "child of Ellis's therapist",
+  "flipped": "child's therapist",
+  "id": "relational-t0-s20002-0002-a",
+  "scene": "relational-t0-s20002-0002",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Ellis-Hollis-Noor-therapist-child",
+  "stimulus": "Ellis's child is Hollis. Hollis's therapist is Noor. In other words, Noor is Ellis's",
+  "names": [
+   "Ellis",
+   "Hollis",
+   "Noor"
+  ],
+  "hop1": "child",
+  "hop2": "therapist",
+  "gold": "child's therapist",
+  "gold_alt": "therapist of Ellis's child",
+  "flipped": "therapist's child",
+  "id": "relational-t0-s20002-0002-b",
+  "scene": "relational-t0-s20002-0002",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Alex-Morgan-Finley-therapist-sibling",
+  "stimulus": "Alex's therapist is Morgan. Morgan's sibling is Finley. In other words, Finley is Alex's",
+  "names": [
+   "Alex",
+   "Morgan",
+   "Finley"
+  ],
+  "hop1": "therapist",
+  "hop2": "sibling",
+  "gold": "therapist's sibling",
+  "gold_alt": "sibling of Alex's therapist",
+  "flipped": "sibling's therapist",
+  "id": "relational-t0-s20003-0057-a",
+  "scene": "relational-t0-s20003-0057",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Alex-Morgan-Finley-therapist-sibling",
+  "stimulus": "Alex's sibling is Morgan. Morgan's therapist is Finley. In other words, Finley is Alex's",
+  "names": [
+   "Alex",
+   "Morgan",
+   "Finley"
+  ],
+  "hop1": "sibling",
+  "hop2": "therapist",
+  "gold": "sibling's therapist",
+  "gold_alt": "therapist of Alex's sibling",
+  "flipped": "therapist's sibling",
+  "id": "relational-t0-s20003-0057-b",
+  "scene": "relational-t0-s20003-0057",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Hollis-Denver-Emerson-dentist-child",
+  "stimulus": "Hollis's dentist is Denver. Denver's child is Emerson. In other words, Emerson is Hollis's",
+  "names": [
+   "Hollis",
+   "Denver",
+   "Emerson"
+  ],
+  "hop1": "dentist",
+  "hop2": "child",
+  "gold": "dentist's child",
+  "gold_alt": "child of Hollis's dentist",
+  "flipped": "child's dentist",
+  "id": "relational-t1-s21001-0012-a",
+  "scene": "relational-t1-s21001-0012",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Hollis-Denver-Emerson-dentist-child",
+  "stimulus": "Hollis's child is Denver. Denver's dentist is Emerson. In other words, Emerson is Hollis's",
+  "names": [
+   "Hollis",
+   "Denver",
+   "Emerson"
+  ],
+  "hop1": "child",
+  "hop2": "dentist",
+  "gold": "child's dentist",
+  "gold_alt": "dentist of Hollis's child",
+  "flipped": "dentist's child",
+  "id": "relational-t1-s21001-0012-b",
+  "scene": "relational-t1-s21001-0012",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Noor-Hollis-Parker-landlord-child",
+  "stimulus": "Noor's landlord is Hollis. Hollis's child is Parker. In other words, Parker is Noor's",
+  "names": [
+   "Noor",
+   "Hollis",
+   "Parker"
+  ],
+  "hop1": "landlord",
+  "hop2": "child",
+  "gold": "landlord's child",
+  "gold_alt": "child of Noor's landlord",
+  "flipped": "child's landlord",
+  "id": "relational-t1-s21001-0094-a",
+  "scene": "relational-t1-s21001-0094",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Noor-Hollis-Parker-landlord-child",
+  "stimulus": "Noor's child is Hollis. Hollis's landlord is Parker. In other words, Parker is Noor's",
+  "names": [
+   "Noor",
+   "Hollis",
+   "Parker"
+  ],
+  "hop1": "child",
+  "hop2": "landlord",
+  "gold": "child's landlord",
+  "gold_alt": "landlord of Noor's child",
+  "flipped": "landlord's child",
+  "id": "relational-t1-s21001-0094-b",
+  "scene": "relational-t1-s21001-0094",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Sam-Noor-Taylor-boss-child",
+  "stimulus": "Sam's boss is Noor. Noor's child is Taylor. In other words, Taylor is Sam's",
+  "names": [
+   "Sam",
+   "Noor",
+   "Taylor"
+  ],
+  "hop1": "boss",
+  "hop2": "child",
+  "gold": "boss's child",
+  "gold_alt": "child of Sam's boss",
+  "flipped": "child's boss",
+  "id": "relational-t1-s21005-0086-a",
+  "scene": "relational-t1-s21005-0086",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Sam-Noor-Taylor-boss-child",
+  "stimulus": "Sam's child is Noor. Noor's boss is Taylor. In other words, Taylor is Sam's",
+  "names": [
+   "Sam",
+   "Noor",
+   "Taylor"
+  ],
+  "hop1": "child",
+  "hop2": "boss",
+  "gold": "child's boss",
+  "gold_alt": "boss of Sam's child",
+  "flipped": "boss's child",
+  "id": "relational-t1-s21005-0086-b",
+  "scene": "relational-t1-s21005-0086",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Kai-Sawyer-Sage-landlord-sibling",
+  "stimulus": "Kai's landlord is Sawyer. Sawyer's sibling is Sage. In other words, Sage is Kai's",
+  "names": [
+   "Kai",
+   "Sawyer",
+   "Sage"
+  ],
+  "hop1": "landlord",
+  "hop2": "sibling",
+  "gold": "landlord's sibling",
+  "gold_alt": "sibling of Kai's landlord",
+  "flipped": "sibling's landlord",
+  "id": "relational-t1-s21006-0142-a",
+  "scene": "relational-t1-s21006-0142",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Kai-Sawyer-Sage-landlord-sibling",
+  "stimulus": "Kai's sibling is Sawyer. Sawyer's landlord is Sage. In other words, Sage is Kai's",
+  "names": [
+   "Kai",
+   "Sawyer",
+   "Sage"
+  ],
+  "hop1": "sibling",
+  "hop2": "landlord",
+  "gold": "sibling's landlord",
+  "gold_alt": "landlord of Kai's sibling",
+  "flipped": "landlord's sibling",
+  "id": "relational-t1-s21006-0142-b",
+  "scene": "relational-t1-s21006-0142",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Kai-Avery-Skyler-doctor-sibling",
+  "stimulus": "Kai's doctor is Avery. Avery's sibling is Skyler. In other words, Skyler is Kai's",
+  "names": [
+   "Kai",
+   "Avery",
+   "Skyler"
+  ],
+  "hop1": "doctor",
+  "hop2": "sibling",
+  "gold": "doctor's sibling",
+  "gold_alt": "sibling of Kai's doctor",
+  "flipped": "sibling's doctor",
+  "id": "relational-t1-s21007-0065-a",
+  "scene": "relational-t1-s21007-0065",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Kai-Avery-Skyler-doctor-sibling",
+  "stimulus": "Kai's sibling is Avery. Avery's doctor is Skyler. In other words, Skyler is Kai's",
+  "names": [
+   "Kai",
+   "Avery",
+   "Skyler"
+  ],
+  "hop1": "sibling",
+  "hop2": "doctor",
+  "gold": "sibling's doctor",
+  "gold_alt": "doctor of Kai's sibling",
+  "flipped": "doctor's sibling",
+  "id": "relational-t1-s21007-0065-b",
+  "scene": "relational-t1-s21007-0065",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Marlowe-Finley-Charlie-doctor-child",
+  "stimulus": "Marlowe's doctor is Finley. Finley's child is Charlie. In other words, Charlie is Marlowe's",
+  "names": [
+   "Marlowe",
+   "Finley",
+   "Charlie"
+  ],
+  "hop1": "doctor",
+  "hop2": "child",
+  "gold": "doctor's child",
+  "gold_alt": "child of Marlowe's doctor",
+  "flipped": "child's doctor",
+  "id": "relational-t0-s30004-0051-a",
+  "scene": "relational-t0-s30004-0051",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Marlowe-Finley-Charlie-doctor-child",
+  "stimulus": "Marlowe's child is Finley. Finley's doctor is Charlie. In other words, Charlie is Marlowe's",
+  "names": [
+   "Marlowe",
+   "Finley",
+   "Charlie"
+  ],
+  "hop1": "child",
+  "hop2": "doctor",
+  "gold": "child's doctor",
+  "gold_alt": "doctor of Marlowe's child",
+  "flipped": "doctor's child",
+  "id": "relational-t0-s30004-0051-b",
+  "scene": "relational-t0-s30004-0051",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Hollis-Finley-Noor-dentist-spouse",
+  "stimulus": "Hollis's dentist is Finley. Finley's spouse is Noor. In other words, Noor is Hollis's",
+  "names": [
+   "Hollis",
+   "Finley",
+   "Noor"
+  ],
+  "hop1": "dentist",
+  "hop2": "spouse",
+  "gold": "dentist's spouse",
+  "gold_alt": "spouse of Hollis's dentist",
+  "flipped": "spouse's dentist",
+  "id": "relational-t0-s30004-0126-a",
+  "scene": "relational-t0-s30004-0126",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Hollis-Finley-Noor-dentist-spouse",
+  "stimulus": "Hollis's spouse is Finley. Finley's dentist is Noor. In other words, Noor is Hollis's",
+  "names": [
+   "Hollis",
+   "Finley",
+   "Noor"
+  ],
+  "hop1": "spouse",
+  "hop2": "dentist",
+  "gold": "spouse's dentist",
+  "gold_alt": "dentist of Hollis's spouse",
+  "flipped": "dentist's spouse",
+  "id": "relational-t0-s30004-0126-b",
+  "scene": "relational-t0-s30004-0126",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 1.0,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Dakota-Jules-Bellamy-plumber-spouse",
+  "stimulus": "Dakota's plumber is Jules. Jules's spouse is Bellamy. In other words, Bellamy is Dakota's",
+  "names": [
+   "Dakota",
+   "Jules",
+   "Bellamy"
+  ],
+  "hop1": "plumber",
+  "hop2": "spouse",
+  "gold": "plumber's spouse",
+  "gold_alt": "spouse of Dakota's plumber",
+  "flipped": "spouse's plumber",
+  "id": "relational-t0-s30005-0087-a",
+  "scene": "relational-t0-s30005-0087",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Dakota-Jules-Bellamy-plumber-spouse",
+  "stimulus": "Dakota's spouse is Jules. Jules's plumber is Bellamy. In other words, Bellamy is Dakota's",
+  "names": [
+   "Dakota",
+   "Jules",
+   "Bellamy"
+  ],
+  "hop1": "spouse",
+  "hop2": "plumber",
+  "gold": "spouse's plumber",
+  "gold_alt": "plumber of Dakota's spouse",
+  "flipped": "plumber's spouse",
+  "id": "relational-t0-s30005-0087-b",
+  "scene": "relational-t0-s30005-0087",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Drew-Lee-Indigo-doctor-spouse",
+  "stimulus": "Drew's doctor is Lee. Lee's spouse is Indigo. In other words, Indigo is Drew's",
+  "names": [
+   "Drew",
+   "Lee",
+   "Indigo"
+  ],
+  "hop1": "doctor",
+  "hop2": "spouse",
+  "gold": "doctor's spouse",
+  "gold_alt": "spouse of Drew's doctor",
+  "flipped": "spouse's doctor",
+  "id": "relational-t0-s30006-0086-a",
+  "scene": "relational-t0-s30006-0086",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Drew-Lee-Indigo-doctor-spouse",
+  "stimulus": "Drew's spouse is Lee. Lee's doctor is Indigo. In other words, Indigo is Drew's",
+  "names": [
+   "Drew",
+   "Lee",
+   "Indigo"
+  ],
+  "hop1": "spouse",
+  "hop2": "doctor",
+  "gold": "spouse's doctor",
+  "gold_alt": "doctor of Drew's spouse",
+  "flipped": "doctor's spouse",
+  "id": "relational-t0-s30006-0086-b",
+  "scene": "relational-t0-s30006-0086",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Kai-Jordan-Jem-boss-sibling",
+  "stimulus": "Kai's boss is Jordan. Jordan's sibling is Jem. In other words, Jem is Kai's",
+  "names": [
+   "Kai",
+   "Jordan",
+   "Jem"
+  ],
+  "hop1": "boss",
+  "hop2": "sibling",
+  "gold": "boss's sibling",
+  "gold_alt": "sibling of Kai's boss",
+  "flipped": "sibling's boss",
+  "id": "relational-t1-s51006-0167-a",
+  "scene": "relational-t1-s51006-0167",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Kai-Jordan-Jem-boss-sibling",
+  "stimulus": "Kai's sibling is Jordan. Jordan's boss is Jem. In other words, Jem is Kai's",
+  "names": [
+   "Kai",
+   "Jordan",
+   "Jem"
+  ],
+  "hop1": "sibling",
+  "hop2": "boss",
+  "gold": "sibling's boss",
+  "gold_alt": "boss of Kai's sibling",
+  "flipped": "boss's sibling",
+  "id": "relational-t1-s51006-0167-b",
+  "scene": "relational-t1-s51006-0167",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t1",
+   "knobs": {
+    "professional": [
+     "boss",
+     "doctor",
+     "neighbor",
+     "landlord",
+     "coach",
+     "dentist"
+    ],
+    "kinship": [
+     "sibling",
+     "parent",
+     "child"
+    ]
+   },
+   "change": "the commonest relation words only (6 professional x sibling/parent/child)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Kai-Avery-Marlowe-landlord-spouse",
+  "stimulus": "Kai's landlord is Avery. Avery's spouse is Marlowe. In other words, Marlowe is Kai's",
+  "names": [
+   "Kai",
+   "Avery",
+   "Marlowe"
+  ],
+  "hop1": "landlord",
+  "hop2": "spouse",
+  "gold": "landlord's spouse",
+  "gold_alt": "spouse of Kai's landlord",
+  "flipped": "spouse's landlord",
+  "id": "relational-t0-s70004-0171-a",
+  "scene": "relational-t0-s70004-0171",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.9,
+    "pass": true
+   }
+  }
+ },
+ {
+  "scene_key": "Kai-Avery-Marlowe-landlord-spouse",
+  "stimulus": "Kai's spouse is Avery. Avery's landlord is Marlowe. In other words, Marlowe is Kai's",
+  "names": [
+   "Kai",
+   "Avery",
+   "Marlowe"
+  ],
+  "hop1": "spouse",
+  "hop2": "landlord",
+  "gold": "spouse's landlord",
+  "gold_alt": "landlord of Kai's spouse",
+  "flipped": "landlord's spouse",
+  "id": "relational-t0-s70004-0171-b",
+  "scene": "relational-t0-s70004-0171",
+  "adapt": {
+   "origin": "generated",
+   "tier": "t0",
+   "knobs": {},
+   "change": "original rules (13 professional x 5 kinship relations)",
+   "gate": {
+    "rate": 0.8,
+    "pass": true
+   }
+  }
+ }
+]
