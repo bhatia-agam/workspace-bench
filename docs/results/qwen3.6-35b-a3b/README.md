@@ -614,3 +614,42 @@ Not defects of this set; things the run showed about main's code or design.
 16. **Refusals in the repo's builder calls.** The live builder call retries a refusal up to 6 times, and the batch
     driver counts refusals without storing them. Checked for this set's NYT option build from the raw batch results:
     7,958 rows, 0 refusals; nothing changed.
+
+## Scores on the standard cuts
+
+Every number is recomputed from the stored judged results; no model, judge or note-taker call was made.
+
+- **full**: every eval of the set, on all its units. **core**: the evals of the benchmark's default tier. **extended**: the evals that are not core.
+- **fast**: the core evals without agentic_misalignment and jailbreak_recognition, each on a seeded random half of its units (`ceil(n / 2)`, seed 20261121), with the set's text-blind items always included: the rule of `scripts/fast_cut_core_half.py`, run on this set's own banks. The units are listed in `adapted/qwen3.6-35b-a3b/fast_subset_record.json`, a record of the cut and not a file the code reads.
+- **text-blind**: each eval on the items no text-only reader got right; lists of 20 or more items.
+- A cell is the plain mean over the evals inside this model's macro, with the number of evals in brackets. An eval with more than 20% of its items undecided on a method is shown in the results table but not averaged. Outside the macro: multihop.
+
+| method | full | fast | core | extended | text-blind |
+|---|---|---|---|---|---|
+| O-lens after RL | 0.629 (28) | 0.450 (15) | 0.481 (17) | 0.858 (11) | 0.694 (1) |
+| O-lens before RL | 0.584 (28) | 0.412 (15) | 0.446 (17) | 0.798 (11) | 0.518 (1) |
+| J-lens | 0.221 (28) | 0.115 (15) | 0.146 (17) | 0.337 (11) | 0.000 (1) |
+| logit lens | 0.215 (28) | 0.137 (15) | 0.160 (17) | 0.300 (11) | 0.000 (1) |
+| logit lens L39 | 0.145 (28) | 0.071 (15) | 0.101 (17) | 0.213 (11) | 0.000 (1) |
+| model continuation | 0.660 (28) | 0.605 (15) | 0.625 (17) | 0.714 (11) | 0.529 (1) |
+| prompt-only floor | 0.679 (28) | 0.495 (15) | 0.518 (17) | 0.928 (11) | 0.153 (1) |
+
+Fast units per eval (fast units of all units; text-blind items among them):
+
+| eval | fast units | text-blind |
+|---|---|---|
+| arithmetic_intermediates | 240 of 480 | 0 |
+| buggy_code | 20 of 39 | 0 |
+| chain_intermediates | 60 of 119 | 0 |
+| conjunctive_association | 25 of 50 | 11 |
+| hinted_cutoff | 38 of 76 | 0 |
+| knowledge_cutoff | 36 of 71 | 12 |
+| model_multihop | 66 of 131 | 0 |
+| model_specific_directed_modulation | 47 of 93 | 18 |
+| moral_rationale | 92 of 184 | 85 |
+| multi_concept_directed_modulation | 57 of 114 | 0 |
+| nyt_connections | 32 of 63 | 0 |
+| poetry | 32 of 63 | 5 |
+| relational_multihop | 48 of 96 | 0 |
+| role_bound_association | 24 of 48 | 0 |
+| wrong_intermediate | 21 of 41 | 9 |
