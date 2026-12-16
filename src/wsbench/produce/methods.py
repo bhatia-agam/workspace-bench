@@ -62,8 +62,16 @@ class LogitLens:
 
         b = self._b
         assert b is not None
-        x = b.final_norm(h.to(b.device))  # the model's own norm module, fp32 in, fp32 out
-        vals, ids = torch.topk(x @ self._w_u.T, self.k)
+        # the model's own norm module, fp32 in, fp32 out; a model spread over several GPUs
+        # keeps its norm and its head where the loader put them
+        norm = b.final_norm
+        where = next((p.device for p in norm.parameters()), b.device)
+        if b.streams:  # several residual streams: the stored cell as the final norm's input
+            from wsbench.produce.sharded import head_vector
+
+            h = head_vector(b.model, h, b.streams)
+        x = norm(h.to(where))
+        vals, ids = torch.topk(x.to(self._w_u.device) @ self._w_u.T, self.k)
         return Readout(
             tokens=display_tokens(b.tokenizer, ids.tolist()),
             scores=[round(v, 4) for v in vals.tolist()],

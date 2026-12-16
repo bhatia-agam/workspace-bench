@@ -131,6 +131,7 @@ class Backend:
     tokenizer: Any
     device: str
     model_id: str
+    streams: str = ""  # how several residual streams become one vector (`produce.sharded`)
 
     @classmethod
     def load(
@@ -144,7 +145,23 @@ class Backend:
         import torch
         from transformers import AutoModelForCausalLM
 
+        from wsbench.produce import sharded
+
         tok = load_tokenizer(model_id, revision)
+        row = sharded.setting(model_id, revision)
+        if row is not None:  # a subject spread over every visible GPU (`produce.sharded`)
+            if dtype != "bfloat16":
+                raise SystemExit(
+                    f"{model_id}: loaded over several GPUs with bf16 activations only (dtype=bf16)"
+                )
+            model = sharded.load(model_id, revision)
+            return cls(
+                model=model,
+                tokenizer=tok,
+                device=sharded.input_device(model),
+                model_id=model_id,
+                streams=row.streams,
+            )
         prepare_looped(model_id, revision)
         model = AutoModelForCausalLM.from_pretrained(
             model_id, dtype=getattr(torch, dtype), device_map=device, revision=revision
@@ -259,6 +276,8 @@ class Backend:
         """One forward pass; the residual stream after each requested block, at ``positions``."""
         import torch
 
+        from wsbench.produce.sharded import one_vector
+
         store: dict[int, Any] = {}
         handles = []
         want = torch.tensor(positions, dtype=torch.long)
@@ -266,7 +285,16 @@ class Backend:
         def make(layer: int):
             def hook(_mod, _inp, out):
                 h = out[0] if isinstance(out, tuple) else out
-                store[layer] = h[0, want.to(h.device), :].detach().float().cpu()
+                h = h[0, want.to(h.device)].detach().float()
+                if h.dim() != (3 if self.streams else 2):
+                    got = tuple(out[0].shape) if isinstance(out, tuple) else tuple(out.shape)
+                    raise RuntimeError(
+                        f"block {layer} returned {got}"
+                        f" with streams={self.streams!r}: see wsbench.produce.sharded.SUBJECTS"
+                    )
+                # a subject with several residual streams per block: one vector per position
+                # under its own setting (`produce.sharded`)
+                store[layer] = (one_vector(h, self.streams) if self.streams else h).cpu()
 
             return hook
 

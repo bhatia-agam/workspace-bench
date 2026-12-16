@@ -182,6 +182,7 @@ that starts a remote job says "on Modal".
 | `looped_bundle.py` | Writes the lens bundle of an O-lens trained on a looped subject's unrolled view, for `wsbench read engine=hf`. |
 | `looped_slot_capture.py` | Captures the extra vectors of a lens that reads several vectors per cell, for every plan row of the evals. |
 | `looped_slots_bundle.py` | Writes the lens bundle of an O-lens that reads several vectors per site, for `wsbench read engine=hf`. |
+| `unmerged_bundle.py` | Writes the lens bundle of an O-lens whose adapter is not folded into the subject's weights and whose subject is not copied, for `wsbench read engine=hf`. |
 
 ## The fast subset, the residual map and generated pages
 
