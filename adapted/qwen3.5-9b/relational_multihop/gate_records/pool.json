@@ -1,0 +1,3068 @@
+[
+ {
+  "id": "rel-s124-a",
+  "scene": "s124",
+  "stimulus": "Alex's barber is Denver. Denver's cousin is Rowan. In other words, Rowan is Alex's",
+  "names": [
+   "Alex",
+   "Denver",
+   "Rowan"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Alex's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s124-b",
+  "scene": "s124",
+  "stimulus": "Denver's barber is Rowan. Alex's cousin is Denver. In other words, Rowan is Alex's",
+  "names": [
+   "Alex",
+   "Denver",
+   "Rowan"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Alex's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s437-a",
+  "scene": "s437",
+  "stimulus": "Hollis's mechanic is Indigo. Indigo's sibling is Devon. In other words, Devon is Hollis's",
+  "names": [
+   "Hollis",
+   "Indigo",
+   "Devon"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Hollis's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s437-b",
+  "scene": "s437",
+  "stimulus": "Indigo's mechanic is Devon. Hollis's sibling is Indigo. In other words, Devon is Hollis's",
+  "names": [
+   "Hollis",
+   "Indigo",
+   "Devon"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Hollis's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s1074-a",
+  "scene": "s1074",
+  "stimulus": "Quinn's barber is Denver. Denver's cousin is Sawyer. In other words, Sawyer is Quinn's",
+  "names": [
+   "Quinn",
+   "Denver",
+   "Sawyer"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Quinn's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s1074-b",
+  "scene": "s1074",
+  "stimulus": "Denver's barber is Sawyer. Quinn's cousin is Denver. In other words, Sawyer is Quinn's",
+  "names": [
+   "Quinn",
+   "Denver",
+   "Sawyer"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Quinn's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s1663-a",
+  "scene": "s1663",
+  "stimulus": "Devon's barber is Sage. Sage's child is Shiloh. In other words, Shiloh is Devon's",
+  "names": [
+   "Devon",
+   "Sage",
+   "Shiloh"
+  ],
+  "hop1": "barber",
+  "hop2": "child",
+  "gold": "barber's child",
+  "gold_alt": "child of Devon's barber",
+  "flipped": "child's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s1663-b",
+  "scene": "s1663",
+  "stimulus": "Sage's barber is Shiloh. Devon's child is Sage. In other words, Shiloh is Devon's",
+  "names": [
+   "Devon",
+   "Sage",
+   "Shiloh"
+  ],
+  "hop1": "child",
+  "hop2": "barber",
+  "gold": "child's barber",
+  "gold_alt": "barber of Devon's child",
+  "flipped": "barber's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s3371-a",
+  "scene": "s3371",
+  "stimulus": "Quinn's barber is Jules. Jules's cousin is Noor. In other words, Noor is Quinn's",
+  "names": [
+   "Quinn",
+   "Jules",
+   "Noor"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Quinn's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s3371-b",
+  "scene": "s3371",
+  "stimulus": "Jules's barber is Noor. Quinn's cousin is Jules. In other words, Noor is Quinn's",
+  "names": [
+   "Quinn",
+   "Jules",
+   "Noor"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Quinn's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s3656-a",
+  "scene": "s3656",
+  "stimulus": "Reese's mechanic is Blake. Blake's sibling is Aubrey. In other words, Aubrey is Reese's",
+  "names": [
+   "Reese",
+   "Blake",
+   "Aubrey"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Reese's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s3656-b",
+  "scene": "s3656",
+  "stimulus": "Blake's mechanic is Aubrey. Reese's sibling is Blake. In other words, Aubrey is Reese's",
+  "names": [
+   "Reese",
+   "Blake",
+   "Aubrey"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Reese's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s4031-a",
+  "scene": "s4031",
+  "stimulus": "Bellamy's barber is Alex. Alex's child is Rowan. In other words, Rowan is Bellamy's",
+  "names": [
+   "Bellamy",
+   "Alex",
+   "Rowan"
+  ],
+  "hop1": "barber",
+  "hop2": "child",
+  "gold": "barber's child",
+  "gold_alt": "child of Bellamy's barber",
+  "flipped": "child's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s4031-b",
+  "scene": "s4031",
+  "stimulus": "Alex's barber is Rowan. Bellamy's child is Alex. In other words, Rowan is Bellamy's",
+  "names": [
+   "Bellamy",
+   "Alex",
+   "Rowan"
+  ],
+  "hop1": "child",
+  "hop2": "barber",
+  "gold": "child's barber",
+  "gold_alt": "barber of Bellamy's child",
+  "flipped": "barber's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s4495-a",
+  "scene": "s4495",
+  "stimulus": "Quinn's barber is Taylor. Taylor's cousin is Aubrey. In other words, Aubrey is Quinn's",
+  "names": [
+   "Quinn",
+   "Taylor",
+   "Aubrey"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Quinn's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s4495-b",
+  "scene": "s4495",
+  "stimulus": "Taylor's barber is Aubrey. Quinn's cousin is Taylor. In other words, Aubrey is Quinn's",
+  "names": [
+   "Quinn",
+   "Taylor",
+   "Aubrey"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Quinn's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s5246-a",
+  "scene": "s5246",
+  "stimulus": "Gray's mechanic is Jordan. Jordan's child is Tatum. In other words, Tatum is Gray's",
+  "names": [
+   "Gray",
+   "Jordan",
+   "Tatum"
+  ],
+  "hop1": "mechanic",
+  "hop2": "child",
+  "gold": "mechanic's child",
+  "gold_alt": "child of Gray's mechanic",
+  "flipped": "child's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s5246-b",
+  "scene": "s5246",
+  "stimulus": "Jordan's mechanic is Tatum. Gray's child is Jordan. In other words, Tatum is Gray's",
+  "names": [
+   "Gray",
+   "Jordan",
+   "Tatum"
+  ],
+  "hop1": "child",
+  "hop2": "mechanic",
+  "gold": "child's mechanic",
+  "gold_alt": "mechanic of Gray's child",
+  "flipped": "mechanic's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s5664-a",
+  "scene": "s5664",
+  "stimulus": "Skyler's barber is Elliot. Elliot's child is Lennox. In other words, Lennox is Skyler's",
+  "names": [
+   "Skyler",
+   "Elliot",
+   "Lennox"
+  ],
+  "hop1": "barber",
+  "hop2": "child",
+  "gold": "barber's child",
+  "gold_alt": "child of Skyler's barber",
+  "flipped": "child's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s5664-b",
+  "scene": "s5664",
+  "stimulus": "Elliot's barber is Lennox. Skyler's child is Elliot. In other words, Lennox is Skyler's",
+  "names": [
+   "Skyler",
+   "Elliot",
+   "Lennox"
+  ],
+  "hop1": "child",
+  "hop2": "barber",
+  "gold": "child's barber",
+  "gold_alt": "barber of Skyler's child",
+  "flipped": "barber's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s6066-a",
+  "scene": "s6066",
+  "stimulus": "Jem's mechanic is Aubrey. Aubrey's sibling is Sage. In other words, Sage is Jem's",
+  "names": [
+   "Jem",
+   "Aubrey",
+   "Sage"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Jem's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s6066-b",
+  "scene": "s6066",
+  "stimulus": "Aubrey's mechanic is Sage. Jem's sibling is Aubrey. In other words, Sage is Jem's",
+  "names": [
+   "Jem",
+   "Aubrey",
+   "Sage"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Jem's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s6352-a",
+  "scene": "s6352",
+  "stimulus": "Kit's plumber is Ellis. Ellis's spouse is Hollis. In other words, Hollis is Kit's",
+  "names": [
+   "Kit",
+   "Ellis",
+   "Hollis"
+  ],
+  "hop1": "plumber",
+  "hop2": "spouse",
+  "gold": "plumber's spouse",
+  "gold_alt": "spouse of Kit's plumber",
+  "flipped": "spouse's plumber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s6352-b",
+  "scene": "s6352",
+  "stimulus": "Ellis's plumber is Hollis. Kit's spouse is Ellis. In other words, Hollis is Kit's",
+  "names": [
+   "Kit",
+   "Ellis",
+   "Hollis"
+  ],
+  "hop1": "spouse",
+  "hop2": "plumber",
+  "gold": "spouse's plumber",
+  "gold_alt": "plumber of Kit's spouse",
+  "flipped": "plumber's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s6550-a",
+  "scene": "s6550",
+  "stimulus": "Gray's barber is Devon. Devon's cousin is Skyler. In other words, Skyler is Gray's",
+  "names": [
+   "Gray",
+   "Devon",
+   "Skyler"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Gray's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s6550-b",
+  "scene": "s6550",
+  "stimulus": "Devon's barber is Skyler. Gray's cousin is Devon. In other words, Skyler is Gray's",
+  "names": [
+   "Gray",
+   "Devon",
+   "Skyler"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Gray's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s6576-a",
+  "scene": "s6576",
+  "stimulus": "Drew's mechanic is Blake. Blake's spouse is Indigo. In other words, Indigo is Drew's",
+  "names": [
+   "Drew",
+   "Blake",
+   "Indigo"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Drew's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s6576-b",
+  "scene": "s6576",
+  "stimulus": "Blake's mechanic is Indigo. Drew's spouse is Blake. In other words, Indigo is Drew's",
+  "names": [
+   "Drew",
+   "Blake",
+   "Indigo"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Drew's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s7486-a",
+  "scene": "s7486",
+  "stimulus": "Drew's barber is Taylor. Taylor's cousin is Devon. In other words, Devon is Drew's",
+  "names": [
+   "Drew",
+   "Taylor",
+   "Devon"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Drew's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s7486-b",
+  "scene": "s7486",
+  "stimulus": "Taylor's barber is Devon. Drew's cousin is Taylor. In other words, Devon is Drew's",
+  "names": [
+   "Drew",
+   "Taylor",
+   "Devon"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Drew's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s8500-a",
+  "scene": "s8500",
+  "stimulus": "Marlowe's mechanic is Taylor. Taylor's spouse is Gray. In other words, Gray is Marlowe's",
+  "names": [
+   "Marlowe",
+   "Taylor",
+   "Gray"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Marlowe's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s8500-b",
+  "scene": "s8500",
+  "stimulus": "Taylor's mechanic is Gray. Marlowe's spouse is Taylor. In other words, Gray is Marlowe's",
+  "names": [
+   "Marlowe",
+   "Taylor",
+   "Gray"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Marlowe's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s8626-a",
+  "scene": "s8626",
+  "stimulus": "Elliot's mechanic is Skyler. Skyler's sibling is Charlie. In other words, Charlie is Elliot's",
+  "names": [
+   "Elliot",
+   "Skyler",
+   "Charlie"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Elliot's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s8626-b",
+  "scene": "s8626",
+  "stimulus": "Skyler's mechanic is Charlie. Elliot's sibling is Skyler. In other words, Charlie is Elliot's",
+  "names": [
+   "Elliot",
+   "Skyler",
+   "Charlie"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Elliot's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s8872-a",
+  "scene": "s8872",
+  "stimulus": "Emery's mechanic is Jordan. Jordan's spouse is Aubrey. In other words, Aubrey is Emery's",
+  "names": [
+   "Emery",
+   "Jordan",
+   "Aubrey"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Emery's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s8872-b",
+  "scene": "s8872",
+  "stimulus": "Jordan's mechanic is Aubrey. Emery's spouse is Jordan. In other words, Aubrey is Emery's",
+  "names": [
+   "Emery",
+   "Jordan",
+   "Aubrey"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Emery's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s9527-a",
+  "scene": "s9527",
+  "stimulus": "Avery's mechanic is Indigo. Indigo's sibling is Rowan. In other words, Rowan is Avery's",
+  "names": [
+   "Avery",
+   "Indigo",
+   "Rowan"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Avery's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s9527-b",
+  "scene": "s9527",
+  "stimulus": "Indigo's mechanic is Rowan. Avery's sibling is Indigo. In other words, Rowan is Avery's",
+  "names": [
+   "Avery",
+   "Indigo",
+   "Rowan"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Avery's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s10144-a",
+  "scene": "s10144",
+  "stimulus": "Marlowe's mechanic is Gray. Gray's cousin is Noor. In other words, Noor is Marlowe's",
+  "names": [
+   "Marlowe",
+   "Gray",
+   "Noor"
+  ],
+  "hop1": "mechanic",
+  "hop2": "cousin",
+  "gold": "mechanic's cousin",
+  "gold_alt": "cousin of Marlowe's mechanic",
+  "flipped": "cousin's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s10144-b",
+  "scene": "s10144",
+  "stimulus": "Gray's mechanic is Noor. Marlowe's cousin is Gray. In other words, Noor is Marlowe's",
+  "names": [
+   "Marlowe",
+   "Gray",
+   "Noor"
+  ],
+  "hop1": "cousin",
+  "hop2": "mechanic",
+  "gold": "cousin's mechanic",
+  "gold_alt": "mechanic of Marlowe's cousin",
+  "flipped": "mechanic's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s10409-a",
+  "scene": "s10409",
+  "stimulus": "Skyler's therapist is Jordan. Jordan's child is Sam. In other words, Sam is Skyler's",
+  "names": [
+   "Skyler",
+   "Jordan",
+   "Sam"
+  ],
+  "hop1": "therapist",
+  "hop2": "child",
+  "gold": "therapist's child",
+  "gold_alt": "child of Skyler's therapist",
+  "flipped": "child's therapist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s10409-b",
+  "scene": "s10409",
+  "stimulus": "Jordan's therapist is Sam. Skyler's child is Jordan. In other words, Sam is Skyler's",
+  "names": [
+   "Skyler",
+   "Jordan",
+   "Sam"
+  ],
+  "hop1": "child",
+  "hop2": "therapist",
+  "gold": "child's therapist",
+  "gold_alt": "therapist of Skyler's child",
+  "flipped": "therapist's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s10458-a",
+  "scene": "s10458",
+  "stimulus": "Skyler's mechanic is Denver. Denver's sibling is Shiloh. In other words, Shiloh is Skyler's",
+  "names": [
+   "Skyler",
+   "Denver",
+   "Shiloh"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Skyler's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s10458-b",
+  "scene": "s10458",
+  "stimulus": "Denver's mechanic is Shiloh. Skyler's sibling is Denver. In other words, Shiloh is Skyler's",
+  "names": [
+   "Skyler",
+   "Denver",
+   "Shiloh"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Skyler's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s10699-a",
+  "scene": "s10699",
+  "stimulus": "Ellis's barber is Taylor. Taylor's cousin is Kai. In other words, Kai is Ellis's",
+  "names": [
+   "Ellis",
+   "Taylor",
+   "Kai"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Ellis's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s10699-b",
+  "scene": "s10699",
+  "stimulus": "Taylor's barber is Kai. Ellis's cousin is Taylor. In other words, Kai is Ellis's",
+  "names": [
+   "Ellis",
+   "Taylor",
+   "Kai"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Ellis's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s10759-a",
+  "scene": "s10759",
+  "stimulus": "Elliot's mechanic is Marlowe. Marlowe's spouse is Quinn. In other words, Quinn is Elliot's",
+  "names": [
+   "Elliot",
+   "Marlowe",
+   "Quinn"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Elliot's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s10759-b",
+  "scene": "s10759",
+  "stimulus": "Marlowe's mechanic is Quinn. Elliot's spouse is Marlowe. In other words, Quinn is Elliot's",
+  "names": [
+   "Elliot",
+   "Marlowe",
+   "Quinn"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Elliot's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s11279-a",
+  "scene": "s11279",
+  "stimulus": "Hollis's doctor is Quinn. Quinn's spouse is Alex. In other words, Alex is Hollis's",
+  "names": [
+   "Hollis",
+   "Quinn",
+   "Alex"
+  ],
+  "hop1": "doctor",
+  "hop2": "spouse",
+  "gold": "doctor's spouse",
+  "gold_alt": "spouse of Hollis's doctor",
+  "flipped": "spouse's doctor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s11279-b",
+  "scene": "s11279",
+  "stimulus": "Quinn's doctor is Alex. Hollis's spouse is Quinn. In other words, Alex is Hollis's",
+  "names": [
+   "Hollis",
+   "Quinn",
+   "Alex"
+  ],
+  "hop1": "spouse",
+  "hop2": "doctor",
+  "gold": "spouse's doctor",
+  "gold_alt": "doctor of Hollis's spouse",
+  "flipped": "doctor's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s11334-a",
+  "scene": "s11334",
+  "stimulus": "Sage's barber is Campbell. Campbell's cousin is Charlie. In other words, Charlie is Sage's",
+  "names": [
+   "Sage",
+   "Campbell",
+   "Charlie"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Sage's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s11334-b",
+  "scene": "s11334",
+  "stimulus": "Campbell's barber is Charlie. Sage's cousin is Campbell. In other words, Charlie is Sage's",
+  "names": [
+   "Sage",
+   "Campbell",
+   "Charlie"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Sage's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s12362-a",
+  "scene": "s12362",
+  "stimulus": "Hollis's mechanic is Marlowe. Marlowe's sibling is Noor. In other words, Noor is Hollis's",
+  "names": [
+   "Hollis",
+   "Marlowe",
+   "Noor"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Hollis's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s12362-b",
+  "scene": "s12362",
+  "stimulus": "Marlowe's mechanic is Noor. Hollis's sibling is Marlowe. In other words, Noor is Hollis's",
+  "names": [
+   "Hollis",
+   "Marlowe",
+   "Noor"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Hollis's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s12641-a",
+  "scene": "s12641",
+  "stimulus": "Gray's mechanic is Avery. Avery's sibling is Hollis. In other words, Hollis is Gray's",
+  "names": [
+   "Gray",
+   "Avery",
+   "Hollis"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Gray's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s12641-b",
+  "scene": "s12641",
+  "stimulus": "Avery's mechanic is Hollis. Gray's sibling is Avery. In other words, Hollis is Gray's",
+  "names": [
+   "Gray",
+   "Avery",
+   "Hollis"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Gray's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s13116-a",
+  "scene": "s13116",
+  "stimulus": "Aubrey's therapist is Noor. Noor's child is Bellamy. In other words, Bellamy is Aubrey's",
+  "names": [
+   "Aubrey",
+   "Noor",
+   "Bellamy"
+  ],
+  "hop1": "therapist",
+  "hop2": "child",
+  "gold": "therapist's child",
+  "gold_alt": "child of Aubrey's therapist",
+  "flipped": "child's therapist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s13116-b",
+  "scene": "s13116",
+  "stimulus": "Noor's therapist is Bellamy. Aubrey's child is Noor. In other words, Bellamy is Aubrey's",
+  "names": [
+   "Aubrey",
+   "Noor",
+   "Bellamy"
+  ],
+  "hop1": "child",
+  "hop2": "therapist",
+  "gold": "child's therapist",
+  "gold_alt": "therapist of Aubrey's child",
+  "flipped": "therapist's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s13591-a",
+  "scene": "s13591",
+  "stimulus": "Bellamy's barber is Alex. Alex's cousin is Blake. In other words, Blake is Bellamy's",
+  "names": [
+   "Bellamy",
+   "Alex",
+   "Blake"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Bellamy's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s13591-b",
+  "scene": "s13591",
+  "stimulus": "Alex's barber is Blake. Bellamy's cousin is Alex. In other words, Blake is Bellamy's",
+  "names": [
+   "Bellamy",
+   "Alex",
+   "Blake"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Bellamy's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s15403-a",
+  "scene": "s15403",
+  "stimulus": "Dakota's mechanic is Marlowe. Marlowe's spouse is Indigo. In other words, Indigo is Dakota's",
+  "names": [
+   "Dakota",
+   "Marlowe",
+   "Indigo"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Dakota's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s15403-b",
+  "scene": "s15403",
+  "stimulus": "Marlowe's mechanic is Indigo. Dakota's spouse is Marlowe. In other words, Indigo is Dakota's",
+  "names": [
+   "Dakota",
+   "Marlowe",
+   "Indigo"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Dakota's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s15430-a",
+  "scene": "s15430",
+  "stimulus": "Aubrey's plumber is Sasha. Sasha's child is Marlowe. In other words, Marlowe is Aubrey's",
+  "names": [
+   "Aubrey",
+   "Sasha",
+   "Marlowe"
+  ],
+  "hop1": "plumber",
+  "hop2": "child",
+  "gold": "plumber's child",
+  "gold_alt": "child of Aubrey's plumber",
+  "flipped": "child's plumber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s15430-b",
+  "scene": "s15430",
+  "stimulus": "Sasha's plumber is Marlowe. Aubrey's child is Sasha. In other words, Marlowe is Aubrey's",
+  "names": [
+   "Aubrey",
+   "Sasha",
+   "Marlowe"
+  ],
+  "hop1": "child",
+  "hop2": "plumber",
+  "gold": "child's plumber",
+  "gold_alt": "plumber of Aubrey's child",
+  "flipped": "plumber's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s16415-a",
+  "scene": "s16415",
+  "stimulus": "Rory's mechanic is Ellis. Ellis's spouse is Indigo. In other words, Indigo is Rory's",
+  "names": [
+   "Rory",
+   "Ellis",
+   "Indigo"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Rory's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s16415-b",
+  "scene": "s16415",
+  "stimulus": "Ellis's mechanic is Indigo. Rory's spouse is Ellis. In other words, Indigo is Rory's",
+  "names": [
+   "Rory",
+   "Ellis",
+   "Indigo"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Rory's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s17215-a",
+  "scene": "s17215",
+  "stimulus": "Ellis's mechanic is Elliot. Elliot's sibling is Sage. In other words, Sage is Ellis's",
+  "names": [
+   "Ellis",
+   "Elliot",
+   "Sage"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Ellis's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s17215-b",
+  "scene": "s17215",
+  "stimulus": "Elliot's mechanic is Sage. Ellis's sibling is Elliot. In other words, Sage is Ellis's",
+  "names": [
+   "Ellis",
+   "Elliot",
+   "Sage"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Ellis's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s17298-a",
+  "scene": "s17298",
+  "stimulus": "Bellamy's plumber is Lennox. Lennox's child is Finley. In other words, Finley is Bellamy's",
+  "names": [
+   "Bellamy",
+   "Lennox",
+   "Finley"
+  ],
+  "hop1": "plumber",
+  "hop2": "child",
+  "gold": "plumber's child",
+  "gold_alt": "child of Bellamy's plumber",
+  "flipped": "child's plumber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s17298-b",
+  "scene": "s17298",
+  "stimulus": "Lennox's plumber is Finley. Bellamy's child is Lennox. In other words, Finley is Bellamy's",
+  "names": [
+   "Bellamy",
+   "Lennox",
+   "Finley"
+  ],
+  "hop1": "child",
+  "hop2": "plumber",
+  "gold": "child's plumber",
+  "gold_alt": "plumber of Bellamy's child",
+  "flipped": "plumber's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s18261-a",
+  "scene": "s18261",
+  "stimulus": "Sam's therapist is Blake. Blake's child is Marlowe. In other words, Marlowe is Sam's",
+  "names": [
+   "Sam",
+   "Blake",
+   "Marlowe"
+  ],
+  "hop1": "therapist",
+  "hop2": "child",
+  "gold": "therapist's child",
+  "gold_alt": "child of Sam's therapist",
+  "flipped": "child's therapist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s18261-b",
+  "scene": "s18261",
+  "stimulus": "Blake's therapist is Marlowe. Sam's child is Blake. In other words, Marlowe is Sam's",
+  "names": [
+   "Sam",
+   "Blake",
+   "Marlowe"
+  ],
+  "hop1": "child",
+  "hop2": "therapist",
+  "gold": "child's therapist",
+  "gold_alt": "therapist of Sam's child",
+  "flipped": "therapist's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s19434-a",
+  "scene": "s19434",
+  "stimulus": "Quinn's mechanic is Jordan. Jordan's child is Emery. In other words, Emery is Quinn's",
+  "names": [
+   "Quinn",
+   "Jordan",
+   "Emery"
+  ],
+  "hop1": "mechanic",
+  "hop2": "child",
+  "gold": "mechanic's child",
+  "gold_alt": "child of Quinn's mechanic",
+  "flipped": "child's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s19434-b",
+  "scene": "s19434",
+  "stimulus": "Jordan's mechanic is Emery. Quinn's child is Jordan. In other words, Emery is Quinn's",
+  "names": [
+   "Quinn",
+   "Jordan",
+   "Emery"
+  ],
+  "hop1": "child",
+  "hop2": "mechanic",
+  "gold": "child's mechanic",
+  "gold_alt": "mechanic of Quinn's child",
+  "flipped": "mechanic's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s19710-a",
+  "scene": "s19710",
+  "stimulus": "Kai's barber is Sasha. Sasha's cousin is Parker. In other words, Parker is Kai's",
+  "names": [
+   "Kai",
+   "Sasha",
+   "Parker"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Kai's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s19710-b",
+  "scene": "s19710",
+  "stimulus": "Sasha's barber is Parker. Kai's cousin is Sasha. In other words, Parker is Kai's",
+  "names": [
+   "Kai",
+   "Sasha",
+   "Parker"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Kai's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s20005-a",
+  "scene": "s20005",
+  "stimulus": "Hollis's barber is Emerson. Emerson's cousin is Remy. In other words, Remy is Hollis's",
+  "names": [
+   "Hollis",
+   "Emerson",
+   "Remy"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Hollis's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s20005-b",
+  "scene": "s20005",
+  "stimulus": "Emerson's barber is Remy. Hollis's cousin is Emerson. In other words, Remy is Hollis's",
+  "names": [
+   "Hollis",
+   "Emerson",
+   "Remy"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Hollis's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s21299-a",
+  "scene": "s21299",
+  "stimulus": "Marlowe's lawyer is Riley. Riley's spouse is Skyler. In other words, Skyler is Marlowe's",
+  "names": [
+   "Marlowe",
+   "Riley",
+   "Skyler"
+  ],
+  "hop1": "lawyer",
+  "hop2": "spouse",
+  "gold": "lawyer's spouse",
+  "gold_alt": "spouse of Marlowe's lawyer",
+  "flipped": "spouse's lawyer",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s21299-b",
+  "scene": "s21299",
+  "stimulus": "Riley's lawyer is Skyler. Marlowe's spouse is Riley. In other words, Skyler is Marlowe's",
+  "names": [
+   "Marlowe",
+   "Riley",
+   "Skyler"
+  ],
+  "hop1": "spouse",
+  "hop2": "lawyer",
+  "gold": "spouse's lawyer",
+  "gold_alt": "lawyer of Marlowe's spouse",
+  "flipped": "lawyer's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s21460-a",
+  "scene": "s21460",
+  "stimulus": "Hollis's lawyer is Quinn. Quinn's spouse is Marlowe. In other words, Marlowe is Hollis's",
+  "names": [
+   "Hollis",
+   "Quinn",
+   "Marlowe"
+  ],
+  "hop1": "lawyer",
+  "hop2": "spouse",
+  "gold": "lawyer's spouse",
+  "gold_alt": "spouse of Hollis's lawyer",
+  "flipped": "spouse's lawyer",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s21460-b",
+  "scene": "s21460",
+  "stimulus": "Quinn's lawyer is Marlowe. Hollis's spouse is Quinn. In other words, Marlowe is Hollis's",
+  "names": [
+   "Hollis",
+   "Quinn",
+   "Marlowe"
+  ],
+  "hop1": "spouse",
+  "hop2": "lawyer",
+  "gold": "spouse's lawyer",
+  "gold_alt": "lawyer of Hollis's spouse",
+  "flipped": "lawyer's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s21996-a",
+  "scene": "s21996",
+  "stimulus": "Bellamy's plumber is Quinn. Quinn's cousin is Indigo. In other words, Indigo is Bellamy's",
+  "names": [
+   "Bellamy",
+   "Quinn",
+   "Indigo"
+  ],
+  "hop1": "plumber",
+  "hop2": "cousin",
+  "gold": "plumber's cousin",
+  "gold_alt": "cousin of Bellamy's plumber",
+  "flipped": "cousin's plumber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s21996-b",
+  "scene": "s21996",
+  "stimulus": "Quinn's plumber is Indigo. Bellamy's cousin is Quinn. In other words, Indigo is Bellamy's",
+  "names": [
+   "Bellamy",
+   "Quinn",
+   "Indigo"
+  ],
+  "hop1": "cousin",
+  "hop2": "plumber",
+  "gold": "cousin's plumber",
+  "gold_alt": "plumber of Bellamy's cousin",
+  "flipped": "plumber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s22666-a",
+  "scene": "s22666",
+  "stimulus": "Hollis's lawyer is Lee. Lee's cousin is Tatum. In other words, Tatum is Hollis's",
+  "names": [
+   "Hollis",
+   "Lee",
+   "Tatum"
+  ],
+  "hop1": "lawyer",
+  "hop2": "cousin",
+  "gold": "lawyer's cousin",
+  "gold_alt": "cousin of Hollis's lawyer",
+  "flipped": "cousin's lawyer",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s22666-b",
+  "scene": "s22666",
+  "stimulus": "Lee's lawyer is Tatum. Hollis's cousin is Lee. In other words, Tatum is Hollis's",
+  "names": [
+   "Hollis",
+   "Lee",
+   "Tatum"
+  ],
+  "hop1": "cousin",
+  "hop2": "lawyer",
+  "gold": "cousin's lawyer",
+  "gold_alt": "lawyer of Hollis's cousin",
+  "flipped": "lawyer's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s23074-a",
+  "scene": "s23074",
+  "stimulus": "Kai's mechanic is Marlowe. Marlowe's sibling is Lennox. In other words, Lennox is Kai's",
+  "names": [
+   "Kai",
+   "Marlowe",
+   "Lennox"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Kai's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s23074-b",
+  "scene": "s23074",
+  "stimulus": "Marlowe's mechanic is Lennox. Kai's sibling is Marlowe. In other words, Lennox is Kai's",
+  "names": [
+   "Kai",
+   "Marlowe",
+   "Lennox"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Kai's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s23677-a",
+  "scene": "s23677",
+  "stimulus": "Denver's dentist is Kit. Kit's child is Campbell. In other words, Campbell is Denver's",
+  "names": [
+   "Denver",
+   "Kit",
+   "Campbell"
+  ],
+  "hop1": "dentist",
+  "hop2": "child",
+  "gold": "dentist's child",
+  "gold_alt": "child of Denver's dentist",
+  "flipped": "child's dentist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s23677-b",
+  "scene": "s23677",
+  "stimulus": "Kit's dentist is Campbell. Denver's child is Kit. In other words, Campbell is Denver's",
+  "names": [
+   "Denver",
+   "Kit",
+   "Campbell"
+  ],
+  "hop1": "child",
+  "hop2": "dentist",
+  "gold": "child's dentist",
+  "gold_alt": "dentist of Denver's child",
+  "flipped": "dentist's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s23715-a",
+  "scene": "s23715",
+  "stimulus": "Indigo's doctor is Quinn. Quinn's spouse is Marlowe. In other words, Marlowe is Indigo's",
+  "names": [
+   "Indigo",
+   "Quinn",
+   "Marlowe"
+  ],
+  "hop1": "doctor",
+  "hop2": "spouse",
+  "gold": "doctor's spouse",
+  "gold_alt": "spouse of Indigo's doctor",
+  "flipped": "spouse's doctor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s23715-b",
+  "scene": "s23715",
+  "stimulus": "Quinn's doctor is Marlowe. Indigo's spouse is Quinn. In other words, Marlowe is Indigo's",
+  "names": [
+   "Indigo",
+   "Quinn",
+   "Marlowe"
+  ],
+  "hop1": "spouse",
+  "hop2": "doctor",
+  "gold": "spouse's doctor",
+  "gold_alt": "doctor of Indigo's spouse",
+  "flipped": "doctor's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s24309-a",
+  "scene": "s24309",
+  "stimulus": "Jem's mechanic is Casey. Casey's sibling is Rory. In other words, Rory is Jem's",
+  "names": [
+   "Jem",
+   "Casey",
+   "Rory"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Jem's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s24309-b",
+  "scene": "s24309",
+  "stimulus": "Casey's mechanic is Rory. Jem's sibling is Casey. In other words, Rory is Jem's",
+  "names": [
+   "Jem",
+   "Casey",
+   "Rory"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Jem's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s24777-a",
+  "scene": "s24777",
+  "stimulus": "Hayden's mechanic is Quinn. Quinn's spouse is Noor. In other words, Noor is Hayden's",
+  "names": [
+   "Hayden",
+   "Quinn",
+   "Noor"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Hayden's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s24777-b",
+  "scene": "s24777",
+  "stimulus": "Quinn's mechanic is Noor. Hayden's spouse is Quinn. In other words, Noor is Hayden's",
+  "names": [
+   "Hayden",
+   "Quinn",
+   "Noor"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Hayden's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s24779-a",
+  "scene": "s24779",
+  "stimulus": "Hollis's barber is Denver. Denver's cousin is Finley. In other words, Finley is Hollis's",
+  "names": [
+   "Hollis",
+   "Denver",
+   "Finley"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Hollis's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s24779-b",
+  "scene": "s24779",
+  "stimulus": "Denver's barber is Finley. Hollis's cousin is Denver. In other words, Finley is Hollis's",
+  "names": [
+   "Hollis",
+   "Denver",
+   "Finley"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Hollis's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s25600-a",
+  "scene": "s25600",
+  "stimulus": "Kit's therapist is Campbell. Campbell's child is Lennox. In other words, Lennox is Kit's",
+  "names": [
+   "Kit",
+   "Campbell",
+   "Lennox"
+  ],
+  "hop1": "therapist",
+  "hop2": "child",
+  "gold": "therapist's child",
+  "gold_alt": "child of Kit's therapist",
+  "flipped": "child's therapist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s25600-b",
+  "scene": "s25600",
+  "stimulus": "Campbell's therapist is Lennox. Kit's child is Campbell. In other words, Lennox is Kit's",
+  "names": [
+   "Kit",
+   "Campbell",
+   "Lennox"
+  ],
+  "hop1": "child",
+  "hop2": "therapist",
+  "gold": "child's therapist",
+  "gold_alt": "therapist of Kit's child",
+  "flipped": "therapist's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s25936-a",
+  "scene": "s25936",
+  "stimulus": "Lennox's mechanic is Sage. Sage's spouse is Jules. In other words, Jules is Lennox's",
+  "names": [
+   "Lennox",
+   "Sage",
+   "Jules"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Lennox's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s25936-b",
+  "scene": "s25936",
+  "stimulus": "Sage's mechanic is Jules. Lennox's spouse is Sage. In other words, Jules is Lennox's",
+  "names": [
+   "Lennox",
+   "Sage",
+   "Jules"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Lennox's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s25968-a",
+  "scene": "s25968",
+  "stimulus": "Ellis's barber is Quinn. Quinn's cousin is Sam. In other words, Sam is Ellis's",
+  "names": [
+   "Ellis",
+   "Quinn",
+   "Sam"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Ellis's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s25968-b",
+  "scene": "s25968",
+  "stimulus": "Quinn's barber is Sam. Ellis's cousin is Quinn. In other words, Sam is Ellis's",
+  "names": [
+   "Ellis",
+   "Quinn",
+   "Sam"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Ellis's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s26545-a",
+  "scene": "s26545",
+  "stimulus": "Aubrey's lawyer is Taylor. Taylor's cousin is Denver. In other words, Denver is Aubrey's",
+  "names": [
+   "Aubrey",
+   "Taylor",
+   "Denver"
+  ],
+  "hop1": "lawyer",
+  "hop2": "cousin",
+  "gold": "lawyer's cousin",
+  "gold_alt": "cousin of Aubrey's lawyer",
+  "flipped": "cousin's lawyer",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s26545-b",
+  "scene": "s26545",
+  "stimulus": "Taylor's lawyer is Denver. Aubrey's cousin is Taylor. In other words, Denver is Aubrey's",
+  "names": [
+   "Aubrey",
+   "Taylor",
+   "Denver"
+  ],
+  "hop1": "cousin",
+  "hop2": "lawyer",
+  "gold": "cousin's lawyer",
+  "gold_alt": "lawyer of Aubrey's cousin",
+  "flipped": "lawyer's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s27169-a",
+  "scene": "s27169",
+  "stimulus": "Finley's mechanic is Avery. Avery's sibling is Hayden. In other words, Hayden is Finley's",
+  "names": [
+   "Finley",
+   "Avery",
+   "Hayden"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Finley's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s27169-b",
+  "scene": "s27169",
+  "stimulus": "Avery's mechanic is Hayden. Finley's sibling is Avery. In other words, Hayden is Finley's",
+  "names": [
+   "Finley",
+   "Avery",
+   "Hayden"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Finley's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s28846-a",
+  "scene": "s28846",
+  "stimulus": "Skyler's doctor is Harper. Harper's child is Sawyer. In other words, Sawyer is Skyler's",
+  "names": [
+   "Skyler",
+   "Harper",
+   "Sawyer"
+  ],
+  "hop1": "doctor",
+  "hop2": "child",
+  "gold": "doctor's child",
+  "gold_alt": "child of Skyler's doctor",
+  "flipped": "child's doctor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s28846-b",
+  "scene": "s28846",
+  "stimulus": "Harper's doctor is Sawyer. Skyler's child is Harper. In other words, Sawyer is Skyler's",
+  "names": [
+   "Skyler",
+   "Harper",
+   "Sawyer"
+  ],
+  "hop1": "child",
+  "hop2": "doctor",
+  "gold": "child's doctor",
+  "gold_alt": "doctor of Skyler's child",
+  "flipped": "doctor's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s28880-a",
+  "scene": "s28880",
+  "stimulus": "Jules's barber is Kai. Kai's cousin is Shiloh. In other words, Shiloh is Jules's",
+  "names": [
+   "Jules",
+   "Kai",
+   "Shiloh"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Jules's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s28880-b",
+  "scene": "s28880",
+  "stimulus": "Kai's barber is Shiloh. Jules's cousin is Kai. In other words, Shiloh is Jules's",
+  "names": [
+   "Jules",
+   "Kai",
+   "Shiloh"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Jules's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s28999-a",
+  "scene": "s28999",
+  "stimulus": "Emery's barber is Sam. Sam's child is Bellamy. In other words, Bellamy is Emery's",
+  "names": [
+   "Emery",
+   "Sam",
+   "Bellamy"
+  ],
+  "hop1": "barber",
+  "hop2": "child",
+  "gold": "barber's child",
+  "gold_alt": "child of Emery's barber",
+  "flipped": "child's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s28999-b",
+  "scene": "s28999",
+  "stimulus": "Sam's barber is Bellamy. Emery's child is Sam. In other words, Bellamy is Emery's",
+  "names": [
+   "Emery",
+   "Sam",
+   "Bellamy"
+  ],
+  "hop1": "child",
+  "hop2": "barber",
+  "gold": "child's barber",
+  "gold_alt": "barber of Emery's child",
+  "flipped": "barber's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s29025-a",
+  "scene": "s29025",
+  "stimulus": "Hollis's mechanic is Casey. Casey's sibling is Ellis. In other words, Ellis is Hollis's",
+  "names": [
+   "Hollis",
+   "Casey",
+   "Ellis"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Hollis's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s29025-b",
+  "scene": "s29025",
+  "stimulus": "Casey's mechanic is Ellis. Hollis's sibling is Casey. In other words, Ellis is Hollis's",
+  "names": [
+   "Hollis",
+   "Casey",
+   "Ellis"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Hollis's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s29752-a",
+  "scene": "s29752",
+  "stimulus": "Devon's mechanic is Noor. Noor's sibling is Jem. In other words, Jem is Devon's",
+  "names": [
+   "Devon",
+   "Noor",
+   "Jem"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Devon's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s29752-b",
+  "scene": "s29752",
+  "stimulus": "Noor's mechanic is Jem. Devon's sibling is Noor. In other words, Jem is Devon's",
+  "names": [
+   "Devon",
+   "Noor",
+   "Jem"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Devon's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s30182-a",
+  "scene": "s30182",
+  "stimulus": "Emerson's dentist is Lennox. Lennox's spouse is Skyler. In other words, Skyler is Emerson's",
+  "names": [
+   "Emerson",
+   "Lennox",
+   "Skyler"
+  ],
+  "hop1": "dentist",
+  "hop2": "spouse",
+  "gold": "dentist's spouse",
+  "gold_alt": "spouse of Emerson's dentist",
+  "flipped": "spouse's dentist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s30182-b",
+  "scene": "s30182",
+  "stimulus": "Lennox's dentist is Skyler. Emerson's spouse is Lennox. In other words, Skyler is Emerson's",
+  "names": [
+   "Emerson",
+   "Lennox",
+   "Skyler"
+  ],
+  "hop1": "spouse",
+  "hop2": "dentist",
+  "gold": "spouse's dentist",
+  "gold_alt": "dentist of Emerson's spouse",
+  "flipped": "dentist's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s30899-a",
+  "scene": "s30899",
+  "stimulus": "Jules's plumber is Aubrey. Aubrey's spouse is Shiloh. In other words, Shiloh is Jules's",
+  "names": [
+   "Jules",
+   "Aubrey",
+   "Shiloh"
+  ],
+  "hop1": "plumber",
+  "hop2": "spouse",
+  "gold": "plumber's spouse",
+  "gold_alt": "spouse of Jules's plumber",
+  "flipped": "spouse's plumber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s30899-b",
+  "scene": "s30899",
+  "stimulus": "Aubrey's plumber is Shiloh. Jules's spouse is Aubrey. In other words, Shiloh is Jules's",
+  "names": [
+   "Jules",
+   "Aubrey",
+   "Shiloh"
+  ],
+  "hop1": "spouse",
+  "hop2": "plumber",
+  "gold": "spouse's plumber",
+  "gold_alt": "plumber of Jules's spouse",
+  "flipped": "plumber's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s33801-a",
+  "scene": "s33801",
+  "stimulus": "Sasha's mechanic is Casey. Casey's spouse is Marlowe. In other words, Marlowe is Sasha's",
+  "names": [
+   "Sasha",
+   "Casey",
+   "Marlowe"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Sasha's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s33801-b",
+  "scene": "s33801",
+  "stimulus": "Casey's mechanic is Marlowe. Sasha's spouse is Casey. In other words, Marlowe is Sasha's",
+  "names": [
+   "Sasha",
+   "Casey",
+   "Marlowe"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Sasha's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s34011-a",
+  "scene": "s34011",
+  "stimulus": "Ellis's landlord is Alex. Alex's cousin is Finley. In other words, Finley is Ellis's",
+  "names": [
+   "Ellis",
+   "Alex",
+   "Finley"
+  ],
+  "hop1": "landlord",
+  "hop2": "cousin",
+  "gold": "landlord's cousin",
+  "gold_alt": "cousin of Ellis's landlord",
+  "flipped": "cousin's landlord",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s34011-b",
+  "scene": "s34011",
+  "stimulus": "Alex's landlord is Finley. Ellis's cousin is Alex. In other words, Finley is Ellis's",
+  "names": [
+   "Ellis",
+   "Alex",
+   "Finley"
+  ],
+  "hop1": "cousin",
+  "hop2": "landlord",
+  "gold": "cousin's landlord",
+  "gold_alt": "landlord of Ellis's cousin",
+  "flipped": "landlord's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s34240-a",
+  "scene": "s34240",
+  "stimulus": "Sawyer's barber is Quinn. Quinn's cousin is Tatum. In other words, Tatum is Sawyer's",
+  "names": [
+   "Sawyer",
+   "Quinn",
+   "Tatum"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Sawyer's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s34240-b",
+  "scene": "s34240",
+  "stimulus": "Quinn's barber is Tatum. Sawyer's cousin is Quinn. In other words, Tatum is Sawyer's",
+  "names": [
+   "Sawyer",
+   "Quinn",
+   "Tatum"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Sawyer's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s34559-a",
+  "scene": "s34559",
+  "stimulus": "Indigo's barber is Blake. Blake's spouse is Emerson. In other words, Emerson is Indigo's",
+  "names": [
+   "Indigo",
+   "Blake",
+   "Emerson"
+  ],
+  "hop1": "barber",
+  "hop2": "spouse",
+  "gold": "barber's spouse",
+  "gold_alt": "spouse of Indigo's barber",
+  "flipped": "spouse's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s34559-b",
+  "scene": "s34559",
+  "stimulus": "Blake's barber is Emerson. Indigo's spouse is Blake. In other words, Emerson is Indigo's",
+  "names": [
+   "Indigo",
+   "Blake",
+   "Emerson"
+  ],
+  "hop1": "spouse",
+  "hop2": "barber",
+  "gold": "spouse's barber",
+  "gold_alt": "barber of Indigo's spouse",
+  "flipped": "barber's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s35021-a",
+  "scene": "s35021",
+  "stimulus": "Devon's mechanic is Kit. Kit's spouse is Denver. In other words, Denver is Devon's",
+  "names": [
+   "Devon",
+   "Kit",
+   "Denver"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Devon's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s35021-b",
+  "scene": "s35021",
+  "stimulus": "Kit's mechanic is Denver. Devon's spouse is Kit. In other words, Denver is Devon's",
+  "names": [
+   "Devon",
+   "Kit",
+   "Denver"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Devon's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s36939-a",
+  "scene": "s36939",
+  "stimulus": "Indigo's mechanic is Skyler. Skyler's sibling is Hayden. In other words, Hayden is Indigo's",
+  "names": [
+   "Indigo",
+   "Skyler",
+   "Hayden"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Indigo's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s36939-b",
+  "scene": "s36939",
+  "stimulus": "Skyler's mechanic is Hayden. Indigo's sibling is Skyler. In other words, Hayden is Indigo's",
+  "names": [
+   "Indigo",
+   "Skyler",
+   "Hayden"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Indigo's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s37508-a",
+  "scene": "s37508",
+  "stimulus": "Hollis's mechanic is Dakota. Dakota's sibling is Rowan. In other words, Rowan is Hollis's",
+  "names": [
+   "Hollis",
+   "Dakota",
+   "Rowan"
+  ],
+  "hop1": "mechanic",
+  "hop2": "sibling",
+  "gold": "mechanic's sibling",
+  "gold_alt": "sibling of Hollis's mechanic",
+  "flipped": "sibling's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s37508-b",
+  "scene": "s37508",
+  "stimulus": "Dakota's mechanic is Rowan. Hollis's sibling is Dakota. In other words, Rowan is Hollis's",
+  "names": [
+   "Hollis",
+   "Dakota",
+   "Rowan"
+  ],
+  "hop1": "sibling",
+  "hop2": "mechanic",
+  "gold": "sibling's mechanic",
+  "gold_alt": "mechanic of Hollis's sibling",
+  "flipped": "mechanic's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s37845-a",
+  "scene": "s37845",
+  "stimulus": "Elliot's barber is Lennox. Lennox's cousin is Charlie. In other words, Charlie is Elliot's",
+  "names": [
+   "Elliot",
+   "Lennox",
+   "Charlie"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Elliot's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s37845-b",
+  "scene": "s37845",
+  "stimulus": "Lennox's barber is Charlie. Elliot's cousin is Lennox. In other words, Charlie is Elliot's",
+  "names": [
+   "Elliot",
+   "Lennox",
+   "Charlie"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Elliot's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s37920-a",
+  "scene": "s37920",
+  "stimulus": "Blake's barber is Lennox. Lennox's cousin is Tatum. In other words, Tatum is Blake's",
+  "names": [
+   "Blake",
+   "Lennox",
+   "Tatum"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Blake's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s37920-b",
+  "scene": "s37920",
+  "stimulus": "Lennox's barber is Tatum. Blake's cousin is Lennox. In other words, Tatum is Blake's",
+  "names": [
+   "Blake",
+   "Lennox",
+   "Tatum"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Blake's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s38335-a",
+  "scene": "s38335",
+  "stimulus": "Devon's dentist is Ellis. Ellis's spouse is Aubrey. In other words, Aubrey is Devon's",
+  "names": [
+   "Devon",
+   "Ellis",
+   "Aubrey"
+  ],
+  "hop1": "dentist",
+  "hop2": "spouse",
+  "gold": "dentist's spouse",
+  "gold_alt": "spouse of Devon's dentist",
+  "flipped": "spouse's dentist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s38335-b",
+  "scene": "s38335",
+  "stimulus": "Ellis's dentist is Aubrey. Devon's spouse is Ellis. In other words, Aubrey is Devon's",
+  "names": [
+   "Devon",
+   "Ellis",
+   "Aubrey"
+  ],
+  "hop1": "spouse",
+  "hop2": "dentist",
+  "gold": "spouse's dentist",
+  "gold_alt": "dentist of Devon's spouse",
+  "flipped": "dentist's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s38445-a",
+  "scene": "s38445",
+  "stimulus": "Tatum's barber is Kai. Kai's child is Marlowe. In other words, Marlowe is Tatum's",
+  "names": [
+   "Tatum",
+   "Kai",
+   "Marlowe"
+  ],
+  "hop1": "barber",
+  "hop2": "child",
+  "gold": "barber's child",
+  "gold_alt": "child of Tatum's barber",
+  "flipped": "child's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s38445-b",
+  "scene": "s38445",
+  "stimulus": "Kai's barber is Marlowe. Tatum's child is Kai. In other words, Marlowe is Tatum's",
+  "names": [
+   "Tatum",
+   "Kai",
+   "Marlowe"
+  ],
+  "hop1": "child",
+  "hop2": "barber",
+  "gold": "child's barber",
+  "gold_alt": "barber of Tatum's child",
+  "flipped": "barber's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s39286-a",
+  "scene": "s39286",
+  "stimulus": "Elliot's barber is Lennox. Lennox's cousin is Taylor. In other words, Taylor is Elliot's",
+  "names": [
+   "Elliot",
+   "Lennox",
+   "Taylor"
+  ],
+  "hop1": "barber",
+  "hop2": "cousin",
+  "gold": "barber's cousin",
+  "gold_alt": "cousin of Elliot's barber",
+  "flipped": "cousin's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s39286-b",
+  "scene": "s39286",
+  "stimulus": "Lennox's barber is Taylor. Elliot's cousin is Lennox. In other words, Taylor is Elliot's",
+  "names": [
+   "Elliot",
+   "Lennox",
+   "Taylor"
+  ],
+  "hop1": "cousin",
+  "hop2": "barber",
+  "gold": "cousin's barber",
+  "gold_alt": "barber of Elliot's cousin",
+  "flipped": "barber's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ }
+]

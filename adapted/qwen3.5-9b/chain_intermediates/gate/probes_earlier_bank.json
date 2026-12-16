@@ -1,0 +1,2314 @@
+{
+ "chain-d3p-0707": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nAdd 6.\nSubtract 5.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 23
+  },
+  "pre2": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nAdd 6.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 29
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nAdd 6.\nSubtract 5.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26,
+   "first": "Add 4."
+  }
+ },
+ "chain-w2-d3p-0450": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nAdd 6.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 66
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 30
+  },
+  "pre2": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 60
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nThe starting number is 60. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 66
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nDouble it.\nAdd 6.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 96,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-w2-d3p-0552": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nAdd 6.\nAdd 5.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 13
+  },
+  "pre2": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nAdd 6.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 19
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nAdd 6.\nAdd 5.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22,
+   "first": "Subtract 4."
+  }
+ },
+ "chain-d2p-0227": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 2.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 14
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 16
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 14
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 2.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-d2p-0330": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nAdd 5.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 16
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nAdd 5.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 23,
+   "first": "Subtract 6."
+  }
+ },
+ "chain-d2p-0352": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nDouble it.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 42
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 42
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 28,
+   "first": "Double it."
+  }
+ },
+ "chain-d2p-0360": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 32
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 16
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 32
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nDouble it.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 48,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-d2p-0370": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 4.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 32
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 36
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 36. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 32
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 4.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 20,
+   "first": "Double it."
+  }
+ },
+ "chain-d2p-0377": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nSubtract 3.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 36
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nThe starting number is 36. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nSubtract 3.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 31,
+   "first": "Add 6."
+  }
+ },
+ "chain-d2p-0396": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 48
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 48
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nDouble it.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 72,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-w2-d2p-0003": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nSubtract 5.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 14
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 19
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 14
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nSubtract 5.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12,
+   "first": "Subtract 9."
+  }
+ },
+ "chain-w2-d2p-0004": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 7.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 67
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 60
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nThe starting number is 60. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 67
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 7.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 97,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-w2-d2p-0021": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 5.\nThe starting number is 20. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 45
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 20. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nThe starting number is 40. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 45
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 5.\nThe starting number is 20. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 65,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-w2-d2p-0066": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nSubtract 4.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 19
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nSubtract 4.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 17,
+   "first": "Subtract 6."
+  }
+ },
+ "chain-w2-d2p-0078": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nSubtract 7.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 28
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nSubtract 7.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 23,
+   "first": "Add 5."
+  }
+ },
+ "chain-w2-d2p-0081": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 4.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 6
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 10
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 6
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 4.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 11,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-w2-d2p-0093": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nMultiply it by 3.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 48
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 16
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 48
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nMultiply it by 3.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 72,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-w2-d2p-0095": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nSubtract 2.\nThe starting number is 4. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 10
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nThe starting number is 4. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 10
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nSubtract 2.\nThe starting number is 4. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 7,
+   "first": "Add 5."
+  }
+ },
+ "chain-w2-d2p-0108": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nAdd 6.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 6.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 23,
+   "first": "Add 5."
+  }
+ },
+ "chain-w2-d2p-0118": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nAdd 2.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 36
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nThe starting number is 36. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nAdd 2.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 35,
+   "first": "Add 6."
+  }
+ },
+ "chain-w2-d2p-0134": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 8.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 18
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 18
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 8.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 31,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-w2-d2p-0142": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 4.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 59
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 63
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 63. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 59
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 4.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38,
+   "first": "Double it."
+  }
+ },
+ "chain-w2-d2p-0171": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 2.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 20
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nThe starting number is 20. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 2.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 25,
+   "first": "Add 8."
+  }
+ },
+ "chain-w2-d2p-0172": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 2.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nThe starting number is 38. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 2.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 59,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-w2-d2p-0177": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 52
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 52
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nDouble it.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 78,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-w2-d2p-0196": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 6. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 6. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nDouble it.\nThe starting number is 6. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 36,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-w2-d2p-0199": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 6.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 8
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 14
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 8
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 6.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-w2-d2p-0230": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nSubtract 2.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nSubtract 2.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 27,
+   "first": "Add 7."
+  }
+ },
+ "chain-w2-d2p-0264": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 8.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 13
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 13
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 8.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 6,
+   "first": "Double it."
+  }
+ },
+ "chain-v2-d2p-0000": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nAdd 7.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 31
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nThe starting number is 31. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 7.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40,
+   "first": "Add 5."
+  }
+ },
+ "chain-v2-d2p-0021": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 7.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 29
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 29
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 7.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-v2-d2p-0015": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 20
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 20. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nDouble it.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 60,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-v2-d2p-0138": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding up.\nHalve it, rounding up.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 6
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding up.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 11
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding up.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 6
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nHalve it, rounding up.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-v2-d2p-0050": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nAdd 8.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 20
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 20
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nAdd 8.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 18,
+   "first": "Subtract 6."
+  }
+ },
+ "chain-v2-d3p-0452": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nAdd 9.\nAdd 7.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 17
+  },
+  "pre2": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nAdd 9.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nAdd 9.\nAdd 7.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 31,
+   "first": "Add 7."
+  }
+ },
+ "chain-v2-d3p-0436": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nSubtract 3.\nSubtract 4.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "pre2": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nSubtract 3.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 30
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nSubtract 3.\nSubtract 4.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 29,
+   "first": "Add 8."
+  }
+ },
+ "chain-t0-s0-0011": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 3.\nThe starting number is 6. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 6. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 18
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 3.\nThe starting number is 6. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 9,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0013": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nAdd 2.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 27
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 25
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 27
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nAdd 2.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24,
+   "first": "Add 4."
+  }
+ },
+ "chain-t0-s0-0024": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nSubtract 2.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 14
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nSubtract 2.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15,
+   "first": "Add 8."
+  }
+ },
+ "chain-t0-s0-0026": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nSubtract 9.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 6
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 6
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nSubtract 9.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 4,
+   "first": "Subtract 9."
+  }
+ },
+ "chain-t0-s0-0031": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 9.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 6
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 6
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 9.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 1,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0034": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 4.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 30
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 4.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 41,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0038": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nAdd 6.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 16
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nAdd 6.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24,
+   "first": "Add 9."
+  }
+ },
+ "chain-t0-s0-0044": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 5.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 27
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 27
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 5.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0051": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nAdd 4.\nThe starting number is 17. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 30
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nThe starting number is 17. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 30
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nAdd 4.\nThe starting number is 17. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 28,
+   "first": "Add 7."
+  }
+ },
+ "chain-t0-s0-0056": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nSubtract 3.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 10
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 13
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 10
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nSubtract 3.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12,
+   "first": "Subtract 6."
+  }
+ },
+ "chain-t0-s0-0057": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 6.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 27
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 6.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0060": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nMultiply it by 3.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 63
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 63
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nMultiply it by 3.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 42,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0070": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 7.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nAdd 7.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 31,
+   "first": "Add 6."
+  }
+ },
+ "chain-t0-s0-0100": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 8.\nAdd 2.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 30
+  },
+  "pre2": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 8.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nThe starting number is 38. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 8.\nAdd 2.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 37,
+   "first": "Add 5."
+  }
+ },
+ "chain-t0-s0-0105": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 76
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 38. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 76
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nDouble it.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 114,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0106": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nSubtract 6.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 13
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 19
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 13
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nSubtract 6.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 11,
+   "first": "Subtract 5."
+  }
+ },
+ "chain-t0-s0-0115": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 9.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 28
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 19
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 28
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nAdd 9.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26,
+   "first": "Add 6."
+  }
+ },
+ "chain-t0-s0-0116": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 9.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 42
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nThe starting number is 42. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 9.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 19,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0125": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 2.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 74
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 72
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nThe starting number is 72. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 74
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 2.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 50,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0128": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nAdd 3.\nSubtract 6.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "pre2": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nAdd 3.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 18
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nAdd 3.\nSubtract 6.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 10,
+   "first": "Subtract 6."
+  }
+ },
+ "chain-t0-s0-0129": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 5.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 53
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 48
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nThe starting number is 48. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 53
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 5.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 37,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0134": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nAdd 6.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 45
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 39
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nThe starting number is 39. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 45
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nAdd 6.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 43,
+   "first": "Add 7."
+  }
+ },
+ "chain-t0-s0-0137": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 9.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 59
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 50
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nThe starting number is 50. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 59
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 9.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 84,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0138": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 5.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 19
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 19
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 5.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 11,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0146": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 3.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 49
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 52
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nThe starting number is 52. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 49
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 3.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 75,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0149": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nSubtract 2.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nSubtract 2.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 27,
+   "first": "Add 6."
+  }
+ },
+ "chain-t0-s0-0173": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 2.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 80
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 78
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nThe starting number is 78. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 80
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 2.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 54,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0174": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 5.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 63
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 58
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nThe starting number is 58. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 63
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 5.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 92,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0180": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nSubtract 6.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 18
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nSubtract 6.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 10,
+   "first": "Subtract 7."
+  }
+ },
+ "chain-t0-s0-0184": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nSubtract 5.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 31
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 36
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nThe starting number is 36. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 31
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nSubtract 5.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 29,
+   "first": "Add 7."
+  }
+ },
+ "chain-t0-s0-0185": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 2.\nThe starting number is 4. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 14
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 4. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 14
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 2.\nThe starting number is 4. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 10,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0188": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nSubtract 3.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 29
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 32
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nThe starting number is 32. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 29
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nSubtract 3.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 31,
+   "first": "Add 8."
+  }
+ },
+ "chain-t0-s0-0190": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nAdd 4.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 35
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 31
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nThe starting number is 31. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 35
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 4.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 37,
+   "first": "Add 5."
+  }
+ },
+ "chain-t0-s0-0194": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nSubtract 2.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nSubtract 2.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 19,
+   "first": "Subtract 8."
+  }
+ },
+ "chain-t0-s0-0198": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nSubtract 4.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 9
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 13
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 9
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nSubtract 4.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 7,
+   "first": "Subtract 4."
+  }
+ },
+ "chain-t0-s0-0199": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nAdd 9.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nAdd 9.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26,
+   "first": "Subtract 6."
+  }
+ },
+ "chain-t0-s0-0200": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 3.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 42
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 45
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nThe starting number is 45. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 42
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 3.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 27,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0207": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 9.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 36
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 27
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 36
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 9.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 23,
+   "first": "Add 5."
+  }
+ },
+ "chain-t0-s0-0209": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nSubtract 8.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 17
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 25
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 17
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nSubtract 8.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15,
+   "first": "Subtract 6."
+  }
+ },
+ "chain-t0-s0-0211": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 28
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 14
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 28
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nDouble it.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 42,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0216": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 4.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 37
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nThe starting number is 33. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 37
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nAdd 4.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 35,
+   "first": "Add 6."
+  }
+ },
+ "chain-t0-s0-0218": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nSubtract 4.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 16
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 20
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 20. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 16
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nSubtract 4.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 14,
+   "first": "Add 6."
+  }
+ },
+ "chain-t0-s0-0219": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nAdd 4.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 34
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nThe starting number is 34. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nAdd 4.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40,
+   "first": "Add 6."
+  }
+ },
+ "chain-t0-s0-0226": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 2.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 20
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 18
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 20
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 2.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 17,
+   "first": "Add 5."
+  }
+ },
+ "chain-t0-s0-0230": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 5.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 27
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 5.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 13,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0233": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nAdd 7.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 18
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 11
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 18
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nAdd 7.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 20,
+   "first": "Add 6."
+  }
+ },
+ "chain-t0-s0-0248": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nAdd 8.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 43
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 35
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nThe starting number is 35. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 43
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nAdd 8.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 45,
+   "first": "Add 9."
+  }
+ },
+ "chain-t0-s0-0250": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 5.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 42
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 37
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nThe starting number is 37. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 42
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nAdd 5.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40,
+   "first": "Add 6."
+  }
+ },
+ "chain-t0-s0-0252": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 36
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 18
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 36
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nDouble it.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 54,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0256": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 2.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 42
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 42. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 2.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0278": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nAdd 8.\nThe starting number is 20. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 23
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nThe starting number is 20. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 23
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nAdd 8.\nThe starting number is 20. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21,
+   "first": "Subtract 7."
+  }
+ },
+ "chain-t0-s0-0279": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nSubtract 3.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 18
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nSubtract 3.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 17,
+   "first": "Add 6."
+  }
+ },
+ "chain-t0-s0-0283": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 3.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 25
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 25
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 3.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 36,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0287": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 7.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 13
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 20
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nThe starting number is 20. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 13
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 7.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 23,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0290": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nSubtract 3.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 9
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 9
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nSubtract 3.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 7,
+   "first": "Subtract 4."
+  }
+ },
+ "chain-t0-s0-0291": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nSubtract 9.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 1
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 10
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 1
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nSubtract 9.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 3,
+   "first": "Subtract 3."
+  }
+ },
+ "chain-t0-s0-0297": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nSubtract 9.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 2
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 11
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 2
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nSubtract 9.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 4,
+   "first": "Subtract 5."
+  }
+ },
+ "chain-t0-s0-0302": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 7.\nAdd 4.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 45
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 34
+  },
+  "pre2": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 7.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 41
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nThe starting number is 41. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 45
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nAdd 7.\nAdd 4.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 47,
+   "first": "Add 7."
+  }
+ },
+ "chain-t0-s0-0303": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nSubtract 9.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 3
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 12
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 3
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nSubtract 9.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 5,
+   "first": "Add 6."
+  }
+ },
+ "chain-t0-s0-0306": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 3.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 51
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 48
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nThe starting number is 48. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 51
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 3.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 75,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0308": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 60
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 30
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 60
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nDouble it.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 90,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0309": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 5.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 26
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 5.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 34,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0310": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 7.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 43
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 50
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nThe starting number is 50. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 43
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 7.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 68,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0314": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nSubtract 2.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 13
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 13
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nSubtract 2.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 16,
+   "first": "Add 9."
+  }
+ },
+ "chain-t0-s0-0316": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nSubtract 4.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 6
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 10
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 6
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nSubtract 4.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 4,
+   "first": "Subtract 6."
+  }
+ },
+ "chain-t0-s0-0318": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nAdd 3.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 17
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 14
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 17
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nAdd 3.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 19,
+   "first": "Add 4."
+  }
+ },
+ "chain-t0-s0-0323": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 5.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 49
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 54
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nThe starting number is 54. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 49
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 5.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 31,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0330": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 7.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 8
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 8
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 7.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 3,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0345": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 2.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 30
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 32
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 32. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 30
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 2.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 46,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s0-0346": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 7.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 31
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nThe starting number is 31. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nAdd 7.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 36,
+   "first": "Add 6."
+  }
+ },
+ "chain-t0-s0-0353": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nAdd 5.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 23
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 18
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 23
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nAdd 5.\nThe starting number is 22. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21,
+   "first": "Subtract 6."
+  }
+ },
+ "chain-t0-s0-0356": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 8.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 64
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 72
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nThe starting number is 72. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 64
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 8.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 40,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s0-0358": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nAdd 2.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 17
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 17
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nAdd 2.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 20,
+   "first": "Add 8."
+  }
+ },
+ "chain-t0-s1-0001": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 9.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 42
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nThe starting number is 42. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 33
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 9.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 54,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s1-0004": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 4.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 42
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 42. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 38
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 4.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s1-0011": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 9.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 37
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 28
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 37
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 9.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 51,
+   "first": "Multiply it by 3."
+  }
+ },
+ "chain-t0-s1-0014": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nMultiply it by 3.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 72
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 72
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nMultiply it by 3.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 48,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s1-0017": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nDouble it.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 30
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 15
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 30
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 5. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 20,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s1-0018": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nSubtract 2.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 24
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nSubtract 2.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 19,
+   "first": "Subtract 7."
+  }
+ },
+ "chain-t0-s1-0023": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 5.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 16
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 21
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 16
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 5.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 9,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s1-0024": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 6.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 36
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 42
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nThe starting number is 42. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 36
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 6.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 22,
+   "first": "Double it."
+  }
+ },
+ "chain-t0-s1-0033": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nHalve it, rounding down.\nThe starting number is 4. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 5
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nThe starting number is 4. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 10
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding down.\nThe starting number is 10. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 5
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nHalve it, rounding down.\nThe starting number is 4. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 6,
+   "first": "Add 8."
+  }
+ },
+ "chain-t0-s1-0036": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nAdd 9.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 48
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 39
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nThe starting number is 39. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 48
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nAdd 9.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 46,
+   "first": "Add 7."
+  }
+ },
+ "chain-t0-s1-0055": {
+  "full": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 2.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 50
+  },
+  "pre1": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 52
+  },
+  "tail": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nThe starting number is 52. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 50
+  },
+  "ctl": {
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 2.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "gold": 76,
+   "first": "Multiply it by 3."
+  }
+ }
+}

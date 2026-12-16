@@ -1,0 +1,2282 @@
+[
+ {
+  "name": "chain-d3p-0707",
+  "answer": 24,
+  "greedy": "24",
+  "sampled": [
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d3p-0450",
+  "answer": 66,
+  "greedy": "66",
+  "sampled": [
+   "36",
+   "36",
+   "36",
+   "66",
+   "66",
+   "66",
+   "66",
+   "36",
+   "36",
+   "36"
+  ],
+  "greedy_ok": true,
+  "correct": 4
+ },
+ {
+  "name": "chain-w2-d3p-0552",
+  "answer": 24,
+  "greedy": "19",
+  "sampled": [
+   "19",
+   "24",
+   "18",
+   "16",
+   "18",
+   "19",
+   "24",
+   "18",
+   "18",
+   "19"
+  ],
+  "greedy_ok": false,
+  "correct": 2
+ },
+ {
+  "name": "chain-d2p-0227",
+  "answer": 14,
+  "greedy": "14",
+  "sampled": [
+   "14",
+   "14",
+   "14",
+   "14",
+   "14",
+   "14",
+   "14",
+   "14",
+   "14",
+   "14"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-d2p-0330",
+  "answer": 21,
+  "greedy": "16",
+  "sampled": [
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "21"
+  ],
+  "greedy_ok": false,
+  "correct": 1
+ },
+ {
+  "name": "chain-d2p-0352",
+  "answer": 42,
+  "greedy": "42",
+  "sampled": [
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-d2p-0360",
+  "answer": 32,
+  "greedy": "32",
+  "sampled": [
+   "32",
+   "32",
+   "32",
+   "32",
+   "32",
+   "32",
+   "32",
+   "32",
+   "32",
+   "32"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-d2p-0370",
+  "answer": 32,
+  "greedy": "32",
+  "sampled": [
+   "32",
+   "32",
+   "32",
+   "32",
+   "32",
+   "32",
+   "32",
+   "32",
+   "32",
+   "32"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-d2p-0377",
+  "answer": 33,
+  "greedy": "33",
+  "sampled": [
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-d2p-0396",
+  "answer": 48,
+  "greedy": "48",
+  "sampled": [
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0003",
+  "answer": 14,
+  "greedy": "13",
+  "sampled": [
+   "13",
+   "13",
+   "13",
+   "13",
+   "13",
+   "13",
+   "13",
+   "13",
+   "13",
+   "13"
+  ],
+  "greedy_ok": false,
+  "correct": 0
+ },
+ {
+  "name": "chain-w2-d2p-0004",
+  "answer": 67,
+  "greedy": "67",
+  "sampled": [
+   "67",
+   "67",
+   "67",
+   "67",
+   "67",
+   "67",
+   "67",
+   "67",
+   "67",
+   "67"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0021",
+  "answer": 45,
+  "greedy": "45",
+  "sampled": [
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0066",
+  "answer": 15,
+  "greedy": "15",
+  "sampled": [
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0078",
+  "answer": 21,
+  "greedy": "21",
+  "sampled": [
+   "21",
+   "21",
+   "21",
+   "21",
+   "21",
+   "21",
+   "21",
+   "21",
+   "21",
+   "21"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0081",
+  "answer": 6,
+  "greedy": "6",
+  "sampled": [
+   "6",
+   "6",
+   "6",
+   "6",
+   "6",
+   "6",
+   "6",
+   "6",
+   "6",
+   "6"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0093",
+  "answer": 48,
+  "greedy": "48",
+  "sampled": [
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0095",
+  "answer": 10,
+  "greedy": "10",
+  "sampled": [
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0108",
+  "answer": 21,
+  "greedy": "21",
+  "sampled": [
+   "21",
+   "21",
+   "21",
+   "21",
+   "21",
+   "21",
+   "21",
+   "21",
+   "21",
+   "21"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0118",
+  "answer": 38,
+  "greedy": "38",
+  "sampled": [
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0134",
+  "answer": 18,
+  "greedy": "26",
+  "sampled": [
+   "26",
+   "26",
+   "26",
+   "26",
+   "26",
+   "26",
+   "26",
+   "26",
+   "26",
+   "26"
+  ],
+  "greedy_ok": false,
+  "correct": 0
+ },
+ {
+  "name": "chain-w2-d2p-0142",
+  "answer": 59,
+  "greedy": "65",
+  "sampled": [
+   "61",
+   "59",
+   "65",
+   "61",
+   "65",
+   "65",
+   "59",
+   "61",
+   "65",
+   "59"
+  ],
+  "greedy_ok": false,
+  "correct": 3
+ },
+ {
+  "name": "chain-w2-d2p-0171",
+  "answer": 22,
+  "greedy": "22",
+  "sampled": [
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0172",
+  "answer": 40,
+  "greedy": "40",
+  "sampled": [
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0177",
+  "answer": 52,
+  "greedy": "52",
+  "sampled": [
+   "52",
+   "52",
+   "52",
+   "52",
+   "52",
+   "52",
+   "52",
+   "52",
+   "52",
+   "52"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0196",
+  "answer": 24,
+  "greedy": "24",
+  "sampled": [
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0199",
+  "answer": 8,
+  "greedy": "14",
+  "sampled": [
+   "8",
+   "14",
+   "14",
+   "14",
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "14"
+  ],
+  "greedy_ok": false,
+  "correct": 6
+ },
+ {
+  "name": "chain-w2-d2p-0230",
+  "answer": 24,
+  "greedy": "24",
+  "sampled": [
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-w2-d2p-0264",
+  "answer": 13,
+  "greedy": "19",
+  "sampled": [
+   "13",
+   "19",
+   "19",
+   "13",
+   "19",
+   "17",
+   "15",
+   "7",
+   "19",
+   "17"
+  ],
+  "greedy_ok": false,
+  "correct": 2
+ },
+ {
+  "name": "chain-v2-d2p-0000",
+  "answer": 38,
+  "greedy": "38",
+  "sampled": [
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-v2-d2p-0021",
+  "answer": 29,
+  "greedy": "29",
+  "sampled": [
+   "29",
+   "29",
+   "29",
+   "29",
+   "29",
+   "29",
+   "29",
+   "29",
+   "29",
+   "29"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-v2-d2p-0015",
+  "answer": 40,
+  "greedy": "40",
+  "sampled": [
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-v2-d2p-0138",
+  "answer": 6,
+  "greedy": "2",
+  "sampled": [
+   "2",
+   "6",
+   "13",
+   "2",
+   "10",
+   "2",
+   "1",
+   "3",
+   "2",
+   "3"
+  ],
+  "greedy_ok": false,
+  "correct": 1
+ },
+ {
+  "name": "chain-v2-d2p-0050",
+  "answer": 20,
+  "greedy": "20",
+  "sampled": [
+   "20",
+   "20",
+   "20",
+   "20",
+   "20",
+   "20",
+   "20",
+   "20",
+   "20",
+   "20"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-v2-d3p-0452",
+  "answer": 33,
+  "greedy": "25",
+  "sampled": [
+   "24",
+   "33",
+   "24",
+   "24",
+   "33",
+   "33",
+   "23",
+   "24",
+   "33",
+   "25"
+  ],
+  "greedy_ok": false,
+  "correct": 4
+ },
+ {
+  "name": "chain-v2-d3p-0436",
+  "answer": 26,
+  "greedy": "36",
+  "sampled": [
+   "30",
+   "30",
+   "36",
+   "36",
+   "26",
+   "36",
+   "30",
+   "26",
+   "36",
+   "30"
+  ],
+  "greedy_ok": false,
+  "correct": 2
+ },
+ {
+  "name": "chain-t0-s0-0011",
+  "answer": 15,
+  "greedy": "15",
+  "sampled": [
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0013",
+  "answer": 27,
+  "greedy": "27",
+  "sampled": [
+   "27",
+   "27",
+   "27",
+   "27",
+   "27",
+   "27",
+   "27",
+   "27",
+   "27",
+   "27"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0024",
+  "answer": 12,
+  "greedy": "12",
+  "sampled": [
+   "12",
+   "12",
+   "12",
+   "12",
+   "12",
+   "12",
+   "14",
+   "12",
+   "12",
+   "12"
+  ],
+  "greedy_ok": true,
+  "correct": 9
+ },
+ {
+  "name": "chain-t0-s0-0026",
+  "answer": 6,
+  "greedy": "6",
+  "sampled": [
+   "6",
+   "6",
+   "6",
+   "-6",
+   "6",
+   "6",
+   "6",
+   "6",
+   "6",
+   "6"
+  ],
+  "greedy_ok": true,
+  "correct": 9
+ },
+ {
+  "name": "chain-t0-s0-0031",
+  "answer": 6,
+  "greedy": "15",
+  "sampled": [
+   "15",
+   "10",
+   "15",
+   "5",
+   "5",
+   "5",
+   "15",
+   "5",
+   "15",
+   "15"
+  ],
+  "greedy_ok": false,
+  "correct": 0
+ },
+ {
+  "name": "chain-t0-s0-0034",
+  "answer": 26,
+  "greedy": "26",
+  "sampled": [
+   "26",
+   "26",
+   "26",
+   "26",
+   "26",
+   "26",
+   "26",
+   "26",
+   "26",
+   "26"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0038",
+  "answer": 22,
+  "greedy": "22",
+  "sampled": [
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0044",
+  "answer": 27,
+  "greedy": "27",
+  "sampled": [
+   "27",
+   "27",
+   "27",
+   "27",
+   "27",
+   "27",
+   "27",
+   "27",
+   "27",
+   "27"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0051",
+  "answer": 30,
+  "greedy": "30",
+  "sampled": [
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0056",
+  "answer": 10,
+  "greedy": "10",
+  "sampled": [
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0057",
+  "answer": 33,
+  "greedy": "33",
+  "sampled": [
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0060",
+  "answer": 63,
+  "greedy": "63",
+  "sampled": [
+   "63",
+   "63",
+   "63",
+   "63",
+   "63",
+   "63",
+   "63",
+   "63",
+   "63",
+   "63"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0070",
+  "answer": 33,
+  "greedy": "33",
+  "sampled": [
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33",
+   "33"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0100",
+  "answer": 40,
+  "greedy": "38",
+  "sampled": [
+   "30",
+   "38",
+   "30",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38"
+  ],
+  "greedy_ok": false,
+  "correct": 0
+ },
+ {
+  "name": "chain-t0-s0-0105",
+  "answer": 76,
+  "greedy": "76",
+  "sampled": [
+   "76",
+   "76",
+   "152",
+   "76",
+   "76",
+   "152",
+   "76",
+   "152",
+   "76",
+   "76"
+  ],
+  "greedy_ok": true,
+  "correct": 7
+ },
+ {
+  "name": "chain-t0-s0-0106",
+  "answer": 13,
+  "greedy": "14",
+  "sampled": [
+   "11",
+   "14",
+   "14",
+   "14",
+   "19",
+   "14",
+   "14",
+   "11",
+   "11",
+   "14"
+  ],
+  "greedy_ok": false,
+  "correct": 0
+ },
+ {
+  "name": "chain-t0-s0-0115",
+  "answer": 28,
+  "greedy": "28",
+  "sampled": [
+   "28",
+   "28",
+   "28",
+   "28",
+   "28",
+   "28",
+   "28",
+   "28",
+   "28",
+   "28"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0116",
+  "answer": 33,
+  "greedy": "42",
+  "sampled": [
+   "42",
+   "42",
+   "45",
+   "42",
+   "42",
+   "42",
+   "45",
+   "42",
+   "42",
+   "45"
+  ],
+  "greedy_ok": false,
+  "correct": 0
+ },
+ {
+  "name": "chain-t0-s0-0125",
+  "answer": 74,
+  "greedy": "74",
+  "sampled": [
+   "74",
+   "74",
+   "74",
+   "74",
+   "74",
+   "74",
+   "74",
+   "74",
+   "74",
+   "74"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0128",
+  "answer": 12,
+  "greedy": "16",
+  "sampled": [
+   "16",
+   "14",
+   "16",
+   "16",
+   "16",
+   "12",
+   "13",
+   "16",
+   "16",
+   "12"
+  ],
+  "greedy_ok": false,
+  "correct": 2
+ },
+ {
+  "name": "chain-t0-s0-0129",
+  "answer": 53,
+  "greedy": "53",
+  "sampled": [
+   "53",
+   "53",
+   "53",
+   "53",
+   "53",
+   "53",
+   "53",
+   "53",
+   "53",
+   "53"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0134",
+  "answer": 45,
+  "greedy": "45",
+  "sampled": [
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0137",
+  "answer": 59,
+  "greedy": "59",
+  "sampled": [
+   "59",
+   "59",
+   "59",
+   "59",
+   "59",
+   "59",
+   "59",
+   "59",
+   "59",
+   "59"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0138",
+  "answer": 19,
+  "greedy": "19",
+  "sampled": [
+   "19",
+   "19",
+   "19",
+   "19",
+   "19",
+   "19",
+   "19",
+   "19",
+   "19",
+   "19"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0146",
+  "answer": 49,
+  "greedy": "50",
+  "sampled": [
+   "53",
+   "51",
+   "55",
+   "50",
+   "51",
+   "53",
+   "55",
+   "51",
+   "55",
+   "55"
+  ],
+  "greedy_ok": false,
+  "correct": 0
+ },
+ {
+  "name": "chain-t0-s0-0149",
+  "answer": 24,
+  "greedy": "24",
+  "sampled": [
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24",
+   "24"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0173",
+  "answer": 80,
+  "greedy": "80",
+  "sampled": [
+   "80",
+   "80",
+   "80",
+   "80",
+   "80",
+   "80",
+   "80",
+   "80",
+   "80",
+   "80"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0174",
+  "answer": 63,
+  "greedy": "59",
+  "sampled": [
+   "63",
+   "59",
+   "59",
+   "59",
+   "58",
+   "59",
+   "63",
+   "63",
+   "63",
+   "59"
+  ],
+  "greedy_ok": false,
+  "correct": 4
+ },
+ {
+  "name": "chain-t0-s0-0180",
+  "answer": 12,
+  "greedy": "12",
+  "sampled": [
+   "12",
+   "12",
+   "12",
+   "12",
+   "12",
+   "12",
+   "12",
+   "12",
+   "12",
+   "12"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0184",
+  "answer": 31,
+  "greedy": "31",
+  "sampled": [
+   "31",
+   "31",
+   "31",
+   "31",
+   "31",
+   "31",
+   "31",
+   "31",
+   "31",
+   "31"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0185",
+  "answer": 14,
+  "greedy": "14",
+  "sampled": [
+   "14",
+   "14",
+   "14",
+   "14",
+   "14",
+   "14",
+   "14",
+   "14",
+   "14",
+   "14"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0188",
+  "answer": 29,
+  "greedy": "29",
+  "sampled": [
+   "29",
+   "29",
+   "29",
+   "29",
+   "29",
+   "29",
+   "29",
+   "29",
+   "29",
+   "29"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0190",
+  "answer": 35,
+  "greedy": "35",
+  "sampled": [
+   "35",
+   "35",
+   "35",
+   "35",
+   "35",
+   "35",
+   "35",
+   "35",
+   "35",
+   "35"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0194",
+  "answer": 22,
+  "greedy": "22",
+  "sampled": [
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0198",
+  "answer": 9,
+  "greedy": "9",
+  "sampled": [
+   "9",
+   "9",
+   "9",
+   "9",
+   "9",
+   "9",
+   "9",
+   "9",
+   "9",
+   "9"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0199",
+  "answer": 24,
+  "greedy": "15",
+  "sampled": [
+   "16",
+   "15",
+   "16",
+   "24",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "24"
+  ],
+  "greedy_ok": false,
+  "correct": 2
+ },
+ {
+  "name": "chain-t0-s0-0200",
+  "answer": 42,
+  "greedy": "42",
+  "sampled": [
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0207",
+  "answer": 36,
+  "greedy": "36",
+  "sampled": [
+   "36",
+   "36",
+   "36",
+   "36",
+   "36",
+   "36",
+   "36",
+   "36",
+   "36",
+   "36"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0209",
+  "answer": 17,
+  "greedy": "17",
+  "sampled": [
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0211",
+  "answer": 28,
+  "greedy": "56",
+  "sampled": [
+   "56",
+   "56",
+   "56",
+   "56",
+   "56",
+   "56",
+   "56",
+   "56",
+   "56",
+   "56"
+  ],
+  "greedy_ok": false,
+  "correct": 0
+ },
+ {
+  "name": "chain-t0-s0-0216",
+  "answer": 37,
+  "greedy": "37",
+  "sampled": [
+   "37",
+   "37",
+   "37",
+   "37",
+   "37",
+   "37",
+   "37",
+   "37",
+   "37",
+   "37"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0218",
+  "answer": 16,
+  "greedy": "16",
+  "sampled": [
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0219",
+  "answer": 38,
+  "greedy": "38",
+  "sampled": [
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0226",
+  "answer": 20,
+  "greedy": "20",
+  "sampled": [
+   "20",
+   "20",
+   "20",
+   "20",
+   "20",
+   "20",
+   "20",
+   "20",
+   "20",
+   "20"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0230",
+  "answer": 22,
+  "greedy": "22",
+  "sampled": [
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0233",
+  "answer": 18,
+  "greedy": "18",
+  "sampled": [
+   "18",
+   "18",
+   "18",
+   "18",
+   "18",
+   "18",
+   "18",
+   "18",
+   "18",
+   "18"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0248",
+  "answer": 43,
+  "greedy": "43",
+  "sampled": [
+   "43",
+   "43",
+   "43",
+   "43",
+   "43",
+   "43",
+   "43",
+   "43",
+   "43",
+   "43"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0250",
+  "answer": 42,
+  "greedy": "42",
+  "sampled": [
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42",
+   "42"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0252",
+  "answer": 36,
+  "greedy": "36",
+  "sampled": [
+   "36",
+   "36",
+   "36",
+   "36",
+   "36",
+   "36",
+   "36",
+   "36",
+   "36",
+   "36"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0256",
+  "answer": 40,
+  "greedy": "40",
+  "sampled": [
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40",
+   "40"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0278",
+  "answer": 23,
+  "greedy": "23",
+  "sampled": [
+   "23",
+   "23",
+   "23",
+   "23",
+   "23",
+   "23",
+   "23",
+   "23",
+   "23",
+   "23"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0279",
+  "answer": 15,
+  "greedy": "15",
+  "sampled": [
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15",
+   "15"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0283",
+  "answer": 25,
+  "greedy": "25",
+  "sampled": [
+   "26",
+   "25",
+   "25",
+   "25",
+   "25",
+   "25",
+   "25",
+   "25",
+   "25",
+   "25"
+  ],
+  "greedy_ok": true,
+  "correct": 9
+ },
+ {
+  "name": "chain-t0-s0-0287",
+  "answer": 13,
+  "greedy": "13",
+  "sampled": [
+   "13",
+   "23",
+   "13",
+   "13",
+   "23",
+   "23",
+   "13",
+   "23",
+   "13",
+   "13"
+  ],
+  "greedy_ok": true,
+  "correct": 6
+ },
+ {
+  "name": "chain-t0-s0-0290",
+  "answer": 9,
+  "greedy": "9",
+  "sampled": [
+   "9",
+   "9",
+   "9",
+   "9",
+   "9",
+   "9",
+   "9",
+   "9",
+   "9",
+   "9"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0291",
+  "answer": 1,
+  "greedy": "1",
+  "sampled": [
+   "1",
+   "11",
+   "11",
+   "11",
+   "1",
+   "1",
+   "11",
+   "1",
+   "1",
+   "1"
+  ],
+  "greedy_ok": true,
+  "correct": 6
+ },
+ {
+  "name": "chain-t0-s0-0297",
+  "answer": 2,
+  "greedy": "2",
+  "sampled": [
+   "2",
+   "2",
+   "4",
+   "4",
+   "2",
+   "2",
+   "2",
+   "2",
+   "2",
+   "2"
+  ],
+  "greedy_ok": true,
+  "correct": 8
+ },
+ {
+  "name": "chain-t0-s0-0302",
+  "answer": 45,
+  "greedy": "45",
+  "sampled": [
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45",
+   "45"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0303",
+  "answer": 3,
+  "greedy": "3",
+  "sampled": [
+   "3",
+   "3",
+   "-5",
+   "3",
+   "3",
+   "3",
+   "3",
+   "3",
+   "3",
+   "3"
+  ],
+  "greedy_ok": true,
+  "correct": 9
+ },
+ {
+  "name": "chain-t0-s0-0306",
+  "answer": 51,
+  "greedy": "51",
+  "sampled": [
+   "51",
+   "51",
+   "51",
+   "51",
+   "51",
+   "51",
+   "51",
+   "51",
+   "51",
+   "51"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0308",
+  "answer": 60,
+  "greedy": "60",
+  "sampled": [
+   "60",
+   "60",
+   "60",
+   "60",
+   "60",
+   "60",
+   "60",
+   "60",
+   "60",
+   "60"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0309",
+  "answer": 21,
+  "greedy": "21",
+  "sampled": [
+   "21",
+   "21",
+   "26",
+   "21",
+   "21",
+   "21",
+   "21",
+   "21",
+   "21",
+   "21"
+  ],
+  "greedy_ok": true,
+  "correct": 9
+ },
+ {
+  "name": "chain-t0-s0-0310",
+  "answer": 43,
+  "greedy": "43",
+  "sampled": [
+   "43",
+   "51",
+   "51",
+   "43",
+   "43",
+   "51",
+   "43",
+   "43",
+   "43",
+   "53"
+  ],
+  "greedy_ok": true,
+  "correct": 6
+ },
+ {
+  "name": "chain-t0-s0-0314",
+  "answer": 13,
+  "greedy": "15",
+  "sampled": [
+   "15",
+   "13",
+   "13",
+   "15",
+   "13",
+   "15",
+   "13",
+   "13",
+   "13",
+   "13"
+  ],
+  "greedy_ok": false,
+  "correct": 7
+ },
+ {
+  "name": "chain-t0-s0-0316",
+  "answer": 6,
+  "greedy": "6",
+  "sampled": [
+   "6",
+   "6",
+   "6",
+   "6",
+   "6",
+   "6",
+   "6",
+   "6",
+   "6",
+   "6"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0318",
+  "answer": 17,
+  "greedy": "17",
+  "sampled": [
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0323",
+  "answer": 49,
+  "greedy": "59",
+  "sampled": [
+   "53",
+   "53",
+   "50",
+   "53",
+   "59",
+   "53",
+   "50",
+   "59",
+   "59",
+   "53"
+  ],
+  "greedy_ok": false,
+  "correct": 0
+ },
+ {
+  "name": "chain-t0-s0-0330",
+  "answer": 8,
+  "greedy": "8",
+  "sampled": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "8"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0345",
+  "answer": 30,
+  "greedy": "30",
+  "sampled": [
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0346",
+  "answer": 38,
+  "greedy": "38",
+  "sampled": [
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38",
+   "38"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0353",
+  "answer": 23,
+  "greedy": "23",
+  "sampled": [
+   "23",
+   "23",
+   "23",
+   "23",
+   "23",
+   "23",
+   "23",
+   "23",
+   "23",
+   "23"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s0-0356",
+  "answer": 64,
+  "greedy": "72",
+  "sampled": [
+   "72",
+   "60",
+   "72",
+   "72",
+   "64",
+   "72",
+   "72",
+   "72",
+   "72",
+   "68"
+  ],
+  "greedy_ok": false,
+  "correct": 1
+ },
+ {
+  "name": "chain-t0-s0-0358",
+  "answer": 17,
+  "greedy": "17",
+  "sampled": [
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17",
+   "17"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s1-0001",
+  "answer": 33,
+  "greedy": "43",
+  "sampled": [
+   "43",
+   "43",
+   "43",
+   "42",
+   "43",
+   "43",
+   "42",
+   "43",
+   "43",
+   "43"
+  ],
+  "greedy_ok": false,
+  "correct": 0
+ },
+ {
+  "name": "chain-t0-s1-0004",
+  "answer": 38,
+  "greedy": "40",
+  "sampled": [
+   "42",
+   "46",
+   "40",
+   "46",
+   "38",
+   "38",
+   "40",
+   "38",
+   "38",
+   "46"
+  ],
+  "greedy_ok": false,
+  "correct": 4
+ },
+ {
+  "name": "chain-t0-s1-0011",
+  "answer": 37,
+  "greedy": "27",
+  "sampled": [
+   "37",
+   "27",
+   "37",
+   "37",
+   "37",
+   "37",
+   "37",
+   "37",
+   "27",
+   "27"
+  ],
+  "greedy_ok": false,
+  "correct": 7
+ },
+ {
+  "name": "chain-t0-s1-0014",
+  "answer": 72,
+  "greedy": "72",
+  "sampled": [
+   "72",
+   "216",
+   "72",
+   "72",
+   "72",
+   "72",
+   "72",
+   "72",
+   "72",
+   "72"
+  ],
+  "greedy_ok": true,
+  "correct": 9
+ },
+ {
+  "name": "chain-t0-s1-0017",
+  "answer": 30,
+  "greedy": "30",
+  "sampled": [
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30",
+   "30"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s1-0018",
+  "answer": 22,
+  "greedy": "22",
+  "sampled": [
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22",
+   "22"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s1-0023",
+  "answer": 16,
+  "greedy": "16",
+  "sampled": [
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16",
+   "16"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s1-0024",
+  "answer": 36,
+  "greedy": "42",
+  "sampled": [
+   "42",
+   "42",
+   "42",
+   "42",
+   "36",
+   "42",
+   "42",
+   "42",
+   "36",
+   "36"
+  ],
+  "greedy_ok": false,
+  "correct": 3
+ },
+ {
+  "name": "chain-t0-s1-0033",
+  "answer": 5,
+  "greedy": "10",
+  "sampled": [
+   "10",
+   "5",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "10"
+  ],
+  "greedy_ok": false,
+  "correct": 1
+ },
+ {
+  "name": "chain-t0-s1-0036",
+  "answer": 48,
+  "greedy": "48",
+  "sampled": [
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48",
+   "48"
+  ],
+  "greedy_ok": true,
+  "correct": 10
+ },
+ {
+  "name": "chain-t0-s1-0055",
+  "answer": 50,
+  "greedy": "50",
+  "sampled": [
+   "50",
+   "52",
+   "50",
+   "52",
+   "50",
+   "52",
+   "50",
+   "52",
+   "50",
+   "50"
+  ],
+  "greedy_ok": true,
+  "correct": 6
+ }
+]
