@@ -1,0 +1,44 @@
+[
+ {
+  "id": "rel-s36712-a",
+  "scene": "s36712",
+  "stimulus": "Kit's dentist is Denver. Denver's spouse is Skyler. In other words, Skyler is Kit's",
+  "names": [
+   "Kit",
+   "Denver",
+   "Skyler"
+  ],
+  "hop1": "dentist",
+  "hop2": "spouse",
+  "gold": "dentist's spouse",
+  "gold_alt": "spouse of Kit's dentist",
+  "flipped": "spouse's dentist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s36712-b",
+  "scene": "s36712",
+  "stimulus": "Denver's dentist is Skyler. Kit's spouse is Denver. In other words, Skyler is Kit's",
+  "names": [
+   "Kit",
+   "Denver",
+   "Skyler"
+  ],
+  "hop1": "spouse",
+  "hop2": "dentist",
+  "gold": "spouse's dentist",
+  "gold_alt": "dentist of Kit's spouse",
+  "flipped": "dentist's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ }
+]

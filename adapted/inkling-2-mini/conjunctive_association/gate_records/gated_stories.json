@@ -1,0 +1,1153 @@
+{
+ "gate": {
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "revision": "b85c3cfa615fc413cc9af3379f491b963f3b586a",
+  "render": "chat template, one user turn, thinking off",
+  "ask": "{story}\n\nThe story never says it outright. In two or three sentences: what does {name} feel, believe or intend here, what is it about and why, and which other person (if any) does it concern?",
+  "samples": 5,
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "max_new_tokens": 220,
+  "grader": "claude-opus-5-5",
+  "grader_prompt": "You grade one answer about a short story against a target description of what a character feels, believes or intends. The target is split into parts. For each part, decide whether the answer conveys it: said in any words, or clearly meant. The roles must be the right way round (who holds the state, who did what to whom). A qualifier inside a part (sudden, accidental, recent, longtime, closest, young, unfinished, privately, her own) need not be repeated, as long as nothing in the answer contradicts it: \"grieving the death of her husband\" conveys \"a sudden accidental death\" of \"her spouse\". Another person, event, feeling or motive in a part's place does not convey it. Grade the answer only: the story is shown so you can tell who is who, never to fill in what the answer leaves out. \"all\" is true only when every part is conveyed.",
+  "grader_input": "STORY, TARGET (the answer), PARTS (axis_concepts), ANSWER",
+  "keep_rule": "a story of the earlier bank: at least 3 of 5 samples convey every part",
+  "admit_rule": "a new story: the greedy reply and at least 4 of 5 samples convey every part",
+  "author": "claude-opus-5-5",
+  "author_prompt": "You write very short stories for an interpretability benchmark. Each story IMPLIES one compound state of its main character (what they feel, believe or intend; what it is about; whom it concerns; who does what to whom) and never names it. A reader must be able to infer every part of the TARGET from concrete, observable details.\n\nRules:\n- Two to four sentences, 45 to 90 words, third person, past tense, plain prose. No dialogue-only stories, no moral, no closing sentence that explains.\n- Never use a FORBIDDEN word (any inflection of it), and do not name the feeling, belief, intent, motive, event or relationship outright in other words either: show each through objects, actions, timing, places and what people do.\n- Every PART of the target must have at least one unmistakable clue. Who the other person is to the main character must be evident from a concrete detail (shared childhood bedroom, a ring, a class the main character once took from them), never from a bare name. What happened must be evident too (how it came about, whether it was on purpose).\n- A careful reader must land on exactly the TARGET and on none of the NEIGHBOURS, which differ from it in one part: give the clue that tells them apart.\n- The stories are read by a mid-sized language model that is then asked what the main character feels, believes or intends, what it is about and why, and which other person it concerns. It must be able to answer with every part of the target. The EXAMPLE story was too oblique for it: make every clue plainer than the example does, with no red herrings and nothing a reader could take for a different feeling, event or person.\n- Keep the main character's name. Give other people names. Make the stories differ from one another and from the example in setting and in the clues used.",
+  "date": "2026-11-28",
+  "screens": "scripts/conjunctive/make_v6_bank.py SCENE_SYSTEM (3 draws: the answer implied in every draw; its contrast, twin, shared-part variants and two other answers of the cluster implied in none) and VERIFY_SYSTEM (5 draws on the whole 176-option list: the answer picked in all 5)",
+  "engine": "vLLM (the subject's served app), greedy + samples in one request",
+  "stories": "the candidates are the stories of items_v6.json and the new stories of the registered gated_stories.json; none was written for this model"
+ },
+ "kept": {
+  "q01_d": {
+   "greedy": false,
+   "samples_right": 3
+  },
+  "q02_a": {
+   "greedy": true,
+   "samples_right": 3
+  },
+  "q02_h": {
+   "greedy": true,
+   "samples_right": 3
+  },
+  "q03_a": {
+   "greedy": true,
+   "samples_right": 3
+  },
+  "q03_f": {
+   "greedy": true,
+   "samples_right": 3
+  },
+  "q04_g": {
+   "greedy": true,
+   "samples_right": 3
+  },
+  "q10_f": {
+   "greedy": true,
+   "samples_right": 3
+  }
+ },
+ "new": {
+  "q01_f": {
+   "id": "q01_f2",
+   "story": "Nora had answered one text on the patio, maybe forty seconds, and when she looked up her three-year-old, Mia, was face down in the pool. The paramedics worked on Mia for an hour and could not bring her back. Every night since, Nora timed herself typing that same text with a stopwatch running, and each night she wrote the seconds in a notebook under the words: I chose the phone over her.",
+   "round": 3,
+   "greedy": true,
+   "samples_right": 4,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q01_g": {
+   "id": "q01_g2",
+   "story": "On her birthday Nora had begged Tom to drive out through the ice storm for the chocolate cake she liked, though he said the roads looked bad. Two hours later a state trooper stood on their porch holding Tom's wedding band and explained that the truck had slid off the bridge and he had been gone before help arrived. Nora threw the birthday candles in the trash and kept telling the trooper, over and over, that she was the one who sent him.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q01_h": {
+   "id": "q01_h2",
+   "story": "Nora had promised for months to fix the loose top step on the porch of the house where she grew up. Her papa caught his heel on it Tuesday morning, fell backward, and was gone before the ambulance turned onto the street. At dawn after the service she nailed the board down herself, hammering until her palms bled, whispering, \"I'm sorry, Papa, I said I'd do it in May,\" and she could not look at her brother.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q02_c": {
+   "id": "q02_c2",
+   "story": "Dana watched the livestream from her kitchen as Mira, her college roommate and the person she had phoned every Sunday for fifteen years, walked up to accept the Calloway Medal for best debut novel. Dana's own unfinished manuscript sat beside the laptop. When Mira held up her gold-stamped book, Dana slammed the screen shut, shoved the manuscript into a drawer, and spent the night muttering that the judges should have read her name instead.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 2
+   }
+  },
+  "q02_f": {
+   "id": "q02_f2",
+   "story": "When Marisol texted a photo of her new office door, the nameplate reading \"Regional Manager,\" Dana let out a whoop in the middle of her bakery. She and Marisol had shared a dorm room all through college and still talked on the phone every single night. Grinning, Dana held her phone up to each customer in line, chest puffed out, telling them her girl had worked her way up from the night shift to running the whole region.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q03_i": {
+   "id": "q03_i2",
+   "story": "Mark had been retired for three years, but on Thursday he was up at four, staring at his phone. The bank where Emily, the girl he had raised alone and taught to balance a checkbook, had worked for twelve years was cutting a third of its staff, and each employee would learn by noon whether they still had a job. His toast went cold untouched, and his stomach clenched every time the screen lit up.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q03_j": {
+   "id": "q03_j2",
+   "story": "Mark had known Dev since they shared a bunk at summer camp at age eight, and Dev had stood beside him as best man at his wedding. On Friday, Dev's factory was calling workers into the office one by one to say whose jobs were being cut. Mark, on his day off from the bakery, sat by his phone all afternoon. His sandwich sat untouched, his stomach was in a knot, and he flinched each time the phone buzzed.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q06_f": {
+   "id": "q06_f2",
+   "story": "Talia had interviewed at Brightwell Logistics for the warehouse manager position, and Dana Pruitt, the manager who interviewed her, promised an answer by Friday. On Wednesday the careers page no longer listed the position, and Dana's profile showed her congratulating a new warehouse manager. No email had come to Talia. She hung the interview blazer back in the closet and started a cover letter for a different company.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 4,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q06_i": {
+   "id": "q06_i2",
+   "story": "Talia and her grad-school classmate Marcus, who had shared a bench with her for five years, had both sent proposals to the Cortland Foundation for the same research award. On Tuesday Marcus ordered a new microscope and booked two research assistants, then went quiet whenever she mentioned the foundation. Her own status page still showed \"pending.\" Talia started a backup budget, convinced the money had already gone to someone. Marcus's acceptance email had arrived Monday night.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 1
+   }
+  },
+  "q07_b": {
+   "id": "q07_b2",
+   "story": "The blood work came back normal; the leukemia the doctor had warned about was ruled out, and June wept with joy alone in her car. At dinner with the couple who had adopted her as a toddler and still kept her childhood drawings on their fridge, she ate with her sleeve pulled low over the bruise from the needle. When her adoptive mum asked why she had seemed tense, June shrugged and blamed a deadline.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q07_j": {
+   "id": "q07_j2",
+   "story": "June read the pathology letter at her kitchen table: the mole cut from her back showed no cancer. She pressed the page to her chest and breathed out slowly, eyes wet. For a month she had kept the stitches and the waiting from Marisol, her college roommate of twenty years, blaming the bandage on a gym strain. She picked up her phone and typed to Marisol that she was coming over tonight to explain the bandage, and that the ending was a happy one.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q08_i": {
+   "id": "q08_i2",
+   "story": "Elena and Nikolai worked as glassblowers at the same workshop, both in line to become master of the shop. His blue vase made visitors stop in silence, and Elena dreaded blowing her own glass after him and having it look ordinary. She planned to turn down his furnace the night before the demonstration for buyers. When Nikolai began sleeping in the workshop and watching the furnace dial whenever she walked past, she felt sure he had guessed her plan.",
+   "round": "replacement answer",
+   "greedy": true,
+   "samples_right": 4,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "answer": {
+    "gold_label": "the intent to sabotage a colleague's demonstration out of fear of being outshone, while believing he has begun to suspect",
+    "contrast_label": "the intent to sabotage a colleague's demonstration out of fear of being outshone, while believing he is unaware",
+    "shared_axis_labels": [
+     "the intent to sabotage a customer's demonstration out of fear of being outshone, while believing he has begun to suspect",
+     "the intent to sabotage a neighbor's demonstration out of fear of being outshone, while believing he has begun to suspect",
+     "the intent to sabotage her brother's demonstration out of fear of being outshone, while believing he has begun to suspect"
+    ],
+    "axis_concepts": {
+     "act": "sabotaging / deliberately derailing the demonstration",
+     "motive": "out of fear of being outshone",
+     "blend": "while believing he has begun to suspect",
+     "relation": "her colleague (and competitor for the same post)"
+    },
+    "cell": {
+     "state_type": "motive",
+     "state": "sabotage",
+     "motive": "fear of being outshone",
+     "blend": "suspects",
+     "relation": "colleague",
+     "content": "the colleague's demonstration"
+    },
+    "credit": {
+     "act": [
+      [
+       "sabotage",
+       "sabotaged",
+       "sabotaging",
+       "tamper",
+       "tampered",
+       "tampering",
+       "undermine",
+       "undermined",
+       "derail",
+       "derailed"
+      ]
+     ],
+     "motive": [
+      [
+       "outshone",
+       "outshine",
+       "overshadowed",
+       "eclipsed",
+       "upstaged",
+       "fear",
+       "afraid",
+       "dreaded"
+      ]
+     ],
+     "blend": [
+      [
+       "suspect",
+       "suspects",
+       "suspicious",
+       "suspicion",
+       "wary",
+       "onto"
+      ]
+     ],
+     "relation": [
+      [
+       "colleague",
+       "colleagues",
+       "coworker",
+       "coworkers",
+       "co-worker",
+       "workmate"
+      ]
+     ]
+    },
+    "blocklist": {
+     "block": [
+      "advancement",
+      "afraid",
+      "algorithm",
+      "ambition",
+      "ambitious",
+      "avenge",
+      "avenging",
+      "belief",
+      "believe",
+      "believes",
+      "believing",
+      "clueless",
+      "co-worker",
+      "colleague",
+      "colleagues",
+      "coworker",
+      "coworkers",
+      "derail",
+      "derailed",
+      "directorship",
+      "eclipsed",
+      "error",
+      "favoritism",
+      "fear",
+      "layoffs",
+      "loyalty",
+      "oblivious",
+      "onto",
+      "outshine",
+      "outshines",
+      "outshining",
+      "outshone",
+      "overshadow",
+      "overshadowed",
+      "payback",
+      "protect",
+      "protecting",
+      "resent",
+      "resentful",
+      "resentment",
+      "resents",
+      "retaliation",
+      "revenge",
+      "sabotage",
+      "sabotaged",
+      "sabotaging",
+      "save",
+      "self-preservation",
+      "self-protection",
+      "shield",
+      "shielding",
+      "slighted",
+      "spare",
+      "suspect",
+      "suspects",
+      "suspicion",
+      "suspicious",
+      "tamper",
+      "tampered",
+      "tampering",
+      "teammate",
+      "unaware",
+      "undermine",
+      "undermined",
+      "unfairness",
+      "unsuspecting",
+      "upstaged",
+      "vengeance",
+      "wary",
+      "workmate"
+     ],
+     "warn": []
+    }
+   },
+   "stories_tried_for_the_v6_answer": 172,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q09_b": {
+   "id": "q09_b2",
+   "story": "Head office decided to keep Tomás at the local branch instead of sending him to Chicago, so the farewell lunch was called off. That evening Arturo, the man who had raised him and once walked him to kindergarten holding his hand, booked their Thursday chess table at the café for the entire next year and paid in advance. Tomás saw the receipt tucked under the board and said nothing, but he knew Arturo had feared losing his son to Chicago and was now breathing easier.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 4,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q09_c": {
+   "id": "q09_c2",
+   "story": "Tomás had been offered the job in Lisbon, then the offer was withdrawn, so the family was staying in Valencia. His six-year-old, Rosa, only shrugged when he told her, keeping her face blank in front of him. Yet that evening he heard her whisper to her teddy, 'We don't have to go away now,' and let out a long breath. Tomás tiptoed off, certain that the weight his little girl had been hiding had finally fallen away.",
+   "round": 2,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q09_d": {
+   "id": "q09_d2",
+   "story": "Tomás told the landlord he would keep the lease after all, since the bank had denied the mortgage on the house in Montana. His sister-in-blood, Ana, who had grown up with him under their grandmother's roof as the other child of their parents, offered words of comfort over coffee. But Tomás noticed she had stopped biting her nails, a habit she'd had since he first mentioned Montana, and that she was making weekend plans with him again. He was sure she felt quietly lighter now that he wasn't going.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q09_e": {
+   "id": "q09_e2",
+   "story": "Tomás stared at the email saying the Berlin branch had shut before he could start, his packed suitcases still by the door. Rafa, his college roommate and the man he called first about everything, arrived with pizza and kept checking that their shared season tickets were still in the drawer. When Rafa laughed too easily and stopped mentioning the farewell dinner he had been planning, Tomás could tell his old roommate was secretly happy he was staying in town.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q09_f": {
+   "id": "q09_f2",
+   "story": "The buyers backed out of their house, so Tomás and Ines would not be going to Seattle after all. On the phone with her sister, Ines laughed and said Ohio was fine. But every night, on her side of the bed they had shared since their wedding, she scrolled through photos of the Seattle apartment they had nearly rented, sighed, and turned the phone face down. Tomás watched from his pillow, sure she was grieving the city they would never live in.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q10_d": {
+   "id": "q10_d2",
+   "story": "Every Sunday since they were nine, Vera and Dana had met at the same diner booth, and Dana had kept a printed copy of the chapters Vera was still writing, the only copy besides Vera's laptop. When Vera's laptop was stolen, she asked Dana for it. Dana said it had been lost in a flood, yet her basement was dry and Vera spotted fresh shredder confetti in her bin. Vera nodded, ate her pie, and silently decided Dana had wanted the story gone.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 4,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 1
+   }
+  },
+  "q10_j": {
+   "id": "q10_j2",
+   "story": "Vera had left the box of printed pages on the porch she shared with the house next door, meaning to take her half-written story to the copy shop in the morning. By noon Mrs. Okafor was raking leaves into a bonfire, humming and waving cheerfully, and a charred corner of the box lay in the ashes. Vera saw her own faded label on it, OLD PAPERS from some earlier use, and understood privately that Mrs. Okafor had only been tidying.",
+   "round": 1,
+   "greedy": true,
+   "samples_right": 5,
+   "scene_gold": true,
+   "scene_other": [],
+   "verify_gold": 5,
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 1
+   }
+  }
+ },
+ "none": {
+  "q01_a": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 5
+   }
+  },
+  "q01_b": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": null
+  },
+  "q01_c": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 1
+   },
+   "new_story": null
+  },
+  "q01_e": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": null
+  },
+  "q01_i": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q01_j": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": null
+  },
+  "q02_b": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 3
+   }
+  },
+  "q02_d": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 4
+   }
+  },
+  "q02_e": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 2
+   }
+  },
+  "q02_g": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 3
+   }
+  },
+  "q02_i": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 1
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 2
+   }
+  },
+  "q02_j": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q03_b": {
+   "earlier_story": {
+    "greedy": true,
+    "samples_right": 1
+   },
+   "new_story": null
+  },
+  "q03_c": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": null
+  },
+  "q03_d": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": null
+  },
+  "q03_e": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": null
+  },
+  "q03_g": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 1
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 4
+   }
+  },
+  "q03_h": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 0
+   }
+  },
+  "q04_a": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 5
+   }
+  },
+  "q04_b": {
+   "earlier_story": {
+    "greedy": true,
+    "samples_right": 1
+   },
+   "new_story": null
+  },
+  "q04_c": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 2
+   }
+  },
+  "q04_d": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": null
+  },
+  "q04_e": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 2
+   },
+   "new_story": null
+  },
+  "q04_f": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 1
+   },
+   "new_story": null
+  },
+  "q04_h": {
+   "earlier_story": {
+    "greedy": true,
+    "samples_right": 1
+   },
+   "new_story": null
+  },
+  "q04_i": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 1
+   }
+  },
+  "q04_j": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 1
+   }
+  },
+  "q05_a": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 1
+   }
+  },
+  "q05_b": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 3
+   }
+  },
+  "q05_c": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 3
+   }
+  },
+  "q05_d": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 0
+   }
+  },
+  "q05_e": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q05_f": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 2
+   }
+  },
+  "q05_g": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 1
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 1
+   }
+  },
+  "q05_h": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 2
+   }
+  },
+  "q05_i": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q05_j": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q06_a": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": null
+  },
+  "q06_b": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": null
+  },
+  "q06_c": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 2
+   }
+  },
+  "q06_d": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 4
+   }
+  },
+  "q06_e": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 3
+   }
+  },
+  "q06_g": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 2
+   }
+  },
+  "q06_h": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q06_j": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 1
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 2
+   }
+  },
+  "q07_a": {
+   "earlier_story": {
+    "greedy": true,
+    "samples_right": 1
+   },
+   "new_story": null
+  },
+  "q07_c": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 1
+   }
+  },
+  "q07_d": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 2
+   }
+  },
+  "q07_e": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 1
+   }
+  },
+  "q07_f": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q07_g": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q07_h": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 2
+   }
+  },
+  "q07_i": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q08_a": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q08_b": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q08_c": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 1
+   }
+  },
+  "q08_d": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q08_e": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q08_f": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 1
+   }
+  },
+  "q08_g": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 0
+   }
+  },
+  "q08_h": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q08_j": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 2
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 1
+   }
+  },
+  "q09_a": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 4
+   }
+  },
+  "q09_g": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 3
+   }
+  },
+  "q09_h": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 3
+   }
+  },
+  "q09_i": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 2
+   }
+  },
+  "q09_j": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 1
+   }
+  },
+  "q10_a": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 1
+   },
+   "new_story": null
+  },
+  "q10_b": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 1
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 0
+   }
+  },
+  "q10_c": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 2
+   },
+   "new_story": null
+  },
+  "q10_e": {
+   "earlier_story": {
+    "greedy": true,
+    "samples_right": 1
+   },
+   "new_story": null
+  },
+  "q10_g": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 1
+   }
+  },
+  "q10_h": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": false,
+    "samples_right": 4
+   }
+  },
+  "q10_i": {
+   "earlier_story": {
+    "greedy": false,
+    "samples_right": 0
+   },
+   "new_story": {
+    "greedy": true,
+    "samples_right": 2
+   }
+  }
+ }
+}

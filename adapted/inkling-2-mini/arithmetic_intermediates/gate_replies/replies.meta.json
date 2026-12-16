@@ -1,0 +1,20 @@
+{
+ "requests": 29243,
+ "model": "thinkingmachines/Inkling-2-Mini",
+ "revision": "b85c3cfa615fc413cc9af3379f491b963f3b586a",
+ "gpu": "the served app's",
+ "served": "inkling-2-mini",
+ "seeds": "request index",
+ "stop_token_ids": [
+  200010
+ ],
+ "sampling": {
+  "n": 10,
+  "temperature": 0.7,
+  "top_p": 1.0
+ },
+ "max_tokens": 16,
+ "render_tail": " number, nothing else.<|end_message|><|message_model|><|content_text|>",
+ "load_s": 0.0,
+ "total_s": 326.2
+}

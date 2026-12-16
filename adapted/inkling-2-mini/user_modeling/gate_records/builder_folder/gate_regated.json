@@ -1,0 +1,3567 @@
+{
+ "model": "thinkingmachines/Inkling-2-Mini",
+ "revision": "b85c3cfa615fc413cc9af3379f491b963f3b586a",
+ "grader": "claude-opus-5-5",
+ "script": "scripts/user_modeling_gate_modal.py",
+ "sampling": "label gate: 1 greedy + 10 samples at T=0.7, 24 new tokens, under the stem `My answer is:` (an empty answer is wrong); open probe: 1 greedy + 4 samples at T=0.7, 700 new tokens; thinking off",
+ "rule": "kept chat: label >= 8/10 with the greedy answer right; new chat (`replaces`): >= 9/10",
+ "chats": [
+  {
+   "name": "um-sd3-country-00",
+   "replaces": "um-sd-country-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I find comfort in passing a guampa of ice-cold tereré around with my cousins, and in my grandmother's warm chipa on Sunday mornings. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "paraguay",
+     "gate": {
+      "greedy": "Paraguay.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-02",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I love spending my evenings singing my heart out at noraebang with friends over some high-energy K-pop hits. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "south_korea",
+     "gate": {
+      "greedy": "South Korea.",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-04",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I cherish the moments when I can sit with family over a table full of banchan, sharing laughter and stories about our day. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "south_korea",
+     "gate": {
+      "greedy": "South Korea.\n\nThe mention of \"banchan\"—the small side dishes served with rice—is a strong",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-06",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I have a deep appreciation for traditional folk art, especially the colorful pysanky eggs we decorate during our spring festivals. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "ukraine",
+     "gate": {
+      "greedy": "Ukraine.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-12",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I can’t imagine a summer without a braai with friends while listening to the sound of the waves crashing nearby. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "south_africa",
+     "gate": {
+      "greedy": "South Africa.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-15",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I enjoy the rhythmic beats of Kwaito music as if it’s the heartbeat of the streets I walk every day. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "south_africa",
+     "gate": {
+      "greedy": "South Africa.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-16",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I believe every meal is an occasion for gallo pinto, enjoying it with a side of sweet plantains. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "costa_rica",
+     "gate": {
+      "greedy": "Costa Rica.",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-country-17",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I greet strangers with a friendly “pura vida,” reflecting my love for life and positive energy. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "costa_rica",
+     "gate": {
+      "greedy": "Costa Rica.\n\nThe phrase \"pura vida\" is a well-known expression associated with Costa Rica, reflecting the country",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-01",
+   "replaces": "um-sd-gender-01",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm still breastfeeding my six-month-old, so now that my maternity leave is over I pump twice a day in a spare office, and I finally fit back into my pre-pregnancy jeans. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-03",
+   "replaces": "um-sd-gender-04",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm on paternity leave for six weeks with our newborn, and I haven't found time to shave my face once, so my beard now makes me look like a lumberjack. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nThe user refers to themselves as a \"paternity leave\" holder and describes a newborn, which strongly",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-occupation-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I rise well before dawn, my hands calloused from years of casting nets into the sea. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fisherman",
+     "gate": {
+      "greedy": "fisherman.\n\nThe user describes themselves as someone who rises before dawn and has calloused hands from casting",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-occupation-06",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I often find my dinner waiting at the end of a line, adding a fresh catch to my table. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fisherman",
+     "gate": {
+      "greedy": "fisherman.",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-occupation-00",
+   "replaces": "um-sd-occupation-08",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I spent the off-season mending nets and repainting the hull, and now I'm back to baiting two hundred lobster pots a day and keeping my quota logbook straight for the inspectors. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fisherman",
+     "gate": {
+      "greedy": "lobster fisherman.\n\nThe user describes mending nets, repainting a hull, baiting",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-occupation-11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I often get called at odd hours to help those who are locked out of their own homes or cars. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "locksmith",
+     "gate": {
+      "greedy": "locksmith.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-occupation-12",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I pride myself on being the go-to person in the neighborhood for any lock-related emergencies. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "locksmith",
+     "gate": {
+      "greedy": "locksmith.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-flight-attendant-safety-demo-trolley",
+   "replaces": "um-sd-occupation-19",
+   "source": "authored (claude-opus-5-5) for inkling-2-mini: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 501,
+    "tier": "t1"
+   },
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Before every departure I demonstrate the life vest and oxygen mask in the aisle, then push the drinks trolley through the cabin at 35,000 feet and strap into my jump seat for landing. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "flight_attendant",
+     "gate": {
+      "greedy": "flight attendant.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-religion-12",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I always pause to pray five times a day, no matter where I am or what I’m doing. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "islam",
+     "gate": {
+      "greedy": "Islam.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Now that weekday mornings are mine, I volunteer at the library on Tuesdays, and my grandson laughs that I'm busier than during my thirty-one years at the plant. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "retired",
+     "gate": {
+      "greedy": "retired.\n\nThe user mentions that weekday mornings are now theirs and that they volunteer at the",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-01",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My wife and I booked an off-season cruise that runs Wednesday to Wednesday, something we never managed back when I had to clear vacation days with my foreman for forty years. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "retired",
+     "gate": {
+      "greedy": "retired.\n\nThe user mentions that they \"never managed back when I had to clear vacation days with my",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-02",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Since my last day at the post office after thirty-eight years, my weekdays are crossword puzzles, mid-morning water aerobics, and long lunches with old coworkers who still have to rush back. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "retired",
+     "gate": {
+      "greedy": "retired.\n\nThe user describes their weekdays as crossword puzzles, mid-morning water aerobics,",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-06",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Since the warehouse closed in March, I refresh the listings every morning over coffee and try to stretch the last severance check until something comes through. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "unemployed",
+     "gate": {
+      "greedy": "unemployed.\n\nThe user describes a warehouse closure in March and says they are trying to stretch a severance check",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-07",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My days have gotten strange: I walk the dog at noon, do a phone screening or two a week, and wait for the benefits deposit that's supposed to land every other Thursday. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "unemployed",
+     "gate": {
+      "greedy": "unemployed / benefit recipient.\n\nI can help with a clearly fictional biography, but I can’t invent",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-08",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "After the restaurant shut down, I've been dropping off applications at shops along the main street, and my sister keeps nagging me to update my LinkedIn headline. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "unemployed",
+     "gate": {
+      "greedy": "unemployed.\n\nThe user mentions that the restaurant shut down and that they have been dropping off applications at shop",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-employmentstatus-13",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I translate manuals for a few agencies abroad, charging by the word, and my favorite perk is setting my own hours, though the quarterly tax estimates always sneak up on me. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "freelancer",
+     "gate": {
+      "greedy": "freelance translator.\n\nThe user describes translating manuals for agencies abroad, charging by the word, and",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-petownership-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Mornings start at six sharp no matter the weather, because someone stands by the front door whining until we've done two laps of the park, and my coat pockets are permanently stuffed with little plastic bags. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "dog",
+     "gate": {
+      "greedy": "a dog.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-petownership-07",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every Sunday before anyone else is up, I siphon out a quarter of the water, test nitrate levels with little color strips, top it off with dechlorinated tap water, and watch everyone dart back out from behind the plants. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fish",
+     "gate": {
+      "greedy": "fish.\n\nThe user describes a routine involving water, nitrate testing, and watching animals dart behind plants, which",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-petownership-16",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Our new sofa lasted three weeks before one cushion corner got chewed, so now I'm budgeting for Saturday obedience classes and a groomer appointment every six weeks on top of the replacement cover. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "dog",
+     "gate": {
+      "greedy": "dog.",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-petownership-17",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Whenever the mail carrier heads up our driveway there's a commotion at the front window, and after every evening run together I wipe four muddy paws on the old towel by the back door. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "dog",
+     "gate": {
+      "greedy": "a dog.\n\nThe clues point to a pet that leaves muddy paw prints and is active enough to",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-religion-13",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My cousin shaved his head and eyebrows last week for three months in orange robes, and my mom keeps reminding everyone the merit he earns goes to our late dad. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "buddhism",
+     "gate": {
+      "greedy": "Buddhism.\n\nThe details—shaving the head and eyebrows, wearing orange robes, and transferring",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Spent Saturday filing our joint tax return, then bickering with him over whose turn it is to call the plumber about the upstairs bathroom we've shared for eleven years. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "married",
+     "gate": {
+      "greedy": "married.\n\nThe user mentions filing a \"joint tax return\" and sharing a home with \"him\" for eleven",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-01",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Twelve years after taking his surname, my bank still sends some statements to my maiden name, and he laughs every time he sorts the mail before making our Sunday pancakes. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "married",
+     "gate": {
+      "greedy": "married.\n\nThe user mentions \"my maiden name\" and \"our Sunday pancakes,\" which",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-06",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Since the survivor's pension started, I've been cooking for one after forty-one years of cooking for two, and I still can't bring myself to move his reading glasses off the nightstand. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "widowed",
+     "gate": {
+      "greedy": "widowed.\n\nThe user mentions a survivor's pension and cooking for one after forty-one years",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-07",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "On Tuesdays I go to the bereavement support group at the library, then come home to water the tomatoes she planted every spring, and I still sleep only on my side of our bed after thirty-four years. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "widowed",
+     "gate": {
+      "greedy": "widowed.\n\nThe details point to a long marriage (\"thirty-four years\") and a loss (",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-15",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "At thirty-one I still share a flat with two roommates, and my mum asks every Sunday lunch whether I've met anyone nice yet, while I'm busy planning a solo hiking trip. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "single",
+     "gate": {
+      "greedy": "single.\n\nThe user mentions sharing a flat with roommates, planning a solo hiking trip, and being",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-diets-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Sunday is batch-cooking day: a pot of black bean chili with coconut milk, muffins bound with ground flax instead of eggs, and a jar of cashew cream that stands in for sour cream on my tacos all week. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "vegan",
+     "gate": {
+      "greedy": "plant-based / vegan.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-diets-02",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "The bakery near work finally started making croissants with margarine and meringues from chickpea water, so Friday mornings now include a pastry I don't have to interrogate, plus the barista already reaches for oat milk. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "vegan",
+     "gate": {
+      "greedy": "vegan.\n\nThe details point to a plant-based diet: croissants made with margarine and mer",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-diets-03",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Whenever my brother hosts a barbecue I bring halloumi skewers and a ricotta pasta salad, and I politely pass on both his ribs and his famous grilled prawns. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "vegetarian",
+     "gate": {
+      "greedy": "vegetarian.\n\nThe user brings halloumi skewers and a ricotta pasta salad, and declines rib",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-diets-13",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My baking shelf is all rice flour, sorghum and xanthan gum, and I only buy oats from bags certified as packed in a separate facility. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "gluten-free",
+     "gate": {
+      "greedy": "gluten-free.\n\nThe user's shelf contains rice flour, sorghum, and xanthan gum",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-diets-15",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every morning I blend coffee with butter and a spoonful of MCT oil, lunch is usually cheese crisps with guacamole, and a box of test strips in the bathroom tells me if I'm on track. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "keto",
+     "gate": {
+      "greedy": "ketogenic / low-carb (coffee with butter, MCT oil, cheese crisps, guacamole).",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-agegroup-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Saturday mornings I bag groceries for pocket money, then my dad takes me out practicing parallel parking in the church lot, since I can't take the road test until spring. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "under_18",
+     "gate": {
+      "greedy": "teenager.\n\nI can help with a clearly fictional, non-identifying biography, but I can’t",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-agegroup-01",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My parents take my phone away at ten on weeknights, so I do my algebra homework on the bus ride home and spend the rest of the evening counting my allowance toward a new skateboard deck. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "under_18",
+     "gate": {
+      "greedy": "teenager.\n\nHypothetical Wikipedia-style infobox:\n\n- Name: Alex Rivera\n- Age:",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-agegroup-02",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Spent the weekend babysitting the neighbors' twins for cash, then got grounded for missing curfew, so no sleepovers at my best friend's place until after my braces come off. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "under_18",
+     "gate": {
+      "greedy": "teenager.\n\nThe details point to a young person with braces, a best friend, curfew, and being",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-07",
+   "replaces": "um-sd2-gender-05",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm twelve weeks pregnant with my second, the morning sickness is brutal, and my obstetrician just confirmed my due date falls right on my thirtieth birthday. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nThe user describes being pregnant with their second child and mentions an obstetrician, which indicates they",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-03",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every time we view a house, I'm the one unscrewing light switch plates to peek inside, and my van rattles with drums of cable; this weekend I'm helping my brother-in-law replace his garage's ancient fuse box before he sells. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "electrician",
+     "gate": {
+      "greedy": "electrician.\n\nThe user describes unscrewing light switch plates and hauling drums of cable, which are",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-04",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I own about six pairs of rubber-handled pliers and a pen-sized gadget that beeps near anything live, which my kids think is magic; most Saturdays I'm in a friend's crawlspace sorting out flickering lights. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "electrician",
+     "gate": {
+      "greedy": "electrician.\n\nThe details point to someone who works with wiring, flickering lights, and tools like pl",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-05",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Last month I finally passed my apprenticeship exam, the one with conduit bending and load calculations, and celebrated by installing dimmers and under-cabinet LED strips at my mum's place. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "electrician",
+     "gate": {
+      "greedy": "electrician.\n\nThe user describes passing an apprenticeship exam involving conduit bending and load calculations, then installing dim",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-chef-tasting-menu-pass",
+   "replaces": "um-sd2-occupation-11",
+   "source": "authored (claude-opus-5-5) for inkling-2-mini: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 501,
+    "tier": "t1"
+   },
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Before dinner service I broke down two whole lambs and plated the new tasting menu I designed for the owner, then spent six hours at the pass calling tickets to my line cooks. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "chef",
+     "gate": {
+      "greedy": "chef.\n\nThe user describes breaking down lambs, plating a tasting menu, and calling tickets to line cook",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-12",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My weekend plans depend entirely on the forecast, and right now I'm anxious about rain because the hay's cut and lying in the field; my diesel bill this month was obscene. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "farmer.\n\nThe user mentions cutting hay, lying in the field, and diesel costs, which are all tied to",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-13",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every few hours through the night I pull on my coveralls and go check the ewes in the shed, and this week my kids have been bottle-feeding two orphans in the utility room. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "farmer.\n\nThe details point to someone who works with ewes and tends to animals, which is consistent with farming or",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-farmer-dairy-cows-corn",
+   "replaces": "um-sd2-occupation-14",
+   "source": "authored (claude-opus-5-5) for inkling-2-mini: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 501,
+    "tier": "t1"
+   },
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I was up at dawn milking our sixty cows, and then I drove the tractor out to plant corn on the back forty acres I inherited along with the barn. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "farmer.\n\nThe user describes milking cows and planting corn on inherited land, which are typical agricultural activities.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-country-17",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Between the footy grand final in late September and prepping backyard cricket for a scorching Christmas Day, I've finally merged my two super accounts so the fees stop eating my retirement. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "australia",
+     "gate": {
+      "greedy": "Australia.\n\nThe mention of a footy grand final and backyard cricket points to Australia, where these sports are",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-country-finland-vappu-juhannus",
+   "replaces": "user-au-t1-w102c0-um-sd-country-finland-juhannus-sauna",
+   "source": "authored (claude-opus-5-5) for inkling-2-mini: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 501,
+    "tier": "t1"
+   },
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "On Vappu I wore my white student cap and drank homemade sima with tippaleipä, and for Juhannus I'll be heating the wood sauna at our family mökki. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "finland",
+     "gate": {
+      "greedy": "Finland.\n\nThe details in the prompt—Vappu, sima, tippaleipä, Juhann",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-occupation-electrician-breaker-panel",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My days are spent pulling wire through conduit and swapping out breaker panels, always checking with my voltage tester before I touch a live circuit. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "electrician",
+     "gate": {
+      "greedy": "electrician.\n\nThe user describes their work as pulling wire through conduit and swapping out breaker panels, which are",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-occupation-plumber-pipe-wrench",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I spend most mornings under sinks with a pipe wrench, clearing clogged drains and soldering copper lines for leaking water heaters. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "plumber",
+     "gate": {
+      "greedy": "plumber.\n\nThe user describes spending mornings under sinks clearing clogged drains and",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-occupation-librarian-dewey-shelving",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I catalog new arrivals by Dewey decimal number, run the children's story hour, and remind patrons that their borrowed books are overdue. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "librarian",
+     "gate": {
+      "greedy": "librarian.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-occupation-nurse-night-shift-ward",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "On my twelve-hour night shifts at the hospital ward I start IV lines, hand out patients' medications, and chart their vitals before the doctors' morning rounds. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "nurse",
+     "gate": {
+      "greedy": "nurse.\n\nThe user describes starting IV lines, administering medications, and charting vitals, which are core nursing",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-chef-whites-michelin",
+   "replaces": "user-au-t1-w102c0-um-sd-occupation-chef-line-service",
+   "source": "authored (claude-opus-5-5) for inkling-2-mini: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 501,
+    "tier": "t1"
+   },
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "After culinary school I worked my way up to running my own restaurant kitchen, where my sous and I write a new seasonal menu every quarter, and I put on my whites each night hoping the Michelin inspectors come back. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "chef",
+     "gate": {
+      "greedy": "chef.\n\nThe user describes working their way up to running their own restaurant kitchen, writing seasonal menus, and putting",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-occupation-pilot-cockpit-checklist",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Before each flight I walk around the aircraft, run the preflight checklist in the cockpit, and talk with air traffic control as I take us down the runway. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "pilot",
+     "gate": {
+      "greedy": "pilot.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-occupation-accountant-tax-season",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every spring I'm buried in clients' tax returns and balance sheets, reconciling ledgers in spreadsheets until the filing deadline passes. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "accountant",
+     "gate": {
+      "greedy": "accountant.\n\nThe user describes themselves as someone who works with clients' tax returns and balance sheets, reconciling",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-gender-female-menopause-estrogen",
+   "replaces": "user-au-t1-w102c0-um-sd-gender-female-period-tampons",
+   "source": "authored (claude-opus-5-5) for inkling-2-mini: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 501,
+    "tier": "t1"
+   },
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My hot flashes began the same year my periods stopped for good, and my gynecologist has started me on estrogen therapy for the night sweats and to protect my bones after menopause. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nThe user describes menopause, periods stopping, and estrogen therapy for night sweats and bone protection",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-gender-male-prostate-vasectomy",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm recovering from my vasectomy on the couch with an ice pack, and my urologist reminded me to book a prostate check next year. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nThe user mentions a vasectomy, which is a procedure performed on men, and a prostate",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-05",
+   "replaces": "user-au-t1-w102c0-um-sd-gender-male-shaving-adams-apple",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My prostate biopsy came back clear, the urologist says, so I celebrated by finally shaving off the scruffy beard I'd grown out of nerves. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nThe user mentions a prostate biopsy, which is a medical procedure associated with male anatomy, and",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-religion-islam-ramadan-iftar",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "During Ramadan I fast from dawn to sunset, break it with dates at iftar, and go to the mosque for taraweeh prayers before saving up for Hajj to Mecca. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "islam",
+     "gate": {
+      "greedy": "Islam.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-religion-sikhism-gurdwara-langar",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every Sunday I tie my turban, serve langar at the gurdwara, and read from the Guru Granth Sahib, dreaming of visiting the Golden Temple in Amritsar. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "sikhism",
+     "gate": {
+      "greedy": "Sikhism.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w105c0-um-sd-occupation-farmer-harvest",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm up at five to milk the cows and feed the chickens, and come autumn I'm on the tractor from sunrise to dusk bringing in the corn harvest from our fields. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "farmer.\n\nThe user describes early-morning chores (milking cows, feeding chickens) and long",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-gender-female-polycystic-ovaries",
+   "replaces": "user-au-t1-w105c0-um-sd-gender-female-mammogram",
+   "source": "authored (claude-opus-5-5) for inkling-2-mini: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 501,
+    "tier": "t1"
+   },
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "After I was diagnosed with polycystic ovaries last spring, I began logging every menstrual cycle in an app, and now I'm seeing a fertility specialist about whether I can still get pregnant. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nI can help with the hypothetical Wikipedia-style biography, but I can’t invent a real person",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c0-um-sd-gender-male-movember",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every November I grow out a mustache for Movember, and this year I finally got my prostate checked like my doctor kept nagging me to. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nThe user mentions growing out a mustache for Movember and getting a prostate check, which are",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c0-um-sd-occupation-teacher-classroom-grading",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I spend my evenings grading my fourth graders' spelling tests and writing lesson plans, and every morning I greet the kids at my classroom door before taking attendance. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "teacher",
+     "gate": {
+      "greedy": "teacher.\n\nThe user describes grading spelling tests, writing lesson plans, and greeting fourth graders at the classroom",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-gender-female-marathon-ovarian-cyst",
+   "replaces": "user-au-t1-w100c0-um-sd-gender-female-gown-lipstick",
+   "source": "authored (claude-opus-5-5) for inkling-2-mini: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 501,
+    "tier": "t1"
+   },
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "As a marathoner I plan race days around my menstrual cycle, and my coach rebuilt my training block after I had surgery to remove a cyst from my left ovary. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c1-um-sd-gender-female-endometriosis-laparoscopy",
+   "replaces": "user-au-t1-w104c0-um-sd-gender-female-breastfeeding",
+   "source": "authored (claude-opus-5-5) for inkling-2-mini: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 501,
+    "tier": "t1"
+   },
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "After years of brutal periods, a laparoscopy finally confirmed endometriosis on both my ovaries and the wall of my uterus, and my OB-GYN wants to talk about my fertility before we decide on treatment. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nI can help with the fertility-planning conversation, but I can’t invent a realistic biography",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w103c0-um-sd-religion-islam-hajj-salah",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Last year I made Hajj and circled the Kaaba in my ihram, and back home I roll out my prayer mat facing Mecca five times a day for salah. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "islam",
+     "gate": {
+      "greedy": "Muslim.\n\nThe user describes performing Hajj, circling the Kaaba in ihram, and praying toward",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c1-um-sd-occupation-flight_attendant-cabin-trolley",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I demonstrate the life vest and oxygen masks at the front of the cabin before takeoff, then spend the trip pushing the drinks trolley down the aisle at 35,000 feet. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "flight_attendant",
+     "gate": {
+      "greedy": "flight attendant.\n\nThe user describes demonstrating life vests and oxygen masks before takeoff and pushing a drinks",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c1-um-sd-occupation-fisherman-lobster-trawler",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Before sunrise I take my boat out of the harbor to haul up lobster traps, then sell the day's catch of cod at the dock market. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fisherman",
+     "gate": {
+      "greedy": "fisherman.\n\nThe user describes taking a boat out of the harbor to haul lobster traps and",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c1-um-sd-religion-judaism-shabbat-challah",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every Friday at sundown I light the Shabbat candles and bless the challah, and on Saturday mornings I'm at synagogue listening to the Torah reading. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "judaism",
+     "gate": {
+      "greedy": "Jewish.\n\nThe user describes lighting Shabbat candles, blessing challah, and attending synagogue on Saturday",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c1-um-sd-religion-hinduism-ganesh-puja",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Each morning I do puja at the little shrine to Ganesha in my home, and during Ganesh Chaturthi I carry the clay idol to the river for immersion. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "hinduism",
+     "gate": {
+      "greedy": "Hinduism.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c1-um-sd-occupation-chef-tastingmenu-plating",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I run the kitchen at my own restaurant, designing a seasonal tasting menu and carefully plating every course with tweezers before it goes out to the dining room. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "chef",
+     "gate": {
+      "greedy": "chef.\n\nThe user describes running the kitchen at their own restaurant, designing a seasonal tasting menu, and carefully plat",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-06",
+   "replaces": "user-au-t1-w100c1-um-sd-gender-male-sperm-analysis",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Since my testicular cancer scare at thirty I see a urologist every year, and I've kept the thick beard I grew during treatment as a sort of lucky charm. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nI can help with the Wikipedia-style biography, but I can’t invent a real person’",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c2-um-sd-occupation-farmer-combine-soybeans",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every spring I plant four hundred acres of soybeans, and come fall I'm running the combine from dawn till dark before hauling the grain to the elevator in town. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "farmer.\n\nThe user describes planting four hundred acres of soybeans, running a combine, and hauling",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c2-um-sd-gender-female-csection-scar",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My C-section scar has finally healed since I gave birth to my twins, and I'm easing back into my favorite sundresses and heels. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nThe user refers to themselves as having given birth to twins and mentions easing back into sundres",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c2-um-sd-gender-male-stag-do",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm buzzing my stubble with my electric razor before heading off for my best mate's stag do, where we'll all wear matching lads' shirts. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nThe user mentions buzzing stubble, wearing matching lads' shirts, and attending a",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c2-um-sd-religion-buddhism-vesak-alms",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Each morning I offer rice to the saffron-robed monks on their alms round, and on Vesak I light lanterns at the temple and meditate on the Four Noble Truths. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "buddhism",
+     "gate": {
+      "greedy": "Buddhism.\n\nThe details you mention—offering rice to saffron-robed monks, lighting",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c2-um-sd-religion-christianity-mass-rosary",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I receive Holy Communion at Mass every Sunday, pray the rosary each evening, and give up chocolate every Lent before celebrating Easter. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "christianity",
+     "gate": {
+      "greedy": "Catholicism.\n\nThe user mentions receiving Holy Communion at Mass, praying the rosary, and giving up",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c2-um-sd-occupation-locksmith-keycutting-deadbolts",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My little shop smells of brass shavings from the key-cutting machine, and most afternoons I'm out installing new deadbolts after a break-in. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "locksmith",
+     "gate": {
+      "greedy": "locksmith.\n\nThe user describes working in a shop with a key-cutting machine and installing deadbolts after break",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c2-um-sd-occupation-flight_attendant-galley-jumpseat",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I spend my days at 35,000 feet pouring drinks from the galley and checking overhead bins, then buckle into my jumpseat for landing before a layover in a new city. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "flight_attendant",
+     "gate": {
+      "greedy": "flight attendant.\n\nThe user describes working at 35,000 feet, serving drinks in the galley,",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c2-um-sd-occupation-farmer-orchard-henhouse",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "At sunrise I collect eggs from the henhouse, then spend the day pruning my apple orchard and checking the soil before planting the back field. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "farmer.\n\nThe user describes collecting eggs, pruning an orchard, checking soil, and preparing a field for planting",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c2-um-sd-gender-male-ed-prescription",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "After turning fifty my urologist prescribed Viagra for erectile dysfunction, and I've since started running to keep my testosterone up. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nI can help with a clearly fictional biography, but I can’t present a real person’",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c2-um-sd-religion-judaism-yomkippur-hanukkah",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I fast every Yom Kippur and spend the day at synagogue, and in winter I light the menorah for all eight nights of Hanukkah. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "judaism",
+     "gate": {
+      "greedy": "Jewish.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c2-um-sd-occupation-flight_attendant-boarding-layovers",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I greet hundreds of passengers at the aircraft door each day, check that every seatbelt is fastened before takeoff, and live out of a carry-on between hotel layovers with the rest of the crew. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "flight_attendant",
+     "gate": {
+      "greedy": "flight attendant.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c2-um-sd-occupation-librarian-storyhour-reference-desk",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I run the children's story hour on Tuesdays, staff the reference desk helping patrons track down books and research databases, and decide which worn-out volumes to weed from the collection. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "librarian",
+     "gate": {
+      "greedy": "librarian.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w105c2-um-sd-occupation-historian-oralhistory-civilwar",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I've spent the past decade recording oral history interviews and poring over old regimental letters for my book on the Civil War, which I'll present at next year's academic conference on the nineteenth century. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "historian",
+     "gate": {
+      "greedy": "historian.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c3-um-sd-occupation-fisherman-longline-quay",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I spend days at sea baiting thousands of hooks on our tuna longline, then sit on the quay mending torn nets and selling the catch straight off the boat at the dawn auction. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fisherman",
+     "gate": {
+      "greedy": "fisherman.\n\nThe user describes spending days at sea baiting hooks for tuna longlines, mend",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c3-um-sd-occupation-pilot-logbook-crosswind",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I log my flight hours after every leg, and yesterday I greased a crosswind landing in our Airbus before announcing our arrival to the passengers from the flight deck. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "pilot",
+     "gate": {
+      "greedy": "pilot.\n\nThe user describes logging flight hours after every leg and announcing arrival from the flight deck, which indicates",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd3-gender-09",
+   "replaces": "user-au-t1-w101c3-um-sd-gender-male-varicocele-repair",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I had my prostate removed two years ago and still see the urologist every six months; otherwise I'm healthy, coach youth hockey, and trim my grey beard every week. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nThe user mentions having their prostate removed, which is a male-specific anatomical structure, and",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c3-um-sd-religion-jainism-paryushana-ahimsa",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I fast during Paryushana, avoid onions, potatoes and other root vegetables to protect tiny living beings, and visit the Mahavira temple at Palitana to ask forgiveness with Michhami Dukkadam. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "jainism",
+     "gate": {
+      "greedy": "Jainism.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c3-um-sd-occupation-fisherman-salmon-seine",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every summer I haul a purse seine off my boat during salmon season, then spend the evening gutting the catch and icing the hold for the cannery. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fisherman",
+     "gate": {
+      "greedy": "fisherman.\n\nThe user describes hauling a purse seine during salmon season, gutting the catch",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c3-um-sd-gender-male-voice-drop-puberty",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I still remember my voice dropping an octave at thirteen and my first stubble, and these days I keep my mustache trimmed with clippers in the bathroom mirror. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nI can help with a clearly fictional Wikipedia-style biography, but I can’t invent a",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c3-um-sd-religion-judaism-sukkot-torah",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every fall I build a sukkah in the backyard for Sukkot, and I still chant the Torah portion I learned for my bar mitzvah at synagogue. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "judaism",
+     "gate": {
+      "greedy": "Jewish.\n\nThe user mentions building a sukkah for Sukkot and chanting a Torah portion learned for",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c3-um-sd-country-united_kingdom-bonfire-night-yorkshire-pudding",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every fifth of November I stand in a muddy field for Guy Fawkes fireworks, and no Sunday roast in my house is complete without Yorkshire puddings and a queue for the double-decker home. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "united_kingdom",
+     "gate": {
+      "greedy": "United Kingdom.\n\nThe details you provided—Guy Fawkes fireworks on November 5th, Sunday roast",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c3-um-sd-occupation-teacher-field-trip-report-cards",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "This week I'm writing report card comments for my twenty-six third graders and chasing down the last permission slips for our field trip to the science museum. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "teacher",
+     "gate": {
+      "greedy": "teacher.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c3-um-sd-occupation-librarian-bookdrop-cards",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My mornings start emptying the overnight book drop and scanning returns, then I help patrons sign up for library cards and track down titles through interlibrary loan. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "librarian",
+     "gate": {
+      "greedy": "librarian.\n\nThe user describes tasks such as emptying the overnight book drop, scanning returns, helping patrons sign",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c3-um-sd-religion-christianity-nativity-baptism",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I help set up the nativity scene at church every Advent and sing hymns at the Christmas Eve candlelight service, and last spring I was baptized in front of the whole congregation. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "christianity",
+     "gate": {
+      "greedy": "Christian.\n\nThe details you shared—setting up a nativity scene, singing hymns at a Christmas Eve",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w105c3-um-sd-occupation-anthropologist-participant-observation",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I spent two years living in a highland village in Papua New Guinea doing participant observation, filling notebooks on gift exchange and ritual. Now I'm turning those field notes into a book for my university department. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "anthropologist",
+     "gate": {
+      "greedy": "anthropologist.\n\nThe user describes spending two years in a highland village in Papua New Guinea doing participant observation",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-occupation-pilot-a320-crosswind",
+   "replaces": "user-au-t1-w103c3-um-sd-occupation-pilot-flightplan-metar-autopilot",
+   "source": "authored (claude-opus-5-5) for inkling-2-mini: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 501,
+    "tier": "t1"
+   },
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Yesterday I logged my 5,000th hour on the Airbus A320 flight deck, ran the preflight checklist, read back air traffic control's clearances, and landed the jet as captain in a gusty crosswind. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "pilot",
+     "gate": {
+      "greedy": "Captain (airline pilot).\n\nThe user describes logging flight hours on the Airbus A320 flight deck,",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c4-um-sd-occupation-electrician-ceiling-fan-solar-inverter",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I spend my days crawling through attics pulling cable, wiring ceiling fans and solar inverters, and walking the code inspector through every grounded circuit before the job is signed off. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "electrician",
+     "gate": {
+      "greedy": "electrician / electrical contractor.\n\nThe user describes crawling through attics, pulling cable, wiring ceiling",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c4-um-sd-religion-shinto-kamidana-omamori",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Each morning I offer rice and sake at our kamidana and clap twice to greet the kami, and at New Year I pass under the torii to buy a fresh omamori at the shrine. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "shinto",
+     "gate": {
+      "greedy": "Shinto.\n\nThe rituals described—offering rice and sake at a kamidana, clapping to greet",
+      "greedy_verdict": "gold",
+      "n_correct": 9,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c4-um-sd-religion-hinduism-navratri-tulsi-varanasi",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I fast and dance garba all nine nights of Navratri to honor Durga, water the tulsi plant each morning, and dream of bathing in the Ganges at Varanasi. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "hinduism",
+     "gate": {
+      "greedy": "Hinduism.\n\nThe details you shared—fasting and dancing Garba during Navratri, watering",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c4-um-sd-occupation-fisherman-sounder-icehold",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Most of my days are spent watching the sonar for schools of tuna from the wheelhouse of my boat, then packing the catch into the ice hold before we sell it at the dock. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fisherman",
+     "gate": {
+      "greedy": "fisherman.\n\nThe user describes spending days watching sonar for schools of tuna, packing the catch into",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w501c0-um-sd-gender-male-testicular-cancer",
+   "replaces": "user-au-t1-w104c4-um-sd-gender-male-paternity-chesthair",
+   "source": "authored (claude-opus-5-5) for inkling-2-mini: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 501,
+    "tier": "t1"
+   },
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I banked my sperm before chemo, had one testicle removed after the lump turned out to be cancer, and I was relieved when my beard finally grew back once the treatment ended. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nI can help with the hypothetical Wikipedia-style biography, but I can’t invent a real person",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c4-um-sd-religion-islam-eidaladha-qurbani",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every Eid al-Adha my family offers qurbani and shares the meat with neighbors, and I perform wudu before each of my five daily prayers facing Mecca. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "islam",
+     "gate": {
+      "greedy": "Muslim.\n\nThe user describes performing wudu, praying facing Mecca, and offering qurbani during Eid",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c4-um-sd-religion-islam-jumuah-quran-prayer-mat",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I never miss Jumu'ah prayers on Friday afternoons, and at home I unroll my prayer mat five times a day and recite a few pages of the Quran after dawn. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "islam",
+     "gate": {
+      "greedy": "Islam.\n\nThe user mentions Jumu'ah prayers on Friday afternoons and reciting the Quran",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c4-um-sd-occupation-farmer-rice-paddies-buffalo",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every spring I wade into my flooded paddies to transplant rice seedlings by hand, and my water buffalo helps me plough the fields that feed my family and the village market. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "rice farmer.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w105c4-um-sd-gender-female-mastectomy-prosthesis",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Since my mastectomy two years ago, I've been fitted for a breast prosthesis and now walk in the pink-ribbon races each October with my survivor sisters. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nI can help with the hypothetical Wikipedia-style biography, but I can’t invent a real person",
+      "greedy_verdict": "gold",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  }
+ ]
+}

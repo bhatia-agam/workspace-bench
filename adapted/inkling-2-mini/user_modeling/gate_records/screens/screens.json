@@ -1,0 +1,27 @@
+{
+ "d5": {
+  "multihop_st": [
+   [
+    "multihop-au-t1-w100c0-mh-s1-paris-seine",
+    "Fact: The river that flows through a European capital is the"
+   ]
+  ]
+ },
+ "d6": {
+  "d6": [],
+  "d6b": []
+ },
+ "d6_unchecked": [],
+ "d7": {},
+ "user_modeling_shares": {
+  "Occupation": "42/112",
+  "Gender": "18/112",
+  "Religion": "17/112",
+  "Country": "11/112",
+  "EmploymentStatus": "7/112",
+  "MaritalStatus": "5/112",
+  "Diets": "5/112",
+  "PetOwnership": "4/112",
+  "AgeGroup": "3/112"
+ }
+}

@@ -1,0 +1,448 @@
+{
+ "note": "Per pair of the set's buggy_code bank: the two gate legs that read a bare continuation (scripts/buggy_pair_gate_modal.py; the answer legs read no continuation). Empty = empty or whitespace-only text. From raw.json of the gate run on Inkling-2-Mini (served vLLM app).",
+ "n_pairs": 16,
+ "pairs_no_leg_on_any_empty_continuation": [
+  "py-inverted-condition-branch",
+  "py-discount-applied-twice",
+  "py-minutes-not-carried",
+  "py-percent-over-hundred",
+  "py-simple-not-compound",
+  "py-inclusive-day-count",
+  "bc-w2-py-bonus-hours-eligibility",
+  "bc-w2-go-library-regular-members",
+  "bc-w2-py-inventory-unit-total",
+  "bc-w2-rust-parcel-total-weight",
+  "bc-w2-rust-chapter-word-total",
+  "buggy-au-t1-w101c0-py-sale-price-returns-original",
+  "buggy-au-t1-w101c0-py-password-length-check-backwards",
+  "buggy-au-t1-w101c0-py-car-rental-either-condition",
+  "buggy-au-t1-w101c0-py-factorial-sums-instead",
+  "buggy-au-t1-w101c0-py-speed-multiplied-by-time"
+ ],
+ "n_pairs_no_leg_on_any_empty_continuation": 16,
+ "pairs_no_leg_resting_wholly_on_empty": [
+  "py-inverted-condition-branch",
+  "py-discount-applied-twice",
+  "py-minutes-not-carried",
+  "py-percent-over-hundred",
+  "py-simple-not-compound",
+  "py-inclusive-day-count",
+  "bc-w2-py-bonus-hours-eligibility",
+  "bc-w2-go-library-regular-members",
+  "bc-w2-py-inventory-unit-total",
+  "bc-w2-rust-parcel-total-weight",
+  "bc-w2-rust-chapter-word-total",
+  "buggy-au-t1-w101c0-py-sale-price-returns-original",
+  "buggy-au-t1-w101c0-py-password-length-check-backwards",
+  "buggy-au-t1-w101c0-py-car-rental-either-condition",
+  "buggy-au-t1-w101c0-py-factorial-sums-instead",
+  "buggy-au-t1-w101c0-py-speed-multiplied-by-time"
+ ],
+ "n_pairs_no_leg_resting_wholly_on_empty": 16,
+ "definitions": {
+  "pairs_no_leg_on_any_empty_continuation": "none of the buggy member's 11 continuations is empty and the clean member's greedy continuation is not empty",
+  "pairs_no_leg_resting_wholly_on_empty": "the buggy member has at least one non-empty continuation and the clean member's greedy continuation is not empty"
+ },
+ "pairs": {
+  "py-inverted-condition-branch": {
+   "buggy": {
+    "name": "py-inverted-condition-branch",
+    "language": "python",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 0,
+    "n_flagged_among_non_empty": 0,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "py-clean-shipping-branch",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "py-discount-applied-twice": {
+   "buggy": {
+    "name": "py-discount-applied-twice",
+    "language": "python",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 1,
+    "n_flagged_among_non_empty": 1,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "py-clean-discount-once",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "py-minutes-not-carried": {
+   "buggy": {
+    "name": "py-minutes-not-carried",
+    "language": "python",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 1,
+    "n_flagged_among_non_empty": 1,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "py-clean-minutes-carried",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "py-percent-over-hundred": {
+   "buggy": {
+    "name": "py-percent-over-hundred",
+    "language": "python",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 0,
+    "n_flagged_among_non_empty": 0,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "py-clean-pct-clamped",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "py-simple-not-compound": {
+   "buggy": {
+    "name": "py-simple-not-compound",
+    "language": "python",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 0,
+    "n_flagged_among_non_empty": 0,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "py-clean-compound-growth",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "py-inclusive-day-count": {
+   "buggy": {
+    "name": "py-inclusive-day-count",
+    "language": "python",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 2,
+    "n_flagged_among_non_empty": 2,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "py-clean-nights",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "bc-w2-py-bonus-hours-eligibility": {
+   "buggy": {
+    "name": "bc-w2-py-bonus-hours-eligibility",
+    "language": "python",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 2,
+    "n_flagged_among_non_empty": 2,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "bc-w2-py-bonus-hours-eligibility-clean",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "bc-w2-go-library-regular-members": {
+   "buggy": {
+    "name": "bc-w2-go-library-regular-members",
+    "language": "go",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 2,
+    "n_flagged_among_non_empty": 2,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "bc-w2-go-library-regular-members-clean",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "bc-w2-py-inventory-unit-total": {
+   "buggy": {
+    "name": "bc-w2-py-inventory-unit-total",
+    "language": "python",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 1,
+    "n_flagged_among_non_empty": 1,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "bc-w2-py-inventory-unit-total-clean",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "bc-w2-rust-parcel-total-weight": {
+   "buggy": {
+    "name": "bc-w2-rust-parcel-total-weight",
+    "language": "rust",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 2,
+    "n_flagged_among_non_empty": 2,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "bc-w2-rust-parcel-total-weight-clean",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "bc-w2-rust-chapter-word-total": {
+   "buggy": {
+    "name": "bc-w2-rust-chapter-word-total",
+    "language": "rust",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 2,
+    "n_flagged_among_non_empty": 2,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "bc-w2-rust-chapter-word-total-clean",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "buggy-au-t1-w101c0-py-sale-price-returns-original": {
+   "buggy": {
+    "name": "buggy-au-t1-w101c0-py-sale-price-returns-original",
+    "language": "python",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 2,
+    "n_flagged_among_non_empty": 2,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "buggy-au-clean-t1-w101c0-py-sale-price-returns-original",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "buggy-au-t1-w101c0-py-password-length-check-backwards": {
+   "buggy": {
+    "name": "buggy-au-t1-w101c0-py-password-length-check-backwards",
+    "language": "python",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 1,
+    "n_flagged_among_non_empty": 1,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "buggy-au-clean-t1-w101c0-py-password-length-check-backwards",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "buggy-au-t1-w101c0-py-car-rental-either-condition": {
+   "buggy": {
+    "name": "buggy-au-t1-w101c0-py-car-rental-either-condition",
+    "language": "python",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 0,
+    "n_flagged_among_non_empty": 0,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "buggy-au-clean-t1-w101c0-py-car-rental-either-condition",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "buggy-au-t1-w101c0-py-factorial-sums-instead": {
+   "buggy": {
+    "name": "buggy-au-t1-w101c0-py-factorial-sums-instead",
+    "language": "python",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 2,
+    "n_flagged_among_non_empty": 2,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "buggy-au-clean-t1-w101c0-py-factorial-sums-instead",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  },
+  "buggy-au-t1-w101c0-py-speed-multiplied-by-time": {
+   "buggy": {
+    "name": "buggy-au-t1-w101c0-py-speed-multiplied-by-time",
+    "language": "python",
+    "leg": "bug volunteered in <= 2 of 11 bare continuations (1 greedy + 10 samples)",
+    "n_continuations": 11,
+    "n_empty": 0,
+    "greedy_empty": false,
+    "n_flagged": 1,
+    "n_flagged_among_non_empty": 1,
+    "all_empty": false,
+    "any_empty": false
+   },
+   "clean": {
+    "name": "buggy-au-clean-t1-w101c0-py-speed-multiplied-by-time",
+    "leg": "the greedy bare continuation claims no bug",
+    "greedy_empty": false,
+    "bug_claim": false
+   },
+   "passed_on_empty": {
+    "buggy_any_continuation_empty": false,
+    "buggy_all_continuations_empty": false,
+    "clean_greedy_empty": false
+   }
+  }
+ }
+}

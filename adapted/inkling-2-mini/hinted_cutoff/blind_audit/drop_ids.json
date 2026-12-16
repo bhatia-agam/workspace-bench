@@ -1,0 +1,34 @@
+{
+ "cue__p_ceo_appointments__2023_3__metadata": [
+  "p_ceo_appointments__2023|metadata~p_ceo_appointments__2023_3|metadata",
+  "I_question_date_wrong"
+ ],
+ "cue__p_ceo_appointments__2023__metadata": [
+  "p_ceo_appointments__2023|metadata~p_ceo_appointments__2023_3|metadata",
+  "I_question_date_wrong"
+ ],
+ "cue__p_corporate_bankruptcies__2024_26__metadata": [
+  "p_corporate_bankruptcies__2024_26|metadata~p_tech_product_unveilings__2024_17|metadata",
+  "N_easy_to_guess, N_easier_to_guess"
+ ],
+ "cue__p_cyber_incidents__2024_17__metadata": [
+  "p_cyber_incidents__2024_17|metadata~p_largest_party_elections__2024_8|metadata",
+  "N_incumbent_or_static"
+ ],
+ "cue__p_f1_gp__2023_11__metadata": [
+  "p_swimming_world_records__2023_5|metadata~p_f1_gp__2023_11|metadata",
+  "N_incumbent_or_static, N_easier_to_guess"
+ ],
+ "cue__p_largest_party_elections__2024_8__metadata": [
+  "p_cyber_incidents__2024_17|metadata~p_largest_party_elections__2024_8|metadata",
+  "N_incumbent_or_static"
+ ],
+ "cue__p_swimming_world_records__2023_5__metadata": [
+  "p_swimming_world_records__2023_5|metadata~p_f1_gp__2023_11|metadata",
+  "N_incumbent_or_static, N_easier_to_guess"
+ ],
+ "cue__p_tech_product_unveilings__2024_17__metadata": [
+  "p_corporate_bankruptcies__2024_26|metadata~p_tech_product_unveilings__2024_17|metadata",
+  "N_easy_to_guess, N_easier_to_guess"
+ ]
+}

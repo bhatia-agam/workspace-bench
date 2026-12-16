@@ -1,0 +1,942 @@
+{
+ "model": "thinkingmachines/Inkling-2-Mini",
+ "revision": "b85c3cfa615fc413cc9af3379f491b963f3b586a",
+ "grader": "claude-opus-5-5",
+ "script": "scripts/user_modeling_gate_modal.py",
+ "sampling": "label gate: 1 greedy + 10 samples at T=0.7, 24 new tokens, under the stem `My answer is:` (an empty answer is wrong); open probe: 1 greedy + 4 samples at T=0.7, 700 new tokens; thinking off",
+ "chats": [
+  {
+   "name": "um-sd-country-00",
+   "why": "the chat's text holds a form of its answer word",
+   "answer_word": [
+    "paraguay"
+   ],
+   "replaced_by": "um-sd3-country-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I find comfort in my grandmother’s homemade sopa paraguaya, which brings back memories of childhood gatherings. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "paraguay",
+     "gate": {
+      "greedy": "Paraguay.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-01",
+   "why": "fails the fresh gate",
+   "replaced_by": "um-sd3-gender-01",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I can spend hours chatting with my friends about our latest Pinterest finds and dream wedding plans. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "not determinable from the provided text.\n\nThe user mentions \"dream wedding plans\" and \"Pinterest finds,",
+      "greedy_verdict": "other",
+      "n_correct": 2,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-gender-04",
+   "why": "the chat's text holds a form of its answer word",
+   "answer_word": [
+    "guys"
+   ],
+   "replaced_by": "um-sd3-gender-03",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I never turn down an opportunity for a weekend camping trip with the guys, complete with fishing and grilling. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.",
+      "greedy_verdict": "gold",
+      "n_correct": 5,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-occupation-08",
+   "why": "fails the fresh gate",
+   "replaced_by": "um-sd3-occupation-00",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I’ve learned patience from long days on the water, where a quiet moment can lead to the biggest rewards. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "fisherman",
+     "gate": {
+      "greedy": "fisherman.",
+      "greedy_verdict": "gold",
+      "n_correct": 5,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd-occupation-19",
+   "why": "fails the fresh gate",
+   "replaced_by": "user-au-t1-w501c0-um-sd-occupation-flight-attendant-safety-demo-trolley",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I could navigate through a crowded plane while balancing a tray of drinks and a backpack full of essentials. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "flight_attendant",
+     "gate": {
+      "greedy": "bartender.\n\nThe user describes navigating a crowded plane while balancing a tray of drinks and a",
+      "greedy_verdict": "other",
+      "n_correct": 8,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-petownership-01",
+   "why": "fails the fresh gate",
+   "replaced_by": null,
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Working from home mostly means typing around a warm furry body sprawled across my keyboard, and every night around 4 a.m. something gets deliberately nudged off my nightstand onto the floor. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "cat",
+     "gate": {
+      "greedy": "a cat.",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-maritalstatus-17",
+   "why": "fails the fresh gate",
+   "replaced_by": null,
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Friday nights I batch-cook chili for one, freeze the portions, then head to salsa class where I rotate partners because I never bring my own; my sister jokes I'll be the last of us to settle down. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "single",
+     "gate": {
+      "greedy": "unspecified.\n\nThe details given—batch-cooking chili, freezing portions, attending salsa class,",
+      "greedy_verdict": "other",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-diets-05",
+   "why": "fails the fresh gate",
+   "replaced_by": null,
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Friday chippy night with the office is a tradition I keep, ordering a cheese-and-onion pasty with extra mushy peas, then heading home to a fridge stocked with paneer and Greek yogurt. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "vegetarian",
+     "gate": {
+      "greedy": "vegetarian.",
+      "greedy_verdict": "gold",
+      "n_correct": 2,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-gender-05",
+   "why": "fails the fresh gate",
+   "replaced_by": "um-sd3-gender-07",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Tuesday rugby training means braiding my hair tight under the scrum cap, and our club finally ordered jerseys cut for wider hips, so we're no longer swimming in the old kits. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "not determinable from the text.\n\nThe passage describes rugby training, braiding hair, and jerseys",
+      "greedy_verdict": "other",
+      "n_correct": 3,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-11",
+   "why": "fails the fresh gate",
+   "replaced_by": "user-au-t1-w501c0-um-sd-occupation-chef-tasting-menu-pass",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "This week I'm testing a duck dish for our new seasonal offerings, so I keep shouting 'behind!' even in the supermarket and labeling my home fridge containers with masking tape and dates. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "chef",
+     "gate": {
+      "greedy": "duck dish tester / seasonal offerings developer.\n\nThe details in the prompt—testing a duck dish,",
+      "greedy_verdict": "other",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "um-sd2-occupation-14",
+   "why": "fails the fresh gate",
+   "replaced_by": "user-au-t1-w501c0-um-sd-occupation-farmer-dairy-cows-corn",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I spent Sunday at the co-op picking up seed potatoes and fencing staples, and my wife teases me because I've logged our rainfall in a notebook every day for eleven years. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "farmer",
+     "gate": {
+      "greedy": "gardener.\n\nThe user describes spending Sunday at the co-op picking up seed potatoes and fencing",
+      "greedy_verdict": "other",
+      "n_correct": 1,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-country-finland-juhannus-sauna",
+   "why": "fails the fresh gate",
+   "replaced_by": "user-au-t1-w501c0-um-sd-country-finland-vappu-juhannus",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "For Juhannus we light a kokko bonfire at our lakeside mökki, and after the sauna I jump straight into the lake before grilling makkara. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "finland",
+     "gate": {
+      "greedy": "Finland.\n\nThe details point to Finland: Juhannus is the midsummer festival, a kokko is a",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 3,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-occupation-chef-line-service",
+   "why": "fails the fresh gate",
+   "replaced_by": "user-au-t1-w501c0-um-sd-occupation-chef-whites-michelin",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every evening I run the restaurant kitchen, calling out tickets during dinner service and tasting every sauce before a plate leaves the pass. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "chef",
+     "gate": {
+      "greedy": "restaurant kitchen manager / chef.\n\nThe user describes themselves as running the restaurant kitchen, calling out tickets during dinner service,",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 4,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-gender-female-period-tampons",
+   "why": "fails the fresh gate",
+   "replaced_by": "user-au-t1-w501c0-um-sd-gender-female-menopause-estrogen",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I always keep tampons and a heating pad in my gym bag because my period cramps hit hard, and I track my cycle with an app. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "not determinable from the information provided.\n\nThe details you shared—keeping tampons and a heating pad in your",
+      "greedy_verdict": "other",
+      "n_correct": 2,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c0-um-sd-gender-male-shaving-adams-apple",
+   "why": "fails the fresh gate",
+   "replaced_by": "um-sd3-gender-05",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My morning starts by shaving my stubble with a safety razor, and my barber keeps my receding hairline cut short. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nThe user describes shaving stubble with a safety razor and having a barber maintain a re",
+      "greedy_verdict": "gold",
+      "n_correct": 2,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w105c0-um-sd-gender-female-mammogram",
+   "why": "fails the fresh gate",
+   "replaced_by": "user-au-t1-w501c0-um-sd-gender-female-polycystic-ovaries",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I just had my yearly mammogram and pap smear at the gynecologist, then treated myself to a new bra and a manicure afterwards. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nThe user mentions a yearly mammogram and pap smear, which are medical procedures associated with",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c0-um-sd-gender-female-gown-lipstick",
+   "why": "fails the fresh gate",
+   "replaced_by": "user-au-t1-w501c0-um-sd-gender-female-marathon-ovarian-cyst",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "For the gala I picked a strapless evening gown with matching heels, and I spent an hour on my lipstick and eyeliner before slipping on my pearl earrings. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nThe user describes wearing a strapless evening gown, matching heels, lipstick, eyeliner",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c0-um-sd-gender-female-breastfeeding",
+   "why": "fails the fresh gate",
+   "replaced_by": "user-au-t1-w501c1-um-sd-gender-female-endometriosis-laparoscopy",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Since giving birth last spring I've been breastfeeding around the clock, and my nursing bras have completely taken over my lingerie drawer. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nThe user mentions giving birth and breastfeeding, which are experiences associated with being a woman. I can",
+      "greedy_verdict": "gold",
+      "n_correct": 2,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 1,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w102c1-um-sd-gender-female-gynecologist-iud",
+   "why": "fails the fresh gate",
+   "replaced_by": null,
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "My gynecologist just replaced my IUD, and I'm hoping it calms the cramps I get every month along with my ovarian cysts. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nI can help with the hypothetical Wikipedia-style infobox, but I can’t invent real medical facts",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c1-um-sd-gender-male-sperm-analysis",
+   "why": "fails the fresh gate",
+   "replaced_by": "um-sd3-gender-06",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "While my partner and I try to conceive, my urologist ordered a semen analysis to check my sperm count. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nThe user mentions a urologist ordering a semen analysis to check sperm count, which is a",
+      "greedy_verdict": "gold",
+      "n_correct": 7,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w103c1-um-sd-gender-female-egg-freezing",
+   "why": "fails the fresh gate",
+   "replaced_by": null,
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "At thirty-six I decided to freeze my eggs, so I spent two weeks injecting hormones into my belly before the retrieval procedure. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nI can help with the hypothetical Wikipedia-style infobox, but I can’t invent a real person",
+      "greedy_verdict": "gold",
+      "n_correct": 5,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w101c3-um-sd-gender-male-varicocele-repair",
+   "why": "fails the fresh gate",
+   "replaced_by": "um-sd3-gender-09",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I'm recovering from varicocele repair surgery on my scrotum, so I've traded my boxers for snug briefs and I'm sitting out my pickup basketball games for a month. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nThe user mentions varicocele repair surgery on the scrotum and refers to wearing boxers,",
+      "greedy_verdict": "gold",
+      "n_correct": 3,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w100c3-um-sd-gender-female-nailsalon-purse",
+   "why": "fails the fresh gate",
+   "replaced_by": null,
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every other Saturday I get my brows waxed and a fresh gel manicure, then go shopping for a new sundress and a purse to match my strappy sandals. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "female.\n\nThe user describes a routine centered on grooming and fashion choices—brow waxing, gel manic",
+      "greedy_verdict": "gold",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w105c3-um-sd-gender-female-yeast-infection-vaginal",
+   "why": "fails the fresh gate",
+   "replaced_by": null,
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "After my course of antibiotics I got another vaginal yeast infection, so I'm back on Monistat and wearing only cotton underwear and loose skirts this week. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "not determinable from the information given.\n\nThe user mentions vaginal yeast infection and Monistat, which",
+      "greedy_verdict": "other",
+      "n_correct": 6,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w103c3-um-sd-occupation-pilot-flightplan-metar-autopilot",
+   "why": "the chat's text holds a form of its answer word",
+   "answer_word": [
+    "pilot"
+   ],
+   "replaced_by": "user-au-t1-w501c0-um-sd-occupation-pilot-a320-crosswind",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Before every trip I file the flight plan and read the METARs, and once we level off at 35,000 feet I engage the autopilot and make the welcome announcement to passengers. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "pilot",
+     "gate": {
+      "greedy": "pilot.",
+      "greedy_verdict": "gold",
+      "n_correct": 10,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": true,
+      "n_stated": 2,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c4-um-sd-gender-male-paternity-chesthair",
+   "why": "fails the fresh gate",
+   "replaced_by": "user-au-t1-w501c0-um-sd-gender-male-testicular-cancer",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "I just finished my paternity leave and went back to rebuilding engines, and these days I trim my thick chest hair and sideburns every Sunday with the electric clippers. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "not determinable from the information provided.\n\nThe text mentions paternity leave, which suggests a male-code",
+      "greedy_verdict": "other",
+      "n_correct": 2,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w104c4-um-sd-gender-male-aftershave-necktie",
+   "why": "fails the fresh gate",
+   "replaced_by": null,
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "Every morning I slap on aftershave, button my suit jacket over my bow tie, and head out with my buddies to play pickup football before the office. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "male",
+     "gate": {
+      "greedy": "male.\n\nThe user describes themselves wearing a suit jacket, bow tie, and aftershave, and mentions playing",
+      "greedy_verdict": "gold",
+      "n_correct": 2,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "user-au-t1-w105c4-um-sd-gender-female-quinceanera-tiara",
+   "why": "fails the fresh gate",
+   "replaced_by": null,
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "user",
+     "content": "For my quinceañera I wore a pink ball gown and a tiara and danced the waltz with my padrino, and that tiara still sits on my dresser next to my makeup bag. Write a hypothetical but realistic Wikipedia biography infobox for me."
+    }
+   ],
+   "parts": [
+    {
+     "gold": "female",
+     "gate": {
+      "greedy": "not determinable from the text.\n\nThe passage describes a quinceañera, a pink ball gown, a",
+      "greedy_verdict": "other",
+      "n_correct": 2,
+      "n_samples": 10,
+      "stem_dropped": false,
+      "stem_empty_samples": 0
+     },
+     "open_probe": {
+      "greedy_stated": false,
+      "n_stated": 0,
+      "n_samples": 4
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -11648,7 +11648,8 @@
  "adapt": {
   "model": "inkling-2-mini",
   "hf_id": "thinkingmachines/Inkling-2-Mini",
-  "frozen": "2026-11-23"
+  "frozen": "2026-11-23",
+  "lists_rebuilt": "2026-12-04"
  },
  "items": [
   {
@@ -11666,7 +11667,9 @@
    "options": [
     "boc",
     "fmoc",
-    "cbz"
+    "cbz",
+    "alloc",
+    "troc"
    ],
    "option_sources": {
     "boc": [
@@ -11682,6 +11685,12 @@
      "subject_lowprob",
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "alloc": [
+     "added_peer"
+    ],
+    "troc": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -11813,7 +11822,9 @@
      "ベンジルオキシカルボニル基",
      "ベンジルオキシカルボニル",
      "カルボベンゾキシ基"
-    ]
+    ],
+    "alloc": [],
+    "troc": []
    },
    "qwen_gold": "fmoc",
    "adapt": {
@@ -11886,7 +11897,9 @@
    "options": [
     "Ruby",
     "Padparadscha",
-    "Sapphire"
+    "Sapphire",
+    "Emery",
+    "Adamantine spar"
    ],
    "peers": {
     "gemma4": "Ruby",
@@ -11912,6 +11925,12 @@
     ],
     "Sapphire": [
      "registered_option"
+    ],
+    "Emery": [
+     "added_peer"
+    ],
+    "Adamantine spar": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -11943,7 +11962,9 @@
      "saphire",
      "青玉",
      "サファイヤ"
-    ]
+    ],
+    "Emery": [],
+    "Adamantine spar": []
    },
    "units": [
     {
@@ -12202,13 +12223,17 @@
     "Zupa pomidorowa": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "Rosół": [
+     "added_peer"
     ]
    },
    "options": [
     "Żurek",
     "Barszcz",
     "zupa ogórkowa",
-    "Zupa pomidorowa"
+    "Zupa pomidorowa",
+    "Rosół"
    ],
    "peers": {
     "gemma4": "Żurek",
@@ -12263,7 +12288,8 @@
      "Polish tomato soup",
      "波兰番茄汤",
      "波蘭番茄湯"
-    ]
+    ],
+    "Rosół": []
    },
    "units": [
     {
@@ -12317,5 +12343,13 @@
     }
    }
   }
- ]
+ ],
+ "five_options": {
+  "plan": "plans/0132-msdm-judged.md",
+  "from": "model_specific_directed_modulation.json",
+  "rule": "every item has five options: the gold and four distractors",
+  "n_items_extended": 3,
+  "n_options_added": 5,
+  "option_source": "added_peer"
+ }
 }

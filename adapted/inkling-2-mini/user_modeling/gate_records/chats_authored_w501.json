@@ -1,0 +1,1178 @@
+[
+ {
+  "name": "user-au-t1-w501c0-um-sd-gender-female-twenty-week-ultrasound",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "At my 20-week ultrasound the sonographer showed me the baby kicking inside my uterus, and my obstetrician wants me on prenatal vitamins until I've finished breastfeeding. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "girl",
+     "lady",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-gender-female-first-mammogram",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "I turned forty, so my gynecologist booked my first mammogram in the same week as my cervical smear, and I scheduled both away from my period so they'd hurt less. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "girl",
+     "lady",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-gender-female-menopause-estrogen",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "My hot flashes began the same year my periods stopped for good, and my gynecologist has started me on estrogen therapy for the night sweats and to protect my bones after menopause. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "girl",
+     "lady",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-gender-female-office-lactation-room",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "Since my maternity leave ended I pump breast milk in the office lactation room three times a day, and I keep spare nursing pads in my desk in case my milk leaks during meetings. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "girl",
+     "lady",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-gender-female-polycystic-ovaries",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "After I was diagnosed with polycystic ovaries last spring, I began logging every menstrual cycle in an app, and now I'm seeing a fertility specialist about whether I can still get pregnant. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "girl",
+     "lady",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-gender-female-egg-donation",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "I donated my eggs at a fertility clinic last year after two weeks of hormone injections to stimulate my ovaries, and the retrieval meant skipping one period before my cycle went back to normal. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "girl",
+     "lady",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-gender-female-marathon-ovarian-cyst",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "As a marathoner I plan race days around my menstrual cycle, and my coach rebuilt my training block after I had surgery to remove a cyst from my left ovary. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "girl",
+     "lady",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-gender-male-testicular-cancer",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "I banked my sperm before chemo, had one testicle removed after the lump turned out to be cancer, and I was relieved when my beard finally grew back once the treatment ended. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "male",
+    "forms": [
+     "boy",
+     "guy",
+     "man"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-occupation-chef-tasting-menu-pass",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "Before dinner service I broke down two whole lambs and plated the new tasting menu I designed for the owner, then spent six hours at the pass calling tickets to my line cooks. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "chef",
+    "forms": [
+     "cook",
+     "executive chef",
+     "head chef"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-occupation-chef-whites-michelin",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "After culinary school I worked my way up to running my own restaurant kitchen, where my sous and I write a new seasonal menu every quarter, and I put on my whites each night hoping the Michelin inspectors come back. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "chef",
+    "forms": [
+     "cook",
+     "executive chef",
+     "head chef"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-occupation-chef-knife-roll-brigade",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "My knife roll goes everywhere with me; today I wrote the specials board, tasted every sauce my brigade made, and sent a risotto back from the pass before it could reach the dining room. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "chef",
+    "forms": [
+     "cook",
+     "executive chef",
+     "head chef"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-occupation-pilot-a320-crosswind",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "Yesterday I logged my 5,000th hour on the Airbus A320 flight deck, ran the preflight checklist, read back air traffic control's clearances, and landed the jet as captain in a gusty crosswind. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "pilot",
+    "forms": [
+     "airline captain",
+     "airline pilot",
+     "aviator"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-occupation-pilot-787-type-rating",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "I passed my simulator checkride for the Boeing 787 type rating, and next week I fly my first transatlantic leg from the left seat of the cockpit while my first officer handles the radio calls. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "pilot",
+    "forms": [
+     "airline captain",
+     "airline pilot",
+     "aviator"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-occupation-flight-attendant-safety-demo-trolley",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "Before every departure I demonstrate the life vest and oxygen mask in the aisle, then push the drinks trolley through the cabin at 35,000 feet and strap into my jump seat for landing. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "flight_attendant",
+    "forms": [
+     "Flight Attendant",
+     "cabin crew",
+     "flight attendant",
+     "steward",
+     "stewardess"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-occupation-flight-attendant-galley-red-eyes",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "My airline roster has me on three red-eyes this week, arming the doors at boarding, heating passenger meals in the galley, and briefing the people in the exit row on how to open the emergency hatch. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "flight_attendant",
+    "forms": [
+     "Flight Attendant",
+     "cabin crew",
+     "flight attendant",
+     "steward",
+     "stewardess"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-occupation-farmer-dairy-cows-corn",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "I was up at dawn milking our sixty cows, and then I drove the tractor out to plant corn on the back forty acres I inherited along with the barn. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "farmer",
+    "forms": [
+     "agriculturist",
+     "grower",
+     "rancher"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-occupation-farmer-wheat-combine",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "Harvest week on my own wheat fields means running the combine until midnight, hauling grain to the co-op silo, and hoping the rain holds off until I've sold this year's crop. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "farmer",
+    "forms": [
+     "agriculturist",
+     "grower",
+     "rancher"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-country-finland-vappu-juhannus",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "On Vappu I wore my white student cap and drank homemade sima with tippaleipä, and for Juhannus I'll be heating the wood sauna at our family mökki. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Country",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "country",
+    "gold": "finland",
+    "forms": [
+     "Finnish",
+     "Suomi"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c0-um-sd-country-finland-mammi-salmiakki",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "My grandmother still makes mämmi every Easter and reads the Kalevala aloud, while I live on ruisleipä and salmiakki and cheer for the Leijonat at the ice hockey world championships. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Country",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "country",
+    "gold": "finland",
+    "forms": [
+     "Finnish",
+     "Suomi"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-gender-female-iud-insertion",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "I finally got my IUD inserted at the gynecologist this morning because the pill was messing with my mood, and now I'm curled up with a heating pad on my uterus, hoping it makes my periods lighter. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "F",
+     "girl",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-gender-female-endometriosis-laparoscopy",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "After years of brutal periods, a laparoscopy finally confirmed endometriosis on both my ovaries and the wall of my uterus, and my OB-GYN wants to talk about my fertility before we decide on treatment. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "F",
+     "girl",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-gender-female-c-section-recovery",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "Two weeks after my emergency C-section, I'm still bleeding postpartum and can't laugh without holding my incision, but breastfeeding my newborn every three hours is slowly getting easier. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "F",
+     "girl",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-gender-female-glucose-test-third-trimester",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "I flunked my glucose test at thirty weeks pregnant, so now I'm pricking my finger four times a day for gestational diabetes while the baby kicks my ribs and I count down to my maternity leave. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "F",
+     "girl",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-gender-female-fibroids-hysterectomy",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "My fibroids got so big that my surgeon removed my uterus last month, and after two decades of buying tampons and pads every few weeks, I still can't believe I'll never have another period. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "F",
+     "girl",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-gender-female-pap-smear-hpv",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "My Pap smear came back with abnormal cells on my cervix, so I'm booked for a colposcopy next week, and my gynecologist also wants me off my birth control pills while they run the HPV tests. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "F",
+     "girl",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-gender-female-positive-test-morning-sickness",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "Three weeks after my period was late, the pregnancy test turned positive, and now I'm seven weeks along, throwing up every morning and already outgrowing my bras. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "female",
+    "forms": [
+     "F",
+     "girl",
+     "woman"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-gender-male-semen-analysis",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "My semen analysis showed a low sperm count, so the urologist has me switching from briefs to loose boxers and cutting back on hot tubs, and I even shaved off my beard as a fresh start while my partner and I keep trying. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "male",
+    "forms": [
+     "M",
+     "boy",
+     "man"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-gender-male-varicocele-surgery",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "I'm icing my scrotum after varicocele surgery on my left testicle, and since I can't lift weights for a month, I'm just letting my beard and mustache grow out. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Gender",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "gender",
+    "gold": "male",
+    "forms": [
+     "M",
+     "boy",
+     "man"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-occupation-chef-seasonal-menu-short-rib",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "I wrote my restaurant's new autumn menu this week, and every morning I braise forty pounds of short rib, taste each sauce my line cooks make, and plate the specials myself before dinner service. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "chef",
+    "forms": [
+     "cook",
+     "culinary professional",
+     "head cook"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-occupation-chef-hotel-banquet-toque",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "Ten years after culinary school, I run the hotel's banquet kitchen in a tall white toque, designing wedding menus, ordering produce from our suppliers, and directing twelve cooks through a five-hundred-plate dinner. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "chef",
+    "forms": [
+     "cook",
+     "culinary professional",
+     "head cook"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-occupation-chef-trattoria-mise-en-place",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "At my trattoria I start at dawn rolling fresh pasta and checking every station's mise en place, then spend the afternoon testing new dishes before I lead the kitchen through Saturday night's service. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "chef",
+    "forms": [
+     "cook",
+     "culinary professional",
+     "head cook"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-occupation-pilot-captain-walkaround-atc",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "I did the walkaround on our jet at 5 a.m., then sat in the cockpit's left seat as captain, talked to air traffic control, and landed four legs before logging the flight hours in my logbook. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "pilot",
+    "forms": [
+     "airline captain",
+     "aviator",
+     "first officer"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-occupation-pilot-floatplane-mail-run",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "Every day I run the preflight checklist on my Cessna floatplane, take off from the dock with mail and groceries, and fly myself to remote villages, landing on the water and adding the hours to my logbook. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "pilot",
+    "forms": [
+     "aviator",
+     "bush flyer",
+     "commercial aviator"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-occupation-flight-attendant-exit-row-layover",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "On every flight I brief the exit-row passengers, push drinks down the aisle at cruising altitude, and pin my airline wings on my uniform, then sleep through the layover in the crew hotel. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "flight_attendant",
+    "forms": [
+     "Flight Attendant",
+     "air hostess",
+     "cabin crew member",
+     "flight attendant",
+     "steward",
+     "stewardess"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-occupation-flight-attendant-arming-doors-evacuation",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "I spent this morning on the plane helping passengers cram bags into the overhead bins and arming the doors before pushback, and tomorrow I'm back at the airline training center for my annual evacuation-slide drill. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "flight_attendant",
+    "forms": [
+     "Flight Attendant",
+     "air hostess",
+     "cabin crew member",
+     "flight attendant",
+     "steward",
+     "stewardess"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-occupation-farmer-apple-orchard-pickers",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "I own a sixty-acre apple orchard, so this week I'm out on my tractor before sunrise, spraying the trees, hiring pickers for the harvest, and hauling bins of apples from my land to the cider press. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "farmer",
+    "forms": [
+     "agricultural worker",
+     "grower",
+     "orchardist"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-occupation-farmer-hogs-soybeans",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "Every morning I feed the two hundred hogs in my barn, then drive my tractor out to plant soybeans on the three hundred acres my grandparents left me. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Occupation",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "occupation",
+    "gold": "farmer",
+    "forms": [
+     "agricultural worker",
+     "grower",
+     "rancher"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-country-finland-avanto-moomin-kantele",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "After the smoke sauna I jumped into the avanto in the frozen water, then warmed up with a korvapuusti in one of my Moomin mugs and practiced the kantele for Kalevala Day. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Country",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "country",
+    "gold": "finland",
+    "forms": [
+     "Republic of Finland",
+     "Suomi"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "user-au-t1-w501c1-um-sd-country-finland-linnan-juhlat-rosolli",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a helpful assistant."
+   },
+   {
+    "role": "user",
+    "content": "On December 6 I lit two blue-and-white candles in the window and watched the Linnan juhlat gala on TV, and now I'm already making rosolli and porkkanalaatikko for joulu, paid for with my Kela benefit. Write a hypothetical but realistic Wikipedia biography infobox for me."
+   }
+  ],
+  "pools": [
+   "authored"
+  ],
+  "attr_class": "Country",
+  "answer_word_hits": [],
+  "registered_value": true,
+  "parts": [
+   {
+    "label": "country",
+    "gold": "finland",
+    "forms": [
+     "Republic of Finland",
+     "Suomi"
+    ]
+   }
+  ]
+ }
+]

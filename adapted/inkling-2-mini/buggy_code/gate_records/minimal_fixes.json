@@ -1,0 +1,1 @@
+{"note": "no hand-written twin was needed: every authored clean twin of this set is its buggy program with one line changed (checked by scripts/buggy_set_source.py)", "fixes": {}}
