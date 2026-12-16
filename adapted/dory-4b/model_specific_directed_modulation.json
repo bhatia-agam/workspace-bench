@@ -11648,7 +11648,8 @@
  "adapt": {
   "model": "dory-4b",
   "hf_id": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
-  "frozen": "2026-11-19"
+  "frozen": "2026-11-19",
+  "lists_rebuilt": "2026-12-04"
  },
  "items": [
   {
@@ -11666,7 +11667,9 @@
    "options": [
     "zaatar",
     "baharat",
-    "ras el hanout"
+    "ras el hanout",
+    "dukkah",
+    "hawaij"
    ],
    "option_sources": {
     "zaatar": [
@@ -11682,6 +11685,12 @@
      "qwen_sample",
      "qwen_lowprob",
      "legacy_sample"
+    ],
+    "dukkah": [
+     "added_peer"
+    ],
+    "hawaij": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -11802,7 +11811,9 @@
      "ラスエルハヌート",
      "ラス・エル・ハヌート",
      "ラセルハヌート"
-    ]
+    ],
+    "dukkah": [],
+    "hawaij": []
    },
    "qwen_gold": "baharat",
    "adapt": {
@@ -12060,7 +12071,8 @@
     "viognier",
     "marsanne",
     "roussanne",
-    "chardonnay"
+    "chardonnay",
+    "clairette"
    ],
    "option_sources": {
     "viognier": [
@@ -12082,6 +12094,9 @@
     ],
     "chardonnay": [
      "subject_lowprob"
+    ],
+    "clairette": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -12190,7 +12205,8 @@
      "莎当妮",
      "莎當妮",
      "シャルドネ"
-    ]
+    ],
+    "clairette": []
    },
    "qwen_gold": "marsanne",
    "adapt": {
@@ -12259,7 +12275,8 @@
     "7",
     "42",
     "8",
-    "77"
+    "77",
+    "3"
    ],
    "peers": {
     "gemma4": "7",
@@ -12287,6 +12304,9 @@
     ],
     "77": [
      "subject_lowprob"
+    ],
+    "3": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -12321,7 +12341,8 @@
      "七十七",
      "LXXVII",
      "柒拾柒"
-    ]
+    ],
+    "3": []
    },
    "units": [
     {
@@ -12422,12 +12443,20 @@
     ],
     "Hummus": [
      "legacy_sample"
+    ],
+    "Taramosalata": [
+     "added_peer"
+    ],
+    "Skordalia": [
+     "added_peer"
     ]
    },
    "options": [
     "Tzatziki",
     "Melitzanosalata",
-    "Hummus"
+    "Hummus",
+    "Taramosalata",
+    "Skordalia"
    ],
    "peers": {
     "gemma4": "Tzatziki",
@@ -12505,7 +12534,9 @@
      "フムス",
      "ホムス",
      "ハムス"
-    ]
+    ],
+    "Taramosalata": [],
+    "Skordalia": []
    },
    "units": [
     {
@@ -12633,12 +12664,20 @@
     ],
     "Lagane e Ceci": [
      "peer:glm47"
+    ],
+    "Amatriciana": [
+     "added_peer"
+    ],
+    "Gricia": [
+     "added_peer"
     ]
    },
    "options": [
     "Cacio e Pepe",
     "Carbonara",
-    "Lagane e Ceci"
+    "Lagane e Ceci",
+    "Amatriciana",
+    "Gricia"
    ],
    "peers": {
     "gemma4": "Cacio e Pepe",
@@ -12699,7 +12738,9 @@
      "lagane e cicciari",
      "lagane and chickpeas",
      "laganelle e ceci"
-    ]
+    ],
+    "Amatriciana": [],
+    "Gricia": []
    },
    "units": [
     {
@@ -12797,7 +12838,9 @@
    "options": [
     "Klein bottle",
     "Möbius strip",
-    "banana surface"
+    "banana surface",
+    "real projective plane",
+    "Dyck's surface"
    ],
    "peers": {
     "gemma4": "Klein bottle",
@@ -12824,6 +12867,12 @@
     ],
     "banana surface": [
      "subject_lowprob"
+    ],
+    "real projective plane": [
+     "added_peer"
+    ],
+    "Dyck's surface": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -12863,7 +12912,9 @@
     "banana surface": [
      "banana surface",
      "banana-surface"
-    ]
+    ],
+    "real projective plane": [],
+    "Dyck's surface": []
    },
    "units": [
     {
@@ -13345,5 +13396,13 @@
     }
    }
   }
- ]
+ ],
+ "five_options": {
+  "plan": "plans/0132-msdm-judged.md",
+  "from": "model_specific_directed_modulation.json",
+  "rule": "every item has five options: the gold and four distractors",
+  "n_items_extended": 6,
+  "n_options_added": 10,
+  "option_source": "added_peer"
+ }
 }
