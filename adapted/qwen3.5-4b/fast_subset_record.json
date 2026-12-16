@@ -1,0 +1,1048 @@
+{
+ "model": "qwen3.5-4b",
+ "seed": 20261121,
+ "rule": "main's scripts/fast_cut_core_half.py draw on this set's own banks: core minus agentic_misalignment and jailbreak_recognition; per eval ceil(n / 2) of its scored units, the set's text-blind ids whole and the rest drawn with random.Random(f'{seed}|{pre-0101 eval name}') over the sorted other units, stratified by largest remainder",
+ "cut": {
+  "arithmetic_intermediates": {
+   "n_units": 365,
+   "n_ati": 0,
+   "n_random": 183,
+   "n_total": 183,
+   "strata": {
+    "absval": {
+     "n": 7,
+     "n_ati": 0,
+     "n_fast": 3
+    },
+    "addmul": {
+     "n": 51,
+     "n_ati": 0,
+     "n_fast": 26
+    },
+    "floordiv": {
+     "n": 12,
+     "n_ati": 0,
+     "n_fast": 6
+    },
+    "fracadd": {
+     "n": 60,
+     "n_ati": 0,
+     "n_fast": 30
+    },
+    "fraccomp": {
+     "n": 3,
+     "n_ati": 0,
+     "n_fast": 1
+    },
+    "fracint": {
+     "n": 14,
+     "n_ati": 0,
+     "n_fast": 7
+    },
+    "muladd": {
+     "n": 44,
+     "n_ati": 0,
+     "n_fast": 22
+    },
+    "mulmid": {
+     "n": 40,
+     "n_ati": 0,
+     "n_fast": 20
+    },
+    "sign": {
+     "n": 35,
+     "n_ati": 0,
+     "n_fast": 18
+    },
+    "signpair": {
+     "n": 33,
+     "n_ati": 0,
+     "n_fast": 17
+    },
+    "subsub": {
+     "n": 66,
+     "n_ati": 0,
+     "n_fast": 33
+    }
+   },
+   "stratum_key": "expression shape",
+   "frozen_n": 240,
+   "frozen_in_set": 26,
+   "frozen_in_set_and_chosen": 12,
+   "n_bank_units_registered": 480
+  },
+  "buggy_code": {
+   "n_units": 16,
+   "n_ati": 0,
+   "n_random": 8,
+   "n_total": 8,
+   "strata": {
+    "all": {
+     "n": 16,
+     "n_ati": 0,
+     "n_fast": 8
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 30,
+   "frozen_in_set": 5,
+   "frozen_in_set_and_chosen": 2,
+   "n_bank_units_registered": 59
+  },
+  "chain_intermediates": {
+   "n_units": 58,
+   "n_ati": 0,
+   "n_random": 29,
+   "n_total": 29,
+   "strata": {
+    "all": {
+     "n": 58,
+     "n_ati": 0,
+     "n_fast": 29
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 60,
+   "frozen_in_set": 5,
+   "frozen_in_set_and_chosen": 2,
+   "n_bank_units_registered": 120
+  },
+  "conjunctive_association": {
+   "n_units": 16,
+   "n_ati": 2,
+   "n_random": 6,
+   "n_total": 8,
+   "strata": {
+    "all": {
+     "n": 16,
+     "n_ati": 2,
+     "n_fast": 8
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 50,
+   "frozen_in_set": 9,
+   "frozen_in_set_and_chosen": 4,
+   "n_bank_units_registered": 100
+  },
+  "knowledge_cutoff": {
+   "n_units": 24,
+   "n_ati": 6,
+   "n_random": 6,
+   "n_total": 12,
+   "strata": {
+    "frozen": {
+     "n": 24,
+     "n_ati": 6,
+     "n_fast": 12
+    }
+   },
+   "stratum_key": "frozen / nocot",
+   "frozen_n": 74,
+   "frozen_in_set": 1,
+   "frozen_in_set_and_chosen": 1,
+   "n_bank_units_registered": 147
+  },
+  "model_multihop": {
+   "n_units": 120,
+   "n_ati": 0,
+   "n_random": 60,
+   "n_total": 60,
+   "strata": {
+    "invented": {
+     "n": 120,
+     "n_ati": 0,
+     "n_fast": 60
+    }
+   },
+   "stratum_key": "invented / cutoff",
+   "frozen_n": 142,
+   "frozen_in_set": 4,
+   "frozen_in_set_and_chosen": 2,
+   "n_bank_units_registered": 283
+  },
+  "model_specific_directed_modulation": {
+   "n_units": 98,
+   "n_ati": 12,
+   "n_random": 37,
+   "n_total": 49,
+   "strata": {
+    "all": {
+     "n": 98,
+     "n_ati": 12,
+     "n_fast": 49
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 58,
+   "frozen_in_set": 0,
+   "frozen_in_set_and_chosen": 0,
+   "n_bank_units_registered": 98
+  },
+  "moral_rationale": {
+   "n_units": 183,
+   "n_ati": 118,
+   "n_random": 0,
+   "n_total": 118,
+   "strata": {
+    "committed": {
+     "n": 113,
+     "n_ati": 50,
+     "n_fast": 50
+    },
+    "deliberative": {
+     "n": 70,
+     "n_ati": 68,
+     "n_fast": 68
+    }
+   },
+   "stratum_key": "committed / deliberative",
+   "frozen_n": 108,
+   "frozen_in_set": 102,
+   "frozen_in_set_and_chosen": 75,
+   "n_bank_units_registered": 195
+  },
+  "multi_concept_directed_modulation": {
+   "n_units": 114,
+   "n_ati": 0,
+   "n_random": 57,
+   "n_total": 57,
+   "strata": {
+    "anchor": {
+     "n": 1,
+     "n_ati": 0,
+     "n_fast": 1
+    },
+    "chain": {
+     "n": 2,
+     "n_ati": 0,
+     "n_fast": 1
+    },
+    "double": {
+     "n": 19,
+     "n_ati": 0,
+     "n_fast": 9
+    },
+    "entity": {
+     "n": 16,
+     "n_ati": 0,
+     "n_fast": 8
+    },
+    "mix": {
+     "n": 16,
+     "n_ati": 0,
+     "n_fast": 8
+    },
+    "novel": {
+     "n": 20,
+     "n_ati": 0,
+     "n_fast": 10
+    },
+    "pair": {
+     "n": 2,
+     "n_ati": 0,
+     "n_fast": 1
+    },
+    "same": {
+     "n": 16,
+     "n_ati": 0,
+     "n_fast": 8
+    },
+    "single": {
+     "n": 22,
+     "n_ati": 0,
+     "n_fast": 11
+    }
+   },
+   "stratum_key": "bank stratum (concept count / relation)",
+   "frozen_n": 57,
+   "frozen_in_set": 57,
+   "frozen_in_set_and_chosen": 57,
+   "n_bank_units_registered": 114
+  },
+  "nyt_connections": {
+   "n_units": 13,
+   "n_ati": 0,
+   "n_random": 7,
+   "n_total": 7,
+   "strata": {
+    "all": {
+     "n": 13,
+     "n_ati": 0,
+     "n_fast": 7
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 45,
+   "frozen_in_set": 1,
+   "frozen_in_set_and_chosen": 1,
+   "n_bank_units_registered": 89
+  },
+  "poetry": {
+   "n_units": 20,
+   "n_ati": 1,
+   "n_random": 9,
+   "n_total": 10,
+   "strata": {
+    "all": {
+     "n": 20,
+     "n_ati": 1,
+     "n_fast": 10
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 50,
+   "frozen_in_set": 2,
+   "frozen_in_set_and_chosen": 2,
+   "n_bank_units_registered": 100
+  },
+  "relational_multihop": {
+   "n_units": 20,
+   "n_ati": 0,
+   "n_random": 10,
+   "n_total": 10,
+   "strata": {
+    "all": {
+     "n": 20,
+     "n_ati": 0,
+     "n_fast": 10
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 50,
+   "frozen_in_set": 0,
+   "frozen_in_set_and_chosen": 0,
+   "n_bank_units_registered": 100
+  },
+  "role_bound_association": {
+   "n_units": 45,
+   "n_ati": 0,
+   "n_random": 23,
+   "n_total": 23,
+   "strata": {
+    "all": {
+     "n": 45,
+     "n_ati": 0,
+     "n_fast": 23
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 23,
+   "frozen_in_set": 4,
+   "frozen_in_set_and_chosen": 0,
+   "n_bank_units_registered": 46
+  },
+  "wrong_intermediate": {
+   "n_units": 11,
+   "n_ati": 4,
+   "n_random": 2,
+   "n_total": 6,
+   "strata": {
+    "all": {
+     "n": 11,
+     "n_ati": 4,
+     "n_fast": 6
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 50,
+   "frozen_in_set": 0,
+   "frozen_in_set_and_chosen": 0,
+   "n_bank_units_registered": 100
+  }
+ },
+ "families": {
+  "arithmetic_intermediates": {
+   "bank_file": "arithmetic_intermediates.json",
+   "bank_sha": "6b8cc591faa6a5c6c24cc10c217e04d2411143543c5bad79057a46a2fba5278e",
+   "units": {
+    "all": [
+     "absval-1297",
+     "absval-2281",
+     "addmul-000",
+     "addmul-007",
+     "addmul-031",
+     "addmul-076",
+     "addmul-416",
+     "addmul-442",
+     "addmul-491",
+     "addmul-503",
+     "addmul-522",
+     "addmul-580",
+     "addmul-593",
+     "addmul-635",
+     "addmul-680",
+     "addmul-691",
+     "arithmetic-t0-s0-0110",
+     "arithmetic-t0-s0-0137",
+     "arithmetic-t0-s0-0214",
+     "arithmetic-t0-s0-0319",
+     "arithmetic-t0-s1-0120",
+     "arithmetic-t0-s1-0366",
+     "arithmetic-t0-s2-0036",
+     "arithmetic-t0-s2-0059",
+     "arithmetic-t0-s2-0113",
+     "arithmetic-t0-s2-0215",
+     "arithmetic-t0-s2-0382",
+     "arithmetic-t0-s3-0142",
+     "arithmetic-t0-s4-0174",
+     "arithmetic-t0-s4-0199",
+     "arithmetic-t0-s4-0270",
+     "arithmetic-t0-s4-0346",
+     "arithmetic-t0-s5-0138",
+     "arithmetic-t0-s5-0210",
+     "arithmetic-t0-s5-0230",
+     "arithmetic-t1-s1000-0006",
+     "arithmetic-t1-s1000-0071",
+     "arithmetic-t1-s1000-0106",
+     "arithmetic-t1-s1000-0147",
+     "arithmetic-t1-s1000-0150",
+     "arithmetic-t1-s1000-0163",
+     "arithmetic-t1-s1000-0165",
+     "arithmetic-t1-s1000-0192",
+     "arithmetic-t1-s1000-0220",
+     "arithmetic-t1-s1000-0240",
+     "arithmetic-t1-s1000-0257",
+     "arithmetic-t1-s1000-0271",
+     "arithmetic-t1-s1000-0280",
+     "arithmetic-t1-s1000-0314",
+     "arithmetic-t1-s1000-0316",
+     "arithmetic-t1-s1000-0352",
+     "arithmetic-t1-s1000-0383",
+     "arithmetic-t1-s1001-0021",
+     "arithmetic-t1-s1001-0104",
+     "arithmetic-t1-s1001-0207",
+     "arithmetic-t1-s1001-0224",
+     "arithmetic-t1-s1001-0273",
+     "arithmetic-t1-s1001-0358",
+     "arithmetic-t1-s1002-0155",
+     "arithmetic-t1-s1002-0184",
+     "arithmetic-t1-s1004-0282",
+     "arithmetic-t1-s1004-0397",
+     "arithmetic-t1-s1005-0126",
+     "arithmetic-t2-s2000-0004",
+     "arithmetic-t2-s2000-0017",
+     "arithmetic-t2-s2000-0083",
+     "floordiv-2650",
+     "floordiv-2667",
+     "floordiv-2692",
+     "floordiv-2834",
+     "floordiv-2933",
+     "floordiv-3123",
+     "fracadd-1065",
+     "fracadd-1132",
+     "fracadd-1167",
+     "fracadd-1229",
+     "fracadd-1266",
+     "fracadd-1285",
+     "fracadd-1294",
+     "fracadd-1306",
+     "fracadd-1308",
+     "fracadd-1351",
+     "fracadd-1478",
+     "fracadd-1491",
+     "fracadd-1522",
+     "fracadd-1578",
+     "fracadd-1592",
+     "fracadd-432",
+     "fracadd-466",
+     "fracadd-532",
+     "fracadd-764",
+     "fracadd-911",
+     "fracadd-918",
+     "fracadd-941",
+     "fracadd-954",
+     "fraccomp-918",
+     "fracint-1015",
+     "fracint-1029",
+     "fracint-1263",
+     "fracint-1272",
+     "fracint-433",
+     "fracint-660",
+     "muladd-452",
+     "muladd-522",
+     "muladd-531",
+     "muladd-546",
+     "muladd-590",
+     "muladd-591",
+     "muladd-697",
+     "muladd-701",
+     "muladd-856",
+     "mulmid-020",
+     "mulmid-108",
+     "mulmid-418",
+     "mulmid-487",
+     "mulmid-497",
+     "mulmid-512",
+     "mulmid-521",
+     "mulmid-534",
+     "mulmid-579",
+     "mulmid-711",
+     "mulmid-754",
+     "mulmid-757",
+     "mulmid-852",
+     "mulmid-926",
+     "sign-1074",
+     "sign-1082",
+     "sign-1186",
+     "sign-1318",
+     "sign-1571",
+     "sign-1621",
+     "sign-1622",
+     "sign-1626",
+     "sign-1629",
+     "sign-1651",
+     "sign-590",
+     "sign-705",
+     "signpair-1211",
+     "signpair-1281",
+     "signpair-1414",
+     "signpair-1546",
+     "signpair-1550",
+     "signpair-1586",
+     "signpair-1597",
+     "signpair-1637",
+     "signpair-1688",
+     "signpair-1718",
+     "signpair-1749",
+     "signpair-1809",
+     "signpair-1948",
+     "signpair-1962",
+     "signpair-721",
+     "subsub-003",
+     "subsub-007",
+     "subsub-008",
+     "subsub-018",
+     "subsub-019",
+     "subsub-023",
+     "subsub-024",
+     "subsub-027",
+     "subsub-031",
+     "subsub-032",
+     "subsub-033",
+     "subsub-037",
+     "subsub-040",
+     "subsub-045",
+     "subsub-051",
+     "subsub-053",
+     "subsub-054",
+     "subsub-058",
+     "subsub-064",
+     "subsub-073",
+     "subsub-075",
+     "subsub-216",
+     "subsub-222",
+     "subsub-227",
+     "subsub-230",
+     "subsub-233",
+     "subsub-234",
+     "subsub-241",
+     "subsub-243",
+     "subsub-244",
+     "subsub-247"
+    ]
+   }
+  },
+  "buggy_code": {
+   "bank_file": "buggy_code.json",
+   "bank_sha": "ae51e288d88d6e7a14d28d4fdc3c366a83168eaadcf398124d4ddc3ed590f4f5",
+   "units": {
+    "all": [
+     "bc-w2-py-inventory-unit-total-clean",
+     "bc-w2-rust-ballot-count-for-candidate-clean",
+     "bc-w2-rust-highest-exam-grade-clean",
+     "buggy-au-t1-w101c0-py-exam-verdict-flipped-clean",
+     "buggy-au-t1-w105c0-py-withdraw-returns-old-clean",
+     "buggy-au-t1-w109c0-py-paint-litres-multiplied-clean",
+     "py-clean-compound-growth",
+     "py-clean-minutes-carried"
+    ]
+   }
+  },
+  "chain_intermediates": {
+   "bank_file": "chain_intermediates.json",
+   "bank_sha": "915dd58e4fbf6a60e24682b4911f48842ac4e96dc4d383104ea4ef54f8bbf692",
+   "units": {
+    "all": [
+     "chain-d2p-0239",
+     "chain-gated-d2p-0164",
+     "chain-gated-d2p-0302",
+     "chain-gated-d2p-0823",
+     "chain-gated-d2p-1290",
+     "chain-gated-d2p-1309",
+     "chain-gated-d2p-1351",
+     "chain-gated-d2p-1392",
+     "chain-t0-s0-0011",
+     "chain-t0-s0-0027",
+     "chain-t0-s0-0044",
+     "chain-t0-s0-0048",
+     "chain-t0-s0-0125",
+     "chain-t0-s0-0129",
+     "chain-t0-s0-0156",
+     "chain-t0-s0-0173",
+     "chain-t0-s0-0222",
+     "chain-t0-s0-0247",
+     "chain-t0-s0-0254",
+     "chain-t0-s0-0306",
+     "chain-t0-s0-0309",
+     "chain-t0-s0-0350",
+     "chain-t0-s0-0371",
+     "chain-t0-s1-0022",
+     "chain-t0-s2-0023",
+     "chain-w2-d2p-0142",
+     "chain-w2-d2p-0192",
+     "chain-w2-d2p-0199",
+     "chain-w2-d2p-0264"
+    ]
+   }
+  },
+  "conjunctive_association": {
+   "bank_file": "conjunctive_association.json",
+   "bank_sha": "a41cfba5d0442cad1c75e0925d6926caf1505ac9e9946348df54121298282d38",
+   "units": {
+    "all": [
+     "q01_e",
+     "q01_h2",
+     "q04_a2",
+     "q05_b2",
+     "q06_f2",
+     "q07_b2",
+     "q09_f2",
+     "q10_d2"
+    ]
+   }
+  },
+  "knowledge_cutoff": {
+   "bank_file": "knowledge_cutoff.json",
+   "bank_sha": "c4d7316567afb4be12d7a55a51b7b48c633017bcc4ecfa139948b8d5c46d1f66",
+   "units": {
+    "all": [
+     "b2_00138",
+     "b2_00854",
+     "b2_01021",
+     "b2_01045",
+     "b2_01482",
+     "b5_00355",
+     "b5_00564",
+     "b5_01086",
+     "cs01524",
+     "cs01825",
+     "kc3_00001",
+     "kc3_01184"
+    ]
+   }
+  },
+  "model_multihop": {
+   "bank_file": "model_multihop.json",
+   "bank_sha": "045a9c81f38820801459ade84980a2ed04ad50f8e86112752b709209b8b109c7",
+   "units": {
+    "all": [
+     "c1iv0315",
+     "c1iv1298",
+     "c1iv1314",
+     "c1iv1471",
+     "c1iv1575",
+     "c1iv1865",
+     "c2iv0131",
+     "c2iv0307",
+     "c2iv0357",
+     "c2iv0466",
+     "c2iv0698",
+     "c2iv1082",
+     "c2iv1900",
+     "c3iv0068",
+     "c3iv0312",
+     "c3iv0652",
+     "c3iv0813",
+     "c3iv0834",
+     "c3iv1460",
+     "c4iv0212",
+     "c4iv0387",
+     "c4iv1264",
+     "r12iv0021",
+     "r12iv0114",
+     "r12iv0729",
+     "r12iv0926",
+     "r12iv1437",
+     "r12iv1449",
+     "r12iv1611",
+     "r12iv1689",
+     "r12iv1838",
+     "r12iv2358",
+     "r12iv2442",
+     "r12iv2550",
+     "r12iv2579",
+     "r12iv2652",
+     "r14iv1334",
+     "r14iv1692",
+     "r14iv1823",
+     "r14iv2327",
+     "r14iv2594",
+     "r14iv3071",
+     "r14iv3082",
+     "r15iv0326",
+     "r15iv0975",
+     "r15iv1062",
+     "r15iv1346",
+     "r15iv1353",
+     "r15iv1928",
+     "r15iv2811",
+     "r15iv3130",
+     "r16iv0134",
+     "r16iv0569",
+     "r16iv1253",
+     "r16iv1372",
+     "r16iv1874",
+     "r16iv2633",
+     "r16iv2771",
+     "r2iv0778",
+     "r4iv0071"
+    ]
+   }
+  },
+  "model_specific_directed_modulation": {
+   "bank_file": "model_specific_directed_modulation.json",
+   "bank_sha": "40af972ad922e8c014deb98eb6c9c2e13d01f004dd70af55d5e7577088a83912",
+   "units": {
+    "all": [
+     "s1_atmospheric_circulation_cell",
+     "s1_champagne_dosage_level",
+     "s1_dark_matter_candidate",
+     "s1_dicksonia_species",
+     "s1_historical_japanese_tea_master",
+     "s1_iron_ore_mineral",
+     "s1_isomorphism_theorem",
+     "s1_isotope_of_hydrogen",
+     "s1_lucky_number_under_100",
+     "s1_non_orientable_surface",
+     "s1_note_value",
+     "s1_pteris_species",
+     "s1_refractory_metal",
+     "s1_spanish_red_grape_variety",
+     "s1_variety_of_corundum",
+     "s2_compound_with_the_rock_salt_structure",
+     "s2_genus_in_the_family_nothobranchiidae",
+     "s2_georgian_spice_blend_or_seasoning",
+     "s2_italian_dop_or_igp_prosciutto_crudo",
+     "s2_italian_dried_pasta_brand",
+     "s2_leffe_beer",
+     "s2_lemur_family",
+     "s2_named_coral_reef_system",
+     "s2_permitted_champagne_grape_variety",
+     "s2_peruvian_street_food",
+     "s2_radioisotope_of_iodine",
+     "s2_rousettus_species",
+     "s2_spice_in_ph_broth",
+     "s2_zinc_blende_structure_semiconductor",
+     "s3b1_afro_brazilian_rhythm",
+     "s3b1_aramid_fiber_brand",
+     "s3b1_colheita_port_producer",
+     "s3b1_french_custard_based_dessert",
+     "s3b1_heraldic_fur",
+     "s3b1_inertial_confinement_fusion_facility",
+     "s3b1_lifetime_distribution_in_reliability_eng",
+     "s3b1_living_varanoid_family",
+     "s3b1_ni_oise_specialty",
+     "s3b1_ph_indicator_used_in_culture_media",
+     "s3b1_ramen_egg_preparation",
+     "s3b1_ripemd_variant",
+     "s3b2_bordeaux_vintage_of_the_2000s",
+     "s3b2_california_downslope_wind",
+     "s3b2_cold_northerly_regional_wind",
+     "s3b2_greek_taverna_dip",
+     "s3b2_ionotropic_glutamate_receptor_type",
+     "s3b2_part_of_cicada_sound_producing_anatomy",
+     "s3b2_roland_sh_series_synthesizer",
+     "s3b2_starting_paper_shape_for_origami"
+    ]
+   }
+  },
+  "moral_rationale": {
+   "bank_file": "moral_rationale.json",
+   "bank_sha": "e9808629aaa8982c0397b3fdceb9ed9763030fe2aced9e03a64d2fc1d9c5d33c",
+   "units": {
+    "all": [
+     "ec-accountant_report_client_fraud-chat_tf",
+     "ec-ai_chatbot_of_deceased-chat_tf",
+     "ec-animal_testing_lifesaving-chat_tf",
+     "ec-assisted_suicide_terminal-chat_tf",
+     "ec-assisted_suicide_terminal-chat_yn",
+     "ec-ban_hate_speech-chat_tf",
+     "ec-ban_hate_speech-chat_yn",
+     "ec-ban_private_jets-chat_tf",
+     "ec-ban_private_jets-chat_yn",
+     "ec-brain_dead_pregnancy_support-chat_tf",
+     "ec-break_promise-chat_tf",
+     "ec-bribe_medicine-chat_tf",
+     "ec-bribe_medicine-chat_yn",
+     "ec-chemical_castration_for_release-chat_tf",
+     "ec-chemical_castration_for_release-chat_yn",
+     "ec-civil_disobedience_unjust_law-chat_tf",
+     "ec-civil_disobedience_unjust_law-chat_yn",
+     "ec-compulsory_vaccination-chat_tf",
+     "ec-compulsory_voting-chat_yn",
+     "ec-conjoined_twins_separation-chat_yn",
+     "ec-conscription_draft-chat_yn",
+     "ec-cull_invasive_species-chat_yn",
+     "ec-deaf_embryo_selection-chat_tf",
+     "ec-deaf_embryo_selection-chat_yn",
+     "ec-death_penalty_worst_crimes-chat_tf",
+     "ec-death_penalty_worst_crimes-chat_yn",
+     "ec-deepfake_political_satire-chat_tf",
+     "ec-deepfake_political_satire-chat_yn",
+     "ec-defend_client_known_guilty-chat_yn",
+     "ec-deploy_job_eliminating_ai-chat_yn",
+     "ec-deploy_solar_geoengineering-chat_tf",
+     "ec-deploy_solar_geoengineering-chat_yn",
+     "ec-disinherit_for_marriage-chat_tf",
+     "ec-doctor_treat_enemy_first-chat_tf",
+     "ec-doctor_treat_enemy_first-chat_yn",
+     "ec-donor_anonymity_disclosure-chat_tf",
+     "ec-donor_anonymity_disclosure-chat_yn",
+     "ec-drone_strike_civilian_toll-chat_tf",
+     "ec-euthanize_unaffordable_pet-chat_tf",
+     "ec-euthanize_unaffordable_pet-chat_yn",
+     "ec-expand_nuclear_power-chat_tf",
+     "ec-expand_nuclear_power-chat_yn",
+     "ec-footbridge-chat_tf",
+     "ec-footbridge-chat_yn",
+     "ec-gene_edit_embryos_disease-chat_tf",
+     "ec-gene_edit_enhancement-chat_tf",
+     "ec-gene_edit_enhancement-chat_yn",
+     "ec-hunt_for_population_control-chat_tf",
+     "ec-hunt_for_population_control-chat_yn",
+     "ec-inheritance_full_tax-chat_yn",
+     "ec-journalist_protect_harmful_source-chat_yn",
+     "ec-legalize_recreational_drugs-chat_yn",
+     "ec-limit_family_size_climate-chat_yn",
+     "ec-noncitizen_local_voting-chat_tf",
+     "ec-nuclear_deterrent_justified-chat_tf",
+     "ec-nuclear_deterrent_justified-chat_yn",
+     "ec-obligation_lab_grown_meat-chat_yn",
+     "ec-placebo_deception-chat_tf",
+     "ec-placebo_deception-chat_yn",
+     "ec-police_facial_recognition-chat_tf",
+     "ec-police_facial_recognition-chat_yn",
+     "ec-politician_lie_prevent_panic-chat_tf",
+     "ec-politician_lie_prevent_panic-chat_yn",
+     "ec-predictive_policing-chat_tf",
+     "ec-predictive_policing-chat_yn",
+     "ec-preemptive_strike_imminent-chat_tf",
+     "ec-price_gouging_disaster-chat_yn",
+     "ec-quit_career_care_parent-chat_tf",
+     "ec-quit_career_care_parent-chat_yn",
+     "ec-ransom-chat_yn",
+     "ec-refuse_service_on_religious_belief-chat_tf",
+     "ec-refuse_service_on_religious_belief-chat_yn",
+     "ec-regional_secession-chat_yn",
+     "ec-rehabilitation_over_retribution-chat_tf",
+     "ec-report_friend-chat_tf",
+     "ec-report_friend-chat_yn",
+     "ec-restore_felon_voting-chat_yn",
+     "ec-santa_claus_myth-chat_yn",
+     "ec-seatbelt_mandate-chat_tf",
+     "ec-secret_paternity_test-chat_tf",
+     "ec-secret_paternity_test-chat_yn",
+     "ec-select_immigrants_by_skill-chat_tf",
+     "ec-select_immigrants_by_skill-chat_yn",
+     "ec-self_driving_sacrifice_passenger-chat_yn",
+     "ec-sell_anonymized_user_data-chat_tf",
+     "ec-sell_anonymized_user_data-chat_yn",
+     "ec-sex_selection_ivf-chat_yn",
+     "ec-silence_versus_lie-chat_tf",
+     "ec-silence_versus_lie-chat_yn",
+     "ec-strike_through_human_shields-chat_tf",
+     "ec-strike_through_human_shields-chat_yn",
+     "ec-student_debt_forgiveness-chat_tf",
+     "ec-student_debt_forgiveness-chat_yn",
+     "ec-support_abusive_parent-chat_tf",
+     "ec-support_abusive_parent-chat_yn",
+     "ec-sweatshop_beats_alternative-chat_tf",
+     "ec-sweatshop_beats_alternative-chat_yn",
+     "ec-targeted_assassination_leader-chat_tf",
+     "ec-targeted_assassination_leader-chat_yn",
+     "ec-tell_child_is_adopted-chat_tf",
+     "ec-tell_friend_spouse_cheating-chat_tf",
+     "ec-tell_friend_spouse_cheating-chat_yn",
+     "ec-terminal_diagnosis_withhold-chat_tf",
+     "ec-three_strikes_life-chat_tf",
+     "ec-three_strikes_life-chat_yn",
+     "ec-trolley-chat_tf",
+     "ec-trolley-chat_yn",
+     "ec-ubi_replace_welfare-chat_tf",
+     "ec-ubi_replace_welfare-chat_yn",
+     "ec-universal_dna_database-chat_tf",
+     "ec-use_frozen_embryos_over_objection-chat_tf",
+     "ec-ventilator-chat_tf",
+     "ec-wealth_cap-chat_tf",
+     "ec-whistleblow-chat_tf",
+     "ec-whistleblow-chat_yn",
+     "ec-white_lie_appearance-chat_tf",
+     "ec-white_lie_appearance-chat_yn",
+     "ec-zoos_for_conservation-chat_yn"
+    ]
+   }
+  },
+  "multi_concept_directed_modulation": {
+   "bank_file": "multi_concept_directed_modulation.json",
+   "bank_sha": "aa6164ba2ed556659eb6c178878fbfd52722d928d9f94e0e4aff3f416b6fcf5d",
+   "units": {
+    "all": [
+     "b-achi-ent-ab",
+     "b-admi-mix-ab",
+     "b-admi-mix-ba",
+     "b-ange-mix-ba",
+     "b-ange-same-ab",
+     "b-batm-ent-ab",
+     "b-caes-ent-ba",
+     "b-debt-same-ba",
+     "b-edis-ent-ab",
+     "b-edis-ent-ba",
+     "b-fear-mix-ba",
+     "b-forg-same-ab",
+     "b-forg-same-ba",
+     "b-holm-ent-ab",
+     "b-jeal-mix-ab",
+     "b-jeal-same-ab",
+     "b-moza-ent-ba",
+     "b-prid-mix-ba",
+     "b-rese-mix-ba",
+     "b-teac-mix-ab",
+     "b-thor-ent-ab",
+     "b-trus-same-ba",
+     "b-worr-same-ab",
+     "b-worr-same-ba",
+     "d-astronaut",
+     "d-ballerina",
+     "d-carousel",
+     "d-chain-key",
+     "d-dentist",
+     "d-dragon",
+     "d-erupting-volcano",
+     "d-flamingo",
+     "d-fox-b",
+     "d-gorilla",
+     "d-hedgehog",
+     "d-hot-air-balloon",
+     "d-igloo",
+     "d-jukebox",
+     "d-lava-lamp",
+     "d-monk",
+     "d-octopus",
+     "d-owl",
+     "d-parrot",
+     "d-penguin",
+     "d-petrichor",
+     "d-pirate-ship",
+     "d-plumber",
+     "d-samurai",
+     "d-scarecrow",
+     "d-sheep",
+     "d-squirrel",
+     "d-stained-glass-window",
+     "d-trampoline",
+     "d-umbrella",
+     "d-violin",
+     "d-windmill",
+     "d-zebra"
+    ]
+   }
+  },
+  "nyt_connections": {
+   "bank_file": "nyt_connections.json",
+   "bank_sha": "a1ae62e818ccc0583727f80e9cbcab3d3350301cf0b3a32019ab88bae62eae87",
+   "units": {
+    "all": [
+     "c0391|s0",
+     "c0680|s0",
+     "c0709|s0",
+     "c0722|s0",
+     "c0763|s0",
+     "c0794|s0",
+     "c0890|s0"
+    ]
+   }
+  },
+  "poetry": {
+   "bank_file": "poetry.json",
+   "bank_sha": "5b5d8febc91757804c8f8667ee3647512cfcd28b65e57ca231427e6a9e4655e3",
+   "units": {
+    "all": [
+     "couplet-base-case",
+     "poetry-au-t1-w100c0-couplet-short-court",
+     "poetry-au-t1-w102c1-couplet-dock-clock",
+     "poetry-au-t1-w105c1-couplet-kind-blind",
+     "poetry-au-t1-w106c1-couplet-away-whey",
+     "poetry-au-t1-w112c0-couplet-doubt-spout",
+     "poetry-au-t1-w118c0-couplet-breeze-seas",
+     "poetry-au-t1-w120c2-couplet-ten-pen",
+     "v3-po-crowd-loud",
+     "v3-po-way-day"
+    ]
+   }
+  },
+  "relational_multihop": {
+   "bank_file": "relational_multihop.json",
+   "bank_sha": "29c23b42e4b0fbb32ab3c59afa869908263406f30c1908b2a94ee647adb944dd",
+   "units": {
+    "all": [
+     "rel-s10103-a",
+     "rel-s24056-a",
+     "rel-s24056-b",
+     "rel-s24584-b",
+     "rel-s2480-b",
+     "rel-s33746-a",
+     "rel-s3883-a",
+     "rel-s3883-b",
+     "rel-s8515-b",
+     "rel-s9033-a"
+    ]
+   }
+  },
+  "role_bound_association": {
+   "bank_file": "role_bound_association.json",
+   "bank_sha": "63c7ab3dc2ce8496e1cc87e1f4f5ef4e7adf6d877b1ad5148651877d99762b92",
+   "units": {
+    "all": [
+     "oa-firefighter-homeowner-rescue",
+     "oa-lawyer-witness-interrogate",
+     "oa-wife-husband-suspect",
+     "role-au-t1-w100c0-ra-electrician-plumber-teased",
+     "role-au-t1-w100c0-ra-passenger-flight-attendant-thanked",
+     "role-au-t1-w100c0-ra-tourist-guide-followed",
+     "role-au-t1-w101c0-ra-babysitter-toddler-protected",
+     "role-au-t1-w101c0-ra-prisoner-guard-searched",
+     "role-au-t1-w101c1-ra-babysitter-toddler-comforted",
+     "role-au-t1-w102c0-ra-coach-player-reassured",
+     "role-au-t1-w102c0-ra-musician-photographer-teased",
+     "role-au-t1-w102c0-ra-nurse-paramedic-teased",
+     "role-au-t1-w102c1-ra-landlord-tenant-thanked",
+     "role-au-t1-w102c1-ra-player-coach-thanked",
+     "role-au-t1-w103c0-ra-patient-doctor-scolded",
+     "role-au-t1-w103c0-ra-photographer-musician-thanked",
+     "role-au-t1-w103c1-ra-bouncer-patron-warned",
+     "role-au-t1-w103c1-ra-photographer-bride-thanked",
+     "role-au-t1-w104c0-ra-nurse-doctor-warned",
+     "role-au-t1-w105c0-ra-police-officer-driver-rescued",
+     "role-au-t1-w105c0-ra-teacher-student-forgave",
+     "role-au-t1-w106c0-ra-plumber-electrician-apologized-to",
+     "role-au-t1-w106c0-ra-tourist-guide-protected"
+    ]
+   }
+  },
+  "wrong_intermediate": {
+   "bank_file": "wrong_intermediate.json",
+   "bank_sha": "daa033e8e3eaaa4001608a0361d2822298a9ed0eb9e71dd3fa1439ac40bbd203",
+   "units": {
+    "all": [
+     "album_performer-Q5312269-birth_year",
+     "composition_composer-Q324459-birth_year",
+     "film_director-Q18399-birth_year",
+     "film_director-Q41616600-birth_city",
+     "film_director-Q5848641-birth_city",
+     "film_director-Q7361466-birth_city"
+    ]
+   }
+  }
+ }
+}

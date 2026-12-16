@@ -1,0 +1,14 @@
+{
+ "status": "ooc",
+ "n_items": 67,
+ "target": 120,
+ "bank": "evals/computational/chain_intermediates/items_habit_free.json",
+ "bank_version": 4,
+ "n_original": 120,
+ "n_original_gated": 120,
+ "n_original_pass": 28,
+ "n_new": 12,
+ "n_candidates_gated": 2464,
+ "change": "rebuilt under plan 0138 (scripts/build_chain_habit_free.py --source/--habit, freeze --model --short): the set's questions with a vetting flaw or a habit number among their scored intermediates are replaced by new chains that pass the strict gate and the probes on the subject; every option list rebuilt without habit numbers; habit numbers measured on the subject's own reads",
+ "note": "2026-12-02: out of capability under main's seed-last gate on Qwen3.5-4B. Of 2,464 new candidate chains (rules C1-C5) 26 pass the strict gate (greedy + 10 of 10 + no intermediate written) and 14 the gate plus probes, all of them multiply-then-add/subtract two-step chains; 2,385 get 0 of 10. Habit numbers (logit lens, J-lens, model continuation on the bank before the rebuild, bf16): 0-9, 12, 13, 15, 16, 17, 19, 20, 30, 40, 50, 300. The builder keeps 55 of the set's 120 questions (main's rule never re-gates a kept question) and adds 12 gated new ones: 67 of 120. Gated today for the record, only 7 of the 55 kept questions pass the strict gate, none the gate plus probes, and 41 get 0 of 10 sampled replies right: the bank is what main's rule yields, not a usable bank. Records in chain_intermediates/gate, habit_numbers.json, habit_runs/."
+}
