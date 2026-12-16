@@ -357,6 +357,13 @@ assert all(set(d) <= FAMILY_DEFAULT_KEYS for d in FAMILY_DEFAULTS.values())
 # ---------------------------------------------------------------- options
 
 
+def _stream_json(*args: Any, **kwargs: Any) -> Any:
+    """``llm.stream_json`` for the note-taker's calls, marked as digest rounds so that
+    ``$WSB_JUDGE_BATCH_LIVE_MODELS`` can route them apart from judge rounds."""
+    with llm.round_role("digest"):
+        return llm.stream_json(*args, **kwargs)
+
+
 @dataclass(frozen=True)
 class Settings:
     model: str
@@ -2366,7 +2373,7 @@ def _collapse_stride(
 
         if preflight is not None:
             preflight()
-        llm.stream_json(
+        _stream_json(
             [(system_of[i], user) for i, _fp, user in todo],
             schema=schema,
             model=s.model,
@@ -2395,7 +2402,7 @@ def _collapse_stride(
                 elif final and _marker(r) == "refused":  # both declined: the final outcome
                     _put_refusal(cache, f"digest:{item_id}|{layers_tag}", fp, s)
 
-            llm.stream_json(
+            _stream_json(
                 [(system_of[i], user) for i, _fp, user in declined],
                 schema=schema,
                 model=model,
@@ -2910,7 +2917,7 @@ def _layered_pass(
                 out[key] = r
 
             col.diag["n_layered_calls"] += len(ts)
-            llm.stream_json(
+            _stream_json(
                 [(render_layered_system(s, notes[i]), u) for i, _k, _f, u in ts],
                 schema=DIGEST_SCHEMA,
                 model=model,
@@ -3576,7 +3583,7 @@ def _collapse_hierarchical(
                     served_keys[key] = str(r[llm.SERVED_BY])
                 out[key] = r
 
-            llm.stream_json(
+            _stream_json(
                 [(system_of[i], u) for i, _k, _f, u in todo],
                 schema=schema,
                 model=s.model,
@@ -3613,7 +3620,7 @@ def _collapse_hierarchical(
                 served_keys[key] = model
                 out[key] = r
 
-        llm.stream_json(
+        _stream_json(
             [(system_of[i], u) for i, _k, _f, u in again],
             schema=schema,
             model=model,
