@@ -10,6 +10,9 @@ there); this script only generates.
 
 Another subject model: ``--model <hf id> --revision <sha>`` (its snapshot must be in the weights
 volume ``WSB_ATI_HF_VOLUME``); ``WSB_GATE_APP`` names the Modal app.
+``--served <subject key>`` (``wsbench.adapt.subjects``) asks the subject's served adapt app
+instead of loading the model here: the same token ids and sampling settings; request i samples
+with seed i, not its own.
 """
 
 import json
@@ -118,10 +121,63 @@ def reply(reqs: list[dict], revision: str, model: str = MODEL) -> dict:
     }
 
 
+SERVED_STOP: dict = {}  # the reply-end stop ids a served run sent, for the meta file
+
+
+def served_sample(key: str, reqs: list[dict], ids) -> tuple[list, list[list[int]], str]:
+    """Greedy + sampled replies from the subject's served adapt app (scripts/adapt_modal.py,
+    reached as ``wsbench.adapt.run._runner(key)`` does) for a subject one small GPU cannot hold:
+    the same token ids and sampling settings as the GPU function here. The app seeds request i
+    of a call with the call's seed + i, so a request samples with its index in the request file,
+    not with its own ``seed``. ``ids(tok, request)`` gives one request's token ids."""
+    from wsbench.adapt.run import _runner
+
+    r = _runner(key)
+    prompts = [ids(r.tok, q) for q in reqs]
+    if r.reply_stop:
+        SERVED_STOP["stop_token_ids"] = list(r.reply_stop)
+    out = []
+    for i in range(0, len(prompts), r.CHUNK):
+        part = prompts[i : i + r.CHUNK]
+        # a subject whose reply closes on a marker token before its EOS (``Subject.reply_end``)
+        # stops there, as ``RemoteRunner.sample`` does; no such subject: the call is unchanged
+        stop = (-1, list(r.reply_stop)) if r.reply_stop else ()
+        out += r.remote.sample.remote(
+            part, [MAX_TOKENS] * len(part), N_SAMPLED, TEMPERATURE, TOP_P, i, *stop
+        )
+    return out, prompts, r.tok.decode(prompts[0][-8:])
+
+
 @app.local_entrypoint()
-def main(requests: str, out: str, revision: str = REVISION, model: str = MODEL) -> None:
+def main(
+    requests: str, out: str, revision: str = REVISION, model: str = MODEL, served: str = ""
+) -> None:
     reqs = [json.loads(x) for x in Path(requests).read_text().splitlines() if x.strip()]
-    res = reply.remote(reqs, revision, model)
+    if served:
+        t0 = time.time()
+
+        def ids(tok, r: dict) -> list[int]:
+            out = tok.apply_chat_template(
+                [{"role": "user", "content": r["prompt"]}],
+                tokenize=True,
+                add_generation_prompt=True,
+                enable_thinking=False,
+            )
+            return list(out["input_ids"] if hasattr(out, "keys") else out)
+
+        got, prompts, tail = served_sample(served, reqs, ids)
+        rows = [
+            {"key": r["key"], "greedy": g, "sampled": list(s), "n_prompt_tokens": len(p)}
+            for r, p, (g, s) in zip(reqs, prompts, got, strict=True)
+        ]
+        res = {
+            "rows": rows,
+            "render_tail": tail,
+            "load_s": 0.0,
+            "total_s": round(time.time() - t0, 1),
+        }
+    else:
+        res = reply.remote(reqs, revision, model)
     Path(out).write_text(
         "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in res["rows"]), encoding="utf-8"
     )
@@ -130,6 +186,11 @@ def main(requests: str, out: str, revision: str = REVISION, model: str = MODEL) 
         "model": model,
         "revision": revision,
         "gpu": "B200",
+        **(
+            {"served": served, "gpu": "the served app's", "seeds": "request index", **SERVED_STOP}
+            if served
+            else {}
+        ),
         "sampling": {"n": N_SAMPLED, "temperature": TEMPERATURE, "top_p": TOP_P},
         "max_tokens": MAX_TOKENS,
         "render_tail": res["render_tail"],

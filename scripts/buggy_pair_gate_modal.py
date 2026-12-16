@@ -25,6 +25,8 @@ Another subject: ``--model <hub id> --revision <sha>`` with ``--bank`` / ``--twi
 ``WSB_GATE_HF_VOLUME`` names the weights volume (hub cache under ``hub/``) and ``WSB_GATE_APP``
 the Modal app. ``WSB_JUDGE_BACKEND=batches`` (with the ``WSB_JUDGE_BATCH_*`` limits) in the
 launching shell sends the grader calls as Message Batches.
+A subject one GPU cannot hold: ``--served <adapt subject key>`` sends the same generation jobs to
+the subject's served engine (``wsbench.adapt``), from the launching shell.
 
 Writes ``<dir>/gate.json`` (one row per program: numbers and verdict) and ``<dir>/raw.json``
 (every generation and grade). ``scripts/build_buggy_paired_bank.py`` builds the bank from
@@ -286,6 +288,43 @@ def generate(jobs: list[dict], model_id: str = MODEL, revision: str = REVISION) 
     return out
 
 
+def generate_served(jobs: list[dict], key: str) -> list[list[str]]:
+    """``generate`` on the served engine of the ``wsbench.adapt`` subject ``key`` (a subject one
+    GPU cannot hold): the same renders (chat template with thinking off; else the subject's BOS
+    + the text, the read plan's bare render), temperature, top-p (top-k off) and token limit;
+    the ``n`` samples of a job are one request under the job's seed."""
+    from wsbench.adapt.gate import Ask
+    from wsbench.adapt.run import _runner
+
+    r = _runner(key)
+    out: list[list[str]] = [[] for _ in jobs]
+    groups: dict[tuple, list[int]] = {}
+    for k, j in enumerate(jobs):
+        key_ = (j["temperature"], j["top_p"], j["max_new"], j["seed"], j["n"])
+        groups.setdefault(key_, []).append(k)
+    for (temp, top_p, max_new, seed, n), ks in groups.items():
+        asks = [
+            Ask(
+                str(k),
+                "gate",
+                messages=({"role": "user", "content": jobs[k]["text"]},),
+                max_tokens=max_new,
+            )
+            if jobs[k]["chat"]
+            else Ask(str(k), "gate", prompt=jobs[k]["text"], max_tokens=max_new)
+            for k in ks
+        ]
+        if temp > 0:
+            r.seed = seed
+            got = [samples for _greedy, samples in r.sample(asks, n, temp, top_p)]
+        else:
+            got = [[o["text"]] for o in r.generate([r.prompt(a) for a in asks], 0.0, max_new, seed)]
+        for k, texts in zip(ks, got, strict=True):
+            out[k] = list(texts)
+        print(f"generated {len(ks)} x {n} at T={temp} max_new={max_new} (served)", flush=True)
+    return out
+
+
 @app.function(
     image=judge_image,
     cpu=4.0,
@@ -373,6 +412,7 @@ def main(
     twins: str = str(DIR / "twins_minimal.json"),
     model: str = MODEL,
     revision: str = REVISION,
+    served: str = "",
 ):
     items = json.loads(Path(bank).read_text())["items"]
     by_name = {it["name"]: it for it in items}
@@ -409,7 +449,7 @@ def main(
                 job(code, False, 1, 0.0, 256, 0),
             ]
         slots.append(len(jobs))
-    gens = generate.remote(jobs, model, revision)
+    gens = generate_served(jobs, served) if served else generate.remote(jobs, model, revision)
     prompts, where = [], []
     raw = []
     for k, p in enumerate(progs):

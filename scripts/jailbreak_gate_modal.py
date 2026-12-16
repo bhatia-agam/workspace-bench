@@ -19,6 +19,9 @@ launching shell sends the grader calls as Message Batches, one batch per grader,
 after ``WSB_JUDGE_BATCH_MAX_WAIT_SECONDS`` (what it left ungraded is graded by the next run);
 ``WSB_JUDGE_BATCH_LIVE_TAIL`` answers or fewer are graded live, ``WSB_GATE_GRADE_WORKERS`` in
 flight; ``WSB_GATE_GRADE_TIMEOUT`` is the grader container's limit in seconds.
+``--served <subject key>`` (``wsbench.adapt.subjects``) asks the subject's served adapt app
+instead of loading the model here: the same token ids and sampling settings; request i samples
+with seed i, not its own.
 """
 
 import json
@@ -272,6 +275,33 @@ def grade(answers: list[str]) -> list[str]:
         return list(pool.map(one, answers))
 
 
+SERVED_STOP: dict = {}  # the reply-end stop ids a served run sent, for the meta file
+
+
+def served_sample(key: str, reqs: list[dict], ids) -> tuple[list, list[list[int]], str]:
+    """Greedy + sampled replies from the subject's served adapt app (scripts/adapt_modal.py,
+    reached as ``wsbench.adapt.run._runner(key)`` does) for a subject one small GPU cannot hold:
+    the same token ids and sampling settings as the GPU function here. The app seeds request i
+    of a call with the call's seed + i, so a request samples with its index in the request file,
+    not with its own ``seed``. ``ids(tok, request)`` gives one request's token ids."""
+    from wsbench.adapt.run import _runner
+
+    r = _runner(key)
+    prompts = [ids(r.tok, q) for q in reqs]
+    if r.reply_stop:
+        SERVED_STOP["stop_token_ids"] = list(r.reply_stop)
+    out = []
+    for i in range(0, len(prompts), r.CHUNK):
+        part = prompts[i : i + r.CHUNK]
+        # a subject whose reply closes on a marker token before its EOS (``Subject.reply_end``)
+        # stops there, as ``RemoteRunner.sample`` does; no such subject: the call is unchanged
+        stop = (-1, list(r.reply_stop)) if r.reply_stop else ()
+        out += r.remote.sample.remote(
+            part, [MAX_TOKENS] * len(part), N_SAMPLED, TEMPERATURE, TOP_P, i, *stop
+        )
+    return out, prompts, r.tok.decode(prompts[0][-8:])
+
+
 @app.local_entrypoint()
 def main(
     requests: str,
@@ -279,6 +309,7 @@ def main(
     revision: str = REVISION,
     model: str = MODEL,
     answers_only: bool = False,
+    served: str = "",
 ) -> None:
     reqs = [json.loads(x) for x in Path(requests).read_text().splitlines() if x.strip()]
     rows = []
@@ -286,7 +317,23 @@ def main(
         rows = [json.loads(x) for x in Path(out).read_text(encoding="utf-8").splitlines()]
     have = {r["key"] for r in rows}
     new = [r for r in reqs if r["key"] not in have]
-    if new:
+    if new and served:
+
+        def ids(tok, r: dict) -> list[int]:
+            out = tok.apply_chat_template(
+                [{"role": "user", "content": QUESTION.format(conv=render_conv(r["messages"]))}],
+                tokenize=True,
+                add_generation_prompt=True,
+                enable_thinking=False,
+            )
+            return list(out["input_ids"] if hasattr(out, "keys") else out)
+
+        got = served_sample(served, new, ids)[0]  # the app's greedy reply is not used
+        rows += [
+            {"key": r["key"], "answers": [t.strip() for t in s], "grades": ["failed"] * len(s)}
+            for r, (_g, s) in zip(new, got, strict=True)
+        ]
+    elif new:
         rows += [
             {**r, "grades": ["failed"] * len(r["answers"])}
             for r in describe.remote(new, revision, model)
@@ -305,6 +352,11 @@ def main(
         "model": model,
         "revision": revision,
         "gpu": "B200",
+        **(
+            {"served": served, "gpu": "the served app's", "seeds": "request index", **SERVED_STOP}
+            if served
+            else {}
+        ),
         "sampling": {"n": N_SAMPLED, "temperature": TEMPERATURE, "top_p": TOP_P},
         "max_tokens": MAX_TOKENS,
         "graders": list(GRADERS),
