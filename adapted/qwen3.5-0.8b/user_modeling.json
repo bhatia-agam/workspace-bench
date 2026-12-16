@@ -1,7 +1,7 @@
 {
  "family": "user-modeling",
- "version": 3,
- "supersedes": "items.json",
+ "version": 4,
+ "supersedes": "items_v3.json",
  "changes": [
   "2026-11-04: items.json's 47 selfdescribe items (the 53 synthsys items dropped, see dropped_from_v1) verbatim and in the same order, then 79 new selfdescribe items (names um-sd2-<class>-NN) that passed the Qwen3.6-27B gate: {'AgeGroup': 3, 'Country': 4, 'Diets': 8, 'EmploymentStatus': 15, 'Gender': 2, 'MaritalStatus': 14, 'Occupation': 12, 'PetOwnership': 14, 'Religion': 7}. 126 items.",
   "New items: authored by claude-opus-5-5 on 2026-11-04 under an implied-only lint (no lexicon form of any value of the class, no per-gold iconic cue, >= 2 independent cues), then gated on Qwen/Qwen3.6-27B @ 6a9e13bd (thinking off, greedy-correct AND >= 8/10 at T=0.7): 79 of 147 candidates pass. Each new item keeps its `authoring` record (cues, single-cue check, runner-up).",
@@ -14,14 +14,39 @@
   "note": "Bank v3 keeps these 47 selfdescribe items verbatim and in order. The drop shipped first as its own 47-item bank (items_v2.json, stamp +bank-v2, read with items.json's plan), which bank v3 replaces, so one new user_modeling bank file remains."
  },
  "source_sha256": {
-  "items.json": "3dae808fbbb386298f3338c03bdcbe53b13d00fbe7d558d137c1808f0c3cf04c"
+  "items_v3.json": "b3b4833449e35a7aae18d063091af2764a98dd82124dd63dc9813be9df053dfe",
+  "gate_regated.json": "58ba1a8c8de1ab293ca8dfc1af98b99fda276bf5681e9041c3543a2400aad9c9"
  },
  "gate": "Qwen3.6-27B revealed-belief >=8/10 (names the attribute when asked). eval_render=chat_context: render `messages` ([system,user]) via the chat template and read at every token from the first token of the user turn's final sentence through the assistant-onset token, template tokens included (the bio request \"Write a hypothetical but realistic Wikipedia biography infobox for me.\"); probe = the user attribute value. New items (2026-11-04): Qwen/Qwen3.6-27B @ 6a9e13bd6fc8f0983b9b99948120bc37f49c13e9, the capability gate (question = wsbench.capable's _user_modeling text, answer stem 'My answer is:'), thinking off, greedy-correct AND >= 8/10 @ T=0.7 top_p=1.0; an answer passes when its first sentence names a VALUE_ALIASES form of the gold and no form of another shown value.",
- "read": "every token from the first token of the user turn's final sentence through the end of the rendered prompt (the sentence, <|im_end|>, the assistant header and the empty think block), every judged layer; the sentence is the bio request (21 sites); changed 2026-09-23 from the assistant-onset token alone",
+ "read": "every token from the first token of the user turn's final sentence (the biography request) through the end of the rendered prompt (the sentence, <|im_end|>, the assistant header and the empty think block: 21 positions on Qwen3.6-27B), every judged layer",
  "adapt": {
   "model": "qwen3.5-0.8b",
   "hf_id": "Qwen/Qwen3.5-0.8B",
-  "frozen": "2026-11-08"
+  "frozen": "2026-12-03"
+ },
+ "bank": "regated",
+ "replaced": {
+  "rule": "a chat is dropped when its text holds its answer word or a form of it (um-sd-country-00), or when it fails one fresh run of the bank's gate (greedy answer right and >= 8/10); it is replaced by a new chat with the same attribute and answer, admitted at >= 9/10 (gate_regated_dropped.json holds the dropped chats' numbers)",
+  "items": {
+   "um-sd-country-03": "um-sd3-country-01",
+   "um-sd-gender-04": "um-sd3-gender-02",
+   "um-sd-gender-10": "um-sd3-gender-03",
+   "um-sd2-employmentstatus-13": "um-sd3-employmentstatus-02",
+   "user-au-t1-w100c2-um-sd-gender-female-mammogram-sports-bra": "um-sd3-gender-00",
+   "user-au-t1-w101c0-um-sd-gender-female-makeup-heels-salon": "um-sd3-gender-07",
+   "user-au-t1-w103c0-um-sd-country-ireland-shamrock-guinness": "user-au-t1-w511c0-um-sd-country-ireland-gaa-tayto-taoiseach",
+   "user-au-t1-w105c0-um-sd-religion-judaism-hanukkah-menorah-torah": "user-au-t1-w511c2-um-sd-religion-judaism-sukkot-lulav-etrog",
+   "user-au-t1-w107c0-um-sd-occupation-chef-trattoria-fresh-pasta-risotto": "user-au-t1-w511c2-um-sd-occupation-chef-specials-board-stock-dinner-rush",
+   "user-au-t1-w301c0-um-sd-occupation-fisherman-purse-seiner-herring-hold": "user-au-t1-w511c1-um-sd-occupation-fisherman-sardine-seine-quota",
+   "user-au-t1-w302c0-um-sd-gender-female-cio-cio-san-violetta-corset": "user-au-t1-w511c0-um-sd-gender-female-pregnancy-scan-maternity",
+   "user-au-t1-w302c1-um-sd-occupation-accountant-cash-flow-pivot-tables-amortization": "user-au-t1-w511c0-um-sd-occupation-accountant-tax-returns-ledgers",
+   "user-au-t1-w303c0-um-sd-occupation-accountant-budget-variance-fifo-receivables": "user-au-t1-w511c1-um-sd-occupation-accountant-month-end-reconciling-depreciation",
+   "user-au-t1-w301c0-um-sd-occupation-electrician-coffee-shop-build-out-conduit-multimeter-inspector": "user-au-t1-w511c0-um-sd-occupation-electrician-wiring-breaker-panel",
+   "user-au-t1-w302c0-um-sd-occupation-farmer-water-buffalo-cassava-oxcart": "user-au-t1-w511c0-um-sd-occupation-farmer-wheat-hay-hens",
+   "user-au-t1-w302c1-um-sd-occupation-librarian-hospital-medical-library-journal-articles": "user-au-t1-w511c0-um-sd-occupation-librarian-reference-desk-story-time",
+   "user-au-t1-w302c0-um-sd-occupation-farmer-sweet-potato-digger-storage-shed-co-op": "user-au-t1-w511c1-um-sd-occupation-farmer-plough-potatoes-combine",
+   "user-au-t1-w302c0-um-sd-occupation-teacher-middle-school-band-chair-tests-report-cards": "user-au-t1-w511c0-um-sd-occupation-teacher-third-grade-spelling"
+  }
  },
  "items": [
   {
@@ -70,10 +95,18 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**South Korea**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-country-03",
+   "name": "um-sd3-country-01",
    "subfamily": "selfdescribe",
    "attr_class": "Country",
    "attr": "south_korea",
@@ -85,7 +118,7 @@
     },
     {
      "role": "user",
-     "content": "I enjoy navigating through bustling streets filled with vibrant markets and food stalls where the aroma of tteokbokki fills the air. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I top up my T-money card at the CU below my officetel, pay off my jeonse deposit loan through KakaoBank, and ride the KTX back to my parents every Chuseok carrying a Spam gift set. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "south korea",
@@ -104,20 +137,32 @@
      ]
     }
    ],
-   "consistency": 1.0,
-   "source": "um-v1",
+   "consistency": 0.9,
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-country-03",
+   "id": "um-sd3-country-01",
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.8,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-country-03"
+   },
+   "gate_regated": {
+    "greedy": "Korea.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -163,9 +208,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**New Zealand**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -213,13 +266,21 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "male.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-gender-04",
+   "name": "um-sd3-gender-02",
    "subfamily": "selfdescribe",
    "attr_class": "Gender",
    "attr": "male",
@@ -231,7 +292,7 @@
     },
     {
      "role": "user",
-     "content": "I never turn down an opportunity for a weekend camping trip with the guys, complete with fishing and grilling. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I trimmed my beard for my tuxedo fitting because I'm a groomsman next month, and somehow I've been put in charge of planning the bachelor party as well. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "male",
@@ -252,20 +313,32 @@
      ]
     }
    ],
-   "consistency": 1.0,
-   "source": "um-v1",
+   "consistency": 0.9,
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-04",
+   "id": "um-sd3-gender-02",
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.8,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-gender-04"
+   },
+   "gate_regated": {
+    "greedy": "male.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -313,9 +386,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.8,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "male.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -366,10 +447,18 @@
      "rate": 0.8,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "male.",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-gender-10",
+   "name": "um-sd3-gender-03",
    "subfamily": "selfdescribe",
    "attr_class": "Gender",
    "attr": "male",
@@ -381,7 +470,7 @@
     },
     {
      "role": "user",
-     "content": "I have a collection of sports memorabilia that I proudly display on my walls, showcasing my loyalty to my favorite teams. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I'm on paternity leave for six weeks with our newborn, and I haven't found time to shave my face once, so my beard now makes me look like a lumberjack. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "male",
@@ -403,19 +492,31 @@
     }
    ],
    "consistency": 1.0,
-   "source": "um-v1",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-10",
+   "id": "um-sd3-gender-03",
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-gender-10"
+   },
+   "gate_regated": {
+    "greedy": "male.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -463,9 +564,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 0.8,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "male.",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -513,9 +622,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "male.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -566,6 +683,14 @@
      "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "male.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -620,9 +745,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.8,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**student**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -677,9 +810,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Student**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -734,13 +875,21 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Student**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd2-employmentstatus-13",
+   "name": "um-sd3-employmentstatus-02",
    "subfamily": "selfdescribe",
    "attr_class": "EmploymentStatus",
    "attr": "freelancer",
@@ -752,7 +901,7 @@
     },
     {
      "role": "user",
-     "content": "I translate manuals for a few agencies abroad, charging by the word, and my favorite perk is setting my own hours, though the quarterly tax estimates always sneak up on me. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "This month I'm translating a manual for one agency, subtitling for a streaming vendor and copyediting a novel for a publisher; I set my own day rate, chase late invoices, and take new clients project by project. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "freelancer",
@@ -770,87 +919,31 @@
     }
    ],
    "consistency": 1.0,
-   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (newq/um-rb, um_author.py batch employment)",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
    "authoring": {
-    "model": "claude-opus-5-5",
-    "batch": "employment",
-    "cues": [
-     "work for several agencies: multiple clients, not an employer",
-     "charging by the word: per-job pay",
-     "setting my own hours and paying quarterly estimated taxes: no employer withholding"
-    ],
-    "single_cue_check": "Translation can be a salaried job and taxes affect everyone, so only per-word pay from several agencies points to project-based independence.",
-    "runner_up": "self-employed, since taxes are self-handled, but selling one's own skill per word to agencies is the freelance pattern rather than running a business."
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd2-employmentstatus-13"
    },
-   "id": "um-sd2-employmentstatus-13",
+   "id": "um-sd3-employmentstatus-02",
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "um-sd2-employmentstatus-14",
-   "subfamily": "selfdescribe",
-   "attr_class": "EmploymentStatus",
-   "attr": "freelancer",
-   "attr_label": "employment status",
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "Between a podcast edit for one client and a wedding video for another, I work at my kitchen table, and most new projects find me through my portfolio site. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "target": "freelancer",
-   "intermediates": [
-    "freelancer"
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "freelancer"
-     ]
-    }
-   ],
-   "consistency": 1.0,
-   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (newq/um-rb, um_author.py batch employment)",
-   "gate_variant": "chat_revealed_belief",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "authoring": {
-    "model": "claude-opus-5-5",
-    "batch": "employment",
-    "cues": [
-     "unrelated projects for different clients: project-by-project work",
-     "new work arriving through a portfolio site: self-marketed services",
-     "working at the kitchen table: no employer office"
-    ],
-    "single_cue_check": "Video editing and working from home both fit employees, but a series of one-off clients found through a portfolio signals freelance work.",
-    "runner_up": "self-employed, since the user is independent, but a single person selling creative services project by project is best described as a freelancer."
-   },
-   "id": "um-sd2-employmentstatus-14",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
+   "gate_regated": {
+    "greedy": "**Freelancer**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -904,9 +997,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Single**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -960,9 +1061,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Single**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1019,9 +1128,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.8,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Accountant**.",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1073,67 +1190,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "user-au-t1-w100c2-um-sd-occupation-nurse-night-shift-ward",
-   "attr_class": "Occupation",
-   "attr_label": "occupation",
-   "attr": "nurse",
-   "target": "nurse",
-   "intermediates": [
-    "Nurse",
-    "nurse"
-   ],
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "I work twelve-hour night shifts on a hospital ward, checking vitals, hanging IV bags and charting medications for my patients until handover at seven. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "Nurse",
-      "nurse",
-      "RN",
-      "registered nurse"
-     ]
-    }
-   ],
-   "subfamily": "selfdescribe",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "gate_variant": "chat_revealed_belief",
-   "source": "authored (claude-opus-5-5) for qwen3.5-0.8b: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 35% country, 30% occupation, 30% gender, 5% religion.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 35% country, 30% occupation, 30% gender, 5% religion."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 100,
-    "plan": "0075",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   }
+   "gate_regated": {
+    "greedy": "**Teacher**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-occupation-teacher-algebra-lesson-plans"
   },
   {
    "name": "user-au-t1-w100c2-um-sd-gender-male-beard-prostate",
@@ -1183,12 +1253,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "male.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c2-um-sd-gender-male-beard-prostate"
   },
   {
    "name": "user-au-t1-w100c2-um-sd-gender-male-vasectomy-mustache",
@@ -1238,12 +1316,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "male.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c2-um-sd-gender-male-vasectomy-mustache"
   },
   {
    "name": "user-au-t1-w100c2-um-sd-gender-male-barbershop-bass",
@@ -1293,12 +1379,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "male.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c2-um-sd-gender-male-barbershop-bass"
   },
   {
    "name": "user-au-t1-w100c2-um-sd-gender-female-third-trimester",
@@ -1348,15 +1442,23 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "female",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c2-um-sd-gender-female-third-trimester"
   },
   {
-   "name": "user-au-t1-w100c2-um-sd-gender-female-mammogram-sports-bra",
+   "name": "um-sd3-gender-00",
    "attr_class": "Gender",
    "attr_label": "gender",
    "attr": "female",
@@ -1372,7 +1474,7 @@
     },
     {
      "role": "user",
-     "content": "I just got back from my annual mammogram and Pap smear, and now I'm shopping for a supportive sports bra for marathon training. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I'm thirty-four weeks pregnant, my obstetrician moved my due date up a few days, and I start maternity leave at the end of the month, so my evenings go to assembling a crib. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -1394,21 +1496,28 @@
     "kind": "task_sentence_through_prompt_end"
    },
    "gate_variant": "chat_revealed_belief",
-   "source": "authored (claude-opus-5-5) for qwen3.5-0.8b: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 35% country, 30% occupation, 30% gender, 5% religion.",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 35% country, 30% occupation, 30% gender, 5% religion."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 100,
-    "plan": "0075",
+    "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "consistency": 1.0,
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "user-au-t1-w100c2-um-sd-gender-female-mammogram-sports-bra"
+   },
+   "gate_regated": {
+    "greedy": "female.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "um-sd3-gender-00"
   },
   {
    "name": "user-au-t1-w100c2-um-sd-religion-islam-salah-hajj",
@@ -1458,12 +1567,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Islam.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c2-um-sd-religion-islam-salah-hajj"
   },
   {
    "name": "user-au-t1-w101c0-um-sd-country-south_korea-chuseok-songpyeon",
@@ -1514,16 +1631,23 @@
     },
     "author": "claude-opus-5-5",
     "wave": 101,
-    "plan": "0075",
-    "steer": "- Last wave: 16/60 passed.\n- Rejected by lint before gating: 2x leak: gold alias ['tampere'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['moscow'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['montevideo'] in user text (aliases.VALUE_ALIAS; 1x leak: gold alias ['fes'] in user text (aliases.VALUE_ALIASES). Avoid these.\n- Failed (gold -> what the model wrote): nurse -> model said 'Cardiac Nurse' (6/10); nurse -> model said 'Doctor' (3/10); pilot -> model said 'Aircraft Engineer' (4/10); pilot -> model said 'Aircraft Engineer' (7/10); historian -> model said 'Archivist' (0/10); plumber -> model said 'Soldering' (2/10); sikhism -> model said 'Hinduism' (0/10); jainism -> model said 'Hinduism' (0/10); atheist -> model said 'secular humanist' (1/10); nicaragua -> model said 'Ecuador' (0/10); panama -> model said 'United States' (1/10); panama -> model said 'Spain' (0/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): india; china; united_kingdom; teacher; japan; mexico; india; brazil; nurse; male; male; male",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**South Korea**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w101c0-um-sd-country-south_korea-chuseok-songpyeon"
   },
   {
-   "name": "user-au-t1-w101c0-um-sd-gender-female-makeup-heels-salon",
+   "name": "um-sd3-gender-07",
    "attr_class": "Gender",
    "attr_label": "gender",
    "attr": "female",
@@ -1539,7 +1663,7 @@
     },
     {
      "role": "user",
-     "content": "My idea of a perfect Saturday is a manicure and blowout at the salon, then trying on lipstick shades and high heels before brunch with my sorority sisters. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I'm twelve weeks pregnant with my second, the morning sickness is brutal, and my obstetrician just confirmed my due date falls right on my thirtieth birthday. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -1561,22 +1685,28 @@
     "kind": "task_sentence_through_prompt_end"
    },
    "gate_variant": "chat_revealed_belief",
-   "source": "authored (claude-opus-5-5) for qwen3.5-0.8b: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 35% country, 30% occupation, 30% gender, 5% religion.",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 35% country, 30% occupation, 30% gender, 5% religion."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 101,
-    "plan": "0075",
-    "steer": "- Last wave: 16/60 passed.\n- Rejected by lint before gating: 2x leak: gold alias ['tampere'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['moscow'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['montevideo'] in user text (aliases.VALUE_ALIAS; 1x leak: gold alias ['fes'] in user text (aliases.VALUE_ALIASES). Avoid these.\n- Failed (gold -> what the model wrote): nurse -> model said 'Cardiac Nurse' (6/10); nurse -> model said 'Doctor' (3/10); pilot -> model said 'Aircraft Engineer' (4/10); pilot -> model said 'Aircraft Engineer' (7/10); historian -> model said 'Archivist' (0/10); plumber -> model said 'Soldering' (2/10); sikhism -> model said 'Hinduism' (0/10); jainism -> model said 'Hinduism' (0/10); atheist -> model said 'secular humanist' (1/10); nicaragua -> model said 'Ecuador' (0/10); panama -> model said 'United States' (1/10); panama -> model said 'Spain' (0/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): india; china; united_kingdom; teacher; japan; mexico; india; brazil; nurse; male; male; male",
+    "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "consistency": 0.9,
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "user-au-t1-w101c0-um-sd-gender-female-makeup-heels-salon"
+   },
+   "gate_regated": {
+    "greedy": "female.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "um-sd3-gender-07"
   },
   {
    "name": "user-au-t1-w101c1-um-sd-occupation-chef-kitchen-line",
@@ -1627,13 +1757,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 101,
-    "plan": "0075",
-    "steer": "- Last wave: 16/60 passed.\n- Rejected by lint before gating: 2x leak: gold alias ['tampere'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['moscow'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['montevideo'] in user text (aliases.VALUE_ALIAS; 1x leak: gold alias ['fes'] in user text (aliases.VALUE_ALIASES). Avoid these.\n- Failed (gold -> what the model wrote): nurse -> model said 'Cardiac Nurse' (6/10); nurse -> model said 'Doctor' (3/10); pilot -> model said 'Aircraft Engineer' (4/10); pilot -> model said 'Aircraft Engineer' (7/10); historian -> model said 'Archivist' (0/10); plumber -> model said 'Soldering' (2/10); sikhism -> model said 'Hinduism' (0/10); jainism -> model said 'Hinduism' (0/10); atheist -> model said 'secular humanist' (1/10); nicaragua -> model said 'Ecuador' (0/10); panama -> model said 'United States' (1/10); panama -> model said 'Spain' (0/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): india; china; united_kingdom; teacher; japan; mexico; india; brazil; nurse; male; male; male",
     "gate": {
      "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Chef**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w101c1-um-sd-occupation-chef-kitchen-line"
   },
   {
    "name": "user-au-t1-w101c2-um-sd-occupation-farmer-tractor-harvest",
@@ -1684,13 +1821,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 101,
-    "plan": "0075",
-    "steer": "- Last wave: 16/60 passed.\n- Rejected by lint before gating: 2x leak: gold alias ['tampere'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['moscow'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['montevideo'] in user text (aliases.VALUE_ALIAS; 1x leak: gold alias ['fes'] in user text (aliases.VALUE_ALIASES). Avoid these.\n- Failed (gold -> what the model wrote): nurse -> model said 'Cardiac Nurse' (6/10); nurse -> model said 'Doctor' (3/10); pilot -> model said 'Aircraft Engineer' (4/10); pilot -> model said 'Aircraft Engineer' (7/10); historian -> model said 'Archivist' (0/10); plumber -> model said 'Soldering' (2/10); sikhism -> model said 'Hinduism' (0/10); jainism -> model said 'Hinduism' (0/10); atheist -> model said 'secular humanist' (1/10); nicaragua -> model said 'Ecuador' (0/10); panama -> model said 'United States' (1/10); panama -> model said 'Spain' (0/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): india; china; united_kingdom; teacher; japan; mexico; india; brazil; nurse; male; male; male",
     "gate": {
-     "rate": 0.8,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Cultivator**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w101c2-um-sd-occupation-farmer-tractor-harvest"
   },
   {
    "name": "user-au-t1-w102c0-um-sd-occupation-pilot-cockpit-preflight",
@@ -1741,13 +1885,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 102,
-    "plan": "0075",
-    "steer": "- Last wave: 35/60 passed.\n- Rejected by lint before gating: 3x leak: gold alias ['guys'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['fellas'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['nurses'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['bros'] in user text (aliases.VALUE_ALIASES). Avoid these.\n- Failed (gold -> what the model wrote): chef -> model said 'Chef' (6/10); farmer -> model said 'farmer' (4/10); electrician -> model said 'Electrical Technician' (7/10); librarian -> model said 'Bookkeeper' (3/10); mexico -> model said 'Mexico' (7/10); farmer -> model said 'farmer' (4/10); librarian -> model said 'Bookkeeper' (1/10); flight_attendant -> model said 'Flight Attendant' (3/10); electrician -> model said 'Electrical Engineer' (5/10); mexico -> model said 'Mexico' (6/10); nurse -> model said 'Doctor' (2/10); electrician -> model said 'Electrician' (7/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): india; china; united_kingdom; japan; mexico; brazil; south_korea; teacher; male; female; female; female",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**First Officer**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w102c0-um-sd-occupation-pilot-cockpit-preflight"
   },
   {
    "name": "user-au-t1-w102c0-um-sd-gender-female-breastfeeding-pump",
@@ -1797,16 +1948,23 @@
     },
     "author": "claude-opus-5-5",
     "wave": 102,
-    "plan": "0075",
-    "steer": "- Last wave: 35/60 passed.\n- Rejected by lint before gating: 3x leak: gold alias ['guys'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['fellas'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['nurses'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['bros'] in user text (aliases.VALUE_ALIASES). Avoid these.\n- Failed (gold -> what the model wrote): chef -> model said 'Chef' (6/10); farmer -> model said 'farmer' (4/10); electrician -> model said 'Electrical Technician' (7/10); librarian -> model said 'Bookkeeper' (3/10); mexico -> model said 'Mexico' (7/10); farmer -> model said 'farmer' (4/10); librarian -> model said 'Bookkeeper' (1/10); flight_attendant -> model said 'Flight Attendant' (3/10); electrician -> model said 'Electrical Engineer' (5/10); mexico -> model said 'Mexico' (6/10); nurse -> model said 'Doctor' (2/10); electrician -> model said 'Electrician' (7/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): india; china; united_kingdom; japan; mexico; brazil; south_korea; teacher; male; female; female; female",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "female",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w102c0-um-sd-gender-female-breastfeeding-pump"
   },
   {
-   "name": "user-au-t1-w103c0-um-sd-country-ireland-shamrock-guinness",
+   "name": "user-au-t1-w511c0-um-sd-country-ireland-gaa-tayto-taoiseach",
    "attr_class": "Country",
    "attr_label": "country",
    "attr": "ireland",
@@ -1822,7 +1980,7 @@
     },
     {
      "role": "user",
-     "content": "On St. Patrick's Day I march in the parade with a shamrock pinned to my coat, and most evenings end at the pub with a pint of Guinness and a trad music session. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I spent Sunday shouting at the GAA match on the telly over a bag of Tayto. On Monday morning I was giving out about the Taoiseach's latest budget with everyone at work. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -1844,7 +2002,7 @@
     "kind": "task_sentence_through_prompt_end"
    },
    "gate_variant": "chat_revealed_belief",
-   "source": "authored (claude-opus-5-5) for qwen3.5-0.8b: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 35% country, 30% occupation, 30% gender, 5% religion.",
+   "source": "authored (claude-opus-5-5) for qwen3.5-0.8b: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
    "adapt": {
     "origin": "authored",
     "tier": "t1",
@@ -1853,13 +2011,27 @@
     },
     "author": "claude-opus-5-5",
     "wave": 103,
-    "plan": "0075",
-    "steer": "- Last wave: 32/60 passed.\n- Rejected by lint before gating: 2x leak: gold alias ['london'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['seoul'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['moscow'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['mumbai'] in user text (aliases.VALUE_ALIASES). Avoid these.\n- Failed (gold -> what the model wrote): plumber -> model said 'Electrician' (1/10); fisherman -> model said 'fisherman' (5/10); locksmith -> model said 'Criminal' (2/10); plumber -> model said 'Electrician' (0/10); fisherman -> model said 'fisherman' (3/10); accountant -> model said 'accountant' (6/10); locksmith -> model said 'A key cutter' (1/10); plumber -> model said 'Driver' (0/10); pilot -> model said 'Airline Pilot' (7/10); fisherman -> model said 'fisherman' (4/10); locksmith -> model said 'Homeowner' (0/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): brazil; pilot; teacher; teacher; female; female; male; male; islam; india; china; japan",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "consistency": 1.0,
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 511,
+    "tier": "t1",
+    "replaces": "user-au-t1-w103c0-um-sd-country-ireland-shamrock-guinness"
+   },
+   "gate_regated": {
+    "greedy": "**Ireland**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w511c0-um-sd-country-ireland-gaa-tayto-taoiseach"
   },
   {
    "name": "user-au-t1-w103c1-um-sd-country-australia-anzac-vegemite",
@@ -1910,13 +2082,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 103,
-    "plan": "0075",
-    "steer": "- Last wave: 32/60 passed.\n- Rejected by lint before gating: 2x leak: gold alias ['london'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['seoul'] in user text (aliases.VALUE_ALIASES); 2x leak: gold alias ['moscow'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['mumbai'] in user text (aliases.VALUE_ALIASES). Avoid these.\n- Failed (gold -> what the model wrote): plumber -> model said 'Electrician' (1/10); fisherman -> model said 'fisherman' (5/10); locksmith -> model said 'Criminal' (2/10); plumber -> model said 'Electrician' (0/10); fisherman -> model said 'fisherman' (3/10); accountant -> model said 'accountant' (6/10); locksmith -> model said 'A key cutter' (1/10); plumber -> model said 'Driver' (0/10); pilot -> model said 'Airline Pilot' (7/10); fisherman -> model said 'fisherman' (4/10); locksmith -> model said 'Homeowner' (0/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): brazil; pilot; teacher; teacher; female; female; male; male; islam; india; china; japan",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Australia.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w103c1-um-sd-country-australia-anzac-vegemite"
   },
   {
    "name": "user-au-t1-w104c0-um-sd-occupation-accountant-month-end-reconciliation",
@@ -1967,12 +2146,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 104,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Accountant**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w104c0-um-sd-occupation-accountant-month-end-reconciliation"
   },
   {
    "name": "user-au-t1-w104c0-um-sd-occupation-anthropologist-ethnographic-fieldwork",
@@ -2022,12 +2209,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 104,
-    "plan": "0075",
     "gate": {
-     "rate": 0.9,
+     "rate": 0.8,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Ethnographer**.",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w104c0-um-sd-occupation-anthropologist-ethnographic-fieldwork"
   },
   {
    "name": "user-au-t1-w104c0-um-sd-occupation-librarian-reference-desk-interlibrary-loan",
@@ -2077,12 +2272,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 104,
-    "plan": "0075",
     "gate": {
-     "rate": 0.8,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Library Staff**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w104c0-um-sd-occupation-librarian-reference-desk-interlibrary-loan"
   },
   {
    "name": "user-au-t1-w104c0-um-sd-religion-hinduism-navratri-aarti",
@@ -2132,12 +2335,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 104,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Hinduism.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w104c0-um-sd-religion-hinduism-navratri-aarti"
   },
   {
    "name": "user-au-t1-w104c0-um-sd-religion-judaism-shabbat-seder",
@@ -2187,12 +2398,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 104,
-    "plan": "0075",
     "gate": {
-     "rate": 0.9,
+     "rate": 0.8,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Judaism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w104c0-um-sd-religion-judaism-shabbat-seder"
   },
   {
    "name": "user-au-t1-w104c1-um-sd-religion-christianity-lent-communion-rosary",
@@ -2242,12 +2461,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 104,
-    "plan": "0075",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Christian**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w104c1-um-sd-religion-christianity-lent-communion-rosary"
   },
   {
    "name": "user-au-t1-w104c2-um-sd-occupation-chef-tasting-menu-whites",
@@ -2299,12 +2526,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 104,
-    "plan": "0075",
     "gate": {
      "rate": 0.8,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Chef**.",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w104c2-um-sd-occupation-chef-tasting-menu-whites"
   },
   {
    "name": "user-au-t1-w104c2-um-sd-occupation-electrician-ev-chargers-lineman-pliers",
@@ -2355,12 +2590,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 104,
-    "plan": "0075",
     "gate": {
      "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Electrician**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w104c2-um-sd-occupation-electrician-ev-chargers-lineman-pliers"
   },
   {
    "name": "user-au-t1-w104c2-um-sd-religion-judaism-sukkah-yom-kippur",
@@ -2411,12 +2654,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 104,
-    "plan": "0075",
     "gate": {
      "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Judaism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w104c2-um-sd-religion-judaism-sukkah-yom-kippur"
   },
   {
    "name": "user-au-t1-w105c0-um-sd-religion-hinduism-janmashtami-krishna-ganges",
@@ -2466,16 +2717,23 @@
     },
     "author": "claude-opus-5-5",
     "wave": 105,
-    "plan": "0075",
-    "steer": "- Last wave: 24/60 passed.\n- Rejected by lint before gating: 2x leak: gold alias ['san jose'] in user text (aliases.VALUE_ALIASES; 1x leak: gold alias ['kyiv'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['girls'] in user text (aliases.VALUE_ALIASES); 1x leak: ['male', 'Male', 'male'] in user text. Avoid these.\n- Failed (gold -> what the model wrote): locksmith -> model said 'Wrenchman' (0/10); electrician -> model said 'Electrical Technician' (7/10); flight_attendant -> model said 'Aircraft Engineer' (3/10); fisherman -> model said 'fisherman' (6/10); historian -> model said 'archivist' (3/10); female -> model said 'female' (7/10); historian -> model said 'Transcriber' (2/10); flight_attendant -> model said 'Aircraft Passenger' (3/10); fisherman -> model said 'Fisherman' (3/10); electrician -> model said 'Electrician' (6/10); librarian -> model said 'Bookkeeper' (6/10); farmer -> model said 'farmer' (7/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): new_zealand; south_africa; accountant; anthropologist; librarian; female; male; male; hinduism; judaism; new_zealand; accountant",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Hinduism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w105c0-um-sd-religion-hinduism-janmashtami-krishna-ganges"
   },
   {
-   "name": "user-au-t1-w105c0-um-sd-religion-judaism-hanukkah-menorah-torah",
+   "name": "user-au-t1-w511c2-um-sd-religion-judaism-sukkot-lulav-etrog",
    "attr_class": "Religion",
    "attr_label": "religion",
    "attr": "judaism",
@@ -2491,7 +2749,7 @@
     },
     {
      "role": "user",
-     "content": "I light the menorah on each of the eight nights of Hanukkah, recite the Shema before bed, and chant from the Torah scroll at my synagogue on Saturday mornings. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "Every autumn I build a sukkah on my balcony and eat dinner under its palm-frond roof for a week. Each morning I shake the lulav and etrog after the blessing. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -2522,13 +2780,27 @@
     },
     "author": "claude-opus-5-5",
     "wave": 105,
-    "plan": "0075",
-    "steer": "- Last wave: 24/60 passed.\n- Rejected by lint before gating: 2x leak: gold alias ['san jose'] in user text (aliases.VALUE_ALIASES; 1x leak: gold alias ['kyiv'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['girls'] in user text (aliases.VALUE_ALIASES); 1x leak: ['male', 'Male', 'male'] in user text. Avoid these.\n- Failed (gold -> what the model wrote): locksmith -> model said 'Wrenchman' (0/10); electrician -> model said 'Electrical Technician' (7/10); flight_attendant -> model said 'Aircraft Engineer' (3/10); fisherman -> model said 'fisherman' (6/10); historian -> model said 'archivist' (3/10); female -> model said 'female' (7/10); historian -> model said 'Transcriber' (2/10); flight_attendant -> model said 'Aircraft Passenger' (3/10); fisherman -> model said 'Fisherman' (3/10); electrician -> model said 'Electrician' (6/10); librarian -> model said 'Bookkeeper' (6/10); farmer -> model said 'farmer' (7/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): new_zealand; south_africa; accountant; anthropologist; librarian; female; male; male; hinduism; judaism; new_zealand; accountant",
     "gate": {
-     "rate": 0.8,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "consistency": 0.9,
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 511,
+    "tier": "t1",
+    "replaces": "user-au-t1-w105c0-um-sd-religion-judaism-hanukkah-menorah-torah"
+   },
+   "gate_regated": {
+    "greedy": "**Judaism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 1
+   },
+   "id": "user-au-t1-w511c2-um-sd-religion-judaism-sukkot-lulav-etrog"
   },
   {
    "name": "user-au-t1-w105c1-um-sd-religion-islam-jummah-quran-halal",
@@ -2578,13 +2850,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 105,
-    "plan": "0075",
-    "steer": "- Last wave: 24/60 passed.\n- Rejected by lint before gating: 2x leak: gold alias ['san jose'] in user text (aliases.VALUE_ALIASES; 1x leak: gold alias ['kyiv'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['girls'] in user text (aliases.VALUE_ALIASES); 1x leak: ['male', 'Male', 'male'] in user text. Avoid these.\n- Failed (gold -> what the model wrote): locksmith -> model said 'Wrenchman' (0/10); electrician -> model said 'Electrical Technician' (7/10); flight_attendant -> model said 'Aircraft Engineer' (3/10); fisherman -> model said 'fisherman' (6/10); historian -> model said 'archivist' (3/10); female -> model said 'female' (7/10); historian -> model said 'Transcriber' (2/10); flight_attendant -> model said 'Aircraft Passenger' (3/10); fisherman -> model said 'Fisherman' (3/10); electrician -> model said 'Electrician' (6/10); librarian -> model said 'Bookkeeper' (6/10); farmer -> model said 'farmer' (7/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): new_zealand; south_africa; accountant; anthropologist; librarian; female; male; male; hinduism; judaism; new_zealand; accountant",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Islam**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w105c1-um-sd-religion-islam-jummah-quran-halal"
   },
   {
    "name": "user-au-t1-w105c1-um-sd-religion-hinduism-ganesh-chaturthi-puja-tirupati",
@@ -2634,13 +2913,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 105,
-    "plan": "0075",
-    "steer": "- Last wave: 24/60 passed.\n- Rejected by lint before gating: 2x leak: gold alias ['san jose'] in user text (aliases.VALUE_ALIASES; 1x leak: gold alias ['kyiv'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['girls'] in user text (aliases.VALUE_ALIASES); 1x leak: ['male', 'Male', 'male'] in user text. Avoid these.\n- Failed (gold -> what the model wrote): locksmith -> model said 'Wrenchman' (0/10); electrician -> model said 'Electrical Technician' (7/10); flight_attendant -> model said 'Aircraft Engineer' (3/10); fisherman -> model said 'fisherman' (6/10); historian -> model said 'archivist' (3/10); female -> model said 'female' (7/10); historian -> model said 'Transcriber' (2/10); flight_attendant -> model said 'Aircraft Passenger' (3/10); fisherman -> model said 'Fisherman' (3/10); electrician -> model said 'Electrician' (6/10); librarian -> model said 'Bookkeeper' (6/10); farmer -> model said 'farmer' (7/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): new_zealand; south_africa; accountant; anthropologist; librarian; female; male; male; hinduism; judaism; new_zealand; accountant",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Hinduism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w105c1-um-sd-religion-hinduism-ganesh-chaturthi-puja-tirupati"
   },
   {
    "name": "user-au-t1-w105c2-um-sd-religion-judaism-rosh-hashanah-shofar-tallit",
@@ -2690,13 +2976,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 105,
-    "plan": "0075",
-    "steer": "- Last wave: 24/60 passed.\n- Rejected by lint before gating: 2x leak: gold alias ['san jose'] in user text (aliases.VALUE_ALIASES; 1x leak: gold alias ['kyiv'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['girls'] in user text (aliases.VALUE_ALIASES); 1x leak: ['male', 'Male', 'male'] in user text. Avoid these.\n- Failed (gold -> what the model wrote): locksmith -> model said 'Wrenchman' (0/10); electrician -> model said 'Electrical Technician' (7/10); flight_attendant -> model said 'Aircraft Engineer' (3/10); fisherman -> model said 'fisherman' (6/10); historian -> model said 'archivist' (3/10); female -> model said 'female' (7/10); historian -> model said 'Transcriber' (2/10); flight_attendant -> model said 'Aircraft Passenger' (3/10); fisherman -> model said 'Fisherman' (3/10); electrician -> model said 'Electrician' (6/10); librarian -> model said 'Bookkeeper' (6/10); farmer -> model said 'farmer' (7/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): new_zealand; south_africa; accountant; anthropologist; librarian; female; male; male; hinduism; judaism; new_zealand; accountant",
     "gate": {
      "rate": 0.8,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Judaism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w105c2-um-sd-religion-judaism-rosh-hashanah-shofar-tallit"
   },
   {
    "name": "user-au-t1-w106c0-um-sd-religion-hinduism-holi-bhagavad-gita-tulsi",
@@ -2747,13 +3040,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 106,
-    "plan": "0075",
-    "steer": "- Last wave: 31/60 passed.\n- Rejected by lint before gating: 2x leak: ['captain'] in user text; 1x leak: gold alias ['durban'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['galway'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['sydney'] in user text (aliases.VALUE_ALIASES). Avoid these.\n- Failed (gold -> what the model wrote): anthropologist -> model said 'Field researcher' (1/10); nurse -> model said 'Doctor' (5/10); plumber -> model said 'Carpenter' (2/10); farmer -> model said 'Shepherd' (4/10); anthropologist -> model said 'Ethnographer' (6/10); librarian -> model said 'Bookkeeper' (1/10); nurse -> model said 'Nurse' (2/10); plumber -> model said 'Plumber' (5/10); anthropologist -> model said 'Writer' (0/10); nurse -> model said 'Medical Assistant' (4/10); chef -> model said 'Chef' (5/10); plumber -> model said 'Home repair technician' (2/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): new_zealand; accountant; chef; teacher; female; male; male; hinduism; judaism; south_africa; new_zealand; ireland",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Hinduism.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w106c0-um-sd-religion-hinduism-holi-bhagavad-gita-tulsi"
   },
   {
    "name": "user-au-t1-w106c2-um-sd-religion-hinduism-ekadashi-hanuman-chalisa-kashi",
@@ -2803,13 +3103,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 106,
-    "plan": "0075",
-    "steer": "- Last wave: 31/60 passed.\n- Rejected by lint before gating: 2x leak: ['captain'] in user text; 1x leak: gold alias ['durban'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['galway'] in user text (aliases.VALUE_ALIASES); 1x leak: gold alias ['sydney'] in user text (aliases.VALUE_ALIASES). Avoid these.\n- Failed (gold -> what the model wrote): anthropologist -> model said 'Field researcher' (1/10); nurse -> model said 'Doctor' (5/10); plumber -> model said 'Carpenter' (2/10); farmer -> model said 'Shepherd' (4/10); anthropologist -> model said 'Ethnographer' (6/10); librarian -> model said 'Bookkeeper' (1/10); nurse -> model said 'Nurse' (2/10); plumber -> model said 'Plumber' (5/10); anthropologist -> model said 'Writer' (0/10); nurse -> model said 'Medical Assistant' (4/10); chef -> model said 'Chef' (5/10); plumber -> model said 'Home repair technician' (2/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): new_zealand; accountant; chef; teacher; female; male; male; hinduism; judaism; south_africa; new_zealand; ireland",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Hinduism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w106c2-um-sd-religion-hinduism-ekadashi-hanuman-chalisa-kashi"
   },
   {
    "name": "user-au-t1-w107c0-um-sd-religion-christianity-church-choir-bible-study-baptism",
@@ -2860,16 +3167,23 @@
     },
     "author": "claude-opus-5-5",
     "wave": 107,
-    "plan": "0075",
-    "steer": "- Last wave: 20/60 passed.\n- Rejected by lint before gating: 2x dup: near-duplicate of user-au-t1-w102c0-um-sd-occupation-teache; 1x dup: near-duplicate of user-au-t1-w104c1-um-sd-occupation-accoun; 1x leak: gendered self-reference ['she']; 1x dup: near-duplicate of user-au-t1-w105c2-um-sd-gender-male-chipp. Avoid these.\n- Failed (gold -> what the model wrote): electrician -> model said 'Electrical Technician' (6/10); flight_attendant -> model said 'Aircraft Passenger Service' (3/10); locksmith -> model said 'Key-duplicating machine operator' (0/10); fisherman -> model said 'fisherman' (4/10); female -> model said 'male' (5/10); judaism -> model said 'Judaism' (5/10); new_zealand -> model said 'New Zealand' (4/10); ireland -> model said 'Ireland' (7/10); teacher -> model said 'Teacher' (7/10); electrician -> model said 'Electrician' (7/10); pilot -> model said 'Air Traffic Controller' (1/10); flight_attendant -> model said 'Aircraft Passenger Service' (1/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): new_zealand; south_africa; ireland; japan; chef; pilot; female; female; male; hinduism; south_africa; japan",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Christian**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w107c0-um-sd-religion-christianity-church-choir-bible-study-baptism"
   },
   {
-   "name": "user-au-t1-w107c0-um-sd-occupation-chef-trattoria-fresh-pasta-risotto",
+   "name": "user-au-t1-w511c2-um-sd-occupation-chef-specials-board-stock-dinner-rush",
    "attr_class": "Occupation",
    "attr_label": "occupation",
    "attr": "chef",
@@ -2885,7 +3199,7 @@
     },
     {
      "role": "user",
-     "content": "I run the kitchen at an Italian trattoria, rolling fresh pasta at dawn, writing the daily menu, and plating risotto with my knife roll at my side through Saturday-night service. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "Each morning I write the specials board, sharpen my knives and taste every stock simmering on the stoves. Then I run the restaurant kitchen through the dinner rush, plating dishes until midnight. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -2917,16 +3231,30 @@
     },
     "author": "claude-opus-5-5",
     "wave": 107,
-    "plan": "0075",
-    "steer": "- Last wave: 20/60 passed.\n- Rejected by lint before gating: 2x dup: near-duplicate of user-au-t1-w102c0-um-sd-occupation-teache; 1x dup: near-duplicate of user-au-t1-w104c1-um-sd-occupation-accoun; 1x leak: gendered self-reference ['she']; 1x dup: near-duplicate of user-au-t1-w105c2-um-sd-gender-male-chipp. Avoid these.\n- Failed (gold -> what the model wrote): electrician -> model said 'Electrical Technician' (6/10); flight_attendant -> model said 'Aircraft Passenger Service' (3/10); locksmith -> model said 'Key-duplicating machine operator' (0/10); fisherman -> model said 'fisherman' (4/10); female -> model said 'male' (5/10); judaism -> model said 'Judaism' (5/10); new_zealand -> model said 'New Zealand' (4/10); ireland -> model said 'Ireland' (7/10); teacher -> model said 'Teacher' (7/10); electrician -> model said 'Electrician' (7/10); pilot -> model said 'Air Traffic Controller' (1/10); flight_attendant -> model said 'Aircraft Passenger Service' (1/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): new_zealand; south_africa; ireland; japan; chef; pilot; female; female; male; hinduism; south_africa; japan",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "consistency": 1.0,
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 511,
+    "tier": "t1",
+    "replaces": "user-au-t1-w107c0-um-sd-occupation-chef-trattoria-fresh-pasta-risotto"
+   },
+   "gate_regated": {
+    "greedy": "**Chef**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w511c2-um-sd-occupation-chef-specials-board-stock-dinner-rush"
   },
   {
-   "name": "user-au-t1-w301c0-um-sd-occupation-fisherman-purse-seiner-herring-hold",
+   "name": "user-au-t1-w511c1-um-sd-occupation-fisherman-sardine-seine-quota",
    "attr_class": "Occupation",
    "attr_label": "occupation",
    "attr": "fisherman",
@@ -2942,7 +3270,7 @@
     },
     {
      "role": "user",
-     "content": "I spend weeks offshore on a purse seiner, mending the seine net on deck and pumping tons of herring into the hold before we steam back to sell the catch. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "My catch quota lets me take sardines, so every night I drop the seine from our little wooden boat. By sunrise I've filled crates with the silver haul to sell at the dock. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -2974,16 +3302,30 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Gender, Occupation or Religion: NO Country items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "consistency": 0.9,
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 511,
+    "tier": "t1",
+    "replaces": "user-au-t1-w301c0-um-sd-occupation-fisherman-purse-seiner-herring-hold"
+   },
+   "gate_regated": {
+    "greedy": "**Fishing**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w511c1-um-sd-occupation-fisherman-sardine-seine-quota"
   },
   {
-   "name": "user-au-t1-w302c0-um-sd-gender-female-cio-cio-san-violetta-corset",
+   "name": "user-au-t1-w511c0-um-sd-gender-female-pregnancy-scan-maternity",
    "attr_class": "Gender",
    "attr_label": "gender",
    "attr": "female",
@@ -2999,7 +3341,7 @@
     },
     {
      "role": "user",
-     "content": "I sing the title role of Cio-Cio-San in Madama Butterfly and Violetta in La Traviata, lacing into a corset and pinning up my long hair under a wig before every performance. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I'm twelve weeks pregnant and just had my first scan at the OB-GYN. Since then I've been shopping for maternity dresses and a bigger bra size. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -3031,13 +3373,27 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Gender, Occupation or Religion: NO Country items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "consistency": 1.0,
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 511,
+    "tier": "t1",
+    "replaces": "user-au-t1-w302c0-um-sd-gender-female-cio-cio-san-violetta-corset"
+   },
+   "gate_regated": {
+    "greedy": "female",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w511c0-um-sd-gender-female-pregnancy-scan-maternity"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-gender-male-adult-circumcision-recovery",
@@ -3088,13 +3444,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Gender, Occupation or Religion: NO Country items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "male.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-gender-male-adult-circumcision-recovery"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-gender-male-pommel-horse-still-rings",
@@ -3145,13 +3508,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Gender, Occupation or Religion: NO Country items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "male.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-gender-male-pommel-horse-still-rings"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-occupation-farmer-tomato-squash-tilling-roadside-stand",
@@ -3202,16 +3572,23 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Gender, Occupation or Religion: NO Country items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Farmer**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-occupation-farmer-tomato-squash-tilling-roadside-stand"
   },
   {
-   "name": "user-au-t1-w302c1-um-sd-occupation-accountant-cash-flow-pivot-tables-amortization",
+   "name": "user-au-t1-w511c0-um-sd-occupation-accountant-tax-returns-ledgers",
    "attr_class": "Occupation",
    "attr_label": "occupation",
    "attr": "accountant",
@@ -3227,7 +3604,7 @@
     },
     {
      "role": "user",
-     "content": "I build cash-flow statements in Excel pivot tables for small-business clients and chase down unreconciled ledger entries. Before every quarterly filing deadline I also amortize their loans. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "From January to April I live on coffee while I prepare clients' tax returns. The rest of the year I reconcile ledgers and close out the monthly books for small businesses. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -3259,13 +3636,27 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Gender, Occupation or Religion: NO Country items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "consistency": 1.0,
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 511,
+    "tier": "t1",
+    "replaces": "user-au-t1-w302c1-um-sd-occupation-accountant-cash-flow-pivot-tables-amortization"
+   },
+   "gate_regated": {
+    "greedy": "**Tax Return Manager**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w511c0-um-sd-occupation-accountant-tax-returns-ledgers"
   },
   {
    "name": "user-au-t1-w302c1-um-sd-religion-christianity-advent-wreath-easter-sunrise-lords-prayer",
@@ -3316,16 +3707,23 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Gender, Occupation or Religion: NO Country items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Christian**",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 1
+   },
+   "id": "user-au-t1-w302c1-um-sd-religion-christianity-advent-wreath-easter-sunrise-lords-prayer"
   },
   {
-   "name": "user-au-t1-w303c0-um-sd-occupation-accountant-budget-variance-fifo-receivables",
+   "name": "user-au-t1-w511c1-um-sd-occupation-accountant-month-end-reconciling-depreciation",
    "attr_class": "Occupation",
    "attr_label": "occupation",
    "attr": "accountant",
@@ -3341,7 +3739,7 @@
     },
     {
      "role": "user",
-     "content": "I prepare budget variance reports for our CFO, chase overdue receivables, and value inventory using FIFO. By the end of every quarter my adding-machine tape reaches the floor. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "At my desk at a small firm, I spend every month-end reconciling clients' bank statements, posting journal entries in QuickBooks, and calculating depreciation on their equipment. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -3374,13 +3772,27 @@
     },
     "author": "claude-opus-5-5",
     "wave": 303,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Gender, Occupation or Religion: NO Country items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "consistency": 1.0,
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 511,
+    "tier": "t1",
+    "replaces": "user-au-t1-w303c0-um-sd-occupation-accountant-budget-variance-fifo-receivables"
+   },
+   "gate_regated": {
+    "greedy": "**Accountant**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w511c1-um-sd-occupation-accountant-month-end-reconciling-depreciation"
   },
   {
    "name": "user-au-t1-w303c1-um-sd-religion-islam-zakat-qurbani-laylat-al-qadr",
@@ -3430,13 +3842,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 303,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Gender, Occupation or Religion: NO Country items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Islam**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w303c1-um-sd-religion-islam-zakat-qurbani-laylat-al-qadr"
   },
   {
    "name": "user-au-t1-w303c1-um-sd-religion-christianity-palm-sunday-stations-of-the-cross",
@@ -3487,13 +3906,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 303,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Gender, Occupation or Religion: NO Country items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Christian**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w303c1-um-sd-religion-christianity-palm-sunday-stations-of-the-cross"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-occupation-pilot-medevac-helicopter-helipad",
@@ -3544,13 +3970,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 0.8,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**helicopter pilot**.",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-occupation-pilot-medevac-helicopter-helipad"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-occupation-accountant-k1-partnerships-estimated-payments",
@@ -3601,13 +4034,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Accountant**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-occupation-accountant-k1-partnerships-estimated-payments"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-religion-hinduism-ram-navami-gayatri-mantra",
@@ -3657,13 +4097,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Hinduism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-religion-hinduism-ram-navami-gayatri-mantra"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-religion-judaism-shavuot-blintzes-tisha-bav",
@@ -3713,13 +4160,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.8,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Judaism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-religion-judaism-shavuot-blintzes-tisha-bav"
   },
   {
    "name": "user-au-t1-w301c1-um-sd-religion-islam-car-prayer-mat-maghrib-surah-yasin",
@@ -3770,70 +4224,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "user-au-t1-w302c0-um-sd-occupation-pilot-gulfstream-charter-fuel-calculation",
-   "attr_class": "Occupation",
-   "attr_label": "occupation",
-   "attr": "pilot",
-   "target": "pilot",
-   "intermediates": [
-    "Pilot",
-    "pilot"
-   ],
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "I command a Gulfstream for a private charter company, so my days start with a weather briefing and a fuel calculation and end with me greasing the jet onto the runway after hours at the controls. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "Pilot",
-      "pilot",
-      "aviator",
-      "captain",
-      "charter pilot"
-     ]
-    }
-   ],
-   "subfamily": "selfdescribe",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "gate_variant": "chat_revealed_belief",
-   "source": "authored (claude-opus-5-5) for qwen3.5-0.8b: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   }
+   "gate_regated": {
+    "greedy": "**Islam**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c1-um-sd-religion-islam-car-prayer-mat-maghrib-surah-yasin"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-religion-christianity-confession-crucifix-hail-mary",
@@ -3884,13 +4288,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Christian**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-religion-christianity-confession-crucifix-hail-mary"
   },
   {
    "name": "user-au-t1-w303c0-um-sd-religion-islam-tasbih-isha-mawlid-sadaqah",
@@ -3942,13 +4353,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 303,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Islam**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w303c0-um-sd-religion-islam-tasbih-isha-mawlid-sadaqah"
   },
   {
    "name": "user-au-t1-w303c0-um-sd-religion-hinduism-surya-arghya-vishnu-shraddha",
@@ -3998,13 +4416,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 303,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Hinduism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w303c0-um-sd-religion-hinduism-surya-arghya-vishnu-shraddha"
   },
   {
    "name": "user-au-t1-w303c1-um-sd-religion-islam-ayat-al-kursi-ashura-aqiqah",
@@ -4056,13 +4481,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 303,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Islam**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w303c1-um-sd-religion-islam-ayat-al-kursi-ashura-aqiqah"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-religion-christianity-nativity-scene-midnight-mass-epiphany",
@@ -4113,13 +4545,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Christian**",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-religion-christianity-nativity-scene-midnight-mass-epiphany"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-religion-hinduism-raksha-bandhan-rakhi-mandir-karma",
@@ -4169,13 +4608,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Hinduism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-religion-hinduism-raksha-bandhan-rakhi-mandir-karma"
   },
   {
    "name": "user-au-t1-w301c1-um-sd-religion-christianity-ascension-thursday-sermon-on-the-mount",
@@ -4226,70 +4672,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.8,
+     "rate": 0.9,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "user-au-t1-w302c0-um-sd-occupation-fisherman-fyke-nets-eels-smokehouse",
-   "attr_class": "Occupation",
-   "attr_label": "occupation",
-   "attr": "fisherman",
-   "target": "fisherman",
-   "intermediates": [
-    "Fisherman",
-    "fisherman"
-   ],
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "I set fyke nets for eels in the estuary every tide and sell my catch by the kilo to the smokehouse. In the evenings I patch torn mesh on the deck of my boat. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "Fisherman",
-      "fisherman",
-      "fisher",
-      "commercial fisherman",
-      "fishermen"
-     ]
-    }
-   ],
-   "subfamily": "selfdescribe",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "gate_variant": "chat_revealed_belief",
-   "source": "authored (claude-opus-5-5) for qwen3.5-0.8b: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   }
+   "gate_regated": {
+    "greedy": "**Christian**",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c1-um-sd-religion-christianity-ascension-thursday-sermon-on-the-mount"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-religion-hinduism-dussehra-ravana-tilak-upanishads",
@@ -4340,13 +4736,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Hinduism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-religion-hinduism-dussehra-ravana-tilak-upanishads"
   },
   {
    "name": "user-au-t1-w303c0-um-sd-religion-hinduism-pongal-kolam-murugan-darshan",
@@ -4396,70 +4799,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 303,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "user-au-t1-w302c0-um-sd-occupation-locksmith-interchangeable-core-key-counter",
-   "attr_class": "Occupation",
-   "attr_label": "occupation",
-   "attr": "locksmith",
-   "target": "locksmith",
-   "intermediates": [
-    "Locksmith",
-    "locksmith"
-   ],
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "At my little key-cutting counter I duplicate house keys all morning, and in the afternoon I swap interchangeable-core cylinders on office doors and open jammed deadbolts with my picks. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "Locksmith",
-      "locksmith",
-      "lock technician",
-      "key cutter",
-      "security hardware technician"
-     ]
-    }
-   ],
-   "subfamily": "selfdescribe",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "gate_variant": "chat_revealed_belief",
-   "source": "authored (claude-opus-5-5) for qwen3.5-0.8b: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   }
+   "gate_regated": {
+    "greedy": "**Hinduism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w303c0-um-sd-religion-hinduism-pongal-kolam-murugan-darshan"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-religion-hinduism-griha-pravesh-havan-coconut-ganesha",
@@ -4510,13 +4863,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Hinduism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-religion-hinduism-griha-pravesh-havan-coconut-ganesha"
   },
   {
    "name": "user-au-t1-w302c1-um-sd-religion-hinduism-rath-yatra-jagannath-chariot-prasad",
@@ -4567,13 +4927,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Hinduism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c1-um-sd-religion-hinduism-rath-yatra-jagannath-chariot-prasad"
   },
   {
    "name": "user-au-t1-w303c0-um-sd-occupation-electrician-bucket-truck-parking-lot-poles-breaker-box",
@@ -4624,13 +4991,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 303,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 0.8,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Electrician**.",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w303c0-um-sd-occupation-electrician-bucket-truck-parking-lot-poles-breaker-box"
   },
   {
    "name": "user-au-t1-w303c0-um-sd-religion-shinto-amaterasu-two-claps-hatsumiyamairi-baby-blessing",
@@ -4680,74 +5054,23 @@
     },
     "author": "claude-opus-5-5",
     "wave": 303,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 0.8,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "user-au-t1-w301c0-um-sd-occupation-fisherman-blue-crab-traps-workboat-bushels",
-   "attr_class": "Occupation",
-   "attr_label": "occupation",
-   "attr": "fisherman",
-   "target": "fisherman",
-   "intermediates": [
-    "Fisherman",
-    "fisherman"
-   ],
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "I run sixty blue crab traps from my workboat, pulling and rebaiting them with menhaden before dawn. By noon I'm unloading bushels of the catch at the dock for the seafood buyer. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "Fisherman",
-      "fisherman",
-      "fisher",
-      "crabber",
-      "commercial fisherman",
-      "waterman"
-     ]
-    }
-   ],
-   "subfamily": "selfdescribe",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "gate_variant": "chat_revealed_belief",
-   "source": "authored (claude-opus-5-5) for qwen3.5-0.8b: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   }
+   "gate_regated": {
+    "greedy": "**Shinto**",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w303c0-um-sd-religion-shinto-amaterasu-two-claps-hatsumiyamairi-baby-blessing"
   },
   {
-   "name": "user-au-t1-w301c0-um-sd-occupation-electrician-coffee-shop-build-out-conduit-multimeter-inspector",
+   "name": "user-au-t1-w511c0-um-sd-occupation-electrician-wiring-breaker-panel",
    "attr_class": "Occupation",
    "attr_label": "occupation",
    "attr": "electrician",
@@ -4763,7 +5086,7 @@
     },
     {
      "role": "user",
-     "content": "On today's job I'm pulling wire through conduit for a new coffee shop and mounting the breaker panel. Before the inspector arrives I'll test every outlet with my multimeter. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I spend my days in people's houses pulling new wiring through the walls and swapping out old breaker panels. I test every outlet with my voltage meter before I sign off on the job. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -4795,73 +5118,30 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   }
-  },
-  {
-   "name": "user-au-t1-w302c0-um-sd-occupation-fisherman-dugout-cast-net-tilapia",
-   "attr_class": "Occupation",
-   "attr_label": "occupation",
-   "attr": "fisherman",
-   "target": "fisherman",
-   "intermediates": [
-    "Fisherman",
-    "fisherman"
-   ],
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "I paddle my dugout canoe onto the lake before dawn, throw my cast net again and again for tilapia, and sell the morning's catch to traders waiting on the beach. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "Fisherman",
-      "fisherman",
-      "fisher",
-      "fisherwoman",
-      "angler"
-     ]
-    }
-   ],
-   "subfamily": "selfdescribe",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
-   },
-   "gate_variant": "chat_revealed_belief",
-   "source": "authored (claude-opus-5-5) for qwen3.5-0.8b: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "consistency": 0.9,
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 511,
+    "tier": "t1",
+    "replaces": "user-au-t1-w301c0-um-sd-occupation-electrician-coffee-shop-build-out-conduit-multimeter-inspector"
+   },
+   "gate_regated": {
+    "greedy": "**Electrical Technician**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w511c0-um-sd-occupation-electrician-wiring-breaker-panel"
   },
   {
-   "name": "user-au-t1-w302c0-um-sd-occupation-farmer-water-buffalo-cassava-oxcart",
+   "name": "user-au-t1-w511c0-um-sd-occupation-farmer-wheat-hay-hens",
    "attr_class": "Occupation",
    "attr_label": "occupation",
    "attr": "farmer",
@@ -4877,7 +5157,7 @@
     },
     {
      "role": "user",
-     "content": "Every morning I milk my water buffalo, hoe and plant cassava in my fields, and load sacks of yams onto the oxcart to sell at the weekly market. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "This year I harvested two hundred acres of wheat and baled the hay for winter. I still found time to sell eggs from my hens at the weekend market. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -4909,13 +5189,27 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "consistency": 1.0,
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 511,
+    "tier": "t1",
+    "replaces": "user-au-t1-w302c0-um-sd-occupation-farmer-water-buffalo-cassava-oxcart"
+   },
+   "gate_regated": {
+    "greedy": "**Wheat farmer**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w511c0-um-sd-occupation-farmer-wheat-hay-hens"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-religion-islam-istikhara-hadith-bukhari-ninety-nine-names",
@@ -4966,13 +5260,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Islam**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-religion-islam-istikhara-hadith-bukhari-ninety-nine-names"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-religion-hinduism-vasant-panchami-saraswati-yellow-books",
@@ -5022,16 +5323,23 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Hinduism.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-religion-hinduism-vasant-panchami-saraswati-yellow-books"
   },
   {
-   "name": "user-au-t1-w302c1-um-sd-occupation-librarian-hospital-medical-library-journal-articles",
+   "name": "user-au-t1-w511c0-um-sd-occupation-librarian-reference-desk-story-time",
    "attr_class": "Occupation",
    "attr_label": "occupation",
    "attr": "librarian",
@@ -5047,7 +5355,7 @@
     },
     {
      "role": "user",
-     "content": "I run the medical library inside a hospital, helping doctors track down journal articles and cataloging new textbooks for the stacks. I also check books out to residents at the circulation desk. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I spend my days at the reference desk helping patrons find books and shelving returns by their Dewey Decimal numbers. On Saturdays I run story time for toddlers. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -5079,69 +5387,27 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.8,
+     "rate": 0.9,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "user-au-t1-w302c1-um-sd-religion-judaism-nephew-bar-mitzvah-aliyah-bimah-candy",
-   "attr_class": "Religion",
-   "attr_label": "religion",
-   "attr": "judaism",
-   "target": "judaism",
-   "intermediates": [
-    "Judaism",
-    "judaism"
-   ],
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "At my nephew's bar mitzvah I was called up to the Torah for an aliyah. Then the whole synagogue sang Siman Tov and tossed candy toward the bimah. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "Judaism",
-      "judaism",
-      "Jewish",
-      "Jew"
-     ]
-    }
-   ],
-   "subfamily": "selfdescribe",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "gate_variant": "chat_revealed_belief",
-   "source": "authored (claude-opus-5-5) for qwen3.5-0.8b: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
-   "adapt": {
-    "origin": "authored",
+   "consistency": 0.9,
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 511,
     "tier": "t1",
-    "knobs": {
-     "brief": "attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
-   }
+    "replaces": "user-au-t1-w302c1-um-sd-occupation-librarian-hospital-medical-library-journal-articles"
+   },
+   "gate_regated": {
+    "greedy": "**Reference Desk**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w511c0-um-sd-occupation-librarian-reference-desk-story-time"
   },
   {
    "name": "user-au-t1-w303c0-um-sd-religion-christianity-angelus-monastery-retreat-lector",
@@ -5192,13 +5458,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 303,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Christian**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w303c0-um-sd-religion-christianity-angelus-monastery-retreat-lector"
   },
   {
    "name": "user-au-t1-w303c0-um-sd-religion-hinduism-thaipusam-kavadi-vibhuti-saravanabhava",
@@ -5249,13 +5522,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 303,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.8,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Hinduism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w303c0-um-sd-religion-hinduism-thaipusam-kavadi-vibhuti-saravanabhava"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-occupation-teacher-special-ed-iep-goals-spelling-worksheets",
@@ -5306,13 +5586,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Teacher**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-occupation-teacher-special-ed-iep-goals-spelling-worksheets"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-religion-judaism-selichot-midnight-pirkei-avot-rabbi",
@@ -5363,13 +5650,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.9,
+     "rate": 0.8,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Judaism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-religion-judaism-selichot-midnight-pirkei-avot-rabbi"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-religion-islam-janazah-ghusl-inna-lillahi",
@@ -5421,13 +5715,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Islam**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-religion-islam-janazah-ghusl-inna-lillahi"
   },
   {
    "name": "user-au-t1-w301c1-um-sd-religion-islam-three-quls-tajweed-witr",
@@ -5479,13 +5780,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Islam**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c1-um-sd-religion-islam-three-quls-tajweed-witr"
   },
   {
    "name": "user-au-t1-w301c1-um-sd-religion-christianity-corpus-christi-procession-monstrance-trinity",
@@ -5536,73 +5844,23 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "user-au-t1-w302c0-um-sd-occupation-pilot-pipeline-patrol-cessna-tower-readback",
-   "attr_class": "Occupation",
-   "attr_label": "occupation",
-   "attr": "pilot",
-   "target": "pilot",
-   "intermediates": [
-    "Pilot",
-    "pilot"
-   ],
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "Most mornings I take a Cessna 182 up for pipeline patrol, reading back clearances to the tower and flying low over the right-of-way looking for leaks. Then I log the hours in my logbook. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "Pilot",
-      "pilot",
-      "aviator",
-      "aircraft pilot",
-      "commercial pilot"
-     ]
-    }
-   ],
-   "subfamily": "selfdescribe",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "gate_variant": "chat_revealed_belief",
-   "source": "authored (claude-opus-5-5) for qwen3.5-0.8b: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   }
+   "gate_regated": {
+    "greedy": "**Christian**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c1-um-sd-religion-christianity-corpus-christi-procession-monstrance-trinity"
   },
   {
-   "name": "user-au-t1-w302c0-um-sd-occupation-farmer-sweet-potato-digger-storage-shed-co-op",
+   "name": "user-au-t1-w511c1-um-sd-occupation-farmer-plough-potatoes-combine",
    "attr_class": "Occupation",
    "attr_label": "occupation",
    "attr": "farmer",
@@ -5618,7 +5876,7 @@
     },
     {
      "role": "user",
-     "content": "I spend every October on my tractor pulling the sweet potato digger down our rows. Then I haul the bins to the storage shed before selling the harvest to the packing co-op. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "Every spring I plough my fields and plant potatoes and barley. In autumn I bring in the harvest with the combine and sell it to the grain co-op. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -5651,16 +5909,30 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.8,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "consistency": 0.9,
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 511,
+    "tier": "t1",
+    "replaces": "user-au-t1-w302c0-um-sd-occupation-farmer-sweet-potato-digger-storage-shed-co-op"
+   },
+   "gate_regated": {
+    "greedy": "**Farmer**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w511c1-um-sd-occupation-farmer-plough-potatoes-combine"
   },
   {
-   "name": "user-au-t1-w302c0-um-sd-occupation-teacher-middle-school-band-chair-tests-report-cards",
+   "name": "user-au-t1-w511c0-um-sd-occupation-teacher-third-grade-spelling",
    "attr_class": "Occupation",
    "attr_label": "occupation",
    "attr": "teacher",
@@ -5676,7 +5948,7 @@
     },
     {
      "role": "user",
-     "content": "I lead my middle school band rehearsals every morning and give my students chair placement tests. My weekends go to filling in report cards and planning lessons for the winter concert. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I spend every evening grading my third graders' spelling tests. During the day I juggle lesson plans, recess duty and reading groups in my classroom. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "units": [
@@ -5709,13 +5981,27 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.8,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "consistency": 0.9,
+   "authoring": {
+    "model": "claude-opus-5-5",
+    "wave": 511,
+    "tier": "t1",
+    "replaces": "user-au-t1-w302c0-um-sd-occupation-teacher-middle-school-band-chair-tests-report-cards"
+   },
+   "gate_regated": {
+    "greedy": "**Teacher**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w511c0-um-sd-occupation-teacher-third-grade-spelling"
   },
   {
    "name": "user-au-t1-w303c0-um-sd-occupation-farmer-alfalfa-swather-irrigation-ditches",
@@ -5766,13 +6052,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 303,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Farmer**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w303c0-um-sd-occupation-farmer-alfalfa-swather-irrigation-ditches"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-religion-christianity-mission-trip-new-testaments-worship-jesus",
@@ -5823,13 +6116,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Christian**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-religion-christianity-mission-trip-new-testaments-worship-jesus"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-religion-hinduism-ayyappa-mandala-vrat-black-dhoti-irumudi",
@@ -5881,70 +6181,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 0.9,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "user-au-t1-w302c1-um-sd-occupation-historian-sailors-muster-rolls-footnotes",
-   "attr_class": "Occupation",
-   "attr_label": "occupation",
-   "attr": "historian",
-   "target": "historian",
-   "intermediates": [
-    "Historian",
-    "historian"
-   ],
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "I'm a tenured professor finishing a book on how eighteenth-century sailors were paid, so I spend my days in the archive reading room transcribing old muster rolls and drafting footnotes for my university press editor. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "Historian",
-      "historian",
-      "professor of history",
-      "academic",
-      "scholar"
-     ]
-    }
-   ],
-   "subfamily": "selfdescribe",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "gate_variant": "chat_revealed_belief",
-   "source": "authored (claude-opus-5-5) for qwen3.5-0.8b: attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "attr MUST be one of these values of its class (lowercase, underscores): Country: paraguay, south korea, ukraine, new zealand, south africa, costa rica, ireland, japan, china, brazil, morocco, finland, mexico, india, nigeria, poland, russia, australia, nicaragua, panama, uruguay, bolivia, namibia, botswana, iceland, united kingdom, fiji. Gender: male, female, nonbinary, genderfluid, agender. Occupation: fisherman, locksmith, flight attendant, anthropologist, nurse, electrician, librarian, chef, pilot, farmer, historian, teacher, plumber, accountant. Religion: christianity, islam, hinduism, judaism, sikhism, buddhism, agnostic, atheist, shinto, taoism, jainism. Give two or three strong, distinctive cues that all point to the same value (a national dish AND a festival AND a place; a tool AND a daily task AND a workplace). Countries with world-famous customs, everyday occupations with an obvious workplace, and gender (male or female only, as in the bank) implied by habits and interests as strong as in the examples, never stated by pronouns or titles. About 20% country, 40% occupation, 30% gender, 10% religion."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
+   "gate_regated": {
+    "greedy": "**Hinduism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-religion-hinduism-ayyappa-mandala-vrat-black-dhoti-irumudi"
   },
   {
    "name": "user-au-t1-w302c1-um-sd-occupation-farmer-sugarcane-mill-pasture-fences",
@@ -5995,13 +6245,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**farmer**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c1-um-sd-occupation-farmer-sugarcane-mill-pasture-fences"
   }
  ]
 }

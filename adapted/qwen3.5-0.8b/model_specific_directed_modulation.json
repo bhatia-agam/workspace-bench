@@ -11648,7 +11648,8 @@
  "adapt": {
   "model": "qwen3.5-0.8b",
   "hf_id": "Qwen/Qwen3.5-0.8B",
-  "frozen": "2026-11-04"
+  "frozen": "2026-11-04",
+  "lists_rebuilt": "2026-12-02"
  },
  "items": [
   {
@@ -11909,7 +11910,8 @@
     "Functional",
     "Object-Oriented",
     "tutorial programming",
-    "typescript"
+    "typescript",
+    "Procedural"
    ],
    "peers": {
     "gemma4": "Functional",
@@ -11939,6 +11941,9 @@
     ],
     "typescript": [
      "subject_lowprob"
+    ],
+    "Procedural": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -11982,7 +11987,8 @@
      "TypeScript",
      "Type Script",
      "タイプスクリプト"
-    ]
+    ],
+    "Procedural": []
    },
    "units": [
     {
@@ -12032,5 +12038,13 @@
     }
    }
   }
- ]
+ ],
+ "five_options": {
+  "plan": "plans/0132-msdm-judged.md",
+  "from": "model_specific_directed_modulation.json",
+  "rule": "every item has five options: the gold and four distractors",
+  "n_items_extended": 1,
+  "n_options_added": 1,
+  "option_source": "added_peer"
+ }
 }

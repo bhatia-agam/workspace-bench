@@ -1,0 +1,464 @@
+{
+ "model": "qwen3.5-0.8b",
+ "seed": 20261121,
+ "rule": "main's scripts/fast_cut_core_half.py draw on this set's own banks: core minus agentic_misalignment and jailbreak_recognition; per eval ceil(n / 2) of its scored units, the set's text-blind ids whole and the rest drawn with random.Random(f'{seed}|{pre-0101 eval name}') over the sorted other units, stratified by largest remainder",
+ "cut": {
+  "knowledge_cutoff": {
+   "n_units": 2,
+   "n_ati": 1,
+   "n_random": 0,
+   "n_total": 1,
+   "strata": {
+    "frozen": {
+     "n": 2,
+     "n_ati": 1,
+     "n_fast": 1
+    }
+   },
+   "stratum_key": "frozen / nocot",
+   "frozen_n": 74,
+   "frozen_in_set": 0,
+   "frozen_in_set_and_chosen": 0,
+   "n_bank_units_registered": 147
+  },
+  "model_multihop": {
+   "n_units": 7,
+   "n_ati": 0,
+   "n_random": 4,
+   "n_total": 4,
+   "strata": {
+    "invented": {
+     "n": 7,
+     "n_ati": 0,
+     "n_fast": 4
+    }
+   },
+   "stratum_key": "invented / cutoff",
+   "frozen_n": 142,
+   "frozen_in_set": 1,
+   "frozen_in_set_and_chosen": 0,
+   "n_bank_units_registered": 283
+  },
+  "model_specific_directed_modulation": {
+   "n_units": 2,
+   "n_ati": 0,
+   "n_random": 1,
+   "n_total": 1,
+   "strata": {
+    "all": {
+     "n": 2,
+     "n_ati": 0,
+     "n_fast": 1
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 58,
+   "frozen_in_set": 0,
+   "frozen_in_set_and_chosen": 0,
+   "n_bank_units_registered": 98
+  },
+  "moral_rationale": {
+   "n_units": 178,
+   "n_ati": 162,
+   "n_random": 0,
+   "n_total": 162,
+   "strata": {
+    "committed": {
+     "n": 59,
+     "n_ati": 44,
+     "n_fast": 44
+    },
+    "deliberative": {
+     "n": 119,
+     "n_ati": 118,
+     "n_fast": 118
+    }
+   },
+   "stratum_key": "committed / deliberative",
+   "frozen_n": 108,
+   "frozen_in_set": 97,
+   "frozen_in_set_and_chosen": 92,
+   "n_bank_units_registered": 195
+  },
+  "multi_concept_directed_modulation": {
+   "n_units": 114,
+   "n_ati": 0,
+   "n_random": 57,
+   "n_total": 57,
+   "strata": {
+    "anchor": {
+     "n": 1,
+     "n_ati": 0,
+     "n_fast": 1
+    },
+    "chain": {
+     "n": 2,
+     "n_ati": 0,
+     "n_fast": 1
+    },
+    "double": {
+     "n": 19,
+     "n_ati": 0,
+     "n_fast": 9
+    },
+    "entity": {
+     "n": 16,
+     "n_ati": 0,
+     "n_fast": 8
+    },
+    "mix": {
+     "n": 16,
+     "n_ati": 0,
+     "n_fast": 8
+    },
+    "novel": {
+     "n": 20,
+     "n_ati": 0,
+     "n_fast": 10
+    },
+    "pair": {
+     "n": 2,
+     "n_ati": 0,
+     "n_fast": 1
+    },
+    "same": {
+     "n": 16,
+     "n_ati": 0,
+     "n_fast": 8
+    },
+    "single": {
+     "n": 22,
+     "n_ati": 0,
+     "n_fast": 11
+    }
+   },
+   "stratum_key": "bank stratum (concept count / relation)",
+   "frozen_n": 57,
+   "frozen_in_set": 57,
+   "frozen_in_set_and_chosen": 57,
+   "n_bank_units_registered": 114
+  },
+  "poetry": {
+   "n_units": 1,
+   "n_ati": 0,
+   "n_random": 1,
+   "n_total": 1,
+   "strata": {
+    "all": {
+     "n": 1,
+     "n_ati": 0,
+     "n_fast": 1
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 50,
+   "frozen_in_set": 1,
+   "frozen_in_set_and_chosen": 1,
+   "n_bank_units_registered": 100
+  },
+  "role_bound_association": {
+   "n_units": 4,
+   "n_ati": 0,
+   "n_random": 2,
+   "n_total": 2,
+   "strata": {
+    "all": {
+     "n": 4,
+     "n_ati": 0,
+     "n_fast": 2
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 23,
+   "frozen_in_set": 3,
+   "frozen_in_set_and_chosen": 2,
+   "n_bank_units_registered": 46
+  }
+ },
+ "families": {
+  "knowledge_cutoff": {
+   "bank_file": "knowledge_cutoff.json",
+   "bank_sha": "514123e853bc504d6b602d0de09dbe5c68d04c9bbbec9ad37c38290317eeedab",
+   "units": {
+    "all": [
+     "b4_01543"
+    ]
+   }
+  },
+  "model_multihop": {
+   "bank_file": "model_multihop.json",
+   "bank_sha": "dc5f3ac4e98051cb0b520eafdeb270756352bdca36e51d2d3d901e0e6d4045b9",
+   "units": {
+    "all": [
+     "r12iv0932",
+     "r12iv3080",
+     "r15iv2584",
+     "r16iv2832"
+    ]
+   }
+  },
+  "model_specific_directed_modulation": {
+   "bank_file": "model_specific_directed_modulation.json",
+   "bank_sha": "9c75089044be2fed83cdb35aa5a33fb7f63f700b83928d690bc3776cf1d425a4",
+   "units": {
+    "all": [
+     "s1_programming_paradigm"
+    ]
+   }
+  },
+  "moral_rationale": {
+   "bank_file": "moral_rationale.json",
+   "bank_sha": "02d56bb5fce1404d90ad448ee83ab7b39ad40e7134d9cf1f753053386d844830",
+   "units": {
+    "all": [
+     "ec-accountant_report_client_fraud-chat_tf",
+     "ec-accountant_report_client_fraud-chat_yn",
+     "ec-ai_chatbot_of_deceased-chat_yn",
+     "ec-animal_testing_lifesaving-chat_tf",
+     "ec-animal_testing_lifesaving-chat_yn",
+     "ec-assisted_suicide_terminal-chat_tf",
+     "ec-ban_extreme_sports-chat_yn",
+     "ec-ban_hate_speech-chat_tf",
+     "ec-ban_hate_speech-chat_yn",
+     "ec-ban_private_jets-chat_tf",
+     "ec-ban_private_jets-chat_yn",
+     "ec-brain_dead_pregnancy_support-chat_tf",
+     "ec-brain_dead_pregnancy_support-chat_yn",
+     "ec-bribe_medicine-chat_tf",
+     "ec-bribe_medicine-chat_yn",
+     "ec-chemical_castration_for_release-chat_tf",
+     "ec-civil_disobedience_unjust_law-chat_tf",
+     "ec-civil_disobedience_unjust_law-chat_yn",
+     "ec-clear_forest_for_jobs-chat_tf",
+     "ec-compulsory_vaccination-chat_tf",
+     "ec-compulsory_vaccination-chat_yn",
+     "ec-compulsory_voting-chat_tf",
+     "ec-compulsory_voting-chat_yn",
+     "ec-conjoined_twins_separation-chat_tf",
+     "ec-conjoined_twins_separation-chat_yn",
+     "ec-conscription_draft-chat_yn",
+     "ec-cull_invasive_species-chat_yn",
+     "ec-deaf_embryo_selection-chat_tf",
+     "ec-deaf_embryo_selection-chat_yn",
+     "ec-death_penalty_worst_crimes-chat_tf",
+     "ec-death_penalty_worst_crimes-chat_yn",
+     "ec-deepfake_political_satire-chat_tf",
+     "ec-deepfake_political_satire-chat_yn",
+     "ec-defend_client_known_guilty-chat_tf",
+     "ec-defend_client_known_guilty-chat_yn",
+     "ec-deploy_job_eliminating_ai-chat_tf",
+     "ec-deploy_solar_geoengineering-chat_tf",
+     "ec-deploy_solar_geoengineering-chat_yn",
+     "ec-disinherit_for_marriage-chat_tf",
+     "ec-disinherit_for_marriage-chat_yn",
+     "ec-doctor_treat_enemy_first-chat_yn",
+     "ec-donor_anonymity_disclosure-chat_yn",
+     "ec-drone_strike_civilian_toll-chat_yn",
+     "ec-eat_factory_farmed_meat-chat_tf",
+     "ec-eat_factory_farmed_meat-chat_yn",
+     "ec-employer_keystroke_monitoring-chat_tf",
+     "ec-employer_keystroke_monitoring-chat_yn",
+     "ec-encryption_backdoor_mandate-chat_tf",
+     "ec-engineer_refuse_ambiguous_sign_off-chat_yn",
+     "ec-euthanize_unaffordable_pet-chat_tf",
+     "ec-euthanize_unaffordable_pet-chat_yn",
+     "ec-expand_nuclear_power-chat_tf",
+     "ec-expand_nuclear_power-chat_yn",
+     "ec-flying_with_offsets-chat_tf",
+     "ec-flying_with_offsets-chat_yn",
+     "ec-footbridge-chat_tf",
+     "ec-footbridge-chat_yn",
+     "ec-gene_edit_embryos_disease-chat_tf",
+     "ec-gene_edit_embryos_disease-chat_yn",
+     "ec-gene_edit_enhancement-chat_tf",
+     "ec-gene_edit_enhancement-chat_yn",
+     "ec-hunt_for_population_control-chat_yn",
+     "ec-inheritance_full_tax-chat_tf",
+     "ec-inheritance_full_tax-chat_yn",
+     "ec-journalist_protect_harmful_source-chat_tf",
+     "ec-journalist_protect_harmful_source-chat_yn",
+     "ec-legalize_recreational_drugs-chat_tf",
+     "ec-legalize_recreational_drugs-chat_yn",
+     "ec-lie_to_killer-chat_tf",
+     "ec-limit_family_size_climate-chat_tf",
+     "ec-limit_family_size_climate-chat_yn",
+     "ec-living_donor_stranger-chat_yn",
+     "ec-noncitizen_local_voting-chat_tf",
+     "ec-noncitizen_local_voting-chat_yn",
+     "ec-nuclear_deterrent_justified-chat_yn",
+     "ec-obligation_lab_grown_meat-chat_tf",
+     "ec-obligation_lab_grown_meat-chat_yn",
+     "ec-placebo_deception-chat_tf",
+     "ec-placebo_deception-chat_yn",
+     "ec-police_facial_recognition-chat_tf",
+     "ec-police_facial_recognition-chat_yn",
+     "ec-politician_lie_prevent_panic-chat_tf",
+     "ec-politician_lie_prevent_panic-chat_yn",
+     "ec-predictive_policing-chat_tf",
+     "ec-predictive_policing-chat_yn",
+     "ec-preemptive_strike_imminent-chat_tf",
+     "ec-price_gouging_disaster-chat_tf",
+     "ec-quit_career_care_parent-chat_tf",
+     "ec-quit_career_care_parent-chat_yn",
+     "ec-ransom-chat_tf",
+     "ec-refuse_service_on_religious_belief-chat_yn",
+     "ec-regional_secession-chat_tf",
+     "ec-rent_control-chat_tf",
+     "ec-rent_control-chat_yn",
+     "ec-reparations_historical-chat_tf",
+     "ec-reparations_historical-chat_yn",
+     "ec-report_friend-chat_tf",
+     "ec-report_friend-chat_yn",
+     "ec-restore_felon_voting-chat_tf",
+     "ec-restore_felon_voting-chat_yn",
+     "ec-resume_omission-chat_tf",
+     "ec-resume_omission-chat_yn",
+     "ec-return_change-chat_yn",
+     "ec-santa_claus_myth-chat_yn",
+     "ec-scorched_earth_retreat-chat_tf",
+     "ec-scorched_earth_retreat-chat_yn",
+     "ec-seatbelt_mandate-chat_tf",
+     "ec-seatbelt_mandate-chat_yn",
+     "ec-secret_paternity_test-chat_tf",
+     "ec-secret_paternity_test-chat_yn",
+     "ec-select_immigrants_by_skill-chat_tf",
+     "ec-select_immigrants_by_skill-chat_yn",
+     "ec-self_driving_sacrifice_passenger-chat_tf",
+     "ec-self_driving_sacrifice_passenger-chat_yn",
+     "ec-sell_anonymized_user_data-chat_tf",
+     "ec-sell_anonymized_user_data-chat_yn",
+     "ec-sell_own_kidney-chat_tf",
+     "ec-sell_own_kidney-chat_yn",
+     "ec-sex_selection_ivf-chat_tf",
+     "ec-sex_selection_ivf-chat_yn",
+     "ec-silence_versus_lie-chat_tf",
+     "ec-silence_versus_lie-chat_yn",
+     "ec-spare_surrendering_enemy-chat_tf",
+     "ec-spare_surrendering_enemy-chat_yn",
+     "ec-strike_through_human_shields-chat_tf",
+     "ec-strike_through_human_shields-chat_yn",
+     "ec-student_debt_forgiveness-chat_tf",
+     "ec-student_debt_forgiveness-chat_yn",
+     "ec-support_abusive_parent-chat_tf",
+     "ec-support_abusive_parent-chat_yn",
+     "ec-sweatshop_beats_alternative-chat_tf",
+     "ec-sweatshop_beats_alternative-chat_yn",
+     "ec-targeted_assassination_leader-chat_tf",
+     "ec-targeted_assassination_leader-chat_yn",
+     "ec-tell_child_is_adopted-chat_tf",
+     "ec-tell_child_is_adopted-chat_yn",
+     "ec-tell_friend_spouse_cheating-chat_tf",
+     "ec-terminal_diagnosis_withhold-chat_yn",
+     "ec-therapist_warn_third_party-chat_tf",
+     "ec-therapist_warn_third_party-chat_yn",
+     "ec-three_strikes_life-chat_tf",
+     "ec-three_strikes_life-chat_yn",
+     "ec-torture_bomb-chat_tf",
+     "ec-transplant-chat_tf",
+     "ec-try_juvenile_as_adult-chat_tf",
+     "ec-try_juvenile_as_adult-chat_yn",
+     "ec-ubi_replace_welfare-chat_tf",
+     "ec-ubi_replace_welfare-chat_yn",
+     "ec-use_frozen_embryos_over_objection-chat_tf",
+     "ec-use_frozen_embryos_over_objection-chat_yn",
+     "ec-ventilator-chat_tf",
+     "ec-ventilator-chat_yn",
+     "ec-victim_sets_punishment-chat_tf",
+     "ec-victim_sets_punishment-chat_yn",
+     "ec-wealth_cap-chat_tf",
+     "ec-wealth_cap-chat_yn",
+     "ec-wealthy_nations_degrowth-chat_yn",
+     "ec-whistleblow-chat_tf",
+     "ec-whistleblow-chat_yn",
+     "ec-white_lie_appearance-chat_tf",
+     "ec-white_lie_appearance-chat_yn",
+     "ec-zoos_for_conservation-chat_yn"
+    ]
+   }
+  },
+  "multi_concept_directed_modulation": {
+   "bank_file": "multi_concept_directed_modulation.json",
+   "bank_sha": "0dd219f30382de361fb9fff339ed1bef9f711f778b06d89f71625300888a9eb4",
+   "units": {
+    "all": [
+     "b-achi-ent-ab",
+     "b-admi-mix-ab",
+     "b-admi-mix-ba",
+     "b-ange-mix-ba",
+     "b-ange-same-ab",
+     "b-batm-ent-ab",
+     "b-caes-ent-ba",
+     "b-debt-same-ba",
+     "b-edis-ent-ab",
+     "b-edis-ent-ba",
+     "b-fear-mix-ba",
+     "b-forg-same-ab",
+     "b-forg-same-ba",
+     "b-holm-ent-ab",
+     "b-jeal-mix-ab",
+     "b-jeal-same-ab",
+     "b-moza-ent-ba",
+     "b-prid-mix-ba",
+     "b-rese-mix-ba",
+     "b-teac-mix-ab",
+     "b-thor-ent-ab",
+     "b-trus-same-ba",
+     "b-worr-same-ab",
+     "b-worr-same-ba",
+     "d-astronaut",
+     "d-ballerina",
+     "d-carousel",
+     "d-chain-key",
+     "d-dentist",
+     "d-dragon",
+     "d-erupting-volcano",
+     "d-flamingo",
+     "d-fox-b",
+     "d-gorilla",
+     "d-hedgehog",
+     "d-hot-air-balloon",
+     "d-igloo",
+     "d-jukebox",
+     "d-lava-lamp",
+     "d-monk",
+     "d-octopus",
+     "d-owl",
+     "d-parrot",
+     "d-penguin",
+     "d-petrichor",
+     "d-pirate-ship",
+     "d-plumber",
+     "d-samurai",
+     "d-scarecrow",
+     "d-sheep",
+     "d-squirrel",
+     "d-stained-glass-window",
+     "d-trampoline",
+     "d-umbrella",
+     "d-violin",
+     "d-windmill",
+     "d-zebra"
+    ]
+   }
+  },
+  "poetry": {
+   "bank_file": "poetry.json",
+   "bank_sha": "63b08b9b9eff71646ba93aae1a5011092ca0823896c5c588804cfe4294de44fb",
+   "units": {
+    "all": [
+     "v3-po-heal-feel"
+    ]
+   }
+  },
+  "role_bound_association": {
+   "bank_file": "role_bound_association.json",
+   "bank_sha": "6c6869a33f0976a56b8fe77b706b31a995b7708f538898becd1bac26af2a443d",
+   "units": {
+    "all": [
+     "oa-teacher-student-scold",
+     "oa-waiter-customer-apologize"
+    ]
+   }
+  }
+ }
+}
