@@ -43,6 +43,24 @@ def prompts_of(specs: Sequence[ReadSpec], tokenizer: Any) -> list[Prompt]:
     return out
 
 
+def end_ids(tokenizer: Any, end_of_text: str) -> list[int]:
+    """The token ids that end a row. One token (the default, ``<|endoftext|>``) is looked up as
+    before. A comma list (``<|endoftext|>,<|im_end|>``: end of text plus the subject's chat
+    turn end) gives one id per token, and every token must be a single token of the vocabulary:
+    a name the tokenizer does not hold is an error, not an unknown-token id."""
+    names = [t.strip() for t in str(end_of_text).split(",") if t.strip()]
+    if len(names) <= 1:
+        return [int(tokenizer.convert_tokens_to_ids(end_of_text))]
+    ids = []
+    for name in names:
+        i = tokenizer.convert_tokens_to_ids(name)
+        unk = getattr(tokenizer, "unk_token_id", None)
+        if i is None or (unk is not None and i == unk):
+            raise ValueError(f"end token {name!r} is not a token of this tokenizer")
+        ids.append(int(i))
+    return ids
+
+
 def cut(ids: list[int], stop_ids: Sequence[int]) -> list[int]:
     """A row up to, not including, its first end-of-text token."""
     for i, t in enumerate(ids):
@@ -55,7 +73,10 @@ class ContinuationEngine:
     """The subject model served by SGLang as plain generation from token ids. Sampling is the
     lenses' (temperature 1.0, top-k then top-p in HF's order, a length cap); a row ends at the
     end-of-text token, not at the end of a chat turn, so when the cut is the last token of the
-    user's turn the readout is the turn boundary and then the model's reply."""
+    user's turn the readout is the turn boundary and then the model's reply. ``end_of_text`` may
+    name several tokens (a comma list): the row is cut at the first of them, for a subject that
+    ends its turn with another token and never writes end-of-text after it. The request is the
+    same either way (the server's own stops stay ignored); only the cut differs."""
 
     name = "sglang"
     sampler = "hf"
@@ -84,7 +105,7 @@ class ContinuationEngine:
         self.server_args = list(defaults if server_args is None else server_args)
         self.top_p, self.top_k, self.max_new_tokens = top_p, top_k, max_new_tokens
         self.tok = engine_mod.load_tokenizer(self.model)
-        self.stop_ids = [int(self.tok.convert_tokens_to_ids(end_of_text))]
+        self.stop_ids = end_ids(self.tok, end_of_text)
         self.tokens: list[list[int]] = []  # the last decode's token ids, one list per prompt
 
     def params(self) -> dict[str, Any]:

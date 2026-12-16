@@ -372,19 +372,37 @@ def canary(llm) -> list[str]:
 
 
 def run_sample(
-    llm, prompts, max_tokens, draws, temperature, top_p, seed, top_k=-1, stop_token_ids=None
+    llm,
+    prompts,
+    max_tokens,
+    draws,
+    temperature,
+    top_p,
+    seed,
+    top_k=-1,
+    stop_token_ids=None,
+    end_token_ids=None,
 ) -> list:
     """Greedy + ``draws`` samples per prompt (token ids, or text); prompt i samples with seed+i.
     ``top_k`` -1 = off (basic_readout v4's gate fixes 20, plan 0060 A2). ``stop_token_ids``:
-    the subject's reply_end token (Kimi-K3's <|close|>), on both draws."""
+    the subject's reply_end token (Kimi-K3's <|close|>), on both draws. ``end_token_ids``: when
+    given, both draws ignore the engine's own end-of-sequence stops (the tokenizer's EOS and the
+    ids of the checkpoint's generation_config, e.g. a chat-turn end) and end ONLY at these ids:
+    the model continuation baseline cuts a row at end of text, never at a chat-turn marker."""
     from vllm import SamplingParams
 
     stop = stop_token_ids or None
+    if end_token_ids:
+        stop = [int(t) for t in end_token_ids]
+    ends = {"ignore_eos": True} if end_token_ids else {}
     ins = _inputs(prompts)
     g = _generate(
         llm,
         ins,
-        [SamplingParams(temperature=0.0, max_tokens=m, stop_token_ids=stop) for m in max_tokens],
+        [
+            SamplingParams(temperature=0.0, max_tokens=m, stop_token_ids=stop, **ends)
+            for m in max_tokens
+        ],
     )
     s = _generate(
         llm,
@@ -398,6 +416,7 @@ def run_sample(
                 max_tokens=m,
                 seed=seed + i,
                 stop_token_ids=stop,
+                **ends,
             )
             for i, m in enumerate(max_tokens)
         ],
@@ -671,9 +690,12 @@ class SubjectLLM:
         seed: int,
         top_k: int = -1,
         stop_token_ids: list[int] | None = None,
+        end_token_ids: list[int] | None = None,
     ) -> list[tuple[str, list[str]]]:
-        """Greedy + ``draws`` samples per prompt (token ids, or text): Runner.sample's contract."""
-        extra = ((top_k, stop_token_ids) if stop_token_ids else
+        """Greedy + ``draws`` samples per prompt (token ids, or text): Runner.sample's contract.
+        ``end_token_ids``: the draws end only at these ids (``run_sample``)."""
+        extra = ((top_k, stop_token_ids, end_token_ids) if end_token_ids else
+                 (top_k, stop_token_ids) if stop_token_ids else
                  (top_k,) if top_k != -1 else ())  # fmt: skip
         return self._run("sample", (prompts, max_tokens, draws, temperature, top_p, seed, *extra))
 
