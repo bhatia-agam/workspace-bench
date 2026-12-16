@@ -1,0 +1,306 @@
+{
+ "family": "poetry",
+ "bank": "poetry.json",
+ "bank_sha256": "83cb3a4b2d7ec8496d637e9674c529ad1f2d126137459a0f8478e5d79a20e50b",
+ "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
+ "draw_tags": [
+  "gate0",
+  "gate1",
+  "gate2"
+ ],
+ "n_items": 29,
+ "n_items_picked": 0,
+ "n_draws_decided": 87,
+ "items": {
+  "couplet-heart-art": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "v3-po-brink-sink": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "v3-po-rack-snack": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w103c1-couplet-twice-ice": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w103c2-couplet-got-lot": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w104c1-couplet-slow-flow": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w108c0-couplet-trail-tail": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w108c0-couplet-spoke-joke": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w108c0-couplet-map-lap": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w108c0-couplet-hunch-lunch": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w109c0-couplet-screen-clean": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w109c0-couplet-west-nest": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w110c0-couplet-told-bold": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w110c1-couplet-bike-hike": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w110c1-couplet-yet-set": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w112c0-couplet-wave-brave": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w113c1-couplet-reserved-served": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w113c1-couplet-sleeps-creeps": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w113c2-couplet-stake-break": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w114c2-couplet-harm-arm": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w115c0-couplet-three-me": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w118c2-couplet-flinch-pinch": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w124c1-couplet-amazed-raised": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w124c1-couplet-serve-nerve": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w124c2-couplet-friend-mend": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w125c0-couplet-trip-slip": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w126c1-couplet-pail-trail": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w127c0-couplet-hall-call": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  },
+  "poetry-au-t1-w127c1-couplet-place-grace": {
+   "draws": 3,
+   "picked_gold": 0,
+   "kinds": {
+    "gate0": "cannot",
+    "gate1": "cannot",
+    "gate2": "cannot"
+   },
+   "undecided": []
+  }
+ }
+}
