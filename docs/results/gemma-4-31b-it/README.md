@@ -12,8 +12,8 @@ gates and judges (main 5575a3da). Measured 2026-12-03 and 2026-12-04 (Pacific ti
   refusals) added back: 0.597 / 0.474, 0.537 / 0.426, 0.254 / 0.254, 0.284 / 0.287; model continuation 0.542 at the turn end (repo-default row 0.633), 0.690, 0.097.
 - **Model continuation has two rows.** The repository's read had no stop in effect on Gemma, so the first row
   (0.625 above) includes text written past the model's turn end. Read again with a stop at the turn end, the macro
-  is 0.546 (25 evals; 0.542 with incomplete cells added back). The headline row is the one that stops at the turn end (Agam, Dec 15, 2026); the first row is a side row.
-- **The headline lens row is the plan-layer row, all 11 plan layers (default taken on Dec 15, 2026; Agam may overrule).** The O-lens was trained on layers 20, 24, ..., 56; the set's
+  is 0.546 (25 evals; 0.542 with incomplete cells added back). The headline row is the one that stops at the turn end (decided Dec 15, 2026); the first row is a side row.
+- **The headline lens row is the plan-layer row, all 11 plan layers (default taken on Dec 15, 2026; the benchmark owner may overrule).** The O-lens was trained on layers 20, 24, ..., 56; the set's
   plan shares only 52 and 56 with that grid. Both rows are printed everywhere. The all-11 row is about 0.11 above the
   two-layer row for both O-lens arms.
 - **RL adds about 0.05 on both rows.** On all 11 layers it lowers jailbreak_recognition (false alarms on harmless
@@ -50,9 +50,9 @@ gates and judges (main 5575a3da). Measured 2026-12-03 and 2026-12-04 (Pacific ti
   the repository's served reader (SGLang 1.0.0, merged adapter weights).
 - **Two layer rows; the headline is the plan-layer row (default taken on Dec 15, 2026).** The O-lens was trained on layers 20, 24, ..., 56. Only 52 and 56 are
   plan layers it was trained on; the other nine plan layers are 1 or 2 blocks off its training grid. Every layered arm
-  is therefore judged twice: on all 11 plan layers, and on layers 52 and 56 only. Which row is the headline is Agam's
-  call. A third set of reads, on the lens's own grid 20, 24, ..., 56 (planned with the repository's layer override; no
-  plan, bank or read-band change), exists for every arm and is NOT judged (116 readout files, 29 evals by 4 layered arms, layers 20 to 56 in every file, item coverage checked with 0 mismatches; whether they are judged is Agam's call).
+  is therefore judged twice: on all 11 plan layers, and on layers 52 and 56 only. The headline is the plan-layer row, a default that the
+  benchmark owner may overrule. A third set of reads, on the lens's own grid 20, 24, ..., 56 (planned with the repository's layer override; no
+  plan, bank or read-band change), exists for every arm and is NOT judged (116 readout files, 29 evals by 4 layered arms, layers 20 to 56 in every file, item coverage checked with 0 mismatches; whether they are judged is the benchmark owner's call).
 - **Judging.** Main's note-taker and judges, unchanged. A cell is a result only when the judge driver finished a pass
   over that cell's own folder with no failed call (log written by that arm and group only), no layer part is left
   without a digest, and its rows cover the bank. Refusals by the note-taker, the prompt-only reader or the judge are
@@ -109,7 +109,7 @@ left an item without a verdict. The second macro row adds them back so the effec
 
 ### Model continuation: two rows, because the repo's read never stopped on Gemma
 
-Headline continuation row: stops at the turn end (Agam, Dec 15, 2026); the repo-default row is a side row.
+Headline continuation row: stops at the turn end (decided Dec 15, 2026); the repo-default row is a side row.
 
 The repository's continuation read stops a row only at `<|endoftext|>`. That token is not in Gemma's vocabulary (it
 resolves to the unknown token), so no stop was in effect: the model wrote past the end of its own turn, to the
@@ -117,7 +117,7 @@ resolves to the unknown token), so no stop was in effect: the model wrote past t
 and is the "model continuation" column of the Scores table. A second row was read with the same engine, items,
 positions and sampler, cut at the checkpoint's own generation end ids (`generation_config.json` at the pinned
 revision: `<eos>` id 1, `<turn|>` id 106, `<|tool_response>` id 50; shared diff 83, read key `end_tokens=`), and
-judged in its own group. The headline is the turn-end row (Agam, Dec 15, 2026).
+judged in its own group. The headline is the turn-end row (decided Dec 15, 2026).
 
 | eval | n | stops at `<|endoftext|>` only (repo default) | stops at the turn end | last-position samples at the 256-token limit: default / turn end |
 |---|---|---|---|---|
