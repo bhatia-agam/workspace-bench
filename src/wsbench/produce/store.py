@@ -239,24 +239,79 @@ class Store:
 # ---------------------------------------------------------------- capture
 
 
-def capture(located: Sequence[Located], backend: Any) -> list[Item]:
+SIDE_ENV = "WSB_SIDE_CAPTURE"
+
+
+def side_layers() -> dict[str, list[int]]:
+    """`WSB_SIDE_CAPTURE="<name>:<layers csv>[;<name>:<layers csv>]"`: while the plan's cells
+    are captured, the SAME forward pass also stores the item's read positions at each named
+    layer list, in a side store of that name under the residual store's root (`side_store`).
+    For a lens trained on other layers than the set's read plan, or a token lens wanted at
+    one more layer: the residual store keeps the plan layers only, and the side store is read
+    with its own layer list as the plan's (`WSB_LAYERS=<the same csv>`, `store=<root>/<name>`),
+    so its rows carry those layer numbers. Unset: nothing happens."""
+    import os
+
+    out: dict[str, list[int]] = {}
+    for part in (os.environ.get(SIDE_ENV) or "").split(";"):
+        if not part.strip():
+            continue
+        name, _, csv = part.partition(":")
+        layers = [int(x) for x in csv.split(",") if x.strip()]
+        if not name.strip() or not layers or "/" in name:
+            raise ValueError(f"{SIDE_ENV}: `<name>:<layers csv>[;...]`, got {part!r}")
+        out[name.strip()] = layers
+    return out
+
+
+def side_store(store: "Store", name: str) -> "Store":
+    """The side store ``name`` of a residual store: a store of its own under ``<root>/<name>``
+    (same revision and dtype), keyed like any store, by the item at that layer list."""
+    return Store(Path(store.root) / name, store.revision, store.dtype)
+
+
+def at_layers(at: Located, layers: Sequence[int]) -> Located:
+    """The same rendered item read at ``layers`` instead of its plan's layers (its key and
+    rows are then those of a plan row that lists these layers)."""
+    import dataclasses
+
+    spec = dataclasses.replace(at.spec, layers=[int(x) for x in layers])
+    return Located(spec, at.ids, at.positions, at.indices, at.tokens)
+
+
+def capture(
+    located: Sequence[Located], backend: Any, sides: dict[str, list[int]] | None = None
+) -> Any:
     """One forward pass of the subject model per item (``backend``: a ``produce.Backend``),
-    under the item's steering when the plan row carries one."""
+    under the item's steering when the plan row carries one. With ``sides`` (name -> layers)
+    the same forward also yields the item at each side layer list: the return is then
+    ``(items, {name: side items})``, else the items alone."""
     import torch
 
     from .producer import Producer
 
     steer = Producer(backend=backend, method=None)  # type: ignore[arg-type]  # .steering only
     items = []
+    extra: dict[str, list[Item]] = {name: [] for name in sides or {}}
     for at in located:
         if not at.positions:
             items.append(Item(at.spec.id, at.key, [], torch.zeros(0, 1)))
+            for name, wanted in (sides or {}).items():
+                extra[name].append(
+                    Item(at.spec.id, at_layers(at, wanted).key, [], torch.zeros(0, 1))
+                )
             continue
         layers = [int(x) for x in at.spec.layers]
+        every = layers + sorted({x for w in (sides or {}).values() for x in w} - set(layers))
         with steer.steering(at.spec):
-            acts = backend.capture(at.ids, layers, at.indices)
+            acts = backend.capture(at.ids, every, at.indices)
         items.append(Item(at.spec.id, at.key, at.rows, torch.cat([acts[la] for la in layers])))
-    return items
+        for name, wanted in (sides or {}).items():
+            side = at_layers(at, wanted)
+            extra[name].append(
+                Item(at.spec.id, side.key, side.rows, torch.cat([acts[int(la)] for la in wanted]))
+            )
+    return (items, extra) if sides is not None else items
 
 
 @dataclass
@@ -379,7 +434,18 @@ def cells_for(
                 f"to capture them: {names}{' ...' if len(missing) > 5 else ''}. "
                 f"Run `wsbench capture` for this eval first."
             )
-        fresh = capture(missing, backend)
+        sides = side_layers()
+        if sides:  # the same forward passes also fill the side stores (written first, so an
+            # item in the plan's store always has its side cells)
+            fresh, extra = capture(missing, backend, sides)
+            for name, items in extra.items():
+                side_store(store, name).write(
+                    family,
+                    items,
+                    {"source": "captured", "side_of": str(store.root), "layers": sides[name]},
+                )
+        else:
+            fresh = capture(missing, backend)
         store.write(family, fresh, {"source": "captured"})
         have.update({i.id: i for i in fresh})
         counts.captured = sum(len(i.rows) for i in fresh)

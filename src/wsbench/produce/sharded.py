@@ -49,6 +49,16 @@ own output head does before the final norm (so the logit lens at the last block 
 logits) and the vector its O-lens was trained on (agu18dec/mOre-lenses `glm-5.3-flash`,
 `residual_read = mhc_mean`). A model type without a row is untouched.
 
+Kimi-K2 (moonshotai/Kimi-K2-Instruct-0905: a 1.03T mixture of experts, block FP8 as shipped,
+61 blocks, hidden 7168, ONE plain residual stream; `model_type` deepseek_v3 once its config
+names the stock class, as the copy its lens was trained on does): FP8 as shipped over 8 GPUs,
+sdpa attention and the `grouped_mm` FP8 experts kernel, which is how its lens's training
+captures were made (agu18dec/mOre-lenses `kimi-k2-instruct-0905`). Layer L is the output of
+block L as it is. Its lens is read by ANOTHER model behind a bridge (`served.bridge`), so this
+row serves the capture and the token lenses only. The FP8 kernels are not batch-invariant
+(a row's residual moves when other rows share its forward), so its cells are captured one
+item per forward, which is what `Backend.capture` does for every model.
+
 DeepSeek-V4-Flash (deepseek-ai/DeepSeek-V4-Flash: 284B mixture of experts, an FP8 / FP4
 checkpoint, 43 blocks, hidden 4096, four hyper-connection streams): loaded dequantized to bf16
 (about 531 GiB over 8 GPUs), eager attention, the `grouped_mm` experts, which is how its
@@ -88,6 +98,12 @@ SUBJECTS: dict[str, Sharded] = {
         "Glm5NextForConditionalGeneration",
         streams="mean",
         keep_bf16=("forget_gate.f_a_proj", "forget_gate.f_b_proj"),
+    ),
+    # a plain residual stream, FP8 as shipped (the checkpoint's own quantization block);
+    # the experts kernel and attention its lens's training captures ran
+    "deepseek_v3": Sharded(
+        "DeepseekV3ForCausalLM",
+        load_kwargs=(("attn_implementation", "sdpa"), ("experts_implementation", "grouped_mm")),
     ),
     # the checkpoint's FP8 format (128 x 128 blocks, one-byte power-of-two scales); the routed
     # experts are FP4 on disk, so the dequantized weights are 3.6 times the files; the factor
