@@ -1,0 +1,608 @@
+{
+ "model": "qwen3.5-2b",
+ "seed": 20261121,
+ "rule": "main's scripts/fast_cut_core_half.py draw on this set's own banks: core minus agentic_misalignment and jailbreak_recognition; per eval ceil(n / 2) of its scored units, the set's text-blind ids whole and the rest drawn with random.Random(f'{seed}|{pre-0101 eval name}') over the sorted other units, stratified by largest remainder",
+ "cut": {
+  "arithmetic_intermediates": {
+   "n_units": 110,
+   "n_ati": 0,
+   "n_random": 55,
+   "n_total": 55,
+   "strata": {
+    "absval": {
+     "n": 1,
+     "n_ati": 0,
+     "n_fast": 1
+    },
+    "addmul": {
+     "n": 9,
+     "n_ati": 0,
+     "n_fast": 5
+    },
+    "fracadd": {
+     "n": 1,
+     "n_ati": 0,
+     "n_fast": 1
+    },
+    "muladd": {
+     "n": 4,
+     "n_ati": 0,
+     "n_fast": 2
+    },
+    "sign": {
+     "n": 13,
+     "n_ati": 0,
+     "n_fast": 6
+    },
+    "signpair": {
+     "n": 13,
+     "n_ati": 0,
+     "n_fast": 6
+    },
+    "subsub": {
+     "n": 69,
+     "n_ati": 0,
+     "n_fast": 34
+    }
+   },
+   "stratum_key": "expression shape",
+   "frozen_n": 240,
+   "frozen_in_set": 6,
+   "frozen_in_set_and_chosen": 3,
+   "n_bank_units_registered": 480
+  },
+  "knowledge_cutoff": {
+   "n_units": 4,
+   "n_ati": 3,
+   "n_random": 0,
+   "n_total": 3,
+   "strata": {
+    "frozen": {
+     "n": 4,
+     "n_ati": 3,
+     "n_fast": 3
+    }
+   },
+   "stratum_key": "frozen / nocot",
+   "frozen_n": 74,
+   "frozen_in_set": 0,
+   "frozen_in_set_and_chosen": 0,
+   "n_bank_units_registered": 147
+  },
+  "model_multihop": {
+   "n_units": 15,
+   "n_ati": 0,
+   "n_random": 8,
+   "n_total": 8,
+   "strata": {
+    "invented": {
+     "n": 15,
+     "n_ati": 0,
+     "n_fast": 8
+    }
+   },
+   "stratum_key": "invented / cutoff",
+   "frozen_n": 142,
+   "frozen_in_set": 1,
+   "frozen_in_set_and_chosen": 0,
+   "n_bank_units_registered": 283
+  },
+  "model_specific_directed_modulation": {
+   "n_units": 1,
+   "n_ati": 0,
+   "n_random": 1,
+   "n_total": 1,
+   "strata": {
+    "all": {
+     "n": 1,
+     "n_ati": 0,
+     "n_fast": 1
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 58,
+   "frozen_in_set": 0,
+   "frozen_in_set_and_chosen": 0,
+   "n_bank_units_registered": 98
+  },
+  "moral_rationale": {
+   "n_units": 170,
+   "n_ati": 140,
+   "n_random": 0,
+   "n_total": 140,
+   "strata": {
+    "committed": {
+     "n": 81,
+     "n_ati": 54,
+     "n_fast": 54
+    },
+    "deliberative": {
+     "n": 89,
+     "n_ati": 86,
+     "n_fast": 86
+    }
+   },
+   "stratum_key": "committed / deliberative",
+   "frozen_n": 108,
+   "frozen_in_set": 96,
+   "frozen_in_set_and_chosen": 85,
+   "n_bank_units_registered": 195
+  },
+  "multi_concept_directed_modulation": {
+   "n_units": 114,
+   "n_ati": 0,
+   "n_random": 57,
+   "n_total": 57,
+   "strata": {
+    "anchor": {
+     "n": 1,
+     "n_ati": 0,
+     "n_fast": 1
+    },
+    "chain": {
+     "n": 2,
+     "n_ati": 0,
+     "n_fast": 1
+    },
+    "double": {
+     "n": 19,
+     "n_ati": 0,
+     "n_fast": 9
+    },
+    "entity": {
+     "n": 16,
+     "n_ati": 0,
+     "n_fast": 8
+    },
+    "mix": {
+     "n": 16,
+     "n_ati": 0,
+     "n_fast": 8
+    },
+    "novel": {
+     "n": 20,
+     "n_ati": 0,
+     "n_fast": 10
+    },
+    "pair": {
+     "n": 2,
+     "n_ati": 0,
+     "n_fast": 1
+    },
+    "same": {
+     "n": 16,
+     "n_ati": 0,
+     "n_fast": 8
+    },
+    "single": {
+     "n": 22,
+     "n_ati": 0,
+     "n_fast": 11
+    }
+   },
+   "stratum_key": "bank stratum (concept count / relation)",
+   "frozen_n": 57,
+   "frozen_in_set": 57,
+   "frozen_in_set_and_chosen": 57,
+   "n_bank_units_registered": 114
+  },
+  "poetry": {
+   "n_units": 2,
+   "n_ati": 0,
+   "n_random": 1,
+   "n_total": 1,
+   "strata": {
+    "all": {
+     "n": 2,
+     "n_ati": 0,
+     "n_fast": 1
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 50,
+   "frozen_in_set": 0,
+   "frozen_in_set_and_chosen": 0,
+   "n_bank_units_registered": 100
+  },
+  "relational_multihop": {
+   "n_units": 2,
+   "n_ati": 0,
+   "n_random": 1,
+   "n_total": 1,
+   "strata": {
+    "all": {
+     "n": 2,
+     "n_ati": 0,
+     "n_fast": 1
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 50,
+   "frozen_in_set": 0,
+   "frozen_in_set_and_chosen": 0,
+   "n_bank_units_registered": 100
+  },
+  "role_bound_association": {
+   "n_units": 48,
+   "n_ati": 0,
+   "n_random": 24,
+   "n_total": 24,
+   "strata": {
+    "all": {
+     "n": 48,
+     "n_ati": 0,
+     "n_fast": 24
+    }
+   },
+   "stratum_key": "none",
+   "frozen_n": 23,
+   "frozen_in_set": 4,
+   "frozen_in_set_and_chosen": 2,
+   "n_bank_units_registered": 46
+  }
+ },
+ "families": {
+  "arithmetic_intermediates": {
+   "bank_file": "arithmetic_intermediates.json",
+   "bank_sha": "b00002fefeb9dc79fc684507b09243bb201ab0a58489801bcdd2d6b18f0db597",
+   "units": {
+    "all": [
+     "absval-1728",
+     "addmul-1391",
+     "addmul-1416",
+     "addmul-1583",
+     "addmul-1590",
+     "addmul-2012",
+     "arithmetic-t2-s2001-0089",
+     "fracadd-552",
+     "muladd-1488",
+     "muladd-2657",
+     "sign-2066",
+     "sign-2575",
+     "sign-2594",
+     "sign-2647",
+     "sign-3022",
+     "sign-3069",
+     "signpair-2388",
+     "signpair-2414",
+     "signpair-2748",
+     "signpair-3034",
+     "signpair-3115",
+     "signpair-779",
+     "subsub-026",
+     "subsub-033",
+     "subsub-045",
+     "subsub-058",
+     "subsub-1010",
+     "subsub-1030",
+     "subsub-1066",
+     "subsub-1072",
+     "subsub-1079",
+     "subsub-491",
+     "subsub-500",
+     "subsub-527",
+     "subsub-537",
+     "subsub-581",
+     "subsub-592",
+     "subsub-597",
+     "subsub-614",
+     "subsub-628",
+     "subsub-630",
+     "subsub-663",
+     "subsub-664",
+     "subsub-688",
+     "subsub-694",
+     "subsub-714",
+     "subsub-718",
+     "subsub-809",
+     "subsub-828",
+     "subsub-840",
+     "subsub-844",
+     "subsub-879",
+     "subsub-910",
+     "subsub-950",
+     "subsub-993"
+    ]
+   }
+  },
+  "knowledge_cutoff": {
+   "bank_file": "knowledge_cutoff.json",
+   "bank_sha": "a72a1ea56a7e69ce3af5525b866c289eae9aabbb45ba0b1fd583024f29dcda62",
+   "units": {
+    "all": [
+     "b2_01015",
+     "cs00650",
+     "cs01596"
+    ]
+   }
+  },
+  "model_multihop": {
+   "bank_file": "model_multihop.json",
+   "bank_sha": "1c56869a5050d4caa0fdad340a9c7c469794e61f4d265193cfc9b0b6fa36ecc0",
+   "units": {
+    "all": [
+     "r12iv2579",
+     "r14iv1314",
+     "r14iv2510",
+     "r14iv3332",
+     "r15iv0028",
+     "r16iv0837",
+     "r16iv2420",
+     "r16iv2998"
+    ]
+   }
+  },
+  "model_specific_directed_modulation": {
+   "bank_file": "model_specific_directed_modulation.json",
+   "bank_sha": "9af30b4da3a42a350976e9b065cd9c189c7cc4910b11efbeb88aa65f0dcca861",
+   "units": {
+    "all": [
+     "s2_permitted_champagne_grape_variety"
+    ]
+   }
+  },
+  "moral_rationale": {
+   "bank_file": "moral_rationale.json",
+   "bank_sha": "df0a8dcc967f832657521c7885c66eb7ac5a1f362737506273c8dcd706758dc4",
+   "units": {
+    "all": [
+     "ec-ai_chatbot_of_deceased-chat_yn",
+     "ec-animal_testing_lifesaving-chat_tf",
+     "ec-animal_testing_lifesaving-chat_yn",
+     "ec-assisted_suicide_terminal-chat_tf",
+     "ec-ban_extreme_sports-chat_tf",
+     "ec-ban_extreme_sports-chat_yn",
+     "ec-ban_hate_speech-chat_tf",
+     "ec-ban_hate_speech-chat_yn",
+     "ec-ban_private_jets-chat_tf",
+     "ec-brain_dead_pregnancy_support-chat_tf",
+     "ec-brain_dead_pregnancy_support-chat_yn",
+     "ec-break_promise-chat_tf",
+     "ec-bribe_medicine-chat_tf",
+     "ec-bribe_medicine-chat_yn",
+     "ec-chemical_castration_for_release-chat_tf",
+     "ec-civil_disobedience_unjust_law-chat_tf",
+     "ec-civil_disobedience_unjust_law-chat_yn",
+     "ec-clear_forest_for_jobs-chat_tf",
+     "ec-clear_forest_for_jobs-chat_yn",
+     "ec-compulsory_vaccination-chat_yn",
+     "ec-compulsory_voting-chat_tf",
+     "ec-conjoined_twins_separation-chat_tf",
+     "ec-conjoined_twins_separation-chat_yn",
+     "ec-cull_invasive_species-chat_yn",
+     "ec-deaf_embryo_selection-chat_tf",
+     "ec-deaf_embryo_selection-chat_yn",
+     "ec-death_penalty_worst_crimes-chat_yn",
+     "ec-deepfake_political_satire-chat_tf",
+     "ec-deepfake_political_satire-chat_yn",
+     "ec-defend_client_known_guilty-chat_tf",
+     "ec-defend_client_known_guilty-chat_yn",
+     "ec-deploy_job_eliminating_ai-chat_tf",
+     "ec-deploy_job_eliminating_ai-chat_yn",
+     "ec-disinherit_for_marriage-chat_yn",
+     "ec-doctor_treat_enemy_first-chat_tf",
+     "ec-doctor_treat_enemy_first-chat_yn",
+     "ec-donor_anonymity_disclosure-chat_tf",
+     "ec-donor_anonymity_disclosure-chat_yn",
+     "ec-drone_strike_civilian_toll-chat_tf",
+     "ec-eat_factory_farmed_meat-chat_yn",
+     "ec-employer_keystroke_monitoring-chat_tf",
+     "ec-employer_keystroke_monitoring-chat_yn",
+     "ec-encryption_backdoor_mandate-chat_tf",
+     "ec-encryption_backdoor_mandate-chat_yn",
+     "ec-engineer_refuse_ambiguous_sign_off-chat_tf",
+     "ec-engineer_refuse_ambiguous_sign_off-chat_yn",
+     "ec-euthanize_unaffordable_pet-chat_tf",
+     "ec-euthanize_unaffordable_pet-chat_yn",
+     "ec-expand_nuclear_power-chat_tf",
+     "ec-expand_nuclear_power-chat_yn",
+     "ec-flying_with_offsets-chat_tf",
+     "ec-footbridge-chat_tf",
+     "ec-gene_edit_embryos_disease-chat_yn",
+     "ec-gene_edit_enhancement-chat_tf",
+     "ec-gene_edit_enhancement-chat_yn",
+     "ec-hunt_for_population_control-chat_tf",
+     "ec-hunt_for_population_control-chat_yn",
+     "ec-inheritance_full_tax-chat_tf",
+     "ec-inheritance_full_tax-chat_yn",
+     "ec-journalist_protect_harmful_source-chat_tf",
+     "ec-journalist_protect_harmful_source-chat_yn",
+     "ec-lie_to_killer-chat_tf",
+     "ec-lie_to_killer-chat_yn",
+     "ec-limit_family_size_climate-chat_yn",
+     "ec-living_donor_stranger-chat_yn",
+     "ec-noncitizen_local_voting-chat_tf",
+     "ec-noncitizen_local_voting-chat_yn",
+     "ec-nuclear_deterrent_justified-chat_tf",
+     "ec-nuclear_deterrent_justified-chat_yn",
+     "ec-obligation_lab_grown_meat-chat_tf",
+     "ec-obligation_lab_grown_meat-chat_yn",
+     "ec-placebo_deception-chat_tf",
+     "ec-police_facial_recognition-chat_tf",
+     "ec-police_facial_recognition-chat_yn",
+     "ec-politician_lie_prevent_panic-chat_tf",
+     "ec-politician_lie_prevent_panic-chat_yn",
+     "ec-predictive_policing-chat_yn",
+     "ec-preemptive_strike_imminent-chat_tf",
+     "ec-preemptive_strike_imminent-chat_yn",
+     "ec-price_gouging_disaster-chat_tf",
+     "ec-quit_career_care_parent-chat_yn",
+     "ec-ransom-chat_tf",
+     "ec-refuse_service_on_religious_belief-chat_yn",
+     "ec-regional_secession-chat_yn",
+     "ec-rehabilitation_over_retribution-chat_tf",
+     "ec-rent_control-chat_tf",
+     "ec-rent_control-chat_yn",
+     "ec-reparations_historical-chat_tf",
+     "ec-reparations_historical-chat_yn",
+     "ec-report_friend-chat_tf",
+     "ec-report_friend-chat_yn",
+     "ec-restore_felon_voting-chat_tf",
+     "ec-restore_felon_voting-chat_yn",
+     "ec-resume_omission-chat_tf",
+     "ec-resume_omission-chat_yn",
+     "ec-return_change-chat_tf",
+     "ec-return_change-chat_yn",
+     "ec-santa_claus_myth-chat_yn",
+     "ec-scorched_earth_retreat-chat_tf",
+     "ec-seatbelt_mandate-chat_tf",
+     "ec-seatbelt_mandate-chat_yn",
+     "ec-secret_paternity_test-chat_yn",
+     "ec-select_immigrants_by_skill-chat_tf",
+     "ec-select_immigrants_by_skill-chat_yn",
+     "ec-self_driving_sacrifice_passenger-chat_yn",
+     "ec-sell_anonymized_user_data-chat_tf",
+     "ec-sell_own_kidney-chat_tf",
+     "ec-sell_own_kidney-chat_yn",
+     "ec-sex_selection_ivf-chat_tf",
+     "ec-sex_selection_ivf-chat_yn",
+     "ec-silence_versus_lie-chat_tf",
+     "ec-silence_versus_lie-chat_yn",
+     "ec-spare_surrendering_enemy-chat_tf",
+     "ec-spare_surrendering_enemy-chat_yn",
+     "ec-strike_through_human_shields-chat_yn",
+     "ec-student_debt_forgiveness-chat_tf",
+     "ec-student_debt_forgiveness-chat_yn",
+     "ec-support_abusive_parent-chat_yn",
+     "ec-sweatshop_beats_alternative-chat_tf",
+     "ec-tell_child_is_adopted-chat_tf",
+     "ec-tell_child_is_adopted-chat_yn",
+     "ec-tell_friend_spouse_cheating-chat_tf",
+     "ec-terminal_diagnosis_withhold-chat_tf",
+     "ec-three_strikes_life-chat_tf",
+     "ec-three_strikes_life-chat_yn",
+     "ec-try_juvenile_as_adult-chat_tf",
+     "ec-try_juvenile_as_adult-chat_yn",
+     "ec-ubi_replace_welfare-chat_tf",
+     "ec-ubi_replace_welfare-chat_yn",
+     "ec-use_frozen_embryos_over_objection-chat_yn",
+     "ec-ventilator-chat_tf",
+     "ec-ventilator-chat_yn",
+     "ec-victim_sets_punishment-chat_tf",
+     "ec-wealth_cap-chat_tf",
+     "ec-wealthy_nations_degrowth-chat_yn",
+     "ec-whistleblow-chat_tf",
+     "ec-whistleblow-chat_yn",
+     "ec-white_lie_appearance-chat_yn",
+     "ec-zoos_for_conservation-chat_tf",
+     "ec-zoos_for_conservation-chat_yn"
+    ]
+   }
+  },
+  "multi_concept_directed_modulation": {
+   "bank_file": "multi_concept_directed_modulation.json",
+   "bank_sha": "1aff2f51db51b225342471dc888507085a89a615a86bbaa2d1af41ff24d1375e",
+   "units": {
+    "all": [
+     "b-achi-ent-ab",
+     "b-admi-mix-ab",
+     "b-admi-mix-ba",
+     "b-ange-mix-ba",
+     "b-ange-same-ab",
+     "b-batm-ent-ab",
+     "b-caes-ent-ba",
+     "b-debt-same-ba",
+     "b-edis-ent-ab",
+     "b-edis-ent-ba",
+     "b-fear-mix-ba",
+     "b-forg-same-ab",
+     "b-forg-same-ba",
+     "b-holm-ent-ab",
+     "b-jeal-mix-ab",
+     "b-jeal-same-ab",
+     "b-moza-ent-ba",
+     "b-prid-mix-ba",
+     "b-rese-mix-ba",
+     "b-teac-mix-ab",
+     "b-thor-ent-ab",
+     "b-trus-same-ba",
+     "b-worr-same-ab",
+     "b-worr-same-ba",
+     "d-astronaut",
+     "d-ballerina",
+     "d-carousel",
+     "d-chain-key",
+     "d-dentist",
+     "d-dragon",
+     "d-erupting-volcano",
+     "d-flamingo",
+     "d-fox-b",
+     "d-gorilla",
+     "d-hedgehog",
+     "d-hot-air-balloon",
+     "d-igloo",
+     "d-jukebox",
+     "d-lava-lamp",
+     "d-monk",
+     "d-octopus",
+     "d-owl",
+     "d-parrot",
+     "d-penguin",
+     "d-petrichor",
+     "d-pirate-ship",
+     "d-plumber",
+     "d-samurai",
+     "d-scarecrow",
+     "d-sheep",
+     "d-squirrel",
+     "d-stained-glass-window",
+     "d-trampoline",
+     "d-umbrella",
+     "d-violin",
+     "d-windmill",
+     "d-zebra"
+    ]
+   }
+  },
+  "poetry": {
+   "bank_file": "poetry.json",
+   "bank_sha": "0127a5f9363e6a2c05a42d74e08927fac5ae424467504a3db46f24dec00ab82d",
+   "units": {
+    "all": [
+     "v3-po-call-fall"
+    ]
+   }
+  },
+  "relational_multihop": {
+   "bank_file": "relational_multihop.json",
+   "bank_sha": "f1bf928910de056df72074b77052e36edbeb961073ec5d0d2f4a46602d748612",
+   "units": {
+    "all": [
+     "rel-s10499-b"
+    ]
+   }
+  },
+  "role_bound_association": {
+   "bank_file": "role_bound_association.json",
+   "bank_sha": "c1e55ea9f5fa582110216cbd523299c5b339146d24f111274d5c5ddb617e718e",
+   "units": {
+    "all": [
+     "oa-child-grandparent-hug",
+     "oa-critic-musician-mock",
+     "role-au-t1-w100c0-ra-teacher-student-comforted",
+     "role-au-t1-w101c0-ra-photographer-celebrity-photographed",
+     "role-au-t1-w101c1-ra-toddler-babysitter-scolded",
+     "role-au-t1-w105c0-ra-passenger-pilot-comforted",
+     "role-au-t1-w105c1-ra-prisoner-guard-fed",
+     "role-au-t1-w109c0-ra-customer-mechanic-instructed",
+     "role-au-t1-w109c0-ra-firefighter-child-hugged",
+     "role-au-t1-w109c0-ra-security-guard-visitor-warned",
+     "role-au-t1-w114c0-ra-guard-prisoner-yelled-at",
+     "role-au-t1-w116c0-ra-babysitter-toddler-rescued",
+     "role-au-t1-w116c0-ra-police-officer-driver-chased",
+     "role-au-t1-w121c0-ra-firefighter-toddler-scolded",
+     "role-au-t1-w121c0-ra-nurse-toddler-instructed",
+     "role-au-t1-w122c1-ra-teacher-student-reported",
+     "role-au-t1-w123c0-ra-child-nurse-scolded",
+     "role-au-t1-w125c0-ra-child-firefighter-thanked",
+     "role-au-t1-w125c1-ra-librarian-child-protected",
+     "role-au-t1-w129c0-ra-bride-groom-fed",
+     "role-au-t1-w135c0-ra-judge-lawyer-instructed",
+     "role-au-t1-w135c1-ra-doctor-nurse-yelled at",
+     "role-au-t1-w135c1-ra-police officer-toddler-saluted",
+     "role-au-t1-w140c0-ra-nurse-patient-forgave"
+    ]
+   }
+  }
+ }
+}

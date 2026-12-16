@@ -1,0 +1,44 @@
+[
+ {
+  "id": "rel-s10499-a",
+  "scene": "s10499",
+  "stimulus": "Sasha's mechanic is Tatum. Tatum's cousin is Elliot. In other words, Elliot is Sasha's",
+  "names": [
+   "Sasha",
+   "Tatum",
+   "Elliot"
+  ],
+  "hop1": "mechanic",
+  "hop2": "cousin",
+  "gold": "mechanic's cousin",
+  "gold_alt": "cousin of Sasha's mechanic",
+  "flipped": "cousin's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s10499-b",
+  "scene": "s10499",
+  "stimulus": "Tatum's mechanic is Elliot. Sasha's cousin is Tatum. In other words, Elliot is Sasha's",
+  "names": [
+   "Sasha",
+   "Tatum",
+   "Elliot"
+  ],
+  "hop1": "cousin",
+  "hop2": "mechanic",
+  "gold": "cousin's mechanic",
+  "gold_alt": "mechanic of Sasha's cousin",
+  "flipped": "mechanic's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ }
+]

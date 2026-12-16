@@ -1,0 +1,15 @@
+{
+ "requests": 29107,
+ "model": "Qwen/Qwen3.5-2B",
+ "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+ "gpu": "B200",
+ "sampling": {
+  "n": 10,
+  "temperature": 0.7,
+  "top_p": 1.0
+ },
+ "max_tokens": 16,
+ "render_tail": "\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "load_s": 130.0,
+ "total_s": 278.5
+}

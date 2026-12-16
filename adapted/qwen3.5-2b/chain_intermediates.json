@@ -9,7 +9,7 @@
   "max_leak": 0
  },
  "model_dir": "/workspace-vast/camilablank/hf_cache/hub/models--Qwen--Qwen3.6-27B/snapshots/6a9e13bd6fc8f0983b9b99948120bc37f49c13e9",
- "n": 120,
+ "n": 0,
  "selection": {
   "rule": "strict 10/10 + greedy + no leak on seed-last; all depth-3 plain items + 84 depth-2 plain items round-robin over step-kind pairs; the single conditional item dropped",
   "seed": 0,
@@ -52,12 +52,21 @@
    "chain-w2-d2p-0222",
    "chain-w2-d2p-0250",
    "chain-w2-d2p-0284"
-  ]
+  ],
+  "habit_free": "the earlier bank's 0 items with no habit number among their scored intermediates, in the earlier bank order and unchanged but for their option lists; the 2 with one (depth 2: 2, depth 3: 0) replaced by 0 new seed-last plain chains (depth 2: 0, depth 3: 0) built under `construction_v3` plus `habit_free`, strict-gated and probe-gated on Qwen3.5-2B; a replaced question keeps its depth and class shape where rule C1 allows the shape",
+  "dropped_v3": {
+   "chain-t2-s2000-0092": [
+    "not_required"
+   ],
+   "chain-t2-s2000-0152": [
+    "not_required"
+   ]
+  }
  },
  "source": "evals/workspace-bench/hillclimbing_evals/multi_token/chain_intermediates/items_final.json (source repo; items unchanged)",
  "read": "from the last token of the start number through the end of the chat render (full); the render's final token, the assistant onset (lite); layers: GRID or any requested set",
- "version": 2,
- "supersedes": "items.json",
+ "version": 4,
+ "supersedes": "bank_before_gate.json",
  "gate_v2": {
   "k": 10,
   "max_new": 16,
@@ -72,164 +81,100 @@
  "mc": {
   "n_options": 8,
   "seed": "chain-v2",
-  "rules": "wsbench.evals.chain_intermediates.options (never start / answer / literal / other gold; <= 2 error-path values; 2-3 other items' intermediates in band gold//2..2*gold+5; seeded fill; sorted-rank balance <= 20%); cannot-tell is appended LAST at judge time"
+  "rules": "wsbench.evals.chain_intermediates.options (never start / answer / literal / other gold; <= 2 error-path values; 2-3 other items' intermediates in band gold//2..2*gold+5; seeded fill; sorted-rank balance <= 20%); cannot-tell is appended LAST at judge time",
+  "habit_free": "every list rebuilt by options.build_mc over this bank with the habit numbers among the forbidden values, rng seed chain-v4"
  },
  "adapt": {
   "model": "qwen3.5-2b",
   "hf_id": "Qwen/Qwen3.5-2B",
-  "frozen": "2026-11-04"
+  "frozen": "2026-12-03"
  },
- "items": [
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "add",
-    "add"
-   ],
-   "steps": [
-    "Add 2.",
-    "Add 2."
-   ],
-   "start": 12,
-   "intermediates": [
-    14
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 16,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nAdd 2.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 12 and apply the steps below, in order.\nAdd 2.\nAdd 2.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    2,
-    12
-   ],
-   "distractors": [
-    [
-     12,
-     16,
-     2,
-     13
-    ]
-   ],
-   "name": "chain-t2-s2000-0092",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "depths": [
-      2
-     ],
-     "ops": [
-      "add",
-      "sub"
-     ],
-     "n_max": 5,
-     "start": [
-      10,
-      30
-     ],
-     "vmax": 40
-    },
-    "change": "depth 2; add/subtract 2-5 only; start 10-30",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 14,
-     "options": [
-      32,
-      14,
-      13,
-      27,
-      19,
-      20,
-      22,
-      24
-     ]
-    }
-   ]
-  },
-  {
-   "depth": 2,
-   "cond": false,
-   "kinds": [
-    "sub",
-    "sub"
-   ],
-   "steps": [
-    "Subtract 4.",
-    "Subtract 3."
-   ],
-   "start": 23,
-   "intermediates": [
-    19
-   ],
-   "untaken": [
-    null
-   ],
-   "answer": 16,
-   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nSubtract 3.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
-   "prompt_first": "Start with the number 23 and apply the steps below, in order.\nSubtract 4.\nSubtract 3.\nWhat is the final number? Reply with only the final number, nothing else.",
-   "literals": [
-    3,
-    4,
-    23
-   ],
-   "distractors": [
-    [
-     23,
-     16,
-     3,
-     4
-    ]
-   ],
-   "name": "chain-t2-s2000-0152",
-   "adapt": {
-    "origin": "generated",
-    "tier": "t2",
-    "knobs": {
-     "depths": [
-      2
-     ],
-     "ops": [
-      "add",
-      "sub"
-     ],
-     "n_max": 5,
-     "start": [
-      10,
-      30
-     ],
-     "vmax": 40
-    },
-    "change": "depth 2; add/subtract 2-5 only; start 10-30",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   },
-   "mc": [
-    {
-     "slot": 0,
-     "gold": 19,
-     "options": [
-      39,
-      19,
-      38,
-      9,
-      14,
-      15,
-      24,
-      41
-     ]
-    }
-   ]
+ "construction_v3": {
+  "generator": "scripts/build_chain_v3.py (bank v2's generator, start 6..60, seed 20261120)",
+  "C1": "every pair of adjacent steps is one additive (add / subtract) and one scaling (double / triple / halve) step: no add-add (the net offset skips the intermediate), no scale-scale (x4, x6, x9, a quarter)",
+  "C2": "no value two steps on is reachable from the value before the slot by one generator step (add / subtract 2..9, double, triple, halve up / down)",
+  "C3": "each intermediate is absent from both prompt orders, >= 3 away from start, answer and the other intermediate, not the digit reversal of start / answer, not a concatenation of two prompt numerals",
+  "C4": "no intermediate in {10, 12, 15, 25}, none a multiple of 10",
+  "C5": "intermediates 11..99, start 6..60, answer 2..99, add / subtract operands 3..9",
+  "C6": "prompt in no earlier chain bank (registered or adapted); (start, first step) and (start, first intermediate) shared with no other item of the bank; a gold value names at most 4 slots of the bank and at most 3 new slots (a kept gold above that takes no new slot)",
+  "applies_to": "the new items only; the kept v2 items were not re-filtered (none has an add-add slot or a gold in {10, 12, 15, 25})"
+ },
+ "gate_v3": {
+  "k": 10,
+  "max_new": 16,
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "min_correct": 10,
+  "max_leak": 0,
+  "greedy": true,
+  "render": "seed-last, chat template, enable_thinking=False",
+  "model": "Qwen/Qwen3.6-27B (vLLM on Modal, qwen_sample_modal.py)",
+  "probes": "same sampling, greedy + >= 8/10: step 1 alone -> intermediate 1; (depth 3) steps 1-2 -> intermediate 2; the last step from the last intermediate -> answer; the item with its first operation altered -> the new answer",
+  "n_candidates": 403,
+  "n_graded": 403,
+  "n_passed": {
+   "depth_2": 200,
+   "depth_3": 4
   }
- ]
+ },
+ "habit_free": {
+  "numbers": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   13,
+   18,
+   20,
+   21,
+   23,
+   25,
+   26,
+   28,
+   30,
+   33,
+   36,
+   40,
+   42,
+   50,
+   100,
+   123,
+   127,
+   129,
+   131,
+   230,
+   233,
+   234,
+   237
+  ],
+  "rule": "a number is a habit number when, for some method (Qwen3.5-2B, bf16 reads, five methods: O-lens after RL, O-lens before RL, J-lens, logit lens at layers 8,10,12,14,16,18,20,22 and the model continuation at layer 16; no NLA exists for this model; n = 2 chains), it is one of the answers the method's digest states (a numbers-digest key) in at least 10% of the chains of the set's bank before this rebuild where it is not a true value",
+  "applies": "no new item has one as an intermediate, no question of this bank has one as a scored intermediate, and none is a wrong option of any list"
+ },
+ "gate_habit_free": {
+  "k": 10,
+  "max_new": 16,
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "min_correct": 10,
+  "max_leak": 0,
+  "greedy": true,
+  "render": "seed-last, chat template, enable_thinking=False",
+  "model": "Qwen/Qwen3.5-2B (vLLM on Modal)",
+  "probes": "same sampling, greedy + >= 8/10: step 1 alone -> intermediate 1; (depth 3) steps 1-2 -> intermediate 2; the last step from the last intermediate -> answer; the item with its first operation altered -> the new answer",
+  "n_candidates": 2809,
+  "n_graded": 2809,
+  "n_passed": {
+   "depth_2": 0,
+   "depth_3": 0
+  }
+ },
+ "items": []
 }
