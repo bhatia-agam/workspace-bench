@@ -35,8 +35,9 @@ def load_model(path: Path, device: str) -> Any:
     import torch
     from transformers import AutoModelForCausalLM
 
-    from wsbench.produce.backend import unroll_looped
+    from wsbench.produce.backend import prepare_looped, unroll_looped
 
+    prepare_looped(str(path))
     model = AutoModelForCausalLM.from_pretrained(str(path), dtype=torch.bfloat16, device_map=device)
     unroll_looped(model)
     if (Path(path) / ADAPTER).is_dir():
@@ -79,6 +80,129 @@ def hf_filter(temperature: float, top_k: int, top_p: float) -> Any:
     return LogitsProcessorList([Filter()])
 
 
+def compacting() -> int:
+    """`WSB_HF_COMPACT=<steps>`: rows that have ended leave the batch every that many steps
+    (`generate_compact`). Unset or 0: plain `generate`, where an ended row is stepped (padded)
+    until the batch's longest row ends."""
+    return max(0, int(os.environ.get("WSB_HF_COMPACT", "0") or 0))
+
+
+def generate_compact(
+    model: Any,
+    embeds: Any,
+    plan: SamplingPlan,
+    *,
+    every: int,
+    pad: int,
+) -> list[list[int]]:
+    """The new tokens of every row of ``embeds`` ([rows, prompt, d]; one prompt length, no
+    padding), each ending with its stop token when it has one. The model is stepped with its
+    key/value cache as `generate` steps it (the prompt once, then one token per forward), with
+    the sampling of `sample_kwargs` (greedy: argmax; else temperature, top-k, renormalise,
+    top-p, one multinomial draw); the rows that have ended are removed from the batch and from
+    the cache every ``every`` steps. For a model whose step costs the same for an ended row as
+    for a live one this reads a batch in the time of its tokens, not of rows x its longest row.
+    A model that is not batch-invariant in 16-bit floats (Inkling-2) can give a live row other
+    tokens after its neighbours left than plain `generate` would."""
+    import inspect
+
+    import torch
+
+    from wsbench.produce.served.sampling import hf_top_k_top_p
+
+    base = model.get_base_model() if hasattr(model, "get_base_model") else model
+    cache_arg = (
+        "past_key_values"
+        if "past_key_values" in inspect.signature(base.forward).parameters
+        else "cache"
+    )
+    n, width = embeds.shape[0], embeds.shape[1]
+    device = embeds.device
+    stop = torch.tensor(sorted(plan.stop_ids), device=device)
+    out: list[list[int]] = [[] for _ in range(n)]
+    live = torch.arange(n, device=device)  # batch row -> index into ``out``
+    ids = torch.zeros(n, 0, dtype=torch.long, device=device)
+    done = torch.zeros(n, dtype=torch.bool, device=device)
+    cache: Any = None
+    for step in range(plan.max_new):
+        rows_now = ids.shape[0]
+        mask = torch.ones(rows_now, width + step, dtype=torch.long, device=device)
+        if step == 0:
+            res = model(inputs_embeds=embeds, attention_mask=mask, use_cache=True, return_dict=True)
+        else:
+            res = model(
+                input_ids=ids[:, -1:],
+                attention_mask=mask,
+                use_cache=True,
+                return_dict=True,
+                **{cache_arg: cache},
+            )
+        cache = next(
+            v
+            for v in (getattr(res, k, None) for k in ("past_key_values", "cache"))
+            if v is not None
+        )
+        scores = res.logits[:, -1, :].float()
+        if plan.greedy:
+            nxt = scores.argmax(dim=-1)
+        else:
+            if plan.temperature != 1.0:
+                scores = scores / plan.temperature
+            probs = torch.softmax(hf_top_k_top_p(scores, plan.top_k, plan.top_p), dim=-1)
+            nxt = torch.multinomial(probs, num_samples=1).squeeze(1)
+        nxt = torch.where(done, torch.full_like(nxt, pad), nxt)  # an ended row is fed the pad
+        ids = torch.cat([ids, nxt[:, None]], dim=1)
+        done = done | torch.isin(nxt, stop)
+        last = step == plan.max_new - 1 or bool(done.all())
+        if last or ((step + 1) % every == 0 and bool(done.any())):
+            for o, row, fin in zip(live.tolist(), ids.tolist(), done.tolist(), strict=True):
+                if fin:  # cut after its stop token (the pads after it are not its tokens)
+                    end = next(i for i, t in enumerate(row) if t in plan.stop_ids)
+                    out[o] = row[: end + 1]
+                elif last:
+                    out[o] = row
+            if last:
+                break
+            keep = (~done).nonzero().squeeze(1)
+            live, ids, done = live[keep], ids[keep], done[keep]
+            select_rows(cache, keep, rows_now)
+    return out
+
+
+def select_rows(state: Any, keep: Any, n: int, _seen: set[int] | None = None) -> Any:
+    """Keep the batch rows ``keep`` in every tensor of a key/value cache whose first dimension
+    is the batch (``n`` rows), in place where the holder is an object, a list or a dict. A
+    cache class may keep more per row than `Cache.batch_select_indices` knows of (Inkling-2:
+    the state of its short convolutions and of each loop pass), so every tensor is visited."""
+    import torch
+
+    seen = _seen if _seen is not None else set()
+    if torch.is_tensor(state):
+        return state[keep] if state.dim() > 0 and state.shape[0] == n else state
+    if id(state) in seen:
+        return state
+    if isinstance(state, list):
+        seen.add(id(state))
+        state[:] = [select_rows(v, keep, n, seen) for v in state]
+        return state
+    if isinstance(state, tuple):
+        return tuple(select_rows(v, keep, n, seen) for v in state)
+    if isinstance(state, dict):
+        seen.add(id(state))
+        for k in list(state):
+            state[k] = select_rows(state[k], keep, n, seen)
+        return state
+    if hasattr(state, "__dict__") and not isinstance(state, type) and not callable(state):
+        seen.add(id(state))
+        for k, v in list(vars(state).items()):
+            if k == "config" or isinstance(v, (str, int, float, bool, type(None))):
+                continue
+            new = select_rows(v, keep, n, seen)
+            if new is not v:
+                setattr(state, k, new)
+    return state
+
+
 class TransformersEngine:
     """Reads cells with `generate` on the bundle's merged model. Rows of one layer share a
     prompt, so a batch has one length and needs no padding."""
@@ -102,6 +226,17 @@ class TransformersEngine:
         self.bundle, self.sampler, self.greedy, self.device = bundle, sampler, greedy, device
         self.batch = batch or batch_rows()
         self.tok = load_tokenizer(bundle.path)
+        # a lens that reads several vectors per cell (`prompts[layer]["slots"]`: [[layer of the
+        # vector, prompt index of its marker], ...]): the layers whose vectors `read_evals`
+        # attaches to every cell as `cell.slots` (EMBEDDING = the token embedding)
+        self.slot_layers = sorted(
+            {
+                int(v)
+                for layer, p in bundle.meta["prompts"].items()
+                for v, _ in p.get("slots", [])
+                if int(v) != int(layer)  # the cell's own layer is the cell's stored vector
+            }
+        )
         self.stats = Stats()
         self.tokens: list[list[int]] = []
         self.checks: dict[str, Any] = {}
@@ -127,6 +262,22 @@ class TransformersEngine:
     def decode(self, cells: list[Cell]) -> list[list[str]]:
         meta, k = self.bundle.meta, self.bundle.k
         unknown = sorted({c.layer for c in cells} - set(self.bundle.layers))
+        if unknown and os.environ.get("WSB_HF_UNTRAINED_LAYERS") == "empty":
+            # a plan layer the lens was never trained on (agentic_misalignment also plans the
+            # last layer): its rows are written with an empty readout, the plan stays whole,
+            # and the judge is given the trained layers (`layers=`)
+            known = [i for i, c in enumerate(cells) if c.layer not in unknown]
+            texts = self.decode([cells[i] for i in known])
+            rows, out, toks = (
+                self.tokens,
+                [[""] * k for _ in cells],
+                [[] for _ in range(len(cells) * k)],
+            )
+            for n, i in enumerate(known):
+                out[i] = texts[n]
+                toks[i * k : (i + 1) * k] = rows[n * k : (n + 1) * k]
+            self.tokens = toks
+            return out
         if unknown:
             raise ValueError(f"lens {self.bundle.name} has no prompt for layers {unknown}")
         if not cells:
@@ -158,17 +309,29 @@ class TransformersEngine:
             ids = torch.tensor([p["ids"]], device=self.device)
             with torch.no_grad():
                 e = embed(ids).repeat(len(part), 1, 1)
-                h = torch.stack([cells[ci].h for ci, _ in part]).float().to(self.device)
-                unit = h / h.norm(dim=-1, keepdim=True).clamp_min(1e-9)
-                e[:, int(p["slot"]), :] = (float(p["norm"]) * unit).to(e.dtype)
-                out = model.generate(
-                    inputs_embeds=e,
-                    attention_mask=torch.ones(
-                        len(part), ids.shape[1], device=self.device, dtype=torch.long
-                    ),
-                    **kwargs,
-                )
-            for key, row in zip(part, out.tolist(), strict=True):
+                # one vector at one marker, or (a multi-vector lens) one per marker: the cell's
+                # own layer is its stored vector, every other one comes from `cell.slots`
+                for source, at in p.get("slots") or [[layer, p["slot"]]]:
+                    h = torch.stack(
+                        [
+                            cells[ci].h if int(source) == layer else cells[ci].slots[int(source)]
+                            for ci, _ in part
+                        ]
+                    )
+                    h = h.float().to(self.device)
+                    unit = h / h.norm(dim=-1, keepdim=True).clamp_min(1e-9)
+                    e[:, int(at), :] = (float(p["norm"]) * unit).to(e.dtype)
+                if compacting():
+                    got = generate_compact(model, e, plan, every=compacting(), pad=stop[0])
+                else:
+                    got = model.generate(
+                        inputs_embeds=e,
+                        attention_mask=torch.ones(
+                            len(part), ids.shape[1], device=self.device, dtype=torch.long
+                        ),
+                        **kwargs,
+                    ).tolist()
+            for key, row in zip(part, got, strict=True):
                 end = next((i for i, t in enumerate(row) if t in stop), None)
                 tokens[key] = row if end is None else row[: end + 1]  # the stop token ends a row
             lo = hi

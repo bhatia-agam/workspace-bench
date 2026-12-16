@@ -142,6 +142,7 @@ def read_evals(
         part = st.shard(j.specs, shard, shards)[: limit or None]
         cells, counts = st.cells_for(store, j.family, part, tokenizer, pull=pull, backend=subject)
         print(counts.line(j.family), flush=True)
+        attach_slots(cells, part, j.family, engine, store, tokenizer, subject)
         loaded.append((j, target, cells, counts))
     if subject is not None and hasattr(subject, "release"):
         subject.release()  # the engine needs the GPU the subject model was on
@@ -196,6 +197,46 @@ def read_evals(
     if pack:
         flush()
     return done
+
+
+SLOTS = "slots"  # the side store, under the residual store's root, of a multi-vector lens
+
+
+def slot_store(store: st.Store) -> st.Store:
+    """Where the extra vectors of a lens that reads several vectors per cell are kept: a store
+    of its own under ``<root>/slots`` (same revision and dtype), whose plan rows are the eval's
+    rows at the lens's slot layers. The residual store itself holds the plan layers only."""
+    return st.Store(Path(store.root) / SLOTS, store.revision, store.dtype)
+
+
+def slot_specs(specs: Sequence[ReadSpec], layers: Sequence[int]) -> list[ReadSpec]:
+    import dataclasses
+
+    return [dataclasses.replace(s, layers=[int(x) for x in layers]) for s in specs]
+
+
+def attach_slots(
+    cells: Sequence[st.Cell],
+    specs: Sequence[ReadSpec],
+    family: str,
+    engine: Any,
+    store: st.Store,
+    tokenizer: Any,
+    subject: Any = None,
+) -> None:
+    """For an engine whose lens reads several vectors per cell (``engine.slot_layers``): give
+    every cell ``slots`` = {slot layer: the vector at the cell's item and position}, from the
+    side store (`slot_store`; `scripts/looped_slot_capture.py` fills it). Any other engine:
+    nothing happens."""
+    layers = list(getattr(engine, "slot_layers", None) or [])
+    if not layers or not cells:
+        return
+    extra, _ = st.cells_for(
+        slot_store(store), family, slot_specs(specs, layers), tokenizer, backend=subject
+    )
+    by = {(c.id, c.pos, c.layer): c.h for c in extra}
+    for c in cells:
+        c.slots = {v: by[(c.id, c.pos, v)] for v in layers}  # type: ignore[attr-defined]
 
 
 def read_continuations(
