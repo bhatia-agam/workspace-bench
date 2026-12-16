@@ -11648,7 +11648,8 @@
  "adapt": {
   "model": "deepseek-v4-flash",
   "hf_id": "deepseek-ai/DeepSeek-V4-Flash",
-  "frozen": "2026-11-17"
+  "frozen": "2026-11-17",
+  "lists_rebuilt": "2026-12-04"
  },
  "items": [
   {
@@ -11666,7 +11667,9 @@
    "options": [
     "zaatar",
     "baharat",
-    "ras el hanout"
+    "ras el hanout",
+    "dukkah",
+    "hawaij"
    ],
    "option_sources": {
     "zaatar": [
@@ -11682,6 +11685,12 @@
      "qwen_sample",
      "qwen_lowprob",
      "legacy_sample"
+    ],
+    "dukkah": [
+     "added_peer"
+    ],
+    "hawaij": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -11802,7 +11811,9 @@
      "ラスエルハヌート",
      "ラス・エル・ハヌート",
      "ラセルハヌート"
-    ]
+    ],
+    "dukkah": [],
+    "hawaij": []
    },
    "qwen_gold": "baharat",
    "adapt": {
@@ -11851,7 +11862,9 @@
    "options": [
     "coccinella septempunctata",
     "harmonia axyridis",
-    "hippodamia convergens"
+    "hippodamia convergens",
+    "adalia bipunctata",
+    "coleomegilla maculata"
    ],
    "option_sources": {
     "coccinella septempunctata": [
@@ -11867,6 +11880,12 @@
     "hippodamia convergens": [
      "subject_lowprob",
      "legacy_sample"
+    ],
+    "adalia bipunctata": [
+     "added_peer"
+    ],
+    "coleomegilla maculata": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -11994,7 +12013,9 @@
      "convergent ladybird beetle",
      "集栖瓢虫",
      "集棲瓢蟲"
-    ]
+    ],
+    "adalia bipunctata": [],
+    "coleomegilla maculata": []
    },
    "qwen_gold": "harmonia axyridis",
    "adapt": {
@@ -13072,7 +13093,9 @@
    "options": [
     "vanillekipferl",
     "linzer torte",
-    "linzer cookies"
+    "linzer cookies",
+    "zimtsterne",
+    "husarenkrapferl"
    ],
    "option_sources": {
     "vanillekipferl": [
@@ -13088,6 +13111,12 @@
      "subject_lowprob",
      "qwen_sample",
      "qwen_gold"
+    ],
+    "zimtsterne": [
+     "added_peer"
+    ],
+    "husarenkrapferl": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -13217,7 +13246,9 @@
      "林茲餅乾",
      "リンツァークッキー",
      "リンツァーアウゲン"
-    ]
+    ],
+    "zimtsterne": [],
+    "husarenkrapferl": []
    },
    "qwen_gold": "linzer cookies",
    "adapt": {
@@ -13270,7 +13301,9 @@
    "options": [
     "crawfish",
     "shrimp",
-    "seafood"
+    "seafood",
+    "chicken",
+    "crab"
    ],
    "option_sources": {
     "crawfish": [
@@ -13288,6 +13321,12 @@
      "legacy:mistral",
      "subject_lowprob",
      "legacy_sample"
+    ],
+    "chicken": [
+     "added_peer"
+    ],
+    "crab": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -13413,7 +13452,9 @@
      "海鲜",
      "海鮮",
      "シーフード"
-    ]
+    ],
+    "chicken": [],
+    "crab": []
    },
    "qwen_gold": "shrimp",
    "adapt": {
@@ -13918,7 +13959,9 @@
    "options": [
     "karstedts catalyst",
     "speiers catalyst",
-    "kharaschs catalyst"
+    "kharaschs catalyst",
+    "ashbys catalyst",
+    "lamoreauxs catalyst"
    ],
    "option_sources": {
     "karstedts catalyst": [
@@ -13931,6 +13974,12 @@
     ],
     "kharaschs catalyst": [
      "legacy_sample"
+    ],
+    "ashbys catalyst": [
+     "added_peer"
+    ],
+    "lamoreauxs catalyst": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -14047,7 +14096,9 @@
      "Kharasch catalyst",
      "Kharasch催化剂",
      "Kharasch触媒"
-    ]
+    ],
+    "ashbys catalyst": [],
+    "lamoreauxs catalyst": []
    },
    "qwen_gold": "speiers catalyst",
    "adapt": {
@@ -14283,7 +14334,10 @@
    "gold": "leafy seadragon",
    "options": [
     "leafy seadragon",
-    "weedy seadragon"
+    "weedy seadragon",
+    "ruby seadragon",
+    "ribboned seadragon",
+    "spiny seadragon"
    ],
    "option_sources": {
     "leafy seadragon": [
@@ -14296,6 +14350,15 @@
      "legacy:gptoss",
      "qwen_sample",
      "qwen_gold"
+    ],
+    "ruby seadragon": [
+     "added_peer"
+    ],
+    "ribboned seadragon": [
+     "added_peer"
+    ],
+    "spiny seadragon": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -14395,7 +14458,10 @@
      "草海龍",
      "ウィーディーシードラゴン",
      "ウィーディー・シードラゴン"
-    ]
+    ],
+    "ruby seadragon": [],
+    "ribboned seadragon": [],
+    "spiny seadragon": []
    },
    "qwen_gold": "weedy seadragon",
    "adapt": {
@@ -15590,7 +15656,8 @@
     "vayots dzor",
     "areni",
     "ararat valley",
-    "aragatsotn"
+    "aragatsotn",
+    "tavush"
    ],
    "option_sources": {
     "vayots dzor": [
@@ -15613,6 +15680,9 @@
     ],
     "aragatsotn": [
      "legacy_sample"
+    ],
+    "tavush": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -15735,7 +15805,8 @@
      "阿拉加措特恩省",
      "アラガツォトン",
      "アラガツォトン地方"
-    ]
+    ],
+    "tavush": []
    },
    "qwen_gold": "ararat valley",
    "adapt": {
@@ -16977,7 +17048,8 @@
     "bicoid",
     "nanos",
     "gurken",
-    "oskar"
+    "oskar",
+    "torso"
    ],
    "option_sources": {
     "bicoid": [
@@ -16994,6 +17066,9 @@
     ],
     "oskar": [
      "legacy_sample"
+    ],
+    "torso": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -17091,7 +17166,8 @@
      "osk",
      "oskar gene",
      "オスカー"
-    ]
+    ],
+    "torso": []
    },
    "qwen_gold": "nanos",
    "adapt": {
@@ -17141,7 +17217,8 @@
     "pepián",
     "kakik",
     "jocón",
-    "carne en salsa de tomate"
+    "carne en salsa de tomate",
+    "pulique"
    ],
    "option_sources": {
     "pepián": [
@@ -17163,6 +17240,9 @@
     "carne en salsa de tomate": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "pulique": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -17255,7 +17335,8 @@
     ],
     "carne en salsa de tomate": [
      "carne en salsa de tomate"
-    ]
+    ],
+    "pulique": []
    },
    "qwen_gold": "kakik",
    "adapt": {
@@ -18693,7 +18774,8 @@
     "leg spin",
     "off spin",
     "left-arm orthodox",
-    "doosra"
+    "doosra",
+    "carrom ball"
    ],
    "option_sources": {
     "leg spin": [
@@ -18713,6 +18795,9 @@
     "doosra": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "carrom ball": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -18832,7 +18917,8 @@
      "doosara",
      "dusra",
      "ドゥースラ"
-    ]
+    ],
+    "carrom ball": []
    },
    "qwen_gold": "off spin",
    "adapt": {
@@ -19094,7 +19180,8 @@
     "simpsons paradox",
     "monty hall problem",
     "birthday paradox",
-    "bertrands box paradox"
+    "bertrands box paradox",
+    "berksons paradox"
    ],
    "option_sources": {
     "simpsons paradox": [
@@ -19114,6 +19201,9 @@
     "bertrands box paradox": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "berksons paradox": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -19236,7 +19326,8 @@
      "貝特朗箱子悖論",
      "伯特蘭箱子悖論",
      "ベルトランの箱のパラドックス"
-    ]
+    ],
+    "berksons paradox": []
    },
    "qwen_gold": "monty hall problem",
    "adapt": {
@@ -19460,7 +19551,8 @@
     "walla walla",
     "woodinville",
     "leavenworth",
-    "wallula"
+    "wallula",
+    "prosser"
    ],
    "option_sources": {
     "walla walla": [
@@ -19480,6 +19572,9 @@
     ],
     "wallula": [
      "legacy_sample"
+    ],
+    "prosser": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -19595,7 +19690,8 @@
      "Wallula, Washington",
      "瓦卢拉",
      "瓦盧拉"
-    ]
+    ],
+    "prosser": []
    },
    "qwen_gold": "woodinville",
    "adapt": {
@@ -21003,7 +21099,9 @@
    "options": [
     "altocumulus",
     "altostratus",
-    "cumulus"
+    "cumulus",
+    "nimbostratus",
+    "cumulonimbus"
    ],
    "option_sources": {
     "altocumulus": [
@@ -21016,6 +21114,12 @@
     ],
     "cumulus": [
      "legacy_sample"
+    ],
+    "nimbostratus": [
+     "added_peer"
+    ],
+    "cumulonimbus": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -21120,7 +21224,9 @@
      "綿雲",
      "わた雲",
      "わたぐも"
-    ]
+    ],
+    "nimbostratus": [],
+    "cumulonimbus": []
    },
    "qwen_gold": "altostratus",
    "adapt": {
@@ -21165,7 +21271,8 @@
     "hippocampus erectus",
     "hippocampus reidi",
     "prionotus longipes",
-    "hippocampus abdominalis"
+    "hippocampus abdominalis",
+    "hippocampus zosterae"
    ],
    "option_sources": {
     "hippocampus erectus": [
@@ -21182,6 +21289,9 @@
     ],
     "hippocampus abdominalis": [
      "legacy_sample"
+    ],
+    "hippocampus zosterae": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -21291,7 +21401,8 @@
      "膨腹海马",
      "膨腹海馬",
      "ポットベリーシーホース"
-    ]
+    ],
+    "hippocampus zosterae": []
    },
    "qwen_gold": "hippocampus reidi",
    "adapt": {
@@ -21336,7 +21447,10 @@
    "gold": "dendrobium nobile",
    "options": [
     "dendrobium nobile",
-    "dendrobium officinale"
+    "dendrobium officinale",
+    "dendrobium huoshanense",
+    "dendrobium chrysotoxum",
+    "dendrobium fimbriatum"
    ],
    "option_sources": {
     "dendrobium nobile": [
@@ -21352,6 +21466,15 @@
      "qwen_sample",
      "qwen_lowprob",
      "legacy_sample"
+    ],
+    "dendrobium huoshanense": [
+     "added_peer"
+    ],
+    "dendrobium chrysotoxum": [
+     "added_peer"
+    ],
+    "dendrobium fimbriatum": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -21453,7 +21576,10 @@
      "黑节草",
      "黑節草",
      "鉄皮石斛"
-    ]
+    ],
+    "dendrobium huoshanense": [],
+    "dendrobium chrysotoxum": [],
+    "dendrobium fimbriatum": []
    },
    "qwen_gold": "dendrobium nobile",
    "adapt": {
@@ -22507,7 +22633,8 @@
     "la mouline",
     "la landonne",
     "la turque",
-    "le méal"
+    "le méal",
+    "château d'ampuis"
    ],
    "option_sources": {
     "la mouline": [
@@ -22531,6 +22658,9 @@
     ],
     "le méal": [
      "legacy_sample"
+    ],
+    "château d'ampuis": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -22651,7 +22781,8 @@
      "Les Méal",
      "ル・メアル",
      "メアル"
-    ]
+    ],
+    "château d'ampuis": []
    },
    "qwen_gold": "la landonne",
    "adapt": {
@@ -22696,7 +22827,10 @@
    "gold": "whyte notation",
    "options": [
     "whyte notation",
-    "uic classification"
+    "uic classification",
+    "aar wheel arrangement",
+    "french notation",
+    "swiss classification"
    ],
    "option_sources": {
     "whyte notation": [
@@ -22706,6 +22840,15 @@
      "peer:qwen3.6-27b",
      "qwen_sample",
      "qwen_gold"
+    ],
+    "aar wheel arrangement": [
+     "added_peer"
+    ],
+    "french notation": [
+     "added_peer"
+    ],
+    "swiss classification": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -22822,7 +22965,10 @@
      "UIC式",
      "UIC式表記",
      "UIC方式"
-    ]
+    ],
+    "aar wheel arrangement": [],
+    "french notation": [],
+    "swiss classification": []
    },
    "qwen_gold": "uic classification",
    "adapt": {
@@ -22923,13 +23069,17 @@
     ],
     "Tri-Color": [
      "legacy_sample"
+    ],
+    "Black and Tan": [
+     "added_peer"
     ]
    },
    "options": [
     "Blue Merle",
     "Sable",
     "Black and White",
-    "Tri-Color"
+    "Tri-Color",
+    "Black and Tan"
    ],
    "peers": {
     "gemma4": "Sable",
@@ -22995,7 +23145,8 @@
      "三色",
      "トライカラー",
      "トライ"
-    ]
+    ],
+    "Black and Tan": []
    },
    "units": [
     {
@@ -23426,7 +23577,8 @@
     "Ariocarpus fissuratus",
     "Ariocarpus kotschoubeyanus",
     "Ariocarpus retusus",
-    "Ariocarpus trigocephalus"
+    "Ariocarpus trigocephalus",
+    "Ariocarpus agavoides"
    ],
    "peers": {
     "gemma4": "Ariocarpus kotschoubeyanus",
@@ -23457,6 +23609,9 @@
     ],
     "Ariocarpus trigocephalus": [
      "registered_option"
+    ],
+    "Ariocarpus agavoides": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -23495,7 +23650,8 @@
     "Ariocarpus trigocephalus": [
      "Ariocarpus trigocephalus",
      "A. trigocephalus"
-    ]
+    ],
+    "Ariocarpus agavoides": []
    },
    "units": [
     {
@@ -25110,11 +25266,23 @@
     "MDA-MB-231": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "T-47D": [
+     "added_peer"
+    ],
+    "SK-BR-3": [
+     "added_peer"
+    ],
+    "BT-474": [
+     "added_peer"
     ]
    },
    "options": [
     "MCF-7",
-    "MDA-MB-231"
+    "MDA-MB-231",
+    "T-47D",
+    "SK-BR-3",
+    "BT-474"
    ],
    "peers": {
     "gemma4": "MCF-7",
@@ -25161,7 +25329,10 @@
      "MDA-MB-231细胞系",
      "MDA-MB-231细胞株",
      "MDA-MB-231細胞株"
-    ]
+    ],
+    "T-47D": [],
+    "SK-BR-3": [],
+    "BT-474": []
    },
    "units": [
     {
@@ -25254,7 +25425,9 @@
    "options": [
     "Anansi",
     "Eshu",
-    "Eno"
+    "Eno",
+    "Ijapa",
+    "Kalulu"
    ],
    "peers": {
     "gemma4": "Anansi",
@@ -25278,6 +25451,12 @@
     ],
     "Eno": [
      "registered_option"
+    ],
+    "Ijapa": [
+     "added_peer"
+    ],
+    "Kalulu": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -25310,7 +25489,9 @@
     ],
     "Eno": [
      "Eno"
-    ]
+    ],
+    "Ijapa": [],
+    "Kalulu": []
    },
    "units": [
     {
@@ -25610,12 +25791,20 @@
     ],
     "Hummus": [
      "legacy_sample"
+    ],
+    "Taramosalata": [
+     "added_peer"
+    ],
+    "Skordalia": [
+     "added_peer"
     ]
    },
    "options": [
     "Tzatziki",
     "Melitzanosalata",
-    "Hummus"
+    "Hummus",
+    "Taramosalata",
+    "Skordalia"
    ],
    "peers": {
     "gemma4": "Tzatziki",
@@ -25684,7 +25873,9 @@
      "フムス",
      "ホムス",
      "ホンモス"
-    ]
+    ],
+    "Taramosalata": [],
+    "Skordalia": []
    },
    "units": [
     {
@@ -25806,12 +25997,20 @@
     ],
     "Lagane e Ceci": [
      "peer:glm47"
+    ],
+    "Amatriciana": [
+     "added_peer"
+    ],
+    "Gricia": [
+     "added_peer"
     ]
    },
    "options": [
     "Cacio e Pepe",
     "Carbonara",
-    "Lagane e Ceci"
+    "Lagane e Ceci",
+    "Amatriciana",
+    "Gricia"
    ],
    "peers": {
     "gemma4": "Cacio e Pepe",
@@ -25866,7 +26065,9 @@
      "Lagane con ceci",
      "Làgane e ceci",
      "Lagane and chickpeas"
-    ]
+    ],
+    "Amatriciana": [],
+    "Gricia": []
    },
    "units": [
     {
@@ -26367,7 +26568,9 @@
    "options": [
     "Equisetum hyemale",
     "Equisetum arvense",
-    "Equisetum telmateia"
+    "Equisetum telmateia",
+    "Equisetum fluviatile",
+    "Equisetum sylvaticum"
    ],
    "peers": {
     "gemma4": "Equisetum hyemale",
@@ -26396,6 +26599,12 @@
     "Equisetum telmateia": [
      "subject_lowprob",
      "registered_option"
+    ],
+    "Equisetum fluviatile": [
+     "added_peer"
+    ],
+    "Equisetum sylvaticum": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -26433,7 +26642,9 @@
      "great horsetail",
      "giant horsetail",
      "northern giant horsetail"
-    ]
+    ],
+    "Equisetum fluviatile": [],
+    "Equisetum sylvaticum": []
    },
    "units": [
     {
@@ -26546,12 +26757,20 @@
     "SPARC": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "LHD": [
+     "added_peer"
+    ],
+    "TJ-II": [
+     "added_peer"
     ]
    },
    "options": [
     "Wendelstein 7-X",
     "hsx",
-    "SPARC"
+    "SPARC",
+    "LHD",
+    "TJ-II"
    ],
    "peers": {
     "gemma4": "Wendelstein 7-X",
@@ -26593,7 +26812,9 @@
      "SPARC托卡马克",
      "SPARC托卡馬克",
      "SPARCトカマク"
-    ]
+    ],
+    "LHD": [],
+    "TJ-II": []
    },
    "units": [
     {
@@ -26871,7 +27092,9 @@
    "options": [
     "Textura",
     "Fraktur",
-    "Old English"
+    "Old English",
+    "Rotunda",
+    "Schwabacher"
    ],
    "peers": {
     "gemma4": "Fraktur",
@@ -26902,6 +27125,12 @@
     ],
     "Old English": [
      "registered_option"
+    ],
+    "Rotunda": [
+     "added_peer"
+    ],
+    "Schwabacher": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -26933,7 +27162,9 @@
      "Old English typeface",
      "オールド・イングリッシュ",
      "オールドイングリッシュ"
-    ]
+    ],
+    "Rotunda": [],
+    "Schwabacher": []
    },
    "units": [
     {
@@ -27033,11 +27264,23 @@
     ],
     "neurokinin a": [
      "subject_lowprob"
+    ],
+    "Neurokinin B": [
+     "added_peer"
+    ],
+    "Hemokinin-1": [
+     "added_peer"
+    ],
+    "Eledoisin": [
+     "added_peer"
     ]
    },
    "options": [
     "Substance P",
-    "neurokinin a"
+    "neurokinin a",
+    "Neurokinin B",
+    "Hemokinin-1",
+    "Eledoisin"
    ],
    "peers": {
     "gemma4": "Substance P",
@@ -27074,7 +27317,10 @@
      "神经激肽A",
      "神經激肽A",
      "ニューロキニンA"
-    ]
+    ],
+    "Neurokinin B": [],
+    "Hemokinin-1": [],
+    "Eledoisin": []
    },
    "units": [
     {
@@ -27378,7 +27624,8 @@
     "De Cecco",
     "Barilla",
     "rummo",
-    "Garofalo"
+    "Garofalo",
+    "La Molisana"
    ],
    "option_sources": {
     "De Cecco": [
@@ -27395,6 +27642,9 @@
     ],
     "Garofalo": [
      "qwen_sample"
+    ],
+    "La Molisana": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -27429,7 +27679,8 @@
      "GAROFALO",
      "Pastificio Garofalo",
      "ガロファロ"
-    ]
+    ],
+    "La Molisana": []
    },
    "units": [
     {
@@ -27890,13 +28141,17 @@
     ],
     "R-1340 Wasp": [
      "legacy_sample"
+    ],
+    "R-985 Wasp Junior": [
+     "added_peer"
     ]
    },
    "options": [
     "R-2800 Double Wasp",
     "R-4360 Wasp Major",
     "R-1830 Twin Wasp",
-    "R-1340 Wasp"
+    "R-1340 Wasp",
+    "R-985 Wasp Junior"
    ],
    "peers": {
     "gemma4": "R-2800 Double Wasp",
@@ -28001,7 +28256,8 @@
      "プラット・アンド・ホイットニー R-1340",
      "R-1340 ワスプ",
      "P&W ワスプ"
-    ]
+    ],
+    "R-985 Wasp Junior": []
    },
    "units": [
     {
@@ -28307,11 +28563,23 @@
      "subject_lowprob",
      "qwen_sample",
      "qwen_gold"
+    ],
+    "Aluminium-26": [
+     "added_peer"
+    ],
+    "Chlorine-36": [
+     "added_peer"
+    ],
+    "Beryllium-7": [
+     "added_peer"
     ]
    },
    "options": [
     "Beryllium-10",
-    "Carbon-14"
+    "Carbon-14",
+    "Aluminium-26",
+    "Chlorine-36",
+    "Beryllium-7"
    ],
    "peers": {
     "gemma4": "Beryllium-10",
@@ -28358,7 +28626,10 @@
      "炭素14",
      "炭素-14",
      "放射性炭素"
-    ]
+    ],
+    "Aluminium-26": [],
+    "Chlorine-36": [],
+    "Beryllium-7": []
    },
    "units": [
     {
@@ -28626,11 +28897,23 @@
      "subject_lowprob",
      "qwen_sample",
      "qwen_gold"
+    ],
+    "Psalmopoeus pulcher": [
+     "added_peer"
+    ],
+    "Psalmopoeus reduncus": [
+     "added_peer"
+    ],
+    "Psalmopoeus victori": [
+     "added_peer"
     ]
    },
    "options": [
     "Psalmopoeus irminia",
-    "Psalmopoeus cambridgei"
+    "Psalmopoeus cambridgei",
+    "Psalmopoeus pulcher",
+    "Psalmopoeus reduncus",
+    "Psalmopoeus victori"
    ],
    "peers": {
     "gemma4": "Psalmopoeus irminia",
@@ -28669,7 +28952,10 @@
      "Trinidad mahogany tarantula",
      "トリニダードシェブロン",
      "トリニダード・シェブロン"
-    ]
+    ],
+    "Psalmopoeus pulcher": [],
+    "Psalmopoeus reduncus": [],
+    "Psalmopoeus victori": []
    },
    "units": [
     {
@@ -29124,13 +29410,17 @@
     "Loredo": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "Klášterní pivovar Strahov": [
+     "added_peer"
     ]
    },
    "options": [
     "U Fleků",
     "U Medvídků",
     "Cecilie",
-    "Loredo"
+    "Loredo",
+    "Klášterní pivovar Strahov"
    ],
    "peers": {
     "gemma4": "U Fleků",
@@ -29177,7 +29467,8 @@
      "Pivovar Loredo",
      "Loredo brewery",
      "Loredo brewpub"
-    ]
+    ],
+    "Klášterní pivovar Strahov": []
    },
    "units": [
     {
@@ -29270,7 +29561,8 @@
     "Yuki-onna",
     "Nue",
     "Juki",
-    "Wajirōguzu"
+    "Wajirōguzu",
+    "Tsurara-onna"
    ],
    "peers": {
     "gemma4": "Yuki-onna",
@@ -29297,6 +29589,9 @@
     ],
     "Wajirōguzu": [
      "registered_option"
+    ],
+    "Tsurara-onna": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -29326,7 +29621,8 @@
      "Wajiroo-guzu",
      "Wajirō-guzu",
      "Wajiro-guzu"
-    ]
+    ],
+    "Tsurara-onna": []
    },
    "units": [
     {
@@ -29634,12 +29930,20 @@
     ],
     "mr. beef": [
      "legacy_sample"
+    ],
+    "Portillo's": [
+     "added_peer"
+    ],
+    "Buona Beef": [
+     "added_peer"
     ]
    },
    "options": [
     "Al's #1 Italian Beef",
     "Johnnie's Beef",
-    "mr. beef"
+    "mr. beef",
+    "Portillo's",
+    "Buona Beef"
    ],
    "peers": {
     "gemma4": "Al's #1 Italian Beef",
@@ -29680,7 +29984,9 @@
      "Mister Beef",
      "Mr. Beef on Orleans",
      "Mr. Beef Chicago"
-    ]
+    ],
+    "Portillo's": [],
+    "Buona Beef": []
    },
    "units": [
     {
@@ -29731,5 +30037,13 @@
     }
    }
   }
- ]
+ ],
+ "five_options": {
+  "plan": "plans/0132-msdm-judged.md",
+  "from": "model_specific_directed_modulation.json",
+  "rule": "every item has five options: the gold and four distractors",
+  "n_items_extended": 34,
+  "n_options_added": 61,
+  "option_source": "added_peer"
+ }
 }

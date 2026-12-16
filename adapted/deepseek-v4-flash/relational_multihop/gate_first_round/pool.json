@@ -1,0 +1,674 @@
+[
+ {
+  "id": "rel-s05-a",
+  "scene": "s05",
+  "stimulus": "Alex's dentist is Charlie. Charlie's sibling is Drew. In other words, Drew is Alex's",
+  "names": [
+   "Alex",
+   "Charlie",
+   "Drew"
+  ],
+  "hop1": "dentist",
+  "hop2": "sibling",
+  "gold": "dentist's sibling",
+  "gold_alt": "sibling of Alex's dentist",
+  "flipped": "sibling's dentist",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s05-b",
+  "scene": "s05",
+  "stimulus": "Charlie's dentist is Drew. Alex's sibling is Charlie. In other words, Drew is Alex's",
+  "names": [
+   "Alex",
+   "Charlie",
+   "Drew"
+  ],
+  "hop1": "sibling",
+  "hop2": "dentist",
+  "gold": "sibling's dentist",
+  "gold_alt": "dentist of Alex's sibling",
+  "flipped": "dentist's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s255-a",
+  "scene": "s255",
+  "stimulus": "Casey's mechanic is Alex. Alex's spouse is Gray. In other words, Gray is Casey's",
+  "names": [
+   "Casey",
+   "Alex",
+   "Gray"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Casey's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s255-b",
+  "scene": "s255",
+  "stimulus": "Alex's mechanic is Gray. Casey's spouse is Alex. In other words, Gray is Casey's",
+  "names": [
+   "Casey",
+   "Alex",
+   "Gray"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Casey's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s259-a",
+  "scene": "s259",
+  "stimulus": "Skyler's mechanic is Lee. Lee's spouse is Noor. In other words, Noor is Skyler's",
+  "names": [
+   "Skyler",
+   "Lee",
+   "Noor"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Skyler's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s259-b",
+  "scene": "s259",
+  "stimulus": "Lee's mechanic is Noor. Skyler's spouse is Lee. In other words, Noor is Skyler's",
+  "names": [
+   "Skyler",
+   "Lee",
+   "Noor"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Skyler's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s292-a",
+  "scene": "s292",
+  "stimulus": "Sasha's doctor is Alex. Alex's spouse is Kai. In other words, Kai is Sasha's",
+  "names": [
+   "Sasha",
+   "Alex",
+   "Kai"
+  ],
+  "hop1": "doctor",
+  "hop2": "spouse",
+  "gold": "doctor's spouse",
+  "gold_alt": "spouse of Sasha's doctor",
+  "flipped": "spouse's doctor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s292-b",
+  "scene": "s292",
+  "stimulus": "Alex's doctor is Kai. Sasha's spouse is Alex. In other words, Kai is Sasha's",
+  "names": [
+   "Sasha",
+   "Alex",
+   "Kai"
+  ],
+  "hop1": "spouse",
+  "hop2": "doctor",
+  "gold": "spouse's doctor",
+  "gold_alt": "doctor of Sasha's spouse",
+  "flipped": "doctor's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s407-a",
+  "scene": "s407",
+  "stimulus": "Sam's tutor is Quinn. Quinn's spouse is Elliot. In other words, Elliot is Sam's",
+  "names": [
+   "Sam",
+   "Quinn",
+   "Elliot"
+  ],
+  "hop1": "tutor",
+  "hop2": "spouse",
+  "gold": "tutor's spouse",
+  "gold_alt": "spouse of Sam's tutor",
+  "flipped": "spouse's tutor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s407-b",
+  "scene": "s407",
+  "stimulus": "Quinn's tutor is Elliot. Sam's spouse is Quinn. In other words, Elliot is Sam's",
+  "names": [
+   "Sam",
+   "Quinn",
+   "Elliot"
+  ],
+  "hop1": "spouse",
+  "hop2": "tutor",
+  "gold": "spouse's tutor",
+  "gold_alt": "tutor of Sam's spouse",
+  "flipped": "tutor's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s517-a",
+  "scene": "s517",
+  "stimulus": "Ellis's neighbor is Alex. Alex's spouse is Casey. In other words, Casey is Ellis's",
+  "names": [
+   "Ellis",
+   "Alex",
+   "Casey"
+  ],
+  "hop1": "neighbor",
+  "hop2": "spouse",
+  "gold": "neighbor's spouse",
+  "gold_alt": "spouse of Ellis's neighbor",
+  "flipped": "spouse's neighbor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s517-b",
+  "scene": "s517",
+  "stimulus": "Alex's neighbor is Casey. Ellis's spouse is Alex. In other words, Casey is Ellis's",
+  "names": [
+   "Ellis",
+   "Alex",
+   "Casey"
+  ],
+  "hop1": "spouse",
+  "hop2": "neighbor",
+  "gold": "spouse's neighbor",
+  "gold_alt": "neighbor of Ellis's spouse",
+  "flipped": "neighbor's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s583-a",
+  "scene": "s583",
+  "stimulus": "Charlie's barber is Noor. Noor's child is Bellamy. In other words, Bellamy is Charlie's",
+  "names": [
+   "Charlie",
+   "Noor",
+   "Bellamy"
+  ],
+  "hop1": "barber",
+  "hop2": "child",
+  "gold": "barber's child",
+  "gold_alt": "child of Charlie's barber",
+  "flipped": "child's barber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s583-b",
+  "scene": "s583",
+  "stimulus": "Noor's barber is Bellamy. Charlie's child is Noor. In other words, Bellamy is Charlie's",
+  "names": [
+   "Charlie",
+   "Noor",
+   "Bellamy"
+  ],
+  "hop1": "child",
+  "hop2": "barber",
+  "gold": "child's barber",
+  "gold_alt": "barber of Charlie's child",
+  "flipped": "barber's child",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s612-a",
+  "scene": "s612",
+  "stimulus": "Jem's coach is Noor. Noor's spouse is Shiloh. In other words, Shiloh is Jem's",
+  "names": [
+   "Jem",
+   "Noor",
+   "Shiloh"
+  ],
+  "hop1": "coach",
+  "hop2": "spouse",
+  "gold": "coach's spouse",
+  "gold_alt": "spouse of Jem's coach",
+  "flipped": "spouse's coach",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s612-b",
+  "scene": "s612",
+  "stimulus": "Noor's coach is Shiloh. Jem's spouse is Noor. In other words, Shiloh is Jem's",
+  "names": [
+   "Jem",
+   "Noor",
+   "Shiloh"
+  ],
+  "hop1": "spouse",
+  "hop2": "coach",
+  "gold": "spouse's coach",
+  "gold_alt": "coach of Jem's spouse",
+  "flipped": "coach's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s786-a",
+  "scene": "s786",
+  "stimulus": "Lee's coach is Devon. Devon's sibling is Emerson. In other words, Emerson is Lee's",
+  "names": [
+   "Lee",
+   "Devon",
+   "Emerson"
+  ],
+  "hop1": "coach",
+  "hop2": "sibling",
+  "gold": "coach's sibling",
+  "gold_alt": "sibling of Lee's coach",
+  "flipped": "sibling's coach",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s786-b",
+  "scene": "s786",
+  "stimulus": "Devon's coach is Emerson. Lee's sibling is Devon. In other words, Emerson is Lee's",
+  "names": [
+   "Lee",
+   "Devon",
+   "Emerson"
+  ],
+  "hop1": "sibling",
+  "hop2": "coach",
+  "gold": "sibling's coach",
+  "gold_alt": "coach of Lee's sibling",
+  "flipped": "coach's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s802-a",
+  "scene": "s802",
+  "stimulus": "Harper's tutor is Rowan. Rowan's cousin is Aubrey. In other words, Aubrey is Harper's",
+  "names": [
+   "Harper",
+   "Rowan",
+   "Aubrey"
+  ],
+  "hop1": "tutor",
+  "hop2": "cousin",
+  "gold": "tutor's cousin",
+  "gold_alt": "cousin of Harper's tutor",
+  "flipped": "cousin's tutor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s802-b",
+  "scene": "s802",
+  "stimulus": "Rowan's tutor is Aubrey. Harper's cousin is Rowan. In other words, Aubrey is Harper's",
+  "names": [
+   "Harper",
+   "Rowan",
+   "Aubrey"
+  ],
+  "hop1": "cousin",
+  "hop2": "tutor",
+  "gold": "cousin's tutor",
+  "gold_alt": "tutor of Harper's cousin",
+  "flipped": "tutor's cousin",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s810-a",
+  "scene": "s810",
+  "stimulus": "Jules's mechanic is Tatum. Tatum's spouse is Bellamy. In other words, Bellamy is Jules's",
+  "names": [
+   "Jules",
+   "Tatum",
+   "Bellamy"
+  ],
+  "hop1": "mechanic",
+  "hop2": "spouse",
+  "gold": "mechanic's spouse",
+  "gold_alt": "spouse of Jules's mechanic",
+  "flipped": "spouse's mechanic",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s810-b",
+  "scene": "s810",
+  "stimulus": "Tatum's mechanic is Bellamy. Jules's spouse is Tatum. In other words, Bellamy is Jules's",
+  "names": [
+   "Jules",
+   "Tatum",
+   "Bellamy"
+  ],
+  "hop1": "spouse",
+  "hop2": "mechanic",
+  "gold": "spouse's mechanic",
+  "gold_alt": "mechanic of Jules's spouse",
+  "flipped": "mechanic's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s830-a",
+  "scene": "s830",
+  "stimulus": "Riley's tutor is Sasha. Sasha's spouse is Skyler. In other words, Skyler is Riley's",
+  "names": [
+   "Riley",
+   "Sasha",
+   "Skyler"
+  ],
+  "hop1": "tutor",
+  "hop2": "spouse",
+  "gold": "tutor's spouse",
+  "gold_alt": "spouse of Riley's tutor",
+  "flipped": "spouse's tutor",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s830-b",
+  "scene": "s830",
+  "stimulus": "Sasha's tutor is Skyler. Riley's spouse is Sasha. In other words, Skyler is Riley's",
+  "names": [
+   "Riley",
+   "Sasha",
+   "Skyler"
+  ],
+  "hop1": "spouse",
+  "hop2": "tutor",
+  "gold": "spouse's tutor",
+  "gold_alt": "tutor of Riley's spouse",
+  "flipped": "tutor's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s852-a",
+  "scene": "s852",
+  "stimulus": "Ellis's plumber is Hollis. Hollis's sibling is Emery. In other words, Emery is Ellis's",
+  "names": [
+   "Ellis",
+   "Hollis",
+   "Emery"
+  ],
+  "hop1": "plumber",
+  "hop2": "sibling",
+  "gold": "plumber's sibling",
+  "gold_alt": "sibling of Ellis's plumber",
+  "flipped": "sibling's plumber",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s852-b",
+  "scene": "s852",
+  "stimulus": "Hollis's plumber is Emery. Ellis's sibling is Hollis. In other words, Emery is Ellis's",
+  "names": [
+   "Ellis",
+   "Hollis",
+   "Emery"
+  ],
+  "hop1": "sibling",
+  "hop2": "plumber",
+  "gold": "sibling's plumber",
+  "gold_alt": "plumber of Ellis's sibling",
+  "flipped": "plumber's sibling",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 8,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s1149-a",
+  "scene": "s1149",
+  "stimulus": "Sam's coach is Elliot. Elliot's spouse is Aubrey. In other words, Aubrey is Sam's",
+  "names": [
+   "Sam",
+   "Elliot",
+   "Aubrey"
+  ],
+  "hop1": "coach",
+  "hop2": "spouse",
+  "gold": "coach's spouse",
+  "gold_alt": "spouse of Sam's coach",
+  "flipped": "spouse's coach",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s1149-b",
+  "scene": "s1149",
+  "stimulus": "Elliot's coach is Aubrey. Sam's spouse is Elliot. In other words, Aubrey is Sam's",
+  "names": [
+   "Sam",
+   "Elliot",
+   "Aubrey"
+  ],
+  "hop1": "spouse",
+  "hop2": "coach",
+  "gold": "spouse's coach",
+  "gold_alt": "coach of Sam's spouse",
+  "flipped": "coach's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s1408-a",
+  "scene": "s1408",
+  "stimulus": "Sam's coach is Hayden. Hayden's spouse is Rowan. In other words, Rowan is Sam's",
+  "names": [
+   "Sam",
+   "Hayden",
+   "Rowan"
+  ],
+  "hop1": "coach",
+  "hop2": "spouse",
+  "gold": "coach's spouse",
+  "gold_alt": "spouse of Sam's coach",
+  "flipped": "spouse's coach",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s1408-b",
+  "scene": "s1408",
+  "stimulus": "Hayden's coach is Rowan. Sam's spouse is Hayden. In other words, Rowan is Sam's",
+  "names": [
+   "Sam",
+   "Hayden",
+   "Rowan"
+  ],
+  "hop1": "spouse",
+  "hop2": "coach",
+  "gold": "spouse's coach",
+  "gold_alt": "coach of Sam's spouse",
+  "flipped": "coach's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 9,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s1442-a",
+  "scene": "s1442",
+  "stimulus": "Rory's coach is Hollis. Hollis's spouse is Emery. In other words, Emery is Rory's",
+  "names": [
+   "Rory",
+   "Hollis",
+   "Emery"
+  ],
+  "hop1": "coach",
+  "hop2": "spouse",
+  "gold": "coach's spouse",
+  "gold_alt": "spouse of Rory's coach",
+  "flipped": "spouse's coach",
+  "text_order": "chain",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ },
+ {
+  "id": "rel-s1442-b",
+  "scene": "s1442",
+  "stimulus": "Hollis's coach is Emery. Rory's spouse is Hollis. In other words, Emery is Rory's",
+  "names": [
+   "Rory",
+   "Hollis",
+   "Emery"
+  ],
+  "hop1": "spouse",
+  "hop2": "coach",
+  "gold": "spouse's coach",
+  "gold_alt": "coach of Rory's spouse",
+  "flipped": "coach's spouse",
+  "text_order": "swapped",
+  "gate": {
+   "greedy": true,
+   "sampled": 10,
+   "of": 10
+  }
+ }
+]

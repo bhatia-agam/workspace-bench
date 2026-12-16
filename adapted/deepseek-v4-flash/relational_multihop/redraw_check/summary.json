@@ -1,0 +1,16 @@
+{
+ "passers": 161,
+ "pass_both_redraws": 30,
+ "pass_one": 49,
+ "pass_neither": 82,
+ "selected": 48,
+ "selected_pass_both": 7,
+ "selected_pass_one": 13,
+ "selected_pass_neither": 28,
+ "per_sample_completion_gate_draw": 0.884,
+ "per_sample_completion_redraws": [
+  0.781,
+  0.791
+ ],
+ "note": "report only; main's rule has no such step. Redraws = main's gate script and settings on the served app; a request samples with its index in the request file (requests_1: pool order, requests_2: scenes reversed)."
+}
