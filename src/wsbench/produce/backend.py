@@ -34,12 +34,50 @@ def load_tokenizer(model_id: str, revision: str | None = None) -> Any:
     ``tokenizer.json``, loaded as ``wsbench.adapt.subjects.load_tokenizer`` does."""
     from transformers import AutoTokenizer
 
+    own = _remote_code_subject(model_id, revision)
+    if own is not None:
+        # a subject whose tokenizer is remote code (Kimi: tiktoken): its own tokenizer, never the
+        # fallback below, which would silently CONVERT the repo's tiktoken file into a tokenizer
+        # that splits contractions and possessives the model keeps whole
+        from wsbench.adapt import subjects
+
+        tok = subjects.load_tokenizer(own.hf_id, own.revision, trust_remote_code=True)
+        return pinned_template(tok, model_id, revision)
     try:
-        return AutoTokenizer.from_pretrained(model_id, revision=revision)
+        tok = AutoTokenizer.from_pretrained(model_id, revision=revision)
     except Exception:
         from transformers import PreTrainedTokenizerFast
 
-        return PreTrainedTokenizerFast.from_pretrained(model_id, revision=revision)
+        tok = PreTrainedTokenizerFast.from_pretrained(model_id, revision=revision)
+    return pinned_template(tok, model_id, revision)
+
+
+def _remote_code_subject(model_id: str, revision: str | None = None) -> Any:
+    """The registered subject ``model_id`` names by its hub id, when that subject's tokenizer is
+    remote code (``Subject.trust_remote_code``); else None (a local folder, any other model)."""
+    from wsbench.adapt import subjects
+
+    subject = subjects.subject_for(model_id, revision) or subjects.subject_for(model_id)
+    return subject if subject is not None and subject.trust_remote_code else None
+
+
+def pinned_template(tok: Any, model_id: str, revision: str | None = None) -> Any:
+    """``tok`` with the chat template its registered subject pins, when it pins one
+    (``Subject.chat_template``: Inkling-2-Mini's hub template has no thinking-off mode, so its
+    set was gated, planned and read on a pinned no-think template). The subject is the one a
+    per-model set names (``WSB_BANK_ROOT``'s folder), else the one registered for ``model_id``
+    at ``revision``. A subject without a pinned template, and any other model, is unchanged."""
+    import os
+    from pathlib import Path
+
+    from wsbench.adapt import subjects
+
+    root = os.environ.get("WSB_BANK_ROOT", "")
+    subject = subjects.SUBJECTS.get(Path(root).name) if root else None
+    subject = subject or subjects.subject_for(model_id, revision)
+    if subject is not None and subject.chat_template:
+        tok.chat_template = Path(subject.chat_template).read_text(encoding="utf-8")
+    return tok
 
 
 def unroll_looped(model: Any) -> Any:
