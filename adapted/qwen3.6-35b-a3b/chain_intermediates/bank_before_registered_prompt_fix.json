@@ -1,0 +1,8351 @@
+{
+ "family": "chain_intermediates",
+ "gate": {
+  "k": 10,
+  "max_new": 16,
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "min_correct": 8,
+  "max_leak": 0
+ },
+ "model_dir": "/workspace-vast/camilablank/hf_cache/hub/models--Qwen--Qwen3.6-27B/snapshots/6a9e13bd6fc8f0983b9b99948120bc37f49c13e9",
+ "n": 119,
+ "selection": {
+  "rule": "strict 10/10 + greedy + no leak on seed-last; all depth-3 plain items + 84 depth-2 plain items round-robin over step-kind pairs; the single conditional item dropped",
+  "seed": 0,
+  "v2": "v1's 83 items with every intermediate >= 10 kept byte-identical (plus the mc block); the 37 with an intermediate < 10 replaced depth for depth (24 depth-2 + 13 depth-3) by new seed-last plain chains whose intermediates are all in 10..99, strict-gated, round-robin over step-kind tuples",
+  "dropped_v1": [
+   "chain-d3p-0611",
+   "chain-d3p-0711",
+   "chain-d3p-0768",
+   "chain-d3p-0791",
+   "chain-w2-d3p-0374",
+   "chain-w2-d3p-0408",
+   "chain-w2-d3p-0419",
+   "chain-w2-d3p-0422",
+   "chain-w2-d3p-0599",
+   "chain-w2-d3p-0600",
+   "chain-w2-d3p-0676",
+   "chain-w2-d3p-0704",
+   "chain-w2-d3p-0881",
+   "chain-d2p-0200",
+   "chain-d2p-0230",
+   "chain-d2p-0231",
+   "chain-d2p-0234",
+   "chain-d2p-0238",
+   "chain-d2p-0240",
+   "chain-d2p-0244",
+   "chain-d2p-0256",
+   "chain-d2p-0263",
+   "chain-d2p-0295",
+   "chain-d2p-0388",
+   "chain-w2-d2p-0013",
+   "chain-w2-d2p-0040",
+   "chain-w2-d2p-0082",
+   "chain-w2-d2p-0086",
+   "chain-w2-d2p-0087",
+   "chain-w2-d2p-0098",
+   "chain-w2-d2p-0122",
+   "chain-w2-d2p-0148",
+   "chain-w2-d2p-0181",
+   "chain-w2-d2p-0201",
+   "chain-w2-d2p-0222",
+   "chain-w2-d2p-0250",
+   "chain-w2-d2p-0284"
+  ],
+  "habit_free": "the earlier bank's 31 items with no habit number among their scored intermediates, in the earlier bank order and unchanged but for their option lists; the 88 with one (depth 2: 66, depth 3: 22) replaced by 88 new seed-last plain chains (depth 2: 88, depth 3: 0) built under `construction_v3` plus `habit_free`, strict-gated and probe-gated on Qwen3.6-35B-A3B; a replaced question keeps its depth and class shape where rule C1 allows the shape",
+  "dropped_v3": {
+   "chain-d3p-0640": [
+    18,
+    "not_required"
+   ],
+   "chain-d3p-0707": [
+    "not_required"
+   ],
+   "chain-d3p-0737": [
+    "not_required"
+   ],
+   "chain-d3p-0753": [
+    20,
+    40
+   ],
+   "chain-d3p-0758": [
+    17,
+    "not_required"
+   ],
+   "chain-w2-d3p-0355": [
+    "not_required"
+   ],
+   "chain-w2-d3p-0450": [
+    30,
+    60
+   ],
+   "chain-w2-d3p-0458": [
+    "not_required"
+   ],
+   "chain-w2-d3p-0535": [
+    12,
+    17,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-w2-d3p-0547": [
+    15,
+    17,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-w2-d3p-0552": [
+    13,
+    "not_required"
+   ],
+   "chain-w2-d3p-0658": [
+    14,
+    17,
+    "not_required"
+   ],
+   "chain-w2-d3p-0659": [
+    "not_required"
+   ],
+   "chain-w2-d3p-0698": [
+    14,
+    "not_required"
+   ],
+   "chain-w2-d3p-0829": [
+    "not_required"
+   ],
+   "chain-w2-d3p-0848": [
+    14
+   ],
+   "chain-w2-d3p-0892": [
+    10,
+    20,
+    "chance_prone"
+   ],
+   "chain-d2p-0227": [
+    16
+   ],
+   "chain-d2p-0239": [
+    18
+   ],
+   "chain-d2p-0271": [
+    11
+   ],
+   "chain-d2p-0298": [
+    12,
+    "chance_prone"
+   ],
+   "chain-d2p-0330": [
+    16,
+    "not_required"
+   ],
+   "chain-d2p-0360": [
+    16
+   ],
+   "chain-d2p-0377": [
+    "not_required"
+   ],
+   "chain-d2p-0385": [
+    10,
+    "chance_prone"
+   ],
+   "chain-d2p-0389": [
+    10,
+    "chance_prone"
+   ],
+   "chain-w2-d2p-0003": [
+    "not_required"
+   ],
+   "chain-w2-d2p-0004": [
+    60
+   ],
+   "chain-w2-d2p-0014": [
+    14
+   ],
+   "chain-w2-d2p-0021": [
+    40
+   ],
+   "chain-w2-d2p-0066": [
+    "not_required"
+   ],
+   "chain-w2-d2p-0078": [
+    "not_required"
+   ],
+   "chain-w2-d2p-0081": [
+    10,
+    "chance_prone"
+   ],
+   "chain-w2-d2p-0093": [
+    16
+   ],
+   "chain-w2-d2p-0095": [
+    12,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-w2-d2p-0100": [
+    18
+   ],
+   "chain-w2-d2p-0108": [
+    15,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-w2-d2p-0116": [
+    14
+   ],
+   "chain-w2-d2p-0118": [
+    "not_required"
+   ],
+   "chain-w2-d2p-0128": [
+    16
+   ],
+   "chain-w2-d2p-0129": [
+    12,
+    "chance_prone"
+   ],
+   "chain-w2-d2p-0136": [
+    17
+   ],
+   "chain-w2-d2p-0171": [
+    20,
+    "not_required"
+   ],
+   "chain-w2-d2p-0196": [
+    12,
+    "chance_prone"
+   ],
+   "chain-w2-d2p-0199": [
+    14
+   ],
+   "chain-w2-d2p-0203": [
+    18
+   ],
+   "chain-w2-d2p-0214": [
+    14
+   ],
+   "chain-w2-d2p-0220": [
+    14
+   ],
+   "chain-w2-d2p-0230": [
+    "not_required"
+   ],
+   "chain-w2-d2p-0238": [
+    13
+   ],
+   "chain-w2-d2p-0254": [
+    15,
+    "chance_prone"
+   ],
+   "chain-w2-d2p-0258": [
+    "chance_prone"
+   ],
+   "chain-w2-d2p-0270": [
+    12,
+    "chance_prone"
+   ],
+   "chain-w2-d2p-0271": [
+    30
+   ],
+   "chain-v2-d2p-0000": [
+    "not_required"
+   ],
+   "chain-v2-d2p-0012": [
+    12,
+    "chance_prone"
+   ],
+   "chain-v2-d2p-0019": [
+    16
+   ],
+   "chain-v2-d2p-0047": [
+    "not_required"
+   ],
+   "chain-v2-d2p-0031": [
+    10,
+    "chance_prone"
+   ],
+   "chain-v2-d2p-0015": [
+    20
+   ],
+   "chain-v2-d2p-0010": [
+    60
+   ],
+   "chain-v2-d2p-0009": [
+    10,
+    "chance_prone"
+   ],
+   "chain-v2-d2p-0166": [
+    12,
+    "chance_prone"
+   ],
+   "chain-v2-d2p-0059": [
+    12,
+    "chance_prone"
+   ],
+   "chain-v2-d2p-0030": [
+    12,
+    "chance_prone"
+   ],
+   "chain-v2-d2p-0018": [
+    15,
+    "chance_prone"
+   ],
+   "chain-v2-d2p-0075": [
+    14
+   ],
+   "chain-v2-d2p-0138": [
+    11
+   ],
+   "chain-v2-d2p-0026": [
+    15,
+    "chance_prone"
+   ],
+   "chain-v2-d2p-0025": [
+    12,
+    "chance_prone"
+   ],
+   "chain-v2-d2p-0050": [
+    12,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-v2-d3p-0452": [
+    17,
+    "not_required"
+   ],
+   "chain-v2-d3p-0404": [
+    12,
+    17,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-v2-d3p-0495": [
+    "not_required"
+   ],
+   "chain-v2-d3p-0401": [
+    "not_required"
+   ],
+   "chain-t0-s0-0004": [
+    30
+   ],
+   "chain-t0-s0-0011": [
+    18
+   ],
+   "chain-t0-s0-0013": [
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-t0-s0-0015": [
+    18
+   ],
+   "chain-t0-s0-0017": [
+    18
+   ],
+   "chain-t0-s0-0021": [
+    14
+   ],
+   "chain-t0-s0-0022": [
+    "not_required"
+   ],
+   "chain-t0-s0-0024": [
+    14,
+    "not_required"
+   ],
+   "chain-t0-s0-0026": [
+    15,
+    "not_required",
+    "chance_prone"
+   ],
+   "chain-t0-s0-0031": [
+    15,
+    "chance_prone"
+   ],
+   "chain-t0-s0-0032": [
+    30,
+    60
+   ],
+   "chain-t0-s0-0034": [
+    30
+   ],
+   "chain-t0-s0-0038": [
+    16,
+    "not_required"
+   ]
+  }
+ },
+ "source": "evals/workspace-bench/hillclimbing_evals/multi_token/chain_intermediates/items_final.json (source repo; items unchanged)",
+ "read": "from the last token of the start number through the end of the chat render (full); the render's final token, the assistant onset (lite); layers: GRID or any requested set",
+ "version": 4,
+ "supersedes": "bank_before_gate.no_duplicate.json",
+ "gate_v2": {
+  "k": 10,
+  "max_new": 16,
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "min_correct": 10,
+  "max_leak": 0,
+  "greedy": true,
+  "render": "seed-last, chat template, enable_thinking=False",
+  "model": "Qwen/Qwen3.6-27B (vLLM on Modal, qwen_sample_modal.py)"
+ },
+ "mc": {
+  "n_options": 8,
+  "seed": "chain-v2",
+  "rules": "wsbench.evals.chain_intermediates.options (never start / answer / literal / other gold; <= 2 error-path values; 2-3 other items' intermediates in band gold//2..2*gold+5; seeded fill; sorted-rank balance <= 20%); cannot-tell is appended LAST at judge time",
+  "habit_free": "every list rebuilt by options.build_mc over this bank with the habit numbers among the forbidden values, rng seed chain-v4"
+ },
+ "adapt": {
+  "model": "qwen3.6-35b-a3b",
+  "hf_id": "Qwen/Qwen3.6-35B-A3B",
+  "frozen": "2026-12-03"
+ },
+ "construction_v3": {
+  "generator": "scripts/build_chain_v3.py (bank v2's generator, start 6..60, seed 20261120)",
+  "C1": "every pair of adjacent steps is one additive (add / subtract) and one scaling (double / triple / halve) step: no add-add (the net offset skips the intermediate), no scale-scale (x4, x6, x9, a quarter)",
+  "C2": "no value two steps on is reachable from the value before the slot by one generator step (add / subtract 2..9, double, triple, halve up / down)",
+  "C3": "each intermediate is absent from both prompt orders, >= 3 away from start, answer and the other intermediate, not the digit reversal of start / answer, not a concatenation of two prompt numerals",
+  "C4": "no intermediate in {10, 12, 15, 25}, none a multiple of 10",
+  "C5": "intermediates 11..99, start 6..60, answer 2..99, add / subtract operands 3..9",
+  "C6": "prompt in no earlier chain bank (registered or adapted); (start, first step) and (start, first intermediate) shared with no other item of the bank; a gold value names at most 4 slots of the bank and at most 3 new slots (a kept gold above that takes no new slot)",
+  "applies_to": "the new items only; the kept v2 items were not re-filtered (none has an add-add slot or a gold in {10, 12, 15, 25})"
+ },
+ "gate_v3": {
+  "k": 10,
+  "max_new": 16,
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "min_correct": 10,
+  "max_leak": 0,
+  "greedy": true,
+  "render": "seed-last, chat template, enable_thinking=False",
+  "model": "Qwen/Qwen3.6-27B (vLLM on Modal, qwen_sample_modal.py)",
+  "probes": "same sampling, greedy + >= 8/10: step 1 alone -> intermediate 1; (depth 3) steps 1-2 -> intermediate 2; the last step from the last intermediate -> answer; the item with its first operation altered -> the new answer",
+  "n_candidates": 403,
+  "n_graded": 403,
+  "n_passed": {
+   "depth_2": 200,
+   "depth_3": 4
+  }
+ },
+ "habit_free": {
+  "numbers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   20,
+   30,
+   40,
+   50,
+   60,
+   80,
+   100
+  ],
+  "rule": "a number is a habit number when, for some method (Qwen3.6-35B-A3B, five methods, no NLA exists for this model: O-lens after RL, O-lens before RL, logit lens, J-lens (bf16 reads at the 11 plan layers 12,15,18,20,22,25,28,30,32,35,38; the O-lens was trained on the even layers only) and the model continuation (layer 28)), it is one of the answers the method's digest states (a numbers-digest key) in at least 10% of the chains of the set's bank before this rebuild where it is not a true value",
+  "applies": "no new item has one as an intermediate, no question of this bank has one as a scored intermediate, and none is a wrong option of any list"
+ },
+ "gate_habit_free": {
+  "k": 10,
+  "max_new": 16,
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "min_correct": 10,
+  "max_leak": 0,
+  "greedy": true,
+  "render": "seed-last, chat template, enable_thinking=False",
+  "model": "Qwen/Qwen3.6-35B-A3B (vLLM on Modal)",
+  "probes": "same sampling, greedy + >= 8/10: step 1 alone -> intermediate 1; (depth 3) steps 1-2 -> intermediate 2; the last step from the last intermediate -> answer; the item with its first operation altered -> the new answer",
+  "n_candidates": 2590,
+  "n_graded": 2590,
+  "n_passed": {
+   "depth_2": 1121,
+   "depth_3": 0
+  }
+ },
+ "items": [
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "halve_up"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Halve it, rounding up."
+   ],
+   "start": 17,
+   "intermediates": [
+    51
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 26,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nHalve it, rounding up.\nThe starting number is 17. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 17 and apply the steps below, in order.\nMultiply it by 3.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    17
+   ],
+   "distractors": [
+    [
+     17,
+     26,
+     52,
+     3
+    ]
+   ],
+   "name": "chain-d2p-0333",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-d2p-0333",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 51,
+     "options": [
+      51,
+      41,
+      76,
+      49,
+      62,
+      42,
+      52,
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "halve_up"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Halve it, rounding up."
+   ],
+   "start": 25,
+   "intermediates": [
+    75
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 38,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nHalve it, rounding up.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 25 and apply the steps below, in order.\nMultiply it by 3.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    25
+   ],
+   "distractors": [
+    [
+     25,
+     38,
+     74,
+     3
+    ]
+   ],
+   "name": "chain-d2p-0341",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": false,
+     "greedy_ok": true,
+     "correct": 7,
+     "n": 10,
+     "perfect": false
+    }
+   },
+   "id": "chain-d2p-0341",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 75,
+     "options": [
+      74,
+      58,
+      56,
+      48,
+      57,
+      43,
+      75,
+      64
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "double"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Double it."
+   ],
+   "start": 7,
+   "intermediates": [
+    21
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 42,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nDouble it.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 7 and apply the steps below, in order.\nMultiply it by 3.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    7
+   ],
+   "distractors": [
+    [
+     7,
+     42,
+     22,
+     3
+    ]
+   ],
+   "name": "chain-d2p-0352",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-d2p-0352",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 21,
+     "options": [
+      41,
+      44,
+      21,
+      45,
+      19,
+      22,
+      33,
+      47
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "sub"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Subtract 4."
+   ],
+   "start": 12,
+   "intermediates": [
+    36
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 32,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 4.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 12 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    4,
+    12
+   ],
+   "distractors": [
+    [
+     12,
+     32,
+     35,
+     3
+    ]
+   ],
+   "name": "chain-d2p-0370",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-d2p-0370",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 36,
+     "options": [
+      73,
+      76,
+      51,
+      72,
+      62,
+      42,
+      75,
+      36
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "double"
+   ],
+   "steps": [
+    "Double it.",
+    "Double it."
+   ],
+   "start": 12,
+   "intermediates": [
+    24
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 48,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 12 and apply the steps below, in order.\nDouble it.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    12
+   ],
+   "distractors": [
+    [
+     12,
+     48,
+     23,
+     22
+    ]
+   ],
+   "name": "chain-d2p-0396",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-d2p-0396",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 24,
+     "options": [
+      29,
+      41,
+      33,
+      23,
+      19,
+      36,
+      22,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 3.",
+    "Halve it, rounding down."
+   ],
+   "start": 25,
+   "intermediates": [
+    28
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 14,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nHalve it, rounding down.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 25 and apply the steps below, in order.\nAdd 3.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    25
+   ],
+   "distractors": [
+    [
+     25,
+     14,
+     27,
+     3
+    ]
+   ],
+   "name": "chain-w2-d2p-0048",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-w2-d2p-0048",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 28,
+     "options": [
+      28,
+      19,
+      22,
+      24,
+      21,
+      43,
+      26,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 9.",
+    "Halve it, rounding down."
+   ],
+   "start": 15,
+   "intermediates": [
+    24
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 12,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nHalve it, rounding down.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 15 and apply the steps below, in order.\nAdd 9.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    9,
+    15
+   ],
+   "distractors": [
+    [
+     15,
+     12,
+     25,
+     9
+    ]
+   ],
+   "name": "chain-w2-d2p-0111",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-w2-d2p-0111",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 24,
+     "options": [
+      22,
+      41,
+      25,
+      44,
+      51,
+      21,
+      24,
+      35
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "triple"
+   ],
+   "steps": [
+    "Add 8.",
+    "Multiply it by 3."
+   ],
+   "start": 15,
+   "intermediates": [
+    23
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 69,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nMultiply it by 3.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 15 and apply the steps below, in order.\nAdd 8.\nMultiply it by 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    8,
+    15
+   ],
+   "distractors": [
+    [
+     15,
+     69,
+     22,
+     8
+    ]
+   ],
+   "name": "chain-w2-d2p-0133",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-w2-d2p-0133",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 23,
+     "options": [
+      21,
+      51,
+      26,
+      25,
+      23,
+      28,
+      22,
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "sub"
+   ],
+   "steps": [
+    "Double it.",
+    "Subtract 8."
+   ],
+   "start": 13,
+   "intermediates": [
+    26
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 18,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 8.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 13 and apply the steps below, in order.\nDouble it.\nSubtract 8.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    13
+   ],
+   "distractors": [
+    [
+     13,
+     18,
+     25,
+     8
+    ]
+   ],
+   "name": "chain-w2-d2p-0134",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-w2-d2p-0134",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 26,
+     "options": [
+      19,
+      26,
+      23,
+      25,
+      35,
+      21,
+      24,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "halve_down"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Halve it, rounding down."
+   ],
+   "start": 11,
+   "intermediates": [
+    33
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 16,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nHalve it, rounding down.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 11 and apply the steps below, in order.\nMultiply it by 3.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    11
+   ],
+   "distractors": [
+    [
+     11,
+     16,
+     32,
+     3
+    ]
+   ],
+   "name": "chain-w2-d2p-0135",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-w2-d2p-0135",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 33,
+     "options": [
+      48,
+      68,
+      33,
+      37,
+      43,
+      61,
+      45,
+      64
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "sub"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Subtract 4."
+   ],
+   "start": 21,
+   "intermediates": [
+    63
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 59,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 4.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 21 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    4,
+    21
+   ],
+   "distractors": [
+    [
+     21,
+     59,
+     62,
+     3
+    ]
+   ],
+   "name": "chain-w2-d2p-0142",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": false,
+     "greedy_ok": true,
+     "correct": 7,
+     "n": 10,
+     "perfect": false
+    }
+   },
+   "id": "chain-w2-d2p-0142",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 63,
+     "options": [
+      62,
+      55,
+      94,
+      74,
+      33,
+      47,
+      63,
+      67
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 2."
+   ],
+   "start": 19,
+   "intermediates": [
+    38
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 40,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 2.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 19 and apply the steps below, in order.\nDouble it.\nAdd 2.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    2,
+    19
+   ],
+   "distractors": [
+    [
+     19,
+     40,
+     37,
+     2
+    ]
+   ],
+   "name": "chain-w2-d2p-0172",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-w2-d2p-0172",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 38,
+     "options": [
+      78,
+      38,
+      48,
+      23,
+      37,
+      34,
+      74,
+      81
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "double"
+   ],
+   "steps": [
+    "Double it.",
+    "Double it."
+   ],
+   "start": 13,
+   "intermediates": [
+    26
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 52,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nDouble it.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 13 and apply the steps below, in order.\nDouble it.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    13
+   ],
+   "distractors": [
+    [
+     13,
+     52,
+     27,
+     24
+    ]
+   ],
+   "name": "chain-w2-d2p-0177",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": false,
+     "greedy_ok": false,
+     "correct": 10,
+     "n": 10,
+     "perfect": false
+    }
+   },
+   "id": "chain-w2-d2p-0177",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 26,
+     "options": [
+      39,
+      22,
+      25,
+      21,
+      24,
+      26,
+      27,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "add"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Add 8."
+   ],
+   "start": 19,
+   "intermediates": [
+    57
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 65,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 8.\nThe starting number is 19. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 19 and apply the steps below, in order.\nMultiply it by 3.\nAdd 8.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    8,
+    19
+   ],
+   "distractors": [
+    [
+     19,
+     65,
+     58,
+     8
+    ]
+   ],
+   "name": "chain-w2-d2p-0192",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-w2-d2p-0192",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 57,
+     "options": [
+      42,
+      43,
+      31,
+      33,
+      49,
+      52,
+      28,
+      57
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "halve_down"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Halve it, rounding down."
+   ],
+   "start": 8,
+   "intermediates": [
+    24
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 12,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nHalve it, rounding down.\nThe starting number is 8. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 8 and apply the steps below, in order.\nMultiply it by 3.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    8
+   ],
+   "distractors": [
+    [
+     8,
+     12,
+     23,
+     3
+    ]
+   ],
+   "name": "chain-w2-d2p-0205",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 9,
+     "n": 10,
+     "perfect": false
+    }
+   },
+   "id": "chain-w2-d2p-0205",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 24,
+     "options": [
+      24,
+      33,
+      32,
+      29,
+      34,
+      23,
+      45,
+      48
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 7.",
+    "Halve it, rounding down."
+   ],
+   "start": 21,
+   "intermediates": [
+    28
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 14,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nHalve it, rounding down.\nThe starting number is 21. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 21 and apply the steps below, in order.\nAdd 7.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    7,
+    21
+   ],
+   "distractors": [
+    [
+     21,
+     14,
+     29,
+     7
+    ]
+   ],
+   "name": "chain-w2-d2p-0226",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-w2-d2p-0226",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 28,
+     "options": [
+      26,
+      29,
+      28,
+      19,
+      24,
+      27,
+      22,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "sub"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Subtract 8."
+   ],
+   "start": 7,
+   "intermediates": [
+    21
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 13,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 8.\nThe starting number is 7. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 7 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 8.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    7,
+    8
+   ],
+   "distractors": [
+    [
+     7,
+     13,
+     20,
+     8
+    ]
+   ],
+   "name": "chain-w2-d2p-0264",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-w2-d2p-0264",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 21,
+     "options": [
+      45,
+      34,
+      19,
+      43,
+      21,
+      23,
+      28,
+      38
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "triple"
+   ],
+   "steps": [
+    "Subtract 3.",
+    "Multiply it by 3."
+   ],
+   "start": 24,
+   "intermediates": [
+    21
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 63,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nMultiply it by 3.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 24 and apply the steps below, in order.\nSubtract 3.\nMultiply it by 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    24
+   ],
+   "distractors": [
+    [
+     24,
+     63,
+     22,
+     3
+    ]
+   ],
+   "name": "chain-w2-d2p-0294",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    },
+    "first": {
+     "ok": false,
+     "greedy_ok": false,
+     "correct": 10,
+     "n": 10,
+     "perfect": false
+    }
+   },
+   "id": "chain-w2-d2p-0294",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 21,
+     "options": [
+      42,
+      22,
+      32,
+      41,
+      23,
+      21,
+      35,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 3.",
+    "Halve it, rounding down."
+   ],
+   "start": 23,
+   "intermediates": [
+    26
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 13,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nHalve it, rounding down.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 23 and apply the steps below, in order.\nAdd 3.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    23
+   ],
+   "distractors": [
+    [
+     23,
+     13,
+     25,
+     3
+    ]
+   ],
+   "name": "chain-v2-d2p-0071",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-v2-d2p-0071",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 26,
+     "options": [
+      26,
+      25,
+      27,
+      56,
+      22,
+      48,
+      21,
+      51
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 7."
+   ],
+   "start": 11,
+   "intermediates": [
+    22
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 29,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 7.\nThe starting number is 11. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 11 and apply the steps below, in order.\nDouble it.\nAdd 7.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    7,
+    11
+   ],
+   "distractors": [
+    [
+     11,
+     29,
+     21,
+     7
+    ]
+   ],
+   "name": "chain-v2-d2p-0021",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-v2-d2p-0021",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 22,
+     "options": [
+      35,
+      19,
+      22,
+      28,
+      38,
+      37,
+      21,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "triple"
+   ],
+   "steps": [
+    "Double it.",
+    "Multiply it by 3."
+   ],
+   "start": 12,
+   "intermediates": [
+    24
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 72,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nMultiply it by 3.\nThe starting number is 12. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 12 and apply the steps below, in order.\nDouble it.\nMultiply it by 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    12
+   ],
+   "distractors": [
+    [
+     12,
+     72,
+     25,
+     3
+    ]
+   ],
+   "name": "chain-v2-d2p-0002",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-v2-d2p-0002",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 24,
+     "options": [
+      25,
+      49,
+      24,
+      22,
+      48,
+      23,
+      19,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 2.",
+    "Double it."
+   ],
+   "start": 24,
+   "intermediates": [
+    22
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 44,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 2.\nDouble it.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 24 and apply the steps below, in order.\nSubtract 2.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    2,
+    24
+   ],
+   "distractors": [
+    [
+     24,
+     44,
+     21,
+     2
+    ]
+   ],
+   "name": "chain-v2-d2p-0079",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-v2-d2p-0079",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 22,
+     "options": [
+      33,
+      34,
+      29,
+      22,
+      42,
+      23,
+      21,
+      43
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "halve_down"
+   ],
+   "steps": [
+    "Subtract 3.",
+    "Halve it, rounding down."
+   ],
+   "start": 30,
+   "intermediates": [
+    27
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 13,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nHalve it, rounding down.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 30 and apply the steps below, in order.\nSubtract 3.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    30
+   ],
+   "distractors": [
+    [
+     30,
+     13,
+     28,
+     3
+    ]
+   ],
+   "name": "chain-v2-d2p-0060",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "id": "chain-v2-d2p-0060",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 27,
+     "options": [
+      24,
+      23,
+      27,
+      22,
+      19,
+      26,
+      21,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "triple"
+   ],
+   "steps": [
+    "Subtract 9.",
+    "Multiply it by 3."
+   ],
+   "start": 28,
+   "intermediates": [
+    19
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 57,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nMultiply it by 3.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 28 and apply the steps below, in order.\nSubtract 9.\nMultiply it by 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    9,
+    28
+   ],
+   "distractors": [
+    [
+     28,
+     57,
+     3,
+     9
+    ]
+   ],
+   "name": "chain-t0-s0-0001",
+   "adapt": {
+    "origin": "generated",
+    "tier": "t0",
+    "knobs": {
+     "depths": [
+      2,
+      3
+     ]
+    },
+    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 19,
+     "options": [
+      33,
+      27,
+      34,
+      19,
+      22,
+      24,
+      26,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 8.",
+    "Halve it, rounding down."
+   ],
+   "start": 16,
+   "intermediates": [
+    24
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 12,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nHalve it, rounding down.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 16 and apply the steps below, in order.\nAdd 8.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    16
+   ],
+   "distractors": [
+    [
+     16,
+     12,
+     8,
+     23
+    ]
+   ],
+   "name": "chain-t0-s0-0002",
+   "adapt": {
+    "origin": "generated",
+    "tier": "t0",
+    "knobs": {
+     "depths": [
+      2,
+      3
+     ]
+    },
+    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 24,
+     "options": [
+      23,
+      31,
+      22,
+      37,
+      21,
+      19,
+      24,
+      51
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 2.",
+    "Halve it, rounding down."
+   ],
+   "start": 30,
+   "intermediates": [
+    32
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 16,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nHalve it, rounding down.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 30 and apply the steps below, in order.\nAdd 2.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    2,
+    30
+   ],
+   "distractors": [
+    [
+     30,
+     16,
+     2,
+     31
+    ]
+   ],
+   "name": "chain-t0-s0-0005",
+   "adapt": {
+    "origin": "generated",
+    "tier": "t0",
+    "knobs": {
+     "depths": [
+      2,
+      3
+     ]
+    },
+    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 32,
+     "options": [
+      31,
+      29,
+      32,
+      27,
+      22,
+      58,
+      24,
+      41
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 2.",
+    "Halve it, rounding down."
+   ],
+   "start": 25,
+   "intermediates": [
+    27
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 13,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 2.\nHalve it, rounding down.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 25 and apply the steps below, in order.\nAdd 2.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    2,
+    25
+   ],
+   "distractors": [
+    [
+     25,
+     13,
+     2,
+     26
+    ]
+   ],
+   "name": "chain-t0-s0-0008",
+   "adapt": {
+    "origin": "generated",
+    "tier": "t0",
+    "knobs": {
+     "depths": [
+      2,
+      3
+     ]
+    },
+    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 27,
+     "options": [
+      26,
+      22,
+      21,
+      43,
+      19,
+      23,
+      24,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "sub"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Subtract 7."
+   ],
+   "start": 26,
+   "intermediates": [
+    78
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 71,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 7.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 26 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 7.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    7,
+    26
+   ],
+   "distractors": [
+    [
+     26,
+     71,
+     3,
+     7
+    ]
+   ],
+   "name": "chain-t0-s0-0027",
+   "adapt": {
+    "origin": "generated",
+    "tier": "t0",
+    "knobs": {
+     "depths": [
+      2,
+      3
+     ]
+    },
+    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 78,
+     "options": [
+      51,
+      69,
+      45,
+      52,
+      95,
+      57,
+      78,
+      96
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 4.",
+    "Double it."
+   ],
+   "start": 27,
+   "intermediates": [
+    23
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 46,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nDouble it.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 27 and apply the steps below, in order.\nSubtract 4.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    27
+   ],
+   "distractors": [
+    [
+     27,
+     46,
+     4,
+     22
+    ]
+   ],
+   "name": "chain-t0-s0-0030",
+   "adapt": {
+    "origin": "generated",
+    "tier": "t0",
+    "knobs": {
+     "depths": [
+      2,
+      3
+     ]
+    },
+    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 23,
+     "options": [
+      35,
+      23,
+      22,
+      19,
+      29,
+      31,
+      33,
+      38
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 3."
+   ],
+   "start": 23,
+   "intermediates": [
+    46
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 49,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 3.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 23 and apply the steps below, in order.\nDouble it.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    23
+   ],
+   "distractors": [
+    [
+     23,
+     49,
+     3,
+     45
+    ]
+   ],
+   "name": "chain-t0-s0-0033",
+   "adapt": {
+    "origin": "generated",
+    "tier": "t0",
+    "knobs": {
+     "depths": [
+      2,
+      3
+     ]
+    },
+    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 46,
+     "options": [
+      29,
+      74,
+      38,
+      33,
+      45,
+      37,
+      46,
+      34
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "halve_up"
+   ],
+   "steps": [
+    "Subtract 6.",
+    "Halve it, rounding up."
+   ],
+   "start": 30,
+   "intermediates": [
+    24
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 12,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nHalve it, rounding up.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 30 and apply the steps below, in order.\nSubtract 6.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    30
+   ],
+   "distractors": [
+    [
+     30,
+     12,
+     6,
+     23
+    ]
+   ],
+   "name": "chain-t0-s0-0035",
+   "adapt": {
+    "origin": "generated",
+    "tier": "t0",
+    "knobs": {
+     "depths": [
+      2,
+      3
+     ]
+    },
+    "change": "original rules (depth 2-3, six step kinds; every intermediate in 10..99)",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 24,
+     "options": [
+      21,
+      19,
+      24,
+      25,
+      38,
+      45,
+      29,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "sub"
+   ],
+   "steps": [
+    "Double it.",
+    "Subtract 3."
+   ],
+   "start": 48,
+   "intermediates": [
+    96
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 93,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 3.\nThe starting number is 48. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 48 and apply the steps below, in order.\nDouble it.\nSubtract 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    48
+   ],
+   "distractors": [
+    [
+     48,
+     93,
+     97,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0000",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 96,
+     "options": [
+      88,
+      96,
+      69,
+      76,
+      63,
+      57,
+      54,
+      84
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "double"
+   ],
+   "steps": [
+    "Add 5.",
+    "Double it."
+   ],
+   "start": 28,
+   "intermediates": [
+    33
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 66,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nDouble it.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 28 and apply the steps below, in order.\nAdd 5.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    5,
+    28
+   ],
+   "distractors": [
+    [
+     28,
+     66,
+     34,
+     5
+    ]
+   ],
+   "name": "chain-gated-d2p-0002",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 33,
+     "options": [
+      57,
+      38,
+      34,
+      49,
+      24,
+      52,
+      42,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 6.",
+    "Double it."
+   ],
+   "start": 49,
+   "intermediates": [
+    43
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 86,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nDouble it.\nThe starting number is 49. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 49 and apply the steps below, in order.\nSubtract 6.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    49
+   ],
+   "distractors": [
+    [
+     49,
+     86,
+     42,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0003",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 43,
+     "options": [
+      42,
+      73,
+      24,
+      45,
+      55,
+      43,
+      63,
+      71
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "halve_up"
+   ],
+   "steps": [
+    "Subtract 6.",
+    "Halve it, rounding up."
+   ],
+   "start": 51,
+   "intermediates": [
+    45
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 23,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nHalve it, rounding up.\nThe starting number is 51. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 51 and apply the steps below, in order.\nSubtract 6.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    51
+   ],
+   "distractors": [
+    [
+     51,
+     23,
+     46,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0004",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 45,
+     "options": [
+      46,
+      59,
+      34,
+      26,
+      36,
+      87,
+      57,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "halve_up",
+    "sub"
+   ],
+   "steps": [
+    "Halve it, rounding up.",
+    "Subtract 5."
+   ],
+   "start": 37,
+   "intermediates": [
+    19
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 14,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding up.\nSubtract 5.\nThe starting number is 37. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 37 and apply the steps below, in order.\nHalve it, rounding up.\nSubtract 5.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    5,
+    37
+   ],
+   "distractors": [
+    [
+     37,
+     14,
+     20,
+     5
+    ]
+   ],
+   "name": "chain-gated-d2p-0005",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 19,
+     "options": [
+      36,
+      31,
+      21,
+      34,
+      24,
+      19,
+      41,
+      28
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "sub"
+   ],
+   "steps": [
+    "Double it.",
+    "Subtract 3."
+   ],
+   "start": 37,
+   "intermediates": [
+    74
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 71,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 3.\nThe starting number is 37. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 37 and apply the steps below, in order.\nDouble it.\nSubtract 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    37
+   ],
+   "distractors": [
+    [
+     37,
+     71,
+     75,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0006",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 74,
+     "options": [
+      49,
+      51,
+      69,
+      75,
+      67,
+      43,
+      61,
+      74
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "halve_down"
+   ],
+   "steps": [
+    "Subtract 9.",
+    "Halve it, rounding down."
+   ],
+   "start": 51,
+   "intermediates": [
+    42
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 21,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nHalve it, rounding down.\nThe starting number is 51. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 51 and apply the steps below, in order.\nSubtract 9.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    9,
+    51
+   ],
+   "distractors": [
+    [
+     51,
+     21,
+     43,
+     9
+    ]
+   ],
+   "name": "chain-gated-d2p-0007",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 42,
+     "options": [
+      69,
+      22,
+      34,
+      43,
+      29,
+      36,
+      26,
+      42
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 7."
+   ],
+   "start": 16,
+   "intermediates": [
+    32
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 39,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 7.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 16 and apply the steps below, in order.\nDouble it.\nAdd 7.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    7,
+    16
+   ],
+   "distractors": [
+    [
+     16,
+     39,
+     33,
+     7
+    ]
+   ],
+   "name": "chain-gated-d2p-0008",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 32,
+     "options": [
+      27,
+      28,
+      32,
+      56,
+      33,
+      34,
+      19,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "sub"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Subtract 8."
+   ],
+   "start": 9,
+   "intermediates": [
+    27
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 19,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 8.\nThe starting number is 9. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 9 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 8.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    8,
+    9
+   ],
+   "distractors": [
+    [
+     9,
+     19,
+     28,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0009",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 27,
+     "options": [
+      24,
+      44,
+      28,
+      27,
+      31,
+      51,
+      26,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "halve_up"
+   ],
+   "steps": [
+    "Subtract 8.",
+    "Halve it, rounding up."
+   ],
+   "start": 60,
+   "intermediates": [
+    52
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 26,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nHalve it, rounding up.\nThe starting number is 60. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 60 and apply the steps below, in order.\nSubtract 8.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    60
+   ],
+   "distractors": [
+    [
+     60,
+     26,
+     53,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0010",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 52,
+     "options": [
+      52,
+      44,
+      35,
+      42,
+      32,
+      45,
+      38,
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "triple"
+   ],
+   "steps": [
+    "Subtract 7.",
+    "Multiply it by 3."
+   ],
+   "start": 34,
+   "intermediates": [
+    27
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 81,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nMultiply it by 3.\nThe starting number is 34. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 34 and apply the steps below, in order.\nSubtract 7.\nMultiply it by 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    7,
+    34
+   ],
+   "distractors": [
+    [
+     34,
+     81,
+     26,
+     7
+    ]
+   ],
+   "name": "chain-gated-d2p-0011",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 27,
+     "options": [
+      31,
+      23,
+      28,
+      26,
+      25,
+      27,
+      22,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 7.",
+    "Double it."
+   ],
+   "start": 49,
+   "intermediates": [
+    42
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 84,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nDouble it.\nThe starting number is 49. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 49 and apply the steps below, in order.\nSubtract 7.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    7,
+    49
+   ],
+   "distractors": [
+    [
+     49,
+     84,
+     43,
+     7
+    ]
+   ],
+   "name": "chain-gated-d2p-0012",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 42,
+     "options": [
+      22,
+      24,
+      39,
+      43,
+      81,
+      42,
+      52,
+      37
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "sub"
+   ],
+   "steps": [
+    "Double it.",
+    "Subtract 5."
+   ],
+   "start": 28,
+   "intermediates": [
+    56
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 51,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 5.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 28 and apply the steps below, in order.\nDouble it.\nSubtract 5.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    5,
+    28
+   ],
+   "distractors": [
+    [
+     28,
+     51,
+     55,
+     5
+    ]
+   ],
+   "name": "chain-gated-d2p-0014",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 56,
+     "options": [
+      47,
+      31,
+      48,
+      34,
+      44,
+      56,
+      55,
+      52
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "halve_up",
+    "sub"
+   ],
+   "steps": [
+    "Halve it, rounding up.",
+    "Subtract 4."
+   ],
+   "start": 55,
+   "intermediates": [
+    28
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 24,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding up.\nSubtract 4.\nThe starting number is 55. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 55 and apply the steps below, in order.\nHalve it, rounding up.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    55
+   ],
+   "distractors": [
+    [
+     55,
+     24,
+     27,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-0016",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 28,
+     "options": [
+      45,
+      46,
+      44,
+      42,
+      27,
+      61,
+      34,
+      28
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "halve_up",
+    "add"
+   ],
+   "steps": [
+    "Halve it, rounding up.",
+    "Add 5."
+   ],
+   "start": 56,
+   "intermediates": [
+    28
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 33,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding up.\nAdd 5.\nThe starting number is 56. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 56 and apply the steps below, in order.\nHalve it, rounding up.\nAdd 5.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    5,
+    56
+   ],
+   "distractors": [
+    [
+     56,
+     33,
+     27,
+     5
+    ]
+   ],
+   "name": "chain-gated-d2p-0018",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 28,
+     "options": [
+      28,
+      23,
+      21,
+      26,
+      48,
+      27,
+      24,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "triple"
+   ],
+   "steps": [
+    "Add 4.",
+    "Multiply it by 3."
+   ],
+   "start": 25,
+   "intermediates": [
+    29
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 87,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nMultiply it by 3.\nThe starting number is 25. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 25 and apply the steps below, in order.\nAdd 4.\nMultiply it by 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    4,
+    25
+   ],
+   "distractors": [
+    [
+     25,
+     87,
+     30,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-0020",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 29,
+     "options": [
+      57,
+      63,
+      38,
+      29,
+      21,
+      39,
+      27,
+      54
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "double"
+   ],
+   "steps": [
+    "Add 4.",
+    "Double it."
+   ],
+   "start": 33,
+   "intermediates": [
+    37
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 74,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nDouble it.\nThe starting number is 33. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 33 and apply the steps below, in order.\nAdd 4.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    33
+   ],
+   "distractors": [
+    [
+     33,
+     74,
+     38,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-0022",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 37,
+     "options": [
+      58,
+      42,
+      44,
+      37,
+      78,
+      48,
+      38,
+      65
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 8.",
+    "Halve it, rounding down."
+   ],
+   "start": 53,
+   "intermediates": [
+    61
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 30,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nHalve it, rounding down.\nThe starting number is 53. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 53 and apply the steps below, in order.\nAdd 8.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    53
+   ],
+   "distractors": [
+    [
+     53,
+     30,
+     62,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0025",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 61,
+     "options": [
+      44,
+      54,
+      41,
+      49,
+      43,
+      48,
+      61,
+      57
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "sub"
+   ],
+   "steps": [
+    "Double it.",
+    "Subtract 4."
+   ],
+   "start": 34,
+   "intermediates": [
+    68
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 64,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 4.\nThe starting number is 34. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 34 and apply the steps below, in order.\nDouble it.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    34
+   ],
+   "distractors": [
+    [
+     34,
+     64,
+     69,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-0027",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 68,
+     "options": [
+      52,
+      69,
+      85,
+      38,
+      68,
+      51,
+      37,
+      57
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 5.",
+    "Double it."
+   ],
+   "start": 36,
+   "intermediates": [
+    31
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 62,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 5.\nDouble it.\nThe starting number is 36. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 36 and apply the steps below, in order.\nSubtract 5.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    5,
+    36
+   ],
+   "distractors": [
+    [
+     36,
+     62,
+     30,
+     5
+    ]
+   ],
+   "name": "chain-gated-d2p-0030",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 31,
+     "options": [
+      49,
+      59,
+      56,
+      31,
+      63,
+      42,
+      27,
+      35
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "double"
+   ],
+   "steps": [
+    "Add 7.",
+    "Double it."
+   ],
+   "start": 38,
+   "intermediates": [
+    45
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 90,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nDouble it.\nThe starting number is 38. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 38 and apply the steps below, in order.\nAdd 7.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    7,
+    38
+   ],
+   "distractors": [
+    [
+     38,
+     90,
+     44,
+     7
+    ]
+   ],
+   "name": "chain-gated-d2p-0031",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 45,
+     "options": [
+      44,
+      32,
+      24,
+      39,
+      35,
+      31,
+      58,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 6.",
+    "Halve it, rounding down."
+   ],
+   "start": 28,
+   "intermediates": [
+    34
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 17,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nHalve it, rounding down.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 28 and apply the steps below, in order.\nAdd 6.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    28
+   ],
+   "distractors": [
+    [
+     28,
+     17,
+     33,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0032",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 34,
+     "options": [
+      55,
+      33,
+      41,
+      24,
+      27,
+      43,
+      42,
+      34
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "halve_up"
+   ],
+   "steps": [
+    "Subtract 8.",
+    "Halve it, rounding up."
+   ],
+   "start": 56,
+   "intermediates": [
+    48
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 24,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nHalve it, rounding up.\nThe starting number is 56. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 56 and apply the steps below, in order.\nSubtract 8.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    56
+   ],
+   "distractors": [
+    [
+     56,
+     24,
+     49,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0035",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 48,
+     "options": [
+      49,
+      46,
+      26,
+      48,
+      31,
+      86,
+      85,
+      34
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "halve_down"
+   ],
+   "steps": [
+    "Subtract 6.",
+    "Halve it, rounding down."
+   ],
+   "start": 54,
+   "intermediates": [
+    48
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 24,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nHalve it, rounding down.\nThe starting number is 54. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 54 and apply the steps below, in order.\nSubtract 6.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    54
+   ],
+   "distractors": [
+    [
+     54,
+     24,
+     47,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0036",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 48,
+     "options": [
+      65,
+      81,
+      51,
+      76,
+      48,
+      79,
+      58,
+      72
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "halve_up",
+    "add"
+   ],
+   "steps": [
+    "Halve it, rounding up.",
+    "Add 7."
+   ],
+   "start": 58,
+   "intermediates": [
+    29
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 36,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding up.\nAdd 7.\nThe starting number is 58. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 58 and apply the steps below, in order.\nHalve it, rounding up.\nAdd 7.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    7,
+    58
+   ],
+   "distractors": [
+    [
+     58,
+     36,
+     28,
+     7
+    ]
+   ],
+   "name": "chain-gated-d2p-0038",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 29,
+     "options": [
+      41,
+      42,
+      28,
+      61,
+      29,
+      56,
+      37,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 8.",
+    "Halve it, rounding down."
+   ],
+   "start": 41,
+   "intermediates": [
+    49
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 24,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nHalve it, rounding down.\nThe starting number is 41. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 41 and apply the steps below, in order.\nAdd 8.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    41
+   ],
+   "distractors": [
+    [
+     41,
+     24,
+     48,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0040",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 49,
+     "options": [
+      29,
+      27,
+      39,
+      43,
+      38,
+      49,
+      28,
+      48
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "halve_down"
+   ],
+   "steps": [
+    "Subtract 6.",
+    "Halve it, rounding down."
+   ],
+   "start": 43,
+   "intermediates": [
+    37
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 18,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nHalve it, rounding down.\nThe starting number is 43. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 43 and apply the steps below, in order.\nSubtract 6.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    43
+   ],
+   "distractors": [
+    [
+     43,
+     18,
+     36,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0044",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 37,
+     "options": [
+      55,
+      74,
+      79,
+      48,
+      64,
+      54,
+      37,
+      72
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 9."
+   ],
+   "start": 27,
+   "intermediates": [
+    54
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 63,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 9.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 27 and apply the steps below, in order.\nDouble it.\nAdd 9.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    9,
+    27
+   ],
+   "distractors": [
+    [
+     27,
+     63,
+     53,
+     9
+    ]
+   ],
+   "name": "chain-gated-d2p-0053",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 54,
+     "options": [
+      36,
+      29,
+      87,
+      54,
+      37,
+      68,
+      94,
+      53
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 6."
+   ],
+   "start": 31,
+   "intermediates": [
+    62
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 68,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 6.\nThe starting number is 31. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 31 and apply the steps below, in order.\nDouble it.\nAdd 6.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    31
+   ],
+   "distractors": [
+    [
+     31,
+     68,
+     61,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0054",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 62,
+     "options": [
+      61,
+      62,
+      49,
+      45,
+      87,
+      41,
+      59,
+      97
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 6."
+   ],
+   "start": 39,
+   "intermediates": [
+    78
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 84,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 6.\nThe starting number is 39. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 39 and apply the steps below, in order.\nDouble it.\nAdd 6.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    39
+   ],
+   "distractors": [
+    [
+     39,
+     84,
+     79,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0055",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 78,
+     "options": [
+      69,
+      91,
+      66,
+      78,
+      96,
+      81,
+      79,
+      43
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 3."
+   ],
+   "start": 38,
+   "intermediates": [
+    76
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 79,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 3.\nThe starting number is 38. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 38 and apply the steps below, in order.\nDouble it.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    38
+   ],
+   "distractors": [
+    [
+     38,
+     79,
+     77,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0056",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 76,
+     "options": [
+      99,
+      98,
+      74,
+      96,
+      77,
+      81,
+      45,
+      76
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "triple"
+   ],
+   "steps": [
+    "Add 7.",
+    "Multiply it by 3."
+   ],
+   "start": 15,
+   "intermediates": [
+    22
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 66,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nMultiply it by 3.\nThe starting number is 15. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 15 and apply the steps below, in order.\nAdd 7.\nMultiply it by 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    7,
+    15
+   ],
+   "distractors": [
+    [
+     15,
+     66,
+     23,
+     7
+    ]
+   ],
+   "name": "chain-gated-d2p-0062",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 22,
+     "options": [
+      22,
+      21,
+      43,
+      23,
+      31,
+      34,
+      28,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "double"
+   ],
+   "steps": [
+    "Add 5.",
+    "Double it."
+   ],
+   "start": 36,
+   "intermediates": [
+    41
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 82,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nDouble it.\nThe starting number is 36. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 36 and apply the steps below, in order.\nAdd 5.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    5,
+    36
+   ],
+   "distractors": [
+    [
+     36,
+     82,
+     42,
+     5
+    ]
+   ],
+   "name": "chain-gated-d2p-0065",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 41,
+     "options": [
+      32,
+      25,
+      41,
+      24,
+      37,
+      42,
+      21,
+      35
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 8.",
+    "Halve it, rounding down."
+   ],
+   "start": 44,
+   "intermediates": [
+    52
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 26,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nHalve it, rounding down.\nThe starting number is 44. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 44 and apply the steps below, in order.\nAdd 8.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    44
+   ],
+   "distractors": [
+    [
+     44,
+     26,
+     53,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0068",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 52,
+     "options": [
+      37,
+      45,
+      35,
+      42,
+      27,
+      36,
+      52,
+      41
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "sub"
+   ],
+   "steps": [
+    "Double it.",
+    "Subtract 5."
+   ],
+   "start": 43,
+   "intermediates": [
+    86
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 81,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 5.\nThe starting number is 43. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 43 and apply the steps below, in order.\nDouble it.\nSubtract 5.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    5,
+    43
+   ],
+   "distractors": [
+    [
+     43,
+     81,
+     85,
+     5
+    ]
+   ],
+   "name": "chain-gated-d2p-0070",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 86,
+     "options": [
+      85,
+      86,
+      51,
+      89,
+      88,
+      96,
+      87,
+      97
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "sub"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Subtract 7."
+   ],
+   "start": 14,
+   "intermediates": [
+    42
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 35,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 7.\nThe starting number is 14. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 14 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 7.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    7,
+    14
+   ],
+   "distractors": [
+    [
+     14,
+     35,
+     43,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0072",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 42,
+     "options": [
+      26,
+      76,
+      43,
+      61,
+      23,
+      78,
+      42,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "halve_up"
+   ],
+   "steps": [
+    "Subtract 6.",
+    "Halve it, rounding up."
+   ],
+   "start": 47,
+   "intermediates": [
+    41
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 21,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nHalve it, rounding up.\nThe starting number is 47. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 47 and apply the steps below, in order.\nSubtract 6.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    47
+   ],
+   "distractors": [
+    [
+     47,
+     21,
+     40,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0074",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 41,
+     "options": [
+      38,
+      55,
+      45,
+      61,
+      33,
+      24,
+      41,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 8.",
+    "Double it."
+   ],
+   "start": 39,
+   "intermediates": [
+    31
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 62,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nDouble it.\nThe starting number is 39. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 39 and apply the steps below, in order.\nSubtract 8.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    39
+   ],
+   "distractors": [
+    [
+     39,
+     62,
+     32,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0076",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 31,
+     "options": [
+      32,
+      36,
+      42,
+      31,
+      61,
+      56,
+      57,
+      37
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "sub"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Subtract 7."
+   ],
+   "start": 13,
+   "intermediates": [
+    39
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 32,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 7.\nThe starting number is 13. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 13 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 7.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    7,
+    13
+   ],
+   "distractors": [
+    [
+     13,
+     32,
+     38,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0078",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 39,
+     "options": [
+      24,
+      22,
+      31,
+      19,
+      39,
+      38,
+      27,
+      75
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 6.",
+    "Double it."
+   ],
+   "start": 41,
+   "intermediates": [
+    35
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 70,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nDouble it.\nThe starting number is 41. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 41 and apply the steps below, in order.\nSubtract 6.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    41
+   ],
+   "distractors": [
+    [
+     41,
+     70,
+     36,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0079",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 35,
+     "options": [
+      24,
+      35,
+      21,
+      23,
+      48,
+      28,
+      36,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 5."
+   ],
+   "start": 42,
+   "intermediates": [
+    84
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 89,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 5.\nThe starting number is 42. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 42 and apply the steps below, in order.\nDouble it.\nAdd 5.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    5,
+    42
+   ],
+   "distractors": [
+    [
+     42,
+     89,
+     83,
+     5
+    ]
+   ],
+   "name": "chain-gated-d2p-0081",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 84,
+     "options": [
+      84,
+      95,
+      83,
+      93,
+      87,
+      86,
+      88,
+      99
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "halve_down",
+    "add"
+   ],
+   "steps": [
+    "Halve it, rounding down.",
+    "Add 3."
+   ],
+   "start": 46,
+   "intermediates": [
+    23
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 26,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding down.\nAdd 3.\nThe starting number is 46. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 46 and apply the steps below, in order.\nHalve it, rounding down.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    46
+   ],
+   "distractors": [
+    [
+     46,
+     26,
+     22,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0087",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 23,
+     "options": [
+      45,
+      23,
+      32,
+      34,
+      31,
+      29,
+      43,
+      51
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 8.",
+    "Halve it, rounding down."
+   ],
+   "start": 47,
+   "intermediates": [
+    55
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 27,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nHalve it, rounding down.\nThe starting number is 47. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 47 and apply the steps below, in order.\nAdd 8.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    47
+   ],
+   "distractors": [
+    [
+     47,
+     27,
+     56,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0088",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 55,
+     "options": [
+      97,
+      90,
+      29,
+      67,
+      63,
+      69,
+      55,
+      56
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "halve_up"
+   ],
+   "steps": [
+    "Subtract 4.",
+    "Halve it, rounding up."
+   ],
+   "start": 45,
+   "intermediates": [
+    41
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 21,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nHalve it, rounding up.\nThe starting number is 45. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 45 and apply the steps below, in order.\nSubtract 4.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    45
+   ],
+   "distractors": [
+    [
+     45,
+     21,
+     40,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-0089",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 41,
+     "options": [
+      48,
+      41,
+      34,
+      38,
+      35,
+      63,
+      46,
+      56
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_up"
+   ],
+   "steps": [
+    "Add 8.",
+    "Halve it, rounding up."
+   ],
+   "start": 35,
+   "intermediates": [
+    43
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 22,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nHalve it, rounding up.\nThe starting number is 35. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 35 and apply the steps below, in order.\nAdd 8.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    35
+   ],
+   "distractors": [
+    [
+     35,
+     22,
+     44,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0093",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 43,
+     "options": [
+      86,
+      43,
+      44,
+      52,
+      25,
+      42,
+      90,
+      56
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 9.",
+    "Halve it, rounding down."
+   ],
+   "start": 49,
+   "intermediates": [
+    58
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 29,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nHalve it, rounding down.\nThe starting number is 49. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 49 and apply the steps below, in order.\nAdd 9.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    9,
+    49
+   ],
+   "distractors": [
+    [
+     49,
+     29,
+     57,
+     9
+    ]
+   ],
+   "name": "chain-gated-d2p-0096",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 58,
+     "options": [
+      53,
+      37,
+      35,
+      55,
+      43,
+      57,
+      58,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 7.",
+    "Halve it, rounding down."
+   ],
+   "start": 50,
+   "intermediates": [
+    57
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 28,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nHalve it, rounding down.\nThe starting number is 50. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 50 and apply the steps below, in order.\nAdd 7.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    7,
+    50
+   ],
+   "distractors": [
+    [
+     50,
+     28,
+     56,
+     7
+    ]
+   ],
+   "name": "chain-gated-d2p-0097",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 57,
+     "options": [
+      69,
+      29,
+      32,
+      57,
+      56,
+      36,
+      49,
+      42
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "halve_down",
+    "add"
+   ],
+   "steps": [
+    "Halve it, rounding down.",
+    "Add 3."
+   ],
+   "start": 53,
+   "intermediates": [
+    26
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 29,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding down.\nAdd 3.\nThe starting number is 53. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 53 and apply the steps below, in order.\nHalve it, rounding down.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    53
+   ],
+   "distractors": [
+    [
+     53,
+     29,
+     25,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0098",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 26,
+     "options": [
+      22,
+      24,
+      26,
+      27,
+      23,
+      39,
+      25,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 7.",
+    "Halve it, rounding down."
+   ],
+   "start": 54,
+   "intermediates": [
+    61
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 30,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nHalve it, rounding down.\nThe starting number is 54. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 54 and apply the steps below, in order.\nAdd 7.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    7,
+    54
+   ],
+   "distractors": [
+    [
+     54,
+     30,
+     62,
+     7
+    ]
+   ],
+   "name": "chain-gated-d2p-0099",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 61,
+     "options": [
+      42,
+      61,
+      37,
+      69,
+      43,
+      58,
+      62,
+      76
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "sub"
+   ],
+   "steps": [
+    "Double it.",
+    "Subtract 8."
+   ],
+   "start": 26,
+   "intermediates": [
+    52
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 44,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nSubtract 8.\nThe starting number is 26. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 26 and apply the steps below, in order.\nDouble it.\nSubtract 8.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    26
+   ],
+   "distractors": [
+    [
+     26,
+     44,
+     53,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0102",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 52,
+     "options": [
+      72,
+      84,
+      71,
+      53,
+      52,
+      96,
+      75,
+      36
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 9.",
+    "Double it."
+   ],
+   "start": 47,
+   "intermediates": [
+    38
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 76,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nDouble it.\nThe starting number is 47. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 47 and apply the steps below, in order.\nSubtract 9.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    9,
+    47
+   ],
+   "distractors": [
+    [
+     47,
+     76,
+     39,
+     9
+    ]
+   ],
+   "name": "chain-gated-d2p-0108",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 38,
+     "options": [
+      38,
+      46,
+      57,
+      66,
+      39,
+      53,
+      78,
+      48
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "sub"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Subtract 9."
+   ],
+   "start": 23,
+   "intermediates": [
+    69
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 60,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 9.\nThe starting number is 23. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 23 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 9.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    9,
+    23
+   ],
+   "distractors": [
+    [
+     23,
+     60,
+     70,
+     9
+    ]
+   ],
+   "name": "chain-gated-d2p-0109",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 69,
+     "options": [
+      87,
+      89,
+      64,
+      71,
+      69,
+      83,
+      39,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 4.",
+    "Double it."
+   ],
+   "start": 43,
+   "intermediates": [
+    39
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 78,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 4.\nDouble it.\nThe starting number is 43. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 43 and apply the steps below, in order.\nSubtract 4.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    43
+   ],
+   "distractors": [
+    [
+     43,
+     78,
+     38,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-0114",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 39,
+     "options": [
+      79,
+      19,
+      42,
+      62,
+      54,
+      35,
+      38,
+      39
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "double"
+   ],
+   "steps": [
+    "Add 4.",
+    "Double it."
+   ],
+   "start": 32,
+   "intermediates": [
+    36
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 72,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nDouble it.\nThe starting number is 32. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 32 and apply the steps below, in order.\nAdd 4.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    32
+   ],
+   "distractors": [
+    [
+     32,
+     72,
+     37,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-0121",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 36,
+     "options": [
+      19,
+      34,
+      36,
+      35,
+      25,
+      26,
+      28,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "halve_down",
+    "sub"
+   ],
+   "steps": [
+    "Halve it, rounding down.",
+    "Subtract 4."
+   ],
+   "start": 59,
+   "intermediates": [
+    29
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 25,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding down.\nSubtract 4.\nThe starting number is 59. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 59 and apply the steps below, in order.\nHalve it, rounding down.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    59
+   ],
+   "distractors": [
+    [
+     59,
+     25,
+     30,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-0123",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 29,
+     "options": [
+      29,
+      19,
+      41,
+      28,
+      21,
+      32,
+      55,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "halve_down",
+    "add"
+   ],
+   "steps": [
+    "Halve it, rounding down.",
+    "Add 8."
+   ],
+   "start": 44,
+   "intermediates": [
+    22
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 30,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding down.\nAdd 8.\nThe starting number is 44. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 44 and apply the steps below, in order.\nHalve it, rounding down.\nAdd 8.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    44
+   ],
+   "distractors": [
+    [
+     44,
+     30,
+     23,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0127",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 22,
+     "options": [
+      45,
+      35,
+      19,
+      22,
+      21,
+      25,
+      34,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_up"
+   ],
+   "steps": [
+    "Add 5.",
+    "Halve it, rounding up."
+   ],
+   "start": 39,
+   "intermediates": [
+    44
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 22,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nHalve it, rounding up.\nThe starting number is 39. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 39 and apply the steps below, in order.\nAdd 5.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    5,
+    39
+   ],
+   "distractors": [
+    [
+     39,
+     22,
+     43,
+     5
+    ]
+   ],
+   "name": "chain-gated-d2p-0128",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 44,
+     "options": [
+      33,
+      34,
+      36,
+      44,
+      26,
+      23,
+      63,
+      43
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 6.",
+    "Double it."
+   ],
+   "start": 40,
+   "intermediates": [
+    34
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 68,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nDouble it.\nThe starting number is 40. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 40 and apply the steps below, in order.\nSubtract 6.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    40
+   ],
+   "distractors": [
+    [
+     40,
+     68,
+     33,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0135",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 34,
+     "options": [
+      32,
+      34,
+      23,
+      29,
+      33,
+      41,
+      26,
+      49
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "halve_down",
+    "sub"
+   ],
+   "steps": [
+    "Halve it, rounding down.",
+    "Subtract 4."
+   ],
+   "start": 39,
+   "intermediates": [
+    19
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 15,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding down.\nSubtract 4.\nThe starting number is 39. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 39 and apply the steps below, in order.\nHalve it, rounding down.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    39
+   ],
+   "distractors": [
+    [
+     39,
+     15,
+     18,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-0141",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 19,
+     "options": [
+      22,
+      25,
+      19,
+      42,
+      23,
+      36,
+      33,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_up"
+   ],
+   "steps": [
+    "Add 6.",
+    "Halve it, rounding up."
+   ],
+   "start": 51,
+   "intermediates": [
+    57
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 29,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 6.\nHalve it, rounding up.\nThe starting number is 51. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 51 and apply the steps below, in order.\nAdd 6.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    51
+   ],
+   "distractors": [
+    [
+     51,
+     29,
+     58,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0142",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 57,
+     "options": [
+      48,
+      57,
+      54,
+      61,
+      56,
+      58,
+      55,
+      35
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "add"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Add 7."
+   ],
+   "start": 28,
+   "intermediates": [
+    84
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 91,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 7.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 28 and apply the steps below, in order.\nMultiply it by 3.\nAdd 7.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    7,
+    28
+   ],
+   "distractors": [
+    [
+     28,
+     91,
+     83,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0145",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 84,
+     "options": [
+      83,
+      87,
+      96,
+      90,
+      52,
+      58,
+      92,
+      84
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_down"
+   ],
+   "steps": [
+    "Add 8.",
+    "Halve it, rounding down."
+   ],
+   "start": 30,
+   "intermediates": [
+    38
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 19,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nHalve it, rounding down.\nThe starting number is 30. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 30 and apply the steps below, in order.\nAdd 8.\nHalve it, rounding down.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    30
+   ],
+   "distractors": [
+    [
+     30,
+     19,
+     37,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0149",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 38,
+     "options": [
+      39,
+      74,
+      38,
+      72,
+      37,
+      59,
+      57,
+      41
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "sub"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Subtract 6."
+   ],
+   "start": 18,
+   "intermediates": [
+    54
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 48,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 6.\nThe starting number is 18. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 18 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 6.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    6,
+    18
+   ],
+   "distractors": [
+    [
+     18,
+     48,
+     55,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0150",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 54,
+     "options": [
+      51,
+      54,
+      44,
+      49,
+      28,
+      55,
+      34,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_up"
+   ],
+   "steps": [
+    "Add 5.",
+    "Halve it, rounding up."
+   ],
+   "start": 40,
+   "intermediates": [
+    45
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 23,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 5.\nHalve it, rounding up.\nThe starting number is 40. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 40 and apply the steps below, in order.\nAdd 5.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    5,
+    40
+   ],
+   "distractors": [
+    [
+     40,
+     23,
+     44,
+     5
+    ]
+   ],
+   "name": "chain-gated-d2p-0151",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 45,
+     "options": [
+      33,
+      62,
+      63,
+      45,
+      37,
+      76,
+      28,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_up"
+   ],
+   "steps": [
+    "Add 8.",
+    "Halve it, rounding up."
+   ],
+   "start": 38,
+   "intermediates": [
+    46
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 23,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 8.\nHalve it, rounding up.\nThe starting number is 38. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 38 and apply the steps below, in order.\nAdd 8.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    38
+   ],
+   "distractors": [
+    [
+     38,
+     23,
+     45,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0154",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 46,
+     "options": [
+      29,
+      45,
+      24,
+      46,
+      27,
+      36,
+      34,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "halve_down",
+    "sub"
+   ],
+   "steps": [
+    "Halve it, rounding down.",
+    "Subtract 4."
+   ],
+   "start": 38,
+   "intermediates": [
+    19
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 15,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding down.\nSubtract 4.\nThe starting number is 38. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 38 and apply the steps below, in order.\nHalve it, rounding down.\nSubtract 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    38
+   ],
+   "distractors": [
+    [
+     38,
+     15,
+     18,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-0155",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 19,
+     "options": [
+      23,
+      28,
+      39,
+      35,
+      31,
+      29,
+      22,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "double",
+    "add"
+   ],
+   "steps": [
+    "Double it.",
+    "Add 3."
+   ],
+   "start": 36,
+   "intermediates": [
+    72
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 75,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nDouble it.\nAdd 3.\nThe starting number is 36. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 36 and apply the steps below, in order.\nDouble it.\nAdd 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    36
+   ],
+   "distractors": [
+    [
+     36,
+     75,
+     73,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0158",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 72,
+     "options": [
+      73,
+      38,
+      66,
+      58,
+      81,
+      62,
+      72,
+      55
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "sub"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Subtract 6."
+   ],
+   "start": 24,
+   "intermediates": [
+    72
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 66,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 6.\nThe starting number is 24. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 24 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 6.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    6,
+    24
+   ],
+   "distractors": [
+    [
+     24,
+     66,
+     73,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0165",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 72,
+     "options": [
+      73,
+      72,
+      69,
+      39,
+      46,
+      37,
+      54,
+      51
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 6.",
+    "Double it."
+   ],
+   "start": 44,
+   "intermediates": [
+    38
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 76,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 6.\nDouble it.\nThe starting number is 44. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 44 and apply the steps below, in order.\nSubtract 6.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    44
+   ],
+   "distractors": [
+    [
+     44,
+     76,
+     37,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0169",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 38,
+     "options": [
+      36,
+      24,
+      29,
+      23,
+      38,
+      27,
+      28,
+      37
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_up"
+   ],
+   "steps": [
+    "Add 9.",
+    "Halve it, rounding up."
+   ],
+   "start": 47,
+   "intermediates": [
+    56
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 28,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nHalve it, rounding up.\nThe starting number is 47. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 47 and apply the steps below, in order.\nAdd 9.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    9,
+    47
+   ],
+   "distractors": [
+    [
+     47,
+     28,
+     55,
+     9
+    ]
+   ],
+   "name": "chain-gated-d2p-0172",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 56,
+     "options": [
+      63,
+      75,
+      55,
+      72,
+      33,
+      58,
+      51,
+      56
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "halve_up"
+   ],
+   "steps": [
+    "Add 3.",
+    "Halve it, rounding up."
+   ],
+   "start": 46,
+   "intermediates": [
+    49
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 25,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nHalve it, rounding up.\nThe starting number is 46. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 46 and apply the steps below, in order.\nAdd 3.\nHalve it, rounding up.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    46
+   ],
+   "distractors": [
+    [
+     46,
+     25,
+     48,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0173",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 49,
+     "options": [
+      84,
+      76,
+      48,
+      28,
+      39,
+      54,
+      45,
+      49
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 9.",
+    "Double it."
+   ],
+   "start": 52,
+   "intermediates": [
+    43
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 86,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 9.\nDouble it.\nThe starting number is 52. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 52 and apply the steps below, in order.\nSubtract 9.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    9,
+    52
+   ],
+   "distractors": [
+    [
+     52,
+     86,
+     42,
+     9
+    ]
+   ],
+   "name": "chain-gated-d2p-0177",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 43,
+     "options": [
+      43,
+      75,
+      38,
+      67,
+      77,
+      53,
+      81,
+      42
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 7.",
+    "Double it."
+   ],
+   "start": 43,
+   "intermediates": [
+    36
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 72,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nDouble it.\nThe starting number is 43. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 43 and apply the steps below, in order.\nSubtract 7.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    7,
+    43
+   ],
+   "distractors": [
+    [
+     43,
+     72,
+     35,
+     7
+    ]
+   ],
+   "name": "chain-gated-d2p-0179",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 36,
+     "options": [
+      66,
+      42,
+      69,
+      48,
+      36,
+      44,
+      35,
+      38
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "add"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Add 4."
+   ],
+   "start": 29,
+   "intermediates": [
+    87
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 91,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 4.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 29 and apply the steps below, in order.\nMultiply it by 3.\nAdd 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    4,
+    29
+   ],
+   "distractors": [
+    [
+     29,
+     91,
+     86,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0197",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 87,
+     "options": [
+      87,
+      95,
+      86,
+      89,
+      99,
+      92,
+      90,
+      96
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "double"
+   ],
+   "steps": [
+    "Add 9.",
+    "Double it."
+   ],
+   "start": 40,
+   "intermediates": [
+    49
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 98,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 9.\nDouble it.\nThe starting number is 40. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 40 and apply the steps below, in order.\nAdd 9.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    9,
+    40
+   ],
+   "distractors": [
+    [
+     40,
+     98,
+     50,
+     9
+    ]
+   ],
+   "name": "chain-gated-d2p-0202",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 49,
+     "options": [
+      42,
+      76,
+      68,
+      57,
+      41,
+      49,
+      64,
+      85
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "add"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Add 4."
+   ],
+   "start": 16,
+   "intermediates": [
+    48
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 52,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 4.\nThe starting number is 16. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 16 and apply the steps below, in order.\nMultiply it by 3.\nAdd 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    4,
+    16
+   ],
+   "distractors": [
+    [
+     16,
+     52,
+     49,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0206",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 48,
+     "options": [
+      49,
+      73,
+      69,
+      70,
+      54,
+      48,
+      51,
+      62
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "halve_down",
+    "add"
+   ],
+   "steps": [
+    "Halve it, rounding down.",
+    "Add 4."
+   ],
+   "start": 42,
+   "intermediates": [
+    21
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 25,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding down.\nAdd 4.\nThe starting number is 42. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 42 and apply the steps below, in order.\nHalve it, rounding down.\nAdd 4.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    4,
+    42
+   ],
+   "distractors": [
+    [
+     42,
+     25,
+     22,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-0226",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 21,
+     "options": [
+      21,
+      36,
+      32,
+      19,
+      28,
+      41,
+      22,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "add"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Add 9."
+   ],
+   "start": 27,
+   "intermediates": [
+    81
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 90,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nAdd 9.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 27 and apply the steps below, in order.\nMultiply it by 3.\nAdd 9.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    9,
+    27
+   ],
+   "distractors": [
+    [
+     27,
+     90,
+     80,
+     9
+    ]
+   ],
+   "name": "chain-gated-d2p-0235",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 81,
+     "options": [
+      67,
+      44,
+      62,
+      81,
+      94,
+      83,
+      43,
+      86
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "double"
+   ],
+   "steps": [
+    "Add 7.",
+    "Double it."
+   ],
+   "start": 27,
+   "intermediates": [
+    34
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 68,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nDouble it.\nThe starting number is 27. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 27 and apply the steps below, in order.\nAdd 7.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    7,
+    27
+   ],
+   "distractors": [
+    [
+     27,
+     68,
+     33,
+     7
+    ]
+   ],
+   "name": "chain-gated-d2p-0247",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 34,
+     "options": [
+      33,
+      25,
+      34,
+      23,
+      19,
+      29,
+      28,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 8.",
+    "Double it."
+   ],
+   "start": 41,
+   "intermediates": [
+    33
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 66,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 8.\nDouble it.\nThe starting number is 41. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 41 and apply the steps below, in order.\nSubtract 8.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    8,
+    41
+   ],
+   "distractors": [
+    [
+     41,
+     66,
+     34,
+     8
+    ]
+   ],
+   "name": "chain-gated-d2p-0260",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 33,
+     "options": [
+      19,
+      34,
+      32,
+      33,
+      23,
+      52,
+      69,
+      63
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "double"
+   ],
+   "steps": [
+    "Add 7.",
+    "Double it."
+   ],
+   "start": 29,
+   "intermediates": [
+    36
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 72,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nDouble it.\nThe starting number is 29. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 29 and apply the steps below, in order.\nAdd 7.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    7,
+    29
+   ],
+   "distractors": [
+    [
+     29,
+     72,
+     35,
+     7
+    ]
+   ],
+   "name": "chain-gated-d2p-0263",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 36,
+     "options": [
+      31,
+      23,
+      35,
+      27,
+      33,
+      25,
+      21,
+      36
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "double"
+   ],
+   "steps": [
+    "Subtract 7.",
+    "Double it."
+   ],
+   "start": 53,
+   "intermediates": [
+    46
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 92,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 7.\nDouble it.\nThe starting number is 53. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 53 and apply the steps below, in order.\nSubtract 7.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    7,
+    53
+   ],
+   "distractors": [
+    [
+     53,
+     92,
+     45,
+     7
+    ]
+   ],
+   "name": "chain-gated-d2p-0272",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 46,
+     "options": [
+      33,
+      36,
+      34,
+      57,
+      45,
+      74,
+      24,
+      46
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "double"
+   ],
+   "steps": [
+    "Add 7.",
+    "Double it."
+   ],
+   "start": 32,
+   "intermediates": [
+    39
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 78,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 7.\nDouble it.\nThe starting number is 32. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 32 and apply the steps below, in order.\nAdd 7.\nDouble it.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    7,
+    32
+   ],
+   "distractors": [
+    [
+     32,
+     78,
+     38,
+     7
+    ]
+   ],
+   "name": "chain-gated-d2p-0277",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 39,
+     "options": [
+      38,
+      58,
+      45,
+      72,
+      49,
+      37,
+      39,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "triple",
+    "sub"
+   ],
+   "steps": [
+    "Multiply it by 3.",
+    "Subtract 6."
+   ],
+   "start": 32,
+   "intermediates": [
+    96
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 90,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nMultiply it by 3.\nSubtract 6.\nThe starting number is 32. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 32 and apply the steps below, in order.\nMultiply it by 3.\nSubtract 6.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    6,
+    32
+   ],
+   "distractors": [
+    [
+     32,
+     90,
+     95,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0292",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 96,
+     "options": [
+      61,
+      95,
+      58,
+      48,
+      75,
+      86,
+      96,
+      74
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "halve_down",
+    "add"
+   ],
+   "steps": [
+    "Halve it, rounding down.",
+    "Add 6."
+   ],
+   "start": 47,
+   "intermediates": [
+    23
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 29,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nHalve it, rounding down.\nAdd 6.\nThe starting number is 47. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 47 and apply the steps below, in order.\nHalve it, rounding down.\nAdd 6.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    6,
+    47
+   ],
+   "distractors": [
+    [
+     47,
+     29,
+     22,
+     6
+    ]
+   ],
+   "name": "chain-gated-d2p-0294",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 23,
+     "options": [
+      38,
+      32,
+      22,
+      19,
+      26,
+      23,
+      34,
+      43
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "triple"
+   ],
+   "steps": [
+    "Add 4.",
+    "Multiply it by 3."
+   ],
+   "start": 28,
+   "intermediates": [
+    32
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 96,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 4.\nMultiply it by 3.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 28 and apply the steps below, in order.\nAdd 4.\nMultiply it by 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    4,
+    28
+   ],
+   "distractors": [
+    [
+     28,
+     96,
+     31,
+     4
+    ]
+   ],
+   "name": "chain-gated-d2p-0328",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 32,
+     "options": [
+      25,
+      29,
+      32,
+      26,
+      31,
+      22,
+      36,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "sub",
+    "triple"
+   ],
+   "steps": [
+    "Subtract 3.",
+    "Multiply it by 3."
+   ],
+   "start": 35,
+   "intermediates": [
+    32
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 96,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nSubtract 3.\nMultiply it by 3.\nThe starting number is 35. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 35 and apply the steps below, in order.\nSubtract 3.\nMultiply it by 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    35
+   ],
+   "distractors": [
+    [
+     35,
+     96,
+     33,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-0495",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 32,
+     "options": [
+      19,
+      58,
+      22,
+      24,
+      28,
+      26,
+      33,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "cond": false,
+   "kinds": [
+    "add",
+    "triple"
+   ],
+   "steps": [
+    "Add 3.",
+    "Multiply it by 3."
+   ],
+   "start": 28,
+   "intermediates": [
+    31
+   ],
+   "untaken": [
+    null
+   ],
+   "answer": 93,
+   "prompt": "Apply the steps below, in order, to the starting number given at the end.\nAdd 3.\nMultiply it by 3.\nThe starting number is 28. What is the final number? Reply with only the final number, nothing else.",
+   "prompt_first": "Start with the number 28 and apply the steps below, in order.\nAdd 3.\nMultiply it by 3.\nWhat is the final number? Reply with only the final number, nothing else.",
+   "literals": [
+    3,
+    28
+   ],
+   "distractors": [
+    [
+     28,
+     93,
+     30,
+     3
+    ]
+   ],
+   "name": "chain-gated-d2p-1298",
+   "gate": {
+    "last": {
+     "ok": true,
+     "greedy_ok": true,
+     "correct": 10,
+     "n": 10,
+     "perfect": true
+    }
+   },
+   "adapt": {
+    "origin": "generated",
+    "change": "plan 0138: built under construction_v3, strict-gated and probe-gated on the subject"
+   },
+   "mc": [
+    {
+     "slot": 0,
+     "gold": 31,
+     "options": [
+      34,
+      61,
+      19,
+      52,
+      25,
+      31,
+      26,
+      23
+     ]
+    }
+   ]
+  }
+ ]
+}
