@@ -32,7 +32,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from wsbench import digest, llm, reads, registry
-from wsbench.cache import Cache, fingerprint
+from wsbench.cache import Cache, final_refusal, fingerprint, refusal_payload
 from wsbench.family import (
     effective_fallback,
     fail,
@@ -245,7 +245,13 @@ def _batch(
     model; the text it serves is cached with ``"served_by": <model>``, and ``served`` (key ->
     model) collects every key another model served, cached rows included. It may be on the other
     route than the judge (plan 0096). ``accept_served=False`` (``opts=fallback=none``): a cached
-    row another model served is a miss, re-asked on the judge (``mcjudge.run_calls``)."""
+    row another model served is a miss, re-asked on the judge (``mcjudge.run_calls``).
+
+    ``$WSB_REFUSALS_FINAL=1`` (stages without a ``refused`` set): a call the judge declines (and
+    ``refusal_model`` too, when given) is cached as a final refusal and returned as ``None``; a
+    later run replays it without a call. ``$WSB_JUDGE_MAX_TOKENS`` replaces ``max_tokens``."""
+    final = refused is None and llm.final_refusals()
+    max_tokens = llm.judge_max_tokens(max_tokens) or max_tokens
     out: dict[str, str | None] = {}
     pending: Calls = []
     for key, fp, user in calls:
@@ -258,6 +264,8 @@ def _batch(
                 refused.add(key)
             if served is not None and row.get("served_by"):
                 served[key] = str(row["served_by"])
+        elif final and final_refusal(cache, key, fp, refusal_model) is not None:
+            out[key] = None  # a refusal an earlier run met: never asked again
         else:
             pending.append((key, fp, user))
     print(f"stage {stage}: {len(pending)} calls ({len(out)} cached, model={args.judge.model})")
@@ -275,6 +283,8 @@ def _batch(
             cache.put(key, fp, {"result": "uninformative", "refused": True})
             out[key] = "uninformative"
             return
+        if final and text == llm.REFUSED:
+            cache.put(key, fp, refusal_payload(args.judge.model, refusal_model))
         if text == llm.REFUSED:  # not asked for; never cache the marker
             text = None
         by = served_now.get(i)
@@ -294,7 +304,7 @@ def _batch(
         concurrency=args.concurrency,
         rpm=args.rpm,
         spend=spend,
-        mark_refusals=refused is not None,
+        mark_refusals=refused is not None or final,
         **({"refusal_model": refusal_model, "on_served": on_served} if refusal_model else {}),
     )
     for key, _fp, _u in pending:

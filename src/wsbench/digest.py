@@ -15,7 +15,7 @@ from typing import Any
 
 from wsbench import llm
 from wsbench import mc as _mc
-from wsbench.cache import Cache, SharedLog, fingerprint
+from wsbench.cache import Cache, SharedLog, final_refusal, fingerprint, refusal_payload
 from wsbench.family import _fold, fail
 from wsbench.judge_config import ResolvedJudge
 from wsbench.llm import Spend, schema_block
@@ -1580,6 +1580,24 @@ def _stale_fallback(result: object, refusal_model: str | None) -> bool:
     return via == "client" and result[llm.SERVED_BY] != refusal_model
 
 
+def _refused_before(cache: Any, key: str, fp: str, s: Settings) -> bool:
+    """``$WSB_REFUSALS_FINAL=1`` and the newest row for (key, fp) is a final refusal of this
+    run's own chain (the digest model, then ``s.refusal_model``): the call is never asked again.
+    One recorded under another refusal model is a miss, as :func:`_stale_fallback` rules."""
+    return llm.final_refusals() and final_refusal(cache, key, fp, s.refusal_model) is not None
+
+
+def _put_refusal(cache: Any, key: str, fp: str, s: Settings) -> None:
+    """Record a call the digest model and ``s.refusal_model`` (if any) both declined as final."""
+    cache.put(key, fp, refusal_payload(s.model, s.refusal_model))
+
+
+def _over_cap_row(cache: Any, key: str, fp: str) -> bool:
+    """The newest row for (key, fp) records a chunk whose output ran over the cap as final."""
+    row = cache.get(key, fp, include_failed=True)
+    return row is not None and row.get("result") is None and bool(row.get(OVER_CAP_ROW))
+
+
 def _mark_served(r: object) -> object:
     """Tag a server-side-fallback-served result (SERVED_BY set by ``llm``) with SERVED_VIA."""
     if isinstance(r, dict) and r.get(llm.SERVED_BY) and SERVED_VIA not in r:
@@ -1685,6 +1703,9 @@ class Collapse:
     partial: dict[str, list[int]] = field(default_factory=dict)
     # the subset of ``partial`` whose digest was refused (or too long), the undecided rule's input
     refused_layers: dict[str, list[int]] = field(default_factory=dict)
+    # the subset of ``partial`` lost to a chunk whose output ran over the cap (``over_cap``,
+    # ``$WSB_REFUSALS_FINAL=1`` only); the undecided rule counts them with ``refused_layers``
+    over_cap_layers: dict[str, list[int]] = field(default_factory=dict)
     # audit F1: per item, read layer -> judged evidence lines from it (logged, never gated)
     layer_hist: dict[str, dict[int, int]] = field(default_factory=dict)
     # why an item (or per-layer part) was not served: all_dropped | refused | too_long, or why
@@ -1737,7 +1758,8 @@ class Collapse:
             "summary_partial_layers": self.partial.get(item_id),
             "summary_refused_layers": self.refused_layers.get(item_id),
             "summary_partial_undecided": (
-                item_id in self.partial and self.reasons.get(item_id) == "partial_refused"
+                item_id in self.partial
+                and self.reasons.get(item_id) in ("partial_refused", "partial_over_cap")
             ),
             "summary_layers": {
                 str(k): v for k, v in sorted(self.layer_hist.get(item_id, {}).items())
@@ -2218,21 +2240,35 @@ def undecide_partial(col: Collapse, cells_by_item: Mapping[str, Sequence[Cell]])
     refused (a 1-of-11 refusal still judges); beyond it the item becomes unsummarized (reason
     ``partial_refused``), which every summary family counts as undecided. Layers lost to a
     failed call or a failed evidence check (``partial`` only) never undecide. ``partial`` keeps
-    every such item either way; ``diag['n_items_partial_undecided']`` counts the moved ones."""
+    every such item either way; ``diag['n_items_partial_undecided']`` counts the moved ones.
+    Layers lost to a chunk whose output ran over the cap (``col.over_cap_layers``) count with the
+    refused ones; an item they tip over the share has reason ``partial_over_cap``."""
     col.diag.setdefault("n_items_partial_undecided", 0)
-    for i, miss in col.refused_layers.items():
+
+    def share(miss: set[int], layers: set[int]) -> float:
+        return len(miss & layers) / len(layers) if layers else 1.0
+
+    for i in [
+        *col.refused_layers,
+        *(j for j in col.over_cap_layers if j not in col.refused_layers),
+    ]:
         if i not in col.summaries:
             continue
         layers = {c.layer for c in cells_by_item.get(i, ())}
-        share = len(set(miss) & layers) / len(layers) if layers else 1.0
-        if share <= PARTIAL_UNDECIDED_SHARE:
+        miss, why = set(col.refused_layers.get(i, ())), "partial_refused"
+        if share(miss, layers) <= PARTIAL_UNDECIDED_SHARE and i in col.over_cap_layers:
+            # undecided only together with the layers lost to a chunk over the output cap
+            miss, why = miss | set(col.over_cap_layers[i]), "partial_over_cap"
+        if share(miss, layers) <= PARTIAL_UNDECIDED_SHARE:
             continue
         for d in (col.summaries, col.evidence, col.statements, col.grounded, col.layer_hist):
             d.pop(i, None)
         col.cells[i] = dataclasses.replace(col.cells[i], samples=("",))
         col.unsummarized.add(i)
-        col.reasons[i] = "partial_refused"
+        col.reasons[i] = why
         col.diag["n_items_partial_undecided"] += 1
+        if why == "partial_over_cap":
+            col.diag["n_items_partial_over_cap"] = col.diag.get("n_items_partial_over_cap", 0) + 1
 
 
 def _collapse_stride(
@@ -2300,11 +2336,14 @@ def _collapse_stride(
         row = _cached(cache, f"digest:{item_id}|{layers_tag}", fp, s.refusal_model)
         if row is not None:
             results[item_id] = row.get("result")
+        elif _refused_before(cache, f"digest:{item_id}|{layers_tag}", fp, s):
+            results[item_id] = None  # a refusal an earlier run met: unsummarized, no call
         else:
             todo.append((item_id, fp, user))
     print(f"{name} digest: {len(todo)} calls ({len(results)} cached, model={s.model})")
     if todo:
         retry = s.refusal_model is not None  # summ_fallback=default+<model> (plan 0037 J10)
+        final = llm.final_refusals()
         declined: list[tuple[str, str, str]] = []
 
         def on_result(i: int, r: dict | None) -> None:
@@ -2313,6 +2352,12 @@ def _collapse_stride(
                 declined.append(todo[i])
                 results[item_id] = None
                 return
+            if final and _marker(r) == "refused":  # no refusal model: the final outcome
+                _put_refusal(cache, f"digest:{item_id}|{layers_tag}", fp, s)
+                results[item_id] = None
+                return
+            if final and not retry and _marker(r) == "too_long":
+                llm.count_failed_call()  # a failed call, as without the marker
             if _marker(r) is not None:
                 r = None
             r = _mark_served(r)
@@ -2334,7 +2379,7 @@ def _collapse_stride(
             timeout=_timeout_for(s, [u for _i, _f, u in todo]),
             spend=spend,
             **({} if s.server_fallback is None else {"fallbacks": s.server_fallback}),
-            **({"mark_refusals": True} if retry else {}),
+            **({"mark_refusals": True} if retry or final else {}),
         )
         if declined:
             model = str(s.refusal_model)
@@ -2347,6 +2392,8 @@ def _collapse_stride(
                     r = {**r, llm.SERVED_BY: model, SERVED_VIA: "client"}
                     cache.put(f"digest:{item_id}|{layers_tag}", fp, {"result": r})
                     results[item_id] = r
+                elif final and _marker(r) == "refused":  # both declined: the final outcome
+                    _put_refusal(cache, f"digest:{item_id}|{layers_tag}", fp, s)
 
             llm.stream_json(
                 [(system_of[i], user) for i, _fp, user in declined],
@@ -2588,7 +2635,7 @@ def _merge_parts(
             if not lost and any(part.reasons.get(p) == "zero" for p in pids):
                 col.reasons[item_id] = "zero"  # an item-level zero-entry digest
             whys = {part.reasons[p] for p in lost if p in part.reasons}
-            for why in ("refused", "too_long", "all_dropped"):  # first matching reason
+            for why in ("refused", "too_long", "over_cap", "all_dropped"):  # first matching reason
                 if why in whys:
                     col.reasons[item_id] = why
                     break
@@ -2597,18 +2644,24 @@ def _merge_parts(
         for p in done:
             miss.update(part.partial.get(p, ()))
         refused: set[int] = set()
+        over_cap: set[int] = set()
         for p in lost:
             layer = layer_of[p]
             ls = [layer] if layer is not None else {c.layer for c in parts[p]}
             miss.update(ls)
             if part.reasons.get(p) in ("refused", "too_long"):
                 refused.update(ls)
+            if part.reasons.get(p) == "over_cap":
+                over_cap.update(ls)
         for p in done:
             refused.update(part.refused_layers.get(p, ()))
+            over_cap.update(part.over_cap_layers.get(p, ()))
         if miss:
             col.partial[item_id] = sorted(miss)
         if refused:
             col.refused_layers[item_id] = sorted(refused)
+        if over_cap:
+            col.over_cap_layers[item_id] = sorted(over_cap)
         if len(pids) == 1:
             kept = part.grounded[done[0]]
         else:
@@ -2627,6 +2680,8 @@ def _merge_parts(
     col.diag["n_items_all_dropped"] = sum(1 for r in col.reasons.values() if r == "all_dropped")
     col.diag["n_digest_refused"] = sum(1 for r in col.reasons.values() if r == "refused")
     col.diag["n_digest_too_long"] = sum(1 for r in col.reasons.values() if r == "too_long")
+    if "n_items_over_cap" in col.diag:
+        col.diag["n_items_over_cap"] = sum(1 for r in col.reasons.values() if r == "over_cap")
     col.diag["n_parts_zero_nonempty"] = part.diag.get("n_digest_zero_nonempty", 0)
     col.diag["n_digest_zero_nonempty"] = sum(1 for r in col.reasons.values() if r == "zero")
     return col
@@ -2785,7 +2840,9 @@ def _layered_pass(
     each condensed by the same call, then merged by one more (hierarchically). A declined call
     re-runs server-side and then on the refusal model, as a digest does; an item whose stage 2
     is declined, fails, or grounds no entry (after one re-ask) is unsummarized (reasons
-    ``refused`` / ``layered_failed``), never judged on the mechanical union."""
+    ``refused`` / ``layered_failed``), never judged on the mechanical union. A stage-2 refusal is
+    not cached, so a rerun asks it again, unless ``$WSB_REFUSALS_FINAL=1`` (then it is stored as
+    a final refusal and replayed with no call)."""
     by_item: dict[str, list[tuple[int, list[Grounded]]]] = {}
     for pid, item_id in owner.items():
         layer = layer_of.get(pid)
@@ -2799,7 +2856,7 @@ def _layered_pass(
 
     def undecided(i: str) -> bool:  # undecide_partial would drop it: no stage 2 is paid for it
         ls = read_layers.get(i, set())
-        miss = set(col.refused_layers.get(i, ())) & ls
+        miss = (set(col.refused_layers.get(i, ())) | set(col.over_cap_layers.get(i, ()))) & ls
         return bool(ls) and len(miss) / len(ls) > PARTIAL_UNDECIDED_SHARE
 
     todo = {
@@ -2835,6 +2892,8 @@ def _layered_pass(
                 res0 = row["result"]
                 if isinstance(res0, dict) and res0.get(llm.SERVED_BY):
                     served[t[0]] = str(res0[llm.SERVED_BY])
+            elif _refused_before(cache, t[1], t[2], s):
+                out[t[1]] = llm.REFUSED_JSON  # a refusal an earlier run met: no call
             else:
                 miss.append(t)
 
@@ -2878,6 +2937,10 @@ def _layered_pass(
                     again
                 )
                 run(again, s.refusal_model, True)
+            if llm.final_refusals():  # declined by the whole chain: final, never asked again
+                for _i, key, fp, _u in miss:
+                    if _marker(out.get(key)) == "refused":
+                        _put_refusal(cache, key, fp, s)
         return out
 
     def fp_of(i: str, user: str, salt: str) -> str:
@@ -2990,8 +3053,9 @@ def _layered_pass(
             for attr in ("summaries", "evidence", "statements", "grounded", "layer_hist"):
                 getattr(col, attr).pop(i, None)
             col.cells[i] = dataclasses.replace(col.cells[i], samples=("",))
-            for d in (col.partial, col.refused_layers, col.chunks, col.served_by):
+            for d in (col.partial, col.refused_layers, col.over_cap_layers, col.chunks):
                 d.pop(i, None)  # as _merge_parts leaves an unsummarized item
+            col.served_by.pop(i, None)
             col.reasons[i] = failed[i]
             col.diag["n_layered_failed"] += 1
             continue
@@ -3005,6 +3069,8 @@ def _layered_pass(
     col.diag["n_items_all_dropped"] = sum(1 for r in col.reasons.values() if r == "all_dropped")
     col.diag["n_digest_refused"] = sum(1 for r in col.reasons.values() if r == "refused")
     col.diag["n_digest_too_long"] = sum(1 for r in col.reasons.values() if r == "too_long")
+    if "n_items_over_cap" in col.diag:
+        col.diag["n_items_over_cap"] = sum(1 for r in col.reasons.values() if r == "over_cap")
     col.diag["n_hierarchical_items"] = len(col.chunks)
     col.diag["n_fallback_served_items"] = len(col.served_by)
     toks = sorted(in_tokens.values())
@@ -3237,11 +3303,19 @@ def _union_render(union: Sequence[Line], counts: Mapping[int, int]) -> str:
     return "\n".join(out)
 
 
+# what a digest CHUNK call counts as when its output ran over the cap and that is final
+# (``$WSB_REFUSALS_FINAL=1``, :func:`_collapse_hierarchical`); never a refusal
+_OVER_CAP: dict[str, Any] = {"\x00over_cap": True}
+OVER_CAP_ROW = "final_over_cap"  # the cache row's marker: {"model": ..., "max_tokens": ...}
+
+
 def _marker(r: object) -> str | None:
     if r == llm.REFUSED_JSON:
         return "refused"
     if r == llm.TOO_LONG_JSON:
         return "too_long"
+    if r == _OVER_CAP:
+        return "over_cap"
     return None
 
 
@@ -3279,6 +3353,14 @@ def _collapse_hierarchical(
     is the persisted refusal / too-long marker), and it always moves the item down a level (it
     never ends the item, whatever rows the cache holds there).
 
+    ``$WSB_REFUSALS_FINAL=1``: a CHUNK call of an item that is chunked because the chain declined
+    it (the newest level row says ``refused``, at any level) whose output stops at the cap, when
+    no larger cap is left to re-ask with (the cap sent is :data:`OVERFLOW_CEILING`), is final
+    for that chunk: a row ``{"result": None, "final_over_cap": {"model", "max_tokens"}}`` is
+    cached, the stop is not a failed call, later passes replay it with no call, and the item is
+    judged on its other chunks with that chunk's layers lost (``Collapse.over_cap_layers``;
+    reason ``over_cap`` when no chunk served). The item ends at that level: it is not halved.
+
     ``stems``: per item (a per-layer part under ``summ_layers=union``) the cache-key stem
     ``digest:<id>|<layers>`` (default: ``args.layers``). Keys: ``<stem>`` (single),
     ``<stem>|h<k>|c<i>of<n>`` (chunks), ``<stem>|h<k>|final``, ``<stem>|level`` (the persisted
@@ -3310,6 +3392,10 @@ def _collapse_hierarchical(
         "n_chunk_claims_kept": 0,
         "n_items_chunk_direct": 0,
     }
+    final_on = llm.final_refusals()
+    last_cap = s.overflow_max_tokens or s.max_tokens  # the cap a call's last attempt is sent with
+    if final_on:  # chunk calls over the cap; items left without a digest by them
+        col.diag.update(n_digest_over_cap=0, n_items_over_cap=0, n_items_partial_over_cap=0)
     col.model = s.model
     groups_of: dict[str, list[_Group]] = {}
     text_of: dict[str, str] = {}
@@ -3419,16 +3505,37 @@ def _collapse_hierarchical(
     chunk_claims: dict[str, list[Grounded]] = {}
     fallback: dict[str, tuple[list[Grounded], list[int]]] = {}
     lost_refused: dict[str, bool] = {}
+    lost_over: dict[str, tuple[list[int], list[int]]] = {}  # (over-cap layers, only over-cap)
+    over_keys: set[str] = set()  # chunk keys whose final outcome is "over the cap"
     direct: dict[str, tuple[list[Grounded], list[int]]] = {}
     done: set[str] = set()
     if preflight is not None:
         preflight()
 
-    def remember(i: str, claims: list[Grounded], lost: list[int], refused: bool = False) -> None:
+    def remember(
+        i: str,
+        claims: list[Grounded],
+        lost: list[int],
+        refused: bool = False,
+        over: tuple[set[int], set[int]] = (set(), set()),
+    ) -> None:
         old = fallback.get(i)
         if claims and (old is None or (len(lost), -len(claims)) < (len(old[1]), -len(old[0]))):
             fallback[i] = (claims, lost)
             lost_refused[i] = refused  # the lost layers were refused / too long (not a failure)
+            # layers of over-cap chunks, and those of them no other chunk lost
+            lost_over[i] = (sorted(over[0]), sorted(over[0] - over[1]))
+
+    def ends_over_cap(i: str, key: str) -> bool:
+        """A cap stop of this call is final: a chunk of an item the chain declined, no larger
+        cap left."""
+        return (
+            final_on
+            and last_cap >= OVERFLOW_CEILING
+            and bool(_CHUNK_KEY.search(key))
+            and level[i] >= 1
+            and last_kind.get(i) == "refused"
+        )
 
     def run_batch(calls: list[tuple[str, str, str, str]]) -> dict[str, object]:
         """``calls``: (item, cache key, fp, user). Cached results are reused; the rest go out at
@@ -3442,13 +3549,26 @@ def _collapse_hierarchical(
                 served_keys[key] = str(res0[llm.SERVED_BY])
             if row is not None:
                 out[key] = row.get("result")
+            elif final_on and _over_cap_row(cache, key, fp):
+                out[key] = _OVER_CAP  # recorded by an earlier pass: no call
+                over_keys.add(key)
             else:
                 todo.append((i, key, fp, user))
         if todo:
             col.diag["n_chunk_calls"] += sum(1 for _i, k, _f, _u in todo if _CHUNK_KEY.search(k))
 
             def on_result(j: int, r: dict | None) -> None:
-                _i, key, fp, _u = todo[j]
+                i, key, fp, _u = todo[j]
+                if r == llm.TRUNCATED_JSON and ends_over_cap(i, key):
+                    print(f"{name} digest: {key}: output over the cap ({last_cap}), final")
+                    mark = {"model": s.model, "max_tokens": last_cap}
+                    cache.put(key, fp, {"result": None, OVER_CAP_ROW: mark})
+                    over_keys.add(key)
+                    out[key] = _OVER_CAP
+                    return
+                if r == llm.TRUNCATED_JSON:  # any other cap stop: a failed call, as before
+                    llm.note_cap_stop(spend, s.model)
+                    r = None
                 r = _mark_served(r)
                 if _marker(r) is None:
                     cache.put(key, fp, {"result": r})
@@ -3471,6 +3591,7 @@ def _collapse_hierarchical(
                 mark_refusals=True,
                 attempts=DIGEST_ATTEMPTS,
                 fallbacks=s.server_fallback,
+                **({"mark_cap_stops": True} if final_on else {}),
             )
             again = [t for t in todo if _marker(out.get(t[1])) == "refused"]
             if again and s.refusal_model:
@@ -3527,6 +3648,9 @@ def _collapse_hierarchical(
     def replay_read(i: str, key: str, fp: str) -> object:
         """A replayed level's call, read-only: the cached success, else the persisted marker."""
         row = _cached(cache, key, fp, s.refusal_model)
+        if row is None and final_on and _over_cap_row(cache, key, fp):
+            over_keys.add(key)
+            return _OVER_CAP
         if row is None:
             return llm.TOO_LONG_JSON if replay_kind(i) == "too_long" else llm.REFUSED_JSON
         r = row.get("result")
@@ -3598,10 +3722,16 @@ def _collapse_hierarchical(
             any_items = False
             claims: list[Grounded] = []
             lost: set[int] = set()
+            over: tuple[set[int], set[int]] = (set(), set())  # over-cap layers, other lost ones
             for c_i, gs in enumerate(ch, 1):
                 ckey = f"{stems[i]}|h{k}|c{c_i}of{n}"
                 r = res.get(ckey)
                 kind = _marker(r)
+                if kind == "over_cap":  # final for this chunk: its layers are lost, no failure
+                    failed = failed or "over_cap"
+                    lost.update(g.layer for g in gs)
+                    over[0].update(g.layer for g in gs)
+                    continue
                 if (
                     kind is not None
                     or not isinstance(r, dict)
@@ -3611,6 +3741,7 @@ def _collapse_hierarchical(
                     if failed not in ("refused", "too_long"):
                         failed = kind or "failed"
                     lost.update(g.layer for g in gs)
+                    over[1].update(g.layer for g in gs)
                     continue
                 if not has_entries(r, s.max_rare):
                     continue  # a chunk with nothing to report contributes nothing
@@ -3626,6 +3757,7 @@ def _collapse_hierarchical(
                     if failed not in ("refused", "too_long"):
                         failed = "failed"
                     lost.update(g.layer for g in gs)
+                    over[1].update(g.layer for g in gs)
                     continue
                 claims.extend(kept)
                 for g in kept:
@@ -3633,17 +3765,22 @@ def _collapse_hierarchical(
                         seen.add(id(g.line))
                         union.append(g.line)
             if i in replay:  # read-only: remember as the bumping level did, never end the item
-                remember(i, claims, sorted(lost), refused=bool(lost))
+                remember(i, claims, sorted(lost), refused=bool(lost), over=over)
                 bump(i, replay_kind(i))
                 continue
             if failed in ("refused", "too_long"):
-                remember(i, claims, sorted(lost), refused=True)
+                remember(i, claims, sorted(lost), refused=True, over=over)
                 bump(i, failed)
                 continue
             if failed == "failed":
                 last_kind[i] = "failed"
-                remember(i, claims, sorted(lost))
+                remember(i, claims, sorted(lost), over=over)
                 done.add(i)  # F3: judged on the served chunks below, if any, never given up
+                continue
+            if failed == "over_cap":  # the item ends here, judged on its other chunks, if any
+                last_kind[i] = "over_cap"
+                remember(i, claims, sorted(lost), over=over)
+                done.add(i)
                 continue
             if not any_items:
                 col.empty.add(i)
@@ -3695,6 +3832,11 @@ def _collapse_hierarchical(
             if kind in ("refused", "too_long"):
                 col.diag[f"n_digest_{kind}"] += 1
                 col.reasons[i] = kind
+            elif kind == "over_cap":
+                col.diag["n_items_over_cap"] += 1
+                col.reasons[i] = "over_cap"
+    if final_on:
+        col.diag["n_digest_over_cap"] = len(over_keys)
 
     col.diag["max_halvings"] = max([level[i] for i in items], default=0)
 
@@ -3709,10 +3851,13 @@ def _collapse_hierarchical(
             claims, lost = direct[i]
             kept = chunk_number_cap(merge_grounded(claims))
             col.diag["n_items_chunk_direct"] += 1
+            over_cap, only_over = lost_over.get(i, ([], []))
             if lost:
                 col.partial[i] = lost
-                if lost_refused.get(i):
-                    col.refused_layers[i] = lost
+                if lost_refused.get(i) and len(only_over) < len(lost):
+                    col.refused_layers[i] = [x for x in lost if x not in only_over]
+                if over_cap:
+                    col.over_cap_layers[i] = over_cap
             _set_summary(col, i, kept, s)
             continue
         r = final[i]

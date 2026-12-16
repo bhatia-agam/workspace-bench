@@ -36,6 +36,32 @@ def fingerprint(*parts: Any) -> str:
     return hashlib.sha256(data).hexdigest()[:16]
 
 
+# The key of a FINAL REFUSAL row (``$WSB_REFUSALS_FINAL=1``): ``{"result": None, "final_refusal":
+# {"model": <the model asked>, "refusal_model": <the fallback that declined too, or None>}}``.
+# ``result`` is None, so every reader that skips failed rows skips it: it is never an answer.
+FINAL_REFUSAL = "final_refusal"
+
+
+def refusal_payload(model: str, refusal_model: str | None = None) -> dict[str, Any]:
+    """The payload of a final refusal row: ``model`` declined and so did its fallback, if any."""
+    return {"result": None, FINAL_REFUSAL: {"model": model, "refusal_model": refusal_model}}
+
+
+def final_refusal(
+    cache: Any, key: str, fp: str, refusal_model: str | None = None
+) -> dict[str, Any] | None:
+    """The newest row for ``(key, fp)`` when it is a final refusal of the same chain (the
+    fingerprint's model, then ``refusal_model``), else ``None``. Any newer row (an answer, a
+    failed call) takes its place, and a refusal recorded with another fallback, or with none,
+    is a miss: that chain was never asked. ``cache``: a :class:`Cache` or anything with its
+    ``get``."""
+    row = cache.get(key, fp, include_failed=True)
+    mark = row.get(FINAL_REFUSAL) if row is not None and row.get("result") is None else None
+    if isinstance(mark, dict) and mark.get("refusal_model") == refusal_model:
+        return row
+    return None
+
+
 class Cache:
     """Rows keyed by ``(key, fp)``; a row is *failed* iff ``row.get("result") is None``."""
 
