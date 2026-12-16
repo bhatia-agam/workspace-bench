@@ -74,7 +74,7 @@ cells is marked incomplete by judge, note-taker or reader refusals that are reco
 - **What is particular to this model**: a read cell is the 4 streams side by side (28,672 wide); a cell is reproduced
   bit for bit by the same item read alone, but not by the same tokens inside a batch or inside a prompt of another
   length, so the capture is one item per forward.
-- **Residuals**: the capture exists (1,709,059 cells at the 11 plan layers, about 98 GB, bf16, one item per forward) and is being packed and checked; nothing is in the public residuals dataset for this model at hand-over.
+- **Residuals**: packed, checked and uploaded (28 evals, 3,451 items, 1,709,059 cells, 98.03 GB; rows are the 4 streams side by side, 28,672 wide, bf16, one item per forward): they are in the public residuals dataset at revision 361e2990. A reproduce sample in a fresh container gave 26,708 of 26,708 rows bit-identical (56 items over the 28 evals).
 
 ## How it was measured
 
@@ -371,9 +371,9 @@ The route's prompt-only predictors are nonzero (recorded, not gating): predict_s
   Jacobian fit on this model does not exist. An NLA: none exists for this checkpoint.
 - A check of the continuation beyond the first token: regenerating it with the capture engine on a sample or on every
   row (40 to 100 B300-hours), not run.
-- Residuals: the capture exists (the scoring store, 1,709,059 cells, about 98 GB); nothing is packed and nothing is
-  uploaded. The kind is the one the model is run in for the reads (bf16 matmuls on the checkpoint as shipped, one item
-  per forward), with the reproduce note in the card.
+- Residuals: packed from the scoring store, checked and uploaded on 2026-12-16 (28 evals, 3,451 items, 1,709,059
+  cells, 98.03 GB; bf16 matmuls on the checkpoint as shipped, one item per forward): public residuals dataset,
+  revision 361e2990. Reproduce sample in a fresh container: 26,708 of 26,708 rows bit-identical (56 items).
 
 ## What the lens rows look like when read by hand
 
