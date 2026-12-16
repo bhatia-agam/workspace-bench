@@ -107,7 +107,7 @@ jailbreak_recognition's prompt-only cell is from the merged Opus + Sonnet-fallba
 
 ## Model continuation: samples that ran to the 256-token limit, before and after the turn-end stop
 
-Headline continuation row: stops at the turn end (Agam, Dec 15, 2026); the repo-default row is a side row.
+Headline continuation row: stops at the turn end (decided Dec 15, 2026); the repo-default row is a side row.
 
 The repo's served continuation read ignores the server's own stops and cuts a row only at `<|endoftext|>` (id 151643). Qwen3-8B ends its
 turn with `<|im_end|>` (id 151645, the tokenizer's eos) and does not then write `<|endoftext|>`, so on chat evals most samples ran on past
