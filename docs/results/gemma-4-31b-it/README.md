@@ -31,8 +31,8 @@ gates and judges (main 5575a3da). Measured 2026-12-03 and 2026-12-04 (Pacific ti
   agentic_misalignment's twin check (below) shows the act-choice score is not evidence that the lens reads the act.
 - **Three option-list evals are at or under an options-only guesser** (no prompt, no readout): moral_rationale
   0.837, model_specific_directed_modulation 0.415, nyt_connections 0.411, against O-lens after RL 0.802, 0.298, 0.471.
-- **Nothing was uploaded.** The fp32 residual capture is packed and checked (29 evals, 3,561 items, 2,479,467 cells,
-  26.69 GB) with an upload plan; 7 answer-spelling ids are held for Agam.
+- **The residuals are uploaded.** The fp32 residual capture (29 evals, 3,561 items, 2,479,467 cells, 26.69 GB) is in
+  the public residuals dataset at revision 03215cbc; the 7 ids that spell an answer are published as they are.
 
 ## How it was measured
 
