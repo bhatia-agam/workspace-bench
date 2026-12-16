@@ -49,8 +49,8 @@ gates and judges (main 2185d301). Measured 2026-12-04 and 2026-12-05 (Pacific).
 - **What is particular to this model**: a read cell is the 4 streams side by side (16,384 wide); a residual vector
   moves by about 9% between two ways of running the same forward (cosine 0.997), so the capture is one item per
   forward and reproducible only that way; the gates ran on the served FP8 engine, the reads in bf16.
-- **Residuals**: packed and checked (29 evals, 3,564 items, 1,806,717 cells, 59.23 GB), not uploaded; publication is
-  held.
+- **Residuals**: packed, checked and uploaded (29 evals, 3,564 items, 1,806,717 cells, 59.23 GB): they are in the
+  public residuals dataset at revision d060381c.
 
 ## How it was measured
 
@@ -547,7 +547,7 @@ calibration no-go), jlens_concept_pr (absent), typo_st (superseded).
 - **Token-lens token strings.** Token lists are single-token decodes, so a multi-byte character split over tokens is
   shown as broken pieces (Hebrew, Korean, Vietnamese, Arabic rows; 13 rows in one reading group). It would hide an
   autonym in those scripts. Literal special tokens and think tags also appear inside the lists.
-- **Residual pack.** The residuals are packed and checked, **not uploaded; publication is held**: 29 evals, 3,564
+- **Residual pack.** The residuals are packed, checked and **uploaded to the public residuals dataset (revision d060381c)**: 29 evals, 3,564
   items, 1,806,717 cells, 59.23 GB, bf16, cell width 16,384, 11 plan layers. Packed rows equal the scoring store bit
   for bit (1,806,717 of 1,806,717); 0 non-finite and 0 all-zero rows; the privacy gate passes; 212 item ids are not
   yet public (agentic_misalignment 37, arithmetic_intermediates 17, chain_intermediates 82, relational_multihop 76).
