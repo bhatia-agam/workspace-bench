@@ -1,0 +1,22 @@
+{
+ "requests": 3120,
+ "model": "zai-org/GLM-5.3-Flash",
+ "revision": "eb9eb208eb0d988989d07a6a12d0fdeb5f52574a",
+ "gpu": "the served app's",
+ "served": "glm-5.3-flash",
+ "seeds": "request index",
+ "render": "bare",
+ "lead_ids": [
+  154822,
+  154824
+ ],
+ "sampling": {
+  "n": 10,
+  "temperature": 0.7,
+  "top_p": 1.0
+ },
+ "max_tokens": 16,
+ "render_tail": " In other words, Riley is Avery's",
+ "load_s": 0.0,
+ "total_s": 597.7
+}

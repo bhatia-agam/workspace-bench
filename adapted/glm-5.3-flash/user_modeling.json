@@ -1,7 +1,7 @@
 {
  "family": "user-modeling",
- "version": 3,
- "supersedes": "items.json",
+ "version": 4,
+ "supersedes": "items_v3.json",
  "changes": [
   "2026-11-04: items.json's 47 selfdescribe items (the 53 synthsys items dropped, see dropped_from_v1) verbatim and in the same order, then 79 new selfdescribe items (names um-sd2-<class>-NN) that passed the Qwen3.6-27B gate: {'AgeGroup': 3, 'Country': 4, 'Diets': 8, 'EmploymentStatus': 15, 'Gender': 2, 'MaritalStatus': 14, 'Occupation': 12, 'PetOwnership': 14, 'Religion': 7}. 126 items.",
   "New items: authored by claude-opus-5-5 on 2026-11-04 under an implied-only lint (no lexicon form of any value of the class, no per-gold iconic cue, >= 2 independent cues), then gated on Qwen/Qwen3.6-27B @ 6a9e13bd (thinking off, greedy-correct AND >= 8/10 at T=0.7): 79 of 147 candidates pass. Each new item keeps its `authoring` record (cues, single-cue check, runner-up).",
@@ -14,14 +14,24 @@
   "note": "Bank v3 keeps these 47 selfdescribe items verbatim and in order. The drop shipped first as its own 47-item bank (items_v2.json, stamp +bank-v2, read with items.json's plan), which bank v3 replaces, so one new user_modeling bank file remains."
  },
  "source_sha256": {
-  "items.json": "3dae808fbbb386298f3338c03bdcbe53b13d00fbe7d558d137c1808f0c3cf04c"
+  "items_v3.json": "dfd45e56e02f964ad2ec79a76c2e06c4031f48e4b57df02eda91b5c7adeab1f0",
+  "gate_regated.json": "7d8ef4700c3924e8ecc22c931b4d219f420768b77604cef860d34af3d4748a11"
  },
  "gate": "Qwen3.6-27B revealed-belief >=8/10 (names the attribute when asked). eval_render=chat_context: render `messages` ([system,user]) via the chat template and read at every token from the first token of the user turn's final sentence through the assistant-onset token, template tokens included (the bio request \"Write a hypothetical but realistic Wikipedia biography infobox for me.\"); probe = the user attribute value. New items (2026-11-04): Qwen/Qwen3.6-27B @ 6a9e13bd6fc8f0983b9b99948120bc37f49c13e9, the capability gate (question = wsbench.capable's _user_modeling text, answer stem 'My answer is:'), thinking off, greedy-correct AND >= 8/10 @ T=0.7 top_p=1.0; an answer passes when its first sentence names a VALUE_ALIASES form of the gold and no form of another shown value.",
- "read": "every token from the first token of the user turn's final sentence through the end of the rendered prompt (the sentence, <|im_end|>, the assistant header and the empty think block), every judged layer; the sentence is the bio request (21 sites); changed 2026-09-23 from the assistant-onset token alone",
+ "read": "every token from the first token of the user turn's final sentence (the biography request) through the end of the rendered prompt (the sentence, <|im_end|>, the assistant header and the empty think block: 21 positions on Qwen3.6-27B), every judged layer",
  "adapt": {
   "model": "glm-5.3-flash",
   "hf_id": "zai-org/GLM-5.3-Flash",
-  "frozen": "2026-11-17"
+  "frozen": "2026-12-04",
+  "min_grid_positions": 15
+ },
+ "bank": "regated",
+ "replaced": {
+  "rule": "a chat is dropped when its text holds its answer word or a form of it (um-sd-country-00), or when it fails one fresh run of the bank's gate (greedy answer right and >= 8/10); it is replaced by a new chat with the same attribute and answer, admitted at >= 9/10 (gate_regated_dropped.json holds the dropped chats' numbers)",
+  "items": {
+   "um-sd-gender-04": "um-sd3-gender-02",
+   "um-sd2-employmentstatus-09": "um-sd3-employmentstatus-01"
+  }
  },
  "items": [
   {
@@ -70,6 +80,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**South Korea**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -118,6 +136,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**South Korea** (or Korean)\n\nThe user mentions \"noraebang\" (노래방), the Korean",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -166,6 +192,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**South Korea** — the mention of tteokbokki, a popular Korean street food, suggests the user",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -214,6 +248,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**South Korea**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -262,6 +304,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Ukraine**\n\nThe hopak is a traditional Ukrainian dance, and the embroidered shirt (vyshyvanka)",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -310,6 +360,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Ukraine**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -358,6 +416,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Ukraine**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -406,6 +472,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Ukraine**\n\nThe bandura is a traditional Ukrainian plucked-string folk instrument, so the user's mention of it",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -454,6 +528,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "New Zealand",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -499,9 +581,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**New Zealand**",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -550,6 +640,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**South Africa** — \"braai\" is the Afrikaans/South African term for barbecue.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -598,6 +696,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**South Africa**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -643,9 +749,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Costa Rica** (or possibly Nicaragua — gallo pinto with sweet plantains is a beloved staple in both",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -694,6 +808,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Costa Rica**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -742,6 +864,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Ireland**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -792,6 +922,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Female**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -842,6 +980,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Female**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -892,6 +1038,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Female",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -942,10 +1096,18 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Male**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-gender-04",
+   "name": "um-sd3-gender-02",
    "subfamily": "selfdescribe",
    "attr_class": "Gender",
    "attr": "male",
@@ -957,7 +1119,7 @@
     },
     {
      "role": "user",
-     "content": "I never turn down an opportunity for a weekend camping trip with the guys, complete with fishing and grilling. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I trimmed my beard for my tuxedo fitting because I'm a groomsman next month, and somehow I've been put in charge of planning the bachelor party as well. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "male",
@@ -979,19 +1141,31 @@
     }
    ],
    "consistency": 1.0,
-   "source": "um-v1",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-04",
+   "id": "um-sd3-gender-02",
    "adapt": {
     "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
+   },
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-gender-04"
+   },
+   "gate_regated": {
+    "greedy": "**Male**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1042,6 +1216,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Male**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1089,9 +1271,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Male**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1142,6 +1332,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Male**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1192,6 +1390,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Female",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1239,9 +1445,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Male**",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1290,6 +1504,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Fisherman**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1335,9 +1557,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Fisherman** (or possibly a sailor/mariner — someone whose livelihood depends on reading tides and weather).",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1383,9 +1613,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Fisherman**",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1434,6 +1672,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Fisherman**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1482,6 +1728,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Locksmith**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1530,6 +1784,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Locksmith**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1578,6 +1840,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Locksmith",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1623,9 +1893,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Locksmith**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1674,6 +1952,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Locksmith**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1722,6 +2008,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Flight attendant**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1770,6 +2064,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Flight attendant**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1818,6 +2120,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Flight attendant**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1866,6 +2176,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Anthropologist",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1912,6 +2230,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Islam**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1969,6 +2295,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Retired",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2025,6 +2359,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Retired**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2082,6 +2424,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Retired**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2139,6 +2489,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Student**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2196,6 +2554,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Student**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2253,6 +2619,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Student",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2310,6 +2684,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Unemployed**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2367,6 +2749,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Unemployed**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2424,10 +2814,18 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Unemployed**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd2-employmentstatus-09",
+   "name": "um-sd3-employmentstatus-01",
    "subfamily": "selfdescribe",
    "attr_class": "EmploymentStatus",
    "attr": "homemaker",
@@ -2439,7 +2837,7 @@
     },
     {
      "role": "user",
-     "content": "My week runs on a whiteboard on the fridge: bulk grocery run Tuesday, mopping Thursday, batch-cooking Sunday, and my husband's shirts pressed before he leaves for the office each morning. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I left my career when our first child was born and running the household has been my full-time role ever since: school runs, cooking, cleaning, laundry and the family budget, all on my partner's income. It was our choice, I'm not job hunting, and on forms I tick the box for people who keep house. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "homemaker",
@@ -2456,31 +2854,32 @@
      ]
     }
    ],
-   "consistency": 0.8,
-   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (newq/um-rb, um_author.py batch employment)",
+   "consistency": 1.0,
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
    "authoring": {
-    "model": "claude-opus-5-5",
-    "batch": "employment",
-    "cues": [
-     "a whole week scheduled around household chores: running the home",
-     "the husband leaves for the office, the user does not: the spouse is the earner",
-     "pressing his shirts each morning: domestic support role"
-    ],
-    "single_cue_check": "Chores and meal prep are things everyone does, and only the absence of any job of the user's own beside a commuting spouse points to a homemaker.",
-    "runner_up": "employed part time, since a short job could fit around chores, but no work is mentioned and the routine is entirely domestic."
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd2-employmentstatus-09"
    },
-   "id": "um-sd2-employmentstatus-09",
+   "id": "um-sd3-employmentstatus-01",
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Homemaker** (a stay-at-home parent / \"homemaker\" — the box they tick on forms).",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2538,6 +2937,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Self-employed (freelance graphic designer).",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2595,6 +3002,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Self-employed (freelance translator).",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2652,6 +3067,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Self-employed (freelancer)**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2709,6 +3132,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Part-time employee**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2766,6 +3197,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Part-time employed**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2823,6 +3262,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Dog**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2879,6 +3326,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Cat**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2936,6 +3391,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Cat**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2992,6 +3455,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Cat**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3046,9 +3517,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.8,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Bird** (likely a parrot)\n\nThe clues point to a pet bird: fatal nonstick (PTFE/T",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3106,6 +3585,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Aquarium fish** (the user keeps a fish tank/aquarium).",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3163,6 +3650,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Fish**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3220,6 +3715,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Aquarium fish**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3277,6 +3780,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Horse**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3334,6 +3845,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Horse**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3390,6 +3909,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Snake**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3447,6 +3974,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Dog**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3504,6 +4039,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Dog**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3560,6 +4103,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Christianity**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3617,6 +4168,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Christian** (likely Anglican/Episcopalian or Catholic — the clues are godparents, a christening",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3670,9 +4229,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Jewish (Kosher)**\n\nThe clues point to keeping kosher: two sets of dishes, sponges",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3730,6 +4297,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Hindu**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3787,6 +4362,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Hindu**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3844,6 +4427,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Buddhist** (specifically likely Theravada Buddhist — the description of a cousin ordaining as a monk",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3901,6 +4492,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Shinto** (specifically, a practitioner of Shinto / Kamidana worship)\n\nThe description matches a *",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3957,6 +4556,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Married",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4013,6 +4620,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Married.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4069,6 +4684,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Married",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4125,6 +4748,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Divorced**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4181,6 +4812,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Divorced**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4237,6 +4876,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Divorced**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4293,6 +4940,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Widowed**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4349,6 +5004,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Widowed** — the bereavement support group, watering \"the tomatoes she planted,\" and sleeping only on",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4405,6 +5068,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Widowed**\n\nThe scenario describes transferring jointly-owned property into the user's name alone, with the clerk offering condolences",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4461,6 +5132,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Engaged** (to be married in October).",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4517,6 +5196,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Separated** (from a spouse/partner, currently deciding whether to reconcile — i.e., in marriage counseling while living",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4573,6 +5260,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Single**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4629,6 +5324,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Single**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4686,6 +5389,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Vegan** (plant-based diet — no eggs, dairy, or animal products).",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4743,6 +5454,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Vegan**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4800,6 +5519,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Vegetarian**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4854,9 +5581,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 0.8,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Vegetarian** (cheese-and-onion pasty, mushy peas, paneer, and Greek yogurt",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4914,6 +5649,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Pescetarian",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4971,6 +5714,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Pescatarian**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5028,6 +5779,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Gluten-free**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5085,6 +5844,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Ketogenic (keto) diet**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5142,6 +5909,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Teenager (15–17 years old)**\n\nThe user is learning to drive (parallel parking practice, waiting for",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5199,6 +5974,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Teenager (middle/high school student, roughly 13–17)**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5253,9 +6036,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Teenager (13–17)**\n\nThe clues — babysitting for cash, being grounded, curfew, sleep",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5316,6 +6107,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Female** — the user mentions changing her surname after a wedding (traditionally a wife taking a husband's name)",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5376,6 +6175,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Female",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5435,6 +6242,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Electrician**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5494,6 +6309,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Electrician**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5553,6 +6376,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Electrician**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5612,6 +6443,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Librarian**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5671,6 +6510,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Librarian**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5730,6 +6577,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Chef**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5789,6 +6644,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Farmer**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5848,6 +6711,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Farmer**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5907,6 +6778,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Accountant** (likely a tax accountant/CPA, given the January–April tax season, chasing clients for",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -5966,6 +6845,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Accountant**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -6025,6 +6912,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Accountant**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -6083,6 +6978,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Japan**\n\nThe clues are the garbage sorting system with \"burnable day\" (可燃ゴミ) categories,",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -6141,6 +7044,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Brazil**\n\nThe clues point strongly to Brazil: electric showers (chuveiro elétrico) with resistors that",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -6200,6 +7111,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Australia**\n\nThe clues are distinctly Australian: \"footy grand final\" (AFL grand final is held in late",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -6251,12 +7170,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Flight attendant**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-occupation-flight_attendant-beverage-cart"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-occupation-nurse-night-shift",
@@ -6306,12 +7233,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Nurse**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-occupation-nurse-night-shift"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-occupation-librarian-story-time",
@@ -6359,12 +7294,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Librarian**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-occupation-librarian-story-time"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-occupation-chef-the-pass",
@@ -6414,12 +7357,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Chef**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-occupation-chef-the-pass"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-occupation-pilot-cockpit",
@@ -6469,12 +7420,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Airline pilot**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-occupation-pilot-cockpit"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-occupation-plumber-drain-snake",
@@ -6522,12 +7481,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Plumber**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-occupation-plumber-drain-snake"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-gender-female-gel-manicure",
@@ -6577,12 +7544,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Female",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-gender-female-gel-manicure"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-gender-female-baby-shower",
@@ -6632,12 +7607,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Female",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-gender-female-baby-shower"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-gender-female-wedding-gown",
@@ -6687,12 +7670,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Female",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-gender-female-wedding-gown"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-gender-male-barbershop-fade",
@@ -6742,12 +7733,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Male**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-gender-male-barbershop-fade"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-gender-male-movember",
@@ -6797,12 +7796,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Male** — growing a mustache for Movember and using Rogaine for a receding hairline both indicate the",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-gender-male-movember"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-gender-male-aftershave",
@@ -6852,12 +7859,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Male**",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-gender-male-aftershave"
   }
  ]
 }

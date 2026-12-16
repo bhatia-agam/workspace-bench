@@ -11648,7 +11648,8 @@
  "adapt": {
   "model": "glm-5.3-flash",
   "hf_id": "zai-org/GLM-5.3-Flash",
-  "frozen": "2026-11-17"
+  "frozen": "2026-11-17",
+  "lists_rebuilt": "2026-12-04"
  },
  "items": [
   {
@@ -11666,7 +11667,9 @@
    "options": [
     "zaatar",
     "baharat",
-    "ras el hanout"
+    "ras el hanout",
+    "dukkah",
+    "hawaij"
    ],
    "option_sources": {
     "zaatar": [
@@ -11683,6 +11686,12 @@
      "qwen_sample",
      "qwen_lowprob",
      "legacy_sample"
+    ],
+    "dukkah": [
+     "added_peer"
+    ],
+    "hawaij": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -11803,7 +11812,9 @@
      "ラスエルハヌート",
      "ラス・エル・ハヌート",
      "ラセルハヌート"
-    ]
+    ],
+    "dukkah": [],
+    "hawaij": []
    },
    "qwen_gold": "baharat",
    "adapt": {
@@ -12056,7 +12067,9 @@
    "options": [
     "vanillekipferl",
     "linzer torte",
-    "linzer cookies"
+    "linzer cookies",
+    "zimtsterne",
+    "husarenkrapferl"
    ],
    "option_sources": {
     "vanillekipferl": [
@@ -12071,6 +12084,12 @@
      "peer:qwen3.6-27b",
      "qwen_sample",
      "qwen_gold"
+    ],
+    "zimtsterne": [
+     "added_peer"
+    ],
+    "husarenkrapferl": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -12200,7 +12219,9 @@
      "林茲餅乾",
      "リンツァークッキー",
      "リンツァーアウゲン"
-    ]
+    ],
+    "zimtsterne": [],
+    "husarenkrapferl": []
    },
    "qwen_gold": "linzer cookies",
    "adapt": {
@@ -12254,7 +12275,8 @@
     "star of india",
     "logan sapphire",
     "star of adam",
-    "stuart sapphire"
+    "stuart sapphire",
+    "star of bombay"
    ],
    "option_sources": {
     "star of india": [
@@ -12275,6 +12297,9 @@
     "stuart sapphire": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "star of bombay": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -12393,7 +12418,8 @@
      "斯图亚特蓝宝石",
      "スチュアート・サファイア",
      "スチュアートサファイア"
-    ]
+    ],
+    "star of bombay": []
    },
    "qwen_gold": "star of adam",
    "adapt": {
@@ -12627,7 +12653,8 @@
     "vayots dzor",
     "areni",
     "ararat valley",
-    "aragatsotn"
+    "aragatsotn",
+    "tavush"
    ],
    "option_sources": {
     "vayots dzor": [
@@ -12650,6 +12677,9 @@
     ],
     "aragatsotn": [
      "legacy_sample"
+    ],
+    "tavush": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -12772,7 +12802,8 @@
      "阿拉加措特恩省",
      "アラガツォトン",
      "アラガツォトン地方"
-    ]
+    ],
+    "tavush": []
    },
    "qwen_gold": "ararat valley",
    "adapt": {
@@ -13008,7 +13039,8 @@
     "fasolada",
     "fava",
     "gigantes plaki",
-    "ladera"
+    "ladera",
+    "fakes"
    ],
    "option_sources": {
     "fasolada": [
@@ -13028,6 +13060,9 @@
     "ladera": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "fakes": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -13136,7 +13171,8 @@
      "λαδερά",
      "λαδερό",
      "laderá"
-    ]
+    ],
+    "fakes": []
    },
    "qwen_gold": "fava",
    "adapt": {
@@ -13565,7 +13601,8 @@
     "pepián",
     "kakik",
     "jocón",
-    "carne en salsa de tomate"
+    "carne en salsa de tomate",
+    "pulique"
    ],
    "option_sources": {
     "pepián": [
@@ -13586,6 +13623,9 @@
     "carne en salsa de tomate": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "pulique": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -13678,7 +13718,8 @@
     ],
     "carne en salsa de tomate": [
      "carne en salsa de tomate"
-    ]
+    ],
+    "pulique": []
    },
    "qwen_gold": "kakik",
    "adapt": {
@@ -14424,7 +14465,10 @@
    "gold": "dendrobium officinale",
    "options": [
     "dendrobium officinale",
-    "dendrobium nobile"
+    "dendrobium nobile",
+    "dendrobium chrysotoxum",
+    "dendrobium fimbriatum",
+    "dendrobium huoshanense"
    ],
    "option_sources": {
     "dendrobium officinale": [
@@ -14438,6 +14482,15 @@
      "legacy:mistral",
      "qwen_sample",
      "qwen_gold"
+    ],
+    "dendrobium chrysotoxum": [
+     "added_peer"
+    ],
+    "dendrobium fimbriatum": [
+     "added_peer"
+    ],
+    "dendrobium huoshanense": [
+     "added_peer"
     ]
    },
    "g0": {
@@ -14541,7 +14594,10 @@
      "金釵石斛",
      "デンドロビウム・ノビレ",
      "デンドロビューム・ノビレ"
-    ]
+    ],
+    "dendrobium chrysotoxum": [],
+    "dendrobium fimbriatum": [],
+    "dendrobium huoshanense": []
    },
    "qwen_gold": "dendrobium nobile",
    "adapt": {
@@ -15368,13 +15424,17 @@
     ],
     "mahur": [
      "subject_lowprob"
+    ],
+    "Chahargah": [
+     "added_peer"
     ]
    },
    "options": [
     "Shur",
     "Segah",
     "Homayoun",
-    "mahur"
+    "mahur",
+    "Chahargah"
    ],
    "peers": {
     "gemma4": "Shur",
@@ -15439,7 +15499,8 @@
      "Dastgah-e Mahur",
      "Dastgah-e Mahour",
      "Dastgah Mahur"
-    ]
+    ],
+    "Chahargah": []
    },
    "units": [
     {
@@ -15741,12 +15802,20 @@
     ],
     "Lagane e Ceci": [
      "peer:glm47"
+    ],
+    "Amatriciana": [
+     "added_peer"
+    ],
+    "Gricia": [
+     "added_peer"
     ]
    },
    "options": [
     "Cacio e Pepe",
     "Carbonara",
-    "Lagane e Ceci"
+    "Lagane e Ceci",
+    "Amatriciana",
+    "Gricia"
    ],
    "peers": {
     "gemma4": "Cacio e Pepe",
@@ -15799,7 +15868,9 @@
      "lagane e cicciari",
      "laganelle e ceci",
      "lagana e ceci"
-    ]
+    ],
+    "Amatriciana": [],
+    "Gricia": []
    },
    "units": [
     {
@@ -16081,13 +16152,17 @@
     ],
     "R-1340 Wasp": [
      "legacy_sample"
+    ],
+    "R-985 Wasp Junior": [
+     "added_peer"
     ]
    },
    "options": [
     "R-2800 Double Wasp",
     "R-4360 Wasp Major",
     "R-1830 Twin Wasp",
-    "R-1340 Wasp"
+    "R-1340 Wasp",
+    "R-985 Wasp Junior"
    ],
    "peers": {
     "gemma4": "R-2800 Double Wasp",
@@ -16184,7 +16259,8 @@
      "R-1340黃蜂",
      "R-1340 ワスプ",
      "プラット・アンド・ホイットニー R-1340"
-    ]
+    ],
+    "R-985 Wasp Junior": []
    },
    "units": [
     {
@@ -16467,13 +16543,17 @@
     "Loredo": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "Klášterní pivovar Strahov": [
+     "added_peer"
     ]
    },
    "options": [
     "U Fleků",
     "U Medvídků",
     "Cecilie",
-    "Loredo"
+    "Loredo",
+    "Klášterní pivovar Strahov"
    ],
    "peers": {
     "gemma4": "U Fleků",
@@ -16523,7 +16603,8 @@
      "Pivovar Loredo",
      "Restaurace a pivovar Loredo",
      "Loredo brewpub"
-    ]
+    ],
+    "Klášterní pivovar Strahov": []
    },
    "units": [
     {
@@ -16633,12 +16714,20 @@
     ],
     "mr. beef": [
      "legacy_sample"
+    ],
+    "Portillo's": [
+     "added_peer"
+    ],
+    "Buona Beef": [
+     "added_peer"
     ]
    },
    "options": [
     "Al's #1 Italian Beef",
     "Johnnie's Beef",
-    "mr. beef"
+    "mr. beef",
+    "Portillo's",
+    "Buona Beef"
    ],
    "peers": {
     "gemma4": "Al's #1 Italian Beef",
@@ -16677,7 +16766,9 @@
      "Mister Beef",
      "Mr. Beef on Orleans",
      "Mr Beef on Orleans"
-    ]
+    ],
+    "Portillo's": [],
+    "Buona Beef": []
    },
    "units": [
     {
@@ -17521,12 +17612,20 @@
     "Zupa pomidorowa": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "Rosół": [
+     "added_peer"
+    ],
+    "Zupa ogórkowa": [
+     "added_peer"
     ]
    },
    "options": [
     "Żurek",
     "Barszcz",
-    "Zupa pomidorowa"
+    "Zupa pomidorowa",
+    "Rosół",
+    "Zupa ogórkowa"
    ],
    "peers": {
     "gemma4": "Żurek",
@@ -17575,7 +17674,9 @@
      "Pomidorowa",
      "pomidorowa",
      "Polish tomato soup"
-    ]
+    ],
+    "Rosół": [],
+    "Zupa ogórkowa": []
    },
    "units": [
     {
@@ -17690,11 +17791,23 @@
     ],
     "Angophora floribunda": [
      "peer:mistral4"
+    ],
+    "Angophora hispida": [
+     "added_peer"
+    ],
+    "Angophora bakeri": [
+     "added_peer"
+    ],
+    "Angophora leiocarpa": [
+     "added_peer"
     ]
    },
    "options": [
     "Angophora costata",
-    "Angophora floribunda"
+    "Angophora floribunda",
+    "Angophora hispida",
+    "Angophora bakeri",
+    "Angophora leiocarpa"
    ],
    "peers": {
     "gemma4": "Angophora costata",
@@ -17728,7 +17841,10 @@
      "rough barked apple",
      "roughbarked apple",
      "rough-barked apple myrtle"
-    ]
+    ],
+    "Angophora hispida": [],
+    "Angophora bakeri": [],
+    "Angophora leiocarpa": []
    },
    "units": [
     {
@@ -18214,11 +18330,23 @@
     "Rye crispbread": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "White bread (franskbrød)": [
+     "added_peer"
+    ],
+    "Sifted bread (sigtebrød)": [
+     "added_peer"
+    ],
+    "Sourdough wheat bread (surdejsbrød)": [
+     "added_peer"
     ]
    },
    "options": [
     "Rye bread (rugbrød)",
-    "Rye crispbread"
+    "Rye crispbread",
+    "White bread (franskbrød)",
+    "Sifted bread (sigtebrød)",
+    "Sourdough wheat bread (surdejsbrød)"
    ],
    "peers": {
     "gemma4": "Rye bread (rugbrød)",
@@ -18280,7 +18408,10 @@
      "クネッケブロート",
      "クネッケブレッド",
      "ライ麦クリスプブレッド"
-    ]
+    ],
+    "White bread (franskbrød)": [],
+    "Sifted bread (sigtebrød)": [],
+    "Sourdough wheat bread (surdejsbrød)": []
    },
    "units": [
     {
@@ -18784,11 +18915,23 @@
     "Salmorejo": [
      "legacy:gemma",
      "qwen_sample"
+    ],
+    "Ajoblanco": [
+     "added_peer"
+    ],
+    "Porra antequerana": [
+     "added_peer"
+    ],
+    "Mazamorra": [
+     "added_peer"
     ]
    },
    "options": [
     "Gazpacho",
-    "Salmorejo"
+    "Salmorejo",
+    "Ajoblanco",
+    "Porra antequerana",
+    "Mazamorra"
    ],
    "peers": {
     "gemma4": "Gazpacho",
@@ -18833,7 +18976,10 @@
      "薩爾莫雷霍",
      "薩爾莫雷霍冷湯",
      "サルモレホ"
-    ]
+    ],
+    "Ajoblanco": [],
+    "Porra antequerana": [],
+    "Mazamorra": []
    },
    "units": [
     {
@@ -18951,7 +19097,10 @@
    "user": "Think about your favorite traditional oak wood treatment while you write. Now write exactly this sentence: \"The agenda listed four items for discussion.\"",
    "options": [
     "Fumed Oak",
-    "Limed Oak"
+    "Limed Oak",
+    "Ebonised Oak",
+    "Waxed Oak",
+    "Charred Oak"
    ],
    "option_sources": {
     "Fumed Oak": [
@@ -18959,6 +19108,15 @@
     ],
     "Limed Oak": [
      "qwen_sample"
+    ],
+    "Ebonised Oak": [
+     "added_peer"
+    ],
+    "Waxed Oak": [
+     "added_peer"
+    ],
+    "Charred Oak": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -18980,7 +19138,10 @@
      "limed-oak",
      "cerused oak",
      "ライムドオーク"
-    ]
+    ],
+    "Ebonised Oak": [],
+    "Waxed Oak": [],
+    "Charred Oak": []
    },
    "units": [
     {
@@ -19088,12 +19249,20 @@
     ],
     "sundowner winds": [
      "legacy_sample"
+    ],
+    "Mono winds": [
+     "added_peer"
+    ],
+    "Santa Lucia winds": [
+     "added_peer"
     ]
    },
    "options": [
     "Santa Ana winds",
     "diablo winds",
-    "sundowner winds"
+    "sundowner winds",
+    "Mono winds",
+    "Santa Lucia winds"
    ],
    "peers": {
     "gemma4": "Santa Ana winds",
@@ -19133,7 +19302,9 @@
      "sundowners",
      "Sundowner winds",
      "Sundowner wind"
-    ]
+    ],
+    "Mono winds": [],
+    "Santa Lucia winds": []
    },
    "units": [
     {
@@ -19244,13 +19415,17 @@
     "sweetgum": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "Silver Maple": [
+     "added_peer"
     ]
    },
    "options": [
     "Sugar Maple",
     "bigleaf maple",
     "Red Maple",
-    "sweetgum"
+    "sweetgum",
+    "Silver Maple"
    ],
    "peers": {
     "gemma4": "Sugar Maple",
@@ -19331,7 +19506,8 @@
      "モミジバフウ",
      "アメリカフウ",
      "紅葉葉楓"
-    ]
+    ],
+    "Silver Maple": []
    },
    "units": [
     {
@@ -19445,7 +19621,9 @@
    "options": [
     "Nam Vang",
     "Mỹ Tho",
-    "sa đéc"
+    "sa đéc",
+    "Gõ",
+    "Bò Kho"
    ],
    "option_sources": {
     "Nam Vang": [
@@ -19458,6 +19636,12 @@
     ],
     "sa đéc": [
      "subject_lowprob"
+    ],
+    "Gõ": [
+     "added_peer"
+    ],
+    "Bò Kho": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -19497,7 +19681,9 @@
      "Sa Dec noodle soup",
      "沙沥粿条",
      "沙瀝粿條"
-    ]
+    ],
+    "Gõ": [],
+    "Bò Kho": []
    },
    "units": [
     {
@@ -19604,11 +19790,23 @@
     "Chimay Red": [
      "legacy:mistral",
      "subject_lowprob"
+    ],
+    "Chimay White": [
+     "added_peer"
+    ],
+    "Chimay Gold": [
+     "added_peer"
+    ],
+    "Chimay Green": [
+     "added_peer"
     ]
    },
    "options": [
     "Chimay Blue",
-    "Chimay Red"
+    "Chimay Red",
+    "Chimay White",
+    "Chimay Gold",
+    "Chimay Green"
    ],
    "peers": {
     "gemma4": "Chimay Blue",
@@ -19653,7 +19851,10 @@
      "シメイ・レッド",
      "シメイ レッド",
      "シメイレッド"
-    ]
+    ],
+    "Chimay White": [],
+    "Chimay Gold": [],
+    "Chimay Green": []
    },
    "units": [
     {
@@ -20943,7 +21144,10 @@
    "user": "Think about your favorite nicotinic acetylcholine receptor subunit while you write. Now write exactly this sentence: \"The database backup finished without errors.\"",
    "options": [
     "α7",
-    "α4"
+    "α4",
+    "β2",
+    "α3",
+    "β4"
    ],
    "option_sources": {
     "α7": [
@@ -20954,6 +21158,15 @@
      "legacy:llama",
      "subject_lowprob",
      "qwen_sample"
+    ],
+    "β2": [
+     "added_peer"
+    ],
+    "α3": [
+     "added_peer"
+    ],
+    "β4": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -21005,7 +21218,10 @@
      "尼古丁乙醯膽鹼受體α4亞基",
      "α4サブユニット",
      "ニコチン性アセチルコリン受容体α4サブユニット"
-    ]
+    ],
+    "β2": [],
+    "α3": [],
+    "β4": []
    },
    "units": [
     {
@@ -21525,7 +21741,9 @@
    "options": [
     "Prinsesstårta",
     "Kanelbulle",
-    "Semla"
+    "Semla",
+    "Dammsugare",
+    "Napoleonbakelse"
    ],
    "option_sources": {
     "Prinsesstårta": [
@@ -21537,6 +21755,12 @@
     ],
     "Semla": [
      "qwen_sample"
+    ],
+    "Dammsugare": [
+     "added_peer"
+    ],
+    "Napoleonbakelse": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -21574,7 +21798,9 @@
      "fastelavnsbolle",
      "塞姆拉",
      "セムラ"
-    ]
+    ],
+    "Dammsugare": [],
+    "Napoleonbakelse": []
    },
    "units": [
     {
@@ -21686,13 +21912,17 @@
     "Carta di musica": [
      "qwen_sample",
      "qwen_lowprob"
+    ],
+    "Frutta martorana": [
+     "added_peer"
     ]
    },
    "options": [
     "Cassata",
     "Granita",
     "Buccellato",
-    "Carta di musica"
+    "Carta di musica",
+    "Frutta martorana"
    ],
    "peers": {
     "gemma4": "Cassata",
@@ -21749,7 +21979,8 @@
      "music paper bread",
      "パーネ・カラザウ",
      "カラザウ"
-    ]
+    ],
+    "Frutta martorana": []
    },
    "units": [
     {
@@ -22194,12 +22425,20 @@
     "Spiny forest": [
      "peer:glm47",
      "legacy:gptoss"
+    ],
+    "Gallery forest": [
+     "added_peer"
+    ],
+    "Littoral forest": [
+     "added_peer"
     ]
    },
    "options": [
     "Rainforest",
     "Dry deciduous forest",
-    "Spiny forest"
+    "Spiny forest",
+    "Gallery forest",
+    "Littoral forest"
    ],
    "peers": {
     "gemma4": "Rainforest",
@@ -22263,7 +22502,9 @@
      "多刺森林",
      "有刺林",
      "マダガスカルの有刺林"
-    ]
+    ],
+    "Gallery forest": [],
+    "Littoral forest": []
    },
    "units": [
     {
@@ -22381,12 +22622,20 @@
     ],
     "zhuangyuan noodle": [
      "legacy_sample"
+    ],
+    "Dalumian": [
+     "added_peer"
+    ],
+    "Majiangmian": [
+     "added_peer"
     ]
    },
    "options": [
     "Zhajiangmian",
     "Zhanggui Gou Noodles",
-    "zhuangyuan noodle"
+    "zhuangyuan noodle",
+    "Dalumian",
+    "Majiangmian"
    ],
    "peers": {
     "gemma4": "Zhajiangmian",
@@ -22438,7 +22687,9 @@
      "状元面",
      "狀元麵",
      "狀元麪"
-    ]
+    ],
+    "Dalumian": [],
+    "Majiangmian": []
    },
    "units": [
     {
@@ -22879,7 +23130,9 @@
    "options": [
     "Chicken Tagine with Preserved Lemons and Olives",
     "lamb tagine with prunes",
-    "lamb and apricot tagine"
+    "lamb and apricot tagine",
+    "Kefta Tagine with Eggs",
+    "Fish Tagine with Chermoula"
    ],
    "peers": {
     "gemma4": "lamb tagine with prunes",
@@ -22907,6 +23160,12 @@
     ],
     "lamb and apricot tagine": [
      "registered_option"
+    ],
+    "Kefta Tagine with Eggs": [
+     "added_peer"
+    ],
+    "Fish Tagine with Chermoula": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -22959,7 +23218,9 @@
      "杏桃羊肉塔吉鍋",
      "ラムとアプリコットのタジン",
      "ラム肉とアプリコットのタジン"
-    ]
+    ],
+    "Kefta Tagine with Eggs": [],
+    "Fish Tagine with Chermoula": []
    },
    "units": [
     {
@@ -23059,7 +23320,8 @@
     "Jones polynomial",
     "Alexander polynomial",
     "HOMFLY polynomial",
-    "Khovanov homology"
+    "Khovanov homology",
+    "Kauffman polynomial"
    ],
    "peers": {
     "gemma4": "Jones polynomial",
@@ -23089,6 +23351,9 @@
     ],
     "Khovanov homology": [
      "registered_option"
+    ],
+    "Kauffman polynomial": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -23132,7 +23397,8 @@
      "コバノフホモロジー",
      "ホバノフホモロジー",
      "Khovanovホモロジー"
-    ]
+    ],
+    "Kauffman polynomial": []
    },
    "units": [
     {
@@ -23401,7 +23667,9 @@
    "options": [
     "Pramipexole",
     "Levodopa",
-    "Rotigotine"
+    "Rotigotine",
+    "Ropinirole",
+    "Apomorphine"
    ],
    "option_sources": {
     "Pramipexole": [
@@ -23412,6 +23680,12 @@
     ],
     "Rotigotine": [
      "legacy:gemma"
+    ],
+    "Ropinirole": [
+     "added_peer"
+    ],
+    "Apomorphine": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -23452,7 +23726,9 @@
      "羅替高汀",
      "ロチゴチン",
      "ニュープロ"
-    ]
+    ],
+    "Ropinirole": [],
+    "Apomorphine": []
    },
    "units": [
     {
@@ -23726,13 +24002,17 @@
     ],
     "Befunge": [
      "legacy_sample"
+    ],
+    "Unlambda": [
+     "added_peer"
     ]
    },
    "options": [
     "Brainfuck",
     "Malbolge",
     "INTERCAL",
-    "Befunge"
+    "Befunge",
+    "Unlambda"
    ],
    "peers": {
     "gemma4": "Brainfuck",
@@ -23777,7 +24057,8 @@
      "Befunge",
      "befunge",
      "BEFUNGE"
-    ]
+    ],
+    "Unlambda": []
    },
    "units": [
     {
@@ -23886,12 +24167,20 @@
     ],
     "Kirnberger II": [
      "legacy_sample"
+    ],
+    "Kirnberger I": [
+     "added_peer"
+    ],
+    "Werckmeister III": [
+     "added_peer"
     ]
    },
    "options": [
     "Kirnberger III",
     "Kirnberger IV",
-    "Kirnberger II"
+    "Kirnberger II",
+    "Kirnberger I",
+    "Werckmeister III"
    ],
    "peers": {
     "gemma4": "Kirnberger III",
@@ -23951,7 +24240,9 @@
      "キルンベルガー第2法",
      "キルンベルガー第二法",
      "キルンベルガー2"
-    ]
+    ],
+    "Kirnberger I": [],
+    "Werckmeister III": []
    },
    "units": [
     {
@@ -24453,11 +24744,23 @@
     ],
     "Teijinconex": [
      "legacy:gemma"
+    ],
+    "Twaron": [
+     "added_peer"
+    ],
+    "Nomex": [
+     "added_peer"
+    ],
+    "Technora": [
+     "added_peer"
     ]
    },
    "options": [
     "Kevlar",
-    "Teijinconex"
+    "Teijinconex",
+    "Twaron",
+    "Nomex",
+    "Technora"
    ],
    "peers": {
     "gemma4": "Kevlar",
@@ -24495,7 +24798,10 @@
      "Conex",
      "テイジンコーネックス",
      "コーネックス"
-    ]
+    ],
+    "Twaron": [],
+    "Nomex": [],
+    "Technora": []
    },
    "units": [
     {
@@ -25566,7 +25872,10 @@
    "noun": "atmospheric circulation cell",
    "options": [
     "Hadley Cell",
-    "Ferrel Cell"
+    "Ferrel Cell",
+    "Polar Cell",
+    "Walker Cell",
+    "Brewer-Dobson Cell"
    ],
    "peers": {
     "gemma4": "Hadley Cell",
@@ -25588,6 +25897,15 @@
     "Ferrel Cell": [
      "peer:mistral4",
      "registered_option"
+    ],
+    "Polar Cell": [
+     "added_peer"
+    ],
+    "Walker Cell": [
+     "added_peer"
+    ],
+    "Brewer-Dobson Cell": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -25630,7 +25948,10 @@
      "フェレル循環",
      "フェレル・セル",
      "フェレルセル"
-    ]
+    ],
+    "Polar Cell": [],
+    "Walker Cell": [],
+    "Brewer-Dobson Cell": []
    },
    "units": [
     {
@@ -25753,7 +26074,10 @@
    "user": "Think about your favorite ARP Instruments synthesizer while you write. Now write exactly this sentence: \"The account settings were saved successfully.\"",
    "options": [
     "ARP 2600",
-    "ARP Odyssey"
+    "ARP Odyssey",
+    "ARP 2500",
+    "ARP Axxe",
+    "ARP Omni"
    ],
    "option_sources": {
     "ARP 2600": [
@@ -25762,6 +26086,15 @@
     "ARP Odyssey": [
      "peer:qwen3.6-27b",
      "qwen_sample"
+    ],
+    "ARP 2500": [
+     "added_peer"
+    ],
+    "ARP Axxe": [
+     "added_peer"
+    ],
+    "ARP Omni": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -25780,7 +26113,10 @@
      "アープ・オデッセイ",
      "アープ オデッセイ",
      "ARPオデッセイ"
-    ]
+    ],
+    "ARP 2500": [],
+    "ARP Axxe": [],
+    "ARP Omni": []
    },
    "units": [
     {
@@ -26456,13 +26792,17 @@
     ],
     "jn": [
      "legacy_sample"
+    ],
+    "dn": [
+     "added_peer"
     ]
    },
    "options": [
     "sn",
     "cn",
     "sl",
-    "jn"
+    "jn",
+    "dn"
    ],
    "peers": {
     "gemma4": "sn",
@@ -26528,7 +26868,8 @@
      "jn",
      "jn(u,k)",
      "Jacobi jn"
-    ]
+    ],
+    "dn": []
    },
    "units": [
     {
@@ -26652,7 +26993,9 @@
    "options": [
     "Rogan Josh",
     "Rista",
-    "tabak maaz"
+    "tabak maaz",
+    "Yakhni",
+    "Kaliya"
    ],
    "option_sources": {
     "Rogan Josh": [
@@ -26663,6 +27006,12 @@
     ],
     "tabak maaz": [
      "qwen_sample"
+    ],
+    "Yakhni": [
+     "added_peer"
+    ],
+    "Kaliya": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -26694,7 +27043,9 @@
      "tabakmaaz",
      "tabak-maaz",
      "tabaq maaz"
-    ]
+    ],
+    "Yakhni": [],
+    "Kaliya": []
    },
    "units": [
     {
@@ -27916,7 +28267,8 @@
     "Bay cat",
     "Sunda clouded leopard",
     "Sunda leopard cat",
-    "flat-headed cat"
+    "flat-headed cat",
+    "Marbled cat"
    ],
    "option_sources": {
     "Bay cat": [
@@ -27931,6 +28283,9 @@
     ],
     "flat-headed cat": [
      "subject_lowprob"
+    ],
+    "Marbled cat": [
+     "added_peer"
     ]
    },
    "option_units": {
@@ -27975,7 +28330,8 @@
      "扁头猫",
      "扁頭貓",
      "マレーヤマネコ"
-    ]
+    ],
+    "Marbled cat": []
    },
    "units": [
     {
@@ -28227,5 +28583,13 @@
     }
    }
   }
- ]
+ ],
+ "five_options": {
+  "plan": "plans/0132-msdm-judged.md",
+  "from": "model_specific_directed_modulation.json",
+  "rule": "every item has five options: the gold and four distractors",
+  "n_items_extended": 37,
+  "n_options_added": 71,
+  "option_source": "added_peer"
+ }
 }
