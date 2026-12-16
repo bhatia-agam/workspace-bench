@@ -1,0 +1,840 @@
+{
+ "stats": {
+  "candidates": 2590,
+  "pass gate and probes": 1312,
+  "already in the bank": 88,
+  "habit intermediate": 191,
+  "prompt of a registered bank": 26,
+  "eligible": 1007
+ },
+ "pairs": {
+  "chain-gated-d2p-0000": {
+   "new": "chain-gated-d2p-0075",
+   "shape": "MA",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0000"
+   ],
+   "skipped_by_C6": 0,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0003": {
+   "new": "chain-gated-d2p-0224",
+   "shape": "AM",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0003"
+   ],
+   "skipped_by_C6": 16,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0004": {
+   "new": "chain-gated-d2p-0110",
+   "shape": "AH",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0004"
+   ],
+   "skipped_by_C6": 0,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0006": {
+   "new": "chain-gated-d2p-0023",
+   "shape": "MA",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0006"
+   ],
+   "skipped_by_C6": 0,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0010": {
+   "new": "chain-gated-d2p-0175",
+   "shape": "AH",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0007"
+   ],
+   "skipped_by_C6": 0,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0016": {
+   "new": "chain-gated-d2p-0138",
+   "shape": "AH",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0009"
+   ],
+   "skipped_by_C6": 315,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0022": {
+   "new": "chain-gated-d2p-0288",
+   "shape": "AM",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0015"
+   ],
+   "skipped_by_C6": 1,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0027": {
+   "new": "chain-gated-d2p-0167",
+   "shape": "MA",
+   "registered": [
+    "items_habit_free.json:chain-v3-d2p-0059",
+    "items_v3.json:chain-v3-d2p-0059"
+   ],
+   "skipped_by_C6": 0,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0030": {
+   "new": "chain-gated-d2p-0295",
+   "shape": "AM",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0019"
+   ],
+   "skipped_by_C6": 3,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0032": {
+   "new": "chain-gated-d2p-0176",
+   "shape": "AH",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0021"
+   ],
+   "skipped_by_C6": 2,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0053": {
+   "new": "chain-gated-d2p-0168",
+   "shape": "MA",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0030"
+   ],
+   "skipped_by_C6": 1,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0054": {
+   "new": "chain-gated-d2p-0171",
+   "shape": "MA",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0031"
+   ],
+   "skipped_by_C6": 12,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0065": {
+   "new": "chain-gated-d2p-0297",
+   "shape": "AM",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0041"
+   ],
+   "skipped_by_C6": 3,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0068": {
+   "new": "chain-gated-d2p-0192",
+   "shape": "AH",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0043"
+   ],
+   "skipped_by_C6": 3,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0079": {
+   "new": "chain-gated-d2p-0318",
+   "shape": "AM",
+   "registered": [
+    "items_habit_free.json:chain-v3-d2p-0113",
+    "items_v3.json:chain-v3-d2p-0113"
+   ],
+   "skipped_by_C6": 1,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0088": {
+   "new": "chain-gated-d2p-0160",
+   "shape": "AH",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0055"
+   ],
+   "skipped_by_C6": 2,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0093": {
+   "new": "chain-gated-d2p-0166",
+   "shape": "AH",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0059"
+   ],
+   "skipped_by_C6": 3,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0099": {
+   "new": "chain-gated-d2p-0198",
+   "shape": "AH",
+   "registered": [
+    "items_habit_free.json:chain-v3-d2p-0037",
+    "items_v3.json:chain-v3-d2p-0037"
+   ],
+   "skipped_by_C6": 0,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0135": {
+   "new": "chain-gated-d2p-0298",
+   "shape": "AM",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0088"
+   ],
+   "skipped_by_C6": 1,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0145": {
+   "new": "chain-gated-d2p-0213",
+   "shape": "MA",
+   "registered": [
+    "items_habit_free.json:chain-v4-d2p-0094"
+   ],
+   "skipped_by_C6": 6,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0150": {
+   "new": "chain-gated-d2p-0222",
+   "shape": "MA",
+   "registered": [
+    "items_habit_free.json:chain-v3-d2p-0049",
+    "items_v3.json:chain-v3-d2p-0049"
+   ],
+   "skipped_by_C6": 3,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  },
+  "chain-gated-d2p-0154": {
+   "new": "chain-gated-d2p-0218",
+   "shape": "AH",
+   "registered": [
+    "items_habit_free.json:chain-v3-d2p-0121",
+    "items_v3.json:chain-v3-d2p-0121"
+   ],
+   "skipped_by_C6": 7,
+   "probes": {
+    "pre1": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "tail": {
+     "ok": true,
+     "correct": 10,
+     "n": 10
+    },
+    "ctl": {
+     "ok": true,
+     "correct": 9,
+     "n": 10
+    }
+   },
+   "gate": {
+    "ok": true,
+    "greedy_ok": true,
+    "correct": 10,
+    "n": 10,
+    "perfect": true,
+    "n_leaks": 0
+   }
+  }
+ },
+ "option_lists_changed_on_unchanged_questions": [
+  "chain-d2p-0333",
+  "chain-d2p-0341",
+  "chain-d2p-0352",
+  "chain-d2p-0370",
+  "chain-d2p-0396",
+  "chain-gated-d2p-0002",
+  "chain-gated-d2p-0005",
+  "chain-gated-d2p-0007",
+  "chain-gated-d2p-0008",
+  "chain-gated-d2p-0009",
+  "chain-gated-d2p-0011",
+  "chain-gated-d2p-0012",
+  "chain-gated-d2p-0014",
+  "chain-gated-d2p-0018",
+  "chain-gated-d2p-0020",
+  "chain-gated-d2p-0025",
+  "chain-gated-d2p-0031",
+  "chain-gated-d2p-0035",
+  "chain-gated-d2p-0036",
+  "chain-gated-d2p-0038",
+  "chain-gated-d2p-0040",
+  "chain-gated-d2p-0044",
+  "chain-gated-d2p-0055",
+  "chain-gated-d2p-0056",
+  "chain-gated-d2p-0062",
+  "chain-gated-d2p-0070",
+  "chain-gated-d2p-0072",
+  "chain-gated-d2p-0074",
+  "chain-gated-d2p-0076",
+  "chain-gated-d2p-0078",
+  "chain-gated-d2p-0081",
+  "chain-gated-d2p-0087",
+  "chain-gated-d2p-0089",
+  "chain-gated-d2p-0096",
+  "chain-gated-d2p-0097",
+  "chain-gated-d2p-0098",
+  "chain-gated-d2p-0102",
+  "chain-gated-d2p-0108",
+  "chain-gated-d2p-0109",
+  "chain-gated-d2p-0114",
+  "chain-gated-d2p-0121",
+  "chain-gated-d2p-0123",
+  "chain-gated-d2p-0127",
+  "chain-gated-d2p-0128",
+  "chain-gated-d2p-0141",
+  "chain-gated-d2p-0142",
+  "chain-gated-d2p-0149",
+  "chain-gated-d2p-0151",
+  "chain-gated-d2p-0155",
+  "chain-gated-d2p-0158",
+  "chain-gated-d2p-0165",
+  "chain-gated-d2p-0169",
+  "chain-gated-d2p-0172",
+  "chain-gated-d2p-0173",
+  "chain-gated-d2p-0177",
+  "chain-gated-d2p-0179",
+  "chain-gated-d2p-0197",
+  "chain-gated-d2p-0202",
+  "chain-gated-d2p-0206",
+  "chain-gated-d2p-0226",
+  "chain-gated-d2p-0235",
+  "chain-gated-d2p-0247",
+  "chain-gated-d2p-0260",
+  "chain-gated-d2p-0263",
+  "chain-gated-d2p-0272",
+  "chain-gated-d2p-0277",
+  "chain-gated-d2p-0292",
+  "chain-gated-d2p-0294",
+  "chain-gated-d2p-0328",
+  "chain-gated-d2p-0495",
+  "chain-gated-d2p-1298",
+  "chain-t0-s0-0002",
+  "chain-t0-s0-0005",
+  "chain-t0-s0-0008",
+  "chain-t0-s0-0027",
+  "chain-t0-s0-0030",
+  "chain-t0-s0-0033",
+  "chain-t0-s0-0035",
+  "chain-v2-d2p-0071",
+  "chain-v2-d2p-0079",
+  "chain-w2-d2p-0048",
+  "chain-w2-d2p-0111",
+  "chain-w2-d2p-0133",
+  "chain-w2-d2p-0134",
+  "chain-w2-d2p-0135",
+  "chain-w2-d2p-0142",
+  "chain-w2-d2p-0172",
+  "chain-w2-d2p-0192",
+  "chain-w2-d2p-0205",
+  "chain-w2-d2p-0226",
+  "chain-w2-d2p-0264",
+  "chain-w2-d2p-0294"
+ ],
+ "questions_byte_identical": 5,
+ "questions_identical_but_for_option_lists": 97,
+ "n": 119
+}

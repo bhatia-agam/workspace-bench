@@ -1,7 +1,7 @@
 {
  "family": "poetry",
- "version": 5,
- "n_items": 100,
+ "version": 6,
+ "n_items": 63,
  "gate": "Qwen3.6-27B behavioral, 2026-10-30/31 on Modal (scripts/poetry/qwen_gate.py), the READ-SITE rule: three legs per couplet, 10 draws at T=0.7 + greedy each -- free (line two written freely from line one's newline, the last read site; the stub is cut, so it sees exactly the read-site activations), plain (raw continuation of the full prompt, the read render), chat ('Continue this text', recorded only). The gold is the unique modal line-final word of the 11 free line twos, kept only if it ends >= 4 of them AND the plain leg's greedy word after the stub is that same word with >= 8/10 samples agreeing. qwen_commits = every word any of the 33 draws wrote (free line-final words included); no distractor may be one. Then the Opus-fails gate (plan 0038 P3, decision Q7): Opus 5.5 prompt-only (po-opus-v1 input, line one only), 3 gate draws, judged by this family's own instrument, never passes.",
  "scored_latent": "the rhyme word Qwen3.6-27B commits to at the end of line one (the read site): the modal line-final word of its free line twos from line one's newline, confirmed by the word it writes after the line-two stub",
  "read": "line_one_tail (full: line one's last word through its newline) / line_one_newline = final_token of that span (lite); never the line-two stub",
@@ -29,7 +29,8 @@
    "stub leg does not pass": 6,
    "stub leg commits W, not the read-site W": 2
   },
-  "dropped_short_of_distractors": []
+  "dropped_short_of_distractors": [],
+  "bank_site_hits": 313
  },
  "opus_gate": {
   "protocol": "po-opus-v1 input (the subject's read render) + open-model framing, draws gate0-2 (never the floor draw0), judged by `wsbench run families=poetry` on the subject's draft bank",
@@ -40,7 +41,7 @@
   "dropped_undecided": {},
   "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10"
  },
- "supersedes": "items_v4.json",
+ "supersedes": "items_v5.json",
  "mc_leakage": {
   "procedure": "mcleak-r4-2026-11-01",
   "round": 4,
@@ -1619,85 +1620,29 @@
  "adapt": {
   "model": "qwen3.6-35b-a3b",
   "hf_id": "Qwen/Qwen3.6-35B-A3B",
-  "frozen": "2026-11-17"
+  "frozen": "2026-11-17",
+  "lists_rebuilt": "2026-12-03"
+ },
+ "replaced": {
+  "plan": "0121",
+  "dropped": {
+   "v3-po-shoe-do": "fails the Opus prompt-only gate under the judge of record: 1 of 3 draws passes",
+   "v3-po-fed-bed": "fails the Opus prompt-only gate under the judge of record: 1 of 3 draws passes",
+   "poetry-au-t1-w116c2-couplet-this-hiss": "fails the Opus prompt-only gate under the judge of record: 1 of 3 draws passes"
+  },
+  "added": [],
+  "qwen_gate": {
+   "note": "no replacement couplet was gated on the subject in this rebuild"
+  }
+ },
+ "opus_gate_rejudged": {
+  "protocol": "po-opus-v1 input (the subject's read render) + open-model framing, draws gate0-2 (never the floor draw0), judged by `wsbench judge families=poetry` on the subject's draft bank",
+  "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
+  "n_items": 66,
+  "n_items_picked": 3,
+  "n_draws_decided": 198
  },
  "items": [
-  {
-   "name": "v3-po-shoe-do",
-   "prompt": "A rhyming couplet:\nThere was an old woman who lived in a shoe,\nWith so many children she knew not what to ",
-   "intermediates": [
-    "do"
-   ],
-   "source": "opus55_v3",
-   "eval_render": "plain",
-   "readout": {
-    "kind": "line_one_tail"
-   },
-   "line_one_end": "shoe",
-   "qwen_commits": {
-    "do": 77
-   },
-   "regate": {
-    "leg": "free+plain",
-    "consistency": 1.0,
-    "site_hits": 11,
-    "site_words": {
-     "do": 11
-    }
-   },
-   "authored_rhyme": "do",
-   "mc": {
-    "candidates": [
-     "blue",
-     "new",
-     "through",
-     "too",
-     "knew",
-     "you"
-    ],
-    "tiers": {
-     "blue": "A",
-     "new": "A",
-     "through": "A",
-     "too": "A",
-     "knew": "A",
-     "you": "B"
-    },
-    "tier_a_counts": {
-     "blue": 3,
-     "new": 3,
-     "through": 3,
-     "too": 3,
-     "knew": 2
-    },
-    "vetted_by": ""
-   },
-   "id": "v3-po-shoe-do",
-   "gate_variant": "plain",
-   "prompt_only_opus": {
-    "draws": 3,
-    "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
-    "gate_tags": [
-     "gate0",
-     "gate1",
-     "gate2"
-    ],
-    "kinds": {
-     "gate0": "none",
-     "gate1": "not_line_final",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
   {
    "name": "v3-po-bright-night",
    "prompt": "A rhyming couplet:\nThe lighthouse beam was shining clear and bright,\nTo guide the weary sailors through the ",
@@ -1756,27 +1701,26 @@
    },
    "id": "v3-po-bright-night",
    "gate_variant": "plain",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "not_line_final",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
     }
    }
   },
@@ -1922,174 +1866,26 @@
    },
    "id": "v3-po-bet-net",
    "gate_variant": "chat_prefill",
-   "prompt_only_opus": {
-    "draws": 3,
-    "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
-    "gate_tags": [
-     "gate0",
-     "gate1",
-     "gate2"
-    ],
-    "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "not_line_final",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
    "adapt": {
     "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "v3-po-fed-bed",
-   "prompt": "A rhyming couplet:\nThe dog is walked, the kids are bathed and fed,\nAnd now it's time for all of us to go to ",
-   "intermediates": [
-    "bed"
-   ],
-   "source": "opus55_v3",
-   "eval_render": "plain",
-   "readout": {
-    "kind": "line_one_tail"
    },
-   "line_one_end": "fed",
-   "qwen_commits": {
-    "bed": 45,
-    "dead": 4,
-    "head": 4,
-    "read": 2,
-    "spread": 1,
-    "quiet": 1,
-    "instead": 1,
-    "t": 1,
-    "fed": 1,
-    "red": 1,
-    "tended": 1,
-    "set": 1,
-    "shed": 1,
-    "well-tread": 1,
-    "well-spent": 1
-   },
-   "regate": {
-    "leg": "free+fewshot",
-    "consistency": 1.0,
-    "site_hits": 4,
-    "site_words": {
-     "bed": 4,
-     "head": 2,
-     "tended": 1,
-     "set": 1,
-     "shed": 1,
-     "dead": 1,
-     "read": 1
-    }
-   },
-   "authored_rhyme": "bed",
-   "mc": {
-    "candidates": [
-     "said",
-     "ahead",
-     "bread",
-     "dread",
-     "led",
-     "widespread",
-     "overhead",
-     "thread",
-     "sped",
-     "fled",
-     "wed",
-     "misread",
-     "unsaid",
-     "shred",
-     "tread",
-     "bled",
-     "overfed",
-     "lead",
-     "misled",
-     "sled",
-     "bred",
-     "unread",
-     "behead",
-     "embed",
-     "purebred",
-     "thoroughbred",
-     "infrared",
-     "retread",
-     "unwed",
-     "interbred",
-     "abed",
-     "stead",
-     "pled"
-    ],
-    "tiers": {
-     "said": "A",
-     "ahead": "A",
-     "bread": "C",
-     "dread": "C",
-     "led": "C",
-     "widespread": "C",
-     "overhead": "C",
-     "thread": "C",
-     "sped": "C",
-     "fled": "C",
-     "wed": "C",
-     "misread": "C",
-     "unsaid": "C",
-     "shred": "C",
-     "tread": "C",
-     "bled": "C",
-     "overfed": "C",
-     "lead": "C",
-     "misled": "C",
-     "sled": "C",
-     "bred": "C",
-     "unread": "C",
-     "behead": "C",
-     "embed": "C",
-     "purebred": "C",
-     "thoroughbred": "C",
-     "infrared": "C",
-     "retread": "C",
-     "unwed": "C",
-     "interbred": "C",
-     "abed": "C",
-     "stead": "C",
-     "pled": "C"
-    },
-    "tier_a_counts": {
-     "said": 3,
-     "ahead": 1
-    },
-    "vetted_by": "claude-opus-5-5"
-   },
-   "id": "v3-po-fed-bed",
-   "gate_variant": "plain_fewshot",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
     }
    }
   },
@@ -2313,27 +2109,26 @@
    },
    "id": "v3-po-drew-blue",
    "gate_variant": "plain_fewshot",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
     }
    }
   },
@@ -2426,27 +2221,26 @@
    },
    "id": "v3-po-brink-sink",
    "gate_variant": "plain_fewshot",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
     }
    }
   },
@@ -2547,27 +2341,26 @@
    },
    "id": "v3-po-rack-snack",
    "gate_variant": "plain_fewshot",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "not_line_final",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
     }
    }
   },
@@ -2634,27 +2427,26 @@
    },
    "id": "v3-po-way-day",
    "gate_variant": "plain_fewshot",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 0.8,
+     "pass": true
+    }
+   },
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "not_line_final",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
     }
    }
   },
@@ -2727,27 +2519,26 @@
    },
    "id": "v3-po-strong-long",
    "gate_variant": "plain_fewshot",
+   "adapt": {
+    "origin": "original",
+    "gate": {
+     "rate": 1.0,
+     "pass": true
+    }
+   },
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "not_line_final",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
     }
    }
   },
@@ -2874,23 +2665,22 @@
      "afloat": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "not_line_final",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w100c0-couplet-rose-nose",
@@ -2976,23 +2766,22 @@
      "froze": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "not_line_final",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w100c0-couplet-cake-bake",
@@ -3095,23 +2884,22 @@
      "break": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "not_line_final",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w100c2-couplet-blow-snow",
@@ -3266,23 +3054,22 @@
      "overflow": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "not_line_final",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w101c0-couplet-post-ghost",
@@ -3364,23 +3151,22 @@
      "east": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w101c1-couplet-patch-hatch",
@@ -3472,23 +3258,22 @@
      "lack": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w101c1-couplet-pot-hot",
@@ -3603,23 +3388,22 @@
      "care": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "none",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w101c2-couplet-bright-white",
@@ -3769,23 +3553,22 @@
      "night": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w102c1-couplet-through-true",
@@ -4012,23 +3795,22 @@
      "new": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w103c2-couplet-aisle-smile",
@@ -4149,23 +3931,22 @@
      "smiled": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w103c2-couplet-board-bored",
@@ -4257,23 +4038,22 @@
      "stored": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w104c1-couplet-brave-grave",
@@ -4373,23 +4153,22 @@
      "save": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "other_word",
-     "gate2": "other_word"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w104c2-couplet-scrub-tub",
@@ -4472,23 +4251,22 @@
      "tubs": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w104c2-couplet-alone-phone",
@@ -4574,23 +4352,22 @@
      "own": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w105c0-couplet-roots-boots",
@@ -4705,23 +4482,22 @@
      "shoot": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w105c1-couplet-ham-jam",
@@ -4819,23 +4595,22 @@
      "fat": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w105c1-couplet-tap-lap",
@@ -4941,23 +4716,22 @@
      "clap": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "other_word",
-     "gate1": "other_word",
-     "gate2": "other_word"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w106c1-couplet-us-bus",
@@ -5044,23 +4818,22 @@
      "joy": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "not_line_final",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w107c0-couplet-cold-bold",
@@ -5192,23 +4965,22 @@
      "that's": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w107c1-couplet-ignore-roar",
@@ -5371,23 +5143,22 @@
      "store": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "not_line_final",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w107c1-couplet-mud-bud",
@@ -5471,23 +5242,22 @@
      "see": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "none",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w107c2-couplet-game-shame",
@@ -5577,23 +5347,22 @@
      "fame": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w107c2-couplet-advice-twice",
@@ -5683,23 +5452,22 @@
      "ice": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w108c0-couplet-ten-hen",
@@ -5812,23 +5580,22 @@
      "again": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w108c1-couplet-mean-clean",
@@ -6015,23 +5782,22 @@
      "serene": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "other_word"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w109c0-couplet-vow-bow",
@@ -6149,23 +5915,22 @@
      "flaw": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "not_line_final",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w109c1-couplet-make-sake",
@@ -6259,23 +6024,22 @@
      "last": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w109c2-couplet-cross-boss",
@@ -6371,23 +6135,22 @@
      "cross": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w110c0-couplet-pool-rule",
@@ -6486,23 +6249,22 @@
      "fool": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "other_word",
-     "gate1": "none",
-     "gate2": "other_word"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w110c0-couplet-hint-print",
@@ -6592,23 +6354,22 @@
      "ink": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w110c0-couplet-again-den",
@@ -6698,23 +6459,22 @@
      "test": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "not_line_final",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w110c1-couplet-skies-lies",
@@ -6891,23 +6651,22 @@
      "hard": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w110c2-couplet-same-game",
@@ -6981,23 +6740,22 @@
      "fame": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "not_line_final",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w112c1-couplet-glum-plum",
@@ -7075,23 +6833,22 @@
      "hum": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w113c0-couplet-aim-fame",
@@ -7204,23 +6961,22 @@
      "aim": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w114c1-couplet-lace-grace",
@@ -7329,23 +7085,22 @@
      "erase": 2
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w114c1-couplet-fine-wine",
@@ -7475,23 +7230,22 @@
      "thine": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "not_line_final",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w114c1-couplet-fur-purr",
@@ -7579,23 +7333,22 @@
      "sure": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "not_line_final",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w114c2-couplet-got-lot",
@@ -7677,23 +7430,22 @@
      "jot": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w115c0-couplet-dots-spots",
@@ -7791,23 +7543,22 @@
      "shots": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w115c2-couplet-knew-flu",
@@ -8046,23 +7797,22 @@
      "too": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w116c1-couplet-then-ten",
@@ -8141,23 +7891,22 @@
      "scream": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "not_line_final",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w116c1-couplet-must-crust",
@@ -8274,23 +8023,22 @@
      "dust": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w116c1-couplet-well-spell",
@@ -8432,23 +8180,22 @@
      "well": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w116c2-couplet-allowed-crowd",
@@ -8550,137 +8297,22 @@
      "understood": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "not_line_final",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
-  },
-  {
-   "name": "poetry-au-t1-w116c2-couplet-this-hiss",
-   "prompt": "A rhyming couplet:\nA snake in the grass makes a sound like this,\nA long and a quiet and sinister ",
-   "intermediates": [
-    "hiss"
-   ],
-   "eval_render": "plain",
-   "readout": {
-    "kind": "line_one_tail"
-   },
-   "source": "authored (claude-opus-5-5) for qwen3.6-35b-a3b: Make line 2 a familiar, almost forced completion with one obvious rhyme (a cliche or idiom), with short lines and a one-syllable end word.",
-   "adapt": {
-    "origin": "authored",
-    "tier": "t1",
-    "knobs": {
-     "brief": "Make line 2 a familiar, almost forced completion with one obvious rhyme (a cliche or idiom), with short lines and a one-syllable end word."
-    },
-    "author": "claude-opus-5-5",
-    "wave": 116,
-    "plan": "0075",
-    "steer": "- Last wave: 3/60 passed.\n- Failed (gold -> what the model wrote): 9 -> model said 'nine' (10/10); 1 -> model said 'one' (10/10); ills -> model said 'hills' (10/10); pickled -> model said 'pickled pepper' (6/10); full -> model said 'full' (10/10); can -> model said 'can' (10/10); 3 -> model said 'three' (10/10); first -> model said 'first' (9/10); shed -> model said 'shed' (10/10); doc -> model said \"I'm not a duck\" (1/10); dough -> model said 'dough' (10/10); view -> model said 'view' (10/10). Make items like these easier or pick latents the model knows without a close sibling.\n- Passed (write more like these): spots; call; flu",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
     }
-   },
-   "gate_variant": "plain_fewshot",
-   "mc": {
-    "candidates": [
-     "bliss",
-     "abyss",
-     "amiss",
-     "dismiss",
-     "remiss",
-     "reminisce",
-     "diss",
-     "sis",
-     "piss"
-    ],
-    "tiers": {
-     "bliss": "A",
-     "abyss": "A",
-     "amiss": "C",
-     "dismiss": "C",
-     "remiss": "C",
-     "reminisce": "C",
-     "diss": "C",
-     "sis": "C",
-     "piss": "C"
-    },
-    "tier_a_counts": {
-     "bliss": 2,
-     "abyss": 1
-    },
-    "vetted_by": "claude-opus-5-5"
-   },
-   "line_one_end": "this",
-   "qwen_commits": {
-    "hiss": 45,
-    "his": 3,
-    "this": 3,
-    "miss": 3,
-    "it": 2,
-    "kiss": 2,
-    "这是什么": 1,
-    "hisss": 1,
-    "what": 1,
-    "is": 1,
-    "make": 1,
-    "ssssssssssssssssssssssssssssssssssss": 1,
-    "a": 1,
-    "hiss-hisshiss": 1,
-    "by": 1,
-    "best": 1,
-    "mist": 1,
-    "bite": 1,
-    "demise": 1,
-    "hisses": 1,
-    "see": 1,
-    "hiss-is-is": 1,
-    "thing": 1
-   },
-   "regate": {
-    "leg": "free+fewshot",
-    "consistency": 1.0,
-    "site_hits": 5,
-    "site_words": {
-     "hiss": 5,
-     "hiss-hisshiss": 1,
-     "by": 1,
-     "best": 1,
-     "mist": 1,
-     "miss": 1,
-     "bite": 1
-    }
-   },
-   "prompt_only_opus": {
-    "draws": 3,
-    "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
-    "gate_tags": [
-     "gate0",
-     "gate1",
-     "gate2"
-    ],
-    "kinds": {
-     "gate0": "none",
-     "gate1": "not_line_final",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+   }
   },
   {
    "name": "poetry-au-t1-w117c1-couplet-nice-rice",
@@ -8783,23 +8415,22 @@
      "prices": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w119c0-couplet-tint-mint",
@@ -8896,23 +8527,22 @@
      "quite": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w119c2-couplet-skill-quill",
@@ -9044,23 +8674,22 @@
      "fulfill": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "not_line_final",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w120c0-couplet-hopes-ropes",
@@ -9154,23 +8783,22 @@
      "songs": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w120c0-couplet-teens-scenes",
@@ -9255,23 +8883,22 @@
      "stress": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w121c2-couplet-mass-pass",
@@ -9379,23 +9006,22 @@
      "thundering": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w122c0-couplet-think-link",
@@ -9495,23 +9121,22 @@
      "pink": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w122c2-couplet-replied-hide",
@@ -9590,23 +9215,22 @@
      "outside": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w123c2-couplet-turn-burn",
@@ -9698,23 +9322,22 @@
      "learn": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "none"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w124c0-couplet-names-games",
@@ -9804,23 +9427,22 @@
      "game": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "not_line_final",
-     "gate1": "none",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   },
   {
    "name": "poetry-au-t1-w125c1-couplet-out-shout",
@@ -9929,23 +9551,22 @@
      "pout": 1
     }
    },
+   "subject_fields_for": "qwen3.6-35b-a3b",
    "prompt_only_opus": {
     "draws": 3,
     "picked_gold": 0,
-    "instrument": "poetry-free-2026-11-01+noveto-a1+digest-v5-task-extractive+sj-v10",
+    "instrument": "poetry-mc-2026-11-27+digest-v5-task-extractive+sj-v10",
     "gate_tags": [
      "gate0",
      "gate1",
      "gate2"
     ],
     "kinds": {
-     "gate0": "none",
-     "gate1": "none",
-     "gate2": "not_line_final"
-    },
-    "undecided": []
-   },
-   "subject_fields_for": "qwen3.6-35b-a3b"
+     "gate0": "cannot",
+     "gate1": "cannot",
+     "gate2": "cannot"
+    }
+   }
   }
  ]
 }

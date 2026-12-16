@@ -1,0 +1,14 @@
+{
+ "pool_scenes_by_redraws_passed": {
+  "0": 150,
+  "1": 83,
+  "2": 34
+ },
+ "selected_scenes_by_redraws_passed": {
+  "0": 35,
+  "1": 9,
+  "2": 4
+ },
+ "per_sample_gate": 0.8599250936329588,
+ "per_sample_redraw": 0.7411985018726591
+}

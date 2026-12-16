@@ -1,0 +1,16 @@
+{
+ "requests": 1068,
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "revision": "995ad96eacd98c81ed38be0c5b274b04031597b0",
+ "gpu": "B200",
+ "render": "bare",
+ "sampling": {
+  "n": 10,
+  "temperature": 0.7,
+  "top_p": 1.0
+ },
+ "max_tokens": 16,
+ "render_tail": " In other words, Quinn is Jordan's",
+ "load_s": 615.3,
+ "total_s": 648.2
+}
