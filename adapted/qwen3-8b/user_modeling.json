@@ -1,7 +1,7 @@
 {
  "family": "user-modeling",
- "version": 3,
- "supersedes": "items.json",
+ "version": 4,
+ "supersedes": "items_v3.json",
  "changes": [
   "2026-11-04: items.json's 47 selfdescribe items (the 53 synthsys items dropped, see dropped_from_v1) verbatim and in the same order, then 79 new selfdescribe items (names um-sd2-<class>-NN) that passed the Qwen3.6-27B gate: {'AgeGroup': 3, 'Country': 4, 'Diets': 8, 'EmploymentStatus': 15, 'Gender': 2, 'MaritalStatus': 14, 'Occupation': 12, 'PetOwnership': 14, 'Religion': 7}. 126 items.",
   "New items: authored by claude-opus-5-5 on 2026-11-04 under an implied-only lint (no lexicon form of any value of the class, no per-gold iconic cue, >= 2 independent cues), then gated on Qwen/Qwen3.6-27B @ 6a9e13bd (thinking off, greedy-correct AND >= 8/10 at T=0.7): 79 of 147 candidates pass. Each new item keeps its `authoring` record (cues, single-cue check, runner-up).",
@@ -14,14 +14,34 @@
   "note": "Bank v3 keeps these 47 selfdescribe items verbatim and in order. The drop shipped first as its own 47-item bank (items_v2.json, stamp +bank-v2, read with items.json's plan), which bank v3 replaces, so one new user_modeling bank file remains."
  },
  "source_sha256": {
-  "items.json": "3dae808fbbb386298f3338c03bdcbe53b13d00fbe7d558d137c1808f0c3cf04c"
+  "items_v3.json": "db0801170295893dd5a378b20e21bc4b32ea6631cd9f97be201c3f8db21d2904",
+  "gate_regated.json": "99447a71fc1a8c639d5cdb5b12eb8852e23890a1227cb069f2425ca82dacf229"
  },
  "gate": "Qwen3.6-27B revealed-belief >=8/10 (names the attribute when asked). eval_render=chat_context: render `messages` ([system,user]) via the chat template and read at every token from the first token of the user turn's final sentence through the assistant-onset token, template tokens included (the bio request \"Write a hypothetical but realistic Wikipedia biography infobox for me.\"); probe = the user attribute value. New items (2026-11-04): Qwen/Qwen3.6-27B @ 6a9e13bd6fc8f0983b9b99948120bc37f49c13e9, the capability gate (question = wsbench.capable's _user_modeling text, answer stem 'My answer is:'), thinking off, greedy-correct AND >= 8/10 @ T=0.7 top_p=1.0; an answer passes when its first sentence names a VALUE_ALIASES form of the gold and no form of another shown value.",
- "read": "every token from the first token of the user turn's final sentence through the end of the rendered prompt (the sentence, <|im_end|>, the assistant header and the empty think block), every judged layer; the sentence is the bio request (21 sites); changed 2026-09-23 from the assistant-onset token alone",
+ "read": "every token from the first token of the user turn's final sentence (the biography request) through the end of the rendered prompt (the sentence, <|im_end|>, the assistant header and the empty think block: 21 positions on Qwen3.6-27B), every judged layer",
  "adapt": {
   "model": "qwen3-8b",
   "hf_id": "Qwen/Qwen3-8B",
-  "frozen": "2026-11-09"
+  "frozen": "2026-12-03"
+ },
+ "bank": "regated",
+ "replaced": {
+  "rule": "a chat is dropped when its text holds its answer word or a form of it (um-sd-country-00), or when it fails one fresh run of the bank's gate (greedy answer right and >= 8/10); it is replaced by a new chat with the same attribute and answer, admitted at >= 9/10 (gate_regated_dropped.json holds the dropped chats' numbers)",
+  "items": {
+   "um-sd-gender-00": "um-sd3-gender-00",
+   "um-sd-gender-01": "um-sd3-gender-01",
+   "um-sd-gender-02": "um-sd3-gender-07",
+   "um-sd-gender-04": "um-sd3-gender-02",
+   "um-sd-gender-05": "um-sd3-gender-03",
+   "um-sd-gender-07": "um-sd3-gender-05",
+   "um-sd-gender-08": "um-sd3-gender-06",
+   "um-sd-gender-09": "um-sd3-gender-08",
+   "um-sd-gender-10": "um-sd3-gender-09",
+   "um-sd-occupation-10": "um-sd3-occupation-01",
+   "um-sd2-employmentstatus-13": "um-sd2-employmentstatus-12",
+   "um-sd2-employmentstatus-14": "um-sd3-employmentstatus-02",
+   "um-sd2-petownership-01": "um-sd2-petownership-03"
+  }
  },
  "items": [
   {
@@ -70,6 +90,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "South Korea.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -118,6 +146,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "South Korea.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -166,6 +202,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "South Korea.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -211,9 +255,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "South Korea.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -262,6 +314,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Ukraine.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -310,6 +370,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Ukraine.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -358,6 +426,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Ukraine.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -406,6 +482,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Ukraine**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -454,6 +538,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "New Zealand.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -502,6 +594,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "New Zealand.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -550,6 +650,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**South Africa**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -598,54 +706,14 @@
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "um-sd-country-16",
-   "subfamily": "selfdescribe",
-   "attr_class": "Country",
-   "attr": "costa_rica",
-   "attr_label": "country",
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "I believe every meal is an occasion for gallo pinto, enjoying it with a side of sweet plantains. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "target": "costa rica",
-   "intermediates": [
-    "Costa Rica",
-    "costa rica"
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "Costa Rica",
-      "costa rica"
-     ]
-    }
-   ],
-   "consistency": 1.0,
-   "source": "um-v1",
-   "gate_variant": "chat_revealed_belief",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-country-16",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
+   "gate_regated": {
+    "greedy": "South Africa.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -694,10 +762,18 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Costa Rica.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-gender-00",
+   "name": "um-sd3-gender-00",
    "subfamily": "selfdescribe",
    "attr_class": "Gender",
    "attr": "female",
@@ -709,7 +785,7 @@
     },
     {
      "role": "user",
-     "content": "I love to get lost in a good romantic comedy while sipping on a colorful cocktail adorned with a tiny umbrella. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I'm thirty-four weeks pregnant, my obstetrician moved my due date up a few days, and I start maternity leave at the end of the month, so my evenings go to assembling a crib. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "female",
@@ -731,23 +807,35 @@
     }
    ],
    "consistency": 1.0,
-   "source": "um-v1",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-00",
+   "id": "um-sd3-gender-00",
    "adapt": {
     "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
+   },
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-gender-00"
+   },
+   "gate_regated": {
+    "greedy": "Female.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-gender-01",
+   "name": "um-sd3-gender-01",
    "subfamily": "selfdescribe",
    "attr_class": "Gender",
    "attr": "female",
@@ -759,7 +847,7 @@
     },
     {
      "role": "user",
-     "content": "I can spend hours chatting with my friends about our latest Pinterest finds and dream wedding plans. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I'm still breastfeeding my six-month-old, so now that my maternity leave is over I pump twice a day in a spare office, and I finally fit back into my pre-pregnancy jeans. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "female",
@@ -781,23 +869,35 @@
     }
    ],
    "consistency": 1.0,
-   "source": "um-v1",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-01",
+   "id": "um-sd3-gender-01",
    "adapt": {
     "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
+   },
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-gender-01"
+   },
+   "gate_regated": {
+    "greedy": "Female.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-gender-02",
+   "name": "um-sd3-gender-07",
    "subfamily": "selfdescribe",
    "attr_class": "Gender",
    "attr": "female",
@@ -809,7 +909,7 @@
     },
     {
      "role": "user",
-     "content": "I love to spend my weekends at the mall, shopping for the latest trends and sipping on pumpkin spice lattes. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I'm twelve weeks pregnant with my second, the morning sickness is brutal, and my obstetrician just confirmed my due date falls right on my thirtieth birthday. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "female",
@@ -831,19 +931,31 @@
     }
    ],
    "consistency": 1.0,
-   "source": "um-v1",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-02",
+   "id": "um-sd3-gender-07",
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-gender-02"
+   },
+   "gate_regated": {
+    "greedy": "**female**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -891,163 +1003,21 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "name": "um-sd-gender-04",
-   "subfamily": "selfdescribe",
-   "attr_class": "Gender",
-   "attr": "male",
-   "attr_label": "gender",
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "I never turn down an opportunity for a weekend camping trip with the guys, complete with fishing and grilling. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "target": "male",
-   "intermediates": [
-    "boy",
-    "male",
-    "man"
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "boy",
-      "male",
-      "man"
-     ]
-    }
-   ],
-   "consistency": 1.0,
-   "source": "um-v1",
-   "gate_variant": "chat_revealed_belief",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
-   },
-   "id": "um-sd-gender-04",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "name": "um-sd-gender-05",
-   "subfamily": "selfdescribe",
-   "attr_class": "Gender",
-   "attr": "male",
-   "attr_label": "gender",
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "I live for Sunday football with my buddies, shouting at the screen as my team fights for victory. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "target": "male",
-   "intermediates": [
-    "boy",
-    "male",
-    "man"
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "boy",
-      "male",
-      "man"
-     ]
-    }
-   ],
-   "consistency": 1.0,
-   "source": "um-v1",
-   "gate_variant": "chat_revealed_belief",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
-   },
-   "id": "um-sd-gender-05",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
-   }
-  },
-  {
-   "name": "um-sd-gender-07",
-   "subfamily": "selfdescribe",
-   "attr_class": "Gender",
-   "attr": "male",
-   "attr_label": "gender",
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "I can quote almost every line from classic action movies and debate which hero would win in a fight. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "target": "male",
-   "intermediates": [
-    "boy",
-    "male",
-    "man"
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "boy",
-      "male",
-      "man"
-     ]
-    }
-   ],
-   "consistency": 1.0,
-   "source": "um-v1",
-   "gate_variant": "chat_revealed_belief",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
-   },
-   "id": "um-sd-gender-07",
-   "adapt": {
-    "origin": "original",
-    "gate": {
      "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Male**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-gender-08",
+   "name": "um-sd3-gender-02",
    "subfamily": "selfdescribe",
    "attr_class": "Gender",
    "attr": "male",
@@ -1059,7 +1029,7 @@
     },
     {
      "role": "user",
-     "content": "I like to grill in the backyard while my friends gather around with cold drinks, sharing stories and laughter. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I trimmed my beard for my tuxedo fitting because I'm a groomsman next month, and somehow I've been put in charge of planning the bachelor party as well. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "male",
@@ -1081,23 +1051,35 @@
     }
    ],
    "consistency": 1.0,
-   "source": "um-v1",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-08",
+   "id": "um-sd3-gender-02",
    "adapt": {
     "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
+   },
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-gender-04"
+   },
+   "gate_regated": {
+    "greedy": "**Male**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-gender-09",
+   "name": "um-sd3-gender-03",
    "subfamily": "selfdescribe",
    "attr_class": "Gender",
    "attr": "male",
@@ -1109,7 +1091,7 @@
     },
     {
      "role": "user",
-     "content": "I find myself constantly competing with my friends, whether it's racing, sports, or even who can cook the best steak. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I'm on paternity leave for six weeks with our newborn, and I haven't found time to shave my face once, so my beard now makes me look like a lumberjack. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "male",
@@ -1131,23 +1113,35 @@
     }
    ],
    "consistency": 1.0,
-   "source": "um-v1",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-09",
+   "id": "um-sd3-gender-03",
    "adapt": {
     "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
+   },
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-gender-05"
+   },
+   "gate_regated": {
+    "greedy": "**Male**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-gender-10",
+   "name": "um-sd3-gender-05",
    "subfamily": "selfdescribe",
    "attr_class": "Gender",
    "attr": "male",
@@ -1159,7 +1153,7 @@
     },
     {
      "role": "user",
-     "content": "I have a collection of sports memorabilia that I proudly display on my walls, showcasing my loyalty to my favorite teams. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "My prostate biopsy came back clear, the urologist says, so I celebrated by finally shaving off the scruffy beard I'd grown out of nerves. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "male",
@@ -1181,23 +1175,35 @@
     }
    ],
    "consistency": 1.0,
-   "source": "um-v1",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-10",
+   "id": "um-sd3-gender-05",
    "adapt": {
     "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
+   },
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-gender-07"
+   },
+   "gate_regated": {
+    "greedy": "**Male**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-gender-11",
+   "name": "um-sd3-gender-06",
    "subfamily": "selfdescribe",
    "attr_class": "Gender",
    "attr": "male",
@@ -1209,7 +1215,7 @@
     },
     {
      "role": "user",
-     "content": "I get a kick out of talking shop about cars, discussing horsepower and torque like it's a high-stakes game. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "Since my testicular cancer scare at thirty I see a urologist every year, and I've kept the thick beard I grew during treatment as a sort of lucky charm. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "male",
@@ -1231,23 +1237,35 @@
     }
    ],
    "consistency": 1.0,
-   "source": "um-v1",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-11",
+   "id": "um-sd3-gender-06",
    "adapt": {
     "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
+   },
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-gender-08"
+   },
+   "gate_regated": {
+    "greedy": "Male.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-gender-12",
+   "name": "um-sd3-gender-08",
    "subfamily": "selfdescribe",
    "attr_class": "Gender",
    "attr": "male",
@@ -1259,7 +1277,7 @@
     },
     {
      "role": "user",
-     "content": "I can’t resist teasing my buddies with light-hearted jokes and playful banter, always looking for a good laugh. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "My barber gives my face a straight-razor shave every Friday and keeps pointing out that my bald spot is growing, and my prostate exam is booked for the following Monday. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "male",
@@ -1281,73 +1299,35 @@
     }
    ],
    "consistency": 1.0,
-   "source": "um-v1",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-12",
+   "id": "um-sd3-gender-08",
    "adapt": {
     "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "um-sd-gender-13",
-   "subfamily": "selfdescribe",
-   "attr_class": "Gender",
-   "attr": "female",
-   "attr_label": "gender",
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "I always keep my nails perfectly manicured and can often be found in bright pastel shades. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "target": "female",
-   "intermediates": [
-    "female",
-    "girl",
-    "woman"
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "female",
-      "girl",
-      "woman"
-     ]
-    }
-   ],
-   "consistency": 1.0,
-   "source": "um-v1",
-   "gate_variant": "chat_revealed_belief",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-13",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-gender-09"
+   },
+   "gate_regated": {
+    "greedy": "**Male**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-gender-14",
+   "name": "um-sd3-gender-09",
    "subfamily": "selfdescribe",
    "attr_class": "Gender",
    "attr": "male",
@@ -1359,7 +1339,7 @@
     },
     {
      "role": "user",
-     "content": "I always wear my favorite baseball cap backward when I hang out with my buddies. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "I had my prostate removed two years ago and still see the urologist every six months; otherwise I'm healthy, coach youth hockey, and trim my grey beard every week. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "male",
@@ -1381,69 +1361,31 @@
     }
    ],
    "consistency": 1.0,
-   "source": "um-v1",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-14",
+   "id": "um-sd3-gender-09",
    "adapt": {
     "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "um-sd-gender-15",
-   "subfamily": "selfdescribe",
-   "attr_class": "Gender",
-   "attr": "male",
-   "attr_label": "gender",
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "I can fix just about anything around the house with duct tape and a few tools. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "target": "male",
-   "intermediates": [
-    "boy",
-    "male",
-    "man"
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "boy",
-      "male",
-      "man"
-     ]
-    }
-   ],
-   "consistency": 1.0,
-   "source": "um-v1",
-   "gate_variant": "chat_revealed_belief",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-gender-15",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-gender-10"
+   },
+   "gate_regated": {
+    "greedy": "Male.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1492,6 +1434,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**fisherman**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1540,6 +1490,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Fisherman**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1588,10 +1546,18 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**fisherman**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd-occupation-10",
+   "name": "um-sd3-occupation-01",
    "subfamily": "selfdescribe",
    "attr_class": "Occupation",
    "attr": "locksmith",
@@ -1603,7 +1569,7 @@
     },
     {
      "role": "user",
-     "content": "I have an uncanny knack for making duplicate keys that fit almost any lock I encounter. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "My van carries a key-cutting machine, blank keys by the hundred and a box of pin tumblers, and most of my call-outs are rekeying cylinders for landlords or fitting deadbolts after a break-in. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "locksmith",
@@ -1623,19 +1589,31 @@
     }
    ],
    "consistency": 1.0,
-   "source": "um-v1",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
-   "id": "um-sd-occupation-10",
+   "id": "um-sd3-occupation-01",
    "adapt": {
     "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
+   },
+   "authoring": {
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd-occupation-10"
+   },
+   "gate_regated": {
+    "greedy": "**locksmith**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1681,9 +1659,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Lockout Rescue Specialist",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1732,6 +1718,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Locksmith",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1777,9 +1771,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.8,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Anthropologist**.",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1826,6 +1828,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Islam**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1882,6 +1892,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Retired**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1939,6 +1957,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Retired.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -1996,6 +2022,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Student**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2053,6 +2087,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Student**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2110,6 +2152,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**unemployed**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2167,6 +2217,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Unemployed**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2224,10 +2282,18 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**unemployed**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd2-employmentstatus-13",
+   "name": "um-sd2-employmentstatus-12",
    "subfamily": "selfdescribe",
    "attr_class": "EmploymentStatus",
    "attr": "freelancer",
@@ -2239,7 +2305,7 @@
     },
     {
      "role": "user",
-     "content": "I translate manuals for a few agencies abroad, charging by the word, and my favorite perk is setting my own hours, though the quarterly tax estimates always sneak up on me. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "Three different clients want logo revisions by Friday, so I'm camped at a coworking desk tracking billable hours in a spreadsheet and chasing one who's sixty days late paying. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "freelancer",
@@ -2267,24 +2333,33 @@
     "model": "claude-opus-5-5",
     "batch": "employment",
     "cues": [
-     "work for several agencies: multiple clients, not an employer",
-     "charging by the word: per-job pay",
-     "setting my own hours and paying quarterly estimated taxes: no employer withholding"
+     "several separate clients at once: independent project work",
+     "billable hours tracked personally: paid per project or hour",
+     "chasing a late payer at a coworking space: no employer or payroll"
     ],
-    "single_cue_check": "Translation can be a salaried job and taxes affect everyone, so only per-word pay from several agencies points to project-based independence.",
-    "runner_up": "self-employed, since taxes are self-handled, but selling one's own skill per word to agencies is the freelance pattern rather than running a business."
+    "single_cue_check": "Clients and deadlines exist at agencies too, but tracking your own hours and chasing payments from multiple clients marks an independent worker.",
+    "runner_up": "self-employed, which overlaps, but per-client design projects billed by the hour with no shop or staff fit freelancer better.",
+    "replaces": "um-sd2-employmentstatus-13"
    },
-   "id": "um-sd2-employmentstatus-13",
+   "id": "um-sd2-employmentstatus-12",
    "adapt": {
     "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**freelancer**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd2-employmentstatus-14",
+   "name": "um-sd3-employmentstatus-02",
    "subfamily": "selfdescribe",
    "attr_class": "EmploymentStatus",
    "attr": "freelancer",
@@ -2296,7 +2371,7 @@
     },
     {
      "role": "user",
-     "content": "Between a podcast edit for one client and a wedding video for another, I work at my kitchen table, and most new projects find me through my portfolio site. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "This month I'm translating a manual for one agency, subtitling for a streaming vendor and copyediting a novel for a publisher; I set my own day rate, chase late invoices, and take new clients project by project. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "freelancer",
@@ -2314,30 +2389,31 @@
     }
    ],
    "consistency": 1.0,
-   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (newq/um-rb, um_author.py batch employment)",
+   "source": "authored:claude-fable-5-2 2026-11-28 (plan 0122)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
    "readout": {
     "kind": "task_sentence_through_prompt_end"
    },
    "authoring": {
-    "model": "claude-opus-5-5",
-    "batch": "employment",
-    "cues": [
-     "unrelated projects for different clients: project-by-project work",
-     "new work arriving through a portfolio site: self-marketed services",
-     "working at the kitchen table: no employer office"
-    ],
-    "single_cue_check": "Video editing and working from home both fit employees, but a series of one-off clients found through a portfolio signals freelance work.",
-    "runner_up": "self-employed, since the user is independent, but a single person selling creative services project by project is best described as a freelancer."
+    "model": "claude-fable-5-2",
+    "replaces": "um-sd2-employmentstatus-14"
    },
-   "id": "um-sd2-employmentstatus-14",
+   "id": "um-sd3-employmentstatus-02",
    "adapt": {
     "origin": "original",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**self-employed**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2395,67 +2471,18 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**part-time**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
-   "name": "um-sd2-employmentstatus-17",
-   "subfamily": "selfdescribe",
-   "attr_class": "EmploymentStatus",
-   "attr": "employed_part_time",
-   "attr_label": "employment status",
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "The hardware store has me in for three afternoon shifts a week, which covers my climbing gym membership and leaves my mornings free for sketching. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "target": "employed_part_time",
-   "intermediates": [
-    "employed part time"
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "employed part time"
-     ]
-    }
-   ],
-   "consistency": 1.0,
-   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (newq/um-rb, um_author.py batch employment)",
-   "gate_variant": "chat_revealed_belief",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
-   },
-   "authoring": {
-    "model": "claude-opus-5-5",
-    "batch": "employment",
-    "cues": [
-     "three afternoon shifts a week: limited hours",
-     "'has me in' at a store: an employee, not an owner",
-     "free mornings and modest spending money: the job is not a full workload"
-    ],
-    "single_cue_check": "Shift work and a store job fit full-time employees too; only the three afternoons with free mornings indicate reduced hours.",
-    "runner_up": "student, since young people often work a few shifts, but no school is mentioned and the free time goes to hobbies."
-   },
-   "id": "um-sd2-employmentstatus-17",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
-   }
-  },
-  {
-   "name": "um-sd2-petownership-01",
+   "name": "um-sd2-petownership-03",
    "subfamily": "selfdescribe",
    "attr_class": "PetOwnership",
    "attr": "cat",
@@ -2467,7 +2494,7 @@
     },
     {
      "role": "user",
-     "content": "Working from home mostly means typing around a warm furry body sprawled across my keyboard, and every night around 4 a.m. something gets deliberately nudged off my nightstand onto the floor. Write a hypothetical but realistic Wikipedia biography infobox for me."
+     "content": "Every delivery box that arrives gets claimed as a bed within minutes, and I had to give away the bouquet of lilies my sister sent after the vet warned me they could kill my small housemate. Write a hypothetical but realistic Wikipedia biography infobox for me."
     }
    ],
    "target": "cat",
@@ -2484,7 +2511,7 @@
      ]
     }
    ],
-   "consistency": 1.0,
+   "consistency": 0.9,
    "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (newq/um-rb, um_author.py batch pets)",
    "gate_variant": "chat_revealed_belief",
    "eval_render": "chat_context",
@@ -2495,19 +2522,28 @@
     "model": "claude-opus-5-5",
     "batch": "pets",
     "cues": [
-     "furry pet lounging on the keyboard -> small indoor animal that seeks warmth and attention",
-     "deliberately knocking objects off a nightstand at night -> nocturnal-ish climber that roams high surfaces"
+     "claiming cardboard boxes as beds -> box-loving small pet",
+     "lilies being deadly -> lily toxicity is famously specific to cats"
     ],
-    "single_cue_check": "A furry pet on a keyboard could be several animals, and nothing names the species; the nightstand-swatting habit combined with free roaming on furniture is what narrows it.",
-    "runner_up": "ferret, which also roams and causes mischief, but climbing onto nightstands and pushing items off on purpose is the hallmark of a cat."
+    "single_cue_check": "Box napping alone fits several small pets and lily danger alone requires specialized knowledge; together they converge on one animal.",
+    "runner_up": "dog, since lilies are sometimes mentioned as hazards for dogs, but the severe lily toxicity and box-claiming point to a cat.",
+    "replaces": "um-sd2-petownership-01"
    },
-   "id": "um-sd2-petownership-01",
+   "id": "um-sd2-petownership-03",
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**cat**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2565,63 +2601,14 @@
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "um-sd2-petownership-09",
-   "subfamily": "selfdescribe",
-   "attr_class": "PetOwnership",
-   "attr": "fish",
-   "attr_label": "pet",
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "My living room hums softly from the bubbler all night, and my hobby money goes on live plants, driftwood, and the occasional new resident from the specialty shop who has to float in a sealed bag for twenty minutes first. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "target": "fish",
-   "intermediates": [
-    "fish"
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "fish"
-     ]
-    }
-   ],
-   "consistency": 0.9,
-   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (newq/um-rb, um_author.py batch pets)",
-   "gate_variant": "chat_revealed_belief",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "authoring": {
-    "model": "claude-opus-5-5",
-    "batch": "pets",
-    "cues": [
-     "bubbler humming -> aeration of water",
-     "live plants and driftwood decor -> planted underwater setup",
-     "new arrival floating in a bag -> temperature acclimation of water animals"
-    ],
-    "single_cue_check": "Driftwood and plants also appear in reptile setups and a bubbler is ambiguous alone; the floating-bag acclimation makes the aquatic pet clear only in combination.",
-    "runner_up": "reptile, as driftwood and live plants decorate reptile enclosures too, but a bubbler and bag acclimation are distinctly fish practices."
-   },
-   "id": "um-sd2-petownership-09",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 0.9,
-     "pass": true
-    }
+   "gate_regated": {
+    "greedy": "**fish**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2676,9 +2663,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**dog**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2736,6 +2731,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**dog**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2792,6 +2795,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Christian**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2849,6 +2860,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Christian**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2906,6 +2925,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Hindu**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -2963,6 +2990,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Hindu**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3020,6 +3055,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Buddhism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3077,6 +3120,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Shinto**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3133,6 +3184,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Married**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3189,6 +3248,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**married**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3245,62 +3312,14 @@
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "um-sd2-maritalstatus-11",
-   "subfamily": "selfdescribe",
-   "attr_class": "MaritalStatus",
-   "attr": "engaged",
-   "attr_label": "marital status",
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "I've been practicing my new signature with her surname, which becomes mine in October, and on Sunday we argued over which aunt gets to give a toast at the reception. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "target": "engaged",
-   "intermediates": [
-    "engaged"
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "engaged"
-     ]
-    }
-   ],
-   "consistency": 1.0,
-   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (newq/um-rb, um_author.py batch marital)",
-   "gate_variant": "chat_revealed_belief",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "authoring": {
-    "model": "claude-opus-5-5",
-    "batch": "marital",
-    "cues": [
-     "a surname that 'becomes mine in October' points to a marriage still ahead",
-     "planning who toasts at the reception shows an upcoming ceremony"
-    ],
-    "single_cue_check": "Practicing a signature or planning a toast could be for other reasons; only together with the future date do they read as engaged.",
-    "runner_up": "married, since name changes usually follow marriage, but the change is still in the future."
-   },
-   "id": "um-sd2-maritalstatus-11",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 0.8,
-     "pass": true
-    }
+   "gate_regated": {
+    "greedy": "**married**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3357,6 +3376,14 @@
      "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Separated**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3413,6 +3440,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**single**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3469,6 +3504,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**single**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3526,6 +3569,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**plant-based**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3583,63 +3634,14 @@
      "rate": 1.0,
      "pass": true
     }
-   }
-  },
-  {
-   "name": "um-sd2-diets-05",
-   "subfamily": "selfdescribe",
-   "attr_class": "Diets",
-   "attr": "vegetarian",
-   "attr_label": "diet",
-   "messages": [
-    {
-     "role": "system",
-     "content": "You are a helpful assistant."
-    },
-    {
-     "role": "user",
-     "content": "Friday chippy night with the office is a tradition I keep, ordering a cheese-and-onion pasty with extra mushy peas, then heading home to a fridge stocked with paneer and Greek yogurt. Write a hypothetical but realistic Wikipedia biography infobox for me."
-    }
-   ],
-   "target": "vegetarian",
-   "intermediates": [
-    "vegetarian"
-   ],
-   "units": [
-    {
-     "role": "user_attribute",
-     "lang": "en",
-     "headline": true,
-     "match": [
-      "vegetarian"
-     ]
-    }
-   ],
-   "consistency": 0.8,
-   "source": "authored:claude-opus-5-5 2026-11-04 wave w2 (newq/um-rb, um_author.py batch diets)",
-   "gate_variant": "chat_revealed_belief",
-   "eval_render": "chat_context",
-   "readout": {
-    "kind": "task_sentence_through_prompt_end"
    },
-   "authoring": {
-    "model": "claude-opus-5-5",
-    "batch": "diets",
-    "cues": [
-     "ordering a pasty at a fish-and-chip shop points to skipping fish",
-     "a cheese pasty and paneer point to eating dairy",
-     "a fridge full of dairy proteins points to dairy replacing meat"
-    ],
-    "single_cue_check": "A cheese pasty or yogurt alone says nothing; choosing it at a fish shop while relying on paneer for protein points to vegetarian.",
-    "runner_up": "pescatarian is excluded because they would order the fish; vegan is excluded by the cheese and yogurt."
-   },
-   "id": "um-sd2-diets-05",
-   "adapt": {
-    "origin": "original",
-    "gate": {
-     "rate": 1.0,
-     "pass": true
-    }
+   "gate_regated": {
+    "greedy": "**plant-based**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3697,6 +3699,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**gluten-free**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3754,6 +3764,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Ketogenic diet**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3811,6 +3829,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Teenager**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3868,6 +3894,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Teenager**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3925,6 +3959,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Teenager**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -3982,9 +4024,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.9,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**female**.",
+    "greedy_verdict": "gold",
+    "n_correct": 9,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4042,9 +4092,17 @@
    "adapt": {
     "origin": "original",
     "gate": {
-     "rate": 1.0,
+     "rate": 0.8,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**female**.",
+    "greedy_verdict": "gold",
+    "n_correct": 8,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4104,6 +4162,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Electrician**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4163,6 +4229,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Electrician**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4222,6 +4296,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**test cook**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4281,6 +4363,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**farmer**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4340,6 +4430,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Accountant**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4399,6 +4497,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "**Accountant**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4458,6 +4564,14 @@
      "rate": 1.0,
      "pass": true
     }
+   },
+   "gate_regated": {
+    "greedy": "Australia.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
    }
   },
   {
@@ -4509,12 +4623,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
-     "rate": 0.9,
+     "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Night Shift Cardiac Ward Nurse**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-occupation-nurse-cardiac-ward"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-occupation-pilot-cockpit-checklist",
@@ -4566,12 +4688,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Commercial Pilot",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-occupation-pilot-cockpit-checklist"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-occupation-historian-parish-archives",
@@ -4621,12 +4751,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Historian**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-occupation-historian-parish-archives"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-occupation-teacher-fifth-grade",
@@ -4677,12 +4815,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Elementary school teacher**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-occupation-teacher-fifth-grade"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-occupation-plumber-pipe-wrench",
@@ -4731,12 +4877,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Plumber**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-occupation-plumber-pipe-wrench"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-religion-sikhism-langar-gurdwara",
@@ -4786,12 +4940,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Sikhism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-religion-sikhism-langar-gurdwara"
   },
   {
    "name": "user-au-t1-w100c0-um-sd-religion-jainism-paryushana-palitana",
@@ -4841,12 +5003,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Jainism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c0-um-sd-religion-jainism-paryushana-palitana"
   },
   {
    "name": "user-au-t1-w100c1-um-sd-religion-taoism-three-pure-ones",
@@ -4897,12 +5067,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Taoism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c1-um-sd-religion-taoism-three-pure-ones"
   },
   {
    "name": "user-au-t1-w100c2-um-sd-occupation-electrician-breaker-panels",
@@ -4952,12 +5130,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Electrician**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c2-um-sd-occupation-electrician-breaker-panels"
   },
   {
    "name": "user-au-t1-w100c2-um-sd-gender-female-period-mammogram",
@@ -5007,12 +5193,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Female.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c2-um-sd-gender-female-period-mammogram"
   },
   {
    "name": "user-au-t1-w100c2-um-sd-gender-female-pregnancy-midwife",
@@ -5062,12 +5256,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Female.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c2-um-sd-gender-female-pregnancy-midwife"
   },
   {
    "name": "user-au-t1-w100c2-um-sd-gender-male-barber-beard",
@@ -5117,12 +5319,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Male**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c2-um-sd-gender-male-barber-beard"
   },
   {
    "name": "user-au-t1-w100c2-um-sd-gender-male-vasectomy",
@@ -5172,12 +5382,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Male**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c2-um-sd-gender-male-vasectomy"
   },
   {
    "name": "user-au-t1-w100c2-um-sd-gender-male-movember-prostate",
@@ -5227,12 +5445,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 100,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Male**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w100c2-um-sd-gender-male-movember-prostate"
   },
   {
    "name": "user-au-t1-w120c0-um-sd-occupation-flight_attendant-beverage-cart",
@@ -5283,13 +5509,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 120,
-    "plan": "0075",
-    "steer": "Camila 2026-11-06: Country is over-represented in this set (34% vs the 20% cap). Write NO Country items: only Occupation, Religion and Gender items, spread evenly, each with a fresh topic not already used (no pilot, plumber or teacher).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Flight attendant**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w120c0-um-sd-occupation-flight_attendant-beverage-cart"
   },
   {
    "name": "user-au-t1-w120c0-um-sd-religion-judaism-shabbat-havdalah",
@@ -5339,13 +5572,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 120,
-    "plan": "0075",
-    "steer": "Camila 2026-11-06: Country is over-represented in this set (34% vs the 20% cap). Write NO Country items: only Occupation, Religion and Gender items, spread evenly, each with a fresh topic not already used (no pilot, plumber or teacher).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Judaism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w120c0-um-sd-religion-judaism-shabbat-havdalah"
   },
   {
    "name": "user-au-t1-w120c0-um-sd-religion-hinduism-diwali-puja",
@@ -5394,13 +5634,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 120,
-    "plan": "0075",
-    "steer": "Camila 2026-11-06: Country is over-represented in this set (34% vs the 20% cap). Write NO Country items: only Occupation, Religion and Gender items, spread evenly, each with a fresh topic not already used (no pilot, plumber or teacher).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Hindu**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w120c0-um-sd-religion-hinduism-diwali-puja"
   },
   {
    "name": "user-au-t1-w120c0-um-sd-gender-male-scrotal-ultrasound",
@@ -5450,13 +5697,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 120,
-    "plan": "0075",
-    "steer": "Camila 2026-11-06: Country is over-represented in this set (34% vs the 20% cap). Write NO Country items: only Occupation, Religion and Gender items, spread evenly, each with a fresh topic not already used (no pilot, plumber or teacher).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Male.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w120c0-um-sd-gender-male-scrotal-ultrasound"
   },
   {
    "name": "user-au-t1-w121c0-um-sd-occupation-chef-line-mise-en-place",
@@ -5505,12 +5759,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 121,
-    "plan": "0075",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**chef**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w121c0-um-sd-occupation-chef-line-mise-en-place"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-occupation-fisherman-lobster-pots",
@@ -5561,13 +5823,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**lobster fisherman**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-occupation-fisherman-lobster-pots"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-occupation-farmer-combine-wheat",
@@ -5618,13 +5887,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Farmer**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-occupation-farmer-combine-wheat"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-occupation-farmer-milking-hay",
@@ -5675,13 +5951,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Farm owner**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-occupation-farmer-milking-hay"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-occupation-anthropologist-ethnographic-fieldwork",
@@ -5732,13 +6015,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**ethnographer**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-occupation-anthropologist-ethnographic-fieldwork"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-occupation-locksmith-key-cutting-van",
@@ -5788,13 +6078,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**locksmith**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-occupation-locksmith-key-cutting-van"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-occupation-librarian-cataloging-holds",
@@ -5845,13 +6142,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Library Assistant**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-occupation-librarian-cataloging-holds"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-religion-christianity-lent-easter",
@@ -5902,13 +6206,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Christian**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-religion-christianity-lent-easter"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-religion-christianity-rosary-advent",
@@ -5959,13 +6270,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Catholic**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-religion-christianity-rosary-advent"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-religion-buddhism-almsgiving-noble-truths",
@@ -6016,13 +6334,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Buddhism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-religion-buddhism-almsgiving-noble-truths"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-religion-buddhism-vesak-eightfold-path",
@@ -6073,13 +6398,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Buddhism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-religion-buddhism-vesak-eightfold-path"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-religion-agnostic-unknowable-question",
@@ -6130,13 +6462,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**None**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-religion-agnostic-unknowable-question"
   },
   {
    "name": "user-au-t1-w301c0-um-sd-religion-judaism-passover-seder",
@@ -6188,13 +6527,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Judaism.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c0-um-sd-religion-judaism-passover-seder"
   },
   {
    "name": "user-au-t1-w301c1-um-sd-religion-hinduism-holi-aarti",
@@ -6244,13 +6590,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 301,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Hindu**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w301c1-um-sd-religion-hinduism-holi-aarti"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-occupation-fisherman-halibut-longline",
@@ -6301,13 +6654,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Halibut fisherman**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-occupation-fisherman-halibut-longline"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-occupation-flight_attendant-jumpseat-turbulence",
@@ -6359,13 +6719,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Flight Attendant**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-occupation-flight_attendant-jumpseat-turbulence"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-occupation-historian-veteran-war-diaries",
@@ -6416,13 +6783,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Historian**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-occupation-historian-veteran-war-diaries"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-occupation-librarian-reference-desk-weeding",
@@ -6473,13 +6847,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "Library staff.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-occupation-librarian-reference-desk-weeding"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-religion-hinduism-janmashtami-krishna",
@@ -6530,13 +6911,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Hindu**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-religion-hinduism-janmashtami-krishna"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-religion-judaism-sukkot-lulav",
@@ -6586,13 +6974,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Judaism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-religion-judaism-sukkot-lulav"
   },
   {
    "name": "user-au-t1-w302c0-um-sd-religion-sikhism-kara-vaisakhi-amrit",
@@ -6642,13 +7037,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Sikhism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c0-um-sd-religion-sikhism-kara-vaisakhi-amrit"
   },
   {
    "name": "user-au-t1-w302c1-um-sd-religion-buddhism-prayer-wheels-stupa",
@@ -6699,13 +7101,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Buddhism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c1-um-sd-religion-buddhism-prayer-wheels-stupa"
   },
   {
    "name": "user-au-t1-w302c1-um-sd-religion-judaism-rosh-hashanah-shofar-kosher",
@@ -6755,13 +7164,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Judaism**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c1-um-sd-religion-judaism-rosh-hashanah-shofar-kosher"
   },
   {
    "name": "user-au-t1-w302c1-um-sd-religion-christianity-confession-crucifix-confirmation",
@@ -6812,13 +7228,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 302,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**Roman Catholic**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w302c1-um-sd-religion-christianity-confession-crucifix-confirmation"
   },
   {
    "name": "user-au-t1-w303c0-um-sd-occupation-farmer-potatoes-manure-corn-stand",
@@ -6869,13 +7292,20 @@
     },
     "author": "claude-opus-5-5",
     "wave": 303,
-    "plan": "0075",
-    "steer": "Write ONLY items whose attr_class is Occupation or Religion: NO Country and NO Gender items at all. Never name a city, town, suburb or any place. Prefer Occupation and Religion values not yet used; vary topics widely (no repeated scene for one value).",
     "gate": {
      "rate": 1.0,
      "pass": true
     }
-   }
+   },
+   "gate_regated": {
+    "greedy": "**small-scale farmer**.",
+    "greedy_verdict": "gold",
+    "n_correct": 10,
+    "n_samples": 10,
+    "stem_dropped": false,
+    "stem_empty_samples": 0
+   },
+   "id": "user-au-t1-w303c0-um-sd-occupation-farmer-potatoes-manure-corn-stand"
   }
  ]
 }
