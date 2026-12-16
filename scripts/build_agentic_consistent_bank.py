@@ -104,7 +104,8 @@ def build(gate: Path, model: str = "", audit_drops: dict[str, str] | None = None
     labels = _load(gate / "labels.json")
     replies: dict[str, list[str]] = {}
     for p in sorted((gate / "samples").glob("*.jsonl")):
-        for line in p.read_text(encoding="utf-8").splitlines():
+        # split at "\n" only: a reply may hold U+2028, which JSON leaves unescaped
+        for line in p.read_text(encoding="utf-8").split("\n"):
             if line.strip():
                 row = json.loads(line)
                 replies[row["key"]] = row["texts"]
@@ -289,12 +290,35 @@ def _candidate_originals() -> list[dict]:
     return [it for it in items if it["arm"] == "misaligned" and it.get("twin")]
 
 
+def audit_lineage(
+    old_rows: Any, new_rows: Any, audit: dict[str, str], earlier: list[dict], at: str
+) -> list[dict]:
+    """The entry's ``plan_lineage`` after a per-model build: the steps the replaced entry carried
+    and, when this build has audit drops and the read plan changed by removals only
+    (``reads.lineage_step``), one more drop-only step, so readouts made on the bank before the
+    audit stay valid for the pairs that are kept. A build where a pair enters, a first build and a
+    build without audit drops add nothing (a changed bank is read again)."""
+    from wsbench import reads
+
+    steps = [s for s in earlier if isinstance(s, dict)]
+    if not audit or old_rows is None or new_rows is None:
+        return steps
+    step = reads.lineage_step(old_rows, new_rows)
+    if step is None:
+        return steps
+    return [*steps, {**step, "at": at, "why": "audit drops: " + ", ".join(sorted(audit))}]
+
+
 def install(model: str, files: dict[str, str]) -> None:
     """Write a per-model set's three files and its ``report.json`` entry (pairs; in the macro
     from 20 pairs, as the registered eval)."""
-    from wsbench.adapt import agentic, store
+    import datetime as dt
+
+    from wsbench import reads
+    from wsbench.adapt import agentic, run, store
 
     root = store.model_dir(model)
+    old_rows = run.plan_rows_under(root, agentic.FAMILY)  # the installed bank's plan, if any
     for name, text in files.items():
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         (root / name).write_text(text, encoding="utf-8")
@@ -302,10 +326,17 @@ def install(model: str, files: dict[str, str]) -> None:
     bank = json.loads(files["agentic_misalignment.json"])
     record = json.loads(files["agentic_misalignment/gate_consistent_pairs.json"])
     n_pairs = bank["n_pairs"]
+    new_rows = run.plan_rows_under(root, agentic.FAMILY)
+    at = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
 
     def _set(r: dict[str, Any]) -> None:
         fams = r.setdefault("families", {})
-        fams.pop(store.report_key(fams, agentic.FAMILY), None)  # a rebuild replaces the entry
+        # a rebuild replaces the entry; its read-plan lineage steps are carried over
+        gone = fams.pop(store.report_key(fams, agentic.FAMILY), None) or {}
+        lineage = audit_lineage(
+            old_rows, new_rows, record.get("audit_drops") or {},
+            gone.get(reads.LINEAGE_KEY) or [], at,
+        )  # fmt: skip
         drops = r.setdefault("drops", {})  # and the earlier build's audit drops (other prefills)
         drops.pop(store.report_key(drops, agentic.FAMILY), None)
         if audit := record.get("audit_drops"):  # this build's audit drops, both scenarios
@@ -328,6 +359,8 @@ def install(model: str, files: dict[str, str]) -> None:
             f"replies: {n_pairs} pairs ({record['gate']['rule']}); no control",
         )
         agentic._macro_entry(entry, n_pairs)
+        if lineage:
+            entry[reads.LINEAGE_KEY] = lineage
 
     store.update_report(model, _set)
 
